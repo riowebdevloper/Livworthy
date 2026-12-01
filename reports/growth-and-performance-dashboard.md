@@ -89,3 +89,4 @@ When reviewing weekly GA4 data in Google Analytics Explorer, confirm these priva
    - **NEVER** raw salary integers, income brackets, or personal rent figures.
 2. **Test Traffic Exclusion Filter:** Verify in **GA4 Admin > Data filters** that the `Internal Traffic` filter (`traffic_type = 'test'`) is active and successfully excluding test runs and automated smoke tests from production active user counts.
 3. **Single Pageview Consistency:** Verify that average pageviews per session reflects true navigation, with no double-counting on page mount.
+
