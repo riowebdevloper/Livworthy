@@ -45,6 +45,9 @@ export const deDictionary: I18nDictionary = {
     tabCostOfLiving: 'Lebenshaltungskosten',
     tabCompare: 'Städte vergleichen',
     tabJobOffers: 'Jobangebote vergleichen',
+    tabBudgetTracker: 'Budget-Tracker',
+    tabRetirementTracker: 'Rentenplaner',
+    tabRetireAbroad: 'Ruhestand im Ausland',
     tabGuides: 'Gehaltsführer nach Städten',
   },
   calculator: {

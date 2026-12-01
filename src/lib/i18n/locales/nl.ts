@@ -45,6 +45,9 @@ export const nlDictionary: I18nDictionary = {
     tabCostOfLiving: 'Kosten van Levensonderhoud',
     tabCompare: 'Steden Vergelijken',
     tabJobOffers: 'Banenaanbiedingen Vergelijken',
+    tabBudgetTracker: 'Budgettracker',
+    tabRetirementTracker: 'Pensioenplanner',
+    tabRetireAbroad: 'Pensioen in Buitenland',
     tabGuides: 'Stedelijke Salarisgidsen →',
   },
   calculator: {

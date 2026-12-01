@@ -426,6 +426,197 @@ export const CALCULATOR_EDITORIAL_MODULES: Record<string, CalculatorEditorialMod
       { name: 'London', url: '/cities/london' },
     ],
   },
+  'budget-tracker': {
+    toolSlug: 'budget-tracker',
+    toolName: 'Personal Budget Tracker',
+    whatItTellsYou:
+      'Knowing your salary is only half the picture—managing monthly cash flow decides whether a paycheck actually builds wealth or disappears before the 25th. The LivWorthy Personal Budget Tracker separates fixed and variable spending across 15 household categories, prorates weekly and annual cash flows cleanly to monthly baselines, tracks savings transfers apart from living consumption, and measures your true monthly savings rate locally in your browser without accounts or cloud syncing.',
+    howItWorks:
+      'Every entry you record is classified as either income or an expense and normalized to the selected YYYY-MM reporting month. Recurring weekly items scale by 52/12 to represent true calendar-year monthly equivalents, recurring yearly items divide by 12, recurring monthly entries carry forward from their start month onward, and one-time transactions apply strictly in their transaction month. Savings transfers allocated under the dedicated savings category are subtracted from cash balance without diluting consumer spending ratios or overstating surplus during deficit months.',
+    inputsAffectingResult: [
+      'Monthly, weekly, yearly, or one-time income streams across salary, freelance, bonus, dividend, pension, and rental categories',
+      'Spending entries categorized into housing, utilities, groceries, dining, transportation, healthcare, insurance, education, shopping, entertainment, travel, debt, family, savings, or other',
+      'Optional monthly category caps that compute utilization percentage, remaining headroom, and approaching (>=80%) or overspent (>100%) warnings',
+      'Selected reporting currency and multi-month report start/end bounds for month-over-month comparisons',
+    ],
+    taxTreatment:
+      'Budget Tracker focuses on real cash-flow allocation using the net or gross amounts you enter. For accurate net paycheck figures prior to budgeting your take-home pay, pair this planner with the LivWorthy Salary After Tax Calculator.',
+    colAdjustments:
+      'Because personal household costs differ by neighborhood and family size, category budgets are user-controlled rather than forced to city averages. Multi-currency line items normalize into your base budget currency using live/cached FX rates when available, or clearly flag unconverted items when offline.',
+    whatItDoesNotMean:
+      'A high savings rate in a single month does not automatically account for irregular annual expenses like property taxes, car insurance renewals, or medical deductibles unless entered as yearly recurring items. Always review multi-month rolling trends.',
+    exampleCalculation: {
+      scenarioTitle: 'Worked Example: Household on $6,200 Monthly Take-Home Cash Flow',
+      grossInput: '$6,200 monthly net paycheck entered as recurring monthly salary',
+      location: 'User-defined personal cash flow in USD',
+      taxBreakdown:
+        'Take-home pay already reflects payroll deductions entered by the user; fixed and discretionary outflows total $3,585/mo across housing ($2,150), groceries ($680), dining ($340), utilities ($240), and transit ($165) plus $1,200/mo dedicated savings transfers.',
+      rentAndLiving:
+        'Total living expenses equal $3,575/mo against category budget caps totaling $3,730/mo. Dining ($340 vs $300 cap) triggers an Over Budget alert at 113.3%, while remaining living categories stay under their monthly limits.',
+      finalTakeaway:
+        'Deducting $3,575 in living expenses and $1,200 in savings allocations leaves $1,425 unallocated cash cushion. True monthly savings capacity equals $2,625 (42.3% savings rate), tracked privately inside browser localStorage with full CSV and JSON export support.',
+    },
+    howToInterpret:
+      'Watch both your Living Expenses share and your Savings Rate together. Keeping recurring fixed obligations below 50% of net cash flow creates durable resilience when unexpected medical or repair bills occur.',
+    targetAudience: [
+      'Individuals and couples auditing monthly cash leaks and subscription bloat',
+      'Relocating earners testing whether new city rent leaves room for targeted savings goals',
+      'Privacy-conscious households seeking zero-login local financial tracking with portable JSON/CSV backups',
+    ],
+    assumptions: [
+      'Weekly recurring entries convert using 52 weeks divided by 12 months (~4.333x)',
+      'Yearly recurring entries divide evenly by 12 months from their start month forward',
+      'Transactions saved strictly in browser localStorage and never uploaded to LivWorthy servers',
+    ],
+    limitations: [
+      'Local browser storage is tied to your device and browser profile; export periodic JSON backups before clearing site data',
+      'Does not connect to bank feeds or automatically import credit card statements without manual CSV/form entry',
+    ],
+    dataFreshness: 'Real-Time Deterministic Client-Side Engine (Optional Public FX Snapshot via Open Exchange Rates)',
+    primarySources: [
+      { name: 'Consumer Financial Protection Bureau (CFPB)', url: 'https://www.consumerfinance.gov/', jurisdiction: 'United States' },
+      { name: 'US Bureau of Labor Statistics (Consumer Expenditure Survey)', url: 'https://www.bls.gov/cex/', jurisdiction: 'United States' },
+    ],
+    relatedGuides: [
+      { title: 'Salary After Tax Calculator', url: '/salary-after-tax' },
+      { title: 'Cost of Living Calculator', url: '/cost-of-living' },
+      { title: 'Retirement Planner & Corpus Tracker', url: '/retirement-tracker' },
+    ],
+    relatedCities: [
+      { name: 'New York City', url: '/cities/nyc' },
+      { name: 'Austin', url: '/cities/austin' },
+      { name: 'London', url: '/cities/london' },
+      { name: 'Madrid', url: '/cities/madrid' },
+    ],
+  },
+  'retirement-tracker': {
+    toolSlug: 'retirement-tracker',
+    toolName: 'Retirement Planner & Corpus Tracker',
+    whatItTellsYou:
+      'Projecting retirement requires looking past inflated future dollar headlines to see what your portfolio will actually buy at age 65 and beyond. The LivWorthy Retirement Planner separates future nominal balances from inflation-adjusted purchasing power in today’s money, models annual contribution step-ups month by month, subtracts expected pensions and annuities accurately without double-counting, and estimates both required nest egg and extra monthly savings needed across Conservative, Base, and Optimistic scenarios.',
+    howItWorks:
+      'During the accumulation horizon, existing savings compound at (1 + r)^n while monthly contributions grow with an effective monthly compounding rate r_m = (1 + r)^(1/12) - 1 and step up annually by your chosen percentage. Future living and healthcare costs inflate via (1 + i)^n. Required portfolio capital divides net non-pension annual expenses by your illustrative withdrawal rate and adds any inflation-adjusted legacy target. During drawdown years through life expectancy, the engine simulates annual returns against inflated withdrawals to flag any corpus depletion age.',
+    inputsAffectingResult: [
+      'Current age, target retirement age, and planning horizon through life expectancy',
+      'Current invested portfolio balance, monthly savings contribution, and annual contribution step-up percentage',
+      'Projected living expenses, healthcare buffer, state/private pension, and desired estate legacy in today’s purchasing power',
+      'Expected nominal investment return, annual inflation rate (Fisher real return), and illustrative withdrawal rate',
+    ],
+    taxTreatment:
+      'Calculations operate cleanly on pre-tax or after-tax cash flows consistently based on user inputs. Enter expected retirement spending net of income taxes or increase expected monthly expenses to reflect estimated pension and capital gains withholding in retirement.',
+    colAdjustments:
+      'Every expense and pension input entered in today’s money is indexed forward using your expected annual inflation assumption, while projected balances convert back into today’s real purchasing power via cumulative inflation discounting so future figures stay intuitive.',
+    whatItDoesNotMean:
+      'Deterministic projections smooth sequence-of-returns volatility and market drawdowns into a steady average rate of return. Real portfolio trajectories vary year to year—particularly in the five years immediately before and after retirement.',
+    exampleCalculation: {
+      scenarioTitle: 'Worked Example: Age 34 Saver Targeting Age 65 with $4,500 Monthly Expenses',
+      grossInput: '$50,000 invested today + $1,200/mo contribution stepping up 3%/yr at 6.5% return / 2.5% inflation',
+      location: '31-year accumulation + 25-year drawdown horizon in USD',
+      taxBreakdown:
+        'Real annual return equals ((1.065 / 1.025) - 1) = 3.90%. At age 65, future nominal expenses equal $9,675/mo ($4,500 in today’s purchasing power); minus $1,200/mo indexed pension yields a net portfolio requirement of $3,300/mo real.',
+      rentAndLiving:
+        'Existing $50,000 compounds to ~$352,200 nominal while monthly step-up contributions grow to ~$1,991,900 nominal, totaling ~$2.34M nominal (~$1.09M in today’s dollars).',
+      finalTakeaway:
+        'At a 4.0% withdrawal rate, required corpus equals ~$990,000 in today’s purchasing power—producing a projected real surplus of ~$100,000 (110% funded) that sustains through life expectancy age 90.',
+    },
+    howToInterpret:
+      'Focus primarily on Real (Today’s Purchasing Power) outputs and test Conservative return assumptions alongside +1% inflation sensitivity. Small changes in retirement age (+2 years) or contribution step-ups frequently move outcomes faster than chasing speculative market returns.',
+    targetAudience: [
+      'Long-term savers validating whether current monthly savings cover inflation-adjusted retirement expenses',
+      'Households integrating state pensions or defined-benefit annuities alongside personal investment accounts',
+      'Financial independence planners stress-testing withdrawal rates and early vs delayed retirement ages',
+    ],
+    assumptions: [
+      'Effective monthly compounding rate derived as (1 + annualReturn)^(1/12) - 1 across each 12-month block',
+      'Contributions step up once every 12 months at the specified annual escalation rate',
+      'State pension and other guaranteed retirement income reduce net portfolio withdrawal requirements directly without double-counting',
+    ],
+    limitations: [
+      'Deterministic fixed annual return does not run Monte Carlo random sequence-of-returns stress simulations',
+      'Taxation of Roth vs Traditional/pre-tax vs taxable brokerage withdrawals depends on jurisdiction rules outside the base formula',
+    ],
+    dataFreshness: 'Real-Time Deterministic Mathematical Engine (Fisher Inflation & Compounding Model)',
+    primarySources: [
+      { name: 'Social Security Administration (Benefits & COLA)', url: 'https://www.ssa.gov/oact/cola/cbb.html', jurisdiction: 'United States' },
+      { name: 'Internal Revenue Service (Retirement Plans)', url: 'https://www.irs.gov', jurisdiction: 'United States' },
+    ],
+    relatedGuides: [
+      { title: 'Retire Abroad Feasibility Calculator', url: '/retire-abroad' },
+      { title: 'Personal Budget Tracker', url: '/budget-tracker' },
+      { title: 'Salary Worth Calculator', url: '/salary-worth' },
+    ],
+    relatedCities: [
+      { name: 'New York City', url: '/cities/nyc' },
+      { name: 'Miami', url: '/cities/miami' },
+      { name: 'Zurich', url: '/cities/zurich' },
+      { name: 'Madrid', url: '/cities/madrid' },
+    ],
+  },
+  'retire-abroad': {
+    toolSlug: 'retire-abroad',
+    toolName: 'Retire Abroad Feasibility & Cost Comparison',
+    whatItTellsYou:
+      'Retiring internationally changes housing overhead, healthcare structure, currency exposure, and tax rules all at once. The LivWorthy Retire Abroad Calculator places verified monthly cost benchmarks for your origin and destination city side by side, applies live or manual exchange rates transparently, projects portfolio runway and required nest egg abroad, and links verified primary-source tax, pension, visa, and healthcare portals without guessing missing rules.',
+    howItWorks:
+      'For any of LivWorthy’s 40 benchmarked cities, household-adjusted costs (housing, groceries/dining, utilities, transport, healthcare, lifestyle) are drawn directly from statistical registries and tagged Dataset Benchmark. Where a city benchmark is not yet published in our registry, we refuse to substitute another city and clearly mark it Unavailable while letting you supply custom category overrides labeled User Override. All costs convert between origin currency, destination currency, and USD via live/cached FX rates or an explicit manual custom rate before running year-by-year portfolio drawdown math.',
+    inputsAffectingResult: [
+      'Origin city baseline vs destination retirement city across 65 global hubs in 39 countries',
+      'Retiree household size, apartment size, neighborhood tier (budget, typical, premium), transport mode, and lifestyle level',
+      'Gross monthly pension income, user-estimated abroad tax rate, investable corpus, safe withdrawal rate, relocation setup costs, and contingency buffer',
+      'Live FX snapshot toggle or manual custom FX rate plus per-category destination overrides for rent, health insurance, or visa renewals',
+    ],
+    taxTreatment:
+      'Cross-border taxation of foreign pensions, capital gains, wealth taxes, and double-taxation treaties depends strictly on domicile, bilateral treaty clauses, and residence status. Because LivWorthy does not fabricate legal advice, we apply your editable estimated tax rate for scenario modeling and link directly to verified tax agencies such as IRS, HMRC, Agencia Tributaria (Spain), Portal das Finanças (Portugal), FTA (UAE), IRAS (Singapore), and ESTV (Switzerland).',
+    colAdjustments:
+      'Every line item displays its origin city baseline, destination cost in both local and chosen display currency, monthly delta, percentage difference, data origin badge (Dataset Benchmark vs User Override vs Unavailable), and statistical agency citation plus observation period.',
+    whatItDoesNotMean:
+      'Favorable day-to-day living cost differentials do not guarantee long-stay visa eligibility or automatic public healthcare access. Always confirm minimum passive-income thresholds, private insurance requirements, and consular fees directly on the linked government portals.',
+    exampleCalculation: {
+      scenarioTitle: 'Worked Example: Retiring Couple Moving from New York City to Madrid',
+      grossInput: '$4,800/mo pension (12% assumed tax) + $850,000 portfolio (4% SWR) less $12,000 setup costs',
+      location: 'New York City (USD) → Madrid, Spain (EUR) under typical 2-bedroom retiree profile',
+      taxBreakdown:
+        'Net spendable monthly pension is $4,224/mo after assumed withholding plus $2,793/mo sustainable portfolio draw at 4% SWR on $838,000 post-relocation corpus ($7,017/mo total budget). Verify actual US–Spain treaty treatment with IRS and AEAT.',
+      rentAndLiving:
+        'Using verified INE / HUD benchmarks plus a 10% retiree contingency buffer, Madrid recurring monthly costs total roughly 45%–55% less than NYC baseline rent and healthcare, producing a substantial monthly surplus.',
+      finalTakeaway:
+        'The drawdown simulation indicates Strong Financial Surplus with 60+ years self-sustaining runway, while allowing instant scenario comparisons with Lisbon, Zurich, London, or Dubai saved privately inside your browser.',
+    },
+    howToInterpret:
+      'Compare both the percentage living-cost reduction and the absolute monthly surplus after applying at least a 10%–15% currency/contingency cushion. Save multiple cities locally to compare exchange-rate sensitivity before finalizing relocation research.',
+    targetAudience: [
+      'Pre-retirees and retirees weighing domestic downsizing vs international relocation',
+      'Pensioners and remote-asset holders testing FX sensitivity between USD/GBP/EUR and destination currencies',
+      'Researchers verifying primary-source government tax, residency, and health portals across destinations',
+    ],
+    assumptions: [
+      'Unbenchmarked cities (such as Lisbon, Bangkok, or Mexico City) never silently substitute NYC costs; missing categories stay clearly marked until overridden by the user',
+      'Mandatory expat/visa health insurance and visa renewal costs can be added directly via dedicated category rows',
+      'Saved comparisons and scenario inputs reside exclusively in browser localStorage',
+    ],
+    limitations: [
+      'Exchange rate movements over multi-decade retirements can shift local-currency purchasing power relative to today’s FX rate',
+      'Official residency quotas and statutory visa fees change periodically; confirm via linked consulate and immigration portals',
+    ],
+    dataFreshness: 'Verified 2024–2026 Municipal Benchmarks, Live FX Snapshot, & December 2026 Government Portal Audit',
+    primarySources: [
+      { name: 'Agencia Tributaria (AEAT Spain)', url: 'https://sede.agenciatributaria.gob.es/', jurisdiction: 'Spain' },
+      { name: 'Ministerio de Asuntos Exteriores', url: 'https://www.exteriores.gob.es/en/ServiciosAlCiudadano/Paginas/Servicios-consulares.aspx', jurisdiction: 'Spain' },
+      { name: 'GOV.UK Tax & Foreign Income', url: 'https://www.gov.uk/tax-foreign-income', jurisdiction: 'United Kingdom' },
+      { name: 'UAE Federal Tax Authority', url: 'https://tax.gov.ae/en/', jurisdiction: 'United Arab Emirates' },
+    ],
+    relatedGuides: [
+      { title: 'Retirement Planner & Corpus Tracker', url: '/retirement-tracker' },
+      { title: 'Compare Cities Tool', url: '/compare' },
+      { title: 'Personal Budget Tracker', url: '/budget-tracker' },
+    ],
+    relatedCities: [
+      { name: 'Madrid', url: '/cities/madrid' },
+      { name: 'Barcelona', url: '/cities/barcelona' },
+      { name: 'Zurich', url: '/cities/zurich' },
+      { name: 'Dubai', url: '/cities/dubai' },
+    ],
+  },
 };
 
 /**

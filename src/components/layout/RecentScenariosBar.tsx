@@ -38,28 +38,29 @@ export const RecentScenariosBar: React.FC<RecentScenariosBarProps> = ({ onSelect
   return (
     <aside
       aria-label="Recently viewed calculators"
-      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-1"
+      className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-1"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 bg-white border border-[#DCE3E0] rounded-xl px-3.5 py-2 shadow-2xs">
-        <div className="flex items-center gap-2 overflow-x-auto py-0.5 no-scrollbar">
+      <div className="flex items-center justify-between gap-2 bg-white border border-[#DCE3E0] rounded-xl px-3.5 py-2 shadow-2xs">
+        <div className="flex items-center gap-2 overflow-x-auto py-0.5 no-scrollbar min-w-0 flex-1">
           <span className="flex items-center gap-1 text-xs font-semibold text-[#60706D] shrink-0">
             <History className="w-3.5 h-3.5 text-[#167D75]" aria-hidden="true" />
             <span>Recently viewed:</span>
           </span>
-          <div className="flex items-center gap-1.5 shrink-0" role="list" aria-label="Recently opened tools">
+          <ul className="flex items-center gap-1.5 shrink-0 list-none m-0 p-0" aria-label="Recently opened tools">
             {scenarios.map((sc) => (
-              <a
-                key={sc.id}
-                href={sc.url}
-                onClick={(e) => handleClick(e, sc.url)}
-                aria-label={sc.title}
-                className="text-xs font-medium text-[#102A2E] bg-[#F7F8F5] hover:bg-teal-50 hover:text-[#167D75] border border-[#DCE3E0] hover:border-teal-300 px-2.5 py-1 rounded-lg transition-colors inline-flex items-center gap-1 shrink-0 focus:outline-none focus:ring-2 focus:ring-[#167D75]"
-              >
-                <span>{sc.title}</span>
-                <ArrowRight className="w-2.5 h-2.5 text-[#60706D]" aria-hidden="true" />
-              </a>
+              <li key={sc.id} className="shrink-0">
+                <a
+                  href={sc.url}
+                  onClick={(e) => handleClick(e, sc.url)}
+                  aria-label={sc.title}
+                  className="text-xs font-medium text-[#102A2E] bg-[#F7F8F5] hover:bg-teal-50 hover:text-[#167D75] border border-[#DCE3E0] hover:border-teal-300 px-2.5 py-1 rounded-lg transition-colors inline-flex items-center gap-1 shrink-0 focus:outline-none focus:ring-2 focus:ring-[#167D75]"
+                >
+                  <span>{sc.title}</span>
+                  <ArrowRight className="w-2.5 h-2.5 text-[#60706D]" aria-hidden="true" />
+                </a>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
 
         <button

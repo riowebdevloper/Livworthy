@@ -45,6 +45,9 @@ export const koDictionary: I18nDictionary = {
     tabCostOfLiving: '실제 생활비 분석',
     tabCompare: '도시 간 비교',
     tabJobOffers: '취업 오퍼 비교',
+    tabBudgetTracker: '예산 트래커',
+    tabRetirementTracker: '은퇴 자금 계획',
+    tabRetireAbroad: '해외 은퇴 계산기',
     tabGuides: '도시별 급여 인텔리전스 →',
   },
   calculator: {

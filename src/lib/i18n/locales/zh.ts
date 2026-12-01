@@ -45,6 +45,9 @@ export const zhDictionary: I18nDictionary = {
     tabCostOfLiving: '生活成本分析',
     tabCompare: '对比两座城市',
     tabJobOffers: '对比职位Offer',
+    tabBudgetTracker: '个人预算追踪',
+    tabRetirementTracker: '退休资金规划',
+    tabRetireAbroad: '海外退休计算',
     tabGuides: '城市薪资指南',
   },
   calculator: {

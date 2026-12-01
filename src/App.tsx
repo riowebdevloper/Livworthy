@@ -23,6 +23,15 @@ const CompareView = React.lazy(() =>
 const JobOfferCompareView = React.lazy(() =>
   import('./components/calculator/JobOfferCompareView').then((m) => ({ default: m.JobOfferCompareView }))
 );
+const BudgetTrackerView = React.lazy(() =>
+  import('./components/calculator/BudgetTrackerView').then((m) => ({ default: m.BudgetTrackerView }))
+);
+const RetirementTrackerView = React.lazy(() =>
+  import('./components/calculator/RetirementTrackerView').then((m) => ({ default: m.RetirementTrackerView }))
+);
+const RetireAbroadView = React.lazy(() =>
+  import('./components/calculator/RetireAbroadView').then((m) => ({ default: m.RetireAbroadView }))
+);
 
 // Defer non-critical modals, drawers, and guide articles to reduce initial JS payload
 const CustomizationDrawer = React.lazy(() =>
@@ -68,6 +77,9 @@ const TAB_TITLES: Record<ActiveTab, string> = {
   'cost-of-living': 'Cost of Living Calculator — LivWorthy',
   'compare': 'Cost of Living & Salary Comparison — LivWorthy',
   'job-offers': 'Job Offer Comparison & Net Income — LivWorthy',
+  'budget-tracker': 'Personal Budget Tracker — LivWorthy',
+  'retirement-tracker': 'Retirement Planner & Corpus Tracker — LivWorthy',
+  'retire-abroad': 'Retire Abroad Feasibility Calculator — LivWorthy',
   'nyc-100k-guide': 'Salary & Living Cost Guide — LivWorthy',
 };
 
@@ -89,6 +101,9 @@ function AppContent() {
       if (pathname.includes('/cost-of-living')) return 'cost-of-living';
       if (pathname.includes('/compare')) return 'compare';
       if (pathname.includes('/job-offers')) return 'job-offers';
+      if (pathname.includes('/budget-tracker')) return 'budget-tracker';
+      if (pathname.includes('/retirement-tracker')) return 'retirement-tracker';
+      if (pathname.includes('/retire-abroad')) return 'retire-abroad';
       if (pathname.includes('/salary-worth')) return 'salary-worth';
       if (pathname.includes('/guides/')) return 'nyc-100k-guide';
 
@@ -103,6 +118,9 @@ function AppContent() {
           'cost-of-living',
           'compare',
           'job-offers',
+          'budget-tracker',
+          'retirement-tracker',
+          'retire-abroad',
           'nyc-100k-guide',
         ].includes(tabParam)
       ) {
@@ -207,6 +225,12 @@ function AppContent() {
         setActiveTab('compare');
       } else if (pathname.includes('/job-offers')) {
         setActiveTab('job-offers');
+      } else if (pathname.includes('/budget-tracker')) {
+        setActiveTab('budget-tracker');
+      } else if (pathname.includes('/retirement-tracker')) {
+        setActiveTab('retirement-tracker');
+      } else if (pathname.includes('/retire-abroad')) {
+        setActiveTab('retire-abroad');
       } else if (pathname.includes('/salary-worth')) {
         setActiveTab('salary-worth');
       } else if (
@@ -218,6 +242,9 @@ function AppContent() {
           'cost-of-living',
           'compare',
           'job-offers',
+          'budget-tracker',
+          'retirement-tracker',
+          'retire-abroad',
           'nyc-100k-guide',
         ].includes(tabParam)
       ) {
@@ -300,6 +327,28 @@ function AppContent() {
     replaceStateTimerRef.current = setTimeout(() => {
       try {
         if (typeof window === 'undefined') return;
+        const cleanTabs = [
+          'salary-worth',
+          'salary-needed',
+          'salary-after-tax',
+          'cost-of-living',
+          'compare',
+          'job-offers',
+          'budget-tracker',
+          'retirement-tracker',
+          'retire-abroad',
+        ];
+        if (
+          activeTab === 'budget-tracker' ||
+          activeTab === 'retirement-tracker' ||
+          activeTab === 'retire-abroad'
+        ) {
+          if (window.location.search) {
+            window.history.replaceState(null, '', window.location.pathname);
+          }
+          return;
+        }
+
         const params = new URLSearchParams(window.location.search);
         params.set('city', scenario.location.id);
         params.set('salary', toMajor(scenario.compensation.baseSalary).toString());
@@ -309,7 +358,6 @@ function AppContent() {
         if (actualRentMajor !== undefined && isFinite(actualRentMajor)) {
           params.set('rent', actualRentMajor.toString());
         }
-        const cleanTabs = ['salary-worth', 'salary-needed', 'salary-after-tax', 'cost-of-living', 'compare', 'job-offers'];
         const isCleanRoute = cleanTabs.some((t) => window.location.pathname.endsWith(`/${t}`));
         if (!isCleanRoute) {
           params.set('tab', activeTab);
@@ -349,10 +397,15 @@ function AppContent() {
         targetPath = locale === 'en' ? `/${tab}` : `/${locale}/${tab}`;
       }
 
-      const params = new URLSearchParams(window.location.search);
-      params.delete('tab');
-      const q = params.toString();
-      const newUrl = q ? `${targetPath}?${q}` : targetPath;
+      const isPersonalLocalTool =
+        tab === 'budget-tracker' || tab === 'retirement-tracker' || tab === 'retire-abroad';
+      let newUrl = targetPath;
+      if (!isPersonalLocalTool) {
+        const params = new URLSearchParams(window.location.search);
+        params.delete('tab');
+        const q = params.toString();
+        newUrl = q ? `${targetPath}?${q}` : targetPath;
+      }
       window.history.pushState(null, '', newUrl);
 
       saveRecentScenario({
@@ -666,7 +719,17 @@ function AppContent() {
       handleSelectTab('salary-worth');
       return;
     }
-    const VALID_TABS: ActiveTab[] = ['salary-worth', 'salary-needed', 'salary-after-tax', 'cost-of-living', 'compare', 'job-offers'];
+    const VALID_TABS: ActiveTab[] = [
+      'salary-worth',
+      'salary-needed',
+      'salary-after-tax',
+      'cost-of-living',
+      'compare',
+      'job-offers',
+      'budget-tracker',
+      'retirement-tracker',
+      'retire-abroad',
+    ];
     const tabMatch = VALID_TABS.find((t) => t === rawPath);
     if (tabMatch) {
       handleSelectTab(tabMatch);
@@ -763,6 +826,24 @@ function AppContent() {
               onOpenEvidence={() => setIsEvidenceOpen(true)}
               onComparisonResult={handleComparisonResult}
             />
+          </React.Suspense>
+        )}
+
+        {activeTab === 'budget-tracker' && (
+          <React.Suspense fallback={<div className="min-h-[400px] flex items-center justify-center"><div className="w-6 h-6 border-2 border-teal-700 border-t-transparent rounded-full animate-spin"></div></div>}>
+            <BudgetTrackerView />
+          </React.Suspense>
+        )}
+
+        {activeTab === 'retirement-tracker' && (
+          <React.Suspense fallback={<div className="min-h-[400px] flex items-center justify-center"><div className="w-6 h-6 border-2 border-teal-700 border-t-transparent rounded-full animate-spin"></div></div>}>
+            <RetirementTrackerView />
+          </React.Suspense>
+        )}
+
+        {activeTab === 'retire-abroad' && (
+          <React.Suspense fallback={<div className="min-h-[400px] flex items-center justify-center"><div className="w-6 h-6 border-2 border-teal-700 border-t-transparent rounded-full animate-spin"></div></div>}>
+            <RetireAbroadView />
           </React.Suspense>
         )}
 

@@ -45,6 +45,9 @@ export const enDictionary: I18nDictionary = {
     tabCostOfLiving: 'Cost of Living',
     tabCompare: 'Compare Cities',
     tabJobOffers: 'Compare Job Offers',
+    tabBudgetTracker: 'Budget Tracker',
+    tabRetirementTracker: 'Retirement Tracker',
+    tabRetireAbroad: 'Retire Abroad',
     tabGuides: 'City Salary Intelligence Guides →',
   },
   calculator: {

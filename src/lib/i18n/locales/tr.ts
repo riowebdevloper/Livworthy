@@ -45,6 +45,9 @@ export const trDictionary: I18nDictionary = {
     tabCostOfLiving: 'Yaşam Maliyeti',
     tabCompare: 'Şehir Karşılaştır',
     tabJobOffers: 'Teklif Karşılaştır',
+    tabBudgetTracker: 'Bütçe Takipçisi',
+    tabRetirementTracker: 'Emeklilik Planlayıcısı',
+    tabRetireAbroad: 'Yurt Dışında Emeklilik',
     tabGuides: 'Şehir Maaş Rehberleri →',
   },
   calculator: {

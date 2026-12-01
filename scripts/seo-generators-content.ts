@@ -1,6 +1,6 @@
 import { COUNTRIES, CITIES } from '../src/data/locations';
 import { RELOCATION_CORRIDORS } from '../src/data/relocation-corridors';
-import { TRANSLATIONS, SUPPORTED_LOCALES, SupportedLocale, Tier1Locale } from '../src/lib/i18n';
+import { TRANSLATIONS, SUPPORTED_LOCALES, SupportedLocale, Tier1Locale, getDictionary } from '../src/lib/i18n';
 import { LATEST_STATUTORY_TAX_YEAR, TaxRegistry } from '../src/engines/tax/tax-registry';
 import { PLATFORM_IDENTITY } from '../src/data/transparency';
 import { ALL_EMPIRICAL_REPORTS } from '../src/data/reports-data';
@@ -806,6 +806,7 @@ export function createLocalizedPages(baseUrl: string, homeStructuredData: any): 
 
   for (const loc of locales) {
     const t = TRANSLATIONS[loc];
+    const dict = getDictionary(loc);
     const cfg = SUPPORTED_LOCALES[loc];
     const meta = LOCALE_SEO_METADATA[loc];
     const isRtl = cfg.dir === 'rtl';
@@ -872,6 +873,15 @@ export function createLocalizedPages(baseUrl: string, homeStructuredData: any): 
               </a>
               <a href="/${loc}/job-offers" id="tab-job-offers" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md whitespace-nowrap bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]">
                 <span>${escapeHtml(t.tabJobOffers)}</span>
+              </a>
+              <a href="/${loc}/budget-tracker" id="tab-budget-tracker" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md whitespace-nowrap bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]">
+                <span>${escapeHtml(dict.nav.tabBudgetTracker)}</span>
+              </a>
+              <a href="/${loc}/retirement-tracker" id="tab-retirement-tracker" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md whitespace-nowrap bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]">
+                <span>${escapeHtml(dict.nav.tabRetirementTracker)}</span>
+              </a>
+              <a href="/${loc}/retire-abroad" id="tab-retire-abroad" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md whitespace-nowrap bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]">
+                <span>${escapeHtml(dict.nav.tabRetireAbroad)}</span>
               </a>
             </nav>
           </div>

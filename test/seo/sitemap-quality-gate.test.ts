@@ -90,7 +90,7 @@ for (const url of sitemapUrls) {
   let pageType = 'general';
   if (relPath.includes('cities/')) pageType = 'city-intelligence';
   else if (relPath.includes('countries/')) pageType = 'country-intelligence';
-  else if (relPath.includes('salary-worth') || relPath.includes('salary-needed') || relPath.includes('salary-after-tax') || relPath.includes('cost-of-living') || relPath.includes('compare') || relPath.includes('job-offers')) pageType = 'calculator-tool';
+  else if (relPath.includes('salary-worth') || relPath.includes('salary-needed') || relPath.includes('salary-after-tax') || relPath.includes('cost-of-living') || relPath.includes('compare') || relPath.includes('job-offers') || relPath.includes('budget-tracker') || relPath.includes('retirement-tracker') || relPath.includes('retire-abroad')) pageType = 'calculator-tool';
   else if (relPath.includes('guides/')) pageType = 'salary-guide';
   else if (relPath.includes('relocation/')) pageType = 'relocation-corridor';
   else if (relPath.includes('reports/')) pageType = 'empirical-report';

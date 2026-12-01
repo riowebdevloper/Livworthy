@@ -153,6 +153,9 @@ export interface I18nNavTranslations {
   tabCostOfLiving: string;
   tabCompare: string;
   tabJobOffers: string;
+  tabBudgetTracker: string;
+  tabRetirementTracker: string;
+  tabRetireAbroad: string;
   tabGuides: string;
 }
 

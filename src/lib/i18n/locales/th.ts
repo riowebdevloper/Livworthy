@@ -45,6 +45,9 @@ export const thDictionary: I18nDictionary = {
     tabCostOfLiving: 'ค่าครองชีพ',
     tabCompare: 'เปรียบเทียบเมือง',
     tabJobOffers: 'เปรียบเทียบงาน',
+    tabBudgetTracker: 'ติดตามงบประมาณ',
+    tabRetirementTracker: 'วางแผนเกษียณ',
+    tabRetireAbroad: 'เกษียณในต่างประเทศ',
     tabGuides: 'คู่มือเงินเดือนเมือง →',
   },
   calculator: {

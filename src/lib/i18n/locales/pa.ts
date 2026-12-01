@@ -45,6 +45,9 @@ export const paDictionary: I18nDictionary = {
     tabCostOfLiving: 'ਰਹਿਣ ਦਾ ਖਰਚਾ',
     tabCompare: 'ਸ਼ਹਿਰਾਂ ਦੀ ਤੁਲਨਾ',
     tabJobOffers: 'ਪੇਸ਼ਕਸ਼ਾਂ ਦੀ ਤੁਲਨਾ',
+    tabBudgetTracker: 'ਬਜਟ ਟਰੈਕਰ',
+    tabRetirementTracker: 'ਰਿਟਾਇਰਮੈਂਟ ਪਲਾਨਰ',
+    tabRetireAbroad: 'ਵਿਦੇਸ਼ ਵਿੱਚ ਰਿਟਾਇਰਮੈਂਟ',
     tabGuides: 'ਸ਼ਹਿਰ ਤਨਖਾਹ ਗਾਈਡਾਂ →',
   },
   calculator: {

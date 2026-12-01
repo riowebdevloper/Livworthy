@@ -45,6 +45,9 @@ export const jaDictionary: I18nDictionary = {
     tabCostOfLiving: '生活費の内訳',
     tabCompare: '都市間の比較',
     tabJobOffers: '求人オファー比較',
+    tabBudgetTracker: '予算トラッカー',
+    tabRetirementTracker: '老後資金計画',
+    tabRetireAbroad: '海外リタイアメント',
     tabGuides: '都市別給与ガイド',
   },
   calculator: {

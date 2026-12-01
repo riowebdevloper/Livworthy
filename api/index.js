@@ -8993,6 +8993,9 @@ var enDictionary = {
     tabCostOfLiving: "Cost of Living",
     tabCompare: "Compare Cities",
     tabJobOffers: "Compare Job Offers",
+    tabBudgetTracker: "Budget Tracker",
+    tabRetirementTracker: "Retirement Tracker",
+    tabRetireAbroad: "Retire Abroad",
     tabGuides: "City Salary Intelligence Guides \u2192"
   },
   calculator: {
@@ -9255,6 +9258,9 @@ var esDictionary = {
     tabCostOfLiving: "Costo de Vida",
     tabCompare: "Comparar Ciudades",
     tabJobOffers: "Comparar Ofertas Laborales",
+    tabBudgetTracker: "Presupuesto",
+    tabRetirementTracker: "Jubilaci\xF3n",
+    tabRetireAbroad: "Jubilarse en el Extranjero",
     tabGuides: "Gu\xEDas de Salario por Ciudad"
   },
   calculator: {
@@ -9517,6 +9523,9 @@ var frDictionary = {
     tabCostOfLiving: "Co\xFBt de la Vie",
     tabCompare: "Comparer les Villes",
     tabJobOffers: "Comparer les Offres d\u2019Emploi",
+    tabBudgetTracker: "Suivi de Budget",
+    tabRetirementTracker: "Plan Retraite",
+    tabRetireAbroad: "Retraite \xE0 l\u2019\xC9tranger",
     tabGuides: "Guides des Salaires par Ville"
   },
   calculator: {
@@ -9779,6 +9788,9 @@ var arDictionary = {
     tabCostOfLiving: "\u062A\u0643\u0627\u0644\u064A\u0641 \u0627\u0644\u0645\u0639\u064A\u0634\u0629",
     tabCompare: "\u0645\u0642\u0627\u0631\u0646\u0629 \u0627\u0644\u0645\u062F\u0646",
     tabJobOffers: "\u0645\u0642\u0627\u0631\u0646\u0629 \u0639\u0631\u0648\u0636 \u0627\u0644\u0639\u0645\u0644",
+    tabBudgetTracker: "\u0645\u062A\u062A\u0628\u0639 \u0627\u0644\u0645\u064A\u0632\u0627\u0646\u064A\u0629",
+    tabRetirementTracker: "\u0645\u062E\u0637\u0637 \u0627\u0644\u062A\u0642\u0627\u0639\u062F",
+    tabRetireAbroad: "\u0627\u0644\u062A\u0642\u0627\u0639\u062F \u0641\u064A \u0627\u0644\u062E\u0627\u0631\u062C",
     tabGuides: "\u0623\u062F\u0644\u0629 \u0627\u0644\u0631\u0648\u0627\u062A\u0628 \u0628\u0627\u0644\u0645\u062F\u0646"
   },
   calculator: {
@@ -10041,6 +10053,9 @@ var deDictionary = {
     tabCostOfLiving: "Lebenshaltungskosten",
     tabCompare: "St\xE4dte vergleichen",
     tabJobOffers: "Jobangebote vergleichen",
+    tabBudgetTracker: "Budget-Tracker",
+    tabRetirementTracker: "Rentenplaner",
+    tabRetireAbroad: "Ruhestand im Ausland",
     tabGuides: "Gehaltsf\xFChrer nach St\xE4dten"
   },
   calculator: {
@@ -10303,6 +10318,9 @@ var ptDictionary = {
     tabCostOfLiving: "Custo de Vida",
     tabCompare: "Comparar Cidades",
     tabJobOffers: "Comparar Propostas de Emprego",
+    tabBudgetTracker: "Or\xE7amento",
+    tabRetirementTracker: "Aposentadoria",
+    tabRetireAbroad: "Aposentar no Exterior",
     tabGuides: "Guias Salariais por Cidade"
   },
   calculator: {
@@ -10565,6 +10583,9 @@ var hiDictionary = {
     tabCostOfLiving: "\u091C\u0940\u0935\u0928 \u092F\u093E\u092A\u0928 \u0915\u0940 \u0932\u093E\u0917\u0924",
     tabCompare: "\u0936\u0939\u0930\u094B\u0902 \u0915\u0940 \u0924\u0941\u0932\u0928\u093E \u0915\u0930\u0947\u0902",
     tabJobOffers: "\u091C\u0949\u092C \u0911\u092B\u0930 \u0915\u0940 \u0924\u0941\u0932\u0928\u093E \u0915\u0930\u0947\u0902",
+    tabBudgetTracker: "\u092C\u091C\u091F \u091F\u094D\u0930\u0948\u0915\u0930",
+    tabRetirementTracker: "\u0930\u093F\u091F\u093E\u092F\u0930\u092E\u0947\u0902\u091F \u092A\u094D\u0932\u093E\u0928\u0930",
+    tabRetireAbroad: "\u0935\u093F\u0926\u0947\u0936 \u092E\u0947\u0902 \u0930\u093F\u091F\u093E\u092F\u0930\u092E\u0947\u0902\u091F",
     tabGuides: "\u0936\u0939\u0930 \u0935\u0947\u0924\u0928 \u0917\u093E\u0907\u0921"
   },
   calculator: {
@@ -10827,6 +10848,9 @@ var urDictionary = {
     tabCostOfLiving: "\u0627\u062E\u0631\u0627\u062C\u0627\u062A\u0650 \u0632\u0646\u062F\u06AF\u06CC",
     tabCompare: "\u0634\u06C1\u0631\u0648\u06BA \u06A9\u0627 \u0645\u0648\u0627\u0632\u0646\u06C1",
     tabJobOffers: "\u0645\u0644\u0627\u0632\u0645\u062A \u06A9\u06CC \u067E\u06CC\u0634\u06A9\u0634\u0648\u06BA \u06A9\u0627 \u0645\u0648\u0627\u0632\u0646\u06C1",
+    tabBudgetTracker: "\u0628\u062C\u0679 \u0679\u0631\u06CC\u06A9\u0631",
+    tabRetirementTracker: "\u0631\u06CC\u0679\u0627\u0626\u0631\u0645\u0646\u0679 \u067E\u0644\u0627\u0646\u0631",
+    tabRetireAbroad: "\u0628\u06CC\u0631\u0648\u0646\u0650 \u0645\u0644\u06A9 \u0631\u06CC\u0679\u0627\u0626\u0631\u0645\u0646\u0679",
     tabGuides: "\u0634\u06C1\u0631\u0648\u06BA \u06A9\u06CC \u062A\u0646\u062E\u0648\u0627\u06C1 \u06AF\u0627\u0626\u06CC\u0688\u0632"
   },
   calculator: {
@@ -11089,6 +11113,9 @@ var zhDictionary = {
     tabCostOfLiving: "\u751F\u6D3B\u6210\u672C\u5206\u6790",
     tabCompare: "\u5BF9\u6BD4\u4E24\u5EA7\u57CE\u5E02",
     tabJobOffers: "\u5BF9\u6BD4\u804C\u4F4DOffer",
+    tabBudgetTracker: "\u4E2A\u4EBA\u9884\u7B97\u8FFD\u8E2A",
+    tabRetirementTracker: "\u9000\u4F11\u8D44\u91D1\u89C4\u5212",
+    tabRetireAbroad: "\u6D77\u5916\u9000\u4F11\u8BA1\u7B97",
     tabGuides: "\u57CE\u5E02\u85AA\u8D44\u6307\u5357"
   },
   calculator: {
@@ -11351,6 +11378,9 @@ var jaDictionary = {
     tabCostOfLiving: "\u751F\u6D3B\u8CBB\u306E\u5185\u8A33",
     tabCompare: "\u90FD\u5E02\u9593\u306E\u6BD4\u8F03",
     tabJobOffers: "\u6C42\u4EBA\u30AA\u30D5\u30A1\u30FC\u6BD4\u8F03",
+    tabBudgetTracker: "\u4E88\u7B97\u30C8\u30E9\u30C3\u30AB\u30FC",
+    tabRetirementTracker: "\u8001\u5F8C\u8CC7\u91D1\u8A08\u753B",
+    tabRetireAbroad: "\u6D77\u5916\u30EA\u30BF\u30A4\u30A2\u30E1\u30F3\u30C8",
     tabGuides: "\u90FD\u5E02\u5225\u7D66\u4E0E\u30AC\u30A4\u30C9"
   },
   calculator: {
@@ -11613,6 +11643,9 @@ var itDictionary = {
     tabCostOfLiving: "Costo della Vita",
     tabCompare: "Confronta Citt\xE0",
     tabJobOffers: "Confronta Offerte di Lavoro",
+    tabBudgetTracker: "Gestione Budget",
+    tabRetirementTracker: "Piano Pensione",
+    tabRetireAbroad: "Pensione all\u2019Estero",
     tabGuides: "Guide Retributive Urbane \u2192"
   },
   calculator: {
@@ -11875,6 +11908,9 @@ var nlDictionary = {
     tabCostOfLiving: "Kosten van Levensonderhoud",
     tabCompare: "Steden Vergelijken",
     tabJobOffers: "Banenaanbiedingen Vergelijken",
+    tabBudgetTracker: "Budgettracker",
+    tabRetirementTracker: "Pensioenplanner",
+    tabRetireAbroad: "Pensioen in Buitenland",
     tabGuides: "Stedelijke Salarisgidsen \u2192"
   },
   calculator: {
@@ -12137,6 +12173,9 @@ var koDictionary = {
     tabCostOfLiving: "\uC2E4\uC81C \uC0DD\uD65C\uBE44 \uBD84\uC11D",
     tabCompare: "\uB3C4\uC2DC \uAC04 \uBE44\uAD50",
     tabJobOffers: "\uCDE8\uC5C5 \uC624\uD37C \uBE44\uAD50",
+    tabBudgetTracker: "\uC608\uC0B0 \uD2B8\uB798\uCEE4",
+    tabRetirementTracker: "\uC740\uD1F4 \uC790\uAE08 \uACC4\uD68D",
+    tabRetireAbroad: "\uD574\uC678 \uC740\uD1F4 \uACC4\uC0B0\uAE30",
     tabGuides: "\uB3C4\uC2DC\uBCC4 \uAE09\uC5EC \uC778\uD154\uB9AC\uC804\uC2A4 \u2192"
   },
   calculator: {
@@ -12399,6 +12438,9 @@ var ruDictionary = {
     tabCostOfLiving: "\u0421\u0442\u043E\u0438\u043C\u043E\u0441\u0442\u044C \u0436\u0438\u0437\u043D\u0438",
     tabCompare: "\u0421\u0440\u0430\u0432\u043D\u0438\u0442\u044C \u0433\u043E\u0440\u043E\u0434\u0430",
     tabJobOffers: "\u0421\u0440\u0430\u0432\u043D\u0438\u0442\u044C \u043E\u0444\u0444\u0435\u0440\u044B",
+    tabBudgetTracker: "\u0423\u0447\u0451\u0442 \u0431\u044E\u0434\u0436\u0435\u0442\u0430",
+    tabRetirementTracker: "\u041F\u0435\u043D\u0441\u0438\u043E\u043D\u043D\u044B\u0439 \u043F\u043B\u0430\u043D",
+    tabRetireAbroad: "\u041F\u0435\u043D\u0441\u0438\u044F \u0437\u0430 \u0440\u0443\u0431\u0435\u0436\u043E\u043C",
     tabGuides: "\u0413\u043E\u0440\u043E\u0434\u0441\u043A\u0438\u0435 \u0437\u0430\u0440\u043F\u043B\u0430\u0442\u043D\u044B\u0435 \u0433\u0430\u0439\u0434\u044B \u2192"
   },
   calculator: {
@@ -12661,6 +12703,9 @@ var trDictionary = {
     tabCostOfLiving: "Ya\u015Fam Maliyeti",
     tabCompare: "\u015Eehir Kar\u015F\u0131la\u015Ft\u0131r",
     tabJobOffers: "Teklif Kar\u015F\u0131la\u015Ft\u0131r",
+    tabBudgetTracker: "B\xFCt\xE7e Takip\xE7isi",
+    tabRetirementTracker: "Emeklilik Planlay\u0131c\u0131s\u0131",
+    tabRetireAbroad: "Yurt D\u0131\u015F\u0131nda Emeklilik",
     tabGuides: "\u015Eehir Maa\u015F Rehberleri \u2192"
   },
   calculator: {
@@ -12923,6 +12968,9 @@ var plDictionary = {
     tabCostOfLiving: "Koszty \u017Cycia",
     tabCompare: "Por\xF3wnaj miasta",
     tabJobOffers: "Por\xF3wnaj oferty",
+    tabBudgetTracker: "Bud\u017Cet domowy",
+    tabRetirementTracker: "Plan emerytalny",
+    tabRetireAbroad: "Emerytura za granic\u0105",
     tabGuides: "Przewodniki p\u0142acowe miast \u2192"
   },
   calculator: {
@@ -13185,6 +13233,9 @@ var idDictionary = {
     tabCostOfLiving: "Biaya Hidup",
     tabCompare: "Bandingkan Kota",
     tabJobOffers: "Bandingkan Tawaran",
+    tabBudgetTracker: "Pelacak Anggaran",
+    tabRetirementTracker: "Perencana Pensiun",
+    tabRetireAbroad: "Pensiun di Luar Negeri",
     tabGuides: "Panduan Gaji Kota \u2192"
   },
   calculator: {
@@ -13447,6 +13498,9 @@ var viDictionary = {
     tabCostOfLiving: "Chi ph\xED sinh ho\u1EA1t",
     tabCompare: "So s\xE1nh th\xE0nh ph\u1ED1",
     tabJobOffers: "So s\xE1nh vi\u1EC7c l\xE0m",
+    tabBudgetTracker: "Theo d\xF5i ng\xE2n s\xE1ch",
+    tabRetirementTracker: "K\u1EBF ho\u1EA1ch h\u01B0u tr\xED",
+    tabRetireAbroad: "Ngh\u1EC9 h\u01B0u \u1EDF n\u01B0\u1EDBc ngo\xE0i",
     tabGuides: "C\u1EA9m nang l\u01B0\u01A1ng th\xE0nh ph\u1ED1 \u2192"
   },
   calculator: {
@@ -13709,6 +13763,9 @@ var bnDictionary = {
     tabCostOfLiving: "\u099C\u09C0\u09AC\u09A8\u09AF\u09BE\u09A4\u09CD\u09B0\u09BE\u09B0 \u0996\u09B0\u099A",
     tabCompare: "\u09B6\u09B9\u09B0 \u09A4\u09C1\u09B2\u09A8\u09BE",
     tabJobOffers: "\u09AA\u09CD\u09B0\u09B8\u09CD\u09A4\u09BE\u09AC \u09A4\u09C1\u09B2\u09A8\u09BE",
+    tabBudgetTracker: "\u09AC\u09BE\u099C\u09C7\u099F \u099F\u09CD\u09B0\u09CD\u09AF\u09BE\u0995\u09BE\u09B0",
+    tabRetirementTracker: "\u0985\u09AC\u09B8\u09B0 \u09AA\u09B0\u09BF\u0995\u09B2\u09CD\u09AA\u09A8\u09BE",
+    tabRetireAbroad: "\u09AC\u09BF\u09A6\u09C7\u09B6\u09C7 \u0985\u09AC\u09B8\u09B0",
     tabGuides: "\u09B6\u09B9\u09B0\u09C7\u09B0 \u09AC\u09C7\u09A4\u09A8 \u09A8\u09BF\u09B0\u09CD\u09A6\u09C7\u09B6\u09BF\u0995\u09BE \u2192"
   },
   calculator: {
@@ -13971,6 +14028,9 @@ var paDictionary = {
     tabCostOfLiving: "\u0A30\u0A39\u0A3F\u0A23 \u0A26\u0A3E \u0A16\u0A30\u0A1A\u0A3E",
     tabCompare: "\u0A38\u0A3C\u0A39\u0A3F\u0A30\u0A3E\u0A02 \u0A26\u0A40 \u0A24\u0A41\u0A32\u0A28\u0A3E",
     tabJobOffers: "\u0A2A\u0A47\u0A38\u0A3C\u0A15\u0A38\u0A3C\u0A3E\u0A02 \u0A26\u0A40 \u0A24\u0A41\u0A32\u0A28\u0A3E",
+    tabBudgetTracker: "\u0A2C\u0A1C\u0A1F \u0A1F\u0A30\u0A48\u0A15\u0A30",
+    tabRetirementTracker: "\u0A30\u0A3F\u0A1F\u0A3E\u0A07\u0A30\u0A2E\u0A48\u0A02\u0A1F \u0A2A\u0A32\u0A3E\u0A28\u0A30",
+    tabRetireAbroad: "\u0A35\u0A3F\u0A26\u0A47\u0A38\u0A3C \u0A35\u0A3F\u0A71\u0A1A \u0A30\u0A3F\u0A1F\u0A3E\u0A07\u0A30\u0A2E\u0A48\u0A02\u0A1F",
     tabGuides: "\u0A38\u0A3C\u0A39\u0A3F\u0A30 \u0A24\u0A28\u0A16\u0A3E\u0A39 \u0A17\u0A3E\u0A08\u0A21\u0A3E\u0A02 \u2192"
   },
   calculator: {
@@ -14233,6 +14293,9 @@ var msDictionary = {
     tabCostOfLiving: "Kos Sara Hidup",
     tabCompare: "Banding Bandar",
     tabJobOffers: "Banding Tawaran",
+    tabBudgetTracker: "Penjejak Bajet",
+    tabRetirementTracker: "Perancang Persaraan",
+    tabRetireAbroad: "Bersara di Luar Negara",
     tabGuides: "Panduan Gaji Bandar \u2192"
   },
   calculator: {
@@ -14495,6 +14558,9 @@ var thDictionary = {
     tabCostOfLiving: "\u0E04\u0E48\u0E32\u0E04\u0E23\u0E2D\u0E07\u0E0A\u0E35\u0E1E",
     tabCompare: "\u0E40\u0E1B\u0E23\u0E35\u0E22\u0E1A\u0E40\u0E17\u0E35\u0E22\u0E1A\u0E40\u0E21\u0E37\u0E2D\u0E07",
     tabJobOffers: "\u0E40\u0E1B\u0E23\u0E35\u0E22\u0E1A\u0E40\u0E17\u0E35\u0E22\u0E1A\u0E07\u0E32\u0E19",
+    tabBudgetTracker: "\u0E15\u0E34\u0E14\u0E15\u0E32\u0E21\u0E07\u0E1A\u0E1B\u0E23\u0E30\u0E21\u0E32\u0E13",
+    tabRetirementTracker: "\u0E27\u0E32\u0E07\u0E41\u0E1C\u0E19\u0E40\u0E01\u0E29\u0E35\u0E22\u0E13",
+    tabRetireAbroad: "\u0E40\u0E01\u0E29\u0E35\u0E22\u0E13\u0E43\u0E19\u0E15\u0E48\u0E32\u0E07\u0E1B\u0E23\u0E30\u0E40\u0E17\u0E28",
     tabGuides: "\u0E04\u0E39\u0E48\u0E21\u0E37\u0E2D\u0E40\u0E07\u0E34\u0E19\u0E40\u0E14\u0E37\u0E2D\u0E19\u0E40\u0E21\u0E37\u0E2D\u0E07 \u2192"
   },
   calculator: {
@@ -14757,6 +14823,9 @@ var tlDictionary = {
     tabCostOfLiving: "Gastos sa Pamumuhay",
     tabCompare: "Ihambing ang mga Lungsod",
     tabJobOffers: "Ihambing ang mga Alok",
+    tabBudgetTracker: "Tagasubaybay ng Badyet",
+    tabRetirementTracker: "Plano sa Pagreretiro",
+    tabRetireAbroad: "Pagreretiro sa Ibang Bansa",
     tabGuides: "Mga Gabay sa Sahod ng Lungsod \u2192"
   },
   calculator: {

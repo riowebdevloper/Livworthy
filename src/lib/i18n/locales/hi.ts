@@ -45,6 +45,9 @@ export const hiDictionary: I18nDictionary = {
     tabCostOfLiving: 'जीवन यापन की लागत',
     tabCompare: 'शहरों की तुलना करें',
     tabJobOffers: 'जॉब ऑफर की तुलना करें',
+    tabBudgetTracker: 'बजट ट्रैकर',
+    tabRetirementTracker: 'रिटायरमेंट प्लानर',
+    tabRetireAbroad: 'विदेश में रिटायरमेंट',
     tabGuides: 'शहर वेतन गाइड',
   },
   calculator: {

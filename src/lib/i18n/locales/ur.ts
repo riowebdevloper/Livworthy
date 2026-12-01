@@ -45,6 +45,9 @@ export const urDictionary: I18nDictionary = {
     tabCostOfLiving: 'اخراجاتِ زندگی',
     tabCompare: 'شہروں کا موازنہ',
     tabJobOffers: 'ملازمت کی پیشکشوں کا موازنہ',
+    tabBudgetTracker: 'بجٹ ٹریکر',
+    tabRetirementTracker: 'ریٹائرمنٹ پلانر',
+    tabRetireAbroad: 'بیرونِ ملک ریٹائرمنٹ',
     tabGuides: 'شہروں کی تنخواہ گائیڈز',
   },
   calculator: {

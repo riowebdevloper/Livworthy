@@ -149,6 +149,9 @@ function determinePageType(relativePath: string): string {
   if (relativePath.includes('cost-of-living')) return 'calculator-cost-of-living';
   if (relativePath.includes('compare')) return 'calculator-compare';
   if (relativePath.includes('job-offers') || relativePath.includes('job-offer-comparison')) return 'calculator-job-offers';
+  if (relativePath.includes('budget-tracker')) return 'calculator-budget-tracker';
+  if (relativePath.includes('retirement-tracker')) return 'calculator-retirement-tracker';
+  if (relativePath.includes('retire-abroad')) return 'calculator-retire-abroad';
   if (relativePath.includes('cities/')) return 'city-intelligence';
   if (relativePath.includes('countries/')) return 'country-intelligence';
   if (relativePath.includes('guides/')) return 'salary-guide';

@@ -45,6 +45,9 @@ export const bnDictionary: I18nDictionary = {
     tabCostOfLiving: 'জীবনযাত্রার খরচ',
     tabCompare: 'শহর তুলনা',
     tabJobOffers: 'প্রস্তাব তুলনা',
+    tabBudgetTracker: 'বাজেট ট্র্যাকার',
+    tabRetirementTracker: 'অবসর পরিকল্পনা',
+    tabRetireAbroad: 'বিদেশে অবসর',
     tabGuides: 'শহরের বেতন নির্দেশিকা →',
   },
   calculator: {

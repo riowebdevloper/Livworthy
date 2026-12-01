@@ -13,6 +13,9 @@ const CORE_CALCULATOR_PATHS = new Set([
   'cost-of-living',
   'compare',
   'job-offers',
+  'budget-tracker',
+  'retirement-tracker',
+  'retire-abroad',
 ]);
 
 function isInteractiveAppPath(rawPath: string): boolean {

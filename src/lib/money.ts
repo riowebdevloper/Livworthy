@@ -1,6 +1,12 @@
 import { CurrencyCode, Money } from '../types/money';
 export type { CurrencyCode, Money };
 
+export const SUPPORTED_CURRENCIES: CurrencyCode[] = [
+  'USD', 'GBP', 'EUR', 'CAD', 'AED', 'AUD', 'SAR', 'CHF', 'SGD', 'QAR',
+  'NZD', 'INR', 'JPY', 'KRW', 'NOK', 'SEK', 'DKK', 'ILS', 'HKD', 'BRL',
+  'MXN', 'IDR', 'MYR', 'PHP', 'ZAR', 'PLN', 'CZK', 'THB', 'VND',
+];
+
 const CURRENCY_MINOR_UNITS: Record<CurrencyCode, number> = {
   USD: 100,
   GBP: 100,

@@ -45,6 +45,9 @@ export const arDictionary: I18nDictionary = {
     tabCostOfLiving: 'تكاليف المعيشة',
     tabCompare: 'مقارنة المدن',
     tabJobOffers: 'مقارنة عروض العمل',
+    tabBudgetTracker: 'متتبع الميزانية',
+    tabRetirementTracker: 'مخطط التقاعد',
+    tabRetireAbroad: 'التقاعد في الخارج',
     tabGuides: 'أدلة الرواتب بالمدن',
   },
   calculator: {

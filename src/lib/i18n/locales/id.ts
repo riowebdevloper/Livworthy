@@ -45,6 +45,9 @@ export const idDictionary: I18nDictionary = {
     tabCostOfLiving: 'Biaya Hidup',
     tabCompare: 'Bandingkan Kota',
     tabJobOffers: 'Bandingkan Tawaran',
+    tabBudgetTracker: 'Pelacak Anggaran',
+    tabRetirementTracker: 'Perencana Pensiun',
+    tabRetireAbroad: 'Pensiun di Luar Negeri',
     tabGuides: 'Panduan Gaji Kota →',
   },
   calculator: {

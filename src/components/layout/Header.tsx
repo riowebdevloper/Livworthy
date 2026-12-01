@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { BookOpen, ShieldCheck, Scale, ArrowLeftRight, Calculator, DollarSign, Home, Globe, Compass, CheckCircle2 } from 'lucide-react';
+import { BookOpen, ShieldCheck, Scale, ArrowLeftRight, Calculator, DollarSign, Home, Globe, Compass, CheckCircle2, Wallet, TrendingUp, Globe2 } from 'lucide-react';
 import { LivWorthLogo } from '../ui/LivWorthBrand';
 import { SupportedLocale, SUPPORTED_LOCALES, TIER_1_LOCALES, TRANSLATIONS, getDictionary } from '../../lib/i18n';
 import { LanguageModal } from './LanguageModal';
@@ -11,6 +11,9 @@ export type ActiveTab =
   | 'cost-of-living'
   | 'compare'
   | 'job-offers'
+  | 'budget-tracker'
+  | 'retirement-tracker'
+  | 'retire-abroad'
   | 'nyc-100k-guide';
 
 interface HeaderProps {
@@ -320,6 +323,45 @@ export const Header: React.FC<HeaderProps> = ({
             >
               <Scale className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>{locale === 'en' ? 'Compare Job Offers' : t.tabJobOffers}</span>
+            </button>
+
+            <button
+              id="tab-budget-tracker"
+              onClick={() => onSelectTab('budget-tracker')}
+              className={`px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md whitespace-nowrap transition-colors flex items-center space-x-1.5 shrink-0 ${
+                activeTab === 'budget-tracker'
+                  ? 'bg-[#102A2E] text-white shadow-sm'
+                  : 'bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]'
+              }`}
+            >
+              <Wallet className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>{dict.nav.tabBudgetTracker}</span>
+            </button>
+
+            <button
+              id="tab-retirement-tracker"
+              onClick={() => onSelectTab('retirement-tracker')}
+              className={`px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md whitespace-nowrap transition-colors flex items-center space-x-1.5 shrink-0 ${
+                activeTab === 'retirement-tracker'
+                  ? 'bg-[#102A2E] text-white shadow-sm'
+                  : 'bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]'
+              }`}
+            >
+              <TrendingUp className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>{dict.nav.tabRetirementTracker}</span>
+            </button>
+
+            <button
+              id="tab-retire-abroad"
+              onClick={() => onSelectTab('retire-abroad')}
+              className={`px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md whitespace-nowrap transition-colors flex items-center space-x-1.5 shrink-0 ${
+                activeTab === 'retire-abroad'
+                  ? 'bg-[#102A2E] text-white shadow-sm'
+                  : 'bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]'
+              }`}
+            >
+              <Globe2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>{dict.nav.tabRetireAbroad}</span>
             </button>
 
             <button

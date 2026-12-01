@@ -45,6 +45,9 @@ export const ruDictionary: I18nDictionary = {
     tabCostOfLiving: 'Стоимость жизни',
     tabCompare: 'Сравнить города',
     tabJobOffers: 'Сравнить офферы',
+    tabBudgetTracker: 'Учёт бюджета',
+    tabRetirementTracker: 'Пенсионный план',
+    tabRetireAbroad: 'Пенсия за рубежом',
     tabGuides: 'Городские зарплатные гайды →',
   },
   calculator: {

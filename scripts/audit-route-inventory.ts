@@ -95,6 +95,9 @@ export function generateRouteInventory(baseUrl: string = 'https://www.livworthy.
     { path: '/cost-of-living', type: 'core' as const },
     { path: '/salary-worth', type: 'core' as const },
     { path: '/job-offers', type: 'core' as const },
+    { path: '/budget-tracker', type: 'core' as const },
+    { path: '/retirement-tracker', type: 'core' as const },
+    { path: '/retire-abroad', type: 'core' as const },
   ];
 
   for (const page of corePages) {
@@ -118,6 +121,9 @@ export function generateRouteInventory(baseUrl: string = 'https://www.livworthy.
     'cost-of-living',
     'compare',
     'job-offers',
+    'budget-tracker',
+    'retirement-tracker',
+    'retire-abroad',
   ];
   for (const tab of englishTabs) {
     routes.push({
@@ -225,6 +231,9 @@ export function generateRouteInventory(baseUrl: string = 'https://www.livworthy.
     'cost-of-living',
     'compare',
     'job-offers',
+    'budget-tracker',
+    'retirement-tracker',
+    'retire-abroad',
   ];
 
   for (const [code, cfg] of Object.entries(SUPPORTED_LOCALES)) {

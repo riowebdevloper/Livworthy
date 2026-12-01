@@ -45,6 +45,9 @@ export const msDictionary: I18nDictionary = {
     tabCostOfLiving: 'Kos Sara Hidup',
     tabCompare: 'Banding Bandar',
     tabJobOffers: 'Banding Tawaran',
+    tabBudgetTracker: 'Penjejak Bajet',
+    tabRetirementTracker: 'Perancang Persaraan',
+    tabRetireAbroad: 'Bersara di Luar Negara',
     tabGuides: 'Panduan Gaji Bandar →',
   },
   calculator: {

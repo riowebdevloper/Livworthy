@@ -263,6 +263,15 @@ export function runSeoGenerator() {
             <a href="/job-offers" id="tab-job-offers" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md whitespace-nowrap transition-colors flex items-center space-x-1.5 bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]">
               <span>Compare Job Offers</span>
             </a>
+            <a href="/budget-tracker" id="tab-budget-tracker" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md whitespace-nowrap transition-colors flex items-center space-x-1.5 bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]">
+              <span>Budget Tracker</span>
+            </a>
+            <a href="/retirement-tracker" id="tab-retirement-tracker" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md whitespace-nowrap transition-colors flex items-center space-x-1.5 bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]">
+              <span>Retirement Tracker</span>
+            </a>
+            <a href="/retire-abroad" id="tab-retire-abroad" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md whitespace-nowrap transition-colors flex items-center space-x-1.5 bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]">
+              <span>Retire Abroad</span>
+            </a>
             <a href="/guides/nyc-100k" id="tab-guides" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md whitespace-nowrap transition-colors flex items-center space-x-1.5 bg-white text-[#167D75] font-semibold hover:text-[#102A2E] hover:bg-[#F7F8F5]">
               <span>City Salary Guides</span>
             </a>
@@ -688,6 +697,9 @@ export function runSeoGenerator() {
                 <li><a href="/cost-of-living" class="hover:text-[#102A2E]">Cost of Living</a></li>
                 <li><a href="/compare" class="hover:text-[#102A2E]">Compare Cities</a></li>
                 <li><a href="/job-offers" class="hover:text-[#102A2E]">Compare Job Offers</a></li>
+                <li><a href="/budget-tracker" class="hover:text-[#102A2E]">Budget Tracker</a></li>
+                <li><a href="/retirement-tracker" class="hover:text-[#102A2E]">Retirement Tracker</a></li>
+                <li><a href="/retire-abroad" class="hover:text-[#102A2E]">Retire Abroad</a></li>
                 <li><a href="/reports" class="hover:text-[#102A2E] text-[#167D75] font-semibold">Empirical Research Reports →</a></li>
                 <li><a href="/countries" class="hover:text-[#102A2E]">Countries Directory</a></li>
                 <li><a href="/cities" class="hover:text-[#102A2E]">Cities Directory</a></li>
@@ -1375,6 +1387,9 @@ export function runSeoGenerator() {
     if (rel.includes('cost-of-living')) return 'calculator-cost-of-living';
     if (rel.includes('compare')) return 'calculator-compare';
     if (rel.includes('job-offers') || rel.includes('job-offer-comparison')) return 'calculator-job-offers';
+    if (rel.includes('budget-tracker')) return 'calculator-budget-tracker';
+    if (rel.includes('retirement-tracker')) return 'calculator-retirement-tracker';
+    if (rel.includes('retire-abroad')) return 'calculator-retire-abroad';
     if (rel.includes('cities/')) return 'city-intelligence';
     if (rel.includes('countries/')) return 'country-intelligence';
     if (rel.includes('guides/')) return 'salary-guide';
@@ -2341,6 +2356,9 @@ function renderPageHtml(
     '/cost-of-living',
     '/compare',
     '/job-offers',
+    '/budget-tracker',
+    '/retirement-tracker',
+    '/retire-abroad',
   ].includes(cleanPath);
 
   const isIndexable = page.robots === 'index, follow';
@@ -2530,7 +2548,10 @@ function generateSitemaps(distDir: string, publicDir: string, pages: SeoPage[]) 
       p.relativePath.startsWith('salary-needed/') ||
       p.relativePath.startsWith('cost-of-living/') ||
       p.relativePath.startsWith('salary-worth/') ||
-      p.relativePath.startsWith('job-offers/')
+      p.relativePath.startsWith('job-offers/') ||
+      p.relativePath.startsWith('budget-tracker/') ||
+      p.relativePath.startsWith('retirement-tracker/') ||
+      p.relativePath.startsWith('retire-abroad/')
   ).map((p) => ({
     canonicalUrl: p.canonicalUrl,
     changefreq: p.changefreq,

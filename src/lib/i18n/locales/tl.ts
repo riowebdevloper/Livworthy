@@ -45,6 +45,9 @@ export const tlDictionary: I18nDictionary = {
     tabCostOfLiving: 'Gastos sa Pamumuhay',
     tabCompare: 'Ihambing ang mga Lungsod',
     tabJobOffers: 'Ihambing ang mga Alok',
+    tabBudgetTracker: 'Tagasubaybay ng Badyet',
+    tabRetirementTracker: 'Plano sa Pagreretiro',
+    tabRetireAbroad: 'Pagreretiro sa Ibang Bansa',
     tabGuides: 'Mga Gabay sa Sahod ng Lungsod →',
   },
   calculator: {

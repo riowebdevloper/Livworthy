@@ -45,6 +45,9 @@ export const viDictionary: I18nDictionary = {
     tabCostOfLiving: 'Chi phí sinh hoạt',
     tabCompare: 'So sánh thành phố',
     tabJobOffers: 'So sánh việc làm',
+    tabBudgetTracker: 'Theo dõi ngân sách',
+    tabRetirementTracker: 'Kế hoạch hưu trí',
+    tabRetireAbroad: 'Nghỉ hưu ở nước ngoài',
     tabGuides: 'Cẩm nang lương thành phố →',
   },
   calculator: {

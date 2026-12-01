@@ -219,6 +219,42 @@ export const Footer: React.FC<FooterProps> = ({
                 </button>
               </li>
               <li>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onSelectTab?.('budget-tracker');
+                    scrollToTop();
+                  }}
+                  className="w-full min-h-[24px] py-1 flex items-center hover:text-[#102A2E] text-left transition-colors cursor-pointer"
+                >
+                  {dict.nav.tabBudgetTracker}
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onSelectTab?.('retirement-tracker');
+                    scrollToTop();
+                  }}
+                  className="w-full min-h-[24px] py-1 flex items-center hover:text-[#102A2E] text-left transition-colors cursor-pointer"
+                >
+                  {dict.nav.tabRetirementTracker}
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onSelectTab?.('retire-abroad');
+                    scrollToTop();
+                  }}
+                  className="w-full min-h-[24px] py-1 flex items-center hover:text-[#102A2E] text-left transition-colors cursor-pointer"
+                >
+                  {dict.nav.tabRetireAbroad}
+                </button>
+              </li>
+              <li>
                 <a
                   href="/guides"
                   onClick={(e) => {

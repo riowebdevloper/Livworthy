@@ -10,6 +10,7 @@ import { SalaryNeededResult } from '../engines/calculator-core/salary-needed';
 import { TaxResult } from '../types/tax';
 import { CostOfLivingResult } from '../types/col';
 import { ComparisonResult, RelocationProfile } from '../engines/calculator-core/compare';
+import { FxSnapshot } from '../engines/fx/fx-service';
 import { CurrencyCode } from '../types/money';
 
 /**
@@ -119,6 +120,18 @@ export async function compareJobOffers(
       displayCurrency,
       relocationB,
     }),
+    ...options,
+  });
+}
+
+/**
+ * Fetches the latest cached/live FX rate snapshot via GET /api/fx/latest
+ */
+export async function getLatestFxSnapshot(
+  options?: ApiFetchOptions
+): Promise<{ snapshot: FxSnapshot }> {
+  return apiFetch<{ snapshot: FxSnapshot }>('/api/fx/latest', {
+    method: 'GET',
     ...options,
   });
 }

@@ -24,7 +24,10 @@ export type CoreToolSlug =
   | 'salary-after-tax'
   | 'cost-of-living'
   | 'compare'
-  | 'job-offers';
+  | 'job-offers'
+  | 'budget-tracker'
+  | 'retirement-tracker'
+  | 'retire-abroad';
 
 export const CORE_TOOL_SLUGS: CoreToolSlug[] = [
   'salary-worth',
@@ -33,6 +36,9 @@ export const CORE_TOOL_SLUGS: CoreToolSlug[] = [
   'cost-of-living',
   'compare',
   'job-offers',
+  'budget-tracker',
+  'retirement-tracker',
+  'retire-abroad',
 ];
 
 interface ToolMetadataEntry {
@@ -87,6 +93,27 @@ const TIER1_TOOL_METADATA: Record<string, Record<CoreToolSlug, ToolMetadataEntry
       lead: 'Total Compensation Evaluator',
       passage: 'Comprehensive compensation analysis evaluating gross pay against statutory tax retention and localized living expenses.',
     },
+    'budget-tracker': {
+      title: 'Personal Budget Tracker — Monthly Income, Expenses & Category Caps | LivWorthy',
+      description: 'Track recurring income, expenses across 15 categories, monthly category caps, savings rate, and multi-month cash flow privately in your browser.',
+      h1: 'Personal Budget Tracker & Cash Flow Planner',
+      lead: 'Local-First Cash Flow Tool',
+      passage: 'Monitor monthly income, living expenses, savings transfers, and category caps locally with full CSV and JSON export.',
+    },
+    'retirement-tracker': {
+      title: 'Retirement Planner & Corpus Tracker | Real vs Nominal Projections | LivWorthy',
+      description: 'Project retirement savings growth with annual contribution step-ups, Fisher inflation adjustment, pension integration, and scenario stress tests.',
+      h1: 'Retirement Planner & Corpus Tracker',
+      lead: 'Real Purchasing Power Model',
+      passage: 'Calculate projected retirement balances in today’s purchasing power and future nominal values while avoiding pension double-counting.',
+    },
+    'retire-abroad': {
+      title: 'Retire Abroad Calculator — International Cost, FX & Runway Comparison | LivWorthy',
+      description: 'Compare verified city living costs, live or custom FX rates, portfolio runway, and official government tax, visa, and healthcare portals worldwide.',
+      h1: 'Retire Abroad Feasibility & Cost Calculator',
+      lead: 'Cross-Border Retirement Comparison',
+      passage: 'Compare verified destination living expenses, currency exposure, and pension sustainability across global cities with primary-source citations.',
+    },
   },
   es: {
     'salary-worth': {
@@ -130,6 +157,27 @@ const TIER1_TOOL_METADATA: Record<string, Record<CoreToolSlug, ToolMetadataEntry
       h1: 'Comparar Ofertas de Empleo y Salario',
       lead: 'Evaluador de Compensación Total',
       passage: 'Pondera ofertas brutas frente a retenciones impositivas y costo de vida para calcular el beneficio neto real.',
+    },
+    'budget-tracker': {
+      title: 'Control de Presupuesto Personal y Flujo Mensual | LivWorthy',
+      description: 'Registra ingresos, gastos en 15 categorías, límites mensuales y tasa de ahorro con almacenamiento privado en tu navegador.',
+      h1: 'Control de Presupuesto Personal',
+      lead: 'Gestión de Flujo Local',
+      passage: 'Supervisa ingresos mensuales, gastos por categoría, alertas de presupuesto y reportes intermensuales sin cuentas externas.',
+    },
+    'retirement-tracker': {
+      title: 'Planificador de Jubilación y Capital Necesario | LivWorthy',
+      description: 'Proyecta tu patrimonio de jubilación en poder adquisitivo real y nominal con incremento anual de aportaciones y pensiones.',
+      h1: 'Planificador de Jubilación y Fondo',
+      lead: 'Modelo Real vs Nominal',
+      passage: 'Simula acumulación y retiro ajustados a inflación con comparación de escenarios conservador, base y optimista.',
+    },
+    'retire-abroad': {
+      title: 'Calculadora de Jubilación en el Extranjero | LivWorthy',
+      description: 'Compara el costo de vida verificado entre ciudades, tipo de cambio, duración del patrimonio y portales fiscales oficiales.',
+      h1: 'Calculadora de Jubilación en el Extranjero',
+      lead: 'Viabilidad Financiera Internacional',
+      passage: 'Evalúa presupuestos en destino, margen por imprevistos y enlaces gubernamentales sobre impuestos, pensión y visados.',
     },
   },
   fr: {
@@ -175,6 +223,27 @@ const TIER1_TOOL_METADATA: Record<string, Record<CoreToolSlug, ToolMetadataEntry
       lead: 'Évaluation Globale de la Rémunération',
       passage: 'Analyse la rémunération brute face aux cotisations et aux dépenses locales pour révéler l’offre la plus avantageuse.',
     },
+    'budget-tracker': {
+      title: 'Suivi de Budget Personnel & Trésorerie | LivWorthy',
+      description: 'Suivez vos revenus, dépenses sur 15 catégories, plafonds mensuels et taux d’épargne localement dans votre navigateur.',
+      h1: 'Suivi de Budget Personnel',
+      lead: 'Trésorerie Locale Confidentielle',
+      passage: 'Analysez revenus récurrents, dépenses courantes, plafonds budgétaires et rapports mensuels sans serveur distant.',
+    },
+    'retirement-tracker': {
+      title: 'Planificateur de Retraite & Capital Cible | LivWorthy',
+      description: 'Simulez la constitution et la durée de votre capital retraite en pouvoir d’achat réel avec revalorisation et pensions.',
+      h1: 'Planificateur de Retraite',
+      lead: 'Pouvoir d’Achat Réel vs Nominal',
+      passage: 'Calculez le capital nécessaire net de pensions et testez plusieurs hypothèses de rendement et d’inflation.',
+    },
+    'retire-abroad': {
+      title: 'Calculateur Retraite à l’Étranger | LivWorthy',
+      description: 'Comparez le coût de la vie vérifié entre votre ville et votre destination avec change réel et sources gouvernementales.',
+      h1: 'Calculateur Retraite à l’Étranger',
+      lead: 'Comparaison Internationale de Retraite',
+      passage: 'Estimez votre excédent mensuel à l’étranger, la durée du portefeuille et accédez aux portails fiscaux officiels.',
+    },
   },
   ar: {
     'salary-worth': {
@@ -218,6 +287,27 @@ const TIER1_TOOL_METADATA: Record<string, Record<CoreToolSlug, ToolMetadataEntry
       h1: 'مقارنة عروض العمل والرواتب',
       lead: 'تقييم الحزمة المالية الإجمالية',
       passage: 'يحلل العروض الوظيفية مقابل الأنظمة الضريبية ونفقات السكن لكشف العرض الأفضل فعلياً.',
+    },
+    'budget-tracker': {
+      title: 'متتبع الميزانية الشخصية والتدفق النقدي | ليف ورثي',
+      description: 'سجّل الدخل والمصروفات عبر 15 فئة وحدد حدود الميزانية الشهرية بخصوصية كاملة داخل المتصفح.',
+      h1: 'متتبع الميزانية الشخصية',
+      lead: 'إدارة الميزانية محلياً',
+      passage: 'راقب الدخل الشهري ونسبة الادخار وتقارير الشهور المتعددة مع تصدير CSV وJSON بخصوصية تامة.',
+    },
+    'retirement-tracker': {
+      title: 'مخطط التقاعد ورأس المال المطلوب | ليف ورثي',
+      description: 'احسب نمو مدخرات التقاعد بالقيمة الحقيقية والاسمية مع احتساب التضخم والمعاش التقاعدي واختبارات السيناريوهات.',
+      h1: 'مخطط التقاعد ورأس المال',
+      lead: 'توقعات التقاعد المعدلة بالتضخم',
+      passage: 'قارن بين السيناريو المتحفظ والأساسي والمتفائل وحدد الادخار الإضافي المطلوب لسد الفجوة.',
+    },
+    'retire-abroad': {
+      title: 'حاسبة التقاعد في الخارج ومقارنة التكاليف | ليف ورثي',
+      description: 'قارن تكاليف المعيشة الموثقة وأسعار الصرف واستدامة المحفظة مع روابط المصادر الحكومية الرسمية للضرائب والتأشيرات.',
+      h1: 'حاسبة التقاعد في الخارج',
+      lead: 'تقييم الجدوى المالية دولياً',
+      passage: 'تحقق من الفائض الشهري وعمر المحفظة في الوجهة الجديدة مع توثيق المصادر الحكومية الرسمية.',
     },
   },
   de: {
@@ -263,6 +353,27 @@ const TIER1_TOOL_METADATA: Record<string, Record<CoreToolSlug, ToolMetadataEntry
       lead: 'Gesamtvergütungsvergleich',
       passage: 'Bewertet Bruttoangebote gegenüber gesetzlichen Abzügen und lokalen Lebenshaltungskosten.',
     },
+    'budget-tracker': {
+      title: 'Persönlicher Budget-Tracker & Haushaltsbuch | LivWorthy',
+      description: 'Verfolgen Sie Einnahmen, Ausgaben in 15 Kategorien, Monatslimits und Sparquoten privat im Browser.',
+      h1: 'Persönlicher Budget-Tracker',
+      lead: 'Lokale Cashflow-Kontrolle',
+      passage: 'Analysieren Sie Monatsbudgets, Überziehungen und Mehrjahrestrends inklusive CSV- und JSON-Export.',
+    },
+    'retirement-tracker': {
+      title: 'Altersvorsorge- & Rentenplaner | LivWorthy',
+      description: 'Berechnen Sie Ihr Zielkapital inflationsbereinigt und nominal inklusive Sparplan-Dynamisierung und Rentenanrechnung.',
+      h1: 'Altersvorsorge- & Rentenplaner',
+      lead: 'Reale vs. nominale Planung',
+      passage: 'Vergleichen Sie konservative, Basis- und optimistische Szenarien für Ihren Kapitalbedarf im Ruhestand.',
+    },
+    'retire-abroad': {
+      title: 'Ruhestand im Ausland — Kosten- & Machbarkeitsrechner | LivWorthy',
+      description: 'Vergleichen Sie verifizierte Lebenshaltungskosten, Wechselkurse, Kapitalreichweite und offizielle Behördenportale weltweit.',
+      h1: 'Ruhestand im Ausland vergleichen',
+      lead: 'Internationaler Ruhestandsvergleich',
+      passage: 'Prüfen Sie monatliche Kostenunterschiede und verifizierte Quellen zu Steuern, Rente, Visum und Gesundheit.',
+    },
   },
   pt: {
     'salary-worth': {
@@ -306,6 +417,27 @@ const TIER1_TOOL_METADATA: Record<string, Record<CoreToolSlug, ToolMetadataEntry
       h1: 'Comparar Propostas de Emprego',
       lead: 'Avaliador de Remuneração Total',
       passage: 'Analisa o pacote salarial frente a impostos e despesas essenciais para revelar a proposta mais vantajosa.',
+    },
+    'budget-tracker': {
+      title: 'Rastreador de Orçamento Pessoal e Fluxo Mensal | LivWorthy',
+      description: 'Controle receitas, despesas em 15 categorias, limites mensais e taxa de poupança diretamente no navegador.',
+      h1: 'Rastreador de Orçamento Pessoal',
+      lead: 'Orçamento Privado Local',
+      passage: 'Acompanhe gastos mensais, metas por categoria e tendências com exportação CSV e JSON segura.',
+    },
+    'retirement-tracker': {
+      title: 'Planejador de Aposentadoria e Patrimônio | LivWorthy',
+      description: 'Projete seu patrimônio em poder de compra real e nominal com aportes crescentes, pensões e cenários.',
+      h1: 'Planejador de Aposentadoria',
+      lead: 'Projeção Real Ajustada à Inflação',
+      passage: 'Simule patrimônio necessário, aporte extra mensal e longevidade da carteira sem dupla contagem.',
+    },
+    'retire-abroad': {
+      title: 'Calculadora de Aposentadoria no Exterior | LivWorthy',
+      description: 'Compare custos verificados entre origem e destino, câmbio ao vivo ou manual e portais oficiais de visto e imposto.',
+      h1: 'Calculadora de Aposentadoria no Exterior',
+      lead: 'Viabilidade Internacional',
+      passage: 'Avalie custos mensais, autonomia financeira no exterior e consulte portais governamentais verificados.',
     },
   },
   hi: {
@@ -351,6 +483,27 @@ const TIER1_TOOL_METADATA: Record<string, Record<CoreToolSlug, ToolMetadataEntry
       lead: 'कुल पैकेज और इन-हैंड तुलना',
       passage: 'सकल वेतन, टैक्स देनदारी और स्थानीय जीवन लागत को ध्यान में रखकर सर्वश्रेष्ठ करियर ऑफर का विश्लेषण।',
     },
+    'budget-tracker': {
+      title: 'व्यक्तिगत बजट ट्रैकर — आय, व्यय और बचत | लिववर्दी',
+      description: 'मासिक आय, 15 व्यय श्रेणियाँ, बजट सीमा अलर्ट और नकदी प्रवाह को ब्राउज़र में निजी रूप से ट्रैक करें।',
+      h1: 'व्यक्तिगत बजट ट्रैकर',
+      lead: 'निजी स्थानीय बजट प्रबंधन',
+      passage: 'नियमित आय, घरेलू खर्च और श्रेणी सीमाओं की निगरानी CSV व JSON बैकअप विकल्प के साथ करें।',
+    },
+    'retirement-tracker': {
+      title: 'रिटायरमेंट प्लानर और कॉर्पस कैलकुलेटर | लिववर्दी',
+      description: 'मुद्रास्फीति-समायोजित रिटायरमेंट फंड, मासिक योगदान वृद्धि और पेंशन ऑफसेट की सटीक गणना करें।',
+      h1: 'रिटायरमेंट प्लानर और कॉर्पस ट्रैकर',
+      lead: 'वास्तविक क्रय शक्ति मॉडल',
+      passage: 'आज की कीमतों में आवश्यक लक्ष्य कॉर्पस और रूढ़िवादी, आधार व आशावादी परिदृश्यों की तुलना करें।',
+    },
+    'retire-abroad': {
+      title: 'विदेश में रिटायरमेंट कैलकुलेटर और लागत तुलना | लिववर्दी',
+      description: 'दो शहरों के सत्यापित जीवन खर्च, लाइव या कस्टम विनिमय दर और आधिकारिक टैक्स व वीज़ा स्रोतों की तुलना करें।',
+      h1: 'विदेश में रिटायरमेंट कैलकुलेटर',
+      lead: 'अंतरराष्ट्रीय रिटायरमेंट विश्लेषण',
+      passage: 'गंतव्य शहर के खर्च, पोर्टफोलियो रनवे और प्रमाणित सरकारी पोर्टलों की जानकारी एक साथ देखें।',
+    },
   },
   ur: {
     'salary-worth': {
@@ -394,6 +547,27 @@ const TIER1_TOOL_METADATA: Record<string, Record<CoreToolSlug, ToolMetadataEntry
       h1: 'جاب آفر موازنہ کیلکولیٹر',
       lead: 'مجموعی معاوضے کا تجزیہ',
       passage: 'تنخواہ کی پیشکشوں کو ٹیکس اور رہائشی اخراجات کے پس منظر میں پرکھ کر حقیقی مالی فائدے کا تعین۔',
+    },
+    'budget-tracker': {
+      title: 'ذاتی بجٹ ٹریکر — آمدنی اور اخراجات | لِو ورتھی',
+      description: 'اپنے براؤزر میں نجی طور پر ماہانہ آمدنی، 15 اخراجاتی زمرے، بجٹ حدود اور بچت کی شرح ٹریک کریں۔',
+      h1: 'ذاتی بجٹ ٹریکر',
+      lead: 'محفوظ مقامی بجٹ نظام',
+      passage: 'ماہانہ نقد بہاؤ، اضافی اخراجات کی تنبیہات اور کثیر ماہی رجحانات کا مکمل تجزیہ کریں۔',
+    },
+    'retirement-tracker': {
+      title: 'ریٹائرمنٹ پلانر اور سرمایہ تخمینہ | لِو ورتھی',
+      description: 'مہنگائی کے بعد حقیقی قوتِ خرید، سالانہ اضافی بچت اور پنشن کے ساتھ ریٹائرمنٹ فنڈ کا حساب لگائیں۔',
+      h1: 'ریٹائرمنٹ پلانر اور فنڈ ٹریکر',
+      lead: 'حقیقی بمقابلہ نامزد تخمینہ',
+      passage: 'محتاط، بنیادی اور پُرامید منظرناموں کا موازنہ کریں اور درکار ماہانہ بچت معلوم کریں۔',
+    },
+    'retire-abroad': {
+      title: 'بیرونِ ملک ریٹائرمنٹ کیلکولیٹر اور لاگت موازنہ | لِو ورتھی',
+      description: 'مصدقہ شہری اخراجات، زرمبادلہ، سرمائے کی مدت اور سرکاری ٹیکس و ویزا پورٹلز کا موازنہ کریں۔',
+      h1: 'بیرونِ ملک ریٹائرمنٹ کیلکولیٹر',
+      lead: 'عالمی ریٹائرمنٹ موزونیت',
+      passage: 'مطلوبہ ہدف سرمائے، ماہانہ سرپلس اور سرکاری رہنما اصولوں کی تصدیق ایک جگہ کریں۔',
     },
   },
   zh: {
@@ -439,6 +613,27 @@ const TIER1_TOOL_METADATA: Record<string, Record<CoreToolSlug, ToolMetadataEntry
       lead: '全面薪酬评估',
       passage: '综合评估基本工资、绩效奖金与当地法定税率及房租，揭示哪份工作能带来更高的实际可支配储蓄。',
     },
+    'budget-tracker': {
+      title: '个人预算追踪器 — 收支记录与分类预算 | LivWorthy',
+      description: '在浏览器本地私密管理月度收入、15类支出、分类预算上限提醒与多月现金流趋势图表。',
+      h1: '个人预算追踪与现金流管理',
+      lead: '本地隐私财务工具',
+      passage: '无需登录即可按月追踪日常消费与专项储蓄比例，支持CSV报表与JSON备份导入导出。',
+    },
+    'retirement-tracker': {
+      title: '退休资金规划器 — 实际购买力与目标资产测算 | LivWorthy',
+      description: '结合年供款递增与费雪实际收益率公式，分别展示名义未来金额与今日购买力并测算多情景结果。',
+      h1: '退休资金规划与资产追踪器',
+      lead: '实际购买力与情景分析',
+      passage: '精准扣减退休金避免重复计算，量化提前或延迟退休两年及通胀变化对资金缺口的影响。',
+    },
+    'retire-abroad': {
+      title: '海外退休可行性对比计算器 | LivWorthy',
+      description: '对比源城市与海外退休目的地的验证生活成本、实时或手动汇率、资产续航年限及官方税务签证指引。',
+      h1: '海外退休生活成本与可行性计算',
+      lead: '跨国退休财务对比',
+      passage: '清晰区分官方统计基准与自定义覆盖值，汇总经核验的各国税务、养老金、签证与医保官网来源。',
+    },
   },
   ja: {
     'salary-worth': {
@@ -482,6 +677,27 @@ const TIER1_TOOL_METADATA: Record<string, Record<CoreToolSlug, ToolMetadataEntry
       h1: '求人オファー比較シミュレーター',
       lead: '総合報酬・実質手取りの評価',
       passage: '総支給額のみにとらわれず、各都市の税負担と生活費を控除した真の可処分所得を対比します。',
+    },
+    'budget-tracker': {
+      title: 'パーソナル家計・予算トラッカー | LivWorthy',
+      description: 'ブラウザ内ローカル保存で収入・15カテゴリの支出・月次予算上限・複数月キャッシュフロー推移を管理します。',
+      h1: 'パーソナル家計・予算トラッカー',
+      lead: 'ローカル専用家計管理',
+      passage: '定期収支の月次換算や予算超過アラートを可視化し、CSVおよびJSONでの安全なバックアップに対応します。',
+    },
+    'retirement-tracker': {
+      title: '老後資金・リタイアメントプランナー | LivWorthy',
+      description: '年次積立増加・フィッシャー実質利回り・年金控除を反映し、実質購買力と将来名目額を分離試算します。',
+      h1: '老後資金・リタイアメントプランナー',
+      lead: '実質購買力モデル',
+      passage: '保守的・基本・楽観的の3シナリオを比較し、目標資産到達に必要な追加積立額と資産寿命を試算します。',
+    },
+    'retire-abroad': {
+      title: '海外リタイアメント費用・実現性比較 | LivWorthy',
+      description: '検証済み都市生活費、ライブ／任意為替レート、資産耐久年数、公式税制・ビザ・医療ポータルを比較します。',
+      h1: '海外リタイアメント費用・実現性比較',
+      lead: '国際リタイアメント比較',
+      passage: '公的統計ベンチマークとユーザー入力値を明確に区別し、各国の検証済み政府情報リンクを提示します。',
     },
   },
 };
@@ -598,6 +814,15 @@ export function createLocalizedToolPages(baseUrl: string): ToolSeoPage[] {
                 </a>
                 <a href="/${loc}/job-offers" id="tab-job-offers" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md whitespace-nowrap ${tool === 'job-offers' ? 'bg-[#102A2E] text-white shadow-sm' : 'bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]'}">
                   <span>${escapeHtml(dict.nav.tabJobOffers)}</span>
+                </a>
+                <a href="/${loc}/budget-tracker" id="tab-budget-tracker" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md whitespace-nowrap ${tool === 'budget-tracker' ? 'bg-[#102A2E] text-white shadow-sm' : 'bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]'}">
+                  <span>${escapeHtml(dict.nav.tabBudgetTracker)}</span>
+                </a>
+                <a href="/${loc}/retirement-tracker" id="tab-retirement-tracker" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md whitespace-nowrap ${tool === 'retirement-tracker' ? 'bg-[#102A2E] text-white shadow-sm' : 'bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]'}">
+                  <span>${escapeHtml(dict.nav.tabRetirementTracker)}</span>
+                </a>
+                <a href="/${loc}/retire-abroad" id="tab-retire-abroad" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md whitespace-nowrap ${tool === 'retire-abroad' ? 'bg-[#102A2E] text-white shadow-sm' : 'bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]'}">
+                  <span>${escapeHtml(dict.nav.tabRetireAbroad)}</span>
                 </a>
               </nav>
             </div>
@@ -774,6 +999,12 @@ function getTabNavKey(tool: CoreToolSlug): keyof import('../src/lib/i18n').I18nN
       return 'tabCompare';
     case 'job-offers':
       return 'tabJobOffers';
+    case 'budget-tracker':
+      return 'tabBudgetTracker';
+    case 'retirement-tracker':
+      return 'tabRetirementTracker';
+    case 'retire-abroad':
+      return 'tabRetireAbroad';
   }
 }
 
