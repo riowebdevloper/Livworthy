@@ -97,7 +97,7 @@ export const VERIFIED_COUNTRY_EDITORIAL: Record<string, CountryEditorialProfile>
     taxSystemOverview:
       'All personal taxes are collected federally by the ATO—individual Australian states charge zero income tax. You get a tax-free threshold of A$18,200, followed by progressive brackets under the Stage 3 revised tax cuts.',
     socialContributions:
-      'Medicare is funded through a 2.0% levy on taxable income. Employers are legally required to contribute an additional 11.5% Superannuation guarantee directly into your retirement account on top of your normal salary.',
+      'Medicare is funded through a 2.0% levy on taxable income. Employers are legally required to contribute an additional 12% Superannuation guarantee directly into your retirement account on top of your normal salary.',
     subnationalTaxation:
       'Because states don’t charge income tax, your take-home pay is identical whether you work in Sydney, Melbourne, Brisbane, or Perth. The difference in lifestyle comes down entirely to local rent and living costs.',
     costOfLivingAndRegionalVariation:

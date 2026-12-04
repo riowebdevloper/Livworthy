@@ -182,7 +182,7 @@ export const VERIFIED_CITY_EDITORIAL: Record<string, CityEditorialProfile> = {
     typicalSalaryContext:
       'ABS data puts median full-time earnings in Greater Sydney at roughly A$89,000 a year. Professionals in construction management, tech, healthcare, and corporate finance routinely make A$110,000 to A$165,000.',
     takeHomePayAnalysis:
-      'All income tax in Australia is federal—states don’t charge income tax. You pay progressive brackets plus a 2.0% Medicare levy. On top of your salary, Australian law forces employers to pay an extra 11.5% Superannuation guarantee directly into your retirement fund. On an A$120,000 salary, you take home around A$90,812 net (about A$7,568 a month), an effective tax rate of roughly 24.3% under ATO Stage 3 schedules.',
+      'All income tax in Australia is federal—states don’t charge income tax. You pay progressive brackets plus a 2.0% Medicare levy. On top of your salary, Australian law forces employers to pay an extra 12% Superannuation guarantee directly into your retirement fund. On an A$120,000 salary, you take home around A$91,080 net (about A$7,590 a month), an effective tax rate of roughly 24.1% under ATO schedules (income tax A$26,520 plus Medicare levy A$2,400).',
     housingMarketContext:
       'Sydney rent is notoriously expensive, and leases are quoted weekly instead of monthly. A 1-bedroom flat in the Eastern Suburbs or Inner West runs A$680 to A$820 a week (that’s A$2,950 to A$3,550 a month). If you move out to middle-ring suburbs like Parramatta, rents drop to A$520–A$600 a week.',
     everydayLivingCosts:

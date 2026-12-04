@@ -254,7 +254,7 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     salaryMajor: 100_000,
     currency: 'CAD',
     headlineSummary: 'CA$100,000 is a solid above-average milestone in the Greater Toronto Area.',
-    lifestyleContext: 'Delivers approximately CA$6,092/month take-home (CA$73,099/year, 26.9% effective rate) under CRA federal and Ontario tax tables plus CPP/EI. After 1-bedroom downtown rent (~CA$2,450) and TTC transit, single earners retain ~CA$2,220/month.',
+    lifestyleContext: 'Delivers approximately CA$6,184/month take-home (CA$74,206/year, 25.8% effective rate) under CRA federal and Ontario tax tables plus CPP/EI. After 1-bedroom downtown rent (~CA$2,450) and living costs, single earners retain ~CA$1,988/month in savings.',
     benchmarkContext: 'Sits substantially above Ontario median individual income (~CA$58,000), though homeownership requires dual income.',
   },
   'vancouver-100k': {
@@ -294,7 +294,7 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     salaryMajor: 120_000,
     currency: 'AUD',
     headlineSummary: 'A$120,000 is an upper-middle income in Australia, offering solid financial comfort in Sydney.',
-    lifestyleContext: 'Generates A$7,568/month (A$90,812/year, 24.3% effective rate) net after ATO revised Stage 3 tax and Medicare levy, plus 11.5% mandatory superannuation paid by employers. After typical rent (~A$2,700/mo) and Opal transit, monthly surplus is ~A$3,380.',
+    lifestyleContext: 'Generates A$7,590/month (A$91,080/year, 24.1% effective rate) net after ATO income tax (A$26,520/year) and Medicare levy (A$2,400/year), plus 12% mandatory superannuation (A$14,400/year) paid by employers. After typical rent (~A$2,950/mo) and living costs, monthly surplus is ~A$2,540.',
     benchmarkContext: 'Significantly higher than national full-time average wage (~A$85,000).',
   },
   'melbourne-100k': {
@@ -322,7 +322,7 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     salaryMajor: 80_000,
     currency: 'EUR',
     headlineSummary: '€80,000 per year is an excellent upper-tier professional salary in Berlin.',
-    lifestyleContext: 'Produces €3,471/month (€41,656/year) net under Tax Class 1 after German statutory income tax and full four-pillar social insurance (47.9% effective rate). With Berlin rent (~€1,250 Warmmiete) and €49 Deutschlandticket, savings reach ~€1,130/month.',
+    lifestyleContext: 'Produces €4,004/month (€48,049/year) net under Tax Class 1 after German wage tax (€15,694/year) and social contributions (€16,257/year) (39.9% effective rate). With Berlin rent (~€1,250 Warmmiete) and essentials (€1,084/month), savings reach ~€1,670/month.',
     benchmarkContext: 'Far above the Berlin median wage (~€46,000), offering high purchasing power and cultural lifestyle flexibility.',
   },
   'munich-90k': {

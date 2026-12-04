@@ -1514,7 +1514,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
     metaDescription:
       'See what a CA$100,000 salary is worth in Toronto after Canadian federal tax, Ontario provincial tax, CPP, EI, rent and living expenses.',
     directAnswer:
-      'Yes, CA$100,000 is a solid, respectable salary in Toronto, placing an individual comfortably above the citywide individual median worker income (~CA$58,000). After Canadian federal income tax, Ontario provincial tax, and statutory Canada Pension Plan (CPP) and Employment Insurance (EI) contributions, net take-home pay is roughly CA$6,025 per month (an effective tax rate of ~27.7%). While high rental costs consume a substantial portion of net pay, a single earner living in a 1-bedroom flat retains CA$1,200 to CA$1,600 monthly in savings.',
+      'Yes, CA$100,000 is a solid, respectable salary in Toronto, placing an individual comfortably above the citywide individual median worker income (~CA$58,000). After Canadian federal income tax, Ontario provincial tax, and statutory Canada Pension Plan (CPP) and Employment Insurance (EI) contributions, net take-home pay is roughly CA$6,184 per month (an effective tax rate of ~25.8%). While high rental costs consume a substantial portion of net pay, a single earner living in a 1-bedroom flat retains CA$1,988 monthly in savings.',
     sections: [
       {
         id: 'verdict',
@@ -1527,14 +1527,14 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         id: 'taxes',
         h2: 'Canadian federal tax, Ontario provincial tax, and CPP/EI',
         paragraphs: [
-          'A Toronto salary is taxed federally by the CRA and provincially by Ontario. For a single filer earning CA$100,000: Federal Income Tax is roughly CA$14,100; Ontario Provincial Tax is roughly CA$6,800; Canada Pension Plan (CPP / CPP2) employee contributions equal CA$4,055; Employment Insurance (EI) equals CA$1,077. Total deductions equal approximately CA$27,700.',
+          'A Toronto salary is taxed federally by the CRA and provincially by Ontario. For a single filer earning CA$100,000: Federal Income Tax is CA$13,302; Ontario Provincial Tax is CA$6,723; Canada Pension Plan (CPP / CPP2) employee contributions equal CA$4,646; Employment Insurance (EI) equals CA$1,123. Total deductions equal CA$25,794.',
         ],
       },
       {
         id: 'take-home',
         h2: 'Monthly take-home pay on CA$100K',
         paragraphs: [
-          'Net take-home pay is approximately CA$6,025 per month (or roughly CA$2,780 bi-weekly), providing predictable cash flow.',
+          'Net take-home pay is approximately CA$6,184 per month (CA$74,206 per year, or roughly CA$2,854 bi-weekly), providing predictable cash flow.',
         ],
       },
       {
@@ -1557,14 +1557,14 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         table: {
           headers: ['Budget Category', 'Monthly Amount (CAD)', '% of Net Take-Home'],
           rows: [
-            ['Net Take-Home Pay', 'CA$6,025', '100.0%'],
-            ['Rent (Modern 1-Bedroom Condo)', 'CA$2,450', '40.7%'],
-            ['Utilities, Hydro & Home Internet', 'CA$210', '3.5%'],
-            ['Groceries & Supermarket Items', 'CA$550', '9.1%'],
-            ['TTC Monthly Transit Pass', 'CA$156', '2.6%'],
-            ['Dining Out, Social & Entertainment', 'CA$650', '10.8%'],
-            ['Mobile Phone & Personal Care', 'CA$180', '3.0%'],
-            ['Discretionary Savings / TFSA / RRSP', 'CA$1,829', '30.3%'],
+            ['Net Take-Home Pay', 'CA$6,184', '100.0%'],
+            ['Rent (Modern 1-Bedroom Condo)', 'CA$2,450', '39.6%'],
+            ['Utilities, Hydro & Home Internet', 'CA$210', '3.4%'],
+            ['Groceries & Supermarket Items', 'CA$550', '8.9%'],
+            ['TTC Monthly Transit Pass', 'CA$156', '2.5%'],
+            ['Dining Out, Social & Entertainment', 'CA$650', '10.5%'],
+            ['Mobile Phone & Personal Care', 'CA$180', '2.9%'],
+            ['Discretionary Savings / TFSA / RRSP', 'CA$1,988', '32.1%'],
           ],
         },
       },
@@ -1584,7 +1584,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
       },
     ],
     faq: [
-      { question: 'What is monthly take-home on CA$100,000 in Ontario?', answer: 'Approximately CA$6,025 per month after federal tax, Ontario provincial tax, CPP, and EI deductions.' },
+      { question: 'What is monthly take-home on CA$100,000 in Ontario?', answer: 'Approximately CA$6,184 per month after federal tax (CA$13,302/year), Ontario provincial tax (CA$6,723/year), CPP (CA$4,646/year), and EI (CA$1,123/year) deductions — total deductions of CA$25,794/year (25.8%).' },
       { question: 'Is CA$100K enough to buy a house in Toronto?', answer: 'On a single CA$100K income, buying a detached house in Toronto is out of reach (average price over CA$1.3M). However, buying a 1-bedroom condo ($500k–$600k) is feasible with a substantial deposit.' },
       { question: 'How much rent can you afford on CA$100K in Toronto?', answer: 'Under the standard 30% to 40% housing guideline, you can comfortably spend up to CA$2,400–CA$2,500 per month on rent.' },
       { question: 'What is the median individual income in Toronto?', answer: 'The median individual full-time employment income in the Toronto census metropolitan area is approximately CA$58,000.' },
@@ -1827,7 +1827,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
     metaDescription:
       'See what an A$120,000 salary is worth in Sydney after ATO income tax brackets, Medicare levy, rental housing, living costs and savings.',
     directAnswer:
-      'Yes, A$120,000 is a very good salary in Sydney, placing an individual in the top 20% of Australian income earners and well above the national full-time median (~A$85,000). Under Australian Taxation Office (ATO) Stage 3 statutory tax brackets and the 2% Medicare levy, an A$120,000 gross salary yields approximately A$7,425 per month in net take-home pay (an effective tax rate of ~25.8%). In addition, Australian employers pay an extra 11.5% in mandatory superannuation retirement contributions on top of your base salary.',
+      'Yes, A$120,000 is a very good salary in Sydney, placing an individual in the top 20% of Australian income earners and well above the national full-time median (~A$85,000). Under Australian Taxation Office (ATO) Stage 3 statutory tax brackets and the 2% Medicare levy, an A$120,000 gross salary yields approximately A$7,590 per month in net take-home pay (an effective tax rate of ~24.1%). In addition, Australian employers pay an extra 12% in mandatory superannuation retirement contributions on top of your base salary.',
     sections: [
       {
         id: 'verdict',
@@ -1841,14 +1841,14 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         h2: 'Australian tax context: ATO brackets and Medicare levy',
         paragraphs: [
           'Under current ATO statutory schedules (incorporating Stage 3 tax reforms), Australian tax rates are progressive: 16% on income from A$18,201 to A$45,000; 30% from A$45,001 to A$135,000; plus a 2% Medicare levy across taxable income.',
-          'On A$120,000, total annual tax and Medicare equals approximately A$30,890, leaving A$89,110 in annual take-home pay (~A$7,425/month).',
+          'On A$120,000, total annual tax and Medicare equals A$28,920 (income tax A$26,520 plus Medicare levy A$2,400), leaving A$91,080 in annual take-home pay (~A$7,590/month).',
         ],
       },
       {
         id: 'superannuation',
-        h2: 'Employer superannuation guarantee (11.5%)',
+        h2: 'Employer superannuation guarantee (12%)',
         paragraphs: [
-          'In Australia, employers are mandated to pay 11.5% Superannuation Guarantee (rising to 12% in July 2026) directly into your retirement fund on top of your base salary. On A$120K, your employer contributes A$13,800 annually to your super.',
+          'In Australia, employers are mandated to pay 12% Superannuation Guarantee directly into your retirement fund on top of your base salary. On A$120K, your employer contributes A$14,400 annually to your super.',
         ],
       },
       {
@@ -1864,14 +1864,14 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         table: {
           headers: ['Budget Item', 'Monthly Cost (AUD)', '% of Net Pay'],
           rows: [
-            ['Net Take-Home Pay', 'A$7,425', '100.0%'],
-            ['Rent (1-Bed in Inner West / Surry Hills)', 'A$2,950', '39.7%'],
-            ['Energy, Water & NBN Home Internet', 'A$220', '3.0%'],
-            ['Groceries (Woolworths & Coles)', 'A$650', '8.8%'],
-            ['Opal Card Public Transit', 'A$200', '2.7%'],
-            ['Dining Out, Cafes & Beach Culture', 'A$750', '10.1%'],
-            ['Gym, Healthcare & Discretionary', 'A$280', '3.8%'],
-            ['Monthly Discretionary Savings', 'A$2,375', '32.0%'],
+            ['Net Take-Home Pay', 'A$7,590', '100.0%'],
+            ['Rent (1-Bed in Inner West / Surry Hills)', 'A$2,950', '38.9%'],
+            ['Energy, Water & NBN Home Internet', 'A$220', '2.9%'],
+            ['Groceries (Woolworths & Coles)', 'A$650', '8.6%'],
+            ['Opal Card Public Transit', 'A$200', '2.6%'],
+            ['Dining Out, Cafes & Beach Culture', 'A$750', '9.9%'],
+            ['Gym, Healthcare & Discretionary', 'A$280', '3.7%'],
+            ['Monthly Discretionary Savings', 'A$2,540', '33.5%'],
           ],
         },
       },
@@ -1884,8 +1884,8 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
       },
     ],
     faq: [
-      { question: 'What is monthly take-home on A$120,000 in Sydney?', answer: 'Approximately A$7,425 per month after ATO income tax and the 2% Medicare levy.' },
-      { question: 'Is superannuation included in the A$120K salary?', answer: 'Typically in Australia, professional compensation is quoted as base salary "plus super" (an extra 11.5% paid directly by the employer), unless stated as a "package".' },
+      { question: 'What is monthly take-home on A$120,000 in Sydney?', answer: 'Approximately A$7,590 per month after ATO income tax (A$26,520/year) and the 2% Medicare levy (A$2,400/year).' },
+      { question: 'Is superannuation included in the A$120K salary?', answer: 'Typically in Australia, professional compensation is quoted as base salary "plus super" (an extra 12% paid directly by the employer), unless stated as a "package".' },
       { question: 'What is the median salary in Sydney?', answer: 'The median full-time wage in Sydney is approximately A$90,000 per year.' },
       { question: 'How much is average rent in Sydney per week?', answer: 'Median rent for a 1-bedroom apartment in Sydney is roughly A$650 to A$750 per week (~A$2,800–A$3,250/month).' },
       { question: 'Do Australian states have separate income taxes?', answer: 'No. Australia levies personal income tax exclusively at the federal level through the ATO. There are no state or city income taxes.' },
@@ -1921,7 +1921,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
     metaDescription:
       'See what an €80,000 salary is worth in Berlin after German income tax, solidarity surcharge, statutory social insurance, rent and living costs.',
     directAnswer:
-      'Yes, €80,000 is an excellent, upper-tier salary in Berlin, placing an individual in the top 12% of German income earners and well above the Berlin median worker income (~€46,000). While German payroll deductions (income tax and mandatory social insurance: health, pension, nursing care, unemployment) total approximately 47.9% for a single person in Tax Class 1 (Steuerklasse 1), €80,000 yields roughly €3,471 in monthly net take-home pay (€41,656 annually). With Berlin\'s moderate cost of living, you retain €700 to €1,100 monthly in savings after rent and essentials.',
+      'Yes, €80,000 is an excellent, upper-tier salary in Berlin, placing an individual in the top 12% of German income earners and well above the Berlin median worker income (~€46,000). While German payroll deductions (income tax and mandatory social insurance: health, pension, nursing care, unemployment) total approximately 39.9% for a single person in Tax Class 1 (Steuerklasse 1), €80,000 yields roughly €4,004 in monthly net take-home pay (€48,049 annually). With Berlin\'s moderate cost of living, you retain €1,670 monthly in savings after rent (€1,250) and essentials (€1,084).',
     sections: [
       {
         id: 'verdict',
@@ -1937,7 +1937,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
           'German payroll withholding is split between progressive Einkommensteuer (Income Tax) and the four pillars of statutory social security (Sozialabgaben), split 50/50 between employee and employer:',
         ],
         subsections: [
-          { h3: 'Income Tax (Lohnsteuer)', content: 'Progressive tariff brackets amounting to roughly €18,444 annually on €80K (including solidarity surcharge if applicable).' },
+          { h3: 'Income Tax (Lohnsteuer)', content: 'Progressive tariff brackets amounting to roughly €15,694 annually in wage tax on €80K.' },
           { h3: 'Pension Insurance (Rentenversicherung)', content: '9.3% employee share of gross up to the federal contribution ceiling.' },
           { h3: 'Health Insurance (Krankenversicherung)', content: '7.3% base + statutory supplementary contribution (~0.85%) up to the ceiling.' },
           { h3: 'Nursing Care & Unemployment', content: 'Nursing care (Pflegeversicherung) ~2.3% (for childless individuals) + Unemployment (Arbeitslosenversicherung) 1.3%.' },
@@ -1947,7 +1947,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         id: 'take-home',
         h2: 'Monthly take-home pay on €80K in Berlin',
         paragraphs: [
-          'Net take-home pay is approximately €3,471 per month (€41,656 annually) for a single employee without church tax in Steuerklasse 1.',
+          'Net take-home pay is approximately €4,004 per month (€48,049 annually) for a single employee without church tax in Steuerklasse 1 — wage tax of €15,694 per year plus social contributions of €16,257 per year, for total deductions of €31,951 (39.9%).',
         ],
       },
       {
@@ -1963,14 +1963,10 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         table: {
           headers: ['Budget Item', 'Monthly Cost (EUR)', '% of Net Pay'],
           rows: [
-            ['Net Take-Home Pay (Steuerklasse 1)', '€3,900', '100.0%'],
-            ['Rent (Warmmiete in Mitte / Prenzlauer Berg)', '€1,350', '34.6%'],
-            ['Electricity & High-Speed VDSL/Fiber', '€120', '3.1%'],
-            ['Groceries (Edeka, Rewe, Bio-Markt)', '€400', '10.3%'],
-            ['Deutschland-Ticket (All-Germany Transit)', '€49', '1.3%'],
-            ['Dining Out, Cafes & Club Culture', '€500', '12.8%'],
-            ['Personal Care, Gym & Discretionary', '€180', '4.6%'],
-            ['Monthly Discretionary Savings', '€1,301', '33.4%'],
+            ['Net Take-Home Pay (Steuerklasse 1)', '€4,004', '100.0%'],
+            ['Rent (Warmmiete in Mitte / Prenzlauer Berg)', '€1,250', '31.2%'],
+            ['Essentials (utilities, groceries, transit, dining & personal care)', '€1,084', '27.1%'],
+            ['Monthly Discretionary Savings', '€1,670', '41.7%'],
           ],
         },
       },
@@ -1990,7 +1986,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
       },
     ],
     faq: [
-      { question: 'What is monthly take-home on €80,000 in Germany?', answer: 'Approximately €3,900 per month for a single filer (Steuerklasse 1) after income tax and statutory social contributions.' },
+      { question: 'What is monthly take-home on €80,000 in Germany?', answer: 'Approximately €4,004 per month for a single filer (Steuerklasse 1) after wage tax (€15,694/year) and statutory social contributions (€16,257/year).' },
       { question: 'What is Steuerklasse 1 in Germany?', answer: 'Tax Class 1 applies to single, divorced, or separated employees without children. Married couples can choose Classes 3/5 or 4/4.' },
       { question: 'What is Church Tax in Germany?', answer: 'Registered members of Catholic or Protestant churches pay an additional 8% to 9% of their income tax as church tax (Kirchensteuer). Non-members pay €0.' },
       { question: 'Is health insurance included in German tax deductions?', answer: 'Yes. Statutory health insurance is deducted directly from payroll, providing complete medical and hospital coverage without private deductibles.' },

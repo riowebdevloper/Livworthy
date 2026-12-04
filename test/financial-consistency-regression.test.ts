@@ -245,13 +245,13 @@ console.log('=== RUNNING FINANCIAL CONSISTENCY & ADSENSE QA REGRESSION SUITE ===
 {
   console.log('Test 8: Berlin €80K 2026 Steuerklasse 1 consistency');
   const guide = SALARY_GUIDES['berlin-80k'];
-  assert.ok(guide.lifestyleContext.includes('€3,471/month'), 'Must include €3,471/month');
-  assert.ok(guide.lifestyleContext.includes('€41,656/year'), 'Must include €41,656/year');
-  assert.ok(guide.lifestyleContext.includes('47.9%'), 'Must include 47.9% effective tax');
+  assert.ok(guide.lifestyleContext.includes('€4,004/month'), 'Must include €4,004/month');
+  assert.ok(guide.lifestyleContext.includes('€48,049/year'), 'Must include €48,049/year');
+  assert.ok(guide.lifestyleContext.includes('39.9%'), 'Must include 39.9% effective tax');
 
   const cluster = SEO_LANDING_PAGES['berlin-80k'];
-  assert.ok(cluster.directAnswer.includes('€3,471 in monthly net take-home pay'));
-  assert.ok(cluster.directAnswer.includes('47.9%'));
+  assert.ok(cluster.directAnswer.includes('€4,004 in monthly net take-home pay'));
+  assert.ok(cluster.directAnswer.includes('39.9%'));
   console.log('  ✓ Berlin €80K numbers confirmed');
 }
 

@@ -563,7 +563,7 @@ export function runSeoGenerator() {
                   HMRC PAYE brackets, National Insurance contributions, TfL Zone 1-4 commuting passes, council tax bands, and outer-borough flat rental benchmarks.
                 </p>
                 <div class="mt-4 pt-3 border-t border-[#F7F8F5] flex items-center justify-between text-xs font-medium text-[#102A2E]">
-                  <span>£4,480 Net Monthly</span>
+                  <span>£4,505 Net Monthly</span>
                   <a href="/guides/london-75k" class="font-bold text-[#167D75] hover:underline">Read Guide →</a>
                 </div>
               </article>
@@ -577,7 +577,7 @@ export function runSeoGenerator() {
                   Steuerklasse 1 progressive rates, Solidaritätszuschlag, statutory public health insurance (GKV), warm vs cold rent differences, and BVG transit costs.
                 </p>
                 <div class="mt-4 pt-3 border-t border-[#F7F8F5] flex items-center justify-between text-xs font-medium text-[#102A2E]">
-                  <span>€3,920 Net Monthly</span>
+                  <span>€4,004 Net Monthly</span>
                   <a href="/guides/berlin-80k" class="font-bold text-[#167D75] hover:underline">Read Guide →</a>
                 </div>
               </article>
@@ -605,7 +605,7 @@ export function runSeoGenerator() {
                   Federal CRA brackets, Ontario provincial surtax, CPP and Employment Insurance annual maximums, and Greater Toronto Area 1-bedroom rental pressure.
                 </p>
                 <div class="mt-4 pt-3 border-t border-[#F7F8F5] flex items-center justify-between text-xs font-medium text-[#102A2E]">
-                  <span>CA$6,020 Net Monthly</span>
+                  <span>CA$6,184 Net Monthly</span>
                   <a href="/guides/toronto-100k" class="font-bold text-[#167D75] hover:underline">Read Guide →</a>
                 </div>
               </article>
@@ -619,7 +619,7 @@ export function runSeoGenerator() {
                   Australian Taxation Office (ATO) progressive brackets, 2% Medicare levy, mandatory employer Superannuation, and eastern suburbs median rental rates.
                 </p>
                 <div class="mt-4 pt-3 border-t border-[#F7F8F5] flex items-center justify-between text-xs font-medium text-[#102A2E]">
-                  <span>A$7,240 Net Monthly</span>
+                  <span>A$7,590 Net Monthly</span>
                   <a href="/guides/sydney-120k" class="font-bold text-[#167D75] hover:underline">Read Guide →</a>
                 </div>
               </article>
