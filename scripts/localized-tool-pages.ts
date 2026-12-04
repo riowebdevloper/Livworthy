@@ -753,7 +753,7 @@ export function createLocalizedToolPages(baseUrl: string): ToolSeoPage[] {
               '@type': 'WebSite',
               '@id': `${baseUrl}/#website`,
               name: 'LivWorthy',
-              alternateName: ['Liv Worthy', 'Livworthy', 'livworthy', 'LIVWORTHY', 'Liv-Worthy', 'LivWorthy Global', 'Liv Worthy Global', 'LivWorthyGlobal', 'livworthyglobal', 'Live Worthy', 'LiveWorthy', 'Worthy Live'],
+              alternateName: ['Liv Worthy', 'Livworthy', 'livworthy', 'LIVWORTHY', 'liv worthy', 'LIV WORTHY', 'Liv-Worthy', 'liv-worthy', 'LIV-WORTHY', 'LivWorthy Global', 'Liv Worthy Global', 'LivWorthyGlobal', 'livworthyglobal', 'livworthy global', 'LIVWORTHY GLOBAL', 'Global LivWorthy', 'Global Liv Worthy', 'Live Worthy', 'LiveWorthy', 'Worthy Live', 'Worthy Liv', 'Liv Worth', 'Leave Worthy', 'livworthy.com', 'LivWorthy.com', 'www.livworthy.com'],
               url: baseUrl,
             },
           },
