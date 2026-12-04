@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { ShieldCheck, Database, FileText, MapPin, Calculator, ChevronRight, Check, Youtube, Instagram, Facebook } from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
+import { ShieldCheck, Database, FileText, MapPin, Calculator, ChevronRight, Check } from 'lucide-react';
+import type { SimpleIcon } from 'simple-icons';
+import { siYoutube, siInstagram, siFacebook, siPinterest, siTiktok, siReddit, siQuora, siX } from 'simple-icons';
 import { LivWorthLogo } from '../ui/LivWorthBrand';
 import { ActiveTab } from './Header';
 import { POPULAR_GUIDE_LINKS, TOTAL_GUIDES_COUNT } from '../../data/salary-guides-links';
@@ -16,8 +17,15 @@ interface SocialLink {
   name: string;
   url: string;
   ariaLabel: string;
-  icon?: LucideIcon;
+  brand: SimpleIcon;
 }
+
+/** Official brand glyph (simple-icons path) in the brand's own colour. */
+const BrandIcon: React.FC<{ brand: SimpleIcon; className?: string }> = ({ brand, className }) => (
+  <svg viewBox="0 0 24 24" fill={`#${brand.hex}`} className={className} aria-hidden="true" focusable="false">
+    <path d={brand.path} />
+  </svg>
+);
 
 // LivWorthy social profiles — one line per platform, URLs verified.
 // X is the founder's worker-persona account for LivWorthy (@JamesRio7y),
@@ -27,44 +35,49 @@ const SOCIAL_LINKS: SocialLink[] = [
     name: 'YouTube',
     url: 'https://www.youtube.com/@livworthyglobal',
     ariaLabel: 'LivWorthy on YouTube (opens in a new tab)',
-    icon: Youtube,
+    brand: siYoutube,
   },
   {
     name: 'Instagram',
     url: 'https://www.instagram.com/livworthyglobal',
     ariaLabel: 'LivWorthy on Instagram (opens in a new tab)',
-    icon: Instagram,
+    brand: siInstagram,
   },
   {
     name: 'Facebook',
     url: 'https://www.facebook.com/profile.php?id=61595236532430',
     ariaLabel: 'LivWorthy on Facebook (opens in a new tab)',
-    icon: Facebook,
+    brand: siFacebook,
   },
   {
     name: 'Pinterest',
     url: 'https://www.pinterest.com/livworthyglobal/',
     ariaLabel: 'LivWorthy on Pinterest (opens in a new tab)',
+    brand: siPinterest,
   },
   {
     name: 'TikTok',
     url: 'https://www.tiktok.com/@livworthyglobal',
     ariaLabel: 'LivWorthy on TikTok (opens in a new tab)',
+    brand: siTiktok,
   },
   {
     name: 'Reddit',
     url: 'https://www.reddit.com/user/livworthyglobal/',
     ariaLabel: 'LivWorthy on Reddit (opens in a new tab)',
+    brand: siReddit,
   },
   {
     name: 'Quora',
     url: 'https://www.quora.com/profile/Livworthyglobal',
     ariaLabel: 'LivWorthy on Quora (opens in a new tab)',
+    brand: siQuora,
   },
   {
     name: 'X',
     url: 'https://x.com/JamesRio7y',
     ariaLabel: 'LivWorthy on X (opens in a new tab)',
+    brand: siX,
   },
 ];
 
@@ -532,22 +545,20 @@ export const Footer: React.FC<FooterProps> = ({
               {dict.growth.followLivworthy}
             </h3>
             <nav aria-label={dict.growth.followLivworthy} className="flex flex-wrap gap-2 text-xs">
-              {SOCIAL_LINKS.map((link) => {
-                const Icon = link.icon;
-                return (
-                  <a
-                    key={link.name}
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={link.ariaLabel}
-                    className="px-2.5 py-1.5 min-h-[36px] sm:min-h-0 bg-slate-50 hover:bg-[#DDF2EC] hover:text-[#0D524D] rounded border border-slate-200 text-slate-700 transition-colors flex items-center gap-1.5"
-                  >
-                    {Icon && <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />}
-                    <span>{link.name}</span>
-                  </a>
-                );
-              })}
+              {SOCIAL_LINKS.map((link) => (
+                <a
+                  key={link.name}
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={link.ariaLabel}
+                  title={link.name}
+                  className="p-2 min-h-[36px] min-w-[36px] bg-slate-50 hover:bg-[#DDF2EC] rounded border border-slate-200 transition-colors flex items-center justify-center"
+                >
+                  <BrandIcon brand={link.brand} className="w-[18px] h-[18px] shrink-0" />
+                  <span className="sr-only">{link.name}</span>
+                </a>
+              ))}
             </nav>
           </div>
         </div>
