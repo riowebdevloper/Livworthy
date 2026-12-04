@@ -107,7 +107,7 @@ export const VERIFIED_CITY_EDITORIAL: Record<string, CityEditorialProfile> = {
     typicalSalaryContext:
       'Toronto is Canada’s financial and tech nerve center. Statistics Canada data pegs median employment earnings in the GTA right around CA$62,000. Tech professionals, corporate accountants, and nurses typically make CA$80,000 to CA$125,000, while engineering managers and senior directors reach CA$150,000 to CA$195,000.',
     takeHomePayAnalysis:
-      'Ontario employees pay combined federal and provincial taxes, plus Canada Pension Plan (CPP) and Employment Insurance (EI). On a CA$100,000 salary, your net pay is CA$73,099 a year—roughly CA$6,092 a month in your pocket, meaning deductions take 26.9% under CRA statutory schedules.',
+      'Ontario employees pay combined federal and provincial taxes, plus Canada Pension Plan (CPP) and Employment Insurance (EI). On a CA$100,000 salary, your net pay is CA$74,206 a year—roughly CA$6,184 a month in your pocket, meaning deductions take 25.8% under CRA statutory schedules.',
     housingMarketContext:
       'Finding an apartment in Toronto is competitive. CMHC data shows median market rents for a 1-bedroom condo downtown hover between CA$2,300 and CA$2,600 a month. Keep in mind: buildings occupied after November 15, 2018, are exempt from provincial rent control, so your landlord can raise rent by any amount when your lease expires.',
     everydayLivingCosts:
