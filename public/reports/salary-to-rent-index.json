@@ -16,17 +16,17 @@
   "primarySources": [
     {
       "name": "U.S. Department of Housing and Urban Development (HUD FMR FY2026)",
-      "url": "https://www.huduser.gov",
+      "url": "https://www.huduser.gov/portal/datasets/fmr.html",
       "jurisdiction": "United States"
     },
     {
       "name": "UK Valuation Office Agency / ONS",
-      "url": "https://www.ons.gov.uk",
+      "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/priceindexofprivaterentsukmonthlypricestatistics",
       "jurisdiction": "United Kingdom"
     },
     {
       "name": "Statistisches Bundesamt (Destatis)",
-      "url": "https://www.destatis.de",
+      "url": "https://www.destatis.de/EN/Themes/Labour/Earnings/Earnings-Earnings-Differences/Tables/liste-average-gross-monthly-earnings.html",
       "jurisdiction": "Germany"
     }
   ],

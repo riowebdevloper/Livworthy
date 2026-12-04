@@ -37,7 +37,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         id: 'verdict',
         h2: 'Is $100K enough to live in NYC in 2026?',
         paragraphs: [
-          'On a $100,000 salary in New York City, rent makes a bigger difference to your monthly budget than almost any small spending cut. In 2026, earning six figures provides genuine financial independence and a comfortable baseline for a single earner, though it does not stretch to luxury high-rises in prime Manhattan.',
+          'On a $100,000 salary in [New York City](/cities/nyc), rent makes a bigger difference to your monthly budget than almost any small spending cut. In 2026, earning six figures provides genuine financial independence and a comfortable baseline for a single earner, though it does not stretch to luxury high-rises in prime Manhattan.',
           'Your practical purchasing power depends decisively on your living arrangement. A professional renting an independent 1-bedroom apartment at the 2026 [HUD Fair Market Rent benchmark](source:us-hud-nyc-fmr-2026) ($2,655/mo) in transit-accessible neighborhoods (Astoria, Sunnyside, Crown Heights, or Bushwick) can comfortably save $1,660 every month while enjoying dining, entertainment, and weekend travel. In contrast, splitting a 2-bedroom with a roommate ($1,400–$1,600/mo share) increases savings to over $2,700/mo, whereas renting a luxury doorman studio in SoHo or the West Village on a solo $100K income stretches cash flow to its absolute limit.',
         ],
       },
@@ -71,7 +71,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         id: 'monthly-take-home',
         h2: 'What is $100K per month and per paycheck after tax?',
         paragraphs: [
-          'Divided across 12 calendar months, a $100,000 gross salary yields approximately $5,907 in monthly net take-home pay ($70,879 annually).',
+          'Divided across 12 calendar months, a $100,000 gross salary yields approximately $5,907 in monthly net take-home pay ($70,879 annually). Run a different gross salary through the [salary after tax calculator](/salary-after-tax) to see the same breakdown for your own offer.',
           'Depending on your employer’s payroll distribution schedule, here is your exact net pay per paycheck in 2026:',
         ],
         subsections: [
@@ -93,7 +93,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         id: 'rent-context',
         h2: 'Typical rent on a $100K salary: The 40× rule vs reality',
         paragraphs: [
-          'Most New York City landlords and property management companies require prospective tenants to demonstrate an annual gross income of at least 40 times the monthly rent. On a $100,000 salary, the mathematical 40× ceiling equals exactly **$2,500/month** in rent without requiring an institutional guarantor.',
+          'Most New York City landlords and property management companies require prospective tenants to demonstrate an annual gross income of at least 40 times the monthly rent. On a $100,000 salary, the mathematical 40× ceiling equals exactly **$2,500/month** in rent without requiring an institutional guarantor. New York\'s rent burden is ranked against other global cities in the [Salary-to-Rent Index](/reports/salary-to-rent-index).',
           'While median 1-bedroom asking rents across Manhattan core exceed $4,200/month, neighborhood selection unlocks high-quality housing within budget. Solo renters can look slightly below the $2,655 HUD benchmark in outer boroughs or opt for a 2-bedroom shared with a roommate to keep rent well inside the 40× standard:',
         ],
         subsections: [
@@ -835,13 +835,13 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
     metaDescription:
       'See what a £75,000 salary is worth in London after PAYE, National Insurance, rent, transport, living costs and savings.',
     directAnswer:
-      'Yes, £75,000 is a very strong salary in London, placing you in the top 10% of individual income earners in the UK. Under HMRC PAYE and National Insurance Class 1, £75,000 produces approximately £4,505 in monthly net take-home pay. For a single professional renting a 1-bedroom flat in Zone 2 or Zone 3, £75K easily covers housing, TfL transit, council tax, and social living while allowing £1,200 to £1,500 in monthly savings.',
+      'Yes, £75,000 is a very strong salary in London, placing you in the top 10% of individual income earners in the UK. Under [HMRC PAYE and National Insurance Class 1](source:uk-hmrc-tax-2026), £75,000 produces approximately £4,505 in monthly net take-home pay. For a single professional renting a 1-bedroom flat in Zone 2 or Zone 3, £75K easily covers housing, TfL transit, council tax, and social living while allowing £1,200 to £1,500 in monthly savings.',
     sections: [
       {
         id: 'verdict',
         h2: 'Is £75K a good salary?',
         paragraphs: [
-          'In London, where the median full-time salary is roughly £44,000, earning £75,000 represents substantial financial security. It provides the freedom to live alone in a desirable borough, take regular holidays, and build substantial retirement savings.',
+          'In [London](/cities/london), where the median full-time salary is roughly £44,000, earning £75,000 represents substantial financial security. It provides the freedom to live alone in a desirable borough, take regular holidays, and build substantial retirement savings.',
         ],
       },
       {
@@ -856,14 +856,14 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         id: 'monthly-take-home',
         h2: 'Monthly take-home pay on £75K',
         paragraphs: [
-          'This translates to approximately £4,505 per month net in your bank account, providing a reliable and comfortable cash-flow baseline.',
+          'This translates to approximately £4,505 per month net in your bank account, providing a reliable and comfortable cash-flow baseline. Run your own salary through the [salary after tax calculator](/salary-after-tax) to see your exact take-home figure.',
         ],
       },
       {
         id: 'housing-rent',
         h2: 'Rent options on a £75K salary in London',
         paragraphs: [
-          'Letting agents in London generally require your annual salary to be 30 times the monthly rent. At £75,000, you qualify for flats up to £2,500 per month. A typical 1-bedroom flat in Zone 2 (e.g. Clapham, Islington, Bermondsey, Hackney) costs £1,800 to £2,100 per month, leaving plenty of financial buffer.',
+          'Letting agents in London generally require your annual salary to be 30 times the monthly rent. At £75,000, you qualify for flats up to £2,500 per month. A typical 1-bedroom flat in Zone 2 (e.g. Clapham, Islington, Bermondsey, Hackney) costs £1,800 to £2,100 per month, leaving plenty of financial buffer. See where London ranks for rent burden in the [Salary-to-Rent Index](/reports/salary-to-rent-index).',
         ],
       },
       {
@@ -915,7 +915,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         id: 'methodology',
         h2: 'Methodology and sources',
         paragraphs: [
-          'Calculated deterministically using HMRC PAYE tax bands and National Insurance tables for the 2026 tax year. Cost of living data benchmarked from Greater London Authority and verified rental indices.',
+          'Calculated deterministically using HMRC PAYE tax bands and National Insurance tables for the 2026 tax year. Cost of living data benchmarked from Greater London Authority and [verified rental indices](source:uk-ons-london-2024).',
         ],
       },
     ],
@@ -1304,27 +1304,27 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
     metaDescription:
       'See how far 300,000 AED per year goes in Dubai after statutory employment-income tax treatment, rent, transport, living costs and savings.',
     directAnswer:
-      'Yes, 300,000 AED per year (25,000 AED per month) is a very good salary in Dubai, placing an individual comfortably in the upper-middle income bracket of the UAE expat workforce. Under UAE federal law, employment income is subject to 0% personal income tax and 0% statutory payroll deductions, meaning your monthly gross of 25,000 AED is fully received. For a single professional or couple, 25,000 AED easily covers a modern 1-bedroom apartment, dining, vehicle expenses, and allows 8,000 to 11,000 AED in monthly savings.',
+      'Yes, 300,000 AED per year (25,000 AED per month) is a very good salary in Dubai, placing an individual comfortably in the upper-middle income bracket of the UAE expat workforce. Under UAE federal law, employment income is subject to [0% personal income tax](source:uae-fta-2026) and 0% statutory payroll deductions, meaning your monthly gross of 25,000 AED is fully received. For a single professional or couple, 25,000 AED easily covers a modern 1-bedroom apartment, dining, vehicle expenses, and allows 8,000 to 11,000 AED in monthly savings.',
     sections: [
       {
         id: 'verdict',
         h2: 'Is 300K AED a good salary?',
         paragraphs: [
-          'In Dubai, 300,000 AED/year (~$81,600 USD or ~£64,500 GBP) is a senior professional or managerial compensation tier. Because there are no statutory payroll tax deductions, your purchasing power exceeds what an equivalent gross salary provides in London or New York.',
+          'In [Dubai](/cities/dubai), 300,000 AED/year (~$81,600 USD or ~£64,500 GBP) is a senior professional or managerial compensation tier. Because there are no statutory payroll tax deductions, your purchasing power exceeds what an equivalent gross salary provides in London or New York. Run a different package through the [salary after tax calculator](/salary-after-tax) to compare it side by side.',
         ],
       },
       {
         id: 'tax-treatment',
         h2: 'Employment-income tax treatment in the UAE',
         paragraphs: [
-          'The UAE has no statutory personal income tax on salaries, no employee social insurance contributions for expatriate workers, and no capital gains taxes. However, it is not strictly an expense-free environment: residents pay a 5% VAT on purchases, a 5% municipal housing fee added to monthly DEWA utility bills, and road tolls (Salik).',
+          'The UAE has [no statutory personal income tax on salaries](source:uae-fta-2026), no employee social insurance contributions for expatriate workers, and no capital gains taxes. However, it is not strictly an expense-free environment: residents pay a 5% VAT on purchases, a 5% municipal housing fee added to monthly DEWA utility bills, and road tolls (Salik).',
         ],
       },
       {
         id: 'housing-rent',
         h2: 'Housing options on 25,000 AED per month',
         paragraphs: [
-          'A comfortable housing rule in Dubai is allocating 25% to 30% of income to rent. At 6,500 to 7,500 AED/month (78,000–90,000 AED/year), you can rent a high-spec 1-bedroom apartment in prime areas like Dubai Marina, Jumeirah Lake Towers (JLT), Business Bay, or Dubai Hills Estate, complete with pool, gym, and chiller (AC) subsidies.',
+          'A comfortable housing rule in Dubai is allocating 25% to 30% of income to rent. At 6,500 to 7,500 AED/month (78,000–90,000 AED/year), you can rent a high-spec 1-bedroom apartment in prime areas like Dubai Marina, Jumeirah Lake Towers (JLT), Business Bay, or Dubai Hills Estate, complete with pool, gym, and chiller (AC) subsidies. Dubai\'s rent burden is ranked against other global cities in the [Salary-to-Rent Index](/reports/salary-to-rent-index).',
         ],
       },
       {
@@ -1514,34 +1514,34 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
     metaDescription:
       'See what a CA$100,000 salary is worth in Toronto after Canadian federal tax, Ontario provincial tax, CPP, EI, rent and living expenses.',
     directAnswer:
-      'Yes, CA$100,000 is a solid, respectable salary in Toronto, placing an individual comfortably above the citywide individual median worker income (~CA$58,000). After Canadian federal income tax, Ontario provincial tax, and statutory Canada Pension Plan (CPP) and Employment Insurance (EI) contributions, net take-home pay is roughly CA$6,184 per month (an effective tax rate of ~25.8%). While high rental costs consume a substantial portion of net pay, a single earner living in a 1-bedroom flat retains CA$1,988 monthly in savings.',
+      'Yes, CA$100,000 is a solid, respectable salary in Toronto, placing an individual comfortably above the [citywide individual median worker income](source:ca-statcan-toronto-2024) (~CA$58,000). After Canadian federal income tax, Ontario provincial tax, and statutory Canada Pension Plan (CPP) and Employment Insurance (EI) contributions, net take-home pay is roughly CA$6,184 per month (an effective tax rate of ~25.8%). While high rental costs consume a substantial portion of net pay, a single earner living in a 1-bedroom flat retains CA$1,988 monthly in savings.',
     sections: [
       {
         id: 'verdict',
         h2: 'Is CA$100K a good salary in Toronto?',
         paragraphs: [
-          'In Canada\'s financial and corporate capital, crossing the six-figure CA$100,000 mark provides genuine financial stability. It covers independent living in downtown or midtown Toronto, access to the TTC transit network, and healthy discretionary savings.',
+          'In Canada\'s financial and corporate capital, crossing the six-figure CA$100,000 mark provides genuine financial stability. It covers independent living in downtown or midtown [Toronto](/cities/toronto), access to the TTC transit network, and healthy discretionary savings.',
         ],
       },
       {
         id: 'taxes',
         h2: 'Canadian federal tax, Ontario provincial tax, and CPP/EI',
         paragraphs: [
-          'A Toronto salary is taxed federally by the CRA and provincially by Ontario. For a single filer earning CA$100,000: Federal Income Tax is CA$13,302; Ontario Provincial Tax is CA$6,723; Canada Pension Plan (CPP / CPP2) employee contributions equal CA$4,646; Employment Insurance (EI) equals CA$1,123. Total deductions equal CA$25,794.',
+          'A Toronto salary is taxed federally by the CRA and provincially by Ontario. For a single filer earning CA$100,000: [Federal Income Tax is CA$13,302](source:ca-cra-tax-2026); Ontario Provincial Tax is CA$6,723; Canada Pension Plan (CPP / CPP2) employee contributions equal CA$4,646; Employment Insurance (EI) equals CA$1,123. Total deductions equal CA$25,794.',
         ],
       },
       {
         id: 'take-home',
         h2: 'Monthly take-home pay on CA$100K',
         paragraphs: [
-          'Net take-home pay is approximately CA$6,184 per month (CA$74,206 per year, or roughly CA$2,854 bi-weekly), providing predictable cash flow.',
+          'Net take-home pay is approximately CA$6,184 per month (CA$74,206 per year, or roughly CA$2,854 bi-weekly), providing predictable cash flow. Try a different salary in the [salary after tax calculator](/salary-after-tax) to see your own breakdown.',
         ],
       },
       {
         id: 'housing-rent',
         h2: 'Housing affordability and rent in Toronto',
         paragraphs: [
-          'Rental housing in the Greater Toronto Area (GTA) has surged in recent years. A typical 1-bedroom condo downtown (King West, CityPlace, Liberty Village, Yonge & Eglinton) averages CA$2,300 to CA$2,600 per month. On a CA$100,000 salary, rent absorbs roughly 40% of net pay.',
+          'Rental housing in the Greater Toronto Area (GTA) has surged in recent years. A typical 1-bedroom condo downtown (King West, CityPlace, Liberty Village, Yonge & Eglinton) averages CA$2,300 to CA$2,600 per month. On a CA$100,000 salary, rent absorbs roughly 40% of net pay. Toronto\'s rent burden is ranked against other global cities in the [Salary-to-Rent Index](/reports/salary-to-rent-index).',
         ],
       },
       {
@@ -1827,21 +1827,21 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
     metaDescription:
       'See what an A$120,000 salary is worth in Sydney after ATO income tax brackets, Medicare levy, rental housing, living costs and savings.',
     directAnswer:
-      'Yes, A$120,000 is a very good salary in Sydney, placing an individual in the top 20% of Australian income earners and well above the national full-time median (~A$85,000). Under Australian Taxation Office (ATO) Stage 3 statutory tax brackets and the 2% Medicare levy, an A$120,000 gross salary yields approximately A$7,590 per month in net take-home pay (an effective tax rate of ~24.1%). In addition, Australian employers pay an extra 12% in mandatory superannuation retirement contributions on top of your base salary.',
+      'Yes, A$120,000 is a very good salary in Sydney, placing an individual in the top 20% of Australian income earners and well above the [national full-time median](source:au-abs-sydney-2024) (~A$85,000). Under Australian Taxation Office (ATO) Stage 3 statutory tax brackets and the 2% Medicare levy, an A$120,000 gross salary yields approximately A$7,590 per month in net take-home pay (an effective tax rate of ~24.1%). In addition, Australian employers pay an extra 12% in mandatory superannuation retirement contributions on top of your base salary.',
     sections: [
       {
         id: 'verdict',
         h2: 'Is A$120K a good salary in Sydney?',
         paragraphs: [
-          'Sydney is Australia\'s financial capital and most expensive housing market. Earning A$120,000 provides high living standards, allowing a single earner to rent an independent apartment in the Inner West, Eastern Suburbs, or Lower North Shore while enjoying Sydney\'s coastal lifestyle.',
+          '[Sydney](/cities/sydney) is Australia\'s financial capital and most expensive housing market. Earning A$120,000 provides high living standards, allowing a single earner to rent an independent apartment in the Inner West, Eastern Suburbs, or Lower North Shore while enjoying Sydney\'s coastal lifestyle.',
         ],
       },
       {
         id: 'taxes',
         h2: 'Australian tax context: ATO brackets and Medicare levy',
         paragraphs: [
-          'Under current ATO statutory schedules (incorporating Stage 3 tax reforms), Australian tax rates are progressive: 16% on income from A$18,201 to A$45,000; 30% from A$45,001 to A$135,000; plus a 2% Medicare levy across taxable income.',
-          'On A$120,000, total annual tax and Medicare equals A$28,920 (income tax A$26,520 plus Medicare levy A$2,400), leaving A$91,080 in annual take-home pay (~A$7,590/month).',
+          'Under current [ATO statutory schedules](source:au-ato-tax-2026) (incorporating Stage 3 tax reforms), Australian tax rates are progressive: 16% on income from A$18,201 to A$45,000; 30% from A$45,001 to A$135,000; plus a 2% Medicare levy across taxable income.',
+          'On A$120,000, total annual tax and Medicare equals A$28,920 (income tax A$26,520 plus Medicare levy A$2,400), leaving A$91,080 in annual take-home pay (~A$7,590/month). Check another salary with the [salary after tax calculator](/salary-after-tax).',
         ],
       },
       {
@@ -1855,7 +1855,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         id: 'housing-rent',
         h2: 'Housing and weekly rent in Sydney',
         paragraphs: [
-          'Australian rental markets quote rent weekly. Median 1-bedroom apartments in desirable Sydney suburbs range from A$620 to A$750 per week (~A$2,690 to A$3,250/month). On A$120,000, housing consumes roughly 38% to 42% of monthly take-home pay.',
+          'Australian rental markets quote rent weekly. Median 1-bedroom apartments in desirable Sydney suburbs range from A$620 to A$750 per week (~A$2,690 to A$3,250/month). On A$120,000, housing consumes roughly 38% to 42% of monthly take-home pay. Sydney\'s rent burden is ranked against other global cities in the [Salary-to-Rent Index](/reports/salary-to-rent-index).',
         ],
       },
       {
@@ -1921,13 +1921,13 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
     metaDescription:
       'See what an €80,000 salary is worth in Berlin after German income tax, solidarity surcharge, statutory social insurance, rent and living costs.',
     directAnswer:
-      'Yes, €80,000 is an excellent, upper-tier salary in Berlin, placing an individual in the top 12% of German income earners and well above the Berlin median worker income (~€46,000). While German payroll deductions (income tax and mandatory social insurance: health, pension, nursing care, unemployment) total approximately 39.9% for a single person in Tax Class 1 (Steuerklasse 1), €80,000 yields roughly €4,004 in monthly net take-home pay (€48,049 annually). With Berlin\'s moderate cost of living, you retain €1,670 monthly in savings after rent (€1,250) and essentials (€1,084).',
+      'Yes, €80,000 is an excellent, upper-tier salary in Berlin, placing an individual in the top 12% of German income earners and well above the [Berlin median worker income](source:de-destatis-berlin-2024) (~€46,000). While German payroll deductions (income tax and mandatory social insurance: health, pension, nursing care, unemployment) total approximately 39.9% for a single person in Tax Class 1 (Steuerklasse 1), €80,000 yields roughly €4,004 in monthly net take-home pay (€48,049 annually). With Berlin\'s moderate cost of living, you retain €1,670 monthly in savings after rent (€1,250) and essentials (€1,084).',
     sections: [
       {
         id: 'verdict',
         h2: 'Is €80K a good salary in Berlin?',
         paragraphs: [
-          'In Berlin\'s bustling international startup and tech ecosystem, €80,000 is a senior engineer or managerial wage. It affords an independent apartment in trendy neighborhoods like Mitte, Prenzlauer Berg, Friedrichshain, or Kreuzberg, with ample leisure and travel budget.',
+          'In [Berlin](/cities/berlin)\'s bustling international startup and tech ecosystem, €80,000 is a senior engineer or managerial wage. It affords an independent apartment in trendy neighborhoods like Mitte, Prenzlauer Berg, Friedrichshain, or Kreuzberg, with ample leisure and travel budget.',
         ],
       },
       {
@@ -1937,7 +1937,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
           'German payroll withholding is split between progressive Einkommensteuer (Income Tax) and the four pillars of statutory social security (Sozialabgaben), split 50/50 between employee and employer:',
         ],
         subsections: [
-          { h3: 'Income Tax (Lohnsteuer)', content: 'Progressive tariff brackets amounting to roughly €15,694 annually in wage tax on €80K.' },
+          { h3: 'Income Tax (Lohnsteuer)', content: 'Progressive tariff brackets amounting to roughly [€15,694 annually in wage tax](source:bzst-lohnsteuer-2024) on €80K.' },
           { h3: 'Pension Insurance (Rentenversicherung)', content: '9.3% employee share of gross up to the federal contribution ceiling.' },
           { h3: 'Health Insurance (Krankenversicherung)', content: '7.3% base + statutory supplementary contribution (~0.85%) up to the ceiling.' },
           { h3: 'Nursing Care & Unemployment', content: 'Nursing care (Pflegeversicherung) ~2.3% (for childless individuals) + Unemployment (Arbeitslosenversicherung) 1.3%.' },
@@ -1947,14 +1947,14 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         id: 'take-home',
         h2: 'Monthly take-home pay on €80K in Berlin',
         paragraphs: [
-          'Net take-home pay is approximately €4,004 per month (€48,049 annually) for a single employee without church tax in Steuerklasse 1 — wage tax of €15,694 per year plus social contributions of €16,257 per year, for total deductions of €31,951 (39.9%).',
+          'Net take-home pay is approximately €4,004 per month (€48,049 annually) for a single employee without church tax in Steuerklasse 1 — wage tax of €15,694 per year plus social contributions of €16,257 per year, for total deductions of €31,951 (39.9%). Model a different gross salary in the [salary after tax calculator](/salary-after-tax).',
         ],
       },
       {
         id: 'housing-rent',
         h2: 'Housing and rent in Berlin',
         paragraphs: [
-          'Finding an apartment in Berlin requires perseverance due to housing shortages, but rents remain moderate by Western European standards. A modern 1-bedroom flat (Warmmiete including heating and building fees) averages €1,200 to €1,500/month.',
+          'Finding an apartment in Berlin requires perseverance due to housing shortages, but rents remain moderate by Western European standards. A modern 1-bedroom flat (Warmmiete including heating and building fees) averages €1,200 to €1,500/month. Berlin\'s rent burden is ranked against other global cities in the [Salary-to-Rent Index](/reports/salary-to-rent-index).',
         ],
       },
       {
@@ -1981,7 +1981,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         id: 'methodology',
         h2: 'Methodology and sources',
         paragraphs: [
-          'Calculated using German Federal Ministry of Finance (BMF) statutory tax algorithms and statutory social insurance contribution ceilings for 2026.',
+          'Calculated using [German Federal Ministry of Finance (BMF) statutory tax algorithms](source:de-bmf-tax-2026) and statutory social insurance contribution ceilings for 2026.',
         ],
       },
     ],

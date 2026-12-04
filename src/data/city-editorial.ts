@@ -19,7 +19,7 @@ export interface CityEditorialProfile {
   transportAndMobility: string;
   peerCityComparison: string;
   dataProvenance: 'OBSERVED' | 'DERIVED';
-  primarySources: string[];
+  primarySources: { name: string; url: string }[];
   lastUpdated: string;
 }
 
@@ -46,7 +46,11 @@ export const VERIFIED_CITY_EDITORIAL: Record<string, CityEditorialProfile> = {
     peerCityComparison:
       'Compared to London, tech and finance salaries in New York are roughly 35% to 50% higher in dollar terms. But higher rents and out-of-pocket healthcare eat up a lot of that premium. Compared to Austin or Miami, living in New York costs you an extra 12% to 14% of your paycheck in direct state and local income taxes.',
     dataProvenance: 'OBSERVED',
-    primarySources: ['US Bureau of Labor Statistics (OEWS)', 'US Department of Housing and Urban Development (HUD FMR)', 'New York State Department of Taxation and Finance'],
+    primarySources: [
+      { name: 'US Bureau of Labor Statistics (OEWS)', url: 'https://www.bls.gov/oes/' },
+      { name: 'US Department of Housing and Urban Development (HUD FMR)', url: 'https://www.huduser.gov/portal/datasets/fmr.html' },
+      { name: 'New York State Department of Taxation and Finance', url: 'https://www.tax.ny.gov/pit/file/tax-tables/2025.htm' },
+    ],
     lastUpdated: 'October 2026',
   },
   london: {
@@ -71,7 +75,11 @@ export const VERIFIED_CITY_EDITORIAL: Record<string, CityEditorialProfile> = {
     peerCityComparison:
       'London gives you universal healthcare through the NHS without health insurance premiums, which is a massive relief compared to the US. But cash compensation lags behind New York or Zurich, meaning you save fewer raw dollars every month.',
     dataProvenance: 'OBSERVED',
-    primarySources: ['UK Office for National Statistics (ASHE / ONS)', 'HM Revenue & Customs (HMRC Statutory Schedules)', 'Transport for London (TfL Fares Index)'],
+    primarySources: [
+      { name: 'UK Office for National Statistics (ASHE / ONS)', url: 'https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/bulletins/annualsurveyofhoursandearnings/2025' },
+      { name: 'HM Revenue & Customs (HMRC Statutory Schedules)', url: 'https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027' },
+      { name: 'Transport for London (TfL Fares Index)', url: 'https://tfl.gov.uk/how-to-pay/fares' },
+    ],
     lastUpdated: 'October 2026',
   },
   dubai: {
@@ -96,7 +104,11 @@ export const VERIFIED_CITY_EDITORIAL: Record<string, CityEditorialProfile> = {
     peerCityComparison:
       'Compared to London or New York, the zero-tax environment lets you build wealth dramatically faster. Compared to Singapore, apartments in Dubai give you far more square footage for your money, though summer heat restricts outdoor life for nearly four months.',
     dataProvenance: 'OBSERVED',
-    primarySources: ['Dubai Statistics Center (DSC)', 'UAE Federal Tax Authority (FTA)', 'Dubai Land Department (RERA Rental Index)'],
+    primarySources: [
+      { name: 'Dubai Statistics Center (DSC)', url: 'https://www.dsc.gov.ae/en-us' },
+      { name: 'UAE Federal Tax Authority (FTA)', url: 'https://tax.gov.ae/en/' },
+      { name: 'Dubai Land Department (RERA Rental Index)', url: 'https://dubailand.gov.ae/en/' },
+    ],
     lastUpdated: 'October 2026',
   },
   toronto: {
@@ -121,7 +133,11 @@ export const VERIFIED_CITY_EDITORIAL: Record<string, CityEditorialProfile> = {
     peerCityComparison:
       'Compared to US tech hubs, Toronto salaries look lower once converted to US dollars, and top tax brackets hit sooner. But you get universal provincial healthcare (OHIP), clean streets, and far safer neighborhoods.',
     dataProvenance: 'OBSERVED',
-    primarySources: ['Statistics Canada (Labour Force Survey)', 'Canada Revenue Agency (CRA Payroll Schedules)', 'Canada Mortgage and Housing Corporation (CMHC)'],
+    primarySources: [
+      { name: 'Statistics Canada (Labour Force Survey)', url: 'https://www.statcan.gc.ca/' },
+      { name: 'Canada Revenue Agency (CRA Payroll Schedules)', url: 'https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll.html' },
+      { name: 'Canada Mortgage and Housing Corporation (CMHC)', url: 'https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/market-reports/rental-market-reports-major-centres' },
+    ],
     lastUpdated: 'October 2026',
   },
   sf: {
@@ -146,7 +162,12 @@ export const VERIFIED_CITY_EDITORIAL: Record<string, CityEditorialProfile> = {
     peerCityComparison:
       'Moving from SF to Austin or Seattle instantly saves you 9% to 10% in state income taxes. But nowhere else in the world matches San Francisco’s sheer concentration of venture capital, senior tech jobs, and startup equity upside.',
     dataProvenance: 'OBSERVED',
-    primarySources: ['US Bureau of Labor Statistics (OEWS SF Metro)', 'California Franchise Tax Board (FTB)', 'San Francisco Rent Board & HUD FMR'],
+    primarySources: [
+      { name: 'US Bureau of Labor Statistics (OEWS SF Metro)', url: 'https://www.bls.gov/oes/' },
+      { name: 'California Franchise Tax Board (FTB)', url: 'https://www.ftb.ca.gov' },
+      { name: 'San Francisco Rent Board', url: 'https://www.sf.gov/departments--rent-board--about' },
+      { name: 'HUD Fair Market Rent (FMR)', url: 'https://www.huduser.gov/portal/datasets/fmr.html' },
+    ],
     lastUpdated: 'October 2026',
   },
   austin: {
@@ -171,7 +192,11 @@ export const VERIFIED_CITY_EDITORIAL: Record<string, CityEditorialProfile> = {
     peerCityComparison:
       'Compared to the Bay Area or New York, the state tax savings alone feel like an immediate raise. Compared to Dallas or Houston, Austin rents carry a 15% to 20% lifestyle premium for its outdoor culture, music scene, and Hill Country vibes.',
     dataProvenance: 'OBSERVED',
-    primarySources: ['US Bureau of Labor Statistics (Austin-Round Rock)', 'Texas Comptroller of Public Accounts', 'Austin Board of Realtors (ABOR)'],
+    primarySources: [
+      { name: 'US Bureau of Labor Statistics (Austin-Round Rock)', url: 'https://www.bls.gov/oes/' },
+      { name: 'Texas Comptroller of Public Accounts', url: 'https://comptroller.texas.gov/economy/fiscal-notes/' },
+      { name: 'Austin Board of Realtors (ABOR)', url: 'https://www.abor.com' },
+    ],
     lastUpdated: 'October 2026',
   },
   sydney: {
@@ -196,7 +221,11 @@ export const VERIFIED_CITY_EDITORIAL: Record<string, CityEditorialProfile> = {
     peerCityComparison:
       'Sydney offers world-class beaches, clean air, and universal healthcare. Compared to Melbourne, Sydney rents run 20% to 25% higher, but harbor views and sunny coastal lifestyle make up for it.',
     dataProvenance: 'OBSERVED',
-    primarySources: ['Australian Bureau of Statistics (ABS)', 'Australian Taxation Office (ATO Individual Schedules)', 'NSW Department of Communities and Justice Rent Reports'],
+    primarySources: [
+      { name: 'Australian Bureau of Statistics (ABS)', url: 'https://www.abs.gov.au/statistics/labour/earnings-and-working-conditions' },
+      { name: 'Australian Taxation Office (ATO Individual Schedules)', url: 'https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents' },
+      { name: 'NSW Department of Communities and Justice Rent Reports', url: 'https://dcj.nsw.gov.au/about-us/families-and-communities-statistics/housing-rent-and-sales/previous-rent-and-sales-reports.html' },
+    ],
     lastUpdated: 'October 2026',
   },
   berlin: {
@@ -221,7 +250,11 @@ export const VERIFIED_CITY_EDITORIAL: Record<string, CityEditorialProfile> = {
     peerCityComparison:
       'Salaries in Berlin are about 10% to 15% lower than Munich or Frankfurt, but everyday living costs and creative culture make up for the difference. Compared to New York or London, healthcare and rents are vastly more affordable.',
     dataProvenance: 'OBSERVED',
-    primarySources: ['Statistisches Bundesamt (Destatis)', 'Bundesministerium der Finanzen (BMF Lohnsteuertabellen)', 'Investitionsbank Berlin (IBB Housing Market Report)'],
+    primarySources: [
+      { name: 'Statistisches Bundesamt (Destatis)', url: 'https://www.destatis.de/EN/Themes/Labour/Earnings/Earnings-Earnings-Differences/Tables/liste-average-gross-monthly-earnings.html' },
+      { name: 'Bundesministerium der Finanzen (BMF Lohnsteuertabellen)', url: 'https://www.bmf-steuerrechner.de/' },
+      { name: 'Investitionsbank Berlin (IBB Housing Market Report)', url: 'https://www.ibb.de/en/about-us/publications/publications.html' },
+    ],
     lastUpdated: 'October 2026',
   },
   singapore: {
@@ -246,7 +279,11 @@ export const VERIFIED_CITY_EDITORIAL: Record<string, CityEditorialProfile> = {
     peerCityComparison:
       'Compared to New York or London, Singapore’s low tax rates let you keep an extra 20% to 25% of your gross earnings. Compared to Dubai, Singapore offers year-round walkability, lush greenery, and world-class public transit.',
     dataProvenance: 'OBSERVED',
-    primarySources: ['Ministry of Manpower Singapore (MOM Labour Force Survey)', 'Inland Revenue Authority of Singapore (IRAS Tax Schedules)', 'Urban Redevelopment Authority (URA Rental Index)'],
+    primarySources: [
+      { name: 'Ministry of Manpower Singapore (MOM Labour Force Survey)', url: 'https://stats.mom.gov.sg/statistics/employment/' },
+      { name: 'Inland Revenue Authority of Singapore (IRAS Tax Schedules)', url: 'https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/individual-income-tax-rates' },
+      { name: 'Urban Redevelopment Authority (URA Rental Index)', url: 'https://eservice.ura.gov.sg/property-market-information/pmiResidentialTimeseries' },
+    ],
     lastUpdated: 'October 2026',
   },
   zurich: {
@@ -271,7 +308,11 @@ export const VERIFIED_CITY_EDITORIAL: Record<string, CityEditorialProfile> = {
     peerCityComparison:
       'Compared to London, gross salaries in Zurich are 30% to 50% higher, while effective income tax is nearly 15 percentage points lower, generating significantly higher absolute savings. Compared to Berlin, Zurich consumer prices are roughly 60% higher, but net take-home pay is more than double, resulting in superior global purchasing power.',
     dataProvenance: 'OBSERVED',
-    primarySources: ['Eidgenössische Steuerverwaltung (ESTV)', 'Bundesamt für Statistik (BFS)', 'Statistisches Amt Kanton Zürich'],
+    primarySources: [
+      { name: 'Eidgenössische Steuerverwaltung (ESTV)', url: 'https://www.estv.admin.ch/en' },
+      { name: 'Bundesamt für Statistik (BFS)', url: 'https://www.bfs.admin.ch' },
+      { name: 'Statistisches Amt Kanton Zürich', url: 'https://opendata.swiss/en/organization/kanton-zuerich' },
+    ],
     lastUpdated: 'October 2026',
   },
   miami: {
@@ -296,7 +337,12 @@ export const VERIFIED_CITY_EDITORIAL: Record<string, CityEditorialProfile> = {
     peerCityComparison:
       'Compared to New York City, a $90,000 salary in Miami yields roughly $580 more in net cash every single month due to zero state and local income tax, and median 1-bedroom rents are roughly $500 cheaper ($2,150 vs $2,655 HUD FMR). Compared to Austin (which also features 0% state income tax), Miami rental and auto insurance costs are roughly 15% to 20% higher, but coastal lifestyle and international airport connectivity provide distinct lifestyle value.',
     dataProvenance: 'OBSERVED',
-    primarySources: ['US Bureau of Labor Statistics (OEWS)', 'US Department of Housing and Urban Development (HUD FMR)', 'Florida Department of Revenue', 'Internal Revenue Service (IRS)'],
+    primarySources: [
+      { name: 'US Bureau of Labor Statistics (OEWS)', url: 'https://www.bls.gov/oes/' },
+      { name: 'US Department of Housing and Urban Development (HUD FMR)', url: 'https://www.huduser.gov/portal/datasets/fmr.html' },
+      { name: 'Florida Department of Revenue', url: 'https://floridarevenue.com/taxes' },
+      { name: 'Internal Revenue Service (IRS)', url: 'https://www.irs.gov/filing/federal-income-tax-rates-and-brackets' },
+    ],
     lastUpdated: 'October 2026',
   },
 };
@@ -379,7 +425,7 @@ export function renderCityEditorialHtml(cityId: string): string {
         </div>
         <div>
           <span class="font-semibold text-slate-700">Primary Official Sources:</span>
-          <span class="text-slate-600">${profile.primarySources.join(', ')}</span>
+          <span class="text-slate-600">${profile.primarySources.map((s) => `<a href="${s.url}" target="_blank" rel="noopener noreferrer" class="underline decoration-slate-300 underline-offset-2 hover:text-teal-700">${s.name}</a>`).join(', ')}</span>
         </div>
         <div class="text-slate-500">
           Last reviewed: ${profile.lastUpdated} • Methodology: Deterministic statutory tables and spatial consumer price baskets.

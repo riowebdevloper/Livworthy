@@ -20,9 +20,29 @@
       "jurisdiction": "Global"
     },
     {
-      "name": "IRS, HMRC, FTA, ATO, CRA Tax Bulletins",
-      "url": "https://www.livworthy.com/sources",
-      "jurisdiction": "International"
+      "name": "Internal Revenue Service (IRS)",
+      "url": "https://www.irs.gov/filing/federal-income-tax-rates-and-brackets",
+      "jurisdiction": "United States"
+    },
+    {
+      "name": "HM Revenue & Customs (HMRC)",
+      "url": "https://www.gov.uk/government/organisations/hm-revenue-customs",
+      "jurisdiction": "United Kingdom"
+    },
+    {
+      "name": "Federal Tax Authority (FTA)",
+      "url": "https://tax.gov.ae",
+      "jurisdiction": "United Arab Emirates"
+    },
+    {
+      "name": "Australian Taxation Office (ATO)",
+      "url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
+      "jurisdiction": "Australia"
+    },
+    {
+      "name": "Canada Revenue Agency (CRA)",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html",
+      "jurisdiction": "Canada"
     }
   ],
   "summaryInsights": [

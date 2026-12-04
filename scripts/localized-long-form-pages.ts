@@ -384,6 +384,30 @@ export function createLocalizedLongFormPages(baseUrl: string): LocalizedSeoPage[
           </section>
         `;
         add(`guides/${g.slug}`, locG.seoTitle || title, locG.seoDescription || intro, body, 'Article', 'monthly', 0.8, 'index, follow');
+      } else if (loc === 'en') {
+        // English fallback: guides without a hand-written LOCALIZED_GUIDES['en']
+        // entry render their verified SALARY_GUIDES fields instead of the
+        // generic template stub, so /en/ copies carry the real figures.
+        const body = `
+          <h1 class="text-3xl font-extrabold text-[#102A2E]">${esc(g.title)}</h1>
+          <div class="mt-4 p-5 bg-[#E8F3F1] border border-[#BCE1DC] rounded-xl text-sm font-semibold text-[#102A2E] leading-relaxed">
+            ${esc(g.headlineSummary)}
+          </div>
+          <section class="mt-6 space-y-2">
+            <h2 class="text-lg font-bold text-[#102A2E]">Take-home pay and budget breakdown</h2>
+            <p class="text-sm text-slate-700 leading-relaxed">${esc(g.lifestyleContext)}</p>
+          </section>
+          <section class="mt-6 space-y-2">
+            <h2 class="text-lg font-bold text-[#102A2E]">How this salary compares</h2>
+            <p class="text-sm text-slate-700 leading-relaxed">${esc(g.benchmarkContext)}</p>
+          </section>
+          <div class="mt-8">${link(`/${loc}/salary-worth`, t.nav.tabSalaryWorth)}</div>
+          <section class="mt-8 pt-6 border-t border-slate-200 flex flex-wrap gap-4 text-xs font-semibold text-teal-800">
+            <a href="/methodology" class="hover:underline">${esc(t.common.methodology)} →</a>
+            <a href="/sources" class="hover:underline">${esc(t.common.evidence)} →</a>
+          </section>
+        `;
+        add(`guides/${g.slug}`, title, intro, body, 'Article', 'monthly', 0.6, 'noindex, follow');
       } else {
         const body = `
           <h1 class="text-3xl font-extrabold">${esc(title)}</h1>

@@ -273,9 +273,9 @@ export function getSalaryToRentIndexReport(): EmpiricalReportMetadata {
       'Rent burden threshold: Below 30% is considered financially sound; 30–40% is moderate; above 40% represents significant housing cost distress.',
     ],
     primarySources: [
-      { name: 'U.S. Department of Housing and Urban Development (HUD FMR FY2026)', url: 'https://www.huduser.gov', jurisdiction: 'United States' },
-      { name: 'UK Valuation Office Agency / ONS', url: 'https://www.ons.gov.uk', jurisdiction: 'United Kingdom' },
-      { name: 'Statistisches Bundesamt (Destatis)', url: 'https://www.destatis.de', jurisdiction: 'Germany' },
+      { name: 'U.S. Department of Housing and Urban Development (HUD FMR FY2026)', url: 'https://www.huduser.gov/portal/datasets/fmr.html', jurisdiction: 'United States' },
+      { name: 'UK Valuation Office Agency / ONS', url: 'https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/priceindexofprivaterentsukmonthlypricestatistics', jurisdiction: 'United Kingdom' },
+      { name: 'Statistisches Bundesamt (Destatis)', url: 'https://www.destatis.de/EN/Themes/Labour/Earnings/Earnings-Earnings-Differences/Tables/liste-average-gross-monthly-earnings.html', jurisdiction: 'Germany' },
     ],
     summaryInsights: [
       'Austin (30%), Zurich (32%), and Dubai (34%) offer the most favorable salary-to-rent profiles (<35% of net pay), affording median professionals substantial uncommitted savings.',
@@ -340,7 +340,11 @@ export function getRelocationSalaryGapReport(): EmpiricalReportMetadata {
     ],
     primarySources: [
       { name: 'LivWorthy Inverse Solving Engine', url: 'https://www.livworthy.com/methodology', jurisdiction: 'Global' },
-      { name: 'IRS, HMRC, FTA, ATO, CRA Tax Bulletins', url: 'https://www.livworthy.com/sources', jurisdiction: 'International' },
+      { name: 'Internal Revenue Service (IRS)', url: 'https://www.irs.gov/filing/federal-income-tax-rates-and-brackets', jurisdiction: 'United States' },
+      { name: 'HM Revenue & Customs (HMRC)', url: 'https://www.gov.uk/government/organisations/hm-revenue-customs', jurisdiction: 'United Kingdom' },
+      { name: 'Federal Tax Authority (FTA)', url: 'https://tax.gov.ae', jurisdiction: 'United Arab Emirates' },
+      { name: 'Australian Taxation Office (ATO)', url: 'https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents', jurisdiction: 'Australia' },
+      { name: 'Canada Revenue Agency (CRA)', url: 'https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html', jurisdiction: 'Canada' },
     ],
     summaryInsights: [
       'Employees relocating from London to Dubai can take a 12% lower gross package while still increasing their net disposable savings by over £15,000 annually.',
