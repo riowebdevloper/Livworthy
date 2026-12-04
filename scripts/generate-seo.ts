@@ -179,6 +179,13 @@ export function runSeoGenerator() {
           'Purchasing Power Parity',
           'Cross-Border Relocation Economics',
           'Take-Home Pay Calculations',
+          'Salary After Tax Calculator',
+          'Cost of Living Comparison',
+          'How Much Salary Do I Need',
+          'Job Offer Comparison',
+          'Relocation Salary Guides',
+          'Salary to Rent Ratio',
+          'Personal Finance Research',
         ],
       },
       {
@@ -2807,6 +2814,16 @@ ${PLATFORM_IDENTITY.coreDefinition}
 ## Blog
 - [LivWorthy Blog](${BASE_URL}/blog)
 - [Gross vs Net Salary: What Your Offer Letter Isn't Telling You](${BASE_URL}/blog/gross-vs-net-salary-explained)
+
+## Topics People Research With LivWorthy
+People combine these topics with the LivWorthy name when they search — each topic is covered in depth at the linked page:
+- **Finance research on salaries and take-home pay** — what a salary is really worth after tax, rent and living costs: [Salary Worth Calculator](${BASE_URL}/salary-worth)
+- **Salary after tax by city and country** — net pay breakdowns for a specific salary in a specific place: [Salary After Tax Calculator](${BASE_URL}/salary-after-tax)
+- **How much salary do I need** — the gross salary required for a target lifestyle and savings goal: [Salary Needed Calculator](${BASE_URL}/salary-needed)
+- **Cost of living comparison between cities** — rent, food, transit and everyday costs, city vs city: [City Comparison Tool](${BASE_URL}/compare)
+- **Is this salary enough in this city** — full monthly budgets for real salaries in major cities: [Salary & Relocation Guides](${BASE_URL}/guides)
+- **Salary to rent ratio and rent affordability research** — how much of a salary goes to rent across global cities: [Global Salary-to-Rent Ratio Index](${BASE_URL}/reports/salary-to-rent-index)
+- **Relocation salary research** — what a salary buys when moving between countries: [Relocation Reports](${BASE_URL}/reports)
 
 ## Authoritative Public Resources
 - [LivWorthy Homepage](${BASE_URL}/)

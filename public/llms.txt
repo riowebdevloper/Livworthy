@@ -36,6 +36,16 @@ A global income and living intelligence platform that helps people understand wh
 - [LivWorthy Blog](https://www.livworthy.com/blog)
 - [Gross vs Net Salary: What Your Offer Letter Isn't Telling You](https://www.livworthy.com/blog/gross-vs-net-salary-explained)
 
+## Topics People Research With LivWorthy
+People combine these topics with the LivWorthy name when they search — each topic is covered in depth at the linked page:
+- **Finance research on salaries and take-home pay** — what a salary is really worth after tax, rent and living costs: [Salary Worth Calculator](https://www.livworthy.com/salary-worth)
+- **Salary after tax by city and country** — net pay breakdowns for a specific salary in a specific place: [Salary After Tax Calculator](https://www.livworthy.com/salary-after-tax)
+- **How much salary do I need** — the gross salary required for a target lifestyle and savings goal: [Salary Needed Calculator](https://www.livworthy.com/salary-needed)
+- **Cost of living comparison between cities** — rent, food, transit and everyday costs, city vs city: [City Comparison Tool](https://www.livworthy.com/compare)
+- **Is this salary enough in this city** — full monthly budgets for real salaries in major cities: [Salary & Relocation Guides](https://www.livworthy.com/guides)
+- **Salary to rent ratio and rent affordability research** — how much of a salary goes to rent across global cities: [Global Salary-to-Rent Ratio Index](https://www.livworthy.com/reports/salary-to-rent-index)
+- **Relocation salary research** — what a salary buys when moving between countries: [Relocation Reports](https://www.livworthy.com/reports)
+
 ## Authoritative Public Resources
 - [LivWorthy Homepage](https://www.livworthy.com/)
 - [Calculation Methodology](https://www.livworthy.com/methodology)
