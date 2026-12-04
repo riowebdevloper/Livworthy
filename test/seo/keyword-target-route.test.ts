@@ -8,6 +8,58 @@ console.log('🧪 Running Keyword Target Route Alignment Test Suite...');
 
 const distDir = path.resolve('dist');
 
+// Indexability ground truth: the shipped sitemaps. A URL is indexable only if
+// it is listed in a sitemap-*.xml AND its rendered page does not declare
+// noindex. Keyword targets must ALWAYS be indexable — a tracked keyword whose
+// target page is excluded from search can never rank, so this test fails on
+// any noindex / non-sitemap target (Gap 1: 23 of 73 targets once pointed at
+// noindex pages and this suite encoded that state instead of flagging it).
+function normalizeUrl(u: string): string {
+  return u.replace(/\/$/, '');
+}
+
+function loadIndexableUrls(): Set<string> {
+  const urls = new Set<string>();
+  const dirs = [distDir, path.resolve('public')];
+  for (const dir of dirs) {
+    if (!fs.existsSync(dir)) continue;
+    const files = fs
+      .readdirSync(dir)
+      .filter((f) => /^sitemap-.+\.xml$/.test(f));
+    if (files.length === 0) continue;
+    for (const file of files) {
+      const xml = fs.readFileSync(path.join(dir, file), 'utf-8');
+      for (const match of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+        urls.add(normalizeUrl(match[1].trim()));
+      }
+    }
+    break;
+  }
+  return urls;
+}
+
+const indexableUrls = loadIndexableUrls();
+assert.ok(
+  indexableUrls.size > 0,
+  'Indexable URL set must be loadable from sitemap-*.xml (dist/ or public/)'
+);
+console.log(`Loaded ${indexableUrls.size} indexable URLs from sitemaps.`);
+
+function assertTargetIndexable(label: string, url: string, htmlPath: string) {
+  // Invariant: target must be listed in the sitemaps
+  assert.ok(
+    indexableUrls.has(normalizeUrl(url)),
+    `${label} targetUrl "${url}" must be indexable: it is not listed in any sitemap-*.xml`
+  );
+  // Invariant: target page must not declare noindex
+  const html = fs.readFileSync(htmlPath, 'utf-8');
+  assert.ok(
+    !html.includes('content="noindex'),
+    `${label} target page ${htmlPath} must be indexable (must not be marked noindex)`
+  );
+  return html;
+}
+
 // Test all target URLs in MULTILINGUAL_KEYWORD_DATABASE
 console.log(`Checking ${MULTILINGUAL_KEYWORD_DATABASE.length} keywords in MULTILINGUAL_KEYWORD_DATABASE...`);
 
@@ -32,38 +84,8 @@ for (const item of MULTILINGUAL_KEYWORD_DATABASE) {
       `Keyword [${item.id}] targetUrl path "${parsed.pathname}" must exist in dist/ (${path.relative(distDir, htmlPath)})`
     );
 
-    const html = fs.readFileSync(htmlPath, 'utf-8');
-
-    // Invariant 3: Indexability policy compliance
-    // Stage 4 cleanup exception: the six per-city tool pages are deliberately
-    // noindex, follow (removed from sitemaps); keyword entries still targeting
-    // them must find them noindex rather than indexable.
-    const STAGE4_DEMOTED_CITY_TOOL_PATHS = new Set([
-      '/salary-after-tax/new-york',
-      '/salary-needed/new-york',
-      '/cost-of-living/new-york',
-      '/salary-after-tax/london',
-      '/salary-needed/london',
-      '/salary-after-tax/dubai',
-    ]);
-    const isTier1 = ['en', 'es', 'fr', 'ar', 'de', 'pt', 'hi', 'ur', 'zh', 'ja'].includes(item.locale);
-    if (STAGE4_DEMOTED_CITY_TOOL_PATHS.has(parsed.pathname.replace(/\/$/, ''))) {
-      assert.ok(
-        html.includes('content="noindex'),
-        `Stage 4 Keyword [${item.id}] target page ${htmlPath} must be noindex, follow (Stage 4 per-city tool demotion)`
-      );
-    } else if (isTier1) {
-      assert.ok(
-        !html.includes('content="noindex'),
-        `Tier-1 Keyword [${item.id}] target page ${htmlPath} must be indexable (must not be marked noindex)`
-      );
-    } else {
-      // Tier-2 locales are PUBLISHED_UI and must declare noindex per Section 28 / Test 4 policy
-      assert.ok(
-        html.includes('content="noindex'),
-        `Tier-2 Keyword [${item.id}] target page ${htmlPath} must declare noindex until promoted to Tier-1`
-      );
-    }
+    // Invariant 3: Target must be indexable (sitemap-listed, not noindex)
+    const html = assertTargetIndexable(`Keyword [${item.id}]`, url, htmlPath);
 
     // Invariant 4: Canonical tag matches target or base canonical
     const canonicalMatch = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i);
@@ -99,6 +121,9 @@ for (const item of PRIORITY_KEYWORD_CLUSTERS) {
       fs.existsSync(htmlPath),
       `Cluster keyword "${item.keyword}" targetUrl "${parsed.pathname}" must exist in dist/ (${path.relative(distDir, htmlPath)})`
     );
+
+    // Invariant: Cluster target must be indexable (sitemap-listed, not noindex)
+    assertTargetIndexable(`Cluster keyword "${item.keyword}"`, url, htmlPath);
   }
 }
 console.log(`✅ PASS: All ${PRIORITY_KEYWORD_CLUSTERS.length} priority rank tracking clusters target clean indexable routes.`);

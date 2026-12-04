@@ -35,7 +35,7 @@ export const PRIORITY_KEYWORD_CLUSTERS: Omit<TrackedKeywordItem, 'id' | 'current
   },
   {
     keyword: 'NYC salary calculator',
-    targetUrl: 'https://www.livworthy.com/salary-after-tax/new-york',
+    targetUrl: 'https://www.livworthy.com/cities/nyc',
     locale: 'en',
     country: 'US',
     device: 'desktop',
@@ -46,7 +46,7 @@ export const PRIORITY_KEYWORD_CLUSTERS: Omit<TrackedKeywordItem, 'id' | 'current
   },
   {
     keyword: 'NYC take home pay calculator',
-    targetUrl: 'https://www.livworthy.com/salary-after-tax/new-york',
+    targetUrl: 'https://www.livworthy.com/cities/nyc',
     locale: 'en',
     country: 'US',
     device: 'mobile',
@@ -57,7 +57,7 @@ export const PRIORITY_KEYWORD_CLUSTERS: Omit<TrackedKeywordItem, 'id' | 'current
   },
   {
     keyword: 'salary needed to live in New York',
-    targetUrl: 'https://www.livworthy.com/salary-needed/new-york',
+    targetUrl: 'https://www.livworthy.com/cities/nyc',
     locale: 'en',
     country: 'US',
     device: 'desktop',
@@ -79,7 +79,7 @@ export const PRIORITY_KEYWORD_CLUSTERS: Omit<TrackedKeywordItem, 'id' | 'current
   },
   {
     keyword: 'London salary after tax',
-    targetUrl: 'https://www.livworthy.com/salary-after-tax/london',
+    targetUrl: 'https://www.livworthy.com/cities/london',
     locale: 'en',
     country: 'GB',
     device: 'desktop',
@@ -134,7 +134,7 @@ export const PRIORITY_KEYWORD_CLUSTERS: Omit<TrackedKeywordItem, 'id' | 'current
   },
   {
     keyword: 'cost of living New York',
-    targetUrl: 'https://www.livworthy.com/cost-of-living/new-york',
+    targetUrl: 'https://www.livworthy.com/cities/nyc',
     locale: 'en',
     country: 'US',
     device: 'desktop',
@@ -156,7 +156,7 @@ export const PRIORITY_KEYWORD_CLUSTERS: Omit<TrackedKeywordItem, 'id' | 'current
   },
   {
     keyword: 'cuanto necesito para vivir en nueva york',
-    targetUrl: 'https://www.livworthy.com/es',
+    targetUrl: 'https://www.livworthy.com/es/salary-needed',
     locale: 'es',
     country: 'US',
     device: 'mobile',
@@ -178,7 +178,7 @@ export const PRIORITY_KEYWORD_CLUSTERS: Omit<TrackedKeywordItem, 'id' | 'current
   },
   {
     keyword: 'تكلفة المعيشة في دبي',
-    targetUrl: 'https://www.livworthy.com/ar',
+    targetUrl: 'https://www.livworthy.com/ar/cost-of-living',
     locale: 'ar',
     country: 'AE',
     device: 'mobile',
