@@ -80,14 +80,19 @@ async function runMultilingualSeoSuite() {
     const html = fs.readFileSync(htmlPath, 'utf-8');
     const expectedCanonical = `https://www.livworthy.com/${loc}`;
 
-    // Self-canonical check
+    // Self-canonical check (Stage 4: /en keeps its self-canonical like every
+    // other demoted page on the site; only its robots directive changed)
     assert(
       html.includes(`<link rel="canonical" href="${expectedCanonical}" />`),
       `[Self-Canonical] /${loc} declares self-canonical ${expectedCanonical}`
     );
 
-    // Robots check
-    assert(html.includes('<meta name="robots" content="index, follow" />'), `/${loc} is indexable`);
+    // Robots check (Stage 4: /en hub is noindex, follow; other locale hubs stay indexable)
+    if (loc === 'en') {
+      assert(html.includes('<meta name="robots" content="noindex, follow" />'), `/en is noindex, follow (Stage 4 duplicate demotion)`);
+    } else {
+      assert(html.includes('<meta name="robots" content="index, follow" />'), `/${loc} is indexable`);
+    }
 
     // Title check
     const titleMatch = html.match(/<title>(.*?)<\/title>/);
@@ -113,11 +118,14 @@ async function runMultilingualSeoSuite() {
     // Answer-first direct answer block
     assert(html.includes('class="direct-answer'), `[Direct Answer] /${loc} contains answer-first block`);
 
-    // Hreflang reciprocal alternates check
-    assert(html.includes(`hreflang="${loc}" href="https://www.livworthy.com/${loc}"`), `/${loc} contains self-hreflang`);
-    assert(html.includes('hreflang="x-default" href="https://www.livworthy.com/"'), `/${loc} contains x-default hreflang`);
-    assert(html.includes('hreflang="en" href="https://www.livworthy.com/en"'), `/${loc} contains en hreflang`);
-    assert(html.includes('hreflang="ar" href="https://www.livworthy.com/ar"'), `/${loc} contains ar hreflang`);
+    // Hreflang reciprocal alternates check (indexable locale hubs only;
+    // the noindex /en duplicate emits no hreflang cluster)
+    if (loc !== 'en') {
+      assert(html.includes(`hreflang="${loc}" href="https://www.livworthy.com/${loc}"`), `/${loc} contains self-hreflang`);
+      assert(html.includes('hreflang="x-default" href="https://www.livworthy.com/"'), `/${loc} contains x-default hreflang`);
+      assert(html.includes('hreflang="en" href="https://www.livworthy.com/en"'), `/${loc} contains en hreflang`);
+      assert(html.includes('hreflang="ar" href="https://www.livworthy.com/ar"'), `/${loc} contains ar hreflang`);
+    }
 
     // Structured data check
     assert(html.includes('application/ld+json'), `/${loc} contains structured data script`);
@@ -129,14 +137,24 @@ async function runMultilingualSeoSuite() {
 
   for (const loc of TIER_1_LOCALES) {
     const sitemapName = `sitemap-${loc}.xml`;
+    // Stage 4 cleanup: sitemap-en.xml was removed from generation and from the
+    // sitemap index (/en/* are noindex duplicates of the root English routes).
+    if (loc === 'en') {
+      assert(!sitemapIndexContent.includes(sitemapName), `sitemap.xml index excludes ${sitemapName} (Stage 4)`);
+      assert(!fs.existsSync(path.join(distDir, sitemapName)), `${sitemapName} is not generated in dist/ (Stage 4)`);
+      continue;
+    }
     assert(sitemapIndexContent.includes(sitemapName), `sitemap.xml index includes ${sitemapName}`);
 
     const locSitemapPath = path.join(distDir, sitemapName);
     assert(fs.existsSync(locSitemapPath), `${sitemapName} exists on disk in dist/`);
     const locSitemapContent = fs.readFileSync(locSitemapPath, 'utf-8');
     assert(locSitemapContent.includes(`https://www.livworthy.com/${loc}`), `${sitemapName} includes root url for /${loc}`);
-    assert(locSitemapContent.includes(`https://www.livworthy.com/${loc}/cities/nyc`), `${sitemapName} includes canonical localized city routes`);
-    assert(locSitemapContent.includes(`https://www.livworthy.com/${loc}/guides/nyc-100k`), `${sitemapName} includes canonical localized guide routes`);
+    // Stage 4 cleanup: localized tool pages stay in the per-locale sitemaps,
+    // localized guide + city pages are noindex and removed from them.
+    assert(locSitemapContent.includes(`https://www.livworthy.com/${loc}/salary-worth`), `${sitemapName} includes localized tool routes`);
+    assert(!locSitemapContent.includes(`https://www.livworthy.com/${loc}/cities/`), `${sitemapName} excludes localized city routes (Stage 4 noindex)`);
+    assert(!locSitemapContent.includes(`https://www.livworthy.com/${loc}/guides/`), `${sitemapName} excludes localized guide routes (Stage 4 noindex)`);
     assert(!locSitemapContent.includes('?tab='), `${sitemapName} excludes query-parameter pseudo-pages`);
   }
 

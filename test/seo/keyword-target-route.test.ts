@@ -35,8 +35,24 @@ for (const item of MULTILINGUAL_KEYWORD_DATABASE) {
     const html = fs.readFileSync(htmlPath, 'utf-8');
 
     // Invariant 3: Indexability policy compliance
+    // Stage 4 cleanup exception: the six per-city tool pages are deliberately
+    // noindex, follow (removed from sitemaps); keyword entries still targeting
+    // them must find them noindex rather than indexable.
+    const STAGE4_DEMOTED_CITY_TOOL_PATHS = new Set([
+      '/salary-after-tax/new-york',
+      '/salary-needed/new-york',
+      '/cost-of-living/new-york',
+      '/salary-after-tax/london',
+      '/salary-needed/london',
+      '/salary-after-tax/dubai',
+    ]);
     const isTier1 = ['en', 'es', 'fr', 'ar', 'de', 'pt', 'hi', 'ur', 'zh', 'ja'].includes(item.locale);
-    if (isTier1) {
+    if (STAGE4_DEMOTED_CITY_TOOL_PATHS.has(parsed.pathname.replace(/\/$/, ''))) {
+      assert.ok(
+        html.includes('content="noindex'),
+        `Stage 4 Keyword [${item.id}] target page ${htmlPath} must be noindex, follow (Stage 4 per-city tool demotion)`
+      );
+    } else if (isTier1) {
       assert.ok(
         !html.includes('content="noindex'),
         `Tier-1 Keyword [${item.id}] target page ${htmlPath} must be indexable (must not be marked noindex)`

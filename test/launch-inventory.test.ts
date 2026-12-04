@@ -167,11 +167,21 @@ assert.ok(sitemapIndex.includes('sitemap-relocation.xml'), 'sitemap.xml must ref
 const sitemapRelocationPath = path.join(distDir, 'sitemap-relocation.xml');
 assert.ok(fs.existsSync(sitemapRelocationPath), 'sitemap-relocation.xml must exist');
 const sitemapRelocation = fs.readFileSync(sitemapRelocationPath, 'utf-8');
+// Stage 4 cleanup: the three unverified corridors are noindex, follow and are
+// removed from sitemap-relocation.xml (their pages still exist, checked above).
+const stage4DemotedCorridors = ['mumbai-to-dubai', 'bengaluru-to-singapore', 'mumbai-to-singapore'];
 for (const slug of requiredCorridors) {
-  assert.ok(
-    sitemapRelocation.includes(`/relocation/${slug}`),
-    `sitemap-relocation.xml must include /relocation/${slug}`
-  );
+  if (stage4DemotedCorridors.includes(slug)) {
+    assert.ok(
+      !sitemapRelocation.includes(`/relocation/${slug}`),
+      `sitemap-relocation.xml must exclude noindex corridor /relocation/${slug} (Stage 4)`
+    );
+  } else {
+    assert.ok(
+      sitemapRelocation.includes(`/relocation/${slug}`),
+      `sitemap-relocation.xml must include /relocation/${slug}`
+    );
+  }
 }
 console.log('PASS: Sitemap index and segmented sitemaps including sitemap-relocation.xml verified.');
 

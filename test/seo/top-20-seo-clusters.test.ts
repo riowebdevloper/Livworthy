@@ -75,17 +75,36 @@ export function runTop20SeoTests() {
       `[Canonical] ${slug} must declare self-canonical ${expectedCanonical}`
     );
 
-    // Robots check (All 20 qualify under capability gate)
-    assert(
-      html.includes('<meta name="robots" content="index, follow" />'),
-      `[Robots] ${slug} must be index, follow`
-    );
-
-    // Sitemap check
-    assert(
-      allSitemapsContent.includes(`<loc>${expectedCanonical}</loc>`),
-      `[Sitemap] ${slug} canonical URL must be present in sitemaps`
-    );
+    // Robots + sitemap check. Stage 4 cleanup: the six per-city tool pages are
+    // noindex, follow and removed from sitemaps; all other top-20 pages stay
+    // index, follow and must be present in sitemaps.
+    const STAGE4_DEMOTED_CITY_TOOLS = [
+      'salary-after-tax/new-york',
+      'salary-needed/new-york',
+      'cost-of-living/new-york',
+      'salary-after-tax/london',
+      'salary-needed/london',
+      'salary-after-tax/dubai',
+    ];
+    if (STAGE4_DEMOTED_CITY_TOOLS.includes(slug)) {
+      assert(
+        html.includes('<meta name="robots" content="noindex, follow" />'),
+        `[Robots] ${slug} must be noindex, follow (Stage 4)`
+      );
+      assert(
+        !allSitemapsContent.includes(`<loc>${expectedCanonical}</loc>`),
+        `[Sitemap] ${slug} canonical URL must be absent from sitemaps (Stage 4)`
+      );
+    } else {
+      assert(
+        html.includes('<meta name="robots" content="index, follow" />'),
+        `[Robots] ${slug} must be index, follow`
+      );
+      assert(
+        allSitemapsContent.includes(`<loc>${expectedCanonical}</loc>`),
+        `[Sitemap] ${slug} canonical URL must be present in sitemaps`
+      );
+    }
 
     // No apex domain in canonical or OG tags
     assert(!html.includes('https://livworthy.com/'), `[No Apex] ${slug} must not contain apex canonical or links`);

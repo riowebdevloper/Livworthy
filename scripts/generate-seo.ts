@@ -1377,6 +1377,72 @@ export function runSeoGenerator() {
     });
   }
 
+  // 6b-2. Stage 4 SEO Cleanup (Dec 2026 audit): explicit editorial demotions.
+  // Applied to every assembled page before the quality gate and sitemap
+  // generation, so demoted pages automatically drop out of all sitemaps
+  // (sitemaps are built only from pages with robots 'index, follow').
+  // Nothing is deleted; every demotion is a reversible noindex.
+  const STAGE4_DEMOTED_RELOCATION_SLUGS = new Set([
+    'mumbai-to-dubai',
+    'mumbai-to-singapore',
+    'bengaluru-to-singapore',
+  ]);
+  const STAGE4_DEMOTED_CITY_TOOL_PATHS = new Set([
+    'salary-after-tax/new-york',
+    'salary-needed/new-york',
+    'cost-of-living/new-york',
+    'salary-after-tax/london',
+    'salary-needed/london',
+    'salary-after-tax/dubai',
+  ]);
+  const STAGE4_LOCALIZED_GUIDE_CITY_LOCALES = new Set([
+    'es', 'fr', 'ar', 'de', 'pt', 'hi', 'ur', 'zh', 'ja',
+  ]);
+  let stage4Demotions = 0;
+  for (const page of pages) {
+    const rel = page.relativePath;
+
+    // (1) /en/* duplicate pages: noindex, follow, following the existing
+    // pattern for demoted pages in this generator (self-canonical retained —
+    // every other noindex page on the site is self-canonical; pointing these
+    // canonicals at the root equivalents would duplicate the root pages'
+    // canonical URLs and break the site's duplicate-canonical invariant and
+    // the content audit's sitemap/noindex contradiction check).
+    if (rel === 'en/index.html' || rel.startsWith('en/')) {
+      if (page.robots !== 'noindex, follow') stage4Demotions++;
+      page.robots = 'noindex, follow';
+      continue;
+    }
+
+    // (2) Localized guide + city pages in the 9 non-English locales:
+    // noindex, follow (localized tool pages and locale hubs stay indexable).
+    const localizedGuideCityMatch = rel.match(/^([a-z]{2})\/(?:guides|cities)\//);
+    if (localizedGuideCityMatch && STAGE4_LOCALIZED_GUIDE_CITY_LOCALES.has(localizedGuideCityMatch[1])) {
+      if (page.robots !== 'noindex, follow') stage4Demotions++;
+      page.robots = 'noindex, follow';
+      continue;
+    }
+
+    // (3) Unverified relocation corridors: noindex, follow.
+    const relocationMatch = rel.match(/^relocation\/([^/]+)\/index\.html$/);
+    if (relocationMatch && STAGE4_DEMOTED_RELOCATION_SLUGS.has(relocationMatch[1])) {
+      if (page.robots !== 'noindex, follow') stage4Demotions++;
+      page.robots = 'noindex, follow';
+      continue;
+    }
+
+    // (4) Per-city tool pages: noindex, follow (main tool pages stay indexable).
+    const pagePath = rel.replace(/\/index\.html$/, '');
+    if (STAGE4_DEMOTED_CITY_TOOL_PATHS.has(pagePath)) {
+      if (page.robots !== 'noindex, follow') stage4Demotions++;
+      page.robots = 'noindex, follow';
+      continue;
+    }
+  }
+  if (stage4Demotions > 0) {
+    console.log(`[Stage 4 Cleanup] Demoted ${stage4Demotions} pages to noindex, follow (en duplicates, localized guide/city pages, unverified corridors, per-city tool pages).`);
+  }
+
   // 6c. Apply Deterministic Quality Gate across all generated pages
   function determinePageTypeForGate(rel: string): string {
     if (rel.includes('reports/')) return 'empirical-report';
@@ -2604,7 +2670,11 @@ ${items
   const reportsXml = buildUrlSet(reportsPages);
 
   // Segmented multilingual sitemaps contain only real canonical localized routes for verified Tier-1 locales.
-  const tier1Locales = ['en', 'es', 'fr', 'ar', 'de', 'pt', 'hi', 'ur', 'zh', 'ja'];
+  // Stage 4 cleanup: no sitemap-en.xml — /en/* pages are duplicates of the root
+  // English routes (noindex, canonical to root), so the en sitemap is dropped
+  // from both the sitemap index and generation; the stale-file cleanup below
+  // removes any previously generated sitemap-en.xml from dist/ and public/.
+  const tier1Locales = ['es', 'fr', 'ar', 'de', 'pt', 'hi', 'ur', 'zh', 'ja'];
   const localeSitemaps: { name: string; content: string }[] = [];
   for (const loc of tier1Locales) {
     const locPages = indexablePages.filter((p) => p.relativePath === `${loc}/index.html` || p.relativePath.startsWith(`${loc}/`)).map((p) => ({ canonicalUrl: p.canonicalUrl, changefreq: p.changefreq, priority: p.priority }));
