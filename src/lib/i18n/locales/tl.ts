@@ -167,6 +167,7 @@ export const tlDictionary: I18nDictionary = {
     subscribed: 'Naka-subscribe na! Darating ang buwanang update sa iyong inbox.',
     invalidEmail: 'Pakilagay ng wastong email address.',
     subscribeFailed: 'Nabigo ang subscription. Pakisubukang muli.',
+    followLivworthy: 'I-follow ang LivWorthy',
   },
   footer: {
     aboutDesc: 'Nagbibigay ang LivWorthy ng makatotohanang pagsusuri sa kapangyarihang bumili, buwis, at gastusin sa mga lungsod sa buong mundo.',

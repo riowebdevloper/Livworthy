@@ -167,6 +167,7 @@ export const trDictionary: I18nDictionary = {
     subscribed: 'Abone oldunuz! Aylık güncellemeler gelen kutunuza gönderilecektir.',
     invalidEmail: 'Lütfen geçerli bir e-posta adresi girin.',
     subscribeFailed: 'Abonelik başarısız oldu. Lütfen tekrar deneyin.',
+    followLivworthy: 'LivWorthy\'yi takip edin',
   },
   footer: {
     aboutDesc: 'LivWorthy, küresel şehirlerde alım gücü, vergi ve yaşam maliyeti üzerine deterministik zeka sunar.',

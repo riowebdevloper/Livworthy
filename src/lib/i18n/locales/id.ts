@@ -167,6 +167,7 @@ export const idDictionary: I18nDictionary = {
     subscribed: 'Berhasil berlangganan! Pembaruan bulanan akan dikirim ke kotak masuk Anda.',
     invalidEmail: 'Masukkan alamat email yang valid.',
     subscribeFailed: 'Langganan gagal. Silakan coba lagi.',
+    followLivworthy: 'Ikuti LivWorthy',
   },
   footer: {
     aboutDesc: 'LivWorthy menyediakan analisis deterministik daya beli, pajak, dan biaya hidup perkotaan di seluruh dunia.',

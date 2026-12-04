@@ -176,6 +176,7 @@ export const hiDictionary: I18nDictionary = {
     subscribed: 'सदस्यता हो गई! मासिक अपडेट आपके इनबॉक्स में आएंगे।',
     invalidEmail: 'कृपया एक मान्य ईमेल पता दर्ज करें।',
     subscribeFailed: 'सदस्यता विफल रही। कृपया पुनः प्रयास करें।',
+    followLivworthy: 'LivWorthy को फ़ॉलो करें',
   },
   footer: {
     aboutDesc:

@@ -167,6 +167,7 @@ export const viDictionary: I18nDictionary = {
     subscribed: 'Đã đăng ký! Bản cập nhật hàng tháng sẽ được gửi đến hộp thư của bạn.',
     invalidEmail: 'Vui lòng nhập địa chỉ email hợp lệ.',
     subscribeFailed: 'Đăng ký thất bại. Vui lòng thử lại.',
+    followLivworthy: 'Theo dõi LivWorthy',
   },
   footer: {
     aboutDesc: 'LivWorthy cung cấp nền tảng trí tuệ định lượng về tiền lương, thuế và chi phí sinh hoạt toàn cầu.',

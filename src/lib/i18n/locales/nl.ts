@@ -173,6 +173,7 @@ export const nlDictionary: I18nDictionary = {
     subscribed: 'Geabonneerd! De maandelijkse updates ontvangt u in uw inbox.',
     invalidEmail: 'Voer een geldig e-mailadres in.',
     subscribeFailed: 'Abonneren mislukt. Probeer het opnieuw.',
+    followLivworthy: 'Volg LivWorthy',
   },
   footer: {
     aboutDesc:

@@ -167,6 +167,7 @@ export const plDictionary: I18nDictionary = {
     subscribed: 'Zapisano! Comiesięczne aktualizacje będą trafiać na Twoją skrzynkę.',
     invalidEmail: 'Wprowadź prawidłowy adres e-mail.',
     subscribeFailed: 'Zapis nie powiódł się. Spróbuj ponownie.',
+    followLivworthy: 'Obserwuj LivWorthy',
   },
   footer: {
     aboutDesc: 'LivWorthy dostarcza rzetelne analizy siły nabywczej, obciążeń podatkowych i kosztów życia na świecie.',

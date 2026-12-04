@@ -176,6 +176,7 @@ export const zhDictionary: I18nDictionary = {
     subscribed: '订阅成功！每月更新将发送到您的收件箱。',
     invalidEmail: '请输入有效的电子邮件地址。',
     subscribeFailed: '订阅失败。请重试。',
+    followLivworthy: '关注 LivWorthy',
   },
   footer: {
     aboutDesc:

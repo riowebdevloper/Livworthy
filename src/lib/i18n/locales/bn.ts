@@ -167,6 +167,7 @@ export const bnDictionary: I18nDictionary = {
     subscribed: 'সাবস্ক্রাইব হয়েছে! মাসিক আপডেট আপনার ইনবক্সে পৌঁছাবে।',
     invalidEmail: 'অনুগ্রহ করে একটি বৈধ ইমেল ঠিকানা লিখুন।',
     subscribeFailed: 'সাবস্ক্রিপশন ব্যর্থ হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।',
+    followLivworthy: 'LivWorthy ফলো করুন',
   },
   footer: {
     aboutDesc: 'LivWorthy বিশ্বজুড়ে বিভিন্ন শহরের বেতন, কর এবং জীবনযাত্রার ব্যয়ের গাণিতিক ও নিরপেক্ষ বিশ্লেষণ প্রদান করে।',

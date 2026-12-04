@@ -9188,7 +9188,8 @@ var enDictionary = {
     subscribe: "Subscribe",
     subscribed: "Subscribed! Monthly updates will arrive in your inbox.",
     invalidEmail: "Please enter a valid email address.",
-    subscribeFailed: "Subscription failed. Please try again."
+    subscribeFailed: "Subscription failed. Please try again.",
+    followLivworthy: "Follow LivWorthy"
   },
   footer: {
     aboutDesc: "LivWorthy is an independent financial intelligence engine providing deterministic calculations for international salaries, statutory taxes, and urban living costs.",
@@ -9464,7 +9465,8 @@ var esDictionary = {
     subscribe: "Suscribirse",
     subscribed: "\xA1Suscripci\xF3n confirmada! Recibir\xE1s las novedades mensuales en tu correo.",
     invalidEmail: "Introduce una direcci\xF3n de correo v\xE1lida.",
-    subscribeFailed: "La suscripci\xF3n fall\xF3. Int\xE9ntalo de nuevo."
+    subscribeFailed: "La suscripci\xF3n fall\xF3. Int\xE9ntalo de nuevo.",
+    followLivworthy: "Sigue a LivWorthy"
   },
   footer: {
     aboutDesc: "LivWorthy es una plataforma de inteligencia financiera independiente que proporciona c\xE1lculos deterministas para salarios internacionales, impuestos y costo de vida.",
@@ -9740,7 +9742,8 @@ var frDictionary = {
     subscribe: "S'abonner",
     subscribed: "Inscription confirm\xE9e ! Vous recevrez les mises \xE0 jour mensuelles dans votre bo\xEEte mail.",
     invalidEmail: "Veuillez saisir une adresse e-mail valide.",
-    subscribeFailed: "L'inscription a \xE9chou\xE9. Veuillez r\xE9essayer."
+    subscribeFailed: "L'inscription a \xE9chou\xE9. Veuillez r\xE9essayer.",
+    followLivworthy: "Suivez LivWorthy"
   },
   footer: {
     aboutDesc: "LivWorthy est un moteur ind\xE9pendant d\u2019intelligence financi\xE8re offrant des calculs d\xE9terministes pour les salaires internationaux, les imp\xF4ts et le co\xFBt de la vie.",
@@ -10016,7 +10019,8 @@ var arDictionary = {
     subscribe: "\u0627\u0634\u062A\u0631\u0643",
     subscribed: "\u062A\u0645 \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643! \u0633\u062A\u0635\u0644\u0643 \u0627\u0644\u062A\u062D\u062F\u064A\u062B\u0627\u062A \u0627\u0644\u0634\u0647\u0631\u064A\u0629 \u0625\u0644\u0649 \u0628\u0631\u064A\u062F\u0643 \u0627\u0644\u0648\u0627\u0631\u062F.",
     invalidEmail: "\u064A\u0631\u062C\u0649 \u0625\u062F\u062E\u0627\u0644 \u0639\u0646\u0648\u0627\u0646 \u0628\u0631\u064A\u062F \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u064A \u0635\u0627\u0644\u062D.",
-    subscribeFailed: "\u0641\u0634\u0644 \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643. \u064A\u0631\u062C\u0649 \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629 \u0645\u0631\u0629 \u0623\u062E\u0631\u0649."
+    subscribeFailed: "\u0641\u0634\u0644 \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643. \u064A\u0631\u062C\u0649 \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629 \u0645\u0631\u0629 \u0623\u062E\u0631\u0649.",
+    followLivworthy: "\u062A\u0627\u0628\u0639 LivWorthy"
   },
   footer: {
     aboutDesc: "\u0644\u064A\u0641 \u0648\u0648\u0631\u062B\u064A \u0645\u0646\u0638\u0648\u0645\u0629 \u0630\u0643\u0627\u0621 \u0645\u0627\u0644\u064A \u0645\u0633\u062A\u0642\u0644\u0629 \u062A\u0648\u0641\u0631 \u062D\u0633\u0627\u0628\u0627\u062A \u062D\u062A\u0645\u064A\u0629 \u0644\u0644\u0631\u0648\u0627\u062A\u0628 \u0627\u0644\u062F\u0648\u0644\u064A\u0629 \u0648\u0627\u0644\u0636\u0631\u0627\u0626\u0628 \u0648\u062A\u0643\u0627\u0644\u064A\u0641 \u0627\u0644\u0645\u0639\u064A\u0634\u0629 \u0641\u064A \u0627\u0644\u0645\u062F\u0646.",
@@ -10292,7 +10296,8 @@ var deDictionary = {
     subscribe: "Abonnieren",
     subscribed: "Abonniert! Die monatlichen Updates erhalten Sie in Ihr Postfach.",
     invalidEmail: "Bitte geben Sie eine g\xFCltige E-Mail-Adresse ein.",
-    subscribeFailed: "Das Abonnement ist fehlgeschlagen. Bitte versuchen Sie es erneut."
+    subscribeFailed: "Das Abonnement ist fehlgeschlagen. Bitte versuchen Sie es erneut.",
+    followLivworthy: "Folgen Sie LivWorthy"
   },
   footer: {
     aboutDesc: "LivWorthy ist eine unabh\xE4ngige Finanzanalyse-Plattform f\xFCr deterministische Berechnungen internationaler Geh\xE4lter, Steuern und Lebenshaltungskosten.",
@@ -10568,7 +10573,8 @@ var ptDictionary = {
     subscribe: "Assinar",
     subscribed: "Assinatura confirmada! As atualiza\xE7\xF5es mensais chegar\xE3o ao seu e-mail.",
     invalidEmail: "Insira um endere\xE7o de e-mail v\xE1lido.",
-    subscribeFailed: "A assinatura falhou. Tente novamente."
+    subscribeFailed: "A assinatura falhou. Tente novamente.",
+    followLivworthy: "Siga a LivWorthy"
   },
   footer: {
     aboutDesc: "O LivWorthy \xE9 um motor independente de intelig\xEAncia financeira que fornece c\xE1lculos determin\xEDsticos de sal\xE1rios, impostos e custos de vida urbanos.",
@@ -10844,7 +10850,8 @@ var hiDictionary = {
     subscribe: "\u0938\u0926\u0938\u094D\u092F\u0924\u093E \u0932\u0947\u0902",
     subscribed: "\u0938\u0926\u0938\u094D\u092F\u0924\u093E \u0939\u094B \u0917\u0908! \u092E\u093E\u0938\u093F\u0915 \u0905\u092A\u0921\u0947\u091F \u0906\u092A\u0915\u0947 \u0907\u0928\u092C\u0949\u0915\u094D\u0938 \u092E\u0947\u0902 \u0906\u090F\u0902\u0917\u0947\u0964",
     invalidEmail: "\u0915\u0943\u092A\u092F\u093E \u090F\u0915 \u092E\u093E\u0928\u094D\u092F \u0908\u092E\u0947\u0932 \u092A\u0924\u093E \u0926\u0930\u094D\u091C \u0915\u0930\u0947\u0902\u0964",
-    subscribeFailed: "\u0938\u0926\u0938\u094D\u092F\u0924\u093E \u0935\u093F\u092B\u0932 \u0930\u0939\u0940\u0964 \u0915\u0943\u092A\u092F\u093E \u092A\u0941\u0928\u0903 \u092A\u094D\u0930\u092F\u093E\u0938 \u0915\u0930\u0947\u0902\u0964"
+    subscribeFailed: "\u0938\u0926\u0938\u094D\u092F\u0924\u093E \u0935\u093F\u092B\u0932 \u0930\u0939\u0940\u0964 \u0915\u0943\u092A\u092F\u093E \u092A\u0941\u0928\u0903 \u092A\u094D\u0930\u092F\u093E\u0938 \u0915\u0930\u0947\u0902\u0964",
+    followLivworthy: "LivWorthy \u0915\u094B \u092B\u093C\u0949\u0932\u094B \u0915\u0930\u0947\u0902"
   },
   footer: {
     aboutDesc: "\u0932\u093F\u0935\u0935\u0930\u094D\u0926\u0940 \u090F\u0915 \u0938\u094D\u0935\u0924\u0902\u0924\u094D\u0930 \u0935\u093F\u0924\u094D\u0924\u0940\u092F \u0935\u093F\u0936\u094D\u0932\u0947\u0937\u0923 \u092E\u0902\u091A \u0939\u0948 \u091C\u094B \u0905\u0902\u0924\u0930\u0930\u093E\u0937\u094D\u091F\u094D\u0930\u0940\u092F \u0935\u0947\u0924\u0928, \u0915\u0930\u094B\u0902 \u0914\u0930 \u0936\u0939\u0930\u0940 \u091C\u0940\u0935\u0928 \u0932\u093E\u0917\u0924 \u0915\u0947 \u0932\u093F\u090F \u092A\u0942\u0930\u094D\u0923\u0924\u0903 \u0917\u0923\u093F\u0924\u0940\u092F \u0914\u0930 \u0938\u091F\u0940\u0915 \u0917\u0923\u0928\u093E \u092A\u094D\u0930\u0926\u093E\u0928 \u0915\u0930\u0924\u093E \u0939\u0948\u0964",
@@ -11120,7 +11127,8 @@ var urDictionary = {
     subscribe: "\u0633\u0628\u0633\u06A9\u0631\u0627\u0626\u0628 \u06A9\u0631\u06CC\u06BA",
     subscribed: "\u0633\u0628\u0633\u06A9\u0631\u0627\u0626\u0628 \u06C1\u0648 \u06AF\u06CC\u0627! \u0645\u0627\u06C1\u0627\u0646\u06C1 \u0627\u067E\u0688\u06CC\u0679\u0633 \u0622\u067E \u06A9\u06D2 \u0627\u0646 \u0628\u0627\u06A9\u0633 \u0645\u06CC\u06BA \u0622\u0626\u06CC\u06BA \u06AF\u06CC\u06D4",
     invalidEmail: "\u0628\u0631\u0627\u06C1 \u06A9\u0631\u0645 \u0627\u06CC\u06A9 \u062F\u0631\u0633\u062A \u0627\u06CC \u0645\u06CC\u0644 \u0627\u06CC\u0688\u0631\u06CC\u0633 \u062F\u0631\u062C \u06A9\u0631\u06CC\u06BA\u06D4",
-    subscribeFailed: "\u0633\u0628\u0633\u06A9\u0631\u067E\u0634\u0646 \u0646\u0627\u06A9\u0627\u0645 \u0631\u06C1\u06CC\u06D4 \u0628\u0631\u0627\u06C1 \u06A9\u0631\u0645 \u062F\u0648\u0628\u0627\u0631\u06C1 \u06A9\u0648\u0634\u0634 \u06A9\u0631\u06CC\u06BA\u06D4"
+    subscribeFailed: "\u0633\u0628\u0633\u06A9\u0631\u067E\u0634\u0646 \u0646\u0627\u06A9\u0627\u0645 \u0631\u06C1\u06CC\u06D4 \u0628\u0631\u0627\u06C1 \u06A9\u0631\u0645 \u062F\u0648\u0628\u0627\u0631\u06C1 \u06A9\u0648\u0634\u0634 \u06A9\u0631\u06CC\u06BA\u06D4",
+    followLivworthy: "LivWorthy \u06A9\u0648 \u0641\u0627\u0644\u0648 \u06A9\u0631\u06CC\u06BA"
   },
   footer: {
     aboutDesc: "\u0644\u06CC\u0648 \u0648\u0631\u062F\u06CC \u0627\u06CC\u06A9 \u0622\u0632\u0627\u062F \u0645\u0627\u0644\u06CC\u0627\u062A\u06CC \u062A\u062C\u0632\u06CC\u0627\u062A\u06CC \u067E\u0644\u06CC\u0679 \u0641\u0627\u0631\u0645 \u06C1\u06D2 \u062C\u0648 \u0628\u06CC\u0646 \u0627\u0644\u0627\u0642\u0648\u0627\u0645\u06CC \u062A\u0646\u062E\u0648\u0627\u06C1\u0648\u06BA\u060C \u0679\u06CC\u06A9\u0633\u0648\u06BA \u0627\u0648\u0631 \u0634\u06C1\u0631\u06CC \u0627\u062E\u0631\u0627\u062C\u0627\u062A\u0650 \u0632\u0646\u062F\u06AF\u06CC \u06A9\u06D2 \u0644\u06CC\u06D2 \u0642\u0637\u0639\u06CC \u0627\u0648\u0631 \u0631\u06CC\u0627\u0636\u06CC\u0627\u062A\u06CC \u062D\u0633\u0627\u0628 \u06A9\u062A\u0627\u0628 \u0641\u0631\u0627\u06C1\u0645 \u06A9\u0631\u062A\u0627 \u06C1\u06D2\u06D4",
@@ -11396,7 +11404,8 @@ var zhDictionary = {
     subscribe: "\u8BA2\u9605",
     subscribed: "\u8BA2\u9605\u6210\u529F\uFF01\u6BCF\u6708\u66F4\u65B0\u5C06\u53D1\u9001\u5230\u60A8\u7684\u6536\u4EF6\u7BB1\u3002",
     invalidEmail: "\u8BF7\u8F93\u5165\u6709\u6548\u7684\u7535\u5B50\u90AE\u4EF6\u5730\u5740\u3002",
-    subscribeFailed: "\u8BA2\u9605\u5931\u8D25\u3002\u8BF7\u91CD\u8BD5\u3002"
+    subscribeFailed: "\u8BA2\u9605\u5931\u8D25\u3002\u8BF7\u91CD\u8BD5\u3002",
+    followLivworthy: "\u5173\u6CE8 LivWorthy"
   },
   footer: {
     aboutDesc: "LivWorthy \u662F\u4E00\u4E2A\u72EC\u7ACB\u7684\u5168\u7403\u8D22\u52A1\u60C5\u62A5\u5F15\u64CE\uFF0C\u4E3A\u56FD\u9645\u85AA\u916C\u3001\u6CD5\u5B9A\u4E2A\u7A0E\u53CA\u90FD\u4F1A\u751F\u6D3B\u6210\u672C\u63D0\u4F9B\u4E25\u683C\u7684\u786E\u5B9A\u6027\u6570\u5B66\u6D4B\u7B97\u3002",
@@ -11672,7 +11681,8 @@ var jaDictionary = {
     subscribe: "\u767B\u9332\u3059\u308B",
     subscribed: "\u767B\u9332\u304C\u5B8C\u4E86\u3057\u307E\u3057\u305F\uFF01\u6BCE\u6708\u306E\u66F4\u65B0\u304C\u53D7\u4FE1\u30C8\u30EC\u30A4\u306B\u5C4A\u304D\u307E\u3059\u3002",
     invalidEmail: "\u6709\u52B9\u306A\u30E1\u30FC\u30EB\u30A2\u30C9\u30EC\u30B9\u3092\u5165\u529B\u3057\u3066\u304F\u3060\u3055\u3044\u3002",
-    subscribeFailed: "\u767B\u9332\u306B\u5931\u6557\u3057\u307E\u3057\u305F\u3002\u3082\u3046\u4E00\u5EA6\u304A\u8A66\u3057\u304F\u3060\u3055\u3044\u3002"
+    subscribeFailed: "\u767B\u9332\u306B\u5931\u6557\u3057\u307E\u3057\u305F\u3002\u3082\u3046\u4E00\u5EA6\u304A\u8A66\u3057\u304F\u3060\u3055\u3044\u3002",
+    followLivworthy: "LivWorthy\u3092\u30D5\u30A9\u30ED\u30FC"
   },
   footer: {
     aboutDesc: "LivWorthy\u306F\u3001\u56FD\u969B\u7684\u306A\u7D66\u4E0E\u3001\u6CD5\u5B9A\u7A0E\u5236\u3001\u90FD\u5E02\u751F\u6D3B\u8CBB\u306E\u6570\u7406\u78BA\u5B9A\u8A08\u7B97\u3092\u63D0\u4F9B\u3059\u308B\u72EC\u7ACB\u7CFB\u30D5\u30A3\u30F3\u30C6\u30C3\u30AF\u77E5\u898B\u30A8\u30F3\u30B8\u30F3\u3067\u3059\u3002",
@@ -11948,7 +11958,8 @@ var itDictionary = {
     subscribe: "Iscriviti",
     subscribed: "Iscrizione completata! Gli aggiornamenti mensili arriveranno nella tua casella e-mail.",
     invalidEmail: "Inserisci un indirizzo e-mail valido.",
-    subscribeFailed: "Iscrizione non riuscita. Riprova."
+    subscribeFailed: "Iscrizione non riuscita. Riprova.",
+    followLivworthy: "Segui LivWorthy"
   },
   footer: {
     aboutDesc: "LivWorthy \xE8 la piattaforma indipendente di intelligence economica e retributiva per professionisti, espatriati e aziende.",
@@ -12224,7 +12235,8 @@ var nlDictionary = {
     subscribe: "Abonneren",
     subscribed: "Geabonneerd! De maandelijkse updates ontvangt u in uw inbox.",
     invalidEmail: "Voer een geldig e-mailadres in.",
-    subscribeFailed: "Abonneren mislukt. Probeer het opnieuw."
+    subscribeFailed: "Abonneren mislukt. Probeer het opnieuw.",
+    followLivworthy: "Volg LivWorthy"
   },
   footer: {
     aboutDesc: "LivWorthy is het onafhankelijke platform voor salaris- en leefkostenintelligentie voor expats en professionals.",
@@ -12500,7 +12512,8 @@ var koDictionary = {
     subscribe: "\uAD6C\uB3C5\uD558\uAE30",
     subscribed: "\uAD6C\uB3C5\uC774 \uC644\uB8CC\uB418\uC5C8\uC2B5\uB2C8\uB2E4! \uC6D4\uAC04 \uC5C5\uB370\uC774\uD2B8\uAC00 \uBC1B\uC740\uD3B8\uC9C0\uD568\uC73C\uB85C \uC804\uC1A1\uB429\uB2C8\uB2E4.",
     invalidEmail: "\uC720\uD6A8\uD55C \uC774\uBA54\uC77C \uC8FC\uC18C\uB97C \uC785\uB825\uD558\uC138\uC694.",
-    subscribeFailed: "\uAD6C\uB3C5\uC5D0 \uC2E4\uD328\uD588\uC2B5\uB2C8\uB2E4. \uB2E4\uC2DC \uC2DC\uB3C4\uD574 \uC8FC\uC138\uC694."
+    subscribeFailed: "\uAD6C\uB3C5\uC5D0 \uC2E4\uD328\uD588\uC2B5\uB2C8\uB2E4. \uB2E4\uC2DC \uC2DC\uB3C4\uD574 \uC8FC\uC138\uC694.",
+    followLivworthy: "LivWorthy \uD314\uB85C\uC6B0\uD558\uAE30"
   },
   footer: {
     aboutDesc: "LivWorthy\uB294 \uAE00\uB85C\uBC8C \uC778\uC7AC, \uC8FC\uC7AC\uC6D0, \uD574\uC678 \uCDE8\uC5C5\uC790\uB97C \uC704\uD55C \uB3C5\uB9BD\uC801\uC774\uACE0 \uAC1D\uAD00\uC801\uC778 \uC5F0\uBD09\xB7\uC138\uAE08\xB7\uC0DD\uD65C\uBE44 \uC778\uD154\uB9AC\uC804\uC2A4 \uD50C\uB7AB\uD3FC\uC785\uB2C8\uB2E4.",
@@ -12776,7 +12789,8 @@ var ruDictionary = {
     subscribe: "\u041F\u043E\u0434\u043F\u0438\u0441\u0430\u0442\u044C\u0441\u044F",
     subscribed: "\u041F\u043E\u0434\u043F\u0438\u0441\u043A\u0430 \u043E\u0444\u043E\u0440\u043C\u043B\u0435\u043D\u0430! \u0415\u0436\u0435\u043C\u0435\u0441\u044F\u0447\u043D\u044B\u0435 \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F \u0431\u0443\u0434\u0443\u0442 \u043F\u0440\u0438\u0445\u043E\u0434\u0438\u0442\u044C \u043D\u0430 \u0432\u0430\u0448\u0443 \u043F\u043E\u0447\u0442\u0443.",
     invalidEmail: "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0442\u0435\u043B\u044C\u043D\u044B\u0439 \u0430\u0434\u0440\u0435\u0441 \u044D\u043B\u0435\u043A\u0442\u0440\u043E\u043D\u043D\u043E\u0439 \u043F\u043E\u0447\u0442\u044B.",
-    subscribeFailed: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043E\u0444\u043E\u0440\u043C\u0438\u0442\u044C \u043F\u043E\u0434\u043F\u0438\u0441\u043A\u0443. \u041F\u043E\u043F\u0440\u043E\u0431\u0443\u0439\u0442\u0435 \u0435\u0449\u0451 \u0440\u0430\u0437."
+    subscribeFailed: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043E\u0444\u043E\u0440\u043C\u0438\u0442\u044C \u043F\u043E\u0434\u043F\u0438\u0441\u043A\u0443. \u041F\u043E\u043F\u0440\u043E\u0431\u0443\u0439\u0442\u0435 \u0435\u0449\u0451 \u0440\u0430\u0437.",
+    followLivworthy: "\u041F\u043E\u0434\u043F\u0438\u0448\u0438\u0442\u0435\u0441\u044C \u043D\u0430 LivWorthy"
   },
   footer: {
     aboutDesc: "LivWorthy \u043F\u0440\u0435\u0434\u043E\u0441\u0442\u0430\u0432\u043B\u044F\u0435\u0442 \u0434\u0435\u0442\u0435\u0440\u043C\u0438\u043D\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0439 \u0430\u043D\u0430\u043B\u0438\u0437 \u043F\u043E\u043A\u0443\u043F\u0430\u0442\u0435\u043B\u044C\u043D\u043E\u0439 \u0441\u043F\u043E\u0441\u043E\u0431\u043D\u043E\u0441\u0442\u0438, \u043D\u0430\u043B\u043E\u0433\u043E\u043E\u0431\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u0438 \u0441\u0442\u043E\u0438\u043C\u043E\u0441\u0442\u0438 \u0436\u0438\u0437\u043D\u0438 \u0432 \u0433\u043E\u0440\u043E\u0434\u0430\u0445 \u043C\u0438\u0440\u0430.",
@@ -13052,7 +13066,8 @@ var trDictionary = {
     subscribe: "Abone olun",
     subscribed: "Abone oldunuz! Ayl\u0131k g\xFCncellemeler gelen kutunuza g\xF6nderilecektir.",
     invalidEmail: "L\xFCtfen ge\xE7erli bir e-posta adresi girin.",
-    subscribeFailed: "Abonelik ba\u015Far\u0131s\u0131z oldu. L\xFCtfen tekrar deneyin."
+    subscribeFailed: "Abonelik ba\u015Far\u0131s\u0131z oldu. L\xFCtfen tekrar deneyin.",
+    followLivworthy: "LivWorthy'yi takip edin"
   },
   footer: {
     aboutDesc: "LivWorthy, k\xFCresel \u015Fehirlerde al\u0131m g\xFCc\xFC, vergi ve ya\u015Fam maliyeti \xFCzerine deterministik zeka sunar.",
@@ -13328,7 +13343,8 @@ var plDictionary = {
     subscribe: "Zapisz si\u0119",
     subscribed: "Zapisano! Comiesi\u0119czne aktualizacje b\u0119d\u0105 trafia\u0107 na Twoj\u0105 skrzynk\u0119.",
     invalidEmail: "Wprowad\u017A prawid\u0142owy adres e-mail.",
-    subscribeFailed: "Zapis nie powi\xF3d\u0142 si\u0119. Spr\xF3buj ponownie."
+    subscribeFailed: "Zapis nie powi\xF3d\u0142 si\u0119. Spr\xF3buj ponownie.",
+    followLivworthy: "Obserwuj LivWorthy"
   },
   footer: {
     aboutDesc: "LivWorthy dostarcza rzetelne analizy si\u0142y nabywczej, obci\u0105\u017Ce\u0144 podatkowych i koszt\xF3w \u017Cycia na \u015Bwiecie.",
@@ -13604,7 +13620,8 @@ var idDictionary = {
     subscribe: "Berlangganan",
     subscribed: "Berhasil berlangganan! Pembaruan bulanan akan dikirim ke kotak masuk Anda.",
     invalidEmail: "Masukkan alamat email yang valid.",
-    subscribeFailed: "Langganan gagal. Silakan coba lagi."
+    subscribeFailed: "Langganan gagal. Silakan coba lagi.",
+    followLivworthy: "Ikuti LivWorthy"
   },
   footer: {
     aboutDesc: "LivWorthy menyediakan analisis deterministik daya beli, pajak, dan biaya hidup perkotaan di seluruh dunia.",
@@ -13880,7 +13897,8 @@ var viDictionary = {
     subscribe: "\u0110\u0103ng k\xFD",
     subscribed: "\u0110\xE3 \u0111\u0103ng k\xFD! B\u1EA3n c\u1EADp nh\u1EADt h\xE0ng th\xE1ng s\u1EBD \u0111\u01B0\u1EE3c g\u1EEDi \u0111\u1EBFn h\u1ED9p th\u01B0 c\u1EE7a b\u1EA1n.",
     invalidEmail: "Vui l\xF2ng nh\u1EADp \u0111\u1ECBa ch\u1EC9 email h\u1EE3p l\u1EC7.",
-    subscribeFailed: "\u0110\u0103ng k\xFD th\u1EA5t b\u1EA1i. Vui l\xF2ng th\u1EED l\u1EA1i."
+    subscribeFailed: "\u0110\u0103ng k\xFD th\u1EA5t b\u1EA1i. Vui l\xF2ng th\u1EED l\u1EA1i.",
+    followLivworthy: "Theo d\xF5i LivWorthy"
   },
   footer: {
     aboutDesc: "LivWorthy cung c\u1EA5p n\u1EC1n t\u1EA3ng tr\xED tu\u1EC7 \u0111\u1ECBnh l\u01B0\u1EE3ng v\u1EC1 ti\u1EC1n l\u01B0\u01A1ng, thu\u1EBF v\xE0 chi ph\xED sinh ho\u1EA1t to\xE0n c\u1EA7u.",
@@ -14156,7 +14174,8 @@ var bnDictionary = {
     subscribe: "\u09B8\u09BE\u09AC\u09B8\u09CD\u0995\u09CD\u09B0\u09BE\u0987\u09AC \u0995\u09B0\u09C1\u09A8",
     subscribed: "\u09B8\u09BE\u09AC\u09B8\u09CD\u0995\u09CD\u09B0\u09BE\u0987\u09AC \u09B9\u09AF\u09BC\u09C7\u099B\u09C7! \u09AE\u09BE\u09B8\u09BF\u0995 \u0986\u09AA\u09A1\u09C7\u099F \u0986\u09AA\u09A8\u09BE\u09B0 \u0987\u09A8\u09AC\u0995\u09CD\u09B8\u09C7 \u09AA\u09CC\u0981\u099B\u09BE\u09AC\u09C7\u0964",
     invalidEmail: "\u0985\u09A8\u09C1\u0997\u09CD\u09B0\u09B9 \u0995\u09B0\u09C7 \u098F\u0995\u099F\u09BF \u09AC\u09C8\u09A7 \u0987\u09AE\u09C7\u09B2 \u09A0\u09BF\u0995\u09BE\u09A8\u09BE \u09B2\u09BF\u0996\u09C1\u09A8\u0964",
-    subscribeFailed: "\u09B8\u09BE\u09AC\u09B8\u09CD\u0995\u09CD\u09B0\u09BF\u09AA\u09B6\u09A8 \u09AC\u09CD\u09AF\u09B0\u09CD\u09A5 \u09B9\u09AF\u09BC\u09C7\u099B\u09C7\u0964 \u0985\u09A8\u09C1\u0997\u09CD\u09B0\u09B9 \u0995\u09B0\u09C7 \u0986\u09AC\u09BE\u09B0 \u099A\u09C7\u09B7\u09CD\u099F\u09BE \u0995\u09B0\u09C1\u09A8\u0964"
+    subscribeFailed: "\u09B8\u09BE\u09AC\u09B8\u09CD\u0995\u09CD\u09B0\u09BF\u09AA\u09B6\u09A8 \u09AC\u09CD\u09AF\u09B0\u09CD\u09A5 \u09B9\u09AF\u09BC\u09C7\u099B\u09C7\u0964 \u0985\u09A8\u09C1\u0997\u09CD\u09B0\u09B9 \u0995\u09B0\u09C7 \u0986\u09AC\u09BE\u09B0 \u099A\u09C7\u09B7\u09CD\u099F\u09BE \u0995\u09B0\u09C1\u09A8\u0964",
+    followLivworthy: "LivWorthy \u09AB\u09B2\u09CB \u0995\u09B0\u09C1\u09A8"
   },
   footer: {
     aboutDesc: "LivWorthy \u09AC\u09BF\u09B6\u09CD\u09AC\u099C\u09C1\u09A1\u09BC\u09C7 \u09AC\u09BF\u09AD\u09BF\u09A8\u09CD\u09A8 \u09B6\u09B9\u09B0\u09C7\u09B0 \u09AC\u09C7\u09A4\u09A8, \u0995\u09B0 \u098F\u09AC\u0982 \u099C\u09C0\u09AC\u09A8\u09AF\u09BE\u09A4\u09CD\u09B0\u09BE\u09B0 \u09AC\u09CD\u09AF\u09AF\u09BC\u09C7\u09B0 \u0997\u09BE\u09A3\u09BF\u09A4\u09BF\u0995 \u0993 \u09A8\u09BF\u09B0\u09AA\u09C7\u0995\u09CD\u09B7 \u09AC\u09BF\u09B6\u09CD\u09B2\u09C7\u09B7\u09A3 \u09AA\u09CD\u09B0\u09A6\u09BE\u09A8 \u0995\u09B0\u09C7\u0964",
@@ -14432,7 +14451,8 @@ var paDictionary = {
     subscribe: "\u0A38\u0A2C\u0A38\u0A15\u0A4D\u0A30\u0A3E\u0A08\u0A2C \u0A15\u0A30\u0A4B",
     subscribed: "\u0A38\u0A2C\u0A38\u0A15\u0A4D\u0A30\u0A3E\u0A08\u0A2C \u0A39\u0A4B \u0A17\u0A3F\u0A06! \u0A2E\u0A3E\u0A38\u0A3F\u0A15 \u0A05\u0A71\u0A2A\u0A21\u0A47\u0A1F \u0A24\u0A41\u0A39\u0A3E\u0A21\u0A47 \u0A07\u0A28\u0A2C\u0A3E\u0A15\u0A38 \u0A35\u0A3F\u0A71\u0A1A \u0A06\u0A09\u0A23\u0A17\u0A47\u0964",
     invalidEmail: "\u0A15\u0A3F\u0A30\u0A2A\u0A3E \u0A15\u0A30\u0A15\u0A47 \u0A07\u0A71\u0A15 \u0A35\u0A48\u0A27 \u0A08\u0A2E\u0A47\u0A32 \u0A2A\u0A24\u0A3E \u0A26\u0A30\u0A1C \u0A15\u0A30\u0A4B\u0964",
-    subscribeFailed: "\u0A38\u0A2C\u0A38\u0A15\u0A4D\u0A30\u0A3F\u0A2A\u0A38\u0A3C\u0A28 \u0A05\u0A38\u0A2B\u0A32 \u0A30\u0A39\u0A40\u0964 \u0A15\u0A3F\u0A30\u0A2A\u0A3E \u0A15\u0A30\u0A15\u0A47 \u0A26\u0A41\u0A2C\u0A3E\u0A30\u0A3E \u0A15\u0A4B\u0A38\u0A3C\u0A3F\u0A38\u0A3C \u0A15\u0A30\u0A4B\u0964"
+    subscribeFailed: "\u0A38\u0A2C\u0A38\u0A15\u0A4D\u0A30\u0A3F\u0A2A\u0A38\u0A3C\u0A28 \u0A05\u0A38\u0A2B\u0A32 \u0A30\u0A39\u0A40\u0964 \u0A15\u0A3F\u0A30\u0A2A\u0A3E \u0A15\u0A30\u0A15\u0A47 \u0A26\u0A41\u0A2C\u0A3E\u0A30\u0A3E \u0A15\u0A4B\u0A38\u0A3C\u0A3F\u0A38\u0A3C \u0A15\u0A30\u0A4B\u0964",
+    followLivworthy: "LivWorthy \u0A28\u0A42\u0A70 \u0A2B\u0A3E\u0A32\u0A4B \u0A15\u0A30\u0A4B"
   },
   footer: {
     aboutDesc: "LivWorthy \u0A26\u0A41\u0A28\u0A40\u0A06 \u0A2D\u0A30 \u0A26\u0A47 \u0A38\u0A3C\u0A39\u0A3F\u0A30\u0A3E\u0A02 \u0A35\u0A3F\u0A71\u0A1A \u0A24\u0A28\u0A16\u0A3E\u0A39, \u0A1F\u0A48\u0A15\u0A38 \u0A05\u0A24\u0A47 \u0A30\u0A39\u0A3F\u0A23 \u0A26\u0A47 \u0A16\u0A30\u0A1A\u0A3F\u0A06\u0A02 \u0A26\u0A3E \u0A38\u0A39\u0A40 \u0A35\u0A3F\u0A38\u0A3C\u0A32\u0A47\u0A38\u0A3C\u0A23 \u0A2A\u0A47\u0A38\u0A3C \u0A15\u0A30\u0A26\u0A3E \u0A39\u0A48\u0964",
@@ -14708,7 +14728,8 @@ var msDictionary = {
     subscribe: "Langgan",
     subscribed: "Berjaya melanggan! Kemas kini bulanan akan dihantar ke peti masuk anda.",
     invalidEmail: "Sila masukkan alamat e-mel yang sah.",
-    subscribeFailed: "Langganan gagal. Sila cuba lagi."
+    subscribeFailed: "Langganan gagal. Sila cuba lagi.",
+    followLivworthy: "Ikuti LivWorthy"
   },
   footer: {
     aboutDesc: "LivWorthy menyediakan analisis empirikal kuasa membeli, cukai, dan kos sara hidup bandar di seluruh dunia.",
@@ -14984,7 +15005,8 @@ var thDictionary = {
     subscribe: "\u0E2A\u0E21\u0E31\u0E04\u0E23\u0E23\u0E31\u0E1A\u0E02\u0E49\u0E2D\u0E21\u0E39\u0E25",
     subscribed: "\u0E2A\u0E21\u0E31\u0E04\u0E23\u0E40\u0E23\u0E35\u0E22\u0E1A\u0E23\u0E49\u0E2D\u0E22! \u0E01\u0E32\u0E23\u0E2D\u0E31\u0E1B\u0E40\u0E14\u0E15\u0E23\u0E32\u0E22\u0E40\u0E14\u0E37\u0E2D\u0E19\u0E08\u0E30\u0E16\u0E39\u0E01\u0E2A\u0E48\u0E07\u0E44\u0E1B\u0E22\u0E31\u0E07\u0E01\u0E25\u0E48\u0E2D\u0E07\u0E08\u0E14\u0E2B\u0E21\u0E32\u0E22\u0E02\u0E2D\u0E07\u0E04\u0E38\u0E13",
     invalidEmail: "\u0E42\u0E1B\u0E23\u0E14\u0E1B\u0E49\u0E2D\u0E19\u0E17\u0E35\u0E48\u0E2D\u0E22\u0E39\u0E48\u0E2D\u0E35\u0E40\u0E21\u0E25\u0E17\u0E35\u0E48\u0E16\u0E39\u0E01\u0E15\u0E49\u0E2D\u0E07",
-    subscribeFailed: "\u0E01\u0E32\u0E23\u0E2A\u0E21\u0E31\u0E04\u0E23\u0E44\u0E21\u0E48\u0E2A\u0E33\u0E40\u0E23\u0E47\u0E08 \u0E42\u0E1B\u0E23\u0E14\u0E25\u0E2D\u0E07\u0E2D\u0E35\u0E01\u0E04\u0E23\u0E31\u0E49\u0E07"
+    subscribeFailed: "\u0E01\u0E32\u0E23\u0E2A\u0E21\u0E31\u0E04\u0E23\u0E44\u0E21\u0E48\u0E2A\u0E33\u0E40\u0E23\u0E47\u0E08 \u0E42\u0E1B\u0E23\u0E14\u0E25\u0E2D\u0E07\u0E2D\u0E35\u0E01\u0E04\u0E23\u0E31\u0E49\u0E07",
+    followLivworthy: "\u0E15\u0E34\u0E14\u0E15\u0E32\u0E21 LivWorthy"
   },
   footer: {
     aboutDesc: "LivWorthy \u0E43\u0E2B\u0E49\u0E1A\u0E23\u0E34\u0E01\u0E32\u0E23\u0E27\u0E34\u0E40\u0E04\u0E23\u0E32\u0E30\u0E2B\u0E4C\u0E01\u0E33\u0E25\u0E31\u0E07\u0E0B\u0E37\u0E49\u0E2D \u0E20\u0E32\u0E29\u0E35 \u0E41\u0E25\u0E30\u0E04\u0E48\u0E32\u0E04\u0E23\u0E2D\u0E07\u0E0A\u0E35\u0E1E\u0E43\u0E19\u0E40\u0E21\u0E37\u0E2D\u0E07\u0E15\u0E48\u0E32\u0E07\u0E46 \u0E17\u0E31\u0E48\u0E27\u0E42\u0E25\u0E01\u0E14\u0E49\u0E27\u0E22\u0E41\u0E1A\u0E1A\u0E08\u0E33\u0E25\u0E2D\u0E07\u0E40\u0E0A\u0E34\u0E07\u0E04\u0E13\u0E34\u0E15\u0E28\u0E32\u0E2A\u0E15\u0E23\u0E4C",
@@ -15260,7 +15282,8 @@ var tlDictionary = {
     subscribe: "Mag-subscribe",
     subscribed: "Naka-subscribe na! Darating ang buwanang update sa iyong inbox.",
     invalidEmail: "Pakilagay ng wastong email address.",
-    subscribeFailed: "Nabigo ang subscription. Pakisubukang muli."
+    subscribeFailed: "Nabigo ang subscription. Pakisubukang muli.",
+    followLivworthy: "I-follow ang LivWorthy"
   },
   footer: {
     aboutDesc: "Nagbibigay ang LivWorthy ng makatotohanang pagsusuri sa kapangyarihang bumili, buwis, at gastusin sa mga lungsod sa buong mundo.",

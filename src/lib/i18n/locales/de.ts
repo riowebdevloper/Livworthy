@@ -177,6 +177,7 @@ export const deDictionary: I18nDictionary = {
     subscribed: 'Abonniert! Die monatlichen Updates erhalten Sie in Ihr Postfach.',
     invalidEmail: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
     subscribeFailed: 'Das Abonnement ist fehlgeschlagen. Bitte versuchen Sie es erneut.',
+    followLivworthy: 'Folgen Sie LivWorthy',
   },
   footer: {
     aboutDesc:

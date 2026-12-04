@@ -176,6 +176,7 @@ export const arDictionary: I18nDictionary = {
     subscribed: 'تم الاشتراك! ستصلك التحديثات الشهرية إلى بريدك الوارد.',
     invalidEmail: 'يرجى إدخال عنوان بريد إلكتروني صالح.',
     subscribeFailed: 'فشل الاشتراك. يرجى المحاولة مرة أخرى.',
+    followLivworthy: 'تابع LivWorthy',
   },
   footer: {
     aboutDesc:

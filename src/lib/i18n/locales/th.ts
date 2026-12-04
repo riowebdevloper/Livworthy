@@ -167,6 +167,7 @@ export const thDictionary: I18nDictionary = {
     subscribed: 'สมัครเรียบร้อย! การอัปเดตรายเดือนจะถูกส่งไปยังกล่องจดหมายของคุณ',
     invalidEmail: 'โปรดป้อนที่อยู่อีเมลที่ถูกต้อง',
     subscribeFailed: 'การสมัครไม่สำเร็จ โปรดลองอีกครั้ง',
+    followLivworthy: 'ติดตาม LivWorthy',
   },
   footer: {
     aboutDesc: 'LivWorthy ให้บริการวิเคราะห์กำลังซื้อ ภาษี และค่าครองชีพในเมืองต่างๆ ทั่วโลกด้วยแบบจำลองเชิงคณิตศาสตร์',

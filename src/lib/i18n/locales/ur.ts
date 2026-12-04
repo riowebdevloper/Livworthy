@@ -176,6 +176,7 @@ export const urDictionary: I18nDictionary = {
     subscribed: 'سبسکرائب ہو گیا! ماہانہ اپڈیٹس آپ کے ان باکس میں آئیں گی۔',
     invalidEmail: 'براہ کرم ایک درست ای میل ایڈریس درج کریں۔',
     subscribeFailed: 'سبسکرپشن ناکام رہی۔ براہ کرم دوبارہ کوشش کریں۔',
+    followLivworthy: 'LivWorthy کو فالو کریں',
   },
   footer: {
     aboutDesc:

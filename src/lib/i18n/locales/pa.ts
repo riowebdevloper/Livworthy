@@ -167,6 +167,7 @@ export const paDictionary: I18nDictionary = {
     subscribed: 'ਸਬਸਕ੍ਰਾਈਬ ਹੋ ਗਿਆ! ਮਾਸਿਕ ਅੱਪਡੇਟ ਤੁਹਾਡੇ ਇਨਬਾਕਸ ਵਿੱਚ ਆਉਣਗੇ।',
     invalidEmail: 'ਕਿਰਪਾ ਕਰਕੇ ਇੱਕ ਵੈਧ ਈਮੇਲ ਪਤਾ ਦਰਜ ਕਰੋ।',
     subscribeFailed: 'ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਅਸਫਲ ਰਹੀ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।',
+    followLivworthy: 'LivWorthy ਨੂੰ ਫਾਲੋ ਕਰੋ',
   },
   footer: {
     aboutDesc: 'LivWorthy ਦੁਨੀਆ ਭਰ ਦੇ ਸ਼ਹਿਰਾਂ ਵਿੱਚ ਤਨਖਾਹ, ਟੈਕਸ ਅਤੇ ਰਹਿਣ ਦੇ ਖਰਚਿਆਂ ਦਾ ਸਹੀ ਵਿਸ਼ਲੇਸ਼ਣ ਪੇਸ਼ ਕਰਦਾ ਹੈ।',

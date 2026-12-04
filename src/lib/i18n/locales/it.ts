@@ -173,6 +173,7 @@ export const itDictionary: I18nDictionary = {
     subscribed: 'Iscrizione completata! Gli aggiornamenti mensili arriveranno nella tua casella e-mail.',
     invalidEmail: 'Inserisci un indirizzo e-mail valido.',
     subscribeFailed: 'Iscrizione non riuscita. Riprova.',
+    followLivworthy: 'Segui LivWorthy',
   },
   footer: {
     aboutDesc:

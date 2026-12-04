@@ -177,6 +177,7 @@ export const frDictionary: I18nDictionary = {
     subscribed: 'Inscription confirmée ! Vous recevrez les mises à jour mensuelles dans votre boîte mail.',
     invalidEmail: 'Veuillez saisir une adresse e-mail valide.',
     subscribeFailed: 'L\'inscription a échoué. Veuillez réessayer.',
+    followLivworthy: 'Suivez LivWorthy',
   },
   footer: {
     aboutDesc:

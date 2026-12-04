@@ -410,6 +410,7 @@ export interface I18nGrowthTranslations {
   subscribed: string;
   invalidEmail: string;
   subscribeFailed: string;
+  followLivworthy: string;
 }
 
 export interface I18nDictionary {

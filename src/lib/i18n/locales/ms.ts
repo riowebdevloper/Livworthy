@@ -167,6 +167,7 @@ export const msDictionary: I18nDictionary = {
     subscribed: 'Berjaya melanggan! Kemas kini bulanan akan dihantar ke peti masuk anda.',
     invalidEmail: 'Sila masukkan alamat e-mel yang sah.',
     subscribeFailed: 'Langganan gagal. Sila cuba lagi.',
+    followLivworthy: 'Ikuti LivWorthy',
   },
   footer: {
     aboutDesc: 'LivWorthy menyediakan analisis empirikal kuasa membeli, cukai, dan kos sara hidup bandar di seluruh dunia.',

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { ShieldCheck, Database, FileText, MapPin, Calculator, ChevronRight, Check } from 'lucide-react';
+import { ShieldCheck, Database, FileText, MapPin, Calculator, ChevronRight, Check, Youtube, Instagram, Facebook } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { LivWorthLogo } from '../ui/LivWorthBrand';
 import { ActiveTab } from './Header';
 import { POPULAR_GUIDE_LINKS, TOTAL_GUIDES_COUNT } from '../../data/salary-guides-links';
@@ -10,6 +11,41 @@ import {
   getLocalizedCityDisplayName,
   getLocalizedCountryDisplayName,
 } from '../../lib/i18n/locations';
+
+interface SocialLink {
+  name: string;
+  url: string;
+  ariaLabel: string;
+  icon?: LucideIcon;
+}
+
+// LivWorthy social profiles. Append TikTok / X entries here once their
+// profile URLs are verified — one line per platform.
+const SOCIAL_LINKS: SocialLink[] = [
+  {
+    name: 'YouTube',
+    url: 'https://www.youtube.com/@livworthyglobal',
+    ariaLabel: 'LivWorthy on YouTube (opens in a new tab)',
+    icon: Youtube,
+  },
+  {
+    name: 'Instagram',
+    url: 'https://www.instagram.com/livworthyglobal',
+    ariaLabel: 'LivWorthy on Instagram (opens in a new tab)',
+    icon: Instagram,
+  },
+  {
+    name: 'Facebook',
+    url: 'https://www.facebook.com/profile.php?id=61595236532430',
+    ariaLabel: 'LivWorthy on Facebook (opens in a new tab)',
+    icon: Facebook,
+  },
+  {
+    name: 'Pinterest',
+    url: 'https://www.pinterest.com/livworthyglobal/',
+    ariaLabel: 'LivWorthy on Pinterest (opens in a new tab)',
+  },
+];
 
 interface FooterProps {
   onOpenEvidence: () => void;
@@ -466,6 +502,33 @@ export const Footer: React.FC<FooterProps> = ({
         {/* Monthly Salary & Cost-of-Living Updates Signup */}
         <div className="border-t border-[#F7F8F5] pt-6 pb-6">
           <EmailCaptureForm source="footer" variant="inline" />
+        </div>
+
+        {/* Follow LivWorthy — Social Profiles */}
+        <div className="border-t border-[#F7F8F5] pt-6 pb-6">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-4">
+            <h3 className="font-bold text-xs uppercase tracking-wider text-[#102A2E] shrink-0">
+              {dict.growth.followLivworthy}
+            </h3>
+            <nav aria-label={dict.growth.followLivworthy} className="flex flex-wrap gap-2 text-xs">
+              {SOCIAL_LINKS.map((link) => {
+                const Icon = link.icon;
+                return (
+                  <a
+                    key={link.name}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={link.ariaLabel}
+                    className="px-2.5 py-1.5 min-h-[36px] sm:min-h-0 bg-slate-50 hover:bg-[#DDF2EC] hover:text-[#0D524D] rounded border border-slate-200 text-slate-700 transition-colors flex items-center gap-1.5"
+                  >
+                    {Icon && <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />}
+                    <span>{link.name}</span>
+                  </a>
+                );
+              })}
+            </nav>
+          </div>
         </div>
 
         {/* Popular City Hubs Section - All Clickable Interlinked */}
