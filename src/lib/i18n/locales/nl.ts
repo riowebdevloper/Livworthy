@@ -163,6 +163,16 @@ export const nlDictionary: I18nDictionary = {
     FX_UNAVAILABLE: 'Wisselkoers tijdelijk niet beschikbaar.',
     NETWORK_ERROR: 'Netwerkverbindingsfout.',
   },
+  growth: {
+    shareYourResult: 'Deel uw resultaat',
+    downloadShareCard: 'Deelkaart downloaden',
+    monthlyUpdates: 'Ontvang elke maand bijgewerkte salaris- en kosten-van-levensonderhoudgegevens voor uw stad',
+    emailUpdatesAriaLabel: 'E-mailadres voor maandelijkse updates over salaris en kosten van levensonderhoud',
+    subscribe: 'Abonneren',
+    subscribed: 'Geabonneerd! De maandelijkse updates ontvangt u in uw inbox.',
+    invalidEmail: 'Voer een geldig e-mailadres in.',
+    subscribeFailed: 'Abonneren mislukt. Probeer het opnieuw.',
+  },
   footer: {
     aboutDesc:
       'LivWorthy is het onafhankelijke platform voor salaris- en leefkostenintelligentie voor expats en professionals.',

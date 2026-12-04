@@ -441,6 +441,7 @@ function configureApp() {
   app.use('/api/admin', requireDatabaseReady);
   app.use('/api/content', requireDatabaseReady);
   app.use('/api/reviews', requireDatabaseReady);
+  app.use('/api/newsletter', requireDatabaseReady);
 
   // 2. CORE FINANCIAL & TAX ENGINE APIS (STATELESS MATHEMATICAL ENDPOINTS)
   const CalculatePayloadSchema = z.object({
@@ -477,6 +478,45 @@ function configureApp() {
     );
   }, {
     message: 'Valid base salary compensation is required.',
+  });
+
+  // Email capture (growth): monthly salary & cost-of-living updates signup.
+  // Signups persist in the newsletter_signups table and can be exported by an
+  // admin via GET /api/admin/newsletter-signups (JSON or ?format=csv).
+  const NewsletterSubscribeSchema = z.object({
+    email: z.string().trim().toLowerCase().email().max(254),
+    cityId: z.string().min(1).max(32).optional(),
+    source: z.enum(['calculator', 'footer']).optional(),
+    locale: z.string().min(2).max(8).optional(),
+  });
+
+  app.post('/api/newsletter/subscribe', rateLimit(10, 60), async (req, res) => {
+    const parseResult = NewsletterSubscribeSchema.safeParse(req.body || {});
+    if (!parseResult.success) {
+      return res.status(400).json({
+        error: 'INVALID_EMAIL',
+        message: 'A valid email address is required.',
+      });
+    }
+    try {
+      const { email, cityId, source, locale } = parseResult.data;
+      const result = await dbService.subscribeNewsletter({
+        email,
+        cityId: cityId && CITIES[cityId] ? cityId : null,
+        source: source || 'calculator',
+        locale: locale || 'en',
+      });
+      return res.status(result.status === 'subscribed' ? 201 : 200).json({
+        success: true,
+        status: result.status,
+      });
+    } catch (err) {
+      console.error('[Newsletter] Subscribe failed:', err);
+      return res.status(503).json({
+        error: 'NEWSLETTER_STORAGE_UNAVAILABLE',
+        message: 'Signup storage is temporarily unavailable. Please try again shortly.',
+      });
+    }
   });
 
   app.post('/api/calculate', rateLimit(60, 60), async (req, res) => {
@@ -1079,6 +1119,33 @@ function configureApp() {
     const limit = parseInt(req.query.limit as string) || 50;
     const logs = await dbService.getAuditLogs(limit);
     res.json({ logs });
+  });
+
+  // Email capture export (growth): full signup list for the admin, as JSON
+  // (default) or CSV (?format=csv) so signups can be imported into any
+  // mailing tool later. Stored in the newsletter_signups table.
+  app.get('/api/admin/newsletter-signups', rateLimit(30, 60), async (req, res) => {
+    const session = await validateCurrentSession(req, res);
+    if (res.headersSent) return;
+    if (!session || !AuthService.hasPermission(session.role, 'view_audit_logs')) {
+      return res.status(403).json({ error: 'FORBIDDEN', message: 'Insufficient permissions to export newsletter signups.' });
+    }
+    const signups = await dbService.getNewsletterSignups(10000);
+    if ((req.query.format as string) === 'csv') {
+      const escapeCsv = (value: unknown) => `"${String(value ?? '').replace(/"/g, '""')}"`;
+      const lines = [
+        'email,city_id,source,locale,created_at',
+        ...signups.map((s: any) =>
+          [s.email, s.cityId, s.source, s.locale, s.createdAt instanceof Date ? s.createdAt.toISOString() : s.createdAt]
+            .map(escapeCsv)
+            .join(',')
+        ),
+      ];
+      res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+      res.setHeader('Content-Disposition', 'attachment; filename="livworthy-newsletter-signups.csv"');
+      return res.send(lines.join('\n'));
+    }
+    res.json({ signups, total: signups.length });
   });
 
   app.get('/api/admin/users', rateLimit(30, 60), async (req, res) => {

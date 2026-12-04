@@ -406,6 +406,17 @@ export const prOutreachRecords = pgTable('pr_outreach_records', {
   notes: text('notes'),
 });
 
+// 18. Newsletter / Email Capture Signups (growth)
+export const newsletterSignups = pgTable('newsletter_signups', {
+  id: varchar('id', { length: 64 }).primaryKey(),
+  email: varchar('email', { length: 254 }).notNull().unique(),
+  cityId: varchar('city_id', { length: 32 }),
+  source: varchar('source', { length: 32 }).notNull().default('calculator'), // 'calculator' | 'footer'
+  locale: varchar('locale', { length: 8 }).notNull().default('en'),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+  updatedAt: timestamp('updated_at').defaultNow().notNull(),
+});
+
 // 17. Google Search Console Performance Records
 export const gscPerformanceRecords = pgTable('gsc_performance_records', {
   id: varchar('id', { length: 128 }).primaryKey(),

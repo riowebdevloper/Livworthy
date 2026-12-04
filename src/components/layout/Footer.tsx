@@ -4,6 +4,7 @@ import { LivWorthLogo } from '../ui/LivWorthBrand';
 import { ActiveTab } from './Header';
 import { POPULAR_GUIDE_LINKS, TOTAL_GUIDES_COUNT } from '../../data/salary-guides-links';
 import { useI18n } from '../../context/I18nContext';
+import { EmailCaptureForm } from '../calculator/EmailCaptureForm';
 import {
   FEATURED_CITIES,
   getLocalizedCityDisplayName,
@@ -452,6 +453,11 @@ export const Footer: React.FC<FooterProps> = ({
             </ul>
           </div>
 
+        </div>
+
+        {/* Monthly Salary & Cost-of-Living Updates Signup */}
+        <div className="border-t border-[#F7F8F5] pt-6 pb-6">
+          <EmailCaptureForm source="footer" variant="inline" />
         </div>
 
         {/* Popular City Hubs Section - All Clickable Interlinked */}

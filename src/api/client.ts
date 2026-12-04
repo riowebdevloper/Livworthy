@@ -119,6 +119,22 @@ export {
   compareJobOffers,
 } from './calculators';
 
+export interface NewsletterSubscribeResult {
+  success: boolean;
+  status: 'subscribed' | 'already_subscribed';
+}
+
+export async function subscribeNewsletter(
+  entry: { email: string; cityId?: string; source?: 'calculator' | 'footer'; locale?: string },
+  options?: ApiFetchOptions
+): Promise<NewsletterSubscribeResult> {
+  return apiFetch<NewsletterSubscribeResult>('/api/newsletter/subscribe', {
+    ...options,
+    method: 'POST',
+    body: JSON.stringify(entry),
+  });
+}
+
 export async function getCapabilities(options?: ApiFetchOptions): Promise<{ countries: any[] }> {
   return apiFetch<{ countries: any[] }>('/api/countries', options);
 }

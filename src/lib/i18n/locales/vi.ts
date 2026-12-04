@@ -157,6 +157,16 @@ export const viDictionary: I18nDictionary = {
     FX_UNAVAILABLE: 'Tỷ giá hối đoái tạm thời không khả dụng.',
     NETWORK_ERROR: 'Lỗi mạng kết nối. Vui lòng thử lại sau.',
   },
+  growth: {
+    shareYourResult: 'Chia sẻ kết quả của bạn',
+    downloadShareCard: 'Tải xuống thẻ chia sẻ',
+    monthlyUpdates: 'Nhận dữ liệu lương và chi phí sinh hoạt cập nhật cho thành phố của bạn mỗi tháng',
+    emailUpdatesAriaLabel: 'Địa chỉ email để nhận cập nhật hàng tháng về lương và chi phí sinh hoạt',
+    subscribe: 'Đăng ký',
+    subscribed: 'Đã đăng ký! Bản cập nhật hàng tháng sẽ được gửi đến hộp thư của bạn.',
+    invalidEmail: 'Vui lòng nhập địa chỉ email hợp lệ.',
+    subscribeFailed: 'Đăng ký thất bại. Vui lòng thử lại.',
+  },
   footer: {
     aboutDesc: 'LivWorthy cung cấp nền tảng trí tuệ định lượng về tiền lương, thuế và chi phí sinh hoạt toàn cầu.',
     calculatorsTitle: 'Công cụ tính',

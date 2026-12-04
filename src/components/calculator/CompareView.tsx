@@ -8,6 +8,7 @@ import { CurrencyCode } from '../../types/money';
 import { LivWorthScenario } from '../../types/scenario';
 import { CurrencyInput } from '../ui/CurrencyInput';
 import { useI18n } from '../../context/I18nContext';
+import { ShareResultPanel } from './ShareResultPanel';
 
 interface CompareViewProps {
   initialScenarioA: LivWorthScenario;
@@ -397,6 +398,29 @@ export const CompareView: React.FC<CompareViewProps> = ({
             </table>
           </div>
         </div>
+      )}
+
+      {/* Share result + email capture */}
+      {comparison && (
+        <ShareResultPanel
+          toolLabel={dict.nav.tabCompare}
+          cityName={`${cityA.name} vs ${cityB.name}`}
+          cityId={cityA.id}
+          headline={`${formatMoney(comparison.convertedA.takeHomeAnnual, { hideDecimals: true })}/yr in ${cityA.name}`}
+          cardLines={[
+            `${cityA.name}: ${formatMoney(comparison.convertedA.takeHomeAnnual, { hideDecimals: true })}/yr net`,
+            `${cityB.name}: ${formatMoney(comparison.convertedB.takeHomeAnnual, { hideDecimals: true })}/yr net`,
+            `${dict.results.spendableSurplus}: ${cityA.name} ${formatMoney(comparison.convertedA.disposableAnnual, { hideDecimals: true })} · ${cityB.name} ${formatMoney(comparison.convertedB.disposableAnnual, { hideDecimals: true })}`,
+          ]}
+          shareText={`${comparison.delta.summaryNarrative} Calculated on LivWorthy:`}
+          shareParams={{
+            city: cityA.id,
+            city2: cityB.id,
+            salary: String(salaryAMajor),
+            salary2: String(salaryBMajor),
+            takehome: String(Math.round(toMajor(comparison.convertedA.takeHomeAnnual))),
+          }}
+        />
       )}
     </div>
   );

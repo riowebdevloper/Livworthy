@@ -21,6 +21,7 @@ import { HouseholdProfile } from '../../types/col';
 import { LivWorthCalculationOutcome, LivWorthScenario } from '../../types/scenario';
 import { CurrencyInput } from '../ui/CurrencyInput';
 import { ResultSummaryCard } from './ResultSummaryCard';
+import { ShareResultPanel } from './ShareResultPanel';
 import { useI18n } from '../../context/I18nContext';
 
 // Defer non-critical cards to reduce initial JavaScript parse and transfer size
@@ -467,6 +468,24 @@ export const SalaryWorthView: React.FC<SalaryWorthViewProps> = ({
             onOpenCustomizer={onOpenCustomizer}
             onCompareCity={onNavigateToCompare}
             onOpenEvidence={onOpenEvidence}
+          />
+
+          <ShareResultPanel
+            toolLabel={dict.nav.tabSalaryWorth}
+            cityName={outcome.scenario.location.name}
+            cityId={outcome.scenario.location.id}
+            headline={`${formatMoney(outcome.takeHomeMonthly, { hideDecimals: true })}/mo net`}
+            cardLines={[
+              `${dict.results.annualGross}: ${formatMoney(outcome.grossAnnual, { hideDecimals: true })}/yr`,
+              `${dict.results.annualTakeHome}: ${formatMoney(outcome.takeHomeAnnual, { hideDecimals: true })}/yr`,
+              `${dict.results.savingsCapacity}: ${formatMoney(outcome.savingsCapacityMonthly, { hideDecimals: true })}/mo`,
+            ]}
+            shareText={`In ${outcome.scenario.location.name}, a gross salary of ${formatMoney(outcome.grossAnnual, { hideDecimals: true })} yields ${formatMoney(outcome.takeHomeAnnual, { hideDecimals: true })}/year net take-home pay. Calculated on LivWorthy:`}
+            shareParams={{
+              city: outcome.scenario.location.id,
+              salary: String(Math.round(toMajor(outcome.grossAnnual))),
+              takehome: String(Math.round(toMajor(outcome.takeHomeAnnual))),
+            }}
           />
 
           {/* Progressive Disclosure Action Bar */}

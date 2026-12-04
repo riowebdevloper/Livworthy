@@ -8,6 +8,7 @@ import { HouseholdProfile } from '../../types/col';
 import { LivWorthScenario } from '../../types/scenario';
 import { CurrencyInput } from '../ui/CurrencyInput';
 import { useI18n } from '../../context/I18nContext';
+import { ShareResultPanel } from './ShareResultPanel';
 
 interface SalaryNeededViewProps {
   initialScenario: LivWorthScenario;
@@ -333,6 +334,29 @@ export const SalaryNeededView: React.FC<SalaryNeededViewProps> = ({
           </div>
         </div>
       ) : null}
+
+      {/* Share result + email capture */}
+      {result &&
+        result.status !== 'TAX_CALCULATION_UNAVAILABLE' &&
+        result.outcomeWithRequiredSalary?.tax?.status !== 'TAX_CALCULATION_UNAVAILABLE' && (
+          <ShareResultPanel
+            toolLabel={dict.nav.tabSalaryNeeded}
+            cityName={city.name}
+            cityId={city.id}
+            headline={`${formatMoney(result.requiredGrossAnnual, { hideDecimals: true })}/yr needed`}
+            cardLines={[
+              `${dict.salaryNeeded.requiredGross}: ${formatMoney(result.requiredGrossAnnual, { hideDecimals: true })}/yr`,
+              `${dict.results.annualTakeHome}: ${formatMoney(result.requiredNetAnnual, { hideDecimals: true })}/yr`,
+              `${dict.results.monthlyLivingCosts}: ${formatMoney(result.monthlyExpensesTotal, { hideDecimals: true })}/mo`,
+            ]}
+            shareText={`To live in ${city.name} and save ${formatMoney(targetSavingsMoney, { hideDecimals: true })}/month, you need a gross salary of ${formatMoney(result.requiredGrossAnnual, { hideDecimals: true })}/year. Calculated on LivWorthy:`}
+            shareParams={{
+              city: city.id,
+              salary: String(Math.round(toMajor(result.requiredGrossAnnual))),
+              takehome: String(Math.round(toMajor(result.requiredNetAnnual))),
+            }}
+          />
+        )}
     </div>
   );
 };

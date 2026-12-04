@@ -157,6 +157,16 @@ export const trDictionary: I18nDictionary = {
     FX_UNAVAILABLE: 'Döviz kurları geçici olarak alınamadı.',
     NETWORK_ERROR: 'Ağ hatası oluştu. Lütfen tekrar deneyin.',
   },
+  growth: {
+    shareYourResult: 'Sonucunuzu paylaşın',
+    downloadShareCard: 'Paylaşım kartını indirin',
+    monthlyUpdates: 'Şehriniz için güncel maaş ve yaşam maliyeti verilerini her ay alın',
+    emailUpdatesAriaLabel: 'Aylık maaş ve yaşam maliyeti güncellemeleri için e-posta adresi',
+    subscribe: 'Abone olun',
+    subscribed: 'Abone oldunuz! Aylık güncellemeler gelen kutunuza gönderilecektir.',
+    invalidEmail: 'Lütfen geçerli bir e-posta adresi girin.',
+    subscribeFailed: 'Abonelik başarısız oldu. Lütfen tekrar deneyin.',
+  },
   footer: {
     aboutDesc: 'LivWorthy, küresel şehirlerde alım gücü, vergi ve yaşam maliyeti üzerine deterministik zeka sunar.',
     calculatorsTitle: 'Hesaplayıcılar',

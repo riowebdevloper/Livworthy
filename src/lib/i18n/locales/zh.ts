@@ -166,6 +166,16 @@ export const zhDictionary: I18nDictionary = {
       '外汇牌价实时接口临时维护中。现已自动启用经过验证的历史收盘基准汇率。',
     NETWORK_ERROR: '网络连接异常，请重试本次计算。',
   },
+  growth: {
+    shareYourResult: '分享您的结果',
+    downloadShareCard: '下载分享卡片',
+    monthlyUpdates: '每月获取您所在城市的最新薪资和生活成本数据',
+    emailUpdatesAriaLabel: '用于接收每月薪资和生活成本更新的电子邮件地址',
+    subscribe: '订阅',
+    subscribed: '订阅成功！每月更新将发送到您的收件箱。',
+    invalidEmail: '请输入有效的电子邮件地址。',
+    subscribeFailed: '订阅失败。请重试。',
+  },
   footer: {
     aboutDesc:
       'LivWorthy 是一个独立的全球财务情报引擎，为国际薪酬、法定个税及都会生活成本提供严格的确定性数学测算。',

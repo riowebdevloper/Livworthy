@@ -74,6 +74,13 @@ export interface IDatabaseService {
   recordPrOutreach(record: any): Promise<any>;
   getGscPerformanceRecords(limit?: number): Promise<any[]>;
   upsertGscPerformanceRecord(record: any): Promise<any>;
+  subscribeNewsletter(entry: {
+    email: string;
+    cityId?: string | null;
+    source?: string;
+    locale?: string;
+  }): Promise<{ status: 'subscribed' | 'already_subscribed'; signup: any }>;
+  getNewsletterSignups(limit?: number): Promise<any[]>;
 }
 
 function sanitizeDbUrl(raw?: string): string | undefined {
@@ -1020,6 +1027,68 @@ class PostgresDatabaseService implements IDatabaseService {
       return { id, ...record };
     }
   }
+
+  private newsletterTableEnsured = false;
+
+  private async ensureNewsletterTable(): Promise<void> {
+    if (this.newsletterTableEnsured || !this.client) return;
+    // The init migration is recorded once per database, so guarantee the
+    // growth table exists even on databases migrated before it was added.
+    await this.client.unsafe(`
+      CREATE TABLE IF NOT EXISTS newsletter_signups (
+        id VARCHAR(64) PRIMARY KEY,
+        email VARCHAR(254) NOT NULL UNIQUE,
+        city_id VARCHAR(32),
+        source VARCHAR(32) NOT NULL DEFAULT 'calculator',
+        locale VARCHAR(8) NOT NULL DEFAULT 'en',
+        created_at TIMESTAMP NOT NULL DEFAULT NOW(),
+        updated_at TIMESTAMP NOT NULL DEFAULT NOW()
+      );
+    `);
+    this.newsletterTableEnsured = true;
+  }
+
+  async subscribeNewsletter(entry: {
+    email: string;
+    cityId?: string | null;
+    source?: string;
+    locale?: string;
+  }): Promise<{ status: 'subscribed' | 'already_subscribed'; signup: any }> {
+    await this.ensureNewsletterTable();
+    const email = entry.email.trim().toLowerCase();
+    const existing = await this.db
+      .select()
+      .from(schema.newsletterSignups)
+      .where(eq(schema.newsletterSignups.email, email))
+      .limit(1);
+    if (existing && existing.length > 0) {
+      return { status: 'already_subscribed', signup: existing[0] };
+    }
+    const row = {
+      id: `news_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`,
+      email,
+      cityId: entry.cityId || null,
+      source: entry.source || 'calculator',
+      locale: entry.locale || 'en',
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    };
+    await this.db.insert(schema.newsletterSignups).values(row);
+    return { status: 'subscribed', signup: row };
+  }
+
+  async getNewsletterSignups(limit = 10000) {
+    try {
+      await this.ensureNewsletterTable();
+      return await this.db
+        .select()
+        .from(schema.newsletterSignups)
+        .orderBy(desc(schema.newsletterSignups.createdAt))
+        .limit(limit);
+    } catch {
+      return [];
+    }
+  }
 }
 
 class LocalFallbackDatabaseService implements IDatabaseService {
@@ -1447,6 +1516,38 @@ class LocalFallbackDatabaseService implements IDatabaseService {
       this.gscRecords.push(entry);
     }
     return entry;
+  }
+
+  private newsletterSignups: Map<string, any> = new Map();
+
+  async subscribeNewsletter(entry: {
+    email: string;
+    cityId?: string | null;
+    source?: string;
+    locale?: string;
+  }): Promise<{ status: 'subscribed' | 'already_subscribed'; signup: any }> {
+    const email = entry.email.trim().toLowerCase();
+    const existing = this.newsletterSignups.get(email);
+    if (existing) {
+      return { status: 'already_subscribed', signup: existing };
+    }
+    const row = {
+      id: `news_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`,
+      email,
+      cityId: entry.cityId || null,
+      source: entry.source || 'calculator',
+      locale: entry.locale || 'en',
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    };
+    this.newsletterSignups.set(email, row);
+    return { status: 'subscribed', signup: row };
+  }
+
+  async getNewsletterSignups(limit = 10000) {
+    return Array.from(this.newsletterSignups.values())
+      .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))
+      .slice(0, limit);
   }
 }
 

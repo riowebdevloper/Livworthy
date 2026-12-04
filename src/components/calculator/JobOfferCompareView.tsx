@@ -18,6 +18,7 @@ import { createMoney, formatMoney, toMajor } from '../../lib/money';
 import { CurrencyCode } from '../../types/money';
 import { LivWorthScenario } from '../../types/scenario';
 import { useI18n } from '../../context/I18nContext';
+import { ShareResultPanel } from './ShareResultPanel';
 
 interface JobOfferCompareViewProps {
   initialScenario: LivWorthScenario;
@@ -562,6 +563,29 @@ export const JobOfferCompareView: React.FC<JobOfferCompareViewProps> = ({
             </div>
           </div>
         </div>
+      )}
+
+      {/* Share result + email capture */}
+      {comparison && (
+        <ShareResultPanel
+          toolLabel={dict.nav.tabJobOffers}
+          cityName={`${cityA.name} vs ${cityB.name}`}
+          cityId={cityA.id}
+          headline={`${formatMoney(comparison.outcomeA.takeHomeAnnual, { hideDecimals: true })}/yr in ${cityA.name}`}
+          cardLines={[
+            `${cityA.name}: ${formatMoney(comparison.outcomeA.takeHomeAnnual, { hideDecimals: true })}/yr net`,
+            `${cityB.name}: ${formatMoney(comparison.outcomeB.takeHomeAnnual, { hideDecimals: true })}/yr net`,
+            `${dict.results.annualGross}: ${cityA.name} ${formatMoney(comparison.outcomeA.grossAnnual, { hideDecimals: true })} · ${cityB.name} ${formatMoney(comparison.outcomeB.grossAnnual, { hideDecimals: true })}`,
+          ]}
+          shareText={`Comparing job offers in ${cityA.name} (${formatMoney(comparison.outcomeA.grossAnnual, { hideDecimals: true })}/yr gross, ${formatMoney(comparison.outcomeA.takeHomeAnnual, { hideDecimals: true })}/yr net) vs ${cityB.name} (${formatMoney(comparison.outcomeB.grossAnnual, { hideDecimals: true })}/yr gross, ${formatMoney(comparison.outcomeB.takeHomeAnnual, { hideDecimals: true })}/yr net). Calculated on LivWorthy:`}
+          shareParams={{
+            city: cityA.id,
+            city2: cityB.id,
+            salary: String(offerABase + offerABonus),
+            salary2: String(offerBBase + offerBBonus),
+            takehome: String(Math.round(toMajor(comparison.outcomeA.takeHomeAnnual))),
+          }}
+        />
       )}
     </div>
   );

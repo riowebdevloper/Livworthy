@@ -163,6 +163,16 @@ export const koDictionary: I18nDictionary = {
     FX_UNAVAILABLE: '환율 정보를 일시적으로 불러올 수 없습니다.',
     NETWORK_ERROR: '네트워크 연결 오류가 발생했습니다.',
   },
+  growth: {
+    shareYourResult: '결과 공유하기',
+    downloadShareCard: '공유 카드 다운로드',
+    monthlyUpdates: '매달 거주 도시의 최신 급여 및 생활비 데이터를 받아보세요',
+    emailUpdatesAriaLabel: '월간 급여 및 생활비 업데이트를 받을 이메일 주소',
+    subscribe: '구독하기',
+    subscribed: '구독이 완료되었습니다! 월간 업데이트가 받은편지함으로 전송됩니다.',
+    invalidEmail: '유효한 이메일 주소를 입력하세요.',
+    subscribeFailed: '구독에 실패했습니다. 다시 시도해 주세요.',
+  },
   footer: {
     aboutDesc:
       'LivWorthy는 글로벌 인재, 주재원, 해외 취업자를 위한 독립적이고 객관적인 연봉·세금·생활비 인텔리전스 플랫폼입니다.',

@@ -167,6 +167,16 @@ export const enDictionary: I18nDictionary = {
       'Foreign exchange rate service temporarily unavailable. Using last verified snapshot.',
     NETWORK_ERROR: 'Network connection issue. Please retry your calculation.',
   },
+  growth: {
+    shareYourResult: 'Share your result',
+    downloadShareCard: 'Download share card',
+    monthlyUpdates: 'Get updated salary & cost-of-living data for your city every month',
+    emailUpdatesAriaLabel: 'Email address for monthly salary and cost-of-living updates',
+    subscribe: 'Subscribe',
+    subscribed: 'Subscribed! Monthly updates will arrive in your inbox.',
+    invalidEmail: 'Please enter a valid email address.',
+    subscribeFailed: 'Subscription failed. Please try again.',
+  },
   footer: {
     aboutDesc:
       'LivWorthy is an independent financial intelligence engine providing deterministic calculations for international salaries, statutory taxes, and urban living costs.',

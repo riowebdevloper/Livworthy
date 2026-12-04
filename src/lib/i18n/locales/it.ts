@@ -163,6 +163,16 @@ export const itDictionary: I18nDictionary = {
     FX_UNAVAILABLE: 'Tasso di cambio provvisoriamente non disponibile.',
     NETWORK_ERROR: 'Errore di connessione di rete.',
   },
+  growth: {
+    shareYourResult: 'Condividi il tuo risultato',
+    downloadShareCard: 'Scarica la scheda da condividere',
+    monthlyUpdates: 'Ricevi ogni mese dati aggiornati su stipendi e costo della vita nella tua città',
+    emailUpdatesAriaLabel: 'Indirizzo e-mail per gli aggiornamenti mensili su stipendi e costo della vita',
+    subscribe: 'Iscriviti',
+    subscribed: 'Iscrizione completata! Gli aggiornamenti mensili arriveranno nella tua casella e-mail.',
+    invalidEmail: 'Inserisci un indirizzo e-mail valido.',
+    subscribeFailed: 'Iscrizione non riuscita. Riprova.',
+  },
   footer: {
     aboutDesc:
       'LivWorthy è la piattaforma indipendente di intelligence economica e retributiva per professionisti, espatriati e aziende.',

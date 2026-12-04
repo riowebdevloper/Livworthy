@@ -167,6 +167,16 @@ export const frDictionary: I18nDictionary = {
       'Service des taux de change temporairement indisponible. Utilisation de la dernière clôture vérifiée.',
     NETWORK_ERROR: 'Problème de connexion réseau. Veuillez relancer le calcul.',
   },
+  growth: {
+    shareYourResult: 'Partagez votre résultat',
+    downloadShareCard: 'Télécharger la carte de partage',
+    monthlyUpdates: 'Recevez chaque mois des données actualisées sur les salaires et le coût de la vie dans votre ville',
+    emailUpdatesAriaLabel: 'Adresse e-mail pour les mises à jour mensuelles sur les salaires et le coût de la vie',
+    subscribe: 'S\'abonner',
+    subscribed: 'Inscription confirmée ! Vous recevrez les mises à jour mensuelles dans votre boîte mail.',
+    invalidEmail: 'Veuillez saisir une adresse e-mail valide.',
+    subscribeFailed: 'L\'inscription a échoué. Veuillez réessayer.',
+  },
   footer: {
     aboutDesc:
       'LivWorthy est un moteur indépendant d’intelligence financière offrant des calculs déterministes pour les salaires internationaux, les impôts et le coût de la vie.',

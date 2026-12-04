@@ -166,6 +166,16 @@ export const jaDictionary: I18nDictionary = {
       '為替レート取得機能が一時的に利用できません。直近検証済みの基準終値を適用しています。',
     NETWORK_ERROR: 'ネットワーク通信エラーが発生しました。再試行してください。',
   },
+  growth: {
+    shareYourResult: '結果を共有する',
+    downloadShareCard: '共有カードをダウンロード',
+    monthlyUpdates: '毎月、あなたの都市の最新の給与と生活費データを受け取れます',
+    emailUpdatesAriaLabel: '毎月の給与と生活費の更新を受け取るメールアドレス',
+    subscribe: '登録する',
+    subscribed: '登録が完了しました！毎月の更新が受信トレイに届きます。',
+    invalidEmail: '有効なメールアドレスを入力してください。',
+    subscribeFailed: '登録に失敗しました。もう一度お試しください。',
+  },
   footer: {
     aboutDesc:
       'LivWorthyは、国際的な給与、法定税制、都市生活費の数理確定計算を提供する独立系フィンテック知見エンジンです。',

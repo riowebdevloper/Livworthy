@@ -157,6 +157,16 @@ export const msDictionary: I18nDictionary = {
     FX_UNAVAILABLE: 'Kadar pertukaran mata wang tidak dapat dicapai buat masa ini.',
     NETWORK_ERROR: 'Ralat sambungan rangkaian. Sila cuba sebentar lagi.',
   },
+  growth: {
+    shareYourResult: 'Kongsi hasil anda',
+    downloadShareCard: 'Muat turun kad kongsi',
+    monthlyUpdates: 'Dapatkan data gaji & kos sara hidup terkini untuk bandar anda setiap bulan',
+    emailUpdatesAriaLabel: 'Alamat e-mel untuk kemas kini gaji dan kos sara hidup bulanan',
+    subscribe: 'Langgan',
+    subscribed: 'Berjaya melanggan! Kemas kini bulanan akan dihantar ke peti masuk anda.',
+    invalidEmail: 'Sila masukkan alamat e-mel yang sah.',
+    subscribeFailed: 'Langganan gagal. Sila cuba lagi.',
+  },
   footer: {
     aboutDesc: 'LivWorthy menyediakan analisis empirikal kuasa membeli, cukai, dan kos sara hidup bandar di seluruh dunia.',
     calculatorsTitle: 'Kalkulator',

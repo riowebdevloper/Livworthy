@@ -116,6 +116,7 @@ __export(schema_exports, {
   fxSnapshots: () => fxSnapshots,
   gscPerformanceRecords: () => gscPerformanceRecords,
   housingDatasets: () => housingDatasets,
+  newsletterSignups: () => newsletterSignups,
   prOutreachRecords: () => prOutreachRecords,
   rankTrackingRecords: () => rankTrackingRecords,
   regions: () => regions,
@@ -476,6 +477,16 @@ var prOutreachRecords = pgTable("pr_outreach_records", {
   // 'DRAFTED', 'PITCH_READY', 'SENT', 'REPLIED', 'COVERAGE_PUBLISHED', 'DECLINED'
   sentAt: timestamp("sent_at"),
   notes: text("notes")
+});
+var newsletterSignups = pgTable("newsletter_signups", {
+  id: varchar("id", { length: 64 }).primaryKey(),
+  email: varchar("email", { length: 254 }).notNull().unique(),
+  cityId: varchar("city_id", { length: 32 }),
+  source: varchar("source", { length: 32 }).notNull().default("calculator"),
+  // 'calculator' | 'footer'
+  locale: varchar("locale", { length: 8 }).notNull().default("en"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull()
 });
 var gscPerformanceRecords = pgTable("gsc_performance_records", {
   id: varchar("id", { length: 128 }).primaryKey(),
@@ -2823,6 +2834,7 @@ var PostgresDatabaseService = class {
     this.isReady = false;
     this.db = null;
     this.client = null;
+    this.newsletterTableEnsured = false;
     try {
       const sanitized = sanitizeDbUrl(connectionString);
       this.client = postgres(sanitized, {
@@ -3636,6 +3648,48 @@ var PostgresDatabaseService = class {
       return { id, ...record };
     }
   }
+  async ensureNewsletterTable() {
+    if (this.newsletterTableEnsured || !this.client) return;
+    await this.client.unsafe(`
+      CREATE TABLE IF NOT EXISTS newsletter_signups (
+        id VARCHAR(64) PRIMARY KEY,
+        email VARCHAR(254) NOT NULL UNIQUE,
+        city_id VARCHAR(32),
+        source VARCHAR(32) NOT NULL DEFAULT 'calculator',
+        locale VARCHAR(8) NOT NULL DEFAULT 'en',
+        created_at TIMESTAMP NOT NULL DEFAULT NOW(),
+        updated_at TIMESTAMP NOT NULL DEFAULT NOW()
+      );
+    `);
+    this.newsletterTableEnsured = true;
+  }
+  async subscribeNewsletter(entry) {
+    await this.ensureNewsletterTable();
+    const email = entry.email.trim().toLowerCase();
+    const existing = await this.db.select().from(newsletterSignups).where(eq(newsletterSignups.email, email)).limit(1);
+    if (existing && existing.length > 0) {
+      return { status: "already_subscribed", signup: existing[0] };
+    }
+    const row = {
+      id: `news_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`,
+      email,
+      cityId: entry.cityId || null,
+      source: entry.source || "calculator",
+      locale: entry.locale || "en",
+      createdAt: /* @__PURE__ */ new Date(),
+      updatedAt: /* @__PURE__ */ new Date()
+    };
+    await this.db.insert(newsletterSignups).values(row);
+    return { status: "subscribed", signup: row };
+  }
+  async getNewsletterSignups(limit = 1e4) {
+    try {
+      await this.ensureNewsletterTable();
+      return await this.db.select().from(newsletterSignups).orderBy(desc(newsletterSignups.createdAt)).limit(limit);
+    } catch {
+      return [];
+    }
+  }
 };
 var LocalFallbackDatabaseService = class {
   constructor() {
@@ -3654,6 +3708,7 @@ var LocalFallbackDatabaseService = class {
     this.taxMonitors = /* @__PURE__ */ new Map();
     this.prOutreach = [];
     this.gscRecords = [];
+    this.newsletterSignups = /* @__PURE__ */ new Map();
     this.seedInitialData();
   }
   seedInitialData() {
@@ -4013,6 +4068,27 @@ var LocalFallbackDatabaseService = class {
       this.gscRecords.push(entry);
     }
     return entry;
+  }
+  async subscribeNewsletter(entry) {
+    const email = entry.email.trim().toLowerCase();
+    const existing = this.newsletterSignups.get(email);
+    if (existing) {
+      return { status: "already_subscribed", signup: existing };
+    }
+    const row = {
+      id: `news_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`,
+      email,
+      cityId: entry.cityId || null,
+      source: entry.source || "calculator",
+      locale: entry.locale || "en",
+      createdAt: (/* @__PURE__ */ new Date()).toISOString(),
+      updatedAt: (/* @__PURE__ */ new Date()).toISOString()
+    };
+    this.newsletterSignups.set(email, row);
+    return { status: "subscribed", signup: row };
+  }
+  async getNewsletterSignups(limit = 1e4) {
+    return Array.from(this.newsletterSignups.values()).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))).slice(0, limit);
   }
 };
 function createDatabaseService() {
@@ -9103,6 +9179,16 @@ var enDictionary = {
     FX_UNAVAILABLE: "Foreign exchange rate service temporarily unavailable. Using last verified snapshot.",
     NETWORK_ERROR: "Network connection issue. Please retry your calculation."
   },
+  growth: {
+    shareYourResult: "Share your result",
+    downloadShareCard: "Download share card",
+    monthlyUpdates: "Get updated salary & cost-of-living data for your city every month",
+    emailUpdatesAriaLabel: "Email address for monthly salary and cost-of-living updates",
+    subscribe: "Subscribe",
+    subscribed: "Subscribed! Monthly updates will arrive in your inbox.",
+    invalidEmail: "Please enter a valid email address.",
+    subscribeFailed: "Subscription failed. Please try again."
+  },
   footer: {
     aboutDesc: "LivWorthy is an independent financial intelligence engine providing deterministic calculations for international salaries, statutory taxes, and urban living costs.",
     calculatorsTitle: "Calculators & Tools",
@@ -9367,6 +9453,16 @@ var esDictionary = {
     DATA_STALE: "Los datos de referencia se encuentran bajo proceso de auditor\xEDa anual.",
     FX_UNAVAILABLE: "Servicio de tipos de cambio temporalmente no disponible. Empleando \xFAltimo cierre verificado.",
     NETWORK_ERROR: "Error de conexi\xF3n de red. Por favor, reintenta el c\xE1lculo."
+  },
+  growth: {
+    shareYourResult: "Comparte tu resultado",
+    downloadShareCard: "Descargar tarjeta para compartir",
+    monthlyUpdates: "Recibe cada mes datos actualizados de salarios y coste de vida para tu ciudad",
+    emailUpdatesAriaLabel: "Direcci\xF3n de correo para novedades mensuales de salarios y coste de vida",
+    subscribe: "Suscribirse",
+    subscribed: "\xA1Suscripci\xF3n confirmada! Recibir\xE1s las novedades mensuales en tu correo.",
+    invalidEmail: "Introduce una direcci\xF3n de correo v\xE1lida.",
+    subscribeFailed: "La suscripci\xF3n fall\xF3. Int\xE9ntalo de nuevo."
   },
   footer: {
     aboutDesc: "LivWorthy es una plataforma de inteligencia financiera independiente que proporciona c\xE1lculos deterministas para salarios internacionales, impuestos y costo de vida.",
@@ -9633,6 +9729,16 @@ var frDictionary = {
     FX_UNAVAILABLE: "Service des taux de change temporairement indisponible. Utilisation de la derni\xE8re cl\xF4ture v\xE9rifi\xE9e.",
     NETWORK_ERROR: "Probl\xE8me de connexion r\xE9seau. Veuillez relancer le calcul."
   },
+  growth: {
+    shareYourResult: "Partagez votre r\xE9sultat",
+    downloadShareCard: "T\xE9l\xE9charger la carte de partage",
+    monthlyUpdates: "Recevez chaque mois des donn\xE9es actualis\xE9es sur les salaires et le co\xFBt de la vie dans votre ville",
+    emailUpdatesAriaLabel: "Adresse e-mail pour les mises \xE0 jour mensuelles sur les salaires et le co\xFBt de la vie",
+    subscribe: "S'abonner",
+    subscribed: "Inscription confirm\xE9e ! Vous recevrez les mises \xE0 jour mensuelles dans votre bo\xEEte mail.",
+    invalidEmail: "Veuillez saisir une adresse e-mail valide.",
+    subscribeFailed: "L'inscription a \xE9chou\xE9. Veuillez r\xE9essayer."
+  },
   footer: {
     aboutDesc: "LivWorthy est un moteur ind\xE9pendant d\u2019intelligence financi\xE8re offrant des calculs d\xE9terministes pour les salaires internationaux, les imp\xF4ts et le co\xFBt de la vie.",
     calculatorsTitle: "Calculateurs",
@@ -9897,6 +10003,16 @@ var arDictionary = {
     DATA_STALE: "\u062A\u062E\u0636\u0639 \u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u0645\u0631\u062C\u0639\u064A\u0629 \u0627\u0644\u0625\u062D\u0635\u0627\u0626\u064A\u0629 \u062D\u0627\u0644\u064A\u0627\u064B \u0644\u0644\u0645\u0631\u0627\u062C\u0639\u0629 \u0648\u0627\u0644\u062A\u062F\u0642\u064A\u0642 \u0627\u0644\u0633\u0646\u0648\u064A.",
     FX_UNAVAILABLE: "\u062E\u062F\u0645\u0629 \u0623\u0633\u0639\u0627\u0631 \u0627\u0644\u0635\u0631\u0641 \u063A\u064A\u0631 \u0645\u062A\u0627\u062D\u0629 \u0645\u0624\u0642\u062A\u0627\u064B. \u064A\u062A\u0645 \u0627\u0639\u062A\u0645\u0627\u062F \u0622\u062E\u0631 \u0625\u063A\u0644\u0627\u0642 \u0631\u0633\u0645\u064A \u0645\u0648\u062B\u0642.",
     NETWORK_ERROR: "\u062A\u0639\u0630\u0631 \u0627\u0644\u0627\u062A\u0635\u0627\u0644 \u0628\u0627\u0644\u0634\u0628\u0643\u0629. \u064A\u0631\u062C\u0649 \u0625\u0639\u0627\u062F\u0629 \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629."
+  },
+  growth: {
+    shareYourResult: "\u0634\u0627\u0631\u0643 \u0646\u062A\u064A\u062C\u062A\u0643",
+    downloadShareCard: "\u062A\u0646\u0632\u064A\u0644 \u0628\u0637\u0627\u0642\u0629 \u0627\u0644\u0645\u0634\u0627\u0631\u0643\u0629",
+    monthlyUpdates: "\u0627\u062D\u0635\u0644 \u0639\u0644\u0649 \u0628\u064A\u0627\u0646\u0627\u062A \u0645\u062D\u062F\u062B\u0629 \u0639\u0646 \u0627\u0644\u0631\u0648\u0627\u062A\u0628 \u0648\u062A\u0643\u0644\u0641\u0629 \u0627\u0644\u0645\u0639\u064A\u0634\u0629 \u0641\u064A \u0645\u062F\u064A\u0646\u062A\u0643 \u0643\u0644 \u0634\u0647\u0631",
+    emailUpdatesAriaLabel: "\u0639\u0646\u0648\u0627\u0646 \u0627\u0644\u0628\u0631\u064A\u062F \u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u064A \u0644\u062A\u062D\u062F\u064A\u062B\u0627\u062A \u0627\u0644\u0631\u0648\u0627\u062A\u0628 \u0648\u062A\u0643\u0644\u0641\u0629 \u0627\u0644\u0645\u0639\u064A\u0634\u0629 \u0627\u0644\u0634\u0647\u0631\u064A\u0629",
+    subscribe: "\u0627\u0634\u062A\u0631\u0643",
+    subscribed: "\u062A\u0645 \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643! \u0633\u062A\u0635\u0644\u0643 \u0627\u0644\u062A\u062D\u062F\u064A\u062B\u0627\u062A \u0627\u0644\u0634\u0647\u0631\u064A\u0629 \u0625\u0644\u0649 \u0628\u0631\u064A\u062F\u0643 \u0627\u0644\u0648\u0627\u0631\u062F.",
+    invalidEmail: "\u064A\u0631\u062C\u0649 \u0625\u062F\u062E\u0627\u0644 \u0639\u0646\u0648\u0627\u0646 \u0628\u0631\u064A\u062F \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u064A \u0635\u0627\u0644\u062D.",
+    subscribeFailed: "\u0641\u0634\u0644 \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643. \u064A\u0631\u062C\u0649 \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629 \u0645\u0631\u0629 \u0623\u062E\u0631\u0649."
   },
   footer: {
     aboutDesc: "\u0644\u064A\u0641 \u0648\u0648\u0631\u062B\u064A \u0645\u0646\u0638\u0648\u0645\u0629 \u0630\u0643\u0627\u0621 \u0645\u0627\u0644\u064A \u0645\u0633\u062A\u0642\u0644\u0629 \u062A\u0648\u0641\u0631 \u062D\u0633\u0627\u0628\u0627\u062A \u062D\u062A\u0645\u064A\u0629 \u0644\u0644\u0631\u0648\u0627\u062A\u0628 \u0627\u0644\u062F\u0648\u0644\u064A\u0629 \u0648\u0627\u0644\u0636\u0631\u0627\u0626\u0628 \u0648\u062A\u0643\u0627\u0644\u064A\u0641 \u0627\u0644\u0645\u0639\u064A\u0634\u0629 \u0641\u064A \u0627\u0644\u0645\u062F\u0646.",
@@ -10163,6 +10279,16 @@ var deDictionary = {
     FX_UNAVAILABLE: "W\xE4hrungskursdienst vor\xFCbergehend nicht erreichbar. Letzter validierter Kursstand aktiv.",
     NETWORK_ERROR: "Netzwerkfehler. Bitte wiederholen Sie die Berechnung."
   },
+  growth: {
+    shareYourResult: "Teilen Sie Ihr Ergebnis",
+    downloadShareCard: "Ergebniskarte herunterladen",
+    monthlyUpdates: "Erhalten Sie jeden Monat aktualisierte Gehalts- und Lebenshaltungsdaten f\xFCr Ihre Stadt",
+    emailUpdatesAriaLabel: "E-Mail-Adresse f\xFCr monatliche Updates zu Gehalt und Lebenshaltungskosten",
+    subscribe: "Abonnieren",
+    subscribed: "Abonniert! Die monatlichen Updates erhalten Sie in Ihr Postfach.",
+    invalidEmail: "Bitte geben Sie eine g\xFCltige E-Mail-Adresse ein.",
+    subscribeFailed: "Das Abonnement ist fehlgeschlagen. Bitte versuchen Sie es erneut."
+  },
   footer: {
     aboutDesc: "LivWorthy ist eine unabh\xE4ngige Finanzanalyse-Plattform f\xFCr deterministische Berechnungen internationaler Geh\xE4lter, Steuern und Lebenshaltungskosten.",
     calculatorsTitle: "Rechner",
@@ -10427,6 +10553,16 @@ var ptDictionary = {
     DATA_STALE: "Os dados de refer\xEAncia passam atualmente por auditoria anual oficial.",
     FX_UNAVAILABLE: "Servi\xE7o de cota\xE7\xF5es cambiais temporariamente indispon\xEDvel. Utilizando \xFAltimo fechamento auditado.",
     NETWORK_ERROR: "Falha de conex\xE3o com a rede. Por favor, tente novamente."
+  },
+  growth: {
+    shareYourResult: "Compartilhe seu resultado",
+    downloadShareCard: "Baixar cart\xE3o de compartilhamento",
+    monthlyUpdates: "Receba todos os meses dados atualizados de sal\xE1rios e custo de vida da sua cidade",
+    emailUpdatesAriaLabel: "Endere\xE7o de e-mail para atualiza\xE7\xF5es mensais de sal\xE1rios e custo de vida",
+    subscribe: "Assinar",
+    subscribed: "Assinatura confirmada! As atualiza\xE7\xF5es mensais chegar\xE3o ao seu e-mail.",
+    invalidEmail: "Insira um endere\xE7o de e-mail v\xE1lido.",
+    subscribeFailed: "A assinatura falhou. Tente novamente."
   },
   footer: {
     aboutDesc: "O LivWorthy \xE9 um motor independente de intelig\xEAncia financeira que fornece c\xE1lculos determin\xEDsticos de sal\xE1rios, impostos e custos de vida urbanos.",
@@ -10693,6 +10829,16 @@ var hiDictionary = {
     FX_UNAVAILABLE: "\u0935\u093F\u0926\u0947\u0936\u0940 \u092E\u0941\u0926\u094D\u0930\u093E \u0935\u093F\u0928\u093F\u092E\u092F \u0926\u0930 \u0938\u0947\u0935\u093E \u0905\u0938\u094D\u0925\u093E\u092F\u0940 \u0930\u0942\u092A \u0938\u0947 \u0905\u0928\u0941\u092A\u0932\u092C\u094D\u0927 \u0939\u0948\u0964 \u0905\u0902\u0924\u093F\u092E \u0938\u0924\u094D\u092F\u093E\u092A\u093F\u0924 \u0926\u0930 \u0932\u093E\u0917\u0942 \u0939\u0948\u0964",
     NETWORK_ERROR: "\u0928\u0947\u091F\u0935\u0930\u094D\u0915 \u0915\u0928\u0947\u0915\u094D\u0936\u0928 \u0924\u094D\u0930\u0941\u091F\u093F\u0964 \u0915\u0943\u092A\u092F\u093E \u0917\u0923\u0928\u093E \u092A\u0941\u0928\u0903 \u092A\u094D\u0930\u092F\u093E\u0938 \u0915\u0930\u0947\u0902\u0964"
   },
+  growth: {
+    shareYourResult: "\u0905\u092A\u0928\u093E \u092A\u0930\u093F\u0923\u093E\u092E \u0938\u093E\u091D\u093E \u0915\u0930\u0947\u0902",
+    downloadShareCard: "\u0936\u0947\u092F\u0930 \u0915\u093E\u0930\u094D\u0921 \u0921\u093E\u0909\u0928\u0932\u094B\u0921 \u0915\u0930\u0947\u0902",
+    monthlyUpdates: "\u0939\u0930 \u092E\u0939\u0940\u0928\u0947 \u0905\u092A\u0928\u0947 \u0936\u0939\u0930 \u0915\u0947 \u0905\u092A\u0921\u0947\u091F\u0947\u0921 \u0935\u0947\u0924\u0928 \u0914\u0930 \u091C\u0940\u0935\u0928-\u092F\u093E\u092A\u0928 \u0932\u093E\u0917\u0924 \u0915\u0947 \u0906\u0902\u0915\u0921\u093C\u0947 \u092A\u093E\u090F\u0902",
+    emailUpdatesAriaLabel: "\u092E\u093E\u0938\u093F\u0915 \u0935\u0947\u0924\u0928 \u0914\u0930 \u091C\u0940\u0935\u0928-\u092F\u093E\u092A\u0928 \u0932\u093E\u0917\u0924 \u0905\u092A\u0921\u0947\u091F \u0915\u0947 \u0932\u093F\u090F \u0908\u092E\u0947\u0932 \u092A\u0924\u093E",
+    subscribe: "\u0938\u0926\u0938\u094D\u092F\u0924\u093E \u0932\u0947\u0902",
+    subscribed: "\u0938\u0926\u0938\u094D\u092F\u0924\u093E \u0939\u094B \u0917\u0908! \u092E\u093E\u0938\u093F\u0915 \u0905\u092A\u0921\u0947\u091F \u0906\u092A\u0915\u0947 \u0907\u0928\u092C\u0949\u0915\u094D\u0938 \u092E\u0947\u0902 \u0906\u090F\u0902\u0917\u0947\u0964",
+    invalidEmail: "\u0915\u0943\u092A\u092F\u093E \u090F\u0915 \u092E\u093E\u0928\u094D\u092F \u0908\u092E\u0947\u0932 \u092A\u0924\u093E \u0926\u0930\u094D\u091C \u0915\u0930\u0947\u0902\u0964",
+    subscribeFailed: "\u0938\u0926\u0938\u094D\u092F\u0924\u093E \u0935\u093F\u092B\u0932 \u0930\u0939\u0940\u0964 \u0915\u0943\u092A\u092F\u093E \u092A\u0941\u0928\u0903 \u092A\u094D\u0930\u092F\u093E\u0938 \u0915\u0930\u0947\u0902\u0964"
+  },
   footer: {
     aboutDesc: "\u0932\u093F\u0935\u0935\u0930\u094D\u0926\u0940 \u090F\u0915 \u0938\u094D\u0935\u0924\u0902\u0924\u094D\u0930 \u0935\u093F\u0924\u094D\u0924\u0940\u092F \u0935\u093F\u0936\u094D\u0932\u0947\u0937\u0923 \u092E\u0902\u091A \u0939\u0948 \u091C\u094B \u0905\u0902\u0924\u0930\u0930\u093E\u0937\u094D\u091F\u094D\u0930\u0940\u092F \u0935\u0947\u0924\u0928, \u0915\u0930\u094B\u0902 \u0914\u0930 \u0936\u0939\u0930\u0940 \u091C\u0940\u0935\u0928 \u0932\u093E\u0917\u0924 \u0915\u0947 \u0932\u093F\u090F \u092A\u0942\u0930\u094D\u0923\u0924\u0903 \u0917\u0923\u093F\u0924\u0940\u092F \u0914\u0930 \u0938\u091F\u0940\u0915 \u0917\u0923\u0928\u093E \u092A\u094D\u0930\u0926\u093E\u0928 \u0915\u0930\u0924\u093E \u0939\u0948\u0964",
     calculatorsTitle: "\u0915\u0948\u0932\u0915\u0941\u0932\u0947\u091F\u0930",
@@ -10957,6 +11103,16 @@ var urDictionary = {
     DATA_STALE: "\u0634\u0645\u0627\u0631\u06CC\u0627\u062A\u06CC \u0688\u06CC\u0679\u0627 \u0641\u06CC \u0627\u0644\u0648\u0642\u062A \u0633\u0627\u0644\u0627\u0646\u06C1 \u0633\u0631\u06A9\u0627\u0631\u06CC \u0622\u0688\u0679 \u06A9\u06D2 \u0639\u0645\u0644 \u0633\u06D2 \u06AF\u0632\u0631 \u0631\u06C1\u0627 \u06C1\u06D2\u06D4",
     FX_UNAVAILABLE: "\u06A9\u0631\u0646\u0633\u06CC \u06A9\u06D2 \u062A\u0628\u0627\u062F\u0644\u06D2 \u06A9\u06CC \u0633\u0631\u0648\u0633 \u0639\u0627\u0631\u0636\u06CC \u0637\u0648\u0631 \u067E\u0631 \u062F\u0633\u062A\u06CC\u0627\u0628 \u0646\u06C1\u06CC\u06BA \u06C1\u06D2\u06D4 \u0622\u062E\u0631\u06CC \u062A\u0635\u062F\u06CC\u0642 \u0634\u062F\u06C1 \u0631\u06CC\u0679 \u0646\u0627\u0641\u0630 \u06C1\u06D2\u06D4",
     NETWORK_ERROR: "\u0646\u06CC\u0679 \u0648\u0631\u06A9 \u06A9\u0646\u06A9\u0634\u0646 \u06A9\u0627 \u0645\u0633\u0626\u0644\u06C1\u06D4 \u0628\u0631\u0627\u06C1 \u06A9\u0631\u0645 \u062F\u0648\u0628\u0627\u0631\u06C1 \u06A9\u0648\u0634\u0634 \u06A9\u0631\u06CC\u06BA\u06D4"
+  },
+  growth: {
+    shareYourResult: "\u0627\u067E\u0646\u0627 \u0646\u062A\u06CC\u062C\u06C1 \u0634\u06CC\u0626\u0631 \u06A9\u0631\u06CC\u06BA",
+    downloadShareCard: "\u0634\u06CC\u0626\u0631 \u06A9\u0627\u0631\u0688 \u0688\u0627\u0624\u0646 \u0644\u0648\u0688 \u06A9\u0631\u06CC\u06BA",
+    monthlyUpdates: "\u06C1\u0631 \u0645\u0627\u06C1 \u0627\u067E\u0646\u06D2 \u0634\u06C1\u0631 \u06A9\u06D2 \u062A\u0627\u0632\u06C1 \u062A\u0631\u06CC\u0646 \u062A\u0646\u062E\u0648\u0627\u06C1 \u0627\u0648\u0631 \u0644\u0627\u06AF\u062A\u0650 \u0632\u0646\u062F\u06AF\u06CC \u06A9\u06D2 \u0627\u0639\u062F\u0627\u062F \u0648 \u0634\u0645\u0627\u0631 \u062D\u0627\u0635\u0644 \u06A9\u0631\u06CC\u06BA",
+    emailUpdatesAriaLabel: "\u0645\u0627\u06C1\u0627\u0646\u06C1 \u062A\u0646\u062E\u0648\u0627\u06C1 \u0627\u0648\u0631 \u0644\u0627\u06AF\u062A\u0650 \u0632\u0646\u062F\u06AF\u06CC \u06A9\u06CC \u0627\u067E\u0688\u06CC\u0679\u0633 \u06A9\u06D2 \u0644\u06CC\u06D2 \u0627\u06CC \u0645\u06CC\u0644 \u0627\u06CC\u0688\u0631\u06CC\u0633",
+    subscribe: "\u0633\u0628\u0633\u06A9\u0631\u0627\u0626\u0628 \u06A9\u0631\u06CC\u06BA",
+    subscribed: "\u0633\u0628\u0633\u06A9\u0631\u0627\u0626\u0628 \u06C1\u0648 \u06AF\u06CC\u0627! \u0645\u0627\u06C1\u0627\u0646\u06C1 \u0627\u067E\u0688\u06CC\u0679\u0633 \u0622\u067E \u06A9\u06D2 \u0627\u0646 \u0628\u0627\u06A9\u0633 \u0645\u06CC\u06BA \u0622\u0626\u06CC\u06BA \u06AF\u06CC\u06D4",
+    invalidEmail: "\u0628\u0631\u0627\u06C1 \u06A9\u0631\u0645 \u0627\u06CC\u06A9 \u062F\u0631\u0633\u062A \u0627\u06CC \u0645\u06CC\u0644 \u0627\u06CC\u0688\u0631\u06CC\u0633 \u062F\u0631\u062C \u06A9\u0631\u06CC\u06BA\u06D4",
+    subscribeFailed: "\u0633\u0628\u0633\u06A9\u0631\u067E\u0634\u0646 \u0646\u0627\u06A9\u0627\u0645 \u0631\u06C1\u06CC\u06D4 \u0628\u0631\u0627\u06C1 \u06A9\u0631\u0645 \u062F\u0648\u0628\u0627\u0631\u06C1 \u06A9\u0648\u0634\u0634 \u06A9\u0631\u06CC\u06BA\u06D4"
   },
   footer: {
     aboutDesc: "\u0644\u06CC\u0648 \u0648\u0631\u062F\u06CC \u0627\u06CC\u06A9 \u0622\u0632\u0627\u062F \u0645\u0627\u0644\u06CC\u0627\u062A\u06CC \u062A\u062C\u0632\u06CC\u0627\u062A\u06CC \u067E\u0644\u06CC\u0679 \u0641\u0627\u0631\u0645 \u06C1\u06D2 \u062C\u0648 \u0628\u06CC\u0646 \u0627\u0644\u0627\u0642\u0648\u0627\u0645\u06CC \u062A\u0646\u062E\u0648\u0627\u06C1\u0648\u06BA\u060C \u0679\u06CC\u06A9\u0633\u0648\u06BA \u0627\u0648\u0631 \u0634\u06C1\u0631\u06CC \u0627\u062E\u0631\u0627\u062C\u0627\u062A\u0650 \u0632\u0646\u062F\u06AF\u06CC \u06A9\u06D2 \u0644\u06CC\u06D2 \u0642\u0637\u0639\u06CC \u0627\u0648\u0631 \u0631\u06CC\u0627\u0636\u06CC\u0627\u062A\u06CC \u062D\u0633\u0627\u0628 \u06A9\u062A\u0627\u0628 \u0641\u0631\u0627\u06C1\u0645 \u06A9\u0631\u062A\u0627 \u06C1\u06D2\u06D4",
@@ -11223,6 +11379,16 @@ var zhDictionary = {
     FX_UNAVAILABLE: "\u5916\u6C47\u724C\u4EF7\u5B9E\u65F6\u63A5\u53E3\u4E34\u65F6\u7EF4\u62A4\u4E2D\u3002\u73B0\u5DF2\u81EA\u52A8\u542F\u7528\u7ECF\u8FC7\u9A8C\u8BC1\u7684\u5386\u53F2\u6536\u76D8\u57FA\u51C6\u6C47\u7387\u3002",
     NETWORK_ERROR: "\u7F51\u7EDC\u8FDE\u63A5\u5F02\u5E38\uFF0C\u8BF7\u91CD\u8BD5\u672C\u6B21\u8BA1\u7B97\u3002"
   },
+  growth: {
+    shareYourResult: "\u5206\u4EAB\u60A8\u7684\u7ED3\u679C",
+    downloadShareCard: "\u4E0B\u8F7D\u5206\u4EAB\u5361\u7247",
+    monthlyUpdates: "\u6BCF\u6708\u83B7\u53D6\u60A8\u6240\u5728\u57CE\u5E02\u7684\u6700\u65B0\u85AA\u8D44\u548C\u751F\u6D3B\u6210\u672C\u6570\u636E",
+    emailUpdatesAriaLabel: "\u7528\u4E8E\u63A5\u6536\u6BCF\u6708\u85AA\u8D44\u548C\u751F\u6D3B\u6210\u672C\u66F4\u65B0\u7684\u7535\u5B50\u90AE\u4EF6\u5730\u5740",
+    subscribe: "\u8BA2\u9605",
+    subscribed: "\u8BA2\u9605\u6210\u529F\uFF01\u6BCF\u6708\u66F4\u65B0\u5C06\u53D1\u9001\u5230\u60A8\u7684\u6536\u4EF6\u7BB1\u3002",
+    invalidEmail: "\u8BF7\u8F93\u5165\u6709\u6548\u7684\u7535\u5B50\u90AE\u4EF6\u5730\u5740\u3002",
+    subscribeFailed: "\u8BA2\u9605\u5931\u8D25\u3002\u8BF7\u91CD\u8BD5\u3002"
+  },
   footer: {
     aboutDesc: "LivWorthy \u662F\u4E00\u4E2A\u72EC\u7ACB\u7684\u5168\u7403\u8D22\u52A1\u60C5\u62A5\u5F15\u64CE\uFF0C\u4E3A\u56FD\u9645\u85AA\u916C\u3001\u6CD5\u5B9A\u4E2A\u7A0E\u53CA\u90FD\u4F1A\u751F\u6D3B\u6210\u672C\u63D0\u4F9B\u4E25\u683C\u7684\u786E\u5B9A\u6027\u6570\u5B66\u6D4B\u7B97\u3002",
     calculatorsTitle: "\u5B9E\u7528\u8BA1\u7B97\u5668",
@@ -11487,6 +11653,16 @@ var jaDictionary = {
     DATA_STALE: "\u57FA\u790E\u7D71\u8A08\u30C7\u30FC\u30BF\u306F\u73FE\u5728\u3001\u5E74\u6B21\u6CD5\u5B9A\u76E3\u67FB\u4E2D\u3067\u3059\u3002",
     FX_UNAVAILABLE: "\u70BA\u66FF\u30EC\u30FC\u30C8\u53D6\u5F97\u6A5F\u80FD\u304C\u4E00\u6642\u7684\u306B\u5229\u7528\u3067\u304D\u307E\u305B\u3093\u3002\u76F4\u8FD1\u691C\u8A3C\u6E08\u307F\u306E\u57FA\u6E96\u7D42\u5024\u3092\u9069\u7528\u3057\u3066\u3044\u307E\u3059\u3002",
     NETWORK_ERROR: "\u30CD\u30C3\u30C8\u30EF\u30FC\u30AF\u901A\u4FE1\u30A8\u30E9\u30FC\u304C\u767A\u751F\u3057\u307E\u3057\u305F\u3002\u518D\u8A66\u884C\u3057\u3066\u304F\u3060\u3055\u3044\u3002"
+  },
+  growth: {
+    shareYourResult: "\u7D50\u679C\u3092\u5171\u6709\u3059\u308B",
+    downloadShareCard: "\u5171\u6709\u30AB\u30FC\u30C9\u3092\u30C0\u30A6\u30F3\u30ED\u30FC\u30C9",
+    monthlyUpdates: "\u6BCE\u6708\u3001\u3042\u306A\u305F\u306E\u90FD\u5E02\u306E\u6700\u65B0\u306E\u7D66\u4E0E\u3068\u751F\u6D3B\u8CBB\u30C7\u30FC\u30BF\u3092\u53D7\u3051\u53D6\u308C\u307E\u3059",
+    emailUpdatesAriaLabel: "\u6BCE\u6708\u306E\u7D66\u4E0E\u3068\u751F\u6D3B\u8CBB\u306E\u66F4\u65B0\u3092\u53D7\u3051\u53D6\u308B\u30E1\u30FC\u30EB\u30A2\u30C9\u30EC\u30B9",
+    subscribe: "\u767B\u9332\u3059\u308B",
+    subscribed: "\u767B\u9332\u304C\u5B8C\u4E86\u3057\u307E\u3057\u305F\uFF01\u6BCE\u6708\u306E\u66F4\u65B0\u304C\u53D7\u4FE1\u30C8\u30EC\u30A4\u306B\u5C4A\u304D\u307E\u3059\u3002",
+    invalidEmail: "\u6709\u52B9\u306A\u30E1\u30FC\u30EB\u30A2\u30C9\u30EC\u30B9\u3092\u5165\u529B\u3057\u3066\u304F\u3060\u3055\u3044\u3002",
+    subscribeFailed: "\u767B\u9332\u306B\u5931\u6557\u3057\u307E\u3057\u305F\u3002\u3082\u3046\u4E00\u5EA6\u304A\u8A66\u3057\u304F\u3060\u3055\u3044\u3002"
   },
   footer: {
     aboutDesc: "LivWorthy\u306F\u3001\u56FD\u969B\u7684\u306A\u7D66\u4E0E\u3001\u6CD5\u5B9A\u7A0E\u5236\u3001\u90FD\u5E02\u751F\u6D3B\u8CBB\u306E\u6570\u7406\u78BA\u5B9A\u8A08\u7B97\u3092\u63D0\u4F9B\u3059\u308B\u72EC\u7ACB\u7CFB\u30D5\u30A3\u30F3\u30C6\u30C3\u30AF\u77E5\u898B\u30A8\u30F3\u30B8\u30F3\u3067\u3059\u3002",
@@ -11753,6 +11929,16 @@ var itDictionary = {
     FX_UNAVAILABLE: "Tasso di cambio provvisoriamente non disponibile.",
     NETWORK_ERROR: "Errore di connessione di rete."
   },
+  growth: {
+    shareYourResult: "Condividi il tuo risultato",
+    downloadShareCard: "Scarica la scheda da condividere",
+    monthlyUpdates: "Ricevi ogni mese dati aggiornati su stipendi e costo della vita nella tua citt\xE0",
+    emailUpdatesAriaLabel: "Indirizzo e-mail per gli aggiornamenti mensili su stipendi e costo della vita",
+    subscribe: "Iscriviti",
+    subscribed: "Iscrizione completata! Gli aggiornamenti mensili arriveranno nella tua casella e-mail.",
+    invalidEmail: "Inserisci un indirizzo e-mail valido.",
+    subscribeFailed: "Iscrizione non riuscita. Riprova."
+  },
   footer: {
     aboutDesc: "LivWorthy \xE8 la piattaforma indipendente di intelligence economica e retributiva per professionisti, espatriati e aziende.",
     calculatorsTitle: "Calcolatori",
@@ -12017,6 +12203,16 @@ var nlDictionary = {
     DATA_STALE: "Statistische data voor deze locatie wordt momenteel herzien.",
     FX_UNAVAILABLE: "Wisselkoers tijdelijk niet beschikbaar.",
     NETWORK_ERROR: "Netwerkverbindingsfout."
+  },
+  growth: {
+    shareYourResult: "Deel uw resultaat",
+    downloadShareCard: "Deelkaart downloaden",
+    monthlyUpdates: "Ontvang elke maand bijgewerkte salaris- en kosten-van-levensonderhoudgegevens voor uw stad",
+    emailUpdatesAriaLabel: "E-mailadres voor maandelijkse updates over salaris en kosten van levensonderhoud",
+    subscribe: "Abonneren",
+    subscribed: "Geabonneerd! De maandelijkse updates ontvangt u in uw inbox.",
+    invalidEmail: "Voer een geldig e-mailadres in.",
+    subscribeFailed: "Abonneren mislukt. Probeer het opnieuw."
   },
   footer: {
     aboutDesc: "LivWorthy is het onafhankelijke platform voor salaris- en leefkostenintelligentie voor expats en professionals.",
@@ -12283,6 +12479,16 @@ var koDictionary = {
     FX_UNAVAILABLE: "\uD658\uC728 \uC815\uBCF4\uB97C \uC77C\uC2DC\uC801\uC73C\uB85C \uBD88\uB7EC\uC62C \uC218 \uC5C6\uC2B5\uB2C8\uB2E4.",
     NETWORK_ERROR: "\uB124\uD2B8\uC6CC\uD06C \uC5F0\uACB0 \uC624\uB958\uAC00 \uBC1C\uC0DD\uD588\uC2B5\uB2C8\uB2E4."
   },
+  growth: {
+    shareYourResult: "\uACB0\uACFC \uACF5\uC720\uD558\uAE30",
+    downloadShareCard: "\uACF5\uC720 \uCE74\uB4DC \uB2E4\uC6B4\uB85C\uB4DC",
+    monthlyUpdates: "\uB9E4\uB2EC \uAC70\uC8FC \uB3C4\uC2DC\uC758 \uCD5C\uC2E0 \uAE09\uC5EC \uBC0F \uC0DD\uD65C\uBE44 \uB370\uC774\uD130\uB97C \uBC1B\uC544\uBCF4\uC138\uC694",
+    emailUpdatesAriaLabel: "\uC6D4\uAC04 \uAE09\uC5EC \uBC0F \uC0DD\uD65C\uBE44 \uC5C5\uB370\uC774\uD2B8\uB97C \uBC1B\uC744 \uC774\uBA54\uC77C \uC8FC\uC18C",
+    subscribe: "\uAD6C\uB3C5\uD558\uAE30",
+    subscribed: "\uAD6C\uB3C5\uC774 \uC644\uB8CC\uB418\uC5C8\uC2B5\uB2C8\uB2E4! \uC6D4\uAC04 \uC5C5\uB370\uC774\uD2B8\uAC00 \uBC1B\uC740\uD3B8\uC9C0\uD568\uC73C\uB85C \uC804\uC1A1\uB429\uB2C8\uB2E4.",
+    invalidEmail: "\uC720\uD6A8\uD55C \uC774\uBA54\uC77C \uC8FC\uC18C\uB97C \uC785\uB825\uD558\uC138\uC694.",
+    subscribeFailed: "\uAD6C\uB3C5\uC5D0 \uC2E4\uD328\uD588\uC2B5\uB2C8\uB2E4. \uB2E4\uC2DC \uC2DC\uB3C4\uD574 \uC8FC\uC138\uC694."
+  },
   footer: {
     aboutDesc: "LivWorthy\uB294 \uAE00\uB85C\uBC8C \uC778\uC7AC, \uC8FC\uC7AC\uC6D0, \uD574\uC678 \uCDE8\uC5C5\uC790\uB97C \uC704\uD55C \uB3C5\uB9BD\uC801\uC774\uACE0 \uAC1D\uAD00\uC801\uC778 \uC5F0\uBD09\xB7\uC138\uAE08\xB7\uC0DD\uD65C\uBE44 \uC778\uD154\uB9AC\uC804\uC2A4 \uD50C\uB7AB\uD3FC\uC785\uB2C8\uB2E4.",
     calculatorsTitle: "\uACC4\uC0B0 \uB3C4\uAD6C",
@@ -12547,6 +12753,16 @@ var ruDictionary = {
     DATA_STALE: "\u0414\u0430\u043D\u043D\u044B\u0435 \u0443\u0441\u0442\u0430\u0440\u0435\u043B\u0438 \u0438 \u043D\u0430\u0445\u043E\u0434\u044F\u0442\u0441\u044F \u0432 \u043F\u0440\u043E\u0446\u0435\u0441\u0441\u0435 \u0432\u0435\u0440\u0438\u0444\u0438\u043A\u0430\u0446\u0438\u0438.",
     FX_UNAVAILABLE: "\u041A\u0443\u0440\u0441\u044B \u0432\u0430\u043B\u044E\u0442 \u0432\u0440\u0435\u043C\u0435\u043D\u043D\u043E \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u044B.",
     NETWORK_ERROR: "\u0421\u0435\u0442\u0435\u0432\u0430\u044F \u043E\u0448\u0438\u0431\u043A\u0430. \u041F\u043E\u0436\u0430\u043B\u0443\u0439\u0441\u0442\u0430, \u043F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u0435 \u043F\u043E\u043F\u044B\u0442\u043A\u0443 \u043F\u043E\u0437\u0436\u0435."
+  },
+  growth: {
+    shareYourResult: "\u041F\u043E\u0434\u0435\u043B\u0438\u0442\u0435\u0441\u044C \u0441\u0432\u043E\u0438\u043C \u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u043E\u043C",
+    downloadShareCard: "\u0421\u043A\u0430\u0447\u0430\u0442\u044C \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0443 \u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u0430",
+    monthlyUpdates: "\u041F\u043E\u043B\u0443\u0447\u0430\u0439\u0442\u0435 \u043A\u0430\u0436\u0434\u044B\u0439 \u043C\u0435\u0441\u044F\u0446 \u043E\u0431\u043D\u043E\u0432\u043B\u0451\u043D\u043D\u044B\u0435 \u0434\u0430\u043D\u043D\u044B\u0435 \u043E \u0437\u0430\u0440\u043F\u043B\u0430\u0442\u0430\u0445 \u0438 \u0441\u0442\u043E\u0438\u043C\u043E\u0441\u0442\u0438 \u0436\u0438\u0437\u043D\u0438 \u0432 \u0432\u0430\u0448\u0435\u043C \u0433\u043E\u0440\u043E\u0434\u0435",
+    emailUpdatesAriaLabel: "\u0410\u0434\u0440\u0435\u0441 \u044D\u043B\u0435\u043A\u0442\u0440\u043E\u043D\u043D\u043E\u0439 \u043F\u043E\u0447\u0442\u044B \u0434\u043B\u044F \u0435\u0436\u0435\u043C\u0435\u0441\u044F\u0447\u043D\u044B\u0445 \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0439 \u043E \u0437\u0430\u0440\u043F\u043B\u0430\u0442\u0430\u0445 \u0438 \u0441\u0442\u043E\u0438\u043C\u043E\u0441\u0442\u0438 \u0436\u0438\u0437\u043D\u0438",
+    subscribe: "\u041F\u043E\u0434\u043F\u0438\u0441\u0430\u0442\u044C\u0441\u044F",
+    subscribed: "\u041F\u043E\u0434\u043F\u0438\u0441\u043A\u0430 \u043E\u0444\u043E\u0440\u043C\u043B\u0435\u043D\u0430! \u0415\u0436\u0435\u043C\u0435\u0441\u044F\u0447\u043D\u044B\u0435 \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F \u0431\u0443\u0434\u0443\u0442 \u043F\u0440\u0438\u0445\u043E\u0434\u0438\u0442\u044C \u043D\u0430 \u0432\u0430\u0448\u0443 \u043F\u043E\u0447\u0442\u0443.",
+    invalidEmail: "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0442\u0435\u043B\u044C\u043D\u044B\u0439 \u0430\u0434\u0440\u0435\u0441 \u044D\u043B\u0435\u043A\u0442\u0440\u043E\u043D\u043D\u043E\u0439 \u043F\u043E\u0447\u0442\u044B.",
+    subscribeFailed: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043E\u0444\u043E\u0440\u043C\u0438\u0442\u044C \u043F\u043E\u0434\u043F\u0438\u0441\u043A\u0443. \u041F\u043E\u043F\u0440\u043E\u0431\u0443\u0439\u0442\u0435 \u0435\u0449\u0451 \u0440\u0430\u0437."
   },
   footer: {
     aboutDesc: "LivWorthy \u043F\u0440\u0435\u0434\u043E\u0441\u0442\u0430\u0432\u043B\u044F\u0435\u0442 \u0434\u0435\u0442\u0435\u0440\u043C\u0438\u043D\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0439 \u0430\u043D\u0430\u043B\u0438\u0437 \u043F\u043E\u043A\u0443\u043F\u0430\u0442\u0435\u043B\u044C\u043D\u043E\u0439 \u0441\u043F\u043E\u0441\u043E\u0431\u043D\u043E\u0441\u0442\u0438, \u043D\u0430\u043B\u043E\u0433\u043E\u043E\u0431\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u0438 \u0441\u0442\u043E\u0438\u043C\u043E\u0441\u0442\u0438 \u0436\u0438\u0437\u043D\u0438 \u0432 \u0433\u043E\u0440\u043E\u0434\u0430\u0445 \u043C\u0438\u0440\u0430.",
@@ -12813,6 +13029,16 @@ var trDictionary = {
     FX_UNAVAILABLE: "D\xF6viz kurlar\u0131 ge\xE7ici olarak al\u0131namad\u0131.",
     NETWORK_ERROR: "A\u011F hatas\u0131 olu\u015Ftu. L\xFCtfen tekrar deneyin."
   },
+  growth: {
+    shareYourResult: "Sonucunuzu payla\u015F\u0131n",
+    downloadShareCard: "Payla\u015F\u0131m kart\u0131n\u0131 indirin",
+    monthlyUpdates: "\u015Eehriniz i\xE7in g\xFCncel maa\u015F ve ya\u015Fam maliyeti verilerini her ay al\u0131n",
+    emailUpdatesAriaLabel: "Ayl\u0131k maa\u015F ve ya\u015Fam maliyeti g\xFCncellemeleri i\xE7in e-posta adresi",
+    subscribe: "Abone olun",
+    subscribed: "Abone oldunuz! Ayl\u0131k g\xFCncellemeler gelen kutunuza g\xF6nderilecektir.",
+    invalidEmail: "L\xFCtfen ge\xE7erli bir e-posta adresi girin.",
+    subscribeFailed: "Abonelik ba\u015Far\u0131s\u0131z oldu. L\xFCtfen tekrar deneyin."
+  },
   footer: {
     aboutDesc: "LivWorthy, k\xFCresel \u015Fehirlerde al\u0131m g\xFCc\xFC, vergi ve ya\u015Fam maliyeti \xFCzerine deterministik zeka sunar.",
     calculatorsTitle: "Hesaplay\u0131c\u0131lar",
@@ -13077,6 +13303,16 @@ var plDictionary = {
     DATA_STALE: "Dane s\u0105 aktualizowane i weryfikowane.",
     FX_UNAVAILABLE: "Kursy walut s\u0105 chwilowo niedost\u0119pne.",
     NETWORK_ERROR: "B\u0142\u0105d sieci. Spr\xF3buj ponownie za chwil\u0119."
+  },
+  growth: {
+    shareYourResult: "Udost\u0119pnij sw\xF3j wynik",
+    downloadShareCard: "Pobierz kart\u0119 do udost\u0119pnienia",
+    monthlyUpdates: "Otrzymuj co miesi\u0105c aktualne dane o wynagrodzeniach i kosztach \u017Cycia w swoim mie\u015Bcie",
+    emailUpdatesAriaLabel: "Adres e-mail do comiesi\u0119cznych aktualizacji o wynagrodzeniach i kosztach \u017Cycia",
+    subscribe: "Zapisz si\u0119",
+    subscribed: "Zapisano! Comiesi\u0119czne aktualizacje b\u0119d\u0105 trafia\u0107 na Twoj\u0105 skrzynk\u0119.",
+    invalidEmail: "Wprowad\u017A prawid\u0142owy adres e-mail.",
+    subscribeFailed: "Zapis nie powi\xF3d\u0142 si\u0119. Spr\xF3buj ponownie."
   },
   footer: {
     aboutDesc: "LivWorthy dostarcza rzetelne analizy si\u0142y nabywczej, obci\u0105\u017Ce\u0144 podatkowych i koszt\xF3w \u017Cycia na \u015Bwiecie.",
@@ -13343,6 +13579,16 @@ var idDictionary = {
     FX_UNAVAILABLE: "Kurs mata uang tidak dapat diakses saat ini.",
     NETWORK_ERROR: "Gangguan koneksi jaringan. Silakan coba lagi."
   },
+  growth: {
+    shareYourResult: "Bagikan hasil Anda",
+    downloadShareCard: "Unduh kartu berbagi",
+    monthlyUpdates: "Dapatkan data gaji & biaya hidup terbaru untuk kota Anda setiap bulan",
+    emailUpdatesAriaLabel: "Alamat email untuk pembaruan gaji dan biaya hidup bulanan",
+    subscribe: "Berlangganan",
+    subscribed: "Berhasil berlangganan! Pembaruan bulanan akan dikirim ke kotak masuk Anda.",
+    invalidEmail: "Masukkan alamat email yang valid.",
+    subscribeFailed: "Langganan gagal. Silakan coba lagi."
+  },
   footer: {
     aboutDesc: "LivWorthy menyediakan analisis deterministik daya beli, pajak, dan biaya hidup perkotaan di seluruh dunia.",
     calculatorsTitle: "Kalkulator",
@@ -13607,6 +13853,16 @@ var viDictionary = {
     DATA_STALE: "D\u1EEF li\u1EC7u \u0111ang \u0111\u01B0\u1EE3c ki\u1EC3m tra v\xE0 c\u1EADp nh\u1EADt.",
     FX_UNAVAILABLE: "T\u1EF7 gi\xE1 h\u1ED1i \u0111o\xE1i t\u1EA1m th\u1EDDi kh\xF4ng kh\u1EA3 d\u1EE5ng.",
     NETWORK_ERROR: "L\u1ED7i m\u1EA1ng k\u1EBFt n\u1ED1i. Vui l\xF2ng th\u1EED l\u1EA1i sau."
+  },
+  growth: {
+    shareYourResult: "Chia s\u1EBB k\u1EBFt qu\u1EA3 c\u1EE7a b\u1EA1n",
+    downloadShareCard: "T\u1EA3i xu\u1ED1ng th\u1EBB chia s\u1EBB",
+    monthlyUpdates: "Nh\u1EADn d\u1EEF li\u1EC7u l\u01B0\u01A1ng v\xE0 chi ph\xED sinh ho\u1EA1t c\u1EADp nh\u1EADt cho th\xE0nh ph\u1ED1 c\u1EE7a b\u1EA1n m\u1ED7i th\xE1ng",
+    emailUpdatesAriaLabel: "\u0110\u1ECBa ch\u1EC9 email \u0111\u1EC3 nh\u1EADn c\u1EADp nh\u1EADt h\xE0ng th\xE1ng v\u1EC1 l\u01B0\u01A1ng v\xE0 chi ph\xED sinh ho\u1EA1t",
+    subscribe: "\u0110\u0103ng k\xFD",
+    subscribed: "\u0110\xE3 \u0111\u0103ng k\xFD! B\u1EA3n c\u1EADp nh\u1EADt h\xE0ng th\xE1ng s\u1EBD \u0111\u01B0\u1EE3c g\u1EEDi \u0111\u1EBFn h\u1ED9p th\u01B0 c\u1EE7a b\u1EA1n.",
+    invalidEmail: "Vui l\xF2ng nh\u1EADp \u0111\u1ECBa ch\u1EC9 email h\u1EE3p l\u1EC7.",
+    subscribeFailed: "\u0110\u0103ng k\xFD th\u1EA5t b\u1EA1i. Vui l\xF2ng th\u1EED l\u1EA1i."
   },
   footer: {
     aboutDesc: "LivWorthy cung c\u1EA5p n\u1EC1n t\u1EA3ng tr\xED tu\u1EC7 \u0111\u1ECBnh l\u01B0\u1EE3ng v\u1EC1 ti\u1EC1n l\u01B0\u01A1ng, thu\u1EBF v\xE0 chi ph\xED sinh ho\u1EA1t to\xE0n c\u1EA7u.",
@@ -13873,6 +14129,16 @@ var bnDictionary = {
     FX_UNAVAILABLE: "\u09AE\u09C1\u09A6\u09CD\u09B0\u09BE \u09AC\u09BF\u09A8\u09BF\u09AE\u09AF\u09BC \u09B9\u09BE\u09B0 \u09B8\u09BE\u09AE\u09AF\u09BC\u09BF\u0995\u09AD\u09BE\u09AC\u09C7 \u0985\u09A8\u09C1\u09AA\u09B2\u09AC\u09CD\u09A7\u0964",
     NETWORK_ERROR: "\u09A8\u09C7\u099F\u0993\u09AF\u09BC\u09BE\u09B0\u09CD\u0995 \u09B8\u0982\u09AF\u09CB\u0997 \u09A4\u09CD\u09B0\u09C1\u099F\u09BF\u0964 \u0995\u09BF\u099B\u09C1\u0995\u09CD\u09B7\u09A3 \u09AA\u09B0 \u0986\u09AC\u09BE\u09B0 \u099A\u09C7\u09B7\u09CD\u099F\u09BE \u0995\u09B0\u09C1\u09A8\u0964"
   },
+  growth: {
+    shareYourResult: "\u0986\u09AA\u09A8\u09BE\u09B0 \u09AB\u09B2\u09BE\u09AB\u09B2 \u09B6\u09C7\u09AF\u09BC\u09BE\u09B0 \u0995\u09B0\u09C1\u09A8",
+    downloadShareCard: "\u09B6\u09C7\u09AF\u09BC\u09BE\u09B0 \u0995\u09BE\u09B0\u09CD\u09A1 \u09A1\u09BE\u0989\u09A8\u09B2\u09CB\u09A1 \u0995\u09B0\u09C1\u09A8",
+    monthlyUpdates: "\u09AA\u09CD\u09B0\u09A4\u09BF \u09AE\u09BE\u09B8\u09C7 \u0986\u09AA\u09A8\u09BE\u09B0 \u09B6\u09B9\u09B0\u09C7\u09B0 \u09B9\u09BE\u09B2\u09A8\u09BE\u0997\u09BE\u09A6 \u09AC\u09C7\u09A4\u09A8 \u0993 \u099C\u09C0\u09AC\u09A8\u09AF\u09BE\u09A4\u09CD\u09B0\u09BE\u09B0 \u0996\u09B0\u099A\u09C7\u09B0 \u09A4\u09A5\u09CD\u09AF \u09AA\u09BE\u09A8",
+    emailUpdatesAriaLabel: "\u09AE\u09BE\u09B8\u09BF\u0995 \u09AC\u09C7\u09A4\u09A8 \u0993 \u099C\u09C0\u09AC\u09A8\u09AF\u09BE\u09A4\u09CD\u09B0\u09BE\u09B0 \u0996\u09B0\u099A\u09C7\u09B0 \u0986\u09AA\u09A1\u09C7\u099F\u09C7\u09B0 \u099C\u09A8\u09CD\u09AF \u0987\u09AE\u09C7\u09B2 \u09A0\u09BF\u0995\u09BE\u09A8\u09BE",
+    subscribe: "\u09B8\u09BE\u09AC\u09B8\u09CD\u0995\u09CD\u09B0\u09BE\u0987\u09AC \u0995\u09B0\u09C1\u09A8",
+    subscribed: "\u09B8\u09BE\u09AC\u09B8\u09CD\u0995\u09CD\u09B0\u09BE\u0987\u09AC \u09B9\u09AF\u09BC\u09C7\u099B\u09C7! \u09AE\u09BE\u09B8\u09BF\u0995 \u0986\u09AA\u09A1\u09C7\u099F \u0986\u09AA\u09A8\u09BE\u09B0 \u0987\u09A8\u09AC\u0995\u09CD\u09B8\u09C7 \u09AA\u09CC\u0981\u099B\u09BE\u09AC\u09C7\u0964",
+    invalidEmail: "\u0985\u09A8\u09C1\u0997\u09CD\u09B0\u09B9 \u0995\u09B0\u09C7 \u098F\u0995\u099F\u09BF \u09AC\u09C8\u09A7 \u0987\u09AE\u09C7\u09B2 \u09A0\u09BF\u0995\u09BE\u09A8\u09BE \u09B2\u09BF\u0996\u09C1\u09A8\u0964",
+    subscribeFailed: "\u09B8\u09BE\u09AC\u09B8\u09CD\u0995\u09CD\u09B0\u09BF\u09AA\u09B6\u09A8 \u09AC\u09CD\u09AF\u09B0\u09CD\u09A5 \u09B9\u09AF\u09BC\u09C7\u099B\u09C7\u0964 \u0985\u09A8\u09C1\u0997\u09CD\u09B0\u09B9 \u0995\u09B0\u09C7 \u0986\u09AC\u09BE\u09B0 \u099A\u09C7\u09B7\u09CD\u099F\u09BE \u0995\u09B0\u09C1\u09A8\u0964"
+  },
   footer: {
     aboutDesc: "LivWorthy \u09AC\u09BF\u09B6\u09CD\u09AC\u099C\u09C1\u09A1\u09BC\u09C7 \u09AC\u09BF\u09AD\u09BF\u09A8\u09CD\u09A8 \u09B6\u09B9\u09B0\u09C7\u09B0 \u09AC\u09C7\u09A4\u09A8, \u0995\u09B0 \u098F\u09AC\u0982 \u099C\u09C0\u09AC\u09A8\u09AF\u09BE\u09A4\u09CD\u09B0\u09BE\u09B0 \u09AC\u09CD\u09AF\u09AF\u09BC\u09C7\u09B0 \u0997\u09BE\u09A3\u09BF\u09A4\u09BF\u0995 \u0993 \u09A8\u09BF\u09B0\u09AA\u09C7\u0995\u09CD\u09B7 \u09AC\u09BF\u09B6\u09CD\u09B2\u09C7\u09B7\u09A3 \u09AA\u09CD\u09B0\u09A6\u09BE\u09A8 \u0995\u09B0\u09C7\u0964",
     calculatorsTitle: "\u0995\u09CD\u09AF\u09BE\u09B2\u0995\u09C1\u09B2\u09C7\u099F\u09B0",
@@ -14137,6 +14403,16 @@ var paDictionary = {
     DATA_STALE: "\u0A21\u0A3E\u0A1F\u0A3E \u0A05\u0A2A\u0A21\u0A47\u0A1F \u0A05\u0A24\u0A47 \u0A1C\u0A3E\u0A02\u0A1A \u0A05\u0A27\u0A40\u0A28 \u0A39\u0A48\u0964",
     FX_UNAVAILABLE: "\u0A15\u0A30\u0A70\u0A38\u0A40 \u0A10\u0A15\u0A38\u0A1A\u0A47\u0A02\u0A1C \u0A26\u0A30\u0A3E\u0A02 \u0A2B\u0A3F\u0A32\u0A39\u0A3E\u0A32 \u0A09\u0A2A\u0A32\u0A2C\u0A27 \u0A28\u0A39\u0A40\u0A02 \u0A39\u0A28\u0964",
     NETWORK_ERROR: "\u0A28\u0A48\u0A71\u0A1F\u0A35\u0A30\u0A15 \u0A38\u0A2E\u0A71\u0A38\u0A3F\u0A06 \u0A06\u0A08 \u0A39\u0A48\u0964 \u0A15\u0A3F\u0A30\u0A2A\u0A3E \u0A15\u0A30\u0A15\u0A47 \u0A26\u0A41\u0A2C\u0A3E\u0A30\u0A3E \u0A15\u0A4B\u0A38\u0A3C\u0A3F\u0A38\u0A3C \u0A15\u0A30\u0A4B\u0964"
+  },
+  growth: {
+    shareYourResult: "\u0A06\u0A2A\u0A23\u0A3E \u0A28\u0A24\u0A40\u0A1C\u0A3E \u0A38\u0A3E\u0A02\u0A1D\u0A3E \u0A15\u0A30\u0A4B",
+    downloadShareCard: "\u0A38\u0A3C\u0A47\u0A05\u0A30 \u0A15\u0A3E\u0A30\u0A21 \u0A21\u0A3E\u0A0A\u0A28\u0A32\u0A4B\u0A21 \u0A15\u0A30\u0A4B",
+    monthlyUpdates: "\u0A39\u0A30 \u0A2E\u0A39\u0A40\u0A28\u0A47 \u0A06\u0A2A\u0A23\u0A47 \u0A38\u0A3C\u0A39\u0A3F\u0A30 \u0A32\u0A08 \u0A05\u0A71\u0A2A\u0A21\u0A47\u0A1F \u0A15\u0A40\u0A24\u0A47 \u0A24\u0A28\u0A16\u0A3E\u0A39 \u0A05\u0A24\u0A47 \u0A30\u0A39\u0A3F\u0A23-\u0A38\u0A39\u0A3F\u0A23 \u0A26\u0A40 \u0A32\u0A3E\u0A17\u0A24 \u0A26\u0A47 \u0A05\u0A70\u0A15\u0A5C\u0A47 \u0A2A\u0A4D\u0A30\u0A3E\u0A2A\u0A24 \u0A15\u0A30\u0A4B",
+    emailUpdatesAriaLabel: "\u0A2E\u0A3E\u0A38\u0A3F\u0A15 \u0A24\u0A28\u0A16\u0A3E\u0A39 \u0A05\u0A24\u0A47 \u0A30\u0A39\u0A3F\u0A23-\u0A38\u0A39\u0A3F\u0A23 \u0A26\u0A40 \u0A32\u0A3E\u0A17\u0A24 \u0A05\u0A71\u0A2A\u0A21\u0A47\u0A1F \u0A32\u0A08 \u0A08\u0A2E\u0A47\u0A32 \u0A2A\u0A24\u0A3E",
+    subscribe: "\u0A38\u0A2C\u0A38\u0A15\u0A4D\u0A30\u0A3E\u0A08\u0A2C \u0A15\u0A30\u0A4B",
+    subscribed: "\u0A38\u0A2C\u0A38\u0A15\u0A4D\u0A30\u0A3E\u0A08\u0A2C \u0A39\u0A4B \u0A17\u0A3F\u0A06! \u0A2E\u0A3E\u0A38\u0A3F\u0A15 \u0A05\u0A71\u0A2A\u0A21\u0A47\u0A1F \u0A24\u0A41\u0A39\u0A3E\u0A21\u0A47 \u0A07\u0A28\u0A2C\u0A3E\u0A15\u0A38 \u0A35\u0A3F\u0A71\u0A1A \u0A06\u0A09\u0A23\u0A17\u0A47\u0964",
+    invalidEmail: "\u0A15\u0A3F\u0A30\u0A2A\u0A3E \u0A15\u0A30\u0A15\u0A47 \u0A07\u0A71\u0A15 \u0A35\u0A48\u0A27 \u0A08\u0A2E\u0A47\u0A32 \u0A2A\u0A24\u0A3E \u0A26\u0A30\u0A1C \u0A15\u0A30\u0A4B\u0964",
+    subscribeFailed: "\u0A38\u0A2C\u0A38\u0A15\u0A4D\u0A30\u0A3F\u0A2A\u0A38\u0A3C\u0A28 \u0A05\u0A38\u0A2B\u0A32 \u0A30\u0A39\u0A40\u0964 \u0A15\u0A3F\u0A30\u0A2A\u0A3E \u0A15\u0A30\u0A15\u0A47 \u0A26\u0A41\u0A2C\u0A3E\u0A30\u0A3E \u0A15\u0A4B\u0A38\u0A3C\u0A3F\u0A38\u0A3C \u0A15\u0A30\u0A4B\u0964"
   },
   footer: {
     aboutDesc: "LivWorthy \u0A26\u0A41\u0A28\u0A40\u0A06 \u0A2D\u0A30 \u0A26\u0A47 \u0A38\u0A3C\u0A39\u0A3F\u0A30\u0A3E\u0A02 \u0A35\u0A3F\u0A71\u0A1A \u0A24\u0A28\u0A16\u0A3E\u0A39, \u0A1F\u0A48\u0A15\u0A38 \u0A05\u0A24\u0A47 \u0A30\u0A39\u0A3F\u0A23 \u0A26\u0A47 \u0A16\u0A30\u0A1A\u0A3F\u0A06\u0A02 \u0A26\u0A3E \u0A38\u0A39\u0A40 \u0A35\u0A3F\u0A38\u0A3C\u0A32\u0A47\u0A38\u0A3C\u0A23 \u0A2A\u0A47\u0A38\u0A3C \u0A15\u0A30\u0A26\u0A3E \u0A39\u0A48\u0964",
@@ -14403,6 +14679,16 @@ var msDictionary = {
     FX_UNAVAILABLE: "Kadar pertukaran mata wang tidak dapat dicapai buat masa ini.",
     NETWORK_ERROR: "Ralat sambungan rangkaian. Sila cuba sebentar lagi."
   },
+  growth: {
+    shareYourResult: "Kongsi hasil anda",
+    downloadShareCard: "Muat turun kad kongsi",
+    monthlyUpdates: "Dapatkan data gaji & kos sara hidup terkini untuk bandar anda setiap bulan",
+    emailUpdatesAriaLabel: "Alamat e-mel untuk kemas kini gaji dan kos sara hidup bulanan",
+    subscribe: "Langgan",
+    subscribed: "Berjaya melanggan! Kemas kini bulanan akan dihantar ke peti masuk anda.",
+    invalidEmail: "Sila masukkan alamat e-mel yang sah.",
+    subscribeFailed: "Langganan gagal. Sila cuba lagi."
+  },
   footer: {
     aboutDesc: "LivWorthy menyediakan analisis empirikal kuasa membeli, cukai, dan kos sara hidup bandar di seluruh dunia.",
     calculatorsTitle: "Kalkulator",
@@ -14668,6 +14954,16 @@ var thDictionary = {
     FX_UNAVAILABLE: "\u0E44\u0E21\u0E48\u0E2A\u0E32\u0E21\u0E32\u0E23\u0E16\u0E40\u0E23\u0E35\u0E22\u0E01\u0E14\u0E39\u0E2D\u0E31\u0E15\u0E23\u0E32\u0E41\u0E25\u0E01\u0E40\u0E1B\u0E25\u0E35\u0E48\u0E22\u0E19\u0E44\u0E14\u0E49\u0E43\u0E19\u0E02\u0E13\u0E30\u0E19\u0E35\u0E49",
     NETWORK_ERROR: "\u0E40\u0E01\u0E34\u0E14\u0E02\u0E49\u0E2D\u0E1C\u0E34\u0E14\u0E1E\u0E25\u0E32\u0E14\u0E43\u0E19\u0E01\u0E32\u0E23\u0E40\u0E0A\u0E37\u0E48\u0E2D\u0E21\u0E15\u0E48\u0E2D\u0E40\u0E04\u0E23\u0E37\u0E2D\u0E02\u0E48\u0E32\u0E22 \u0E42\u0E1B\u0E23\u0E14\u0E25\u0E2D\u0E07\u0E2D\u0E35\u0E01\u0E04\u0E23\u0E31\u0E49\u0E07"
   },
+  growth: {
+    shareYourResult: "\u0E41\u0E0A\u0E23\u0E4C\u0E1C\u0E25\u0E25\u0E31\u0E1E\u0E18\u0E4C\u0E02\u0E2D\u0E07\u0E04\u0E38\u0E13",
+    downloadShareCard: "\u0E14\u0E32\u0E27\u0E19\u0E4C\u0E42\u0E2B\u0E25\u0E14\u0E01\u0E32\u0E23\u0E4C\u0E14\u0E41\u0E0A\u0E23\u0E4C",
+    monthlyUpdates: "\u0E23\u0E31\u0E1A\u0E02\u0E49\u0E2D\u0E21\u0E39\u0E25\u0E40\u0E07\u0E34\u0E19\u0E40\u0E14\u0E37\u0E2D\u0E19\u0E41\u0E25\u0E30\u0E04\u0E48\u0E32\u0E04\u0E23\u0E2D\u0E07\u0E0A\u0E35\u0E1E\u0E25\u0E48\u0E32\u0E2A\u0E38\u0E14\u0E2A\u0E33\u0E2B\u0E23\u0E31\u0E1A\u0E40\u0E21\u0E37\u0E2D\u0E07\u0E02\u0E2D\u0E07\u0E04\u0E38\u0E13\u0E17\u0E38\u0E01\u0E40\u0E14\u0E37\u0E2D\u0E19",
+    emailUpdatesAriaLabel: "\u0E17\u0E35\u0E48\u0E2D\u0E22\u0E39\u0E48\u0E2D\u0E35\u0E40\u0E21\u0E25\u0E2A\u0E33\u0E2B\u0E23\u0E31\u0E1A\u0E01\u0E32\u0E23\u0E2D\u0E31\u0E1B\u0E40\u0E14\u0E15\u0E40\u0E07\u0E34\u0E19\u0E40\u0E14\u0E37\u0E2D\u0E19\u0E41\u0E25\u0E30\u0E04\u0E48\u0E32\u0E04\u0E23\u0E2D\u0E07\u0E0A\u0E35\u0E1E\u0E23\u0E32\u0E22\u0E40\u0E14\u0E37\u0E2D\u0E19",
+    subscribe: "\u0E2A\u0E21\u0E31\u0E04\u0E23\u0E23\u0E31\u0E1A\u0E02\u0E49\u0E2D\u0E21\u0E39\u0E25",
+    subscribed: "\u0E2A\u0E21\u0E31\u0E04\u0E23\u0E40\u0E23\u0E35\u0E22\u0E1A\u0E23\u0E49\u0E2D\u0E22! \u0E01\u0E32\u0E23\u0E2D\u0E31\u0E1B\u0E40\u0E14\u0E15\u0E23\u0E32\u0E22\u0E40\u0E14\u0E37\u0E2D\u0E19\u0E08\u0E30\u0E16\u0E39\u0E01\u0E2A\u0E48\u0E07\u0E44\u0E1B\u0E22\u0E31\u0E07\u0E01\u0E25\u0E48\u0E2D\u0E07\u0E08\u0E14\u0E2B\u0E21\u0E32\u0E22\u0E02\u0E2D\u0E07\u0E04\u0E38\u0E13",
+    invalidEmail: "\u0E42\u0E1B\u0E23\u0E14\u0E1B\u0E49\u0E2D\u0E19\u0E17\u0E35\u0E48\u0E2D\u0E22\u0E39\u0E48\u0E2D\u0E35\u0E40\u0E21\u0E25\u0E17\u0E35\u0E48\u0E16\u0E39\u0E01\u0E15\u0E49\u0E2D\u0E07",
+    subscribeFailed: "\u0E01\u0E32\u0E23\u0E2A\u0E21\u0E31\u0E04\u0E23\u0E44\u0E21\u0E48\u0E2A\u0E33\u0E40\u0E23\u0E47\u0E08 \u0E42\u0E1B\u0E23\u0E14\u0E25\u0E2D\u0E07\u0E2D\u0E35\u0E01\u0E04\u0E23\u0E31\u0E49\u0E07"
+  },
   footer: {
     aboutDesc: "LivWorthy \u0E43\u0E2B\u0E49\u0E1A\u0E23\u0E34\u0E01\u0E32\u0E23\u0E27\u0E34\u0E40\u0E04\u0E23\u0E32\u0E30\u0E2B\u0E4C\u0E01\u0E33\u0E25\u0E31\u0E07\u0E0B\u0E37\u0E49\u0E2D \u0E20\u0E32\u0E29\u0E35 \u0E41\u0E25\u0E30\u0E04\u0E48\u0E32\u0E04\u0E23\u0E2D\u0E07\u0E0A\u0E35\u0E1E\u0E43\u0E19\u0E40\u0E21\u0E37\u0E2D\u0E07\u0E15\u0E48\u0E32\u0E07\u0E46 \u0E17\u0E31\u0E48\u0E27\u0E42\u0E25\u0E01\u0E14\u0E49\u0E27\u0E22\u0E41\u0E1A\u0E1A\u0E08\u0E33\u0E25\u0E2D\u0E07\u0E40\u0E0A\u0E34\u0E07\u0E04\u0E13\u0E34\u0E15\u0E28\u0E32\u0E2A\u0E15\u0E23\u0E4C",
     calculatorsTitle: "\u0E40\u0E04\u0E23\u0E37\u0E48\u0E2D\u0E07\u0E04\u0E33\u0E19\u0E27\u0E13",
@@ -14932,6 +15228,16 @@ var tlDictionary = {
     DATA_STALE: "Kasalukuyang ina-update at bineberipika ang datos.",
     FX_UNAVAILABLE: "Hindi makuha ang palitan ng salapi sa ngayon.",
     NETWORK_ERROR: "May problema sa koneksyon. Pakisubukan muli mamaya."
+  },
+  growth: {
+    shareYourResult: "Ibahagi ang iyong resulta",
+    downloadShareCard: "I-download ang share card",
+    monthlyUpdates: "Kumuha ng updated na datos ng sahod at cost of living para sa iyong lungsod bawat buwan",
+    emailUpdatesAriaLabel: "Email address para sa buwanang update ng sahod at cost of living",
+    subscribe: "Mag-subscribe",
+    subscribed: "Naka-subscribe na! Darating ang buwanang update sa iyong inbox.",
+    invalidEmail: "Pakilagay ng wastong email address.",
+    subscribeFailed: "Nabigo ang subscription. Pakisubukang muli."
   },
   footer: {
     aboutDesc: "Nagbibigay ang LivWorthy ng makatotohanang pagsusuri sa kapangyarihang bumili, buwis, at gastusin sa mga lungsod sa buong mundo.",
@@ -17764,6 +18070,7 @@ function configureApp() {
   app.use("/api/admin", requireDatabaseReady);
   app.use("/api/content", requireDatabaseReady);
   app.use("/api/reviews", requireDatabaseReady);
+  app.use("/api/newsletter", requireDatabaseReady);
   const CalculatePayloadSchema = z.object({
     location: z.object({
       id: z.string().min(1).optional(),
@@ -17796,6 +18103,40 @@ function configureApp() {
     );
   }, {
     message: "Valid base salary compensation is required."
+  });
+  const NewsletterSubscribeSchema = z.object({
+    email: z.string().trim().toLowerCase().email().max(254),
+    cityId: z.string().min(1).max(32).optional(),
+    source: z.enum(["calculator", "footer"]).optional(),
+    locale: z.string().min(2).max(8).optional()
+  });
+  app.post("/api/newsletter/subscribe", rateLimit(10, 60), async (req, res) => {
+    const parseResult = NewsletterSubscribeSchema.safeParse(req.body || {});
+    if (!parseResult.success) {
+      return res.status(400).json({
+        error: "INVALID_EMAIL",
+        message: "A valid email address is required."
+      });
+    }
+    try {
+      const { email, cityId, source, locale } = parseResult.data;
+      const result = await dbService.subscribeNewsletter({
+        email,
+        cityId: cityId && CITIES[cityId] ? cityId : null,
+        source: source || "calculator",
+        locale: locale || "en"
+      });
+      return res.status(result.status === "subscribed" ? 201 : 200).json({
+        success: true,
+        status: result.status
+      });
+    } catch (err) {
+      console.error("[Newsletter] Subscribe failed:", err);
+      return res.status(503).json({
+        error: "NEWSLETTER_STORAGE_UNAVAILABLE",
+        message: "Signup storage is temporarily unavailable. Please try again shortly."
+      });
+    }
   });
   app.post("/api/calculate", rateLimit(60, 60), async (req, res) => {
     try {
@@ -18310,6 +18651,27 @@ function configureApp() {
     const limit = parseInt(req.query.limit) || 50;
     const logs = await dbService.getAuditLogs(limit);
     res.json({ logs });
+  });
+  app.get("/api/admin/newsletter-signups", rateLimit(30, 60), async (req, res) => {
+    const session = await validateCurrentSession(req, res);
+    if (res.headersSent) return;
+    if (!session || !AuthService.hasPermission(session.role, "view_audit_logs")) {
+      return res.status(403).json({ error: "FORBIDDEN", message: "Insufficient permissions to export newsletter signups." });
+    }
+    const signups = await dbService.getNewsletterSignups(1e4);
+    if (req.query.format === "csv") {
+      const escapeCsv = (value) => `"${String(value ?? "").replace(/"/g, '""')}"`;
+      const lines = [
+        "email,city_id,source,locale,created_at",
+        ...signups.map(
+          (s) => [s.email, s.cityId, s.source, s.locale, s.createdAt instanceof Date ? s.createdAt.toISOString() : s.createdAt].map(escapeCsv).join(",")
+        )
+      ];
+      res.setHeader("Content-Type", "text/csv; charset=utf-8");
+      res.setHeader("Content-Disposition", 'attachment; filename="livworthy-newsletter-signups.csv"');
+      return res.send(lines.join("\n"));
+    }
+    res.json({ signups, total: signups.length });
   });
   app.get("/api/admin/users", rateLimit(30, 60), async (req, res) => {
     const session = await validateCurrentSession(req, res);

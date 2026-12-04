@@ -247,3 +247,15 @@ CREATE INDEX IF NOT EXISTS idx_cost_datasets_city ON cost_datasets(city_id);
 CREATE INDEX IF NOT EXISTS idx_scenarios_city ON calculation_scenarios(city_id);
 CREATE INDEX IF NOT EXISTS idx_content_slug_locale ON content_pages(slug, locale);
 CREATE INDEX IF NOT EXISTS idx_audit_logs_timestamp ON audit_logs(timestamp DESC);
+
+CREATE TABLE IF NOT EXISTS newsletter_signups (
+  id VARCHAR(64) PRIMARY KEY,
+  email VARCHAR(254) NOT NULL UNIQUE,
+  city_id VARCHAR(32),
+  source VARCHAR(32) NOT NULL DEFAULT 'calculator',
+  locale VARCHAR(8) NOT NULL DEFAULT 'en',
+  created_at TIMESTAMP NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMP NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_newsletter_signups_created ON newsletter_signups(created_at DESC);

@@ -2,9 +2,10 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Home, SlidersHorizontal, ShieldCheck, MapPin, Loader2, AlertCircle } from 'lucide-react';
 import { CITIES } from '../../data/locations';
 import { calculateCostOfLiving } from '../../api/calculators';
-import { createMoney } from '../../lib/money';
+import { createMoney, formatMoney, toMajor } from '../../lib/money';
 import { CostOfLivingResult, HouseholdProfile } from '../../types/col';
 import { LivingCostBreakdownCard } from './LivingCostBreakdownCard';
+import { ShareResultPanel } from './ShareResultPanel';
 import { useI18n } from '../../context/I18nContext';
 
 interface CostOfLivingViewProps {
@@ -170,6 +171,26 @@ export const CostOfLivingView: React.FC<CostOfLivingViewProps> = ({
           actualRentMajor={actualRentMajor}
           onOverrideRent={onUpdateRentOverride}
           onOpenCustomizer={onOpenCustomizer}
+        />
+      )}
+
+      {/* Share result + email capture */}
+      {colResult && (
+        <ShareResultPanel
+          toolLabel={dict.nav.tabCostOfLiving}
+          cityName={city.name}
+          cityId={city.id}
+          headline={`${formatMoney(colResult.monthlyTotal, { hideDecimals: true })}/mo`}
+          cardLines={[
+            `${dict.costOfLiving.totalMonthlyLiving}: ${formatMoney(colResult.monthlyTotal, { hideDecimals: true })}/mo`,
+            `${dict.costOfLiving.housingRent}: ${formatMoney(colResult.housingMonthly, { hideDecimals: true })}/mo`,
+            `${dict.results.essentialLiving}: ${formatMoney(colResult.essentialMonthly, { hideDecimals: true })}/mo`,
+          ]}
+          shareText={`Living in ${city.name} costs about ${formatMoney(colResult.monthlyTotal, { hideDecimals: true })}/month (${formatMoney(colResult.annualTotal, { hideDecimals: true })}/year). Calculated on LivWorthy:`}
+          shareParams={{
+            city: city.id,
+            monthlycost: String(Math.round(toMajor(colResult.monthlyTotal))),
+          }}
         />
       )}
     </div>

@@ -167,6 +167,16 @@ export const ptDictionary: I18nDictionary = {
       'Serviço de cotações cambiais temporariamente indisponível. Utilizando último fechamento auditado.',
     NETWORK_ERROR: 'Falha de conexão com a rede. Por favor, tente novamente.',
   },
+  growth: {
+    shareYourResult: 'Compartilhe seu resultado',
+    downloadShareCard: 'Baixar cartão de compartilhamento',
+    monthlyUpdates: 'Receba todos os meses dados atualizados de salários e custo de vida da sua cidade',
+    emailUpdatesAriaLabel: 'Endereço de e-mail para atualizações mensais de salários e custo de vida',
+    subscribe: 'Assinar',
+    subscribed: 'Assinatura confirmada! As atualizações mensais chegarão ao seu e-mail.',
+    invalidEmail: 'Insira um endereço de e-mail válido.',
+    subscribeFailed: 'A assinatura falhou. Tente novamente.',
+  },
   footer: {
     aboutDesc:
       'O LivWorthy é um motor independente de inteligência financeira que fornece cálculos determinísticos de salários, impostos e custos de vida urbanos.',

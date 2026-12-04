@@ -7,6 +7,7 @@ import { TaxResult, FilingStatus } from '../../types/tax';
 import { CurrencyInput } from '../ui/CurrencyInput';
 import { LATEST_VERIFIED_TAX_YEAR, TAX_YEAR_OPTIONS, isFutureUnverifiedTaxYear } from '../../lib/tax-year-policy';
 import { useI18n } from '../../context/I18nContext';
+import { ShareResultPanel } from './ShareResultPanel';
 
 interface SalaryAfterTaxViewProps {
   initialCityId?: string;
@@ -414,6 +415,27 @@ export const SalaryAfterTaxView: React.FC<SalaryAfterTaxViewProps> = ({
             ))}
           </div>
         </div>
+      )}
+
+      {/* Share result + email capture */}
+      {taxResult && !isUnavailable && (
+        <ShareResultPanel
+          toolLabel={dict.nav.tabSalaryAfterTax}
+          cityName={city.name}
+          cityId={city.id}
+          headline={`${formatMoney(taxResult.monthlyNetIncome, { hideDecimals: true })}/mo net`}
+          cardLines={[
+            `${dict.results.annualGross}: ${formatMoney(taxResult.grossIncome, { hideDecimals: true })}/yr`,
+            `${dict.results.annualTakeHome}: ${formatMoney(taxResult.netIncome, { hideDecimals: true })}/yr`,
+            `${dict.results.effectiveTaxRate}: ${(taxResult.effectiveTaxRate * 100).toFixed(1)}%`,
+          ]}
+          shareText={`In ${city.name}, a gross salary of ${formatMoney(taxResult.grossIncome, { hideDecimals: true })} yields ${formatMoney(taxResult.netIncome, { hideDecimals: true })}/year net take-home pay. Calculated on LivWorthy:`}
+          shareParams={{
+            city: city.id,
+            salary: String(grossSalaryMajor),
+            takehome: String(Math.round(toMajor(taxResult.netIncome))),
+          }}
+        />
       )}
     </div>
   );

@@ -157,6 +157,16 @@ export const idDictionary: I18nDictionary = {
     FX_UNAVAILABLE: 'Kurs mata uang tidak dapat diakses saat ini.',
     NETWORK_ERROR: 'Gangguan koneksi jaringan. Silakan coba lagi.',
   },
+  growth: {
+    shareYourResult: 'Bagikan hasil Anda',
+    downloadShareCard: 'Unduh kartu berbagi',
+    monthlyUpdates: 'Dapatkan data gaji & biaya hidup terbaru untuk kota Anda setiap bulan',
+    emailUpdatesAriaLabel: 'Alamat email untuk pembaruan gaji dan biaya hidup bulanan',
+    subscribe: 'Berlangganan',
+    subscribed: 'Berhasil berlangganan! Pembaruan bulanan akan dikirim ke kotak masuk Anda.',
+    invalidEmail: 'Masukkan alamat email yang valid.',
+    subscribeFailed: 'Langganan gagal. Silakan coba lagi.',
+  },
   footer: {
     aboutDesc: 'LivWorthy menyediakan analisis deterministik daya beli, pajak, dan biaya hidup perkotaan di seluruh dunia.',
     calculatorsTitle: 'Kalkulator',

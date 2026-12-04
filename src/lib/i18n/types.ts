@@ -400,9 +400,21 @@ export interface I18nReportsTranslations {
   citationHeading: string;
 }
 
+export interface I18nGrowthTranslations {
+  shareYourResult: string;
+  downloadShareCard: string;
+  monthlyUpdates: string;
+  emailUpdatesAriaLabel: string;
+  subscribe: string;
+  subscribed: string;
+  invalidEmail: string;
+  subscribeFailed: string;
+}
+
 export interface I18nDictionary {
   locale: SupportedLocale;
   common: I18nCommonTranslations;
+  growth: I18nGrowthTranslations;
   nav: I18nNavTranslations;
   calculator: I18nCalculatorTranslations;
   results: I18nResultsTranslations;
