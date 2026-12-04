@@ -50,6 +50,16 @@ const SOCIAL_LINKS: SocialLink[] = [
     url: 'https://www.tiktok.com/@livworthyglobal',
     ariaLabel: 'LivWorthy on TikTok (opens in a new tab)',
   },
+  {
+    name: 'Reddit',
+    url: 'https://www.reddit.com/user/livworthyglobal/',
+    ariaLabel: 'LivWorthy on Reddit (opens in a new tab)',
+  },
+  {
+    name: 'Quora',
+    url: 'https://www.quora.com/profile/Livworthyglobal',
+    ariaLabel: 'LivWorthy on Quora (opens in a new tab)',
+  },
 ];
 
 interface FooterProps {
