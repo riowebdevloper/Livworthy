@@ -154,7 +154,19 @@ async function runMultilingualSeoSuite() {
     // localized guide + city pages are noindex and removed from them.
     assert(locSitemapContent.includes(`https://www.livworthy.com/${loc}/salary-worth`), `${sitemapName} includes localized tool routes`);
     assert(!locSitemapContent.includes(`https://www.livworthy.com/${loc}/cities/`), `${sitemapName} excludes localized city routes (Stage 4 noindex)`);
-    assert(!locSitemapContent.includes(`https://www.livworthy.com/${loc}/guides/`), `${sitemapName} excludes localized guide routes (Stage 4 noindex)`);
+    if (loc === 'de') {
+      // Gap 2 (Germany Phase 1): exactly the two deep German flagship guides
+      // are promoted to indexable, plus the German Gehaltsrechner landing.
+      // Every other /de/guides/ route stays noindex and out of the sitemap.
+      const deGuideUrls = [...new Set([...locSitemapContent.matchAll(/https:\/\/www\.livworthy\.com\/de\/guides\/[a-z0-9-]+/g)].map((m) => m[0]))].sort();
+      assert(JSON.stringify(deGuideUrls) === JSON.stringify([
+        'https://www.livworthy.com/de/guides/berlin-80k',
+        'https://www.livworthy.com/de/guides/munich-90k',
+      ]), `${sitemapName} includes exactly the two promoted German flagship guides (Gap 2)`);
+      assert(locSitemapContent.includes('https://www.livworthy.com/de/gehaltsrechner'), `${sitemapName} includes the German Gehaltsrechner landing (Gap 2)`);
+    } else {
+      assert(!locSitemapContent.includes(`https://www.livworthy.com/${loc}/guides/`), `${sitemapName} excludes localized guide routes (Stage 4 noindex)`);
+    }
     assert(!locSitemapContent.includes('?tab='), `${sitemapName} excludes query-parameter pseudo-pages`);
   }
 

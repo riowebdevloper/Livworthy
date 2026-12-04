@@ -6,6 +6,21 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://www.livworthy.com/de/guides/berlin-80k</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.livworthy.com/de/guides/munich-90k</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.livworthy.com/de/gehaltsrechner</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.livworthy.com/de/salary-worth</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>

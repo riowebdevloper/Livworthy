@@ -479,6 +479,20 @@ export interface LocalizedGuideContent {
   seoTitle: string;
   seoDescription: string;
   status: ContentTranslationStatus;
+  /**
+   * Optional deep-content blocks (Gap 2 flagship guides). When present,
+   * `sections` render in place of the single Breakdown block, so a guide can
+   * carry full-length, locally written chapters with their own headings.
+   */
+  sections?: Array<{ heading: string; paragraphs: string[] }>;
+  /** Optional localized heading overrides (defaults stay English). */
+  recommendationHeading?: string;
+  faqHeading?: string;
+  sourcesHeading?: string;
+  /** Optional primary-source links rendered as a sources list. */
+  sources?: Array<{ name: string; url: string }>;
+  /** Optional internal link cards; replaces the default salary-worth link. */
+  relatedLinks?: Array<{ href: string; label: string }>;
 }
 
 export interface LocalizedRelocationContent {

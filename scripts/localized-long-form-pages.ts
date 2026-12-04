@@ -10,6 +10,7 @@ import { VERIFIED_COUNTRY_EDITORIAL, renderCountryEditorialHtml } from '../src/d
 import { LOCALIZED_CITIES } from '../src/lib/i18n/content/cities';
 import { LOCALIZED_COUNTRIES } from '../src/lib/i18n/content/countries';
 import { LOCALIZED_GUIDES } from '../src/lib/i18n/content/guides';
+import { DE_GEHALTSRECHNER_PAGE } from '../src/lib/i18n/content/gehaltsrechner';
 
 export interface LocalizedSeoPage {
   relativePath: string;
@@ -358,17 +359,26 @@ export function createLocalizedLongFormPages(baseUrl: string): LocalizedSeoPage[
             ${esc(locG.directAnswer)}
           </div>
           <p class="mt-4 text-slate-700 leading-relaxed">${esc(locG.intro)}</p>
+          ${locG.sections && locG.sections.length > 0 ? locG.sections.map((s) => `
+          <section class="mt-6 space-y-2">
+            <h2 class="text-lg font-bold text-[#102A2E]">${esc(s.heading)}</h2>
+            ${s.paragraphs.map((p) => `<p class="text-sm text-slate-700 leading-relaxed">${esc(p)}</p>`).join('')}
+          </section>
+          `).join('') : `
           <section class="mt-6 space-y-2">
             <h2 class="text-lg font-bold text-[#102A2E]">${esc('Breakdown')}</h2>
             <p class="text-sm text-slate-700 leading-relaxed">${esc(locG.breakdownNarrative)}</p>
           </section>
+          `}
+          ${locG.recommendation ? `
           <section class="mt-6 space-y-2">
-            <h2 class="text-lg font-bold text-[#102A2E]">Recommendation</h2>
+            <h2 class="text-lg font-bold text-[#102A2E]">${esc(locG.recommendationHeading || 'Recommendation')}</h2>
             <p class="text-sm text-slate-700 leading-relaxed">${esc(locG.recommendation)}</p>
           </section>
+          ` : ''}
           ${locG.faq && locG.faq.length > 0 ? `
             <section class="mt-6 space-y-3">
-              <h2 class="text-lg font-bold text-[#102A2E]">Frequently Asked Questions</h2>
+              <h2 class="text-lg font-bold text-[#102A2E]">${esc(locG.faqHeading || 'Frequently Asked Questions')}</h2>
               ${locG.faq.map((f) => `
                 <div class="p-4 bg-white border border-slate-200 rounded-xl">
                   <h3 class="font-bold text-sm text-slate-900">${esc(f.question)}</h3>
@@ -377,7 +387,17 @@ export function createLocalizedLongFormPages(baseUrl: string): LocalizedSeoPage[
               `).join('')}
             </section>
           ` : ''}
-          <div class="mt-8">${link(`/${loc}/salary-worth`, t.nav.tabSalaryWorth)}</div>
+          ${locG.sources && locG.sources.length > 0 ? `
+            <section class="mt-6 space-y-2">
+              <h2 class="text-lg font-bold text-[#102A2E]">${esc(locG.sourcesHeading || 'Sources')}</h2>
+              <ul class="space-y-1 text-sm text-teal-800">
+                ${locG.sources.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" class="hover:underline">${esc(s.name)}</a></li>`).join('')}
+              </ul>
+            </section>
+          ` : ''}
+          ${locG.relatedLinks && locG.relatedLinks.length > 0
+            ? grid(locG.relatedLinks.map((l) => link(l.href, l.label)))
+            : `<div class="mt-8">${link(`/${loc}/salary-worth`, t.nav.tabSalaryWorth)}</div>`}
           <section class="mt-8 pt-6 border-t border-slate-200 flex flex-wrap gap-4 text-xs font-semibold text-teal-800">
             <a href="/methodology" class="hover:underline">${esc(t.common.methodology)} →</a>
             <a href="/sources" class="hover:underline">${esc(t.common.evidence)} →</a>
@@ -418,6 +438,23 @@ export function createLocalizedLongFormPages(baseUrl: string): LocalizedSeoPage[
         `;
         add(`guides/${g.slug}`, title, intro, body, 'Article', 'monthly', 0.6, 'noindex, follow');
       }
+    }
+
+    // Gap 2 (Germany Phase 1): the single German Gehaltsrechner landing page.
+    // It exists only in German, routes readers to the verified /de tool, and
+    // is promoted to indexable on its own path; generate-seo.ts scopes the
+    // /de/ promotion to exactly this page plus the two flagship guides.
+    if (loc === 'de') {
+      add(
+        'gehaltsrechner',
+        DE_GEHALTSRECHNER_PAGE.title,
+        DE_GEHALTSRECHNER_PAGE.description,
+        DE_GEHALTSRECHNER_PAGE.body,
+        'WebPage',
+        'weekly',
+        0.85,
+        'index, follow'
+      );
     }
 
     // Relocation corridors

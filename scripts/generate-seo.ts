@@ -1400,6 +1400,13 @@ export function runSeoGenerator() {
   const STAGE4_LOCALIZED_GUIDE_CITY_LOCALES = new Set([
     'es', 'fr', 'ar', 'de', 'pt', 'hi', 'ur', 'zh', 'ja',
   ]);
+  // Gap 2 (Germany Phase 1): the two deep German flagship guides are exempt
+  // from demotion rule (2) and stay indexable. Only these exact paths are
+  // promoted; every other localized guide/city page remains noindex, follow.
+  const STAGE4_PROMOTED_DE_GUIDE_PATHS = new Set([
+    'de/guides/berlin-80k/index.html',
+    'de/guides/munich-90k/index.html',
+  ]);
   let stage4Demotions = 0;
   for (const page of pages) {
     const rel = page.relativePath;
@@ -1419,7 +1426,7 @@ export function runSeoGenerator() {
     // (2) Localized guide + city pages in the 9 non-English locales:
     // noindex, follow (localized tool pages and locale hubs stay indexable).
     const localizedGuideCityMatch = rel.match(/^([a-z]{2})\/(?:guides|cities)\//);
-    if (localizedGuideCityMatch && STAGE4_LOCALIZED_GUIDE_CITY_LOCALES.has(localizedGuideCityMatch[1])) {
+    if (localizedGuideCityMatch && STAGE4_LOCALIZED_GUIDE_CITY_LOCALES.has(localizedGuideCityMatch[1]) && !STAGE4_PROMOTED_DE_GUIDE_PATHS.has(rel)) {
       if (page.robots !== 'noindex, follow') stage4Demotions++;
       page.robots = 'noindex, follow';
       continue;
@@ -1497,6 +1504,7 @@ export function runSeoGenerator() {
   }
 
   // Write all static HTML files
+  const allCanonicalUrls = new Set(pages.map((p) => p.canonicalUrl));
   let generatedCount = 0;
   for (const page of pages) {
     const outFilePath = path.join(distDir, page.relativePath);
@@ -1505,7 +1513,7 @@ export function runSeoGenerator() {
       fs.mkdirSync(outDirPath, { recursive: true });
     }
 
-    const html = renderPageHtml(baseHtml, page, false, compiledCss);
+    const html = renderPageHtml(baseHtml, page, false, compiledCss, allCanonicalUrls);
     fs.writeFileSync(outFilePath, html);
     generatedCount++;
   }
@@ -2358,7 +2366,8 @@ function renderPageHtml(
     relativePath?: string;
   },
   isHomepage = false,
-  criticalCss = ''
+  criticalCss = '',
+  siblingUrls?: Set<string>
 ): string {
   let html = template;
 
@@ -2443,14 +2452,20 @@ function renderPageHtml(
       alternates.push(`    <link rel="alternate" hreflang="x-default" href="${BASE_URL}/" />`);
     } else {
       const defaultEnUrl = `${BASE_URL}${cleanPath}`;
+      // Only advertise alternates that actually exist as generated pages
+      // (e.g. the German-only /de/gehaltsrechner landing has no siblings);
+      // when no sibling set is supplied, keep the historical behaviour.
+      const siblingExists = (u: string) => !siblingUrls || siblingUrls.has(u);
       for (const l of TIER_1_LOCALES) {
         if (l === 'en') {
-          alternates.push(`    <link rel="alternate" hreflang="en" href="${defaultEnUrl}" />`);
-        } else {
+          if (siblingExists(defaultEnUrl)) {
+            alternates.push(`    <link rel="alternate" hreflang="en" href="${defaultEnUrl}" />`);
+          }
+        } else if (siblingExists(`${BASE_URL}/${l}${cleanPath}`)) {
           alternates.push(`    <link rel="alternate" hreflang="${l}" href="${BASE_URL}/${l}${cleanPath}" />`);
         }
       }
-      alternates.push(`    <link rel="alternate" hreflang="x-default" href="${defaultEnUrl}" />`);
+      alternates.push(`    <link rel="alternate" hreflang="x-default" href="${siblingExists(defaultEnUrl) ? defaultEnUrl : page.canonicalUrl}" />`);
     }
     hreflangTags = '\n' + alternates.join('\n');
   } else if (isIndexable) {
