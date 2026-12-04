@@ -159,6 +159,7 @@ export function runSeoGenerator() {
         '@id': `${BASE_URL}/#website`,
         url: `${BASE_URL}/`,
         name: 'LivWorthy',
+        alternateName: ['Liv Worthy', 'Livworthy', 'LivWorthy Global'],
         description: PLATFORM_IDENTITY.coreDefinition,
         publisher: { '@id': `${BASE_URL}/#organization` },
       },
@@ -166,6 +167,7 @@ export function runSeoGenerator() {
         '@type': 'Organization',
         '@id': `${BASE_URL}/#organization`,
         name: 'LivWorthy',
+        alternateName: ['Liv Worthy', 'Livworthy', 'LivWorthy Global'],
         url: `${BASE_URL}/`,
         logo: `${BASE_URL}/logo.png`,
         description: PLATFORM_IDENTITY.coreDefinition,
@@ -2261,6 +2263,7 @@ function createTransparencyPages(): SeoPage[] {
       mainEntity: {
         '@type': 'Organization',
         name: 'LivWorthy',
+        alternateName: ['Liv Worthy', 'Livworthy', 'LivWorthy Global'],
         url: BASE_URL,
         contactPoint: [
           {
@@ -2784,6 +2787,26 @@ ${PLATFORM_IDENTITY.coreDefinition}
 - **Zero-AI Financial Calculation Policy:** All financial calculations are executed by deterministic source code and verified statutory tax rules—never estimated by generative AI.
 - **Source Provenance:** Grounded in Tier-1 government tax authorities (IRS, HMRC, FTA, CRA, ATO), official statistical agencies (BLS, Eurostat, ONS), and institutional benchmarks (HUD FMR).
 - **Privacy-First:** Anonymous calculations without user accounts, tracking cookies, or collection of personally identifiable information.
+
+## Calculators
+- [Salary Worth Calculator](${BASE_URL}/salary-worth)
+- [Salary After Tax Calculator](${BASE_URL}/salary-after-tax)
+- [Salary Needed Calculator](${BASE_URL}/salary-needed)
+- [Cost of Living Calculator](${BASE_URL}/cost-of-living)
+- [City Comparison Tool](${BASE_URL}/compare)
+- [Job Offer Evaluator](${BASE_URL}/job-offers)
+
+## Top Salary Guides
+- [Living on $100K in NYC](${BASE_URL}/guides/nyc-100k)
+- [Living on £75K in London](${BASE_URL}/guides/london-75k)
+- [Living on CA$100K in Toronto](${BASE_URL}/guides/toronto-100k)
+- [Living on AED 300K in Dubai](${BASE_URL}/guides/dubai-300k)
+- [Living on €80K in Berlin](${BASE_URL}/guides/berlin-80k)
+- [Living on A$120K in Sydney](${BASE_URL}/guides/sydney-120k)
+
+## Blog
+- [LivWorthy Blog](${BASE_URL}/blog)
+- [Gross vs Net Salary: What Your Offer Letter Isn't Telling You](${BASE_URL}/blog/gross-vs-net-salary-explained)
 
 ## Authoritative Public Resources
 - [LivWorthy Homepage](${BASE_URL}/)

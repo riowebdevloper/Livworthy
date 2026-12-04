@@ -16,6 +16,26 @@ A global income and living intelligence platform that helps people understand wh
 - **Source Provenance:** Grounded in Tier-1 government tax authorities (IRS, HMRC, FTA, CRA, ATO), official statistical agencies (BLS, Eurostat, ONS), and institutional benchmarks (HUD FMR).
 - **Privacy-First:** Anonymous calculations without user accounts, tracking cookies, or collection of personally identifiable information.
 
+## Calculators
+- [Salary Worth Calculator](https://www.livworthy.com/salary-worth)
+- [Salary After Tax Calculator](https://www.livworthy.com/salary-after-tax)
+- [Salary Needed Calculator](https://www.livworthy.com/salary-needed)
+- [Cost of Living Calculator](https://www.livworthy.com/cost-of-living)
+- [City Comparison Tool](https://www.livworthy.com/compare)
+- [Job Offer Evaluator](https://www.livworthy.com/job-offers)
+
+## Top Salary Guides
+- [Living on $100K in NYC](https://www.livworthy.com/guides/nyc-100k)
+- [Living on £75K in London](https://www.livworthy.com/guides/london-75k)
+- [Living on CA$100K in Toronto](https://www.livworthy.com/guides/toronto-100k)
+- [Living on AED 300K in Dubai](https://www.livworthy.com/guides/dubai-300k)
+- [Living on €80K in Berlin](https://www.livworthy.com/guides/berlin-80k)
+- [Living on A$120K in Sydney](https://www.livworthy.com/guides/sydney-120k)
+
+## Blog
+- [LivWorthy Blog](https://www.livworthy.com/blog)
+- [Gross vs Net Salary: What Your Offer Letter Isn't Telling You](https://www.livworthy.com/blog/gross-vs-net-salary-explained)
+
 ## Authoritative Public Resources
 - [LivWorthy Homepage](https://www.livworthy.com/)
 - [Calculation Methodology](https://www.livworthy.com/methodology)

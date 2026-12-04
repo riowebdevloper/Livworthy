@@ -753,6 +753,7 @@ export function createLocalizedToolPages(baseUrl: string): ToolSeoPage[] {
               '@type': 'WebSite',
               '@id': `${baseUrl}/#website`,
               name: 'LivWorthy',
+              alternateName: ['Liv Worthy', 'Livworthy', 'LivWorthy Global'],
               url: baseUrl,
             },
           },
