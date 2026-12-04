@@ -19,6 +19,23 @@ function escapeHtml(str: string): string {
     .replace(/"/g, '&quot;');
 }
 
+/**
+ * Render a paragraph/bullet with inline links. Authors write links in the
+ * post data as [anchor text](url) — only https:// external URLs and
+ * root-relative internal paths are honoured; anything else stays plain text.
+ * External links open in a new tab with rel="noopener noreferrer".
+ */
+function renderInline(text: string): string {
+  return escapeHtml(text).replace(
+    /\[([^\]]+)\]\((https:\/\/[^\s)]+|\/[^\s)]*)\)/g,
+    (_m, label: string, url: string) => {
+      const external = url.startsWith('https://');
+      const attrs = external ? ' target="_blank" rel="noopener noreferrer"' : '';
+      return `<a href="${url}" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2 hover:decoration-[#167D75]"${attrs}>${label}</a>`;
+    },
+  );
+}
+
 function formatDate(iso: string): string {
   const d = new Date(`${iso}T00:00:00Z`);
   return d.toLocaleDateString('en-US', {
@@ -227,11 +244,11 @@ function createBlogPostPage(baseUrl: string, post: BlogPost): SeoPage {
             (section) => `
         <section class="mb-8">
           <h2 class="text-2xl font-bold text-[#102A2E] mb-3">${escapeHtml(section.heading)}</h2>
-          ${section.paragraphs.map((para) => `<p class="text-[15px] text-[#334D4A] leading-relaxed mb-3">${escapeHtml(para)}</p>`).join('')}
+          ${section.paragraphs.map((para) => `<p class="text-[15px] text-[#334D4A] leading-relaxed mb-3">${renderInline(para)}</p>`).join('')}
           ${
             section.bullets && section.bullets.length > 0
               ? `<ul class="list-disc pl-6 space-y-2 text-[15px] text-[#334D4A] leading-relaxed mb-3">${section.bullets
-                  .map((b) => `<li>${escapeHtml(b)}</li>`)
+                  .map((b) => `<li>${renderInline(b)}</li>`)
                   .join('')}</ul>`
               : ''
           }

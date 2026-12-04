@@ -7,7 +7,16 @@
  *
  * To publish a new post: add one entry to BLOG_POSTS (data only — no code
  * changes), then run the normal build. Keep the publishing pace natural
- * (2–3 posts per week, never a bulk dump) and use only verified figures.
+ * (5–7 posts per week, never a bulk dump) and use only verified figures.
+ *
+ * PUBLISHING CHECKLIST (standing rule, user 4 Dec 2026):
+ * - 1,200–1,500 words, mobile-first: short paragraphs, clear subheadings.
+ * - Internal links in the body: the relevant calculator, guide or report.
+ * - Authoritative EXTERNAL source links in the body wherever a figure or
+ *   rule is cited (tax authority, statistics office, official dataset) —
+ *   natural anchor text at the claim, never a footer link dump, never a
+ *   promotional or unrelated link. Write links as [anchor](https://…).
+ * - Figures verified against independent sources before publishing.
  */
 
 export interface BlogStat {
@@ -74,8 +83,8 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'A real example: $100,000 in New York City',
         paragraphs: [
-          'Take a concrete case: a $100,000 gross salary in New York City. Run it through the actual deduction rules and the total taken out comes to about 29.1% — federal income tax, New York State tax, New York City tax, plus Social Security and Medicare contributions. What survives is a net take-home of $5,907 a month.',
-          'Now put that net pay up against real life in the city. A typical one-bedroom rent runs to roughly $2,655 a month, which comes straight off the top of that $5,907. After rent and the rest of everyday living costs, a careful budget on this salary leaves around $1,660 a month that can actually go to savings. That is a perfectly workable life — but it is a very different picture from the one "$100K in New York" paints in your head when you first read the offer.',
+          'Take a concrete case: a $100,000 gross salary in New York City. Run it through the actual deduction rules and the total taken out comes to about 29.1% — [federal income tax](https://www.irs.gov/filing/federal-income-tax-rates-and-brackets), [New York State tax](https://www.tax.ny.gov/pdf/publications/withholding/nys50_t_nys.pdf), New York City tax, plus [Social Security and Medicare contributions](https://www.ssa.gov/oact/progdata/taxRates.html). What survives is a net take-home of $5,907 a month.',
+          'Now put that net pay up against real life in the city. A [typical one-bedroom rent](https://www.huduser.gov/portal/datasets/fmr.html) runs to roughly $2,655 a month, which comes straight off the top of that $5,907. After rent and the rest of everyday living costs, a careful budget on this salary leaves around $1,660 a month that can actually go to savings. That is a perfectly workable life — but it is a very different picture from the one "$100K in New York" paints in your head when you first read the offer.',
           'None of this means the offer is bad. It means the offer letter is an incomplete document. It tells you what the job pays; it says nothing about what the job leaves you.',
         ],
       },
