@@ -103,7 +103,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: 'Why the same gross feels rich in one city and tight in another',
         paragraphs: [
           'Here is the part offer letters really hide: the value of a salary is set by two things, and the letter only shows one of them. The first is deductions, which change with the tax rules of the place you live — some jurisdictions take a large share and fund extensive public services with it, others take almost nothing and leave you to buy those services yourself.',
-          'The second is what the net has to cover, and rent dominates it. In the New York example above, rent alone swallows about 45% of take-home pay. Move the same salary to a city where a comparable home costs half as much, and the identical paycheck suddenly leaves room to save, travel and breathe — without the job itself changing at all.',
+          'The second is what the net has to cover, and rent dominates it. In the New York example above, rent alone swallows about 45% of take-home pay — our [2026 Salary-to-Rent Index](/reports/salary-to-rent-index) measures exactly this squeeze across the world\'s major metros. Move the same salary to a city where a comparable home costs half as much, and the identical paycheck suddenly leaves room to save, travel and breathe — without the job itself changing at all.',
           'This is why "Is $100K a good salary?" has no honest answer without a city attached to it. The salary is only half the equation. The city is the other half.',
         ],
       },
@@ -111,7 +111,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: 'How to check your own number',
         paragraphs: [
           'Before you sign anything — or turn down a relocation because the gross looked underwhelming — run the numbers in this order. First, convert the gross offer into net take-home for the actual city, using the real tax and contribution rules rather than a flat guess. Second, subtract a realistic rent for that city, not the rent you pay now. Third, look at what is left: that remainder, not the headline salary, is what the offer is really worth to you.',
-          'We built the LivWorthy Salary After Tax calculator to do the first step properly — it applies the statutory rules for each city instead of a rough percentage. And if New York is the city in question, our full guide to living on $100K in NYC walks through the same worked example in more detail, line by line.',
+          'We built the LivWorthy [Salary After Tax calculator](/salary-after-tax) to do the first step properly — it applies the statutory rules for each city instead of a rough percentage. And if New York is the city in question, our full [guide to living on $100K in NYC](/guides/nyc-100k) walks through the same worked example in more detail, line by line.',
           'An offer letter is written to make a number look good. Thirty seconds of arithmetic makes it honest.',
         ],
       },
