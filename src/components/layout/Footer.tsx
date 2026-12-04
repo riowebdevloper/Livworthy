@@ -45,6 +45,11 @@ const SOCIAL_LINKS: SocialLink[] = [
     url: 'https://www.pinterest.com/livworthyglobal/',
     ariaLabel: 'LivWorthy on Pinterest (opens in a new tab)',
   },
+  {
+    name: 'TikTok',
+    url: 'https://www.tiktok.com/@livworthyglobal',
+    ariaLabel: 'LivWorthy on TikTok (opens in a new tab)',
+  },
 ];
 
 interface FooterProps {
