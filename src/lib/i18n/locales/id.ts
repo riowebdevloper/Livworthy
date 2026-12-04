@@ -38,6 +38,7 @@ export const idDictionary: I18nDictionary = {
     jobOfferComparison: 'Bandingkan Penawaran Kerja',
     reports: 'Laporan Empiris',
     guides: 'Panduan Kota',
+    blog: 'Blog',
     compare: 'Bandingkan Kota',
     tabSalaryWorth: 'Apakah Gaji Saya Cukup?',
     tabSalaryNeeded: 'Berapa Gaji yang Dibutuhkan?',

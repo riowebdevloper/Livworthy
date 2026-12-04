@@ -38,6 +38,7 @@ export const itDictionary: I18nDictionary = {
     jobOfferComparison: 'Valutatore Offerte',
     reports: 'Rapporti Empirici',
     guides: 'Guide Città',
+    blog: 'Blog',
     compare: 'Confronta Città',
     tabSalaryWorth: 'Il Mio Stipendio è Sufficiente?',
     tabSalaryNeeded: 'Quanto Dovrei Guadagnare?',

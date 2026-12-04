@@ -300,6 +300,14 @@ export const Footer: React.FC<FooterProps> = ({
                   {dict.footer.empiricalReports}
                 </a>
               </li>
+              <li>
+                <a
+                  href="/blog"
+                  className="w-full min-h-[24px] py-1 flex items-center hover:text-[#102A2E] text-left transition-colors"
+                >
+                  {dict.nav.blog}
+                </a>
+              </li>
             </ul>
           </div>
 

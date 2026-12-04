@@ -38,6 +38,7 @@ export const bnDictionary: I18nDictionary = {
     jobOfferComparison: 'চাকরির প্রস্তাব তুলনা',
     reports: 'প্রতিবেদন',
     guides: 'শহর নির্দেশিকা',
+    blog: 'ব্লগ',
     compare: 'শহর তুলনা',
     tabSalaryWorth: 'আমার বেতন কি যথেষ্ট?',
     tabSalaryNeeded: 'কত আয় প্রয়োজন?',

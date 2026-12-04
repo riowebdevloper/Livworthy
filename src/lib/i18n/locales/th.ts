@@ -38,6 +38,7 @@ export const thDictionary: I18nDictionary = {
     jobOfferComparison: 'เปรียบเทียบข้อเสนองาน',
     reports: 'รายงานเชิงประจักษ์',
     guides: 'คู่มือเมือง',
+    blog: 'บล็อก',
     compare: 'เปรียบเทียบเมือง',
     tabSalaryWorth: 'เงินเดือนของฉันพอไหม?',
     tabSalaryNeeded: 'ต้องมีรายได้เท่าไหร่?',

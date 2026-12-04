@@ -38,6 +38,7 @@ export const msDictionary: I18nDictionary = {
     jobOfferComparison: 'Banding Tawaran Kerja',
     reports: 'Laporan Empirikal',
     guides: 'Panduan Bandar',
+    blog: 'Blog',
     compare: 'Banding Bandar',
     tabSalaryWorth: 'Adakah Gaji Saya Mencukupi?',
     tabSalaryNeeded: 'Berapa Gaji Diperlukan?',

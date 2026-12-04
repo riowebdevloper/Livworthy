@@ -38,6 +38,7 @@ export const trDictionary: I18nDictionary = {
     jobOfferComparison: 'Teklif Karşılaştır',
     reports: 'Raporlar',
     guides: 'Şehir Rehberleri',
+    blog: 'Blog',
     compare: 'Şehir Karşılaştır',
     tabSalaryWorth: 'Maaşım Yeterli mi?',
     tabSalaryNeeded: 'Ne Kadar Kazanmalıyım?',

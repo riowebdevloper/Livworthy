@@ -38,6 +38,7 @@ export const ptDictionary: I18nDictionary = {
     jobOfferComparison: 'Avaliar Propostas',
     reports: 'Relatórios Empíricos',
     guides: 'Guias de Cidades',
+    blog: 'Blog',
     compare: 'Comparar Cidades',
     tabSalaryWorth: 'Meu Salário é Suficiente?',
     tabSalaryNeeded: 'Quanto Devo Ganhar?',

@@ -38,6 +38,7 @@ export const plDictionary: I18nDictionary = {
     jobOfferComparison: 'Porównaj oferty pracy',
     reports: 'Raporty',
     guides: 'Przewodniki miejskie',
+    blog: 'Blog',
     compare: 'Porównaj miasta',
     tabSalaryWorth: 'Czy moja pensja wystarczy?',
     tabSalaryNeeded: 'Ile muszę zarabiać?',

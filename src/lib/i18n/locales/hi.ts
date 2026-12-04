@@ -38,6 +38,7 @@ export const hiDictionary: I18nDictionary = {
     jobOfferComparison: 'जॉब ऑफर मूल्यांकन',
     reports: 'शोध रिपोर्ट',
     guides: 'शहर गाइड',
+    blog: 'ब्लॉग',
     compare: 'शहरों की तुलना',
     tabSalaryWorth: 'क्या मेरा वेतन पर्याप्त है?',
     tabSalaryNeeded: 'मुझे कितना कमाना चाहिए?',

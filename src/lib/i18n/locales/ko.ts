@@ -38,6 +38,7 @@ export const koDictionary: I18nDictionary = {
     jobOfferComparison: '오퍼 비교 평가기',
     reports: '실증 연구 리포트',
     guides: '도시별 급여 가이드',
+    blog: '블로그',
     compare: '도시 간 비교',
     tabSalaryWorth: '내 연봉의 실질 가치는?',
     tabSalaryNeeded: '얼마를 벌어야 할까?',

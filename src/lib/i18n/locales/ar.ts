@@ -38,6 +38,7 @@ export const arDictionary: I18nDictionary = {
     jobOfferComparison: 'مقارنة عروض العمل',
     reports: 'التقارير البحثية',
     guides: 'أدلة المدن',
+    blog: 'المدونة',
     compare: 'مقارنة المدن',
     tabSalaryWorth: 'هل راتبي كافٍ في المدينة؟',
     tabSalaryNeeded: 'كم يجب أن أتقاضى للعيش بارتياح؟',

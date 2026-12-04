@@ -38,6 +38,7 @@ export const ruDictionary: I18nDictionary = {
     jobOfferComparison: 'Сравнение офферов',
     reports: 'Отчеты',
     guides: 'Гайды по городам',
+    blog: 'Блог',
     compare: 'Сравнить города',
     tabSalaryWorth: 'Хватит ли зарплаты?',
     tabSalaryNeeded: 'Сколько нужно зарабатывать?',

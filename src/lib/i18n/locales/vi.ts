@@ -38,6 +38,7 @@ export const viDictionary: I18nDictionary = {
     jobOfferComparison: 'So sánh lời mời làm việc',
     reports: 'Báo cáo thực nghiệm',
     guides: 'Cẩm nang thành phố',
+    blog: 'Blog',
     compare: 'So sánh thành phố',
     tabSalaryWorth: 'Lương của tôi có đủ sống?',
     tabSalaryNeeded: 'Cần mức lương bao nhiêu?',

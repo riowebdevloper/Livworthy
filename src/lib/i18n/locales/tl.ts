@@ -38,6 +38,7 @@ export const tlDictionary: I18nDictionary = {
     jobOfferComparison: 'Paghambingin ang mga Alok sa Trabaho',
     reports: 'Mga Ulat',
     guides: 'Gabay sa Lungsod',
+    blog: 'Blog',
     compare: 'Ihambing ang mga Lungsod',
     tabSalaryWorth: 'Sapat Ba ang Aking Sahod?',
     tabSalaryNeeded: 'Magkano ang Dapat Kong Kitain?',

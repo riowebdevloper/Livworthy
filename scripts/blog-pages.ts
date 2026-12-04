@@ -1,0 +1,294 @@
+import { BLOG_POSTS, BlogPost } from '../src/data/blog-posts';
+import type { SeoPage } from './seo-generators-content';
+
+/**
+ * Blog pages (/blog, /blog/[slug]) — English root only, following the same
+ * static-generation pattern as the empirical reports section: pages are
+ * rendered from the data registry in src/data/blog-posts.ts, are indexable
+ * with self-canonicals, and are collected into sitemap-blog.xml by
+ * generateSitemaps in scripts/generate-seo.ts. No localized blog routes
+ * are generated (Stage 4 cleanup removed localized thin pages; the blog
+ * must not recreate that pattern).
+ */
+
+function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function formatDate(iso: string): string {
+  const d = new Date(`${iso}T00:00:00Z`);
+  return d.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+
+export function createBlogPages(baseUrl: string): SeoPage[] {
+  const pages: SeoPage[] = [];
+  const sorted = [...BLOG_POSTS].sort((a, b) => b.date.localeCompare(a.date));
+
+  // 1. Blog Index (/blog)
+  const hubStructuredData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
+          { '@type': 'ListItem', position: 2, name: 'Blog', item: `${baseUrl}/blog` },
+        ],
+      },
+      {
+        '@type': 'Blog',
+        name: 'LivWorthy Blog — Salary, Tax & Cost of Living, Explained',
+        url: `${baseUrl}/blog`,
+        description:
+          'Plain-English articles on gross vs net pay, take-home salary, rent burdens and cost of living, built on the same verified figures as the LivWorthy calculators.',
+        publisher: { '@id': `${baseUrl}/#organization` },
+      },
+    ],
+  };
+
+  const hubBody = `
+    <div class="min-h-screen bg-[#F7F8F5]">
+      <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <nav aria-label="Breadcrumb" class="text-xs text-[#60706D] mb-6">
+          <a href="/" class="hover:text-[#167D75]">Home</a> /
+          <span class="text-[#102A2E] font-semibold">Blog</span>
+        </nav>
+
+        <header class="mb-10">
+          <div class="inline-flex items-center space-x-2 px-3 py-1 bg-[#E8F3F1] border border-[#BCE1DC] rounded-full text-xs font-semibold text-[#167D75] mb-3">
+            <span>The LivWorthy Blog</span>
+            <span>•</span>
+            <span>Salary &amp; Living Costs, Explained Simply</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight">What your salary is actually worth</h1>
+          <p class="mt-3 text-base text-[#60706D] max-w-3xl leading-relaxed">
+            Most money confusion starts with one misunderstanding: the salary in the offer letter is not the
+            salary you live on. The LivWorthy Blog explains, in plain English and with real worked examples,
+            how gross pay becomes take-home pay, where the deductions go, and why the city you live in
+            matters as much as the job you take. Every figure we use in an article is the same verified
+            figure our calculators produce — if a number appears here, you can check it yourself with the
+            tools on this site.
+          </p>
+          <p class="mt-3 text-base text-[#60706D] max-w-3xl leading-relaxed">
+            New articles are published a few times a week, each one built around a question readers actually
+            ask us: how much tax will I really pay, how much rent can this salary carry, and what would the
+            same offer be worth in another city?
+          </p>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          ${sorted
+            .map(
+              (p) => `
+            <article class="bg-[#FFFFFF] border border-[#DCE3E0] rounded-2xl p-6 shadow-xs hover:border-[#167D75] transition-colors flex flex-col justify-between">
+              <div>
+                <span class="text-[11px] font-bold text-[#167D75] tracking-wide uppercase">${escapeHtml(p.category)}</span>
+                <h2 class="text-xl font-bold text-[#102A2E] mt-1 mb-2 hover:text-[#167D75]">
+                  <a href="/blog/${p.slug}">${escapeHtml(p.title)}</a>
+                </h2>
+                <p class="text-sm text-[#60706D] leading-relaxed mb-4">${escapeHtml(p.excerpt)}</p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-[#E8ECE9] flex items-center justify-between text-xs font-medium">
+                <span class="text-[#879895]">${formatDate(p.date)} • ${p.readingMinutes} min read</span>
+                <a href="/blog/${p.slug}" class="text-[#167D75] font-semibold hover:underline inline-flex items-center space-x-1">
+                  <span>Read article</span>
+                  <span>→</span>
+                </a>
+              </div>
+            </article>
+          `
+            )
+            .join('')}
+        </div>
+
+        <section class="mt-12 bg-[#FFFFFF] border border-[#DCE3E0] rounded-2xl p-6">
+          <h2 class="text-lg font-bold text-[#102A2E] mb-2">Prefer to run your own numbers?</h2>
+          <p class="text-sm text-[#60706D] leading-relaxed mb-4">
+            The blog explains the ideas; the calculators apply them to your salary and your city. Start with
+            your take-home pay, then see what that salary needs to cover where you live.
+          </p>
+          <div class="flex flex-wrap gap-2 text-sm">
+            <a href="/salary-after-tax" class="px-4 py-2 bg-teal-700 text-white rounded font-medium hover:bg-teal-800">Salary After Tax Calculator</a>
+            <a href="/guides" class="px-4 py-2 bg-slate-100 text-slate-800 rounded font-medium hover:bg-slate-200">City Salary Guides</a>
+            <a href="/reports" class="px-4 py-2 bg-slate-100 text-slate-800 rounded font-medium hover:bg-slate-200">Research Reports</a>
+          </div>
+        </section>
+      </main>
+    </div>
+  `;
+
+  pages.push({
+    relativePath: 'blog/index.html',
+    canonicalUrl: `${baseUrl}/blog`,
+    title: 'LivWorthy Blog — Salary, Tax & Cost of Living, Explained | LivWorthy',
+    description:
+      'Plain-English articles on gross vs net pay, take-home salary, rent and cost of living — with worked examples using the same verified figures as the LivWorthy calculators.',
+    robots: 'index, follow',
+    bodyContent: hubBody,
+    structuredData: hubStructuredData,
+    changefreq: 'weekly',
+    priority: 0.8,
+  });
+
+  // 2. Individual Post Pages (/blog/[slug])
+  for (const post of sorted) {
+    pages.push(createBlogPostPage(baseUrl, post));
+  }
+
+  return pages;
+}
+
+function createBlogPostPage(baseUrl: string, post: BlogPost): SeoPage {
+  const postUrl = `${baseUrl}/blog/${post.slug}`;
+
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
+          { '@type': 'ListItem', position: 2, name: 'Blog', item: `${baseUrl}/blog` },
+          { '@type': 'ListItem', position: 3, name: post.title, item: postUrl },
+        ],
+      },
+      {
+        '@type': 'BlogPosting',
+        '@id': `${postUrl}#article`,
+        headline: post.title,
+        description: post.description,
+        url: postUrl,
+        datePublished: post.date,
+        dateModified: post.date,
+        articleSection: post.category,
+        author: {
+          '@type': 'Organization',
+          '@id': `${baseUrl}/#organization`,
+          name: 'LivWorthy',
+          url: baseUrl,
+        },
+        publisher: {
+          '@type': 'Organization',
+          '@id': `${baseUrl}/#organization`,
+          name: 'LivWorthy',
+          url: baseUrl,
+        },
+      },
+    ],
+  };
+
+  const body = `
+    <div class="min-h-screen bg-[#F7F8F5]">
+      <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <nav aria-label="Breadcrumb" class="text-xs text-[#60706D] mb-6">
+          <a href="/" class="hover:text-[#167D75]">Home</a> /
+          <a href="/blog" class="hover:text-[#167D75]">Blog</a> /
+          <span class="text-[#102A2E] font-semibold">${escapeHtml(post.category)}</span>
+        </nav>
+
+        <header class="mb-8">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="inline-flex items-center px-3 py-1 bg-[#E8F3F1] border border-[#BCE1DC] rounded-full text-xs font-semibold text-[#167D75]">${escapeHtml(post.category)}</span>
+            <span class="text-xs text-[#879895]">${formatDate(post.date)} • ${post.readingMinutes} min read • LivWorthy</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight">${escapeHtml(post.title)}</h1>
+          <p class="mt-3 text-base text-[#60706D] leading-relaxed">${escapeHtml(post.excerpt)}</p>
+        </header>
+
+        ${
+          post.heroStats.length > 0
+            ? `
+        <section aria-label="Key figures" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-10">
+          ${post.heroStats
+            .map(
+              (s) => `
+          <div class="bg-[#FFFFFF] border border-[#DCE3E0] rounded-xl p-4">
+            <div class="text-[11px] font-bold text-[#60706D] tracking-wide uppercase">${escapeHtml(s.label)}</div>
+            <div class="text-xl font-extrabold text-[#102A2E] mt-1">${escapeHtml(s.value)}</div>
+            ${s.note ? `<div class="text-xs text-[#879895] mt-1">${escapeHtml(s.note)}</div>` : ''}
+          </div>`
+            )
+            .join('')}
+        </section>`
+            : ''
+        }
+
+        ${post.sections
+          .map(
+            (section) => `
+        <section class="mb-8">
+          <h2 class="text-2xl font-bold text-[#102A2E] mb-3">${escapeHtml(section.heading)}</h2>
+          ${section.paragraphs.map((para) => `<p class="text-[15px] text-[#334D4A] leading-relaxed mb-3">${escapeHtml(para)}</p>`).join('')}
+          ${
+            section.bullets && section.bullets.length > 0
+              ? `<ul class="list-disc pl-6 space-y-2 text-[15px] text-[#334D4A] leading-relaxed mb-3">${section.bullets
+                  .map((b) => `<li>${escapeHtml(b)}</li>`)
+                  .join('')}</ul>`
+              : ''
+          }
+        </section>`
+          )
+          .join('')}
+
+        ${
+          post.callout
+            ? `
+        <aside class="bg-[#E8F3F1] border border-[#BCE1DC] rounded-2xl p-6 mb-10">
+          <h2 class="text-base font-bold text-[#102A2E] mb-1">${escapeHtml(post.callout.title)}</h2>
+          <p class="text-sm text-[#334D4A] leading-relaxed">${escapeHtml(post.callout.text)}</p>
+        </aside>`
+            : ''
+        }
+
+        ${
+          post.related.length > 0
+            ? `
+        <section class="bg-[#FFFFFF] border border-[#DCE3E0] rounded-2xl p-6 mb-10">
+          <h2 class="text-lg font-bold text-[#102A2E] mb-3">Check your own numbers</h2>
+          <div class="flex flex-wrap gap-2 text-sm">
+            ${post.related
+              .map(
+                (r, i) =>
+                  `<a href="${r.href}" class="px-4 py-2 ${
+                    i === 0
+                      ? 'bg-teal-700 text-white hover:bg-teal-800'
+                      : 'bg-slate-100 text-slate-800 hover:bg-slate-200'
+                  } rounded font-medium">${escapeHtml(r.label)}</a>`
+              )
+              .join('')}
+          </div>
+        </section>`
+            : ''
+        }
+
+        <footer class="pt-6 border-t border-slate-200 flex flex-wrap gap-4 text-xs font-semibold text-teal-800">
+          <a href="/blog" class="hover:underline">← All blog articles</a>
+          <a href="/methodology" class="hover:underline">Calculation Methodology →</a>
+          <a href="/sources" class="hover:underline">Evidence Registry &amp; Primary Sources →</a>
+          <a href="/editorial-policy" class="hover:underline">Editorial &amp; Verification Policy →</a>
+        </footer>
+      </article>
+    </div>
+  `;
+
+  return {
+    relativePath: `blog/${post.slug}/index.html`,
+    canonicalUrl: postUrl,
+    title: `${post.title} | LivWorthy Blog`,
+    description: post.description,
+    robots: 'index, follow',
+    bodyContent: body,
+    structuredData,
+    changefreq: 'monthly',
+    priority: 0.7,
+  };
+}

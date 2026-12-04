@@ -2,7 +2,7 @@
 
 > [!NOTE]
 > **Assessment Disclaimer:** Internal readiness assessment — not a prediction of AdSense approval.
-> Generated: 2026-12-04T05:09:07.491Z
+> Generated: 2026-12-04T05:51:32.820Z
 
 ---
 
@@ -10,12 +10,12 @@
 
 | Metric | Count | Status / Verification |
 | :--- | :--- | :--- |
-| **TOTAL PUBLIC PAGES AUDITED** | `4296` | Comprehensive repository inventory |
+| **TOTAL PUBLIC PAGES AUDITED** | `4298` | Comprehensive repository inventory |
 | **INDEXABLE BEFORE PRUNING** | `1897` | Historical baseline before quality gate |
-| **INDEXABLE AFTER QUALITY GATE** | `193` | Quality-gated indexable URLs |
+| **INDEXABLE AFTER QUALITY GATE** | `195` | Quality-gated indexable URLs |
 | **PAGES NOINDEXED** | `4103` | Protected with `noindex, follow` |
-| **REMOVED FROM SITEMAPS** | `1704` | Excluded from public XML sitemaps |
-| **SITEMAP URLS ON DISK** | `193` | 100% 200 OK, canonical, indexable |
+| **REMOVED FROM SITEMAPS** | `1702` | Excluded from public XML sitemaps |
+| **SITEMAP URLS ON DISK** | `195` | 100% 200 OK, canonical, indexable |
 | **SITEMAP NOINDEX CONTRADICTIONS** | `0` | **0** (strictly enforced) |
 | **QUALITY GATE FAILURES** | `0` | **0** (all indexable pages pass gate) |
 | **PAGES STILL BLOCKED** | `0` | **0** (no unresolved blockers) |
@@ -28,7 +28,7 @@
 | Classification | Meaning | Count | Percentage of Indexable |
 | :--- | :--- | :--- | :--- |
 | **A — HIGH VALUE** | Useful, unique, complete, index-worthy | **99** | **51%** |
-| **B — NEEDS IMPROVEMENT** | Good baseline; minor depth improvements possible | **13** | **7%** |
+| **B — NEEDS IMPROVEMENT** | Good baseline; minor depth improvements possible | **15** | **8%** |
 | **C — THIN** | Low word count / insufficient depth | **0** | **0%** |
 | **D — DUPLICATIVE** | Similarity > 85% to peer templates | **0** | **0%** |
 | **E — UTILITY ONLY** | Interactive calculation tool without prose | **81** | **42%** |
@@ -41,7 +41,7 @@
 
 | Locale | Total Pages | Indexable | Noindexed | A (High) | B (Baseline) | C (Thin) | D (Duplicate) | E (Utility) | F (Incomplete) |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **EN** | 380 | 103 | 277 | 99 | 4 | **0** | 0 | 0 | **0** |
+| **EN** | 382 | 105 | 277 | 99 | 6 | **0** | 0 | 0 | **0** |
 | **ES** | 178 | 10 | 168 | 0 | 1 | **0** | 0 | 9 | **0** |
 | **FR** | 178 | 10 | 168 | 0 | 1 | **0** | 0 | 9 | **0** |
 | **AR** | 178 | 10 | 168 | 0 | 1 | **0** | 0 | 9 | **0** |

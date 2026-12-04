@@ -150,6 +150,14 @@ export const Header: React.FC<HeaderProps> = ({
             >
               <span>{dict.nav.guides}</span>
             </a>
+            <a
+              id="nav-blog"
+              href="/blog"
+              className="hidden xl:inline-flex items-center space-x-1 sm:space-x-1.5 text-xs sm:text-sm font-medium text-[#334D4A] hover:text-[#102A2E] px-2 sm:px-2.5 py-1.5 rounded border border-[#DCE3E0] hover:bg-[#F7F8F5] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]"
+              aria-label={dict.nav.blog}
+            >
+              <span>{dict.nav.blog}</span>
+            </a>
 
             {/* Language Selector Dropdown */}
             <div className="relative" ref={langMenuRef}>

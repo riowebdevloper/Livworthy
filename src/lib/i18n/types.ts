@@ -146,6 +146,7 @@ export interface I18nNavTranslations {
   jobOfferComparison: string;
   reports: string;
   guides: string;
+  blog: string;
   compare: string;
   tabSalaryWorth: string;
   tabSalaryNeeded: string;

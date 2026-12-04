@@ -1,19 +1,19 @@
 {
   "summary": {
-    "totalPublicPages": 4296,
+    "totalPublicPages": 4298,
     "indexableBefore": 1897,
-    "indexableAfter": 193,
+    "indexableAfter": 195,
     "highValueCount": 99,
-    "needsImprovementCount": 13,
+    "needsImprovementCount": 15,
     "thinCount": 0,
     "duplicativeCount": 0,
     "utilityOnlyCount": 81,
     "incompleteCount": 0,
     "noindexCount": 4103,
-    "removedFromSitemapCount": 1704,
+    "removedFromSitemapCount": 1702,
     "contentUpgradesCompleted": 37,
     "pagesStillBlocked": 0,
-    "sitemapUrlsCount": 193,
+    "sitemapUrlsCount": 195,
     "indexableThinCount": 0,
     "indexableIncompleteCount": 0,
     "indexableDuplicateCount": 0,
@@ -25,7 +25,7 @@
     "finalStatus": "READY_FOR_RESUBMISSION",
     "qualityDistribution": {
       "A_HIGH_VALUE": 99,
-      "B_NEEDS_IMPROVEMENT": 13,
+      "B_NEEDS_IMPROVEMENT": 15,
       "C_THIN": 0,
       "D_DUPLICATIVE": 0,
       "E_UTILITY_ONLY": 81,
@@ -34,11 +34,11 @@
     "tier1Breakdown": {
       "en": {
         "locale": "en",
-        "totalPages": 380,
-        "indexablePages": 103,
+        "totalPages": 382,
+        "indexablePages": 105,
         "noindexPages": 277,
         "highValueCount": 99,
-        "needsImprovementCount": 4,
+        "needsImprovementCount": 6,
         "thinCount": 0,
         "duplicativeCount": 0,
         "utilityOnlyCount": 0,
@@ -166,7 +166,7 @@
     },
     "overallReadinessScore": 95,
     "assessmentDisclaimer": "Internal readiness assessment — not a prediction of AdSense approval.",
-    "auditTimestamp": "2026-12-04T05:09:07.491Z"
+    "auditTimestamp": "2026-12-04T05:51:32.820Z"
   },
   "samplePages": [
     {

@@ -12,6 +12,7 @@ import { CapabilityResolver } from '../src/engines/capabilities/capability-resol
 import { LATEST_STATUTORY_TAX_YEAR } from '../src/engines/tax/tax-registry';
 import { SEO_LANDING_PAGES } from '../src/data/seo-clusters';
 import { SeoPageRenderer } from '../src/lib/seo-renderer';
+import { createBlogPages } from './blog-pages';
 import { createLocalizedLongFormPages } from './localized-long-form-pages';
 import { createLocalizedToolPages, CORE_TOOL_SLUGS } from './localized-tool-pages';
 import { LONG_FORM_LOCALES } from '../src/lib/i18n/long-form';
@@ -825,6 +826,10 @@ export function runSeoGenerator() {
   // 2g. Empirical Benchmark Reports (/reports, /reports/[slug])
   const empiricalReports = createEmpiricalReportsPages(BASE_URL);
   pages.push(...empiricalReports.pages);
+
+  // 2h. Blog (/blog, /blog/[slug]) — English root only, data-driven from
+  // src/data/blog-posts.ts; no localized blog routes (Stage 4 pattern).
+  pages.push(...createBlogPages(BASE_URL));
 
   // Full localized long-form authority routes.
   pages.push(...createLocalizedLongFormPages(BASE_URL));
@@ -2608,6 +2613,7 @@ function generateSitemaps(distDir: string, publicDir: string, pages: SeoPage[]) 
     (p) => p.relativePath.startsWith('relocation/') && p.relativePath !== 'relocation/index.html'
   );
   const reportsPages = indexablePages.filter((p) => p.relativePath.startsWith('reports/'));
+  const blogPages = indexablePages.filter((p) => p.relativePath.startsWith('blog/'));
   const programmaticHubPages = indexablePages.filter(
     (p) =>
       p.relativePath.startsWith('salary-after-tax/') ||
@@ -2668,6 +2674,7 @@ ${items
   const guidesXml = buildUrlSet(guidePages);
   const relocationXml = buildUrlSet(relocationPages);
   const reportsXml = buildUrlSet(reportsPages);
+  const blogXml = buildUrlSet(blogPages);
 
   // Segmented multilingual sitemaps contain only real canonical localized routes for verified Tier-1 locales.
   // Stage 4 cleanup: no sitemap-en.xml — /en/* pages are duplicates of the root
@@ -2704,6 +2711,9 @@ ${items
   <sitemap>
     <loc>${BASE_URL}/sitemap-reports.xml</loc>
   </sitemap>
+  <sitemap>
+    <loc>${BASE_URL}/sitemap-blog.xml</loc>
+  </sitemap>
 ${tier1Locales.map(loc => `  <sitemap>
     <loc>${BASE_URL}/sitemap-${loc}.xml</loc>
   </sitemap>`).join('\n')}
@@ -2718,6 +2728,7 @@ ${tier1Locales.map(loc => `  <sitemap>
     { name: 'sitemap-guides.xml', content: guidesXml },
     { name: 'sitemap-relocation.xml', content: relocationXml },
     { name: 'sitemap-reports.xml', content: reportsXml },
+    { name: 'sitemap-blog.xml', content: blogXml },
     ...localeSitemaps,
   ];
 
@@ -2740,7 +2751,7 @@ ${tier1Locales.map(loc => `  <sitemap>
     fs.writeFileSync(path.join(publicDir, f.name), f.content);
   }
 
-  console.log(`[SEO Generator] Generated sitemap index + ${localeSitemaps.length + 7} segmented sitemaps (${indexablePages.length + mainUrls.length} total URLs).`);
+  console.log(`[SEO Generator] Generated sitemap index + ${localeSitemaps.length + 8} segmented sitemaps (${indexablePages.length + mainUrls.length} total URLs).`);
 }
 
 function writeStaticFiles(distDir: string, publicDir: string) {

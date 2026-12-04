@@ -38,6 +38,7 @@ export const nlDictionary: I18nDictionary = {
     jobOfferComparison: 'Aanbiedingsvergelijker',
     reports: 'Empirische Rapporten',
     guides: 'Stadsgidsen',
+    blog: 'Blog',
     compare: 'Steden Vergelijken',
     tabSalaryWorth: 'Is Mijn Salaris Genoeg?',
     tabSalaryNeeded: 'Hoeveel Moet Ik Verdienen?',

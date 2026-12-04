@@ -38,6 +38,7 @@ export const urDictionary: I18nDictionary = {
     jobOfferComparison: 'ملازمت کی پیشکش کا جائزہ',
     reports: 'تحقیقی رپورٹس',
     guides: 'شہروں کی گائیڈز',
+    blog: 'بلاگ',
     compare: 'شہروں کا موازنہ',
     tabSalaryWorth: 'کیا میری تنخواہ کافی ہے؟',
     tabSalaryNeeded: 'مجھے کتنا کمانا چاہیے؟',

@@ -38,6 +38,7 @@ export const zhDictionary: I18nDictionary = {
     jobOfferComparison: 'Offer评估工具',
     reports: '实证研究报告',
     guides: '城市指南',
+    blog: '博客',
     compare: '城市对比',
     tabSalaryWorth: '我的薪水够用吗？',
     tabSalaryNeeded: '我需要赚多少钱？',

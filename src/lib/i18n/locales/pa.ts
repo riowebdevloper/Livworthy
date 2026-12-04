@@ -38,6 +38,7 @@ export const paDictionary: I18nDictionary = {
     jobOfferComparison: 'ਨੌਕਰੀਆਂ ਦੀਆਂ ਪੇਸ਼ਕਸ਼ਾਂ ਦੀ ਤੁਲਨਾ',
     reports: 'ਰਿਪੋਰਟਾਂ',
     guides: 'ਸ਼ਹਿਰ ਗਾਈਡਾਂ',
+    blog: 'ਬਲੌਗ',
     compare: 'ਸ਼ਹਿਰਾਂ ਦੀ ਤੁਲਨਾ',
     tabSalaryWorth: 'ਕੀ ਮੇਰੀ ਤਨਖਾਹ ਕਾਫੀ ਹੈ?',
     tabSalaryNeeded: 'ਕਿੰਨੀ ਕਮਾਈ ਚਾਹੀਦੀ ਹੈ?',

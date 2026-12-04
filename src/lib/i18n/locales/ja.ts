@@ -38,6 +38,7 @@ export const jaDictionary: I18nDictionary = {
     jobOfferComparison: 'オファー評価ツール',
     reports: '実証研究レポート',
     guides: '都市別ガイド',
+    blog: 'ブログ',
     compare: '都市間比較',
     tabSalaryWorth: '私の給与は十分？',
     tabSalaryNeeded: 'いくら稼ぐべき？',
