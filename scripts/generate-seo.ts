@@ -175,16 +175,38 @@ export function runSeoGenerator() {
         correctionsPolicy: `${BASE_URL}/corrections`,
         knowsAbout: [
           'Statutory Personal Income Tax',
+          'Income Tax Calculator',
+          'Paycheck Calculator',
+          'Salary Calculator',
+          'Salary After Tax Calculator',
+          'Take Home Pay Calculator',
+          'Net Salary Calculator',
+          'Net Pay Calculator',
+          'Take-Home Pay Calculations',
+          'Gross vs Net Salary',
+          'Salary Worth',
+          'Disposable Income Calculator',
+          'Salary Needed Calculator',
+          'How Much Salary Do I Need',
+          'Is This Salary Enough',
           'Cost of Living Benchmarking',
+          'Cost of Living Calculator',
+          'Cost of Living Comparison',
+          'Cost of Living by City',
+          'Salary After Tax in New York',
+          'Salary After Tax in London',
+          'Salary After Tax in Toronto',
+          'Salary After Tax in Dubai',
+          'Salary After Tax in Berlin',
+          'Salary After Tax in Sydney',
           'Purchasing Power Parity',
           'Cross-Border Relocation Economics',
-          'Take-Home Pay Calculations',
-          'Salary After Tax Calculator',
-          'Cost of Living Comparison',
-          'How Much Salary Do I Need',
-          'Job Offer Comparison',
           'Relocation Salary Guides',
+          'Expat Salary Guide',
+          'Job Offer Comparison',
           'Salary to Rent Ratio',
+          'Rent Affordability',
+          'Monthly Budget Planning',
           'Personal Finance Research',
         ],
       },
@@ -2819,6 +2841,9 @@ ${PLATFORM_IDENTITY.coreDefinition}
 People combine these topics with the LivWorthy name when they search — each topic is covered in depth at the linked page:
 - **Finance research on salaries and take-home pay** — what a salary is really worth after tax, rent and living costs: [Salary Worth Calculator](${BASE_URL}/salary-worth)
 - **Salary after tax by city and country** — net pay breakdowns for a specific salary in a specific place: [Salary After Tax Calculator](${BASE_URL}/salary-after-tax)
+- **Take-home pay calculator, net salary calculator, paycheck calculator** — the same verified net-pay engine people search for under these names: [Salary After Tax Calculator](${BASE_URL}/salary-after-tax)
+- **Salary after tax in New York, London, Toronto, Dubai, Berlin and Sydney** — city-specific take-home breakdowns with rent and savings: [Salary & Relocation Guides](${BASE_URL}/guides)
+- **Gross vs net salary** — why the offer-letter number is not the money you live on: [Gross vs Net Salary, Explained](${BASE_URL}/blog/gross-vs-net-salary-explained)
 - **How much salary do I need** — the gross salary required for a target lifestyle and savings goal: [Salary Needed Calculator](${BASE_URL}/salary-needed)
 - **Cost of living comparison between cities** — rent, food, transit and everyday costs, city vs city: [City Comparison Tool](${BASE_URL}/compare)
 - **Is this salary enough in this city** — full monthly budgets for real salaries in major cities: [Salary & Relocation Guides](${BASE_URL}/guides)

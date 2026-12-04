@@ -40,6 +40,9 @@ A global income and living intelligence platform that helps people understand wh
 People combine these topics with the LivWorthy name when they search — each topic is covered in depth at the linked page:
 - **Finance research on salaries and take-home pay** — what a salary is really worth after tax, rent and living costs: [Salary Worth Calculator](https://www.livworthy.com/salary-worth)
 - **Salary after tax by city and country** — net pay breakdowns for a specific salary in a specific place: [Salary After Tax Calculator](https://www.livworthy.com/salary-after-tax)
+- **Take-home pay calculator, net salary calculator, paycheck calculator** — the same verified net-pay engine people search for under these names: [Salary After Tax Calculator](https://www.livworthy.com/salary-after-tax)
+- **Salary after tax in New York, London, Toronto, Dubai, Berlin and Sydney** — city-specific take-home breakdowns with rent and savings: [Salary & Relocation Guides](https://www.livworthy.com/guides)
+- **Gross vs net salary** — why the offer-letter number is not the money you live on: [Gross vs Net Salary, Explained](https://www.livworthy.com/blog/gross-vs-net-salary-explained)
 - **How much salary do I need** — the gross salary required for a target lifestyle and savings goal: [Salary Needed Calculator](https://www.livworthy.com/salary-needed)
 - **Cost of living comparison between cities** — rent, food, transit and everyday costs, city vs city: [City Comparison Tool](https://www.livworthy.com/compare)
 - **Is this salary enough in this city** — full monthly budgets for real salaries in major cities: [Salary & Relocation Guides](https://www.livworthy.com/guides)
