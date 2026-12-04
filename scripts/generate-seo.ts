@@ -159,7 +159,7 @@ export function runSeoGenerator() {
         '@id': `${BASE_URL}/#website`,
         url: `${BASE_URL}/`,
         name: 'LivWorthy',
-        alternateName: ['Liv Worthy', 'Livworthy', 'livworthy', 'LIVWORTHY', 'Liv-Worthy', 'LivWorthy Global', 'Liv Worthy Global', 'LivWorthyGlobal', 'livworthyglobal'],
+        alternateName: ['Liv Worthy', 'Livworthy', 'livworthy', 'LIVWORTHY', 'Liv-Worthy', 'LivWorthy Global', 'Liv Worthy Global', 'LivWorthyGlobal', 'livworthyglobal', 'Live Worthy', 'LiveWorthy', 'Worthy Live'],
         description: PLATFORM_IDENTITY.coreDefinition,
         publisher: { '@id': `${BASE_URL}/#organization` },
       },
@@ -167,7 +167,7 @@ export function runSeoGenerator() {
         '@type': 'Organization',
         '@id': `${BASE_URL}/#organization`,
         name: 'LivWorthy',
-        alternateName: ['Liv Worthy', 'Livworthy', 'livworthy', 'LIVWORTHY', 'Liv-Worthy', 'LivWorthy Global', 'Liv Worthy Global', 'LivWorthyGlobal', 'livworthyglobal'],
+        alternateName: ['Liv Worthy', 'Livworthy', 'livworthy', 'LIVWORTHY', 'Liv-Worthy', 'LivWorthy Global', 'Liv Worthy Global', 'LivWorthyGlobal', 'livworthyglobal', 'Live Worthy', 'LiveWorthy', 'Worthy Live'],
         url: `${BASE_URL}/`,
         logo: `${BASE_URL}/logo.png`,
         description: PLATFORM_IDENTITY.coreDefinition,
@@ -2270,7 +2270,7 @@ function createTransparencyPages(): SeoPage[] {
       mainEntity: {
         '@type': 'Organization',
         name: 'LivWorthy',
-        alternateName: ['Liv Worthy', 'Livworthy', 'livworthy', 'LIVWORTHY', 'Liv-Worthy', 'LivWorthy Global', 'Liv Worthy Global', 'LivWorthyGlobal', 'livworthyglobal'],
+        alternateName: ['Liv Worthy', 'Livworthy', 'livworthy', 'LIVWORTHY', 'Liv-Worthy', 'LivWorthy Global', 'Liv Worthy Global', 'LivWorthyGlobal', 'livworthyglobal', 'Live Worthy', 'LiveWorthy', 'Worthy Live'],
         url: BASE_URL,
         contactPoint: [
           {
