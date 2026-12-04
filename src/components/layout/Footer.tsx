@@ -19,8 +19,9 @@ interface SocialLink {
   icon?: LucideIcon;
 }
 
-// LivWorthy social profiles. Append TikTok / X entries here once their
-// profile URLs are verified — one line per platform.
+// LivWorthy social profiles — one line per platform, URLs verified.
+// X is the founder's worker-persona account for LivWorthy (@JamesRio7y),
+// confirmed by the user 4 Dec 2026 as the site's linkable X presence.
 const SOCIAL_LINKS: SocialLink[] = [
   {
     name: 'YouTube',
@@ -59,6 +60,11 @@ const SOCIAL_LINKS: SocialLink[] = [
     name: 'Quora',
     url: 'https://www.quora.com/profile/Livworthyglobal',
     ariaLabel: 'LivWorthy on Quora (opens in a new tab)',
+  },
+  {
+    name: 'X',
+    url: 'https://x.com/JamesRio7y',
+    ariaLabel: 'LivWorthy on X (opens in a new tab)',
   },
 ];
 
