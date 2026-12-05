@@ -93,6 +93,16 @@ const CITY_CLUSTER_LINKS: Record<string, { title: string; url: string; badge: st
     { title: 'NYC vs Dubai: Salary & Living Costs', url: '/compare/new-york-vs-dubai', badge: 'Comparison' },
     { title: 'London vs Dubai: Salary & Living Costs', url: '/compare/london-vs-dubai', badge: 'Comparison' },
   ],
+  riyadh: [
+    { title: 'Is SAR 300K a Good Salary in Riyadh?', url: '/guides/riyadh-300k', badge: 'Salary Guide' },
+    { title: 'Is 300K AED a Good Salary in Dubai?', url: '/guides/dubai-300k', badge: 'Salary Guide' },
+    { title: 'Saudi Arabia Country Profile', url: '/countries/sa', badge: 'Country Profile' },
+  ],
+  abudhabi: [
+    { title: 'Is 350K AED a Good Salary in Abu Dhabi?', url: '/guides/abudhabi-350k', badge: 'Salary Guide' },
+    { title: 'Is 300K AED a Good Salary in Dubai?', url: '/guides/dubai-300k', badge: 'Salary Guide' },
+    { title: 'United Arab Emirates Country Profile', url: '/countries/ae', badge: 'Country Profile' },
+  ],
   toronto: [
     { title: 'Is CA$100K a Good Salary in Toronto?', url: '/guides/toronto-100k', badge: 'Salary Guide' },
   ],
@@ -1400,12 +1410,15 @@ export function runSeoGenerator() {
   const STAGE4_LOCALIZED_GUIDE_CITY_LOCALES = new Set([
     'es', 'fr', 'ar', 'de', 'pt', 'hi', 'ur', 'zh', 'ja',
   ]);
-  // Gap 2 (Germany Phase 1): the two deep German flagship guides are exempt
-  // from demotion rule (2) and stay indexable. Only these exact paths are
-  // promoted; every other localized guide/city page remains noindex, follow.
-  const STAGE4_PROMOTED_DE_GUIDE_PATHS = new Set([
+  // Gap 2 (Germany Phase 1) + Gap 3 (Gulf completion): a small set of deep,
+  // natively written localized flagship guides is exempt from demotion
+  // rule (2) and stays indexable — the two German guides and the Arabic
+  // Riyadh flagship. Only these exact paths are promoted; every other
+  // localized guide/city page remains noindex, follow.
+  const STAGE4_PROMOTED_LOCALIZED_GUIDE_PATHS = new Set([
     'de/guides/berlin-80k/index.html',
     'de/guides/munich-90k/index.html',
+    'ar/guides/riyadh-300k/index.html',
   ]);
   let stage4Demotions = 0;
   for (const page of pages) {
@@ -1426,7 +1439,7 @@ export function runSeoGenerator() {
     // (2) Localized guide + city pages in the 9 non-English locales:
     // noindex, follow (localized tool pages and locale hubs stay indexable).
     const localizedGuideCityMatch = rel.match(/^([a-z]{2})\/(?:guides|cities)\//);
-    if (localizedGuideCityMatch && STAGE4_LOCALIZED_GUIDE_CITY_LOCALES.has(localizedGuideCityMatch[1]) && !STAGE4_PROMOTED_DE_GUIDE_PATHS.has(rel)) {
+    if (localizedGuideCityMatch && STAGE4_LOCALIZED_GUIDE_CITY_LOCALES.has(localizedGuideCityMatch[1]) && !STAGE4_PROMOTED_LOCALIZED_GUIDE_PATHS.has(rel)) {
       if (page.robots !== 'noindex, follow') stage4Demotions++;
       page.robots = 'noindex, follow';
       continue;

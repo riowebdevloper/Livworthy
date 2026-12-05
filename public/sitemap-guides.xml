@@ -91,6 +91,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.livworthy.com/guides/riyadh-300k</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.livworthy.com/guides/toronto-100k</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

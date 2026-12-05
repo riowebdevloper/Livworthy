@@ -164,6 +164,14 @@ async function runMultilingualSeoSuite() {
         'https://www.livworthy.com/de/guides/munich-90k',
       ]), `${sitemapName} includes exactly the two promoted German flagship guides (Gap 2)`);
       assert(locSitemapContent.includes('https://www.livworthy.com/de/gehaltsrechner'), `${sitemapName} includes the German Gehaltsrechner landing (Gap 2)`);
+    } else if (loc === 'ar') {
+      // Gap 3 (Gulf completion): exactly one deep, natively written Arabic
+      // flagship guide is promoted to indexable — the Riyadh guide. Every
+      // other /ar/guides/ route stays noindex and out of the sitemap.
+      const arGuideUrls = [...new Set([...locSitemapContent.matchAll(/https:\/\/www\.livworthy\.com\/ar\/guides\/[a-z0-9-]+/g)].map((m) => m[0]))].sort();
+      assert(JSON.stringify(arGuideUrls) === JSON.stringify([
+        'https://www.livworthy.com/ar/guides/riyadh-300k',
+      ]), `${sitemapName} includes exactly the one promoted Arabic flagship guide (Gap 3)`);
     } else {
       assert(!locSitemapContent.includes(`https://www.livworthy.com/${loc}/guides/`), `${sitemapName} excludes localized guide routes (Stage 4 noindex)`);
     }

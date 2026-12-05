@@ -345,6 +345,35 @@ export const VERIFIED_CITY_EDITORIAL: Record<string, CityEditorialProfile> = {
     ],
     lastUpdated: 'October 2026',
   },
+  abudhabi: {
+    cityId: 'abudhabi',
+    cityName: 'Abu Dhabi',
+    countryName: 'United Arab Emirates',
+    currency: 'AED',
+    typicalSalaryContext:
+      'Abu Dhabi is the UAE’s capital and its government-and-energy city: federal ministries, ADNOC and the energy sector, sovereign investment funds, aviation, and a growing finance district on Al Maryah Island anchor the professional job market. Senior government advisory, energy, and aviation packages commonly sit around AED 350,000 a year (about AED 29,167 a month), while mid-level professional roles in healthcare, education, and corporates typically run below that benchmark.',
+    takeHomePayAnalysis:
+      'The math is the simplest in this entire guide series: the UAE charges 0% personal income tax and 0% employee social contributions, so AED 350,000 a year lands as exactly AED 29,167 a month in your account. Run that salary through LivWorthy’s Abu Dhabi benchmark basket—a 1-bedroom at AED 5,500, utilities AED 700, internet and mobile AED 580, groceries AED 1,100, dining AED 800, a car at AED 1,700, healthcare AED 180, and a moderate lifestyle allowance of AED 900—and total monthly spending is about AED 11,460, leaving roughly AED 17,700 a month uncommitted. Rent takes just 18.9% of net pay.',
+    housingMarketContext:
+      'LivWorthy’s SCAD-based benchmark puts a typical Abu Dhabi 1-bedroom at AED 5,500 a month, with studios around AED 3,800, 2-bedrooms around AED 8,200, and 3-bedrooms around AED 12,000. Al Reem Island’s towers are the default first landing for professionals, Saadiyat Island prices at the premium end near the cultural district, and Khalifa City offers villa space for families trading commute for square metres. Tenancies are registered through the Tawtheeq system, and—like Dubai—rent is commonly paid in a small number of cheques across the year.',
+    everydayLivingCosts:
+      'Everyday spending in Abu Dhabi tracks slightly below Dubai. The benchmark basket budgets AED 1,100 a month for groceries per adult, AED 800 for dining, AED 700 for utilities (air conditioning is the swing factor in summer), AED 380 for home internet, and AED 200 for a mobile line. Abu Dhabi’s cost-of-living index of 64.8 (NYC = 100) reflects that calmer price level compared with its neighbour.',
+    taxConsiderations:
+      'There is no income tax to consider—0% on salaries for every nationality, no employee pension deduction for expatriates, and no capital gains tax. What residents do pay is indirect: 5% VAT on purchases and municipal service charges on utilities. Expatriates should remember that “tax-free” describes the UAE side of the equation only; your home country’s residence rules decide whether anything is owed back home.',
+    singleVsFamilyContext:
+      'A single professional on the AED 350,000 benchmark keeps roughly AED 17,700 a month after the full benchmark basket—savings capacity most taxed capitals cannot approach. For families, the swing items are a 2-bedroom at AED 8,200 (or a Khalifa City villa above that) and schooling: the benchmark budgets AED 2,900 a month per child for childcare, and international school fees sit on top of that unless your package carries an education allowance, which senior Abu Dhabi packages frequently do.',
+    transportAndMobility:
+      'Abu Dhabi is a driving city. The benchmark budgets AED 1,700 a month per car (fuel is inexpensive, but insurance, financing, and the Darb toll system add up), or AED 500 for a rideshare-based month and AED 250 for public transport. Corniche cycling paths and the city’s bus network work for short hops, but most professionals budget for a car from day one.',
+    peerCityComparison:
+      'Against Dubai, Abu Dhabi is the quieter, cheaper sibling: the benchmark 1-bedroom here is AED 5,500 against AED 6,800 in Dubai—about 19% less rent for the same 0% tax treatment and the same dirham. Against Riyadh, the comparison flips: Riyadh’s benchmark 1-bedroom (SAR 5,200) undercuts Abu Dhabi on rent, but Abu Dhabi counters with the UAE’s deeper international schooling, healthcare, and flight network.',
+    dataProvenance: 'OBSERVED',
+    primarySources: [
+      { name: 'Statistics Centre Abu Dhabi (SCAD)', url: 'https://www.scad.gov.ae/' },
+      { name: 'UAE Federal Tax Authority (FTA)', url: 'https://tax.gov.ae/en/' },
+      { name: 'Abu Dhabi Department of Municipalities and Transport (DMT)', url: 'https://www.dmt.gov.ae/' },
+    ],
+    lastUpdated: 'December 2026',
+  },
 };
 
 export function renderCityEditorialHtml(cityId: string): string {

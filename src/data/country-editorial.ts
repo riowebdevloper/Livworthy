@@ -176,6 +176,72 @@ export const VERIFIED_COUNTRY_EDITORIAL: Record<string, CountryEditorialProfile>
     primarySources: ['Ministry of Manpower Singapore (MOM Labour Force Reports)', 'Inland Revenue Authority of Singapore (IRAS Annual Reports)', 'Department of Statistics Singapore (SingStat)'],
     lastUpdated: 'October 2026',
   },
+  SA: {
+    countryId: 'SA',
+    countryName: 'Saudi Arabia',
+    defaultCurrency: 'SAR',
+    salaryEnvironment:
+      'Saudi Arabia is the Gulf’s largest economy, and Riyadh is in the middle of a state-driven hiring boom: government programs, giga-projects, and regional-headquarter moves keep pulling finance, consulting, engineering, and tech professionals into the capital. Expat packages are usually quoted as a monthly figure, and because there is no income tax, the quoted number is the negotiating number. LivWorthy’s cost-of-living index puts Riyadh at 58.4 against New York City at 100, with Jeddah cheaper still at 52.1.',
+    taxSystemOverview:
+      'Saudi Arabia levies 0% personal income tax on employment income. Under the Income Tax Law administered by the Zakat, Tax and Customs Authority (ZATCA), salaries and employment compensation of resident and foreign employees are simply not taxed—there is no wage withholding, no bracket schedule, and no annual salary tax return for employees. The state instead raises revenue from corporate income tax, Zakat on Saudi and GCC-owned business capital, customs, and a value-added tax on consumer purchases.',
+    socialContributions:
+      'The GOSI social insurance system (pension, unemployment, and occupational hazards) is built around Saudi nationals, who contribute from salary. Expatriate employees make no GOSI deductions from their pay—the occupational-hazards branch is an employer-side cost—so a foreign professional’s payslip carries no statutory social contribution line at all.',
+    subnationalTaxation:
+      'There are no provincial, regional, or municipal income taxes anywhere in the Kingdom. Riyadh, Jeddah, and the Eastern Province all sit under the same single national rule: employment income is untaxed, wherever in Saudi Arabia you earn it.',
+    costOfLivingAndRegionalVariation:
+      'Riyadh is the most expensive Saudi city, driven by the capital’s housing demand and premium northern districts, but at a cost-of-living index of 58.4 (NYC = 100) it remains far cheaper than Dubai or any major Western capital. Jeddah, the Red Sea commercial port, indexes at 52.1 with noticeably lower rents, while the Eastern Province oil corridor (Khobar–Dammam) sits between the two for most household baskets.',
+    housingAffordability:
+      'Housing is the budget line that decides life in Riyadh. LivWorthy’s GASTAT-based benchmark puts a typical 1-bedroom apartment at SAR 5,200 a month (studios around SAR 3,500, 2-bedrooms around SAR 7,500), with tenancies registered through the national Ejar platform. Expat compounds with shared facilities price above the open-market benchmark, while standard city apartments in districts like Al Malqa or Hittin track it closely.',
+    purchasingPowerContext:
+      'The Saudi Riyal is pegged to the US Dollar at 3.75 SAR = 1 USD, so dollar earners face zero exchange-rate drift on remittances and savings. Zero income tax on top of a mid-range cost base is what makes Saudi packages famous for raw savings capacity: on benchmark Riyadh costs, a SAR 25,000 monthly salary leaves more than half of take-home pay uncommitted.',
+    dataProvenance: 'OBSERVED',
+    primarySources: ['Zakat, Tax and Customs Authority (ZATCA)', 'General Authority for Statistics (GASTAT)', 'Saudi Central Bank (SAMA)'],
+    lastUpdated: 'December 2026',
+  },
+  QA: {
+    countryId: 'QA',
+    countryName: 'Qatar',
+    defaultCurrency: 'QAR',
+    salaryEnvironment:
+      'Qatar’s job market is concentrated almost entirely in Doha and is powered by liquefied natural gas, aviation, finance, media, and a large state education and healthcare sector. The workforce is overwhelmingly expatriate, and professional packages are typically quoted monthly, often with housing or schooling allowances layered on top of base pay. LivWorthy’s cost-of-living index for Doha is 63.8 against New York City at 100—higher than Riyadh, lower than Dubai’s premium districts.',
+    taxSystemOverview:
+      'Qatar levies 0% personal income tax on employment income. Under the Income Tax Law (Law No. 24 of 2018) administered by the General Tax Authority (GTA), salaries and employment compensation of resident and foreign employees are not taxed: no wage withholding, no brackets, no employee filing. State revenue comes from corporate taxation of foreign business profits, customs, and fees—not from taxing what employees earn.',
+    socialContributions:
+      'Qatar’s social insurance system covers Qatari nationals in public and private employment. Expatriate employees have no social insurance deducted from salary; instead, the standard long-service protection is the employer-paid end-of-service gratuity that accrues with tenure under the labour law.',
+    subnationalTaxation:
+      'Qatar is a single, compact national market: there are no municipal or regional income taxes, and the same zero-tax treatment of employment income applies in Doha and every other municipality.',
+    costOfLivingAndRegionalVariation:
+      'Because nearly all professional employment sits in greater Doha, there is little inter-city variation to arbitrage—your cost decision is a neighbourhood decision. Premium towers in West Bay and The Pearl price at the top of the market, while family districts further out trade commute time for substantially lower rents on identical salaries.',
+    housingAffordability:
+      'LivWorthy’s PSA-based Doha benchmark puts a typical 1-bedroom apartment at QAR 6,200 a month (studios around QAR 4,500, 2-bedrooms around QAR 8,800). A deep stock of furnished and serviced apartments—much of it built for the World Cup era—keeps negotiating power with tenants, and rents are commonly quoted with utilities or maintenance bundled.',
+    purchasingPowerContext:
+      'The Qatari Riyal is pegged to the US Dollar at 3.64 QAR = 1 USD, giving expat savers complete exchange-rate stability. With 0% income tax and mid-range Gulf living costs, a Doha package converts into savings at a rate few taxed jurisdictions can match—provided premium-district rent does not quietly absorb the tax advantage.',
+    dataProvenance: 'OBSERVED',
+    primarySources: ['Qatar General Tax Authority (GTA)', 'Planning and Statistics Authority (PSA)', 'Qatar Central Bank (QCB)'],
+    lastUpdated: 'December 2026',
+  },
+  NZ: {
+    countryId: 'NZ',
+    countryName: 'New Zealand',
+    defaultCurrency: 'NZD',
+    salaryEnvironment:
+      'New Zealand is a smaller, tighter labour market than Australia’s, anchored by Auckland’s commercial sector, Wellington’s public service, and strong agriculture, healthcare, and construction demand nationwide. Salaries are quoted gross and paid under PAYE, so the gap between the offer letter and the bank account is real and worth modelling. LivWorthy’s cost-of-living index puts Auckland at 72.9 against New York City at 100.',
+    taxSystemOverview:
+      'Inland Revenue (IRD) runs a clean five-band progressive scale under PAYE: 10.5% on income up to NZ$15,600, 17.5% up to $53,500, 30% up to $78,100, 33% up to $180,000, and 39% above that. There is no tax-free threshold and no separate social-security payroll tax schedule—one withholding system does nearly all of the work.',
+    socialContributions:
+      'The one universal payroll addition is the ACC earner levy—1.60% of earnings—which funds New Zealand’s no-fault accident compensation scheme and is collected through PAYE alongside income tax. Beyond that levy there is no employee social insurance contribution of the European kind; retirement saving runs through a national workplace savings scheme with employer matching, which employees can opt into or out of.',
+    subnationalTaxation:
+      'New Zealand has no state, regional, or city income tax. Your take-home pay on the same salary is identical in Auckland, Wellington, or Christchurch—only your rent and living costs change. Local councils levy property rates on owners, not income taxes on earners.',
+    costOfLivingAndRegionalVariation:
+      'Auckland is the clear cost peak: the country’s largest city, its main migration gateway, and its tightest housing market. Wellington offers a similar professional salary market with somewhat softer housing costs, while Christchurch and the regional centres deliver the strongest purchasing power in the country on ordinary professional salaries.',
+    housingAffordability:
+      'Housing absorbs the largest share of an Auckland pay packet. LivWorthy’s Stats NZ-based benchmark puts a typical 1-bedroom rental at NZ$2,050 a month (2-bedrooms around NZ$2,750), and rents are conventionally advertised weekly, which catches new arrivals off guard when they annualise an offer. Outside Auckland, the same salary typically frees up several hundred dollars a month.',
+    purchasingPowerContext:
+      'The New Zealand Dollar floats freely, so migrants paid in NZD carry genuine currency risk on money sent home—unlike the pegged Gulf currencies. What NZ offers instead is a moderate, transparent tax burden (a NZ$100,000 salary keeps roughly three-quarters of its gross after PAYE and the ACC levy) and a cost base well below Sydney or London.',
+    dataProvenance: 'OBSERVED',
+    primarySources: ['Inland Revenue (IRD)', 'Stats NZ (Tatauranga Aotearoa)', 'Reserve Bank of New Zealand (RBNZ)'],
+    lastUpdated: 'December 2026',
+  },
 };
 
 export function renderCountryEditorialHtml(countryId: string): string {

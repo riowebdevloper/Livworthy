@@ -1397,6 +1397,124 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
     capabilityRequirements: { tax: true, col: true },
   },
 
+  'riyadh-300k': {
+    slug: 'guides/riyadh-300k',
+    pageType: 'salary-guide',
+    cityId: 'riyadh',
+    countryId: 'SA',
+    regionId: 'SA-RIY',
+    salaryMajor: 300000,
+    currency: 'SAR',
+    primaryKeyword: 'is 300k SAR a good salary in Riyadh',
+    secondaryKeywords: [
+      '300k SAR salary Riyadh',
+      '25k SAR salary Riyadh',
+      'is 25k SAR enough in Riyadh',
+      'Riyadh salary 300000',
+      'cost of living in Riyadh for expats',
+      'Saudi Arabia no income tax salary',
+    ],
+    seoTitle: 'Is SAR 300K a Good Salary in Riyadh in 2026? | LivWorthy',
+    h1: 'Is SAR 300K a Good Salary in Riyadh?',
+    metaDescription:
+      'See how far SAR 300,000 per year goes in Riyadh after 0% income tax: SAR 25,000/month take-home, benchmark rent of SAR 5,200, a full monthly budget, and realistic savings.',
+    directAnswer:
+      'Yes, SAR 300,000 per year (SAR 25,000 per month) is a strong professional salary in Riyadh. Saudi Arabia applies [0% personal income tax](source:sa-zatca-tax-2026) to employment income, and expatriate employees have no payroll deductions at all, so your monthly gross of SAR 25,000 is received in full. The number that makes Riyadh special is rent: the [GASTAT-based benchmark](source:sa-gastat-riyadh-2024) for a typical 1-bedroom is SAR 5,200 a month — just 20.8% of net pay, against Dubai\'s 28.8%. On the full benchmark budget below, a single professional keeps roughly SAR 14,340 a month in savings.',
+    sections: [
+      {
+        id: 'verdict',
+        h2: 'Is SAR 300K a good salary in Riyadh?',
+        paragraphs: [
+          'In [Riyadh](/cities/riyadh), SAR 300,000 a year is the kind of package regional headquarters, government-program contractors, and multinational firms use to pull experienced professionals into the Saudi capital — a senior specialist or manager number, not an entry-level one. Because nothing is withheld, every riyal is working money. Weighing a different offer? Run it through the [salary after tax calculator](/salary-after-tax): the gross-to-net step is instant, so the real comparison is always salary versus living costs.',
+        ],
+      },
+      {
+        id: 'tax-treatment',
+        h2: 'Tax treatment: what expats actually pay in Saudi Arabia',
+        paragraphs: [
+          'Saudi Arabia has [no personal income tax on salaries](source:sa-zatca-tax-2026) — not for citizens, not for expatriates, at any income level. No wage withholding, no bracket schedule, no employee tax return. The social insurance system you will hear about, GOSI, is built around Saudi nationals; expatriates sit outside its salary contributions, and the one branch that touches foreign workers (occupational hazards) is employer-paid, never deducted from your pay.',
+          'So what do expats actually pay? At the point of purchase, not on the payslip: consumption carries VAT, and imported goods carry customs costs inside their shelf price. Your salary is untaxed; your spending is where the state takes its share.',
+        ],
+      },
+      {
+        id: 'housing-rent',
+        h2: 'Housing and rent on SAR 25,000 per month',
+        paragraphs: [
+          'Rent is where Riyadh quietly beats every other Gulf flagship. The [GASTAT-based city benchmark](source:sa-gastat-riyadh-2024) prices a typical studio at SAR 3,500 a month, a 1-bedroom at SAR 5,200, a 2-bedroom at SAR 7,500, and a 3-bedroom at SAR 11,500, with tenancies registered on the national Ejar platform. Expat compounds price above that benchmark; standard apartments in northern districts like Al Malqa and Hittin track it closely. Riyadh\'s rent burden is ranked worldwide in the [Salary-to-Rent Index](/reports/salary-to-rent-index).',
+        ],
+      },
+      {
+        id: 'budget-table',
+        h2: 'Example monthly budget on SAR 25,000 in Riyadh',
+        table: {
+          headers: ['Budget Item', 'Monthly Cost (SAR)', '% of Net Salary'],
+          rows: [
+            ['Net Take-Home Pay (0% Tax)', '25,000 SAR', '100.0%'],
+            ['Rent (Typical 1-Bedroom)', '5,200 SAR', '20.8%'],
+            ['Utilities', '550 SAR', '2.2%'],
+            ['Internet & Mobile', '460 SAR', '1.8%'],
+            ['Groceries & Supermarket Provisions', '1,100 SAR', '4.4%'],
+            ['Dining Out & Social', '850 SAR', '3.4%'],
+            ['Car (Fuel, Insurance & Upkeep)', '1,500 SAR', '6.0%'],
+            ['Healthcare & Personal', '150 SAR', '0.6%'],
+            ['Lifestyle & Everyday Spending', '850 SAR', '3.4%'],
+            ['Monthly Discretionary Savings', '14,340 SAR', '57.4%'],
+          ],
+        },
+      },
+      {
+        id: 'transport',
+        h2: 'Transport: car city, with a metro alternative',
+        paragraphs: [
+          'Riyadh was built around the car, and the benchmark budgets SAR 1,500 a month per vehicle for fuel, insurance, and upkeep. The newer option is the Riyadh Metro: the benchmark public-transport figure is just SAR 150 a month. Skip the car and the same budget saves SAR 15,690 a month instead of SAR 14,340.',
+        ],
+      },
+      {
+        id: 'family-considerations',
+        h2: 'Couple and family considerations',
+        paragraphs: [
+          'For a couple, SAR 25,000 a month is comfortable with room to spare: step up to the benchmark 2-bedroom at SAR 7,500 and the budget still saves five figures monthly. Children change the shape of it. The benchmark basket budgets SAR 2,500 per child per month for childcare, family healthcare rises from SAR 150 to SAR 450, and each child adds roughly SAR 700 to groceries. International school fees sit on top of that basket, so check whether your package carries a schooling allowance before you sign.',
+        ],
+      },
+      {
+        id: 'savings-potential',
+        h2: 'Savings potential on SAR 300K',
+        paragraphs: [
+          'Saving SAR 14,340 a month is SAR 172,080 a year — over 57% of everything you earn, kept. Go car-free on the metro and it rises to about SAR 188,280 a year. Zero withholding plus a 20.8% rent burden is the entire story, and it compounds fast on a two-to-four-year posting.',
+        ],
+      },
+      {
+        id: 'comparisons',
+        h2: 'Riyadh SAR 300K vs Dubai AED 300K',
+        paragraphs: [
+          'The two Gulf flagships start from the same headline: [300K in Dubai](/guides/dubai-300k) also pays 25,000 a month with 0% tax, and both currencies are pegged to the US dollar, so the comparison is unusually clean. A Marina 1-bedroom in Dubai runs AED 7,200 — 28.8% of net — and the full Dubai budget saves AED 9,200 a month. In Riyadh the 1-bedroom is SAR 5,200 (20.8%) and the budget saves SAR 14,340. Dubai sells lifestyle; Riyadh sells savings rate.',
+        ],
+      },
+      {
+        id: 'methodology',
+        h2: 'Methodology and sources',
+        paragraphs: [
+          'Take-home pay is produced by LivWorthy\'s verified Saudi statutory engine (rule version SA-ZATCA-2026.1), applying the [0% employment-income tax treatment](source:sa-zatca-tax-2026) confirmed by the Zakat, Tax and Customs Authority. Living costs come from the [GASTAT Riyadh benchmark basket](source:sa-gastat-riyadh-2024) for a single adult at a moderate standard.',
+        ],
+      },
+    ],
+    faq: [
+      { question: 'What is the monthly take-home on SAR 300,000 in Riyadh?', answer: 'Exactly SAR 25,000 per month. With 0% personal income tax and no expatriate payroll deductions, gross pay equals net pay at every salary level.' },
+      { question: 'Do expats pay income tax in Saudi Arabia?', answer: 'No. Employment income is untaxed for resident and foreign employees alike under the Income Tax Law administered by ZATCA. Expats are also outside GOSI salary contributions, which apply to Saudi nationals.' },
+      { question: 'How much is rent for a 1-bedroom apartment in Riyadh?', answer: 'The GASTAT-based benchmark is SAR 5,200 per month (studios around SAR 3,500, 2-bedrooms around SAR 7,500). Expat compounds price above the open-market benchmark.' },
+      { question: 'Can a family live comfortably on SAR 25,000 per month in Riyadh?', answer: 'Yes, with the usual Gulf caveat about schooling. A benchmark 2-bedroom costs SAR 7,500 and the basket budgets SAR 2,500 per child per month for childcare; school fees are the swing item, so a schooling allowance matters.' },
+      { question: 'How much can you save on SAR 300K in Riyadh?', answer: 'About SAR 14,340 per month on the full benchmark budget (SAR 172,080 per year) — roughly SAR 15,690 per month if you live car-free near the metro.' },
+    ],
+    relatedLinks: [
+      { title: 'Saudi Arabia Salary After Tax Calculator', url: '/salary-after-tax', description: 'Run any Saudi package through the verified engine.', category: 'tool' },
+      { title: 'Riyadh City Intelligence', url: '/cities/riyadh', description: 'Riyadh living costs and rent benchmarks.', category: 'guide' },
+      { title: 'Is 300K AED a Good Salary in Dubai?', url: '/guides/dubai-300k', description: 'The Dubai flagship benchmark.', category: 'guide' },
+      { title: 'Global Salary-to-Rent Index', url: '/reports/salary-to-rent-index', description: 'How Riyadh\'s 20.8% rent burden ranks.', category: 'report' },
+      { title: 'Saudi Arabia Country Profile', url: '/countries/sa', description: 'Tax and living intelligence for Saudi Arabia.', category: 'guide' },
+    ],
+    capabilityRequirements: { tax: true, col: true },
+  },
+
   'salary-after-tax-dubai': {
     slug: 'salary-after-tax/dubai',
     pageType: 'salary-after-tax',

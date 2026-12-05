@@ -31,6 +31,11 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://www.livworthy.com/cities/abudhabi</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://www.livworthy.com/cities/toronto</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
