@@ -310,7 +310,7 @@ export function runUnavailableTaxRegressionTests() {
     };
   };
 
-  const apiResUnsupported = simulateTaxEstimateApi('JP', 7500000, 2026);
+  const apiResUnsupported = simulateTaxEstimateApi('NO', 750000, 2026);
   assert(
     apiResUnsupported.data.status === 'TAX_CALCULATION_UNAVAILABLE',
     `API response for unsupported country must have data.status 'TAX_CALCULATION_UNAVAILABLE'`

@@ -34,6 +34,14 @@ export interface TaxProfile {
   /** Finland only: which national church's parish rate applies when `churchTax` is on. */
   churchAffiliation?: 'lutheran' | 'orthodox';
   /**
+   * Japan only: long-term care insurance (介護保険) applies. In Japan the
+   * Category-2 insured (ages 40–64) pay the Kyokai Kenpo long-term care
+   * premium (1.62% for FY2026, split evenly with the employer) on top of
+   * health insurance; employees under 40 do not. Defaults to false
+   * (under-40 standard case).
+   */
+  longTermCareInsurance?: boolean;
+  /**
    * Spain only: number of salary payments per year (pagas). Spanish
    * employment contracts pay either 12 monthly payments or 14 (12 monthly
    * plus extra payments in June/July and December). The annual tax result

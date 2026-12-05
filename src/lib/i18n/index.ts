@@ -249,4 +249,5 @@ export const TRANSLATIONS: Record<string, LegacyTranslations> = {
   ja: createLegacyBridge(DICTIONARIES.ja),
   nl: createLegacyBridge(DICTIONARIES.nl),
   fi: createLegacyBridge(DICTIONARIES.fi),
+  ko: createLegacyBridge(DICTIONARIES.ko),
 };

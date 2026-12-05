@@ -57,4 +57,7 @@
   <sitemap>
     <loc>https://www.livworthy.com/sitemap-fi.xml</loc>
   </sitemap>
+  <sitemap>
+    <loc>https://www.livworthy.com/sitemap-ko.xml</loc>
+  </sitemap>
 </sitemapindex>

@@ -811,12 +811,19 @@ const LOCALE_SEO_METADATA: Record<Tier1Locale, {
     directLead: "Suora vastaus",
     directPassage: "Palkan todellinen arvo on se, mitä jää jäljelle verojen ja vuokran jälkeen. Helsingissä 48 000 euron vuosipalkasta jää yksin asuvalle käteen noin 3 002 euroa kuukaudessa, kun kaksion vuokra on noin 1 020 euroa kuukaudessa.",
   },
+  ko: {
+    title: "연봉 실수령액 계산기와 전 세계 생활비 | LivWorthy",
+    description: "전 세계 65개 도시에서 세금, 월세, 고정 지출을 빼고 연봉이 실제로 얼마의 가치가 되는지 계산해 보세요. 한국의 소득세, 지방소득세, 2026년 4대보험 요율까지 반영합니다.",
+    h1: "내 연봉의 진짜 가치는 얼마일까요?",
+    directLead: "바로 답하면",
+    directPassage: "연봉의 진짜 가치는 세금과 월세를 빼고 남는 돈입니다. 서울에서 연봉 6,000만원인 1인 가구는 월세 120만원을 내고도 매달 약 414만원의 실수령액 중 약 159만원을 남길 수 있습니다.",
+  },
 };
 
 export function createLocalizedPages(baseUrl: string, homeStructuredData: any): SeoPage[] {
   const pages: SeoPage[] = [];
 
-  const locales: Tier1Locale[] = ['en', 'es', 'fr', 'ar', 'de', 'pt', 'hi', 'ur', 'zh', 'ja', 'nl', 'fi'];
+  const locales: Tier1Locale[] = ['en', 'es', 'fr', 'ar', 'de', 'pt', 'hi', 'ur', 'zh', 'ja', 'nl', 'fi', 'ko'];
 
   for (const loc of locales) {
     const t = TRANSLATIONS[loc];

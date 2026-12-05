@@ -21,7 +21,7 @@ console.log('======================================================\n');
 
 // 1. Tier-1 Locales Configuration
 console.log('--- 1. Tier-1 Locales Registry & Configuration ---');
-assert.strictEqual(TIER_1_LOCALES.length, 12, 'Must have exactly 12 Tier-1 production locales');
+assert.strictEqual(TIER_1_LOCALES.length, 13, 'Must have exactly 13 Tier-1 production locales');
 
 const expectedTier1: Tier1Locale[] = [
   'en',
@@ -36,6 +36,7 @@ const expectedTier1: Tier1Locale[] = [
   'ja',
   'nl',
   'fi',
+  'ko',
 ];
 
 for (const loc of expectedTier1) {

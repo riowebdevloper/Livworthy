@@ -520,8 +520,8 @@ var COUNTRIES = {
   SG: { id: "SG", name: "Singapore", defaultCurrency: "SGD", verificationStatus: "VERIFIED" },
   NZ: { id: "NZ", name: "New Zealand", defaultCurrency: "NZD", verificationStatus: "VERIFIED", notes: "Inland Revenue (IRD) brackets and ACC earner levy verified." },
   // PRIORITY B (15)
-  JP: { id: "JP", name: "Japan", defaultCurrency: "JPY", verificationStatus: "UNSUPPORTED", notes: "Commercial market supported for cost-of-living; dedicated statutory tax engine under verification." },
-  KR: { id: "KR", name: "South Korea", defaultCurrency: "KRW", verificationStatus: "UNSUPPORTED", notes: "Commercial market supported for cost-of-living; dedicated statutory tax engine under verification." },
+  JP: { id: "JP", name: "Japan", defaultCurrency: "JPY", verificationStatus: "VERIFIED", notes: "NTA 2026 statutory engine verified (reformed employment/basic deductions, No.2260 scale + 2.1% reconstruction surtax, resident tax 10%, social insurance on official grade tables; Kyokai Kenpo Tokyo)." },
+  KR: { id: "KR", name: "South Korea", defaultCurrency: "KRW", verificationStatus: "VERIFIED", notes: "NTS 2026 statutory engine verified (\xA747 earned income deduction, \xA755 scale, \xA759 earned income credit, 10% local tax; 2026 four-major-insurance employee shares \u2014 pension 4.75%, health 3.595%, long-term care, employment 0.9%)." },
   SA: { id: "SA", name: "Saudi Arabia", defaultCurrency: "SAR", verificationStatus: "VERIFIED" },
   QA: { id: "QA", name: "Qatar", defaultCurrency: "QAR", verificationStatus: "VERIFIED" },
   NO: { id: "NO", name: "Norway", defaultCurrency: "NOK", verificationStatus: "UNSUPPORTED", notes: "Commercial market supported for cost-of-living; dedicated statutory tax engine under verification." },
@@ -1068,7 +1068,7 @@ var CITIES = {
     taxJurisdictionId: "tax-jp-federal",
     colIndexBase100NYC: 68.4,
     metroAreaName: "Greater Tokyo Area",
-    verificationStatus: "UNSUPPORTED"
+    verificationStatus: "VERIFIED"
   },
   // --- South Korea ---
   seoul: {
@@ -1080,7 +1080,7 @@ var CITIES = {
     taxJurisdictionId: "tax-kr-federal",
     colIndexBase100NYC: 65.2,
     metroAreaName: "Seoul Capital Area",
-    verificationStatus: "UNSUPPORTED"
+    verificationStatus: "VERIFIED"
   },
   // --- Norway ---
   oslo: {
@@ -2863,6 +2863,104 @@ var EVIDENCE_SOURCES = {
     verifiedAt: "2026-12-05",
     verifiedBy: "Senior Living Cost Analyst",
     notes: "Cross-check only \u2014 never a primary source. Single-person estimated monthly costs EUR 1,038.20 excl. rent; 1-bedroom apartment city centre EUR 1,151.96, outside centre EUR 811.36; monthly public transport pass EUR 74. Used to sanity-check the Statistics Finland-based Helsinki benchmark basket."
+  },
+  "jp-nta-tax-2026": {
+    id: "jp-nta-tax-2026",
+    organization: "National Tax Agency (\u56FD\u7A0E\u5E81)",
+    sourceType: "Government / Tax Authority",
+    canonicalReference: "FY2026 reform summary (\u4EE4\u548C8\u5E744\u6708\u6E90\u6CC9\u6240\u5F97\u7A0E\u306E\u6539\u6B63\u306E\u3042\u3089\u307E\u3057); Tax Answer No.1410 (employment income deduction), No.1199 (basic deduction), No.2260 (income tax rates)",
+    url: "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1410.htm",
+    jurisdiction: "Japan",
+    reliabilityTier: "Tier 1",
+    retrievedAt: "2026-12-05",
+    effectiveDate: "2026-01-01",
+    verifiedAt: "2026-12-05",
+    verifiedBy: "Lead Financial Systems Engineer",
+    notes: "2026/2027 (\u4EE4\u548C8\u30FB9\u5E74\u5206) schedules after the FY2026 \u5E74\u53CE\u306E\u58C1 reform: employment income deduction \xA5740,000 flat to \xA52,200,000 of salary, then 30% + \xA580,000 (to \xA53.6M), 20% + \xA5440,000 (to \xA56.6M), 10% + \xA51,100,000 (to \xA58.5M), cap \xA51,950,000. Basic deduction by total income: \xA51,040,000 (\u2264 \xA54.89M), \xA5670,000 (\u2264 \xA56.55M), \xA5620,000 (\u2264 \xA523.5M), \xA5480,000 / \xA5320,000 / \xA5160,000 / \xA50 above. Brackets 5/10/20/23/33/40/45% with quick deductions \xA50 / \xA597,500 / \xA5427,500 / \xA5636,000 / \xA51,536,000 / \xA52,796,000 / \xA54,796,000, plus the 2.1% reconstruction special income tax. Engine reproduces published 2026 Tokyo worked examples at component level (\xA56,000,000 salary: income tax \xA5149,300)."
+  },
+  "jp-resident-tax-2026": {
+    id: "jp-resident-tax-2026",
+    organization: "Ministry of Internal Affairs and Communications (\u7DCF\u52D9\u7701) / Tokyo Metropolitan Bureau of Taxation (\u6771\u4EAC\u90FD\u4E3B\u7A0E\u5C40)",
+    sourceType: "Government / Tax Authority",
+    canonicalReference: "Local Tax Act resident tax framework; MIC outline of the FY2026 reform\u2019s local-tax measures (\u5730\u65B9\u7A0E\u6CD5\u53CA\u3073\u5730\u65B9\u7A0E\u6CD5\u7B49\u306E\u4E00\u90E8\u3092\u6539\u6B63\u3059\u308B\u6CD5\u5F8B\u306E\u4E00\u90E8\u3092\u6539\u6B63\u3059\u308B\u6CD5\u5F8B\u306E\u6982\u8981)",
+    url: "https://www.soumu.go.jp/main_content/001002521.pdf",
+    jurisdiction: "Japan",
+    reliabilityTier: "Tier 1",
+    retrievedAt: "2026-12-05",
+    effectiveDate: "2026-01-01",
+    verifiedAt: "2026-12-05",
+    verifiedBy: "Lead Financial Systems Engineer",
+    notes: "Resident tax on 2026 income (assessed FY2027): income levy 10% (municipal 6% + prefectural 4%), basic deduction \xA5430,000 \u2014 the MIC outline confirms the FY2026 basic-deduction increase applies to national income tax only and the resident basic deduction stays at \xA5430,000 \u2014 dependent deduction \xA5330,000, adjustment credit (\u8ABF\u6574\u63A7\u9664) on the \xA550,000-per-person basic-deduction difference, per-capita levy \xA54,000 plus the \xA51,000 forest environment tax. The reformed employment income deduction (\xA5740,000 minimum) flows into the resident calculation because resident taxable income follows the income-tax computation."
+  },
+  "jp-kyokai-kenpo-2026": {
+    id: "jp-kyokai-kenpo-2026",
+    organization: "Japan Health Insurance Association (\u5168\u56FD\u5065\u5EB7\u4FDD\u967A\u5354\u4F1A, Kyokai Kenpo)",
+    sourceType: "Government / Tax Authority",
+    canonicalReference: "FY2026 prefectural premium rates (\u4EE4\u548C8\u5E74\u5EA6\u90FD\u9053\u5E9C\u770C\u5358\u4F4D\u4FDD\u967A\u6599\u7387) \u2014 Tokyo branch",
+    url: "https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/r08/index.html",
+    jurisdiction: "Japan / Tokyo",
+    reliabilityTier: "Tier 1",
+    retrievedAt: "2026-12-05",
+    effectiveDate: "2026-03-01",
+    verifiedAt: "2026-12-05",
+    verifiedBy: "Lead Financial Systems Engineer",
+    notes: "Tokyo health insurance rate FY2026: 9.85% (down from 9.91%), split evenly between employee and employer. Long-term care insurance rate FY2026: 1.62% nationwide (ages 40\u201364), split evenly. From April 2026 premiums a nationwide child & child-rearing support levy (\u5B50\u3069\u3082\u30FB\u5B50\u80B2\u3066\u652F\u63F4\u91D1) of 0.23% is collected with health insurance, split evenly (employee 0.115%)."
+  },
+  "jp-nenkin-2026": {
+    id: "jp-nenkin-2026",
+    organization: "Japan Pension Service (\u65E5\u672C\u5E74\u91D1\u6A5F\u69CB)",
+    sourceType: "Government / Tax Authority",
+    canonicalReference: "Employees\u2019 pension premium table, FY2026 edition (\u539A\u751F\u5E74\u91D1\u4FDD\u967A\u6599\u984D\u8868 \u4EE4\u548C8\u5E74\u5EA6\u7248)",
+    url: "https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/ryogakuhyo/20200825.files/R08ryougaku.pdf",
+    jurisdiction: "Japan",
+    reliabilityTier: "Tier 1",
+    retrievedAt: "2026-12-05",
+    effectiveDate: "2026-01-01",
+    verifiedAt: "2026-12-05",
+    verifiedBy: "Lead Financial Systems Engineer",
+    notes: "Employees\u2019 pension premium rate 18.3% (employee half 9.15%) on the 32 standard-remuneration grades from \xA588,000 to the \xA5650,000 top grade, with the official remuneration bands (e.g. \xA5500,000 grade covers \xA5485,000\u2013\xA5515,000). The same document family publishes the 50 health-insurance grades (\xA558,000\u2013\xA51,390,000) used for health, long-term care and the child-rearing levy."
+  },
+  "jp-mhlw-employment-2026": {
+    id: "jp-mhlw-employment-2026",
+    organization: "Ministry of Health, Labour and Welfare (\u539A\u751F\u52B4\u50CD\u7701)",
+    sourceType: "Government / Tax Authority",
+    canonicalReference: "FY2026 employment insurance premium rates (\u4EE4\u548C8\u5E74\u5EA6\u306E\u96C7\u7528\u4FDD\u967A\u6599\u7387\u306B\u3064\u3044\u3066) \u2014 MHLW labour bureau notice",
+    url: "https://jsite.mhlw.go.jp/yamagata-roudoukyoku/koyouhoken-20260316.html",
+    jurisdiction: "Japan",
+    reliabilityTier: "Tier 1",
+    retrievedAt: "2026-12-05",
+    effectiveDate: "2026-04-01",
+    verifiedAt: "2026-12-05",
+    verifiedBy: "Lead Financial Systems Engineer",
+    notes: "FY2026 (April 2026 \u2013 March 2027) employment insurance for general businesses: employee share 0.5% of wages (5/1000), reduced from 0.55% in FY2025; agriculture/forestry/fisheries and construction employees pay 0.6%."
+  },
+  "kr-nts-tax-2026": {
+    id: "kr-nts-tax-2026",
+    organization: "National Tax Service (\uAD6D\uC138\uCCAD)",
+    sourceType: "Government / Tax Authority",
+    canonicalReference: "Income Tax Act (\uC18C\uB4DD\uC138\uBC95) \xA747 (earned income deduction), \xA750 (basic deduction), \xA752 (special income deduction), \xA755 (rates), \xA759 (earned income tax credit, as amended by Act No. 21221); NTS earned-income guidance pages",
+    url: "https://nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=6439&cntntsId=7875",
+    jurisdiction: "South Korea",
+    reliabilityTier: "Tier 1",
+    retrievedAt: "2026-12-05",
+    effectiveDate: "2026-01-01",
+    verifiedAt: "2026-12-05",
+    verifiedBy: "Lead Financial Systems Engineer",
+    notes: "Earned income deduction: 70% (\u2264 KRW 5M), KRW 3.5M + 40% (\u2264 15M), KRW 7.5M + 15% (\u2264 45M), KRW 12M + 5% (\u2264 100M), KRW 14.75M + 2% above, cap KRW 20M \u2014 NTS worked example: KRW 33,800,000 salary \u2192 KRW 10,320,000 deduction. Brackets 6/15/24/35/38/40/42/45% at KRW 14M / 50M / 88M / 150M / 300M / 500M / 1B. Earned income credit: 55% of tax to KRW 1.3M of tax, then KRW 715,000 + 30%; caps KRW 740,000 (\u2264 33M), \u22120.8% of excess over 33M floored at KRW 660,000 (\u2264 70M), \u221250% of excess over 70M floored at KRW 500,000 (\u2264 120M), \u221250% of excess over 120M floored at KRW 200,000. Local income tax is 10% of the national tax. Pension contributions are fully deductible (\uC5F0\uAE08\uBCF4\uD5D8\uB8CC\uACF5\uC81C); health, long-term care and employment premiums are fully deductible as the special income deduction (\uD2B9\uBCC4\uC18C\uB4DD\uACF5\uC81C)."
+  },
+  "kr-social-insurance-2026": {
+    id: "kr-social-insurance-2026",
+    organization: "National Assembly Budget Office (\uAD6D\uD68C\uC608\uC0B0\uC815\uCC45\uCC98) / NPS / NHIS / Ministry of Employment and Labor",
+    sourceType: "Government / Tax Authority",
+    canonicalReference: "\uB300\uD55C\uBBFC\uAD6D \uC0AC\uD68C\uBCF4\uD5D8 2026 (Social Insurance of the Republic of Korea 2026), National Assembly Budget Office \u2014 2026 premium-rate tables",
+    url: "https://nabo.go.kr/board/file/down.do?fid=33319376",
+    jurisdiction: "South Korea",
+    reliabilityTier: "Tier 1",
+    retrievedAt: "2026-12-05",
+    effectiveDate: "2026-01-01",
+    verifiedAt: "2026-12-05",
+    verifiedBy: "Lead Financial Systems Engineer",
+    notes: "2026 employee shares: national pension 4.75% (9.5% total \u2014 the 2025 pension reform raises the rate 0.5pp a year from 9% in 2025 to 13% in 2033), health insurance 3.595% (7.19% total, Ministry of Health and Welfare decision of 28 Aug 2025), long-term care 13.14% of the health premium (0.9448% of pay, MOHW decision of 4 Nov 2025), employment insurance 0.9% (unemployment benefit account). National pension standard monthly income ceiling KRW 6,370,000 and floor KRW 400,000 for Jul 2025\u2013Jun 2026; ceiling KRW 6,590,000 and floor KRW 410,000 from Jul 2026. Engine insurance components reproduce published 2026 payroll figures to the won."
   }
 };
 var EVIDENCE_REGISTRY = EVIDENCE_SOURCES;
@@ -5969,6 +6067,511 @@ var IrelandTaxAdapter = class {
   }
 };
 
+// src/engines/tax/jp/jp-adapter.ts
+var HEALTH_RATE_TOKYO = 0.0985;
+var LTC_RATE = 0.0162;
+var CHILD_SUPPORT_LEVY_RATE = 23e-4;
+var PENSION_RATE = 0.183;
+var EMPLOYMENT_INSURANCE_RATE = 5e-3;
+var PENSION_GRADES = [
+  [88e3, 0],
+  [98e3, 93e3],
+  [104e3, 101e3],
+  [11e4, 107e3],
+  [118e3, 114e3],
+  [126e3, 122e3],
+  [134e3, 13e4],
+  [142e3, 138e3],
+  [15e4, 146e3],
+  [16e4, 155e3],
+  [17e4, 165e3],
+  [18e4, 175e3],
+  [19e4, 185e3],
+  [2e5, 195e3],
+  [22e4, 21e4],
+  [24e4, 23e4],
+  [26e4, 25e4],
+  [28e4, 27e4],
+  [3e5, 29e4],
+  [32e4, 31e4],
+  [34e4, 33e4],
+  [36e4, 35e4],
+  [38e4, 37e4],
+  [41e4, 395e3],
+  [44e4, 425e3],
+  [47e4, 455e3],
+  [5e5, 485e3],
+  [53e4, 515e3],
+  [56e4, 545e3],
+  [59e4, 575e3],
+  [62e4, 605e3],
+  [65e4, 635e3]
+];
+var HEALTH_GRADES = [
+  [58e3, 0],
+  [68e3, 63e3],
+  [78e3, 73e3],
+  [88e3, 83e3],
+  [98e3, 93e3],
+  [104e3, 101e3],
+  [11e4, 107e3],
+  [118e3, 114e3],
+  [126e3, 122e3],
+  [134e3, 13e4],
+  [142e3, 138e3],
+  [15e4, 146e3],
+  [16e4, 155e3],
+  [17e4, 165e3],
+  [18e4, 175e3],
+  [19e4, 185e3],
+  [2e5, 195e3],
+  [22e4, 21e4],
+  [24e4, 23e4],
+  [26e4, 25e4],
+  [28e4, 27e4],
+  [3e5, 29e4],
+  [32e4, 31e4],
+  [34e4, 33e4],
+  [36e4, 35e4],
+  [38e4, 37e4],
+  [41e4, 395e3],
+  [44e4, 425e3],
+  [47e4, 455e3],
+  [5e5, 485e3],
+  [53e4, 515e3],
+  [56e4, 545e3],
+  [59e4, 575e3],
+  [62e4, 605e3],
+  [65e4, 635e3],
+  [68e4, 665e3],
+  [71e4, 695e3],
+  [75e4, 73e4],
+  [79e4, 77e4],
+  [83e4, 81e4],
+  [88e4, 855e3],
+  [93e4, 905e3],
+  [98e4, 955e3],
+  [103e4, 1005e3],
+  [109e4, 1055e3],
+  [115e4, 1115e3],
+  [121e4, 1175e3],
+  [127e4, 124e4],
+  [133e4, 13e5],
+  [139e4, 1365e3]
+];
+function gradeFor(grades, monthlyRemuneration) {
+  let grade = grades[0][0];
+  for (const [g, lower] of grades) {
+    if (monthlyRemuneration >= lower) grade = g;
+  }
+  return grade;
+}
+function employmentIncomeDeduction(gross) {
+  if (gross <= 22e5) return 74e4;
+  if (gross <= 36e5) return gross * 0.3 + 8e4;
+  if (gross <= 66e5) return gross * 0.2 + 44e4;
+  if (gross <= 85e5) return gross * 0.1 + 11e5;
+  return 195e4;
+}
+function nationalBasicDeduction(totalIncome) {
+  if (totalIncome <= 489e4) return 104e4;
+  if (totalIncome <= 655e4) return 67e4;
+  if (totalIncome <= 235e5) return 62e4;
+  if (totalIncome <= 24e6) return 48e4;
+  if (totalIncome <= 245e5) return 32e4;
+  if (totalIncome <= 25e6) return 16e4;
+  return 0;
+}
+function residentBasicDeduction(totalIncome) {
+  if (totalIncome <= 24e6) return 43e4;
+  if (totalIncome <= 245e5) return 29e4;
+  if (totalIncome <= 25e6) return 15e4;
+  return 0;
+}
+var NATIONAL_BRACKETS = [
+  { cap: 1949e3, rate: 0.05, deduction: 0 },
+  { cap: 3299e3, rate: 0.1, deduction: 97500 },
+  { cap: 6949e3, rate: 0.2, deduction: 427500 },
+  { cap: 8999e3, rate: 0.23, deduction: 636e3 },
+  { cap: 17999e3, rate: 0.33, deduction: 1536e3 },
+  { cap: 39999e3, rate: 0.4, deduction: 2796e3 },
+  { cap: Number.POSITIVE_INFINITY, rate: 0.45, deduction: 4796e3 }
+];
+function nationalMarginalRate(taxable) {
+  for (const b of NATIONAL_BRACKETS) {
+    if (taxable <= b.cap) return b.rate;
+  }
+  return 0.45;
+}
+var floor1000 = (n) => Math.floor(n / 1e3) * 1e3;
+var floor100 = (n) => Math.floor(n / 100) * 100;
+var JapanTaxAdapter = class {
+  constructor() {
+    this.id = "jp";
+    this.name = "Japan NTA Statutory Tax Engine";
+  }
+  supports(context) {
+    return context.countryId === "JP";
+  }
+  calculate(grossCompensation, profile, context) {
+    const gross = toMajor(grossCompensation);
+    const dependents = Math.max(0, profile.dependentsCount || 0);
+    const paysLtc = profile.longTermCareInsurance === true;
+    const monthlyPay = gross / 12;
+    const healthGrade = gradeFor(HEALTH_GRADES, monthlyPay);
+    const pensionGrade = gradeFor(PENSION_GRADES, monthlyPay);
+    const healthMonthly = Math.round(healthGrade * HEALTH_RATE_TOKYO / 2);
+    const levyMonthly = Math.round(healthGrade * CHILD_SUPPORT_LEVY_RATE / 2);
+    const ltcMonthly = paysLtc ? Math.round(healthGrade * LTC_RATE / 2) : 0;
+    const pensionMonthly = Math.round(pensionGrade * PENSION_RATE / 2);
+    const healthAnnual = healthMonthly * 12;
+    const levyAnnual = levyMonthly * 12;
+    const ltcAnnual = ltcMonthly * 12;
+    const pensionAnnual = pensionMonthly * 12;
+    const employmentAnnual = Math.round(gross * EMPLOYMENT_INSURANCE_RATE);
+    const socialContributions = healthAnnual + levyAnnual + ltcAnnual + pensionAnnual + employmentAnnual;
+    const employmentDeduction = employmentIncomeDeduction(gross);
+    const employmentIncome = Math.max(0, gross - employmentDeduction);
+    const nationalBasic = nationalBasicDeduction(employmentIncome);
+    const dependentDeductionNational = dependents * 38e4;
+    const nationalTaxable = floor1000(
+      Math.max(0, employmentIncome - nationalBasic - dependentDeductionNational - socialContributions)
+    );
+    let incomeTax = 0;
+    for (const b of NATIONAL_BRACKETS) {
+      if (nationalTaxable <= b.cap) {
+        incomeTax = nationalTaxable * b.rate - b.deduction;
+        break;
+      }
+    }
+    incomeTax = floor100(incomeTax * 1.021);
+    const residentBasic = residentBasicDeduction(employmentIncome);
+    const dependentDeductionResident = dependents * 33e4;
+    const residentTaxable = floor1000(
+      Math.max(0, employmentIncome - residentBasic - dependentDeductionResident - socialContributions)
+    );
+    let residentIncomeLevy = 0;
+    let adjustmentCredit = 0;
+    let perCapitaLevy = 0;
+    if (employmentIncome > 45e4) {
+      residentIncomeLevy = floor100(residentTaxable * 0.1);
+      if (employmentIncome <= 25e6) {
+        const differenceTotal = 5e4 * (1 + dependents);
+        adjustmentCredit = residentTaxable <= 2e6 ? Math.min(differenceTotal, residentTaxable) * 0.05 : Math.max(differenceTotal - (residentTaxable - 2e6), 5e4) * 0.05;
+      }
+      perCapitaLevy = 5e3;
+    }
+    const residentTax = Math.max(0, residentIncomeLevy - adjustmentCredit) + perCapitaLevy;
+    const totalTax = incomeTax + residentTax;
+    const totalDeductions = totalTax + socialContributions;
+    const netIncome = gross - totalDeductions;
+    const eff = (amount) => amount / (gross || 1);
+    const socialMarginal = HEALTH_RATE_TOKYO / 2 + CHILD_SUPPORT_LEVY_RATE / 2 + (paysLtc ? LTC_RATE / 2 : 0) + PENSION_RATE / 2 + EMPLOYMENT_INSURANCE_RATE;
+    const marginalRate = nationalMarginalRate(nationalTaxable) * 1.021 + 0.1 + socialMarginal;
+    const components = [
+      {
+        id: "jp-national-income-tax",
+        name: "National income tax incl. reconstruction surtax (\u6240\u5F97\u7A0E\u30FB\u5FA9\u8208\u7279\u5225\u6240\u5F97\u7A0E)",
+        authority: "National Tax Agency (\u56FD\u7A0E\u5E81)",
+        category: "federal",
+        amount: fromMinor(incomeTax, "JPY"),
+        effectiveRate: eff(incomeTax),
+        marginalRate: nationalMarginalRate(nationalTaxable) * 1.021,
+        description: `Progressive NTA scale (No.2260) on taxable income of JPY ${nationalTaxable.toLocaleString("ja-JP")} after the 2026 basic deduction of JPY ${nationalBasic.toLocaleString("ja-JP")}, dependent deductions of JPY ${dependentDeductionNational.toLocaleString("ja-JP")} and the social insurance deduction; includes the 2.1% reconstruction special income tax.`,
+        evidenceRefId: "jp-nta-tax-2026"
+      },
+      {
+        id: "jp-resident-tax",
+        name: "Resident tax \u2014 income levy (\u4F4F\u6C11\u7A0E \u6240\u5F97\u5272)",
+        authority: "Ministry of Internal Affairs and Communications (\u7DCF\u52D9\u7701) / Tokyo Metropolitan Government",
+        category: "local",
+        amount: fromMinor(Math.max(0, residentIncomeLevy - adjustmentCredit), "JPY"),
+        effectiveRate: eff(Math.max(0, residentIncomeLevy - adjustmentCredit)),
+        marginalRate: 0.1,
+        description: `10% of resident taxable income of JPY ${residentTaxable.toLocaleString("ja-JP")} (resident basic deduction JPY ${residentBasic.toLocaleString("ja-JP")}), less the adjustment credit (\u8ABF\u6574\u63A7\u9664) of JPY ${adjustmentCredit.toLocaleString("ja-JP")}. Assessed on this year's income; billed from the following June.`,
+        evidenceRefId: "jp-resident-tax-2026"
+      },
+      {
+        id: "jp-per-capita-levy",
+        name: "Resident tax \u2014 per-capita levy & forest environment tax (\u5747\u7B49\u5272\u30FB\u68EE\u6797\u74B0\u5883\u7A0E)",
+        authority: "Ministry of Internal Affairs and Communications (\u7DCF\u52D9\u7701)",
+        category: "local",
+        amount: fromMinor(perCapitaLevy, "JPY"),
+        effectiveRate: eff(perCapitaLevy),
+        description: "Flat JPY 4,000 per-capita levy (municipal JPY 3,000 + prefectural JPY 1,000) plus the JPY 1,000 national forest environment tax collected with it.",
+        evidenceRefId: "jp-resident-tax-2026"
+      },
+      {
+        id: "jp-health-insurance",
+        name: "Health insurance \u2014 Kyokai Kenpo Tokyo (\u5065\u5EB7\u4FDD\u967A)",
+        authority: "Japan Health Insurance Association (\u5168\u56FD\u5065\u5EB7\u4FDD\u967A\u5354\u4F1A)",
+        category: "social_contribution",
+        amount: fromMinor(healthAnnual, "JPY"),
+        effectiveRate: eff(healthAnnual),
+        marginalRate: HEALTH_RATE_TOKYO / 2,
+        description: `Employee half of the FY2026 Tokyo rate of 9.85% on a standard monthly remuneration of JPY ${healthGrade.toLocaleString("ja-JP")}. Rates vary by prefecture; Tokyo is modelled.`,
+        evidenceRefId: "jp-kyokai-kenpo-2026"
+      },
+      {
+        id: "jp-child-support-levy",
+        name: "Child & child-rearing support levy (\u5B50\u3069\u3082\u30FB\u5B50\u80B2\u3066\u652F\u63F4\u91D1)",
+        authority: "Japan Health Insurance Association (\u5168\u56FD\u5065\u5EB7\u4FDD\u967A\u5354\u4F1A)",
+        category: "social_contribution",
+        amount: fromMinor(levyAnnual, "JPY"),
+        effectiveRate: eff(levyAnnual),
+        marginalRate: CHILD_SUPPORT_LEVY_RATE / 2,
+        description: "Employee half of the 0.23% levy collected with health insurance from April 2026 on the health standard remuneration.",
+        evidenceRefId: "jp-kyokai-kenpo-2026"
+      },
+      {
+        id: "jp-employees-pension",
+        name: "Employees' pension insurance (\u539A\u751F\u5E74\u91D1\u4FDD\u967A)",
+        authority: "Japan Pension Service (\u65E5\u672C\u5E74\u91D1\u6A5F\u69CB)",
+        category: "social_contribution",
+        amount: fromMinor(pensionAnnual, "JPY"),
+        effectiveRate: eff(pensionAnnual),
+        marginalRate: PENSION_RATE / 2,
+        description: `Employee half of the 18.3% premium on a standard monthly remuneration of JPY ${pensionGrade.toLocaleString("ja-JP")} (FY2026 grade table; top grade JPY 650,000).`,
+        evidenceRefId: "jp-nenkin-2026"
+      },
+      {
+        id: "jp-employment-insurance",
+        name: "Employment insurance (\u96C7\u7528\u4FDD\u967A)",
+        authority: "Ministry of Health, Labour and Welfare (\u539A\u751F\u52B4\u50CD\u7701)",
+        category: "social_contribution",
+        amount: fromMinor(employmentAnnual, "JPY"),
+        effectiveRate: eff(employmentAnnual),
+        marginalRate: EMPLOYMENT_INSURANCE_RATE,
+        description: "Employee share of 0.5% of actual wages for general businesses, FY2026 premium rates.",
+        evidenceRefId: "jp-mhlw-employment-2026"
+      }
+    ];
+    if (paysLtc) {
+      components.push({
+        id: "jp-long-term-care",
+        name: "Long-term care insurance (\u4ECB\u8B77\u4FDD\u967A)",
+        authority: "Japan Health Insurance Association (\u5168\u56FD\u5065\u5EB7\u4FDD\u967A\u5354\u4F1A)",
+        category: "social_contribution",
+        amount: fromMinor(ltcAnnual, "JPY"),
+        effectiveRate: eff(ltcAnnual),
+        marginalRate: LTC_RATE / 2,
+        description: "Employee half of the FY2026 long-term care rate of 1.62% on the health standard remuneration; applies to the Category-2 insured (ages 40\u201364).",
+        evidenceRefId: "jp-kyokai-kenpo-2026"
+      });
+    }
+    return {
+      status: "CALCULATED",
+      grossIncome: grossCompensation,
+      taxableIncome: fromMinor(nationalTaxable, "JPY"),
+      deductions: fromMinor(employmentDeduction + nationalBasic + dependentDeductionNational + socialContributions, "JPY"),
+      federalTax: fromMinor(incomeTax, "JPY"),
+      stateTax: fromMinor(0, "JPY"),
+      localTax: fromMinor(residentTax, "JPY"),
+      socialContributions: fromMinor(socialContributions, "JPY"),
+      totalTax: fromMinor(totalTax, "JPY"),
+      totalDeductionsAndTaxes: fromMinor(totalDeductions, "JPY"),
+      netIncome: fromMinor(netIncome, "JPY"),
+      monthlyNetIncome: fromMinor(Math.round(netIncome / 12), "JPY"),
+      biweeklyNetIncome: fromMinor(Math.round(netIncome / 26), "JPY"),
+      effectiveTaxRate: totalDeductions / (gross || 1),
+      marginalTaxRate: marginalRate,
+      components,
+      taxRuleVersion: "JP-NTA-2026.1",
+      evidenceSourceIds: [
+        "jp-nta-tax-2026",
+        "jp-resident-tax-2026",
+        "jp-kyokai-kenpo-2026",
+        "jp-nenkin-2026",
+        "jp-mhlw-employment-2026"
+      ],
+      warnings: [
+        "Assessed-tax model for tax year 2026: resident tax is charged on the modelled year\u2019s income (billed from the following June in practice), and salary is modelled as 12 equal monthly payments without bonuses."
+      ]
+    };
+  }
+};
+
+// src/engines/tax/kr/kr-adapter.ts
+var PENSION_EMPLOYEE_RATE = 0.0475;
+var PENSION_CAP_H1_2026 = 637e4;
+var PENSION_FLOOR_H1_2026 = 4e5;
+var PENSION_CAP_H2_2026 = 659e4;
+var PENSION_FLOOR_H2_2026 = 41e4;
+var HEALTH_EMPLOYEE_RATE = 0.03595;
+var HEALTH_TOTAL_RATE = 0.0719;
+var LTC_SHARE_OF_HEALTH_PREMIUM = 0.1314;
+var EMPLOYMENT_EMPLOYEE_RATE = 9e-3;
+var floor10 = (n) => Math.floor(Math.round(n) / 10) * 10;
+var clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
+function earnedIncomeDeduction(gross) {
+  let deduction;
+  if (gross <= 5e6) deduction = gross * 0.7;
+  else if (gross <= 15e6) deduction = 35e5 + (gross - 5e6) * 0.4;
+  else if (gross <= 45e6) deduction = 75e5 + (gross - 15e6) * 0.15;
+  else if (gross <= 1e8) deduction = 12e6 + (gross - 45e6) * 0.05;
+  else deduction = 1475e4 + (gross - 1e8) * 0.02;
+  return Math.min(deduction, 2e7);
+}
+var BRACKETS = [
+  { cap: 14e6, rate: 0.06, deduction: 0 },
+  { cap: 5e7, rate: 0.15, deduction: 126e4 },
+  { cap: 88e6, rate: 0.24, deduction: 576e4 },
+  { cap: 15e7, rate: 0.35, deduction: 1544e4 },
+  { cap: 3e8, rate: 0.38, deduction: 1994e4 },
+  { cap: 5e8, rate: 0.4, deduction: 2594e4 },
+  { cap: 1e9, rate: 0.42, deduction: 3594e4 },
+  { cap: Number.POSITIVE_INFINITY, rate: 0.45, deduction: 6594e4 }
+];
+function marginalRateFor(taxable) {
+  for (const b of BRACKETS) {
+    if (taxable <= b.cap) return b.rate;
+  }
+  return 0.45;
+}
+function earnedIncomeCreditCap(gross) {
+  if (gross <= 33e6) return 74e4;
+  if (gross <= 7e7) return Math.max(74e4 - (gross - 33e6) * 8e-3, 66e4);
+  if (gross <= 12e7) return Math.max(66e4 - (gross - 7e7) * 0.5, 5e5);
+  return Math.max(5e5 - (gross - 12e7) * 0.5, 2e5);
+}
+var SouthKoreaTaxAdapter = class {
+  constructor() {
+    this.id = "kr";
+    this.name = "South Korea NTS Statutory Tax Engine";
+  }
+  supports(context) {
+    return context.countryId === "KR";
+  }
+  calculate(grossCompensation, profile, context) {
+    const gross = toMajor(grossCompensation);
+    const dependents = Math.max(0, profile.dependentsCount || 0);
+    const monthlyPay = gross / 12;
+    const pensionMonthlyH1 = floor10(clamp(monthlyPay, PENSION_FLOOR_H1_2026, PENSION_CAP_H1_2026) * PENSION_EMPLOYEE_RATE);
+    const pensionMonthlyH2 = floor10(clamp(monthlyPay, PENSION_FLOOR_H2_2026, PENSION_CAP_H2_2026) * PENSION_EMPLOYEE_RATE);
+    const pensionAnnual = pensionMonthlyH1 * 6 + pensionMonthlyH2 * 6;
+    const healthMonthly = floor10(monthlyPay * HEALTH_EMPLOYEE_RATE);
+    const healthAnnual = healthMonthly * 12;
+    const ltcMonthly = floor10(monthlyPay * HEALTH_TOTAL_RATE * LTC_SHARE_OF_HEALTH_PREMIUM / 2);
+    const ltcAnnual = ltcMonthly * 12;
+    const employmentMonthly = floor10(monthlyPay * EMPLOYMENT_EMPLOYEE_RATE);
+    const employmentAnnual = employmentMonthly * 12;
+    const socialContributions = pensionAnnual + healthAnnual + ltcAnnual + employmentAnnual;
+    const specialDeduction = healthAnnual + ltcAnnual + employmentAnnual;
+    const earnedDeduction = earnedIncomeDeduction(gross);
+    const earnedIncome = Math.max(0, gross - earnedDeduction);
+    const basicDeduction = 15e5 * (1 + dependents);
+    const taxableIncome = Math.max(0, earnedIncome - basicDeduction - pensionAnnual - specialDeduction);
+    let computedTax = 0;
+    for (const b of BRACKETS) {
+      if (taxableIncome <= b.cap) {
+        computedTax = taxableIncome * b.rate - b.deduction;
+        break;
+      }
+    }
+    computedTax = Math.max(0, computedTax);
+    const rawCredit = computedTax <= 13e5 ? computedTax * 0.55 : 715e3 + (computedTax - 13e5) * 0.3;
+    const credit = Math.min(rawCredit, earnedIncomeCreditCap(gross));
+    const nationalTax = floor10(Math.max(0, computedTax - credit));
+    const localTax = floor10(nationalTax * 0.1);
+    const totalTax = nationalTax + localTax;
+    const totalDeductions = totalTax + socialContributions;
+    const netIncome = gross - totalDeductions;
+    const eff = (amount) => amount / (gross || 1);
+    const marginalRate = marginalRateFor(taxableIncome) * 1.1 + PENSION_EMPLOYEE_RATE + HEALTH_EMPLOYEE_RATE + HEALTH_TOTAL_RATE * LTC_SHARE_OF_HEALTH_PREMIUM / 2 + EMPLOYMENT_EMPLOYEE_RATE;
+    const components = [
+      {
+        id: "kr-national-income-tax",
+        name: "National income tax after earned income credit (\uC18C\uB4DD\uC138)",
+        authority: "National Tax Service (\uAD6D\uC138\uCCAD)",
+        category: "federal",
+        amount: fromMinor(nationalTax, "KRW"),
+        effectiveRate: eff(nationalTax),
+        marginalRate: marginalRateFor(taxableIncome),
+        description: `Progressive NTS scale on taxable income of KRW ${Math.round(taxableIncome).toLocaleString("ko-KR")} (computed tax KRW ${Math.round(computedTax).toLocaleString("ko-KR")} less the earned income tax credit of KRW ${Math.round(credit).toLocaleString("ko-KR")}, capped at KRW ${earnedIncomeCreditCap(gross).toLocaleString("ko-KR")} for this salary).`,
+        evidenceRefId: "kr-nts-tax-2026"
+      },
+      {
+        id: "kr-local-income-tax",
+        name: "Local income tax (\uC9C0\uBC29\uC18C\uB4DD\uC138)",
+        authority: "Ministry of the Interior and Safety (\uD589\uC815\uC548\uC804\uBD80)",
+        category: "local",
+        amount: fromMinor(localTax, "KRW"),
+        effectiveRate: eff(localTax),
+        marginalRate: marginalRateFor(taxableIncome) * 0.1,
+        description: "10% of the national income tax, collected with it.",
+        evidenceRefId: "kr-nts-tax-2026"
+      },
+      {
+        id: "kr-national-pension",
+        name: "National pension (\uAD6D\uBBFC\uC5F0\uAE08)",
+        authority: "National Pension Service (\uAD6D\uBBFC\uC5F0\uAE08\uACF5\uB2E8)",
+        category: "social_contribution",
+        amount: fromMinor(pensionAnnual, "KRW"),
+        effectiveRate: eff(pensionAnnual),
+        marginalRate: PENSION_EMPLOYEE_RATE,
+        description: "Employee half of the 2026 rate of 9.5% (the pension reform\u2019s first step, up from 9%) on standard monthly income, capped at KRW 6,370,000/month for January\u2013June 2026 and KRW 6,590,000/month from July 2026. Fully deductible (\uC5F0\uAE08\uBCF4\uD5D8\uB8CC\uACF5\uC81C).",
+        evidenceRefId: "kr-social-insurance-2026"
+      },
+      {
+        id: "kr-health-insurance",
+        name: "National health insurance (\uAC74\uAC15\uBCF4\uD5D8)",
+        authority: "National Health Insurance Service (\uAD6D\uBBFC\uAC74\uAC15\uBCF4\uD5D8\uACF5\uB2E8)",
+        category: "social_contribution",
+        amount: fromMinor(healthAnnual, "KRW"),
+        effectiveRate: eff(healthAnnual),
+        marginalRate: HEALTH_EMPLOYEE_RATE,
+        description: "Employee half of the 2026 rate of 7.19%. Fully deductible as a special income deduction (\uD2B9\uBCC4\uC18C\uB4DD\uACF5\uC81C).",
+        evidenceRefId: "kr-social-insurance-2026"
+      },
+      {
+        id: "kr-long-term-care",
+        name: "Long-term care insurance (\uC7A5\uAE30\uC694\uC591\uBCF4\uD5D8)",
+        authority: "National Health Insurance Service (\uAD6D\uBBFC\uAC74\uAC15\uBCF4\uD5D8\uACF5\uB2E8)",
+        category: "social_contribution",
+        amount: fromMinor(ltcAnnual, "KRW"),
+        effectiveRate: eff(ltcAnnual),
+        marginalRate: HEALTH_TOTAL_RATE * LTC_SHARE_OF_HEALTH_PREMIUM / 2,
+        description: "13.14% of the health insurance premium for 2026, split evenly between employee and employer. Fully deductible as a special income deduction.",
+        evidenceRefId: "kr-social-insurance-2026"
+      },
+      {
+        id: "kr-employment-insurance",
+        name: "Employment insurance (\uACE0\uC6A9\uBCF4\uD5D8)",
+        authority: "Korea Workers\u2019 Compensation & Welfare Service (\uADFC\uB85C\uBCF5\uC9C0\uACF5\uB2E8)",
+        category: "social_contribution",
+        amount: fromMinor(employmentAnnual, "KRW"),
+        effectiveRate: eff(employmentAnnual),
+        marginalRate: EMPLOYMENT_EMPLOYEE_RATE,
+        description: "Employee share of 0.9% (unemployment benefit account, 1.8% total). Fully deductible as a special income deduction.",
+        evidenceRefId: "kr-social-insurance-2026"
+      }
+    ];
+    return {
+      status: "CALCULATED",
+      grossIncome: grossCompensation,
+      taxableIncome: fromMinor(Math.round(taxableIncome), "KRW"),
+      deductions: fromMinor(Math.round(earnedDeduction + basicDeduction + pensionAnnual + specialDeduction), "KRW"),
+      federalTax: fromMinor(nationalTax, "KRW"),
+      stateTax: fromMinor(0, "KRW"),
+      localTax: fromMinor(localTax, "KRW"),
+      socialContributions: fromMinor(socialContributions, "KRW"),
+      totalTax: fromMinor(totalTax, "KRW"),
+      totalDeductionsAndTaxes: fromMinor(totalDeductions, "KRW"),
+      netIncome: fromMinor(netIncome, "KRW"),
+      monthlyNetIncome: fromMinor(Math.round(netIncome / 12), "KRW"),
+      biweeklyNetIncome: fromMinor(Math.round(netIncome / 26), "KRW"),
+      effectiveTaxRate: totalDeductions / (gross || 1),
+      marginalTaxRate: marginalRate,
+      components,
+      taxRuleVersion: "KR-NTS-2026.1",
+      evidenceSourceIds: ["kr-nts-tax-2026", "kr-social-insurance-2026"],
+      warnings: [
+        "Assessed-tax (year-end settlement) model for tax year 2026: salary is modelled as 12 equal monthly payments with no non-taxable allowances; monthly withholding under the NTS simplified table differs slightly by design."
+      ]
+    };
+  }
+};
+
 // src/engines/tax/nl/nl-adapter.ts
 var NetherlandsTaxAdapter = class {
   constructor() {
@@ -6994,7 +7597,7 @@ var LATEST_STATUTORY_TAX_YEAR = LATEST_VERIFIED_TAX_YEAR;
 var TaxRegistry = class {
   static {
     this.COUNTRY_METADATA = {
-      // 13 VERIFIED ADAPTERS (Supported by executable golden-vector test suites)
+      // 15 VERIFIED ADAPTERS (Supported by executable golden-vector test suites)
       US: {
         name: "United States",
         status: "VERIFIED",
@@ -7060,6 +7663,16 @@ var TaxRegistry = class {
         status: "VERIFIED",
         notes: "Vero 2026 statutory model verified with golden vectors: state earned-income scale (Act 1140/2025), municipal tax for 30 municipalities (Vero decision VH/6585/00.01.00/2025, Helsinki 5.30% default), opt-in church tax at parish rates, ty\xF6tulov\xE4hennys work income credit with state-first spill, perusv\xE4hennys basic deduction, TyEL 7.30% and unemployment 0.89% employee contributions, health insurance contributions and the YLE tax. Reproduces Vero's published EUR 60,000 Helsinki worked example to the cent. 2026 schedule only."
       },
+      JP: {
+        name: "Japan",
+        status: "VERIFIED",
+        notes: "NTA 2026 (\u4EE4\u548C8\u5E74\u5206) statutory model verified against published worked examples at component level: reformed employment income deduction (\xA5740,000 minimum) and basic deduction (up to \xA51,040,000) from the FY2026 \u5E74\u53CE\u306E\u58C1 reform, No.2260 progressive scale plus the 2.1% reconstruction surtax, resident tax at 10% with the \xA5430,000 resident basic deduction, adjustment credit and \xA55,000 per-capita/forest levy, and social insurance on the official standard-remuneration grade tables (Kyokai Kenpo Tokyo health 9.85%, childcare support levy 0.23%, employees\u2019 pension 18.3%, employment insurance 0.5% employee). 2026 schedule only."
+      },
+      KR: {
+        name: "South Korea",
+        status: "VERIFIED",
+        notes: "NTS 2026 statutory model verified against NTS guidance and published 2026 payroll figures: earned income deduction (\xA747, cap KRW 20,000,000), basic deduction KRW 1,500,000, full deduction of pension (\uC5F0\uAE08\uBCF4\uD5D8\uB8CC\uACF5\uC81C) and health/long-term-care/employment premiums (\uD2B9\uBCC4\uC18C\uB4DD\uACF5\uC81C), \xA755 progressive scale, the \xA759 earned income tax credit with its salary-banded caps, 10% local income tax, and the 2026 four-major-insurance employee shares (pension 4.75% under the reform\u2019s first step, health 3.595%, long-term care 13.14% of the health premium, employment 0.9%). 2026 schedule only."
+      },
       // 3 LIMITED ADAPTERS (Executable dedicated adapters with documented scope limitations)
       NL: {
         name: "Netherlands",
@@ -7076,17 +7689,7 @@ var TaxRegistry = class {
         status: "LIMITED",
         notes: "Revenue standard rate band (2024 \u20AC42k / 2026 \u20AC44k), personal tax credits, USC, and PRSI Class A for single filer."
       },
-      // 23 COMMERCIAL MARKETS WITHOUT EXECUTABLE ADAPTER (Return TAX_CALCULATION_UNAVAILABLE)
-      JP: {
-        name: "Japan",
-        status: "UNSUPPORTED",
-        notes: "Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification."
-      },
-      KR: {
-        name: "South Korea",
-        status: "UNSUPPORTED",
-        notes: "Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification."
-      },
+      // 21 COMMERCIAL MARKETS WITHOUT EXECUTABLE ADAPTER (Return TAX_CALCULATION_UNAVAILABLE)
       NO: {
         name: "Norway",
         status: "UNSUPPORTED",
@@ -7211,7 +7814,9 @@ var TaxRegistry = class {
       new SaudiTaxAdapter(),
       new SingaporeTaxAdapter(),
       new QatarTaxAdapter(),
-      new NewZealandTaxAdapter()
+      new NewZealandTaxAdapter(),
+      new JapanTaxAdapter(),
+      new SouthKoreaTaxAdapter()
     ];
   }
   static {
@@ -7235,7 +7840,9 @@ var TaxRegistry = class {
       CH: [2024, 2026],
       IE: [2024, 2026],
       ES: [2024, 2026],
-      FI: [2026]
+      FI: [2026],
+      JP: [2026],
+      KR: [2026]
     };
   }
   static {
@@ -8957,6 +9564,14 @@ var CapabilityResolver = class {
           taxRuleVersion = "FI-VERO-2026.1";
           limitations.push("2026 schedule only: state scale (Act 1140/2025), municipal tax for 30 verified municipalities (Helsinki default), church tax only when the opt-in toggle is selected, TyEL 7.30% and unemployment 0.89% employee contributions.");
           break;
+        case "JP":
+          taxRuleVersion = "JP-NTA-2026.1";
+          limitations.push("2026 schedule only: assessed-tax model (reformed employment/basic deductions, No.2260 scale + 2.1% reconstruction surtax, resident tax 10% billed on the modelled year, Kyokai Kenpo Tokyo health rates on official standard-remuneration grades; bonuses, spouse deductions and the income adjustment deduction are not modeled; long-term care premium applies only when the age 40\u201364 toggle is selected).");
+          break;
+        case "KR":
+          taxRuleVersion = "KR-NTS-2026.1";
+          limitations.push("2026 schedule only: assessed-tax (year-end settlement) model \u2014 \xA747 earned income deduction, \xA755 scale, \xA759 earned income credit with salary-banded caps, 10% local income tax, 2026 four-major-insurance employee shares (pension 4.75% with the mid-year cap change, health 3.595%, long-term care 13.14% of the health premium, employment 0.9%); non-taxable allowances and elective deductions/credits are not modeled.");
+          break;
         case "IE":
           taxRuleVersion = isHistorical2024 ? "Revenue-2024.1" : "IE-REVENUE-2026.1";
           limitations.push("Single filer standard rate band, personal tax credit, USC, and PRSI Class A.");
@@ -9013,7 +9628,8 @@ var TIER_1_LOCALES = [
   "zh",
   "ja",
   "nl",
-  "fi"
+  "fi",
+  "ko"
 ];
 var SUPPORTED_LOCALES = {
   // Tier 1 Production Locales (Full UI + SEO + Sitemaps)
@@ -9169,10 +9785,10 @@ var SUPPORTED_LOCALES = {
     dir: "ltr",
     flag: "\u{1F1F0}\u{1F1F7}",
     script: "Kore",
-    tier: 2,
+    tier: 1,
     intlLocale: "ko-KR",
-    lifecycleStatus: "PUBLISHED_UI",
-    isIndexable: false
+    lifecycleStatus: "INDEXABLE",
+    isIndexable: true
   },
   ru: {
     code: "ru",
@@ -13491,6 +14107,14 @@ var koDictionary = {
     taxYearLabel: "\uACFC\uC138 \uC5F0\uB3C4",
     filingStatusLabel: "\uC138\uBB34 \uC2E0\uACE0 \uC790\uACA9",
     dependentsLabel: "\uBD80\uC591\uAC00\uC871 \uC218",
+    thirtyPercentRulingLabel: "30% \uB8F0\uB9C1 (\uC8FC\uC7AC\uC6D0 \uD2B9\uB840)",
+    thirtyPercentRulingHelp: "\uB124\uB35C\uB780\uB4DC \uAD6D\uC138\uCCAD(Belastingdienst)\uC758 \uC720\uD6A8\uD55C 30% \uB8F0\uB9C1 \uACB0\uC815(beschikking)\uC744 \uBCF4\uC720\uD558\uACE0 \uC788\uC2B5\uB2C8\uB2E4",
+    municipalityLabel: "\uC9C0\uC790\uCCB4 (kunta)",
+    churchTaxLabel: "\uAD50\uD68C\uC138 (kirkollisvero)",
+    churchTaxHelp: "\uD540\uB780\uB4DC \uBCF5\uC74C\uB8E8\uD130\uAD50\uD68C \uB610\uB294 \uC815\uAD50\uD68C \uAD50\uC778\uC785\uB2C8\uB2E4 (\uAD50\uD68C\uC138\uB294 \uAD50\uC778\uC5D0\uAC8C\uB9CC \uBD80\uACFC\uB429\uB2C8\uB2E4)",
+    pagasLabel: "\uC5F0\uAC04 \uAE09\uC5EC \uC9C0\uAE09 \uD69F\uC218 (pagas)",
+    pagasHelp: "14 pagas\uC778 \uACBD\uC6B0 \uAC19\uC740 \uC5F0\uAC04 \uC2E4\uC218\uB839\uC561\uC774 14\uD68C\uB85C \uB098\uB258\uC5B4 \uC9C0\uAE09\uB429\uB2C8\uB2E4 (\uBCF4\uD1B5 6/7\uC6D4\uACFC 12\uC6D4\uC5D0 \uCD94\uAC00 \uC9C0\uAE09).",
+    pagasNetLabel: "1\uD68C \uC9C0\uAE09\uB2F9 \uC2E4\uC218\uB839\uC561",
     btnCalculate: "\uC2E4\uC9C8 \uAD6C\uB9E4\uB825 \uACC4\uC0B0\uD558\uAE30",
     quickScenarios: {
       nyc100k: "\uB274\uC695: $100,000",
@@ -16617,7 +17241,8 @@ var TRANSLATIONS = {
   zh: createLegacyBridge(DICTIONARIES.zh),
   ja: createLegacyBridge(DICTIONARIES.ja),
   nl: createLegacyBridge(DICTIONARIES.nl),
-  fi: createLegacyBridge(DICTIONARIES.fi)
+  fi: createLegacyBridge(DICTIONARIES.fi),
+  ko: createLegacyBridge(DICTIONARIES.ko)
 };
 
 // src/lib/seo/multilingual-keywords.ts

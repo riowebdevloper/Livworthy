@@ -23,11 +23,11 @@ export type Tier1Locale =
   | 'zh'
   | 'ja'
   | 'nl'
-  | 'fi';
+  | 'fi'
+  | 'ko';
 
 export type Tier2Locale =
   | 'it'
-  | 'ko'
   | 'ru'
   | 'tr'
   | 'pl'

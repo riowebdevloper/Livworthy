@@ -125,6 +125,14 @@ export class CapabilityResolver {
           taxRuleVersion = 'FI-VERO-2026.1';
           limitations.push('2026 schedule only: state scale (Act 1140/2025), municipal tax for 30 verified municipalities (Helsinki default), church tax only when the opt-in toggle is selected, TyEL 7.30% and unemployment 0.89% employee contributions.');
           break;
+        case 'JP':
+          taxRuleVersion = 'JP-NTA-2026.1';
+          limitations.push('2026 schedule only: assessed-tax model (reformed employment/basic deductions, No.2260 scale + 2.1% reconstruction surtax, resident tax 10% billed on the modelled year, Kyokai Kenpo Tokyo health rates on official standard-remuneration grades; bonuses, spouse deductions and the income adjustment deduction are not modeled; long-term care premium applies only when the age 40–64 toggle is selected).');
+          break;
+        case 'KR':
+          taxRuleVersion = 'KR-NTS-2026.1';
+          limitations.push('2026 schedule only: assessed-tax (year-end settlement) model — §47 earned income deduction, §55 scale, §59 earned income credit with salary-banded caps, 10% local income tax, 2026 four-major-insurance employee shares (pension 4.75% with the mid-year cap change, health 3.595%, long-term care 13.14% of the health premium, employment 0.9%); non-taxable allowances and elective deductions/credits are not modeled.');
+          break;
         case 'IE':
           taxRuleVersion = isHistorical2024 ? 'Revenue-2024.1' : 'IE-REVENUE-2026.1';
           limitations.push('Single filer standard rate band, personal tax credit, USC, and PRSI Class A.');

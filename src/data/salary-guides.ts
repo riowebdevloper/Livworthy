@@ -514,8 +514,20 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     salaryMajor: 12_000_000,
     currency: 'JPY',
     headlineSummary: '¥12,000,000 per year places an individual in the top 5% of all income earners in Japan.',
-    lifestyleContext: 'Indicative net take-home after Japanese national tax, resident tax, and social health/pension is ~¥680,000/month (statutory engine under verification). With Tokyo rent (~¥150,000–¥200,000 for a 1LDK in Minato or Shibuya), discretionary surplus exceeds ¥300,000/month.',
-    benchmarkContext: 'Substantially above Tokyo average salary (~¥5,500,000); local cost-of-living is statistically modeled while dedicated statutory tax withholding remains in verification status.',
+    lifestyleContext: 'Delivers ¥713,483/month take-home (¥8,561,796/year, 28.7% effective rate) under the verified NTA 2026 engine: income tax of ¥1,244,000 (including the 2.1% reconstruction surtax), resident tax of ¥827,800, and social insurance of ¥1,366,404 on the official standard-remuneration grades (Kyokai Kenpo Tokyo). After the Tokyo benchmark basket — 1-bedroom rent (¥150,000/mo), groceries, utilities, transit and everyday spending — a single earner retains roughly ¥400,000/month in uncommitted savings.',
+    benchmarkContext: 'Substantially above Tokyo average salary (~¥5,500,000); Tokyo’s cost-of-living index is 68.4 (NYC = 100), so the package buys big-city access at a materially lower cost base than New York or London.',
+  },
+  'seoul-60m': {
+    slug: 'seoul-60m',
+    title: 'Is ₩60M a Good Salary in Seoul?',
+    cityId: 'seoul',
+    countryId: 'KR',
+    regionId: 'KR-SO',
+    salaryMajor: 60_000_000,
+    currency: 'KRW',
+    headlineSummary: '₩60,000,000 a year is a strong professional salary in Seoul — comfortably above the national average wage.',
+    lifestyleContext: 'Delivers ₩4,141,245/month take-home (₩49,694,940/year, 17.2% effective rate) under the verified NTS 2026 engine: national income tax of ₩4,067,950 after the earned income tax credit, local income tax of ₩406,790, and four-major-insurance employee contributions of ₩5,830,320 (national pension, health, long-term care, employment). After the Seoul benchmark basket — 1-bedroom rent (₩1,200,000/mo), groceries, utilities, transit and everyday spending — a single earner retains roughly ₩1,580,000/month in uncommitted savings.',
+    benchmarkContext: 'Seoul’s cost-of-living index is 65.2 (NYC = 100); the same gross salary keeps a far larger share after tax than in Berlin or Toronto, though jeonse-style deposits make housing the swing factor.',
   },
 
   // ==========================================

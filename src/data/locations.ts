@@ -16,8 +16,8 @@ export const COUNTRIES: Record<string, Country> = {
   NZ: { id: 'NZ', name: 'New Zealand', defaultCurrency: 'NZD', verificationStatus: 'VERIFIED', notes: 'Inland Revenue (IRD) brackets and ACC earner levy verified.' },
 
   // PRIORITY B (15)
-  JP: { id: 'JP', name: 'Japan', defaultCurrency: 'JPY', verificationStatus: 'UNSUPPORTED', notes: 'Commercial market supported for cost-of-living; dedicated statutory tax engine under verification.' },
-  KR: { id: 'KR', name: 'South Korea', defaultCurrency: 'KRW', verificationStatus: 'UNSUPPORTED', notes: 'Commercial market supported for cost-of-living; dedicated statutory tax engine under verification.' },
+  JP: { id: 'JP', name: 'Japan', defaultCurrency: 'JPY', verificationStatus: 'VERIFIED', notes: 'NTA 2026 statutory engine verified (reformed employment/basic deductions, No.2260 scale + 2.1% reconstruction surtax, resident tax 10%, social insurance on official grade tables; Kyokai Kenpo Tokyo).' },
+  KR: { id: 'KR', name: 'South Korea', defaultCurrency: 'KRW', verificationStatus: 'VERIFIED', notes: 'NTS 2026 statutory engine verified (§47 earned income deduction, §55 scale, §59 earned income credit, 10% local tax; 2026 four-major-insurance employee shares — pension 4.75%, health 3.595%, long-term care, employment 0.9%).' },
   SA: { id: 'SA', name: 'Saudi Arabia', defaultCurrency: 'SAR', verificationStatus: 'VERIFIED' },
   QA: { id: 'QA', name: 'Qatar', defaultCurrency: 'QAR', verificationStatus: 'VERIFIED' },
   NO: { id: 'NO', name: 'Norway', defaultCurrency: 'NOK', verificationStatus: 'UNSUPPORTED', notes: 'Commercial market supported for cost-of-living; dedicated statutory tax engine under verification.' },
@@ -593,7 +593,7 @@ export const CITIES: Record<string, City> = {
     taxJurisdictionId: 'tax-jp-federal',
     colIndexBase100NYC: 68.4,
     metroAreaName: 'Greater Tokyo Area',
-    verificationStatus: 'UNSUPPORTED',
+    verificationStatus: 'VERIFIED',
   },
 
   // --- South Korea ---
@@ -606,7 +606,7 @@ export const CITIES: Record<string, City> = {
     taxJurisdictionId: 'tax-kr-federal',
     colIndexBase100NYC: 65.2,
     metroAreaName: 'Seoul Capital Area',
-    verificationStatus: 'UNSUPPORTED',
+    verificationStatus: 'VERIFIED',
   },
 
   // --- Norway ---
@@ -1145,8 +1145,8 @@ export const TAX_JURISDICTIONS: Record<string, TaxJurisdiction> = {
   'tax-ie-federal': { id: 'tax-ie-federal', countryId: 'IE', name: 'Ireland Revenue Commissioners PAYE (Limited)', adapterKey: 'unsupported' },
   'tax-ch-zurich': { id: 'tax-ch-zurich', countryId: 'CH', name: 'Switzerland ESTV Federal & Cantonal (Limited)', adapterKey: 'unsupported' },
   'tax-nz-federal': { id: 'tax-nz-federal', countryId: 'NZ', name: 'New Zealand Inland Revenue PAYE (Limited)', adapterKey: 'unsupported' },
-  'tax-jp-federal': { id: 'tax-jp-federal', countryId: 'JP', name: 'Japan National Tax Agency (NTA)', adapterKey: 'unsupported' },
-  'tax-kr-federal': { id: 'tax-kr-federal', countryId: 'KR', name: 'National Tax Service (NTS)', adapterKey: 'unsupported' },
+  'tax-jp-federal': { id: 'tax-jp-federal', countryId: 'JP', name: 'Japan National Tax Agency (NTA)', adapterKey: 'jp' },
+  'tax-kr-federal': { id: 'tax-kr-federal', countryId: 'KR', name: 'National Tax Service (NTS)', adapterKey: 'kr' },
   'tax-no-federal': { id: 'tax-no-federal', countryId: 'NO', name: 'Skatteetaten (Norwegian Tax Administration)', adapterKey: 'unsupported' },
   'tax-se-federal': { id: 'tax-se-federal', countryId: 'SE', name: 'Skatteverket (Swedish Tax Agency)', adapterKey: 'unsupported' },
   'tax-dk-federal': { id: 'tax-dk-federal', countryId: 'DK', name: 'Skattestyrelsen (Danish Customs and Tax)', adapterKey: 'unsupported' },

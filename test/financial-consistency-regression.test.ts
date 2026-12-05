@@ -437,7 +437,7 @@ console.log('=== RUNNING FINANCIAL CONSISTENCY & ADSENSE QA REGRESSION SUITE ===
 
 // 4. UNSUPPORTED MARKETS QUALIFICATION
 {
-  console.log('Test 11: Unsupported Tax Markets Qualification (India, Japan)');
+  console.log('Test 11: Unsupported Tax Markets Qualification (India)');
   const indiaSlugs = ['mumbai-25lakh', 'bengaluru-25lakh', 'mumbai-15lakh'];
   for (const slug of indiaSlugs) {
     const guide = SALARY_GUIDES[slug];
@@ -452,15 +452,17 @@ console.log('=== RUNNING FINANCIAL CONSISTENCY & ADSENSE QA REGRESSION SUITE ===
     );
   }
 
+  // Japan (tokyo-12m) left this group in Gap 8: the JP engine is VERIFIED
+  // (JP-NTA-2026.1) and the guide now carries the verified take-home figure.
   const japanGuide = SALARY_GUIDES['tokyo-12m'];
   assert.ok(japanGuide, 'tokyo-12m guide must exist');
   assert.ok(
-    japanGuide.benchmarkContext.includes('statutory tax withholding remains in verification status'),
-    'tokyo-12m must contain explicit qualification in benchmarkContext'
+    japanGuide.lifestyleContext.includes('verified NTA 2026 engine'),
+    'tokyo-12m must state the verified NTA 2026 engine basis in lifestyleContext'
   );
   assert.ok(
-    japanGuide.lifestyleContext.includes('under verification'),
-    'tokyo-12m must state under verification in lifestyleContext'
+    !japanGuide.benchmarkContext.includes('verification status'),
+    'tokyo-12m must no longer carry the under-verification qualification'
   );
   console.log('  ✓ Unsupported markets explicitly qualified');
 }

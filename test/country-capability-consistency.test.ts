@@ -26,10 +26,10 @@ export function runCountryCapabilityConsistencyTests() {
   console.log(`Registered Tax Adapters: ${loadedCount}`);
   console.log(`Tax Calculation Supported Markets: ${supportedTaxCountryIds.join(', ')}`);
 
-  assert(loadedCount === 16, `Exactly 16 executable tax adapters must be registered (got ${loadedCount})`);
+  assert(loadedCount === 18, `Exactly 18 executable tax adapters must be registered (got ${loadedCount})`);
   assert(
-    supportedTaxCountryIds.length === 16,
-    `getSupportedCountryIds() must return exactly 16 countries (got ${supportedTaxCountryIds.length})`
+    supportedTaxCountryIds.length === 18,
+    `getSupportedCountryIds() must return exactly 18 countries (got ${supportedTaxCountryIds.length})`
   );
 
   // 2. CAPABILITY INTEGRITY INVARIANT: No tax calculation support without an executable adapter
@@ -107,7 +107,7 @@ export function runCountryCapabilityConsistencyTests() {
   assert(torontoSources.some((s) => s.includes('cra') || s.includes('ontario')), 'Toronto calculation must include Canada CRA/Ontario evidence');
   assert(!torontoSources.some((s) => s.includes('irs')), 'Toronto calculation must NOT contain US IRS evidence');
 
-  // 3.5: Unsupported Jurisdiction (e.g. India - Mumbai, Japan - Tokyo)
+  // 3.5: Verified Jurisdiction (Japan - Tokyo, NTA 2026 engine, Gap 8)
   const tokyoCity = CITIES['tokyo'];
   assert(!!tokyoCity, 'Tokyo city benchmark must exist');
   const tokyoScenario = {
@@ -116,13 +116,29 @@ export function runCountryCapabilityConsistencyTests() {
     compensation: { baseSalary: createMoney(15000000, 'JPY') },
   };
   const tokyoOutcome = SalaryWorthCalculator.calculate(tokyoScenario);
-  assert(tokyoOutcome.tax.status === 'TAX_CALCULATION_UNAVAILABLE', 'Tokyo tax status must be TAX_CALCULATION_UNAVAILABLE');
+  assert(tokyoOutcome.tax.status !== 'TAX_CALCULATION_UNAVAILABLE', 'Tokyo tax must calculate via the verified JP adapter');
   assert(
-    !tokyoOutcome.tax.evidenceSourceIds.length,
-    'Tokyo tax must not have fabricated statutory tax evidence'
+    tokyoOutcome.tax.evidenceSourceIds.some((s) => s.includes('jp-') || s.includes('nta')),
+    'Tokyo tax must carry JP/NTA statutory evidence'
   );
   // Cost of living evidence remains valid and present
   assert(tokyoOutcome.costOfLiving.evidenceSourceIds.length > 0, 'Tokyo COL evidence must be available');
+
+  // 3.6: Unsupported Jurisdiction control (India - Mumbai)
+  const mumbaiCity = CITIES['mumbai'];
+  assert(!!mumbaiCity, 'Mumbai city benchmark must exist');
+  const mumbaiScenario = {
+    ...DEFAULT_NYC_100K_SCENARIO,
+    location: mumbaiCity,
+    compensation: { baseSalary: createMoney(2500000, 'INR') },
+  };
+  const mumbaiOutcome = SalaryWorthCalculator.calculate(mumbaiScenario);
+  assert(mumbaiOutcome.tax.status === 'TAX_CALCULATION_UNAVAILABLE', 'Mumbai tax status must be TAX_CALCULATION_UNAVAILABLE');
+  assert(
+    !mumbaiOutcome.tax.evidenceSourceIds.length,
+    'Mumbai tax must not have fabricated statutory tax evidence'
+  );
+  assert(mumbaiOutcome.costOfLiving.evidenceSourceIds.length > 0, 'Mumbai COL evidence must be available');
 
   console.log('ALL COUNTRY CAPABILITY & EVIDENCE ISOLATION TESTS PASSED SUCCESSFULLY.\n');
 }

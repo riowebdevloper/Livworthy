@@ -10,6 +10,8 @@ import { SpainTaxAdapter } from './es/es-adapter';
 import { FinlandTaxAdapter } from './fi/fi-adapter';
 import { FranceTaxAdapter } from './fr/fr-adapter';
 import { IrelandTaxAdapter } from './ie/ie-adapter';
+import { JapanTaxAdapter } from './jp/jp-adapter';
+import { SouthKoreaTaxAdapter } from './kr/kr-adapter';
 import { NetherlandsTaxAdapter } from './nl/nl-adapter';
 import { NewZealandTaxAdapter } from './nz/nz-adapter';
 import { QatarTaxAdapter } from './qa/qa-adapter';
@@ -44,7 +46,7 @@ export class TaxRegistry {
     string,
     { name: string; status: TaxVerificationStatus; notes: string }
   > = {
-    // 13 VERIFIED ADAPTERS (Supported by executable golden-vector test suites)
+    // 15 VERIFIED ADAPTERS (Supported by executable golden-vector test suites)
     US: {
       name: 'United States',
       status: 'VERIFIED',
@@ -112,6 +114,17 @@ export class TaxRegistry {
       notes: 'Vero 2026 statutory model verified with golden vectors: state earned-income scale (Act 1140/2025), municipal tax for 30 municipalities (Vero decision VH/6585/00.01.00/2025, Helsinki 5.30% default), opt-in church tax at parish rates, työtulovähennys work income credit with state-first spill, perusvähennys basic deduction, TyEL 7.30% and unemployment 0.89% employee contributions, health insurance contributions and the YLE tax. Reproduces Vero\'s published EUR 60,000 Helsinki worked example to the cent. 2026 schedule only.',
     },
 
+    JP: {
+      name: 'Japan',
+      status: 'VERIFIED',
+      notes: 'NTA 2026 (令和8年分) statutory model verified against published worked examples at component level: reformed employment income deduction (¥740,000 minimum) and basic deduction (up to ¥1,040,000) from the FY2026 年収の壁 reform, No.2260 progressive scale plus the 2.1% reconstruction surtax, resident tax at 10% with the ¥430,000 resident basic deduction, adjustment credit and ¥5,000 per-capita/forest levy, and social insurance on the official standard-remuneration grade tables (Kyokai Kenpo Tokyo health 9.85%, childcare support levy 0.23%, employees\u2019 pension 18.3%, employment insurance 0.5% employee). 2026 schedule only.',
+    },
+    KR: {
+      name: 'South Korea',
+      status: 'VERIFIED',
+      notes: 'NTS 2026 statutory model verified against NTS guidance and published 2026 payroll figures: earned income deduction (§47, cap KRW 20,000,000), basic deduction KRW 1,500,000, full deduction of pension (연금보험료공제) and health/long-term-care/employment premiums (특별소득공제), §55 progressive scale, the §59 earned income tax credit with its salary-banded caps, 10% local income tax, and the 2026 four-major-insurance employee shares (pension 4.75% under the reform\u2019s first step, health 3.595%, long-term care 13.14% of the health premium, employment 0.9%). 2026 schedule only.',
+    },
+
     // 3 LIMITED ADAPTERS (Executable dedicated adapters with documented scope limitations)
     NL: {
       name: 'Netherlands',
@@ -129,17 +142,7 @@ export class TaxRegistry {
       notes: 'Revenue standard rate band (2024 €42k / 2026 €44k), personal tax credits, USC, and PRSI Class A for single filer.',
     },
 
-    // 23 COMMERCIAL MARKETS WITHOUT EXECUTABLE ADAPTER (Return TAX_CALCULATION_UNAVAILABLE)
-    JP: {
-      name: 'Japan',
-      status: 'UNSUPPORTED',
-      notes: 'Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification.',
-    },
-    KR: {
-      name: 'South Korea',
-      status: 'UNSUPPORTED',
-      notes: 'Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification.',
-    },
+    // 21 COMMERCIAL MARKETS WITHOUT EXECUTABLE ADAPTER (Return TAX_CALCULATION_UNAVAILABLE)
     NO: {
       name: 'Norway',
       status: 'UNSUPPORTED',
@@ -264,6 +267,8 @@ export class TaxRegistry {
     new SingaporeTaxAdapter(),
     new QatarTaxAdapter(),
     new NewZealandTaxAdapter(),
+    new JapanTaxAdapter(),
+    new SouthKoreaTaxAdapter(),
   ];
 
   /**
@@ -287,6 +292,8 @@ export class TaxRegistry {
     IE: [2024, 2026],
     ES: [2024, 2026],
     FI: [2026],
+    JP: [2026],
+    KR: [2026],
   };
 
   private static fallbackAdapter = new FallbackUnsupportedTaxAdapter();
