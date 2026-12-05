@@ -179,6 +179,10 @@ export interface I18nCalculatorTranslations {
   /** Netherlands-only: opt-in expatregeling (30% ruling) toggle in the salary-after-tax calculator. Optional so non-Tier-1 dictionaries stay valid; defined for all Tier-1 locales. */
   thirtyPercentRulingLabel?: string;
   thirtyPercentRulingHelp?: string;
+  /** Spain-only: 12 vs 14 pagas selector in the salary-after-tax calculator. Optional so non-Tier-1 dictionaries stay valid. */
+  pagasLabel?: string;
+  pagasHelp?: string;
+  pagasNetLabel?: string;
   btnCalculate: string;
   quickScenarios: {
     nyc100k: string;

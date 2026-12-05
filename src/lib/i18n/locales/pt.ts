@@ -71,6 +71,9 @@ export const ptDictionary: I18nDictionary = {
     dependentsLabel: 'Dependentes',
     thirtyPercentRulingLabel: 'Regime de 30% para expatriados',
     thirtyPercentRulingHelp: 'Tenho uma decisão válida do regime neerlandês de 30% (Belastingdienst)',
+    pagasLabel: 'Pagamentos por ano (pagas)',
+    pagasHelp: 'Com 14 pagas, o mesmo líquido anual é dividido em 14 pagamentos (dois pagamentos extra, normalmente em junho/julho e dezembro).',
+    pagasNetLabel: 'Líquido por pagamento',
     btnCalculate: 'Calcular Salário Líquido e Poder de Compra',
     quickScenarios: {
       nyc100k: 'NYC $100k Solteiro',

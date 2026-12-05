@@ -71,6 +71,9 @@ export const esDictionary: I18nDictionary = {
     dependentsLabel: 'Personas a Cargo',
     thirtyPercentRulingLabel: 'Régimen del 30% para expatriados',
     thirtyPercentRulingHelp: 'Tengo una resolución válida del régimen neerlandés del 30% (Belastingdienst)',
+    pagasLabel: 'Número de pagas al año',
+    pagasHelp: 'Con 14 pagas, el mismo neto anual se reparte en 14 pagos (dos pagas extra, normalmente en junio/julio y diciembre).',
+    pagasNetLabel: 'Neto por paga',
     btnCalculate: 'Calcular Salario Neto y Poder Adquisitivo',
     quickScenarios: {
       nyc100k: 'NYC $100k Soltero',

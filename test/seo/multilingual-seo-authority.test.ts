@@ -173,6 +173,24 @@ async function runMultilingualSeoSuite() {
       assert(JSON.stringify(nlGuideUrls) === JSON.stringify([
         'https://www.livworthy.com/nl/guides/amsterdam-75k',
       ]), `${sitemapName} includes exactly the one promoted Dutch flagship guide (Gap 4)`);
+    } else if (loc === 'es') {
+      // Gap 6 (Spain): exactly one deep, natively written Spanish flagship
+      // guide is promoted to indexable — the Madrid guide with the verified
+      // regional IRPF engine. Every other /es/guides/ route stays noindex
+      // and out of the sitemap.
+      const esGuideUrls = [...new Set([...locSitemapContent.matchAll(/https:\/\/www\.livworthy\.com\/es\/guides\/[a-z0-9-]+/g)].map((m) => m[0]))].sort();
+      assert(JSON.stringify(esGuideUrls) === JSON.stringify([
+        'https://www.livworthy.com/es/guides/madrid-50k',
+      ]), `${sitemapName} includes exactly the one promoted Spanish flagship guide (Gap 6)`);
+    } else if (loc === 'fr') {
+      // Gap 6 (France): exactly one deep, natively written French flagship
+      // guide is promoted to indexable — the Paris guide with the verified
+      // quotient familial engine. Every other /fr/guides/ route stays
+      // noindex and out of the sitemap.
+      const frGuideUrls = [...new Set([...locSitemapContent.matchAll(/https:\/\/www\.livworthy\.com\/fr\/guides\/[a-z0-9-]+/g)].map((m) => m[0]))].sort();
+      assert(JSON.stringify(frGuideUrls) === JSON.stringify([
+        'https://www.livworthy.com/fr/guides/paris-65k',
+      ]), `${sitemapName} includes exactly the one promoted French flagship guide (Gap 6)`);
     } else if (loc === 'ar') {
       // Gap 3 (Gulf completion): exactly one deep, natively written Arabic
       // flagship guide is promoted to indexable — the Riyadh guide. Every

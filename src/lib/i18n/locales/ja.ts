@@ -71,6 +71,9 @@ export const jaDictionary: I18nDictionary = {
     dependentsLabel: '扶養親族数',
     thirtyPercentRulingLabel: '30%ルーリング（駐在員制度）',
     thirtyPercentRulingHelp: 'オランダ税務当局 (Belastingdienst) の有効な30%ルーリング決定を持っています',
+    pagasLabel: '年間支給回数 (pagas)',
+    pagasHelp: '14 pagas の場合、同じ年間手取りが14回の支給に分かれます（通常6月/7月と12月に追加支給）。',
+    pagasNetLabel: '1回あたりの手取り',
     btnCalculate: '手取り額と実質購買力を試算',
     quickScenarios: {
       nyc100k: 'NYC $100k 単身',

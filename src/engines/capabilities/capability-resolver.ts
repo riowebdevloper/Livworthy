@@ -111,11 +111,11 @@ export class CapabilityResolver {
           break;
         case 'FR':
           taxRuleVersion = isHistorical2024 ? 'DGFiP-2024.1' : 'FR-DGFIP-2026.1';
-          limitations.push('Single employee scale & URSSAF social charges; quotient familial not modeled.');
+          limitations.push('DGFiP barème with quotient familial, plafonnement and décote, and statutory non-cadre URSSAF cotisations; cadre APEC and the CEHR high-income contribution are not modeled.');
           break;
         case 'ES':
           taxRuleVersion = isHistorical2024 ? 'AEAT-2024.1' : 'ES-AEAT-2026.1';
-          limitations.push('National and standard Madrid/Catalonia scales; specific autonomous regional deductions limited.');
+          limitations.push('State scale plus Madrid and Catalonia autonomous scales (other communities use the statutory art. 74 default scale); specific autonomous regional deductions are not modeled.');
           break;
         case 'NL':
           taxRuleVersion = isHistorical2024 ? 'Belastingdienst-2024.1' : 'NL-BELASTING-2026.1';

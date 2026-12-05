@@ -71,6 +71,9 @@ export const hiDictionary: I18nDictionary = {
     dependentsLabel: 'आश्रित',
     thirtyPercentRulingLabel: '30% रूलिंग (प्रवासी योजना)',
     thirtyPercentRulingHelp: 'मेरे पास डच कर प्रशासन (Belastingdienst) का वैध 30% रूलिंग निर्णय है',
+    pagasLabel: 'प्रति वर्ष भुगतान (pagas)',
+    pagasHelp: '14 pagas में वही वार्षिक शुद्ध वेतन 14 भुगतानों में बँटता है (दो अतिरिक्त भुगतान, आमतौर पर जून/जुलाई और दिसंबर में)।',
+    pagasNetLabel: 'प्रति भुगतान शुद्ध राशि',
     btnCalculate: 'शुद्ध वेतन और क्रय शक्ति की गणना करें',
     quickScenarios: {
       nyc100k: 'NYC $100k एकल',

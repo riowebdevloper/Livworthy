@@ -71,6 +71,9 @@ export const urDictionary: I18nDictionary = {
     dependentsLabel: 'زیر کفالت افراد',
     thirtyPercentRulingLabel: '30% رولنگ (ایکسپیٹ اسکیم)',
     thirtyPercentRulingHelp: 'میرے پاس ڈچ ٹیکس انتظامیہ (Belastingdienst) کا درست 30% رولنگ فیصلہ ہے',
+    pagasLabel: 'سالانہ ادائیگیاں (pagas)',
+    pagasHelp: '14 pagas میں وہی سالانہ خالص تنخواہ 14 ادائیگیوں میں تقسیم ہوتی ہے (دو اضافی ادائیگیاں، عموماً جون/جولائی اور دسمبر میں)۔',
+    pagasNetLabel: 'فی ادائیگی خالص رقم',
     btnCalculate: 'خالص تنخواہ اور قوتِ خرید کا حساب لگائیں',
     quickScenarios: {
       nyc100k: 'نیویارک $100k اکیلا',

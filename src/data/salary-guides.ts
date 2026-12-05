@@ -366,7 +366,7 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     salaryMajor: 65_000,
     currency: 'EUR',
     headlineSummary: '€65,000 per year places an individual well within the top 15% of income earners in France.',
-    lifestyleContext: 'Yields approximately €3,789/month net (30.1% effective rate) after French social charges and income tax withholding. After Paris rent (~€1,500) and Navigo pass, monthly savings average ~€1,100.',
+    lifestyleContext: 'Yields approximately €3,669/month net (32.3% effective rate) after French employee cotisations and income tax (prélèvement à la source). After Paris rent (~€1,500) and the full benchmark basket, monthly savings average ~€983.',
     benchmarkContext: 'Significantly higher than the French national median net wage (~€2,200/month).',
   },
 
@@ -514,7 +514,7 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     salaryMajor: 50_000,
     currency: 'EUR',
     headlineSummary: '€50,000 puts an individual in the top 15% of salary earners in Spain, affording high quality of life in Madrid.',
-    lifestyleContext: 'Net monthly pay is ~€2,962 (28.9% effective rate) after IRPF and Seguridad Social. With Chamberí or Salamanca rent (~€1,100/mo), savings easily exceed €960/month.',
+    lifestyleContext: 'Net monthly pay is €3,016 (27.6% effective rate) after IRPF (state + Madrid autonomous scales) and Seguridad Social — or €2,585 per payment on a 14-pagas contract. With typical Madrid rent (~€1,100/mo), savings average ~€1,021/month.',
     benchmarkContext: 'Far above the Spanish national average wage (~€27,000).',
   },
 };

@@ -694,7 +694,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
     metaDescription:
       'Financial breakdown of a €65,000 salary in Paris. See net take-home pay after French income tax and cotisations sociales, Parisian rents under rent control, and monthly savings.',
     directAnswer:
-      'Yes, €65,000 is an upper-middle professional salary in Paris, placing an earner in the top 15% of French wage earners and significantly outpacing the Île-de-France individual median wage (~€38,000). Under 2026 French statutory legislation (cotisations sociales and impôt sur le revenu prélèvement à la source), a single cadre professional takes home approximately €3,789 per month (€45,466 annually), representing an effective total deduction rate of 30.1%. With central Parisian 1-bedroom apartments leasing at the rent-controlled benchmark of ~€1,500/month, single professionals retain over €1,100 monthly in uncommitted savings.',
+      'Yes, €65,000 is an upper-middle professional salary in Paris, placing an earner in the top 15% of French wage earners and significantly outpacing the Île-de-France individual median wage (~€38,000). Under 2026 French statutory legislation (cotisations sociales and impôt sur le revenu prélèvement à la source), a single professional takes home approximately €3,669 per month (€44,029 annually), representing an effective total deduction rate of 32.3%. With central Parisian 1-bedroom apartments leasing at the rent-controlled benchmark of ~€1,500/month, single professionals retain roughly €983 monthly in uncommitted savings on the full benchmark basket.',
     sections: [
       {
         id: 'verdict',
@@ -708,8 +708,8 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'after-tax',
         h2: 'How much is €65K after tax in Paris?',
         paragraphs: [
-          'In France, gross salary is subject to employee social contributions (cotisations sociales: health, pension, unemployment, CSG/CRDS, typically ~22% for cadre employees), followed by progressive income tax (impôt sur le revenu) deducted at source.',
-          'On €65,000: Social contributions total approximately €14,300 (22.0%), leaving a taxable net of ~€50,700. After the standard 10% professional expense deduction, income tax under 2026 brackets equals ~€5,234 (8.1%). Total statutory deductions equal €19,534 (30.1% effective rate), leaving €45,466 in net annual take-home pay (€3,789 monthly).',
+          'In France, gross salary is subject to employee social contributions (cotisations sociales: CSG/CRDS, assurance vieillesse pension, Agirc-Arrco supplementary pension and CET — 20.7% of gross at this salary on the statutory non-cadre schedule; cadre employees add a small APEC contribution), followed by progressive income tax (impôt sur le revenu) deducted at source through the prélèvement à la source.',
+          'On €65,000: Social contributions total €13,447 (20.7%), leaving a net avant impôt of €51,553. The taxable net (net imposable) is €48,064 after adding back the non-deductible CSG/CRDS share (€1,852) and applying the standard 10% professional-expense abattement (€5,340). Income tax under the 2026 barème for a single person (1 part of quotient familial) equals €7,523 (11.6% of gross). Total statutory deductions equal €20,971 (32.3% effective rate), leaving €44,029 in net annual take-home pay (€3,669 monthly). A couple filing jointly on the same single salary pays only €2,490 of income tax (2 parts), lifting monthly net pay to €4,089.',
         ],
       },
       {
@@ -721,14 +721,14 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         table: {
           headers: ['Budget Category', 'Monthly Amount', '% of Net Take-Home'],
           rows: [
-            ['Net Take-Home Pay', '€3,789', '100.0%'],
-            ['Rent (Encadrement des Loyers 1-Bed Benchmark)', '€1,500', '39.6%'],
-            ['Charges Locatives, Electricity (EDF) & Internet', '€170', '4.5%'],
-            ['Groceries & Supermarket Essentials', '€320', '8.4%'],
-            ['Dining Out, Bistros & Entertainment', '€350', '9.2%'],
-            ['Navigo Pass (with 50% Employer Subsidy)', '€43', '1.1%'],
-            ['Mutuelle Complementary Health Insurance', '€50', '1.3%'],
-            ['Discretionary Savings / Livret A / Buffer', '€1,356', '35.8%'],
+            ['Net Take-Home Pay', '€3,669', '100.0%'],
+            ['Rent (Encadrement des Loyers 1-Bed Benchmark)', '€1,500', '40.9%'],
+            ['Charges Locatives, Electricity (EDF) & Internet', '€170', '4.6%'],
+            ['Groceries & Supermarket Essentials', '€320', '8.7%'],
+            ['Dining Out, Bistros & Entertainment', '€350', '9.5%'],
+            ['Navigo Pass (with 50% Employer Subsidy)', '€43', '1.2%'],
+            ['Mutuelle Complementary Health Insurance', '€50', '1.4%'],
+            ['Discretionary Savings / Livret A / Buffer', '€1,236', '33.7%'],
           ],
         },
       },
@@ -736,7 +736,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'neighborhoods',
         h2: 'Where to live in Paris on €65K',
         paragraphs: [
-          'With €3,789 in monthly net pay, French landlord screening rules (demanding net salary equal to 3× monthly rent) qualify you for rents up to €1,260 to €1,500/month.',
+          'With €3,669 in monthly net pay, French landlord screening rules (demanding net salary equal to 3× monthly rent) qualify you for rents up to ~€1,220/month on the strict rule, with guarantor products commonly bridging to the €1,500 benchmark.',
           'In the 11th arrondissement (Oberkampf, Bastille), lively bistro dining and metro access offer 1-bedrooms from €1,350 to €1,550. In the 15th or 14th arrondissements, quiet residential havens lease between €1,300 and €1,500. In the 18th (Montmartre, Lamarck) or 10th (Canal Saint-Martin), character Parisian flats rent from €1,250 to €1,450.',
         ],
       },
@@ -745,14 +745,14 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         h2: 'Single earner vs couple on €65K in Paris',
         paragraphs: [
           'For a single person, €65,000 affords independent living in intramuros Paris and annual savings exceeding €13,000.',
-          'For a couple living on a single €65K income, finances are comfortable. French quotient familial tax splitting reduces income tax significantly, increasing monthly net pay to roughly €4,050. Shared housing expenses allow a couple to save approximately €1,100 to €1,400 monthly.',
+          'For a couple living on a single €65K income, finances are comfortable. French quotient familial tax splitting (2 parts) cuts the income tax from €7,523 to €2,490, increasing monthly net pay to €4,089. Shared housing expenses allow a couple to save approximately €1,200 to €1,400 monthly.',
         ],
       },
       {
         id: 'methodology',
         h2: 'Methodology and primary source data',
         paragraphs: [
-          'Calculations are deterministically derived using LivWorthy’s statutory engine using Direction Générale des Finances Publiques (DGFiP) 2026 tax brackets and URSSAF cadre social contribution schedules. Housing costs benchmarked from INSEE and Prefecture de Paris Encadrement des Loyers data.',
+          'Calculations are deterministically derived using LivWorthy’s statutory engine using Direction Générale des Finances Publiques (DGFiP) 2026 tax brackets — including the quotient familial, its plafonnement and the décote — and URSSAF statutory employee contribution schedules. Housing costs benchmarked from INSEE and Prefecture de Paris Encadrement des Loyers data.',
         ],
       },
     ],
@@ -765,7 +765,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
       {
         question: 'What is €65K after tax per month in France?',
         answer:
-          'A gross salary of €65,000 yields approximately €3,789 per month in net take-home pay after cotisations sociales and French income tax deducted at source.',
+          'A gross salary of €65,000 yields €3,669 per month in net take-home pay (€44,029 per year) for a single person, after €13,447 of cotisations sociales and €7,523 of French income tax deducted at source.',
       },
       {
         question: 'How does French rent control work in Paris?',
@@ -1351,7 +1351,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
     metaDescription:
       'Detailed financial breakdown of a €50,000 salary in Madrid. See net take-home pay after Spanish IRPF tax and Seguridad Social, Chamberí rents, and monthly savings.',
     directAnswer:
-      'Yes, €50,000 is an upper-tier professional salary in Madrid, placing an earner comfortably in the top 12% of Spanish wage earners and significantly outperforming the Madrid individual median income (~€30,000) by over 65%. Under 2026 Spanish statutory tax legislation (IRPF State and Comunidad de Madrid regional brackets plus Seguridad Social), a single filer takes home approximately €2,962 per month (€35,549 annually), representing an effective tax rate of 28.9%. With central Madrid 1-bedroom apartments leasing at the INE benchmark of ~€1,100/month, single professionals retain over €950 monthly in uncommitted savings.',
+      'Yes, €50,000 is an upper-tier professional salary in Madrid, placing an earner comfortably in the top 12% of Spanish wage earners and significantly outperforming the Madrid individual median income (~€30,000) by over 65%. Under 2026 Spanish statutory tax legislation (IRPF state scale and Comunidad de Madrid autonomous scale plus Seguridad Social), a single filer takes home €3,016 per month (€36,190 annually), representing an effective total deduction rate of 27.6%. With central Madrid 1-bedroom apartments leasing at the INE benchmark of ~€1,100/month, single professionals retain roughly €1,021 monthly in uncommitted savings on the full benchmark basket.',
     sections: [
       {
         id: 'verdict',
@@ -1365,8 +1365,8 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'after-tax',
         h2: 'How much is €50K after tax in Madrid?',
         paragraphs: [
-          'Spanish wage withholdings consist of progressive personal income tax (IRPF), split equally between national (tramo estatal) and regional (tramo autonómico) scales, plus employee Social Security (Seguridad Social at 6.35%).',
-          'On €50,000 for 2026: Seguridad Social contributions total €3,175 (6.35%). IRPF income tax (after the standard personal allowance of €5,550 and earned income reductions) totals approximately €11,276. Total statutory deductions equal €14,451 (28.9% effective rate), leaving €35,549 in net annual pay (€2,962 monthly across 12 pay periods, or ~€2,539 across standard Spanish 14 pagas).',
+          'Spanish wage withholdings consist of progressive personal income tax (IRPF), charged through two scales on the same base — the national scale (tramo estatal, art. 63 LIRPF) and the autonomous-community scale (tramo autonómico) — plus employee Social Security (Seguridad Social at 6.50% in 2026, including the MEI employee share).',
+          'On €50,000 for 2026 in Madrid: Seguridad Social contributions total €3,250 (6.50%). IRPF is computed on a base of €44,750 (after social contributions, the art. 20 work-income reduction where applicable, and the €2,000 standard deductible expenses) and relieved by the personal minimum in each scale (€5,550 state; €5,956.65 in Madrid): the state cuota is €5,602 and the Madrid cuota €4,958, for total IRPF of €10,560. Total statutory deductions equal €13,810 (27.6% effective rate), leaving €36,190 in net annual pay (€3,016 monthly across 12 pay periods, or €2,585 per payment across the standard Spanish 14 pagas). The same salary in Catalonia nets €35,308 — Madrid’s autonomous scale is the lightest in mainland Spain.',
         ],
       },
       {
@@ -1378,14 +1378,14 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         table: {
           headers: ['Budget Category', 'Monthly Amount', '% of Net Take-Home'],
           rows: [
-            ['Net Take-Home Pay (12 Months)', '€2,962', '100.0%'],
-            ['Rent (INE 1-Bed Central Madrid Benchmark)', '€1,100', '37.1%'],
-            ['Comunidad & Utilities (Electric, Gas & Internet)', '€160', '5.4%'],
-            ['Groceries & Supermarket Essentials (Mercadona)', '€250', '8.4%'],
-            ['Dining Out, Tapas & Social Entertainment', '€300', '10.1%'],
-            ['Metro de Madrid Abono Transporte (Zone A)', '€55', '1.9%'],
+            ['Net Take-Home Pay (12 Months)', '€3,016', '100.0%'],
+            ['Rent (INE 1-Bed Central Madrid Benchmark)', '€1,100', '36.5%'],
+            ['Comunidad & Utilities (Electric, Gas & Internet)', '€160', '5.3%'],
+            ['Groceries & Supermarket Essentials (Mercadona)', '€250', '8.3%'],
+            ['Dining Out, Tapas & Social Entertainment', '€300', '9.9%'],
+            ['Metro de Madrid Abono Transporte (Zone A)', '€55', '1.8%'],
             ['Private Healthcare Complement (Sanitas / Adeslas)', '€60', '2.0%'],
-            ['Discretionary Savings / Investments / Buffer', '€1,037', '35.0%'],
+            ['Discretionary Savings / Investments / Buffer', '€1,091', '36.2%'],
           ],
         },
       },
@@ -1393,7 +1393,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'neighborhoods',
         h2: 'Where to live in Madrid on €50K',
         paragraphs: [
-          'With €2,962 in monthly net pay, target rental allocations between €1,000 and €1,250/month provide access to premier central neighborhoods.',
+          'With €3,016 in monthly net pay, target rental allocations between €1,000 and €1,250/month provide access to premier central neighborhoods.',
           'Chamberí (Almagro, Trafalgar) features traditional architecture, tree-lined avenues, and tapas bars with 1-bedrooms renting from €1,050 to €1,300. Malasaña and Chueca offer bohemian nightlife and boutique culture between €1,000 and €1,250. In Retiro or Arganzuela, park access and riverside green spaces lease from €950 to €1,200.',
         ],
       },
@@ -1422,12 +1422,12 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
       {
         question: 'What is €50K after tax in Spain?',
         answer:
-          'Under 2026 Spanish tax law, a gross salary of €50,000 yields approximately €2,962 per month (€35,549 annually across 12 monthly paychecks) after IRPF and Social Security withholdings.',
+          'Under 2026 Spanish tax law, a gross salary of €50,000 in Madrid yields €3,016 per month (€36,190 annually across 12 monthly paychecks, or €2,585 per payment over 14 pagas) after IRPF and Social Security withholdings. The region matters: in Catalonia the same salary nets €35,308 per year.',
       },
       {
         question: 'Is Madrid cheaper to live in than Barcelona?',
         answer:
-          'Living costs in Madrid and Barcelona are very similar. Central rents and groceries are roughly comparable, though Madrid offers slightly lower regional IRPF income tax rates.',
+          'Living costs in Madrid and Barcelona are very similar — central rents and groceries are roughly comparable — but Madrid’s autonomous IRPF scale is the lowest in mainland Spain: on a €50,000 salary you keep €883 more per year than in Catalonia.',
       },
     ],
     relatedLinks: [

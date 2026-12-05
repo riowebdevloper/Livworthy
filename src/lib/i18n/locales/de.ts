@@ -71,6 +71,9 @@ export const deDictionary: I18nDictionary = {
     dependentsLabel: 'Unterhaltsberechtigte Kinder',
     thirtyPercentRulingLabel: '30%-Regelung (Expat-Regelung)',
     thirtyPercentRulingHelp: 'Ich habe einen gültigen Bescheid zur niederländischen 30%-Regelung (Belastingdienst)',
+    pagasLabel: 'Auszahlungen pro Jahr (pagas)',
+    pagasHelp: 'Bei 14 pagas wird dasselbe Jahresnetto auf 14 Auszahlungen verteilt (zwei zusätzliche Auszahlungen, meist im Juni/Juli und Dezember).',
+    pagasNetLabel: 'Netto pro Auszahlung',
     btnCalculate: 'Nettogehalt & Kaufkraft berechnen',
     quickScenarios: {
       nyc100k: 'NYC $100k Single',

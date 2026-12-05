@@ -16,6 +16,14 @@ export interface TaxProfile {
    * decision (beschikking); eligibility itself is not adjudicated here.
    */
   thirtyPercentRuling?: boolean;
+  /**
+   * Spain only: number of salary payments per year (pagas). Spanish
+   * employment contracts pay either 12 monthly payments or 14 (12 monthly
+   * plus extra payments in June/July and December). The annual tax result
+   * is identical either way; the field only drives the per-payment
+   * take-home figure (TaxResult.netPerPayPeriod). Defaults to 12.
+   */
+  pagas?: 12 | 14;
 }
 
 export interface TaxBracket {
@@ -52,6 +60,10 @@ export interface TaxResult {
   netIncome: Money; // Take-home pay
   monthlyNetIncome: Money;
   biweeklyNetIncome: Money;
+  /** Spain only: number of salary payments per year the result was modeled with (12 or 14 pagas). */
+  payPeriodsPerYear?: number;
+  /** Spain only: take-home pay per payment (annual net / payPeriodsPerYear). */
+  netPerPayPeriod?: Money;
   effectiveTaxRate: number; // (totalTax + socialContributions) / grossIncome
   marginalTaxRate: number; // combined top bracket
   components: TaxComponentBreakdown[];

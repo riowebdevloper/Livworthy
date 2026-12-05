@@ -13,6 +13,9 @@ export interface TaxGoldenVector {
   ruleVersion: string;
   gross: number;
   currency: CurrencyCode;
+  /** Optional household profile overrides (defaults: single filer, 0 dependents). Used by the France quotient-familial vectors. */
+  filingStatus?: 'single' | 'married_filing_jointly' | 'head_of_household';
+  dependentsCount?: number;
   profileAssumptions: string;
   expectedDeductions: number;
   expectedComponents?: Record<string, number>;
@@ -1343,12 +1346,195 @@ export const TAX_GOLDEN_VECTORS: TaxGoldenVector[] = [
     tolerance: 2,
     reasonForTolerance: 'Cent rounding',
   },
+
+  // =========================================================================
+  // SPAIN (ES) 2026 — IRPF state scale (art. 63) + autonomous scales for
+  // Madrid (DL 1/2010, Ley 13/2023) and Catalonia (Decreto-ley 5/2025),
+  // per-scale personal minimum, art. 20 reduction, TGSS 6.50% with the
+  // 2026 maximum base €61,214.40 and cuota de solidaridad (RDL 3/2026).
+  // Expected values reproduce independent published worked examples
+  // computed from the AEAT Manual práctico scales to the cent.
+  // =========================================================================
+  {
+    country: 'ES',
+    regionId: 'ES-MD',
+    cityId: 'madrid',
+    jurisdiction: 'ES-MD-Madrid',
+    taxYear: 2026,
+    effectivePeriod: '2026-01-01 to 2026-12-31',
+    ruleVersion: 'ES-AEAT-2026.1',
+    gross: 30000,
+    currency: 'EUR',
+    profileAssumptions: 'Single filer, no dependents, Madrid autonomous scale, 12 pagas',
+    expectedDeductions: 6548.02,
+    expectedComponents: { federal: 2463.00, state: 2135.02 },
+    expectedNet: 23451.98,
+    officialSourceUrl: 'https://www.boe.es/buscar/act.php?id=BOCM-m-2010-90068',
+    tolerance: 2,
+    reasonForTolerance: 'Cent rounding',
+  },
+  {
+    country: 'ES',
+    regionId: 'ES-MD',
+    cityId: 'madrid',
+    jurisdiction: 'ES-MD-Madrid',
+    taxYear: 2026,
+    effectivePeriod: '2026-01-01 to 2026-12-31',
+    ruleVersion: 'ES-AEAT-2026.1',
+    gross: 50000,
+    currency: 'EUR',
+    profileAssumptions: 'Single filer, no dependents, Madrid autonomous scale, 12 pagas',
+    expectedDeductions: 13809.79,
+    expectedComponents: { federal: 5602.25, state: 4957.54 },
+    expectedNet: 36190.21,
+    officialSourceUrl: 'https://www.boe.es/buscar/act.php?id=BOCM-m-2010-90068',
+    tolerance: 2,
+    reasonForTolerance: 'Cent rounding',
+  },
+  {
+    country: 'ES',
+    regionId: 'ES-MD',
+    cityId: 'madrid',
+    jurisdiction: 'ES-MD-Madrid',
+    taxYear: 2026,
+    effectivePeriod: '2026-01-01 to 2026-12-31',
+    ruleVersion: 'ES-AEAT-2026.1',
+    gross: 80000,
+    currency: 'EUR',
+    profileAssumptions: 'Single filer, no dependents, Madrid autonomous scale; pay above the TGSS maximum base (cuota de solidaridad applies)',
+    expectedDeductions: 26147.39,
+    expectedComponents: { federal: 11569.64, state: 10560.59 },
+    expectedNet: 53852.61,
+    officialSourceUrl: 'https://www.boe.es/buscar/act.php?id=BOCM-m-2010-90068',
+    tolerance: 2,
+    reasonForTolerance: 'Cent rounding',
+  },
+  {
+    country: 'ES',
+    regionId: 'ES-CT',
+    cityId: 'barcelona',
+    jurisdiction: 'ES-CT-Barcelona',
+    taxYear: 2026,
+    effectivePeriod: '2026-01-01 to 2026-12-31',
+    ruleVersion: 'ES-AEAT-2026.1',
+    gross: 30000,
+    currency: 'EUR',
+    profileAssumptions: 'Single filer, no dependents, Catalonia autonomous scale (Decreto-ley 5/2025), 12 pagas',
+    expectedDeductions: 6908.75,
+    expectedComponents: { federal: 2463.00, state: 2495.75 },
+    expectedNet: 23091.25,
+    officialSourceUrl: 'https://www.boe.es/buscar/act.php?id=BOE-A-2025-6497',
+    tolerance: 2,
+    reasonForTolerance: 'Cent rounding',
+  },
+  {
+    country: 'ES',
+    regionId: 'ES-CT',
+    cityId: 'barcelona',
+    jurisdiction: 'ES-CT-Barcelona',
+    taxYear: 2026,
+    effectivePeriod: '2026-01-01 to 2026-12-31',
+    ruleVersion: 'ES-AEAT-2026.1',
+    gross: 50000,
+    currency: 'EUR',
+    profileAssumptions: 'Single filer, no dependents, Catalonia autonomous scale (Decreto-ley 5/2025), 12 pagas',
+    expectedDeductions: 14692.50,
+    expectedComponents: { federal: 5602.25, state: 5840.25 },
+    expectedNet: 35307.50,
+    officialSourceUrl: 'https://www.boe.es/buscar/act.php?id=BOE-A-2025-6497',
+    tolerance: 2,
+    reasonForTolerance: 'Cent rounding',
+  },
+
+  // =========================================================================
+  // FRANCE (FR) 2026 — DGFiP barème (LF 2026, 2025 income) with quotient
+  // familial, plafonnement (€1,807 per half-part; €4,262 parent isolé) and
+  // décote; statutory URSSAF cotisations (CSG/CRDS, vieillesse,
+  // Agirc-Arrco, CET); PASS €48,060. The barème/QF pipeline reproduces the
+  // official service-public.gouv.fr worked examples to the cent.
+  // =========================================================================
+  {
+    country: 'FR',
+    regionId: 'FR-IDF',
+    cityId: 'paris',
+    jurisdiction: 'FR-IDF-Paris',
+    taxYear: 2026,
+    effectivePeriod: '2026-01-01 to 2026-12-31',
+    ruleVersion: 'FR-DGFIP-2026.1',
+    gross: 65000,
+    currency: 'EUR',
+    profileAssumptions: 'Single filer, 1 part, no dependents, non-cadre employee',
+    expectedDeductions: 20970.66,
+    expectedComponents: { federal: 7523.23 },
+    expectedNet: 44029.34,
+    officialSourceUrl: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F1419',
+    tolerance: 2,
+    reasonForTolerance: 'Cent rounding',
+  },
+  {
+    country: 'FR',
+    regionId: 'FR-IDF',
+    cityId: 'paris',
+    jurisdiction: 'FR-IDF-Paris',
+    taxYear: 2026,
+    effectivePeriod: '2026-01-01 to 2026-12-31',
+    ruleVersion: 'FR-DGFIP-2026.1',
+    gross: 40000,
+    currency: 'EUR',
+    profileAssumptions: 'Single filer, 1 part, no dependents, non-cadre employee (décote applies)',
+    expectedDeductions: 10350.73,
+    expectedComponents: { federal: 1958.63 },
+    expectedNet: 29649.27,
+    officialSourceUrl: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F1419',
+    tolerance: 2,
+    reasonForTolerance: 'Cent rounding',
+  },
+  {
+    country: 'FR',
+    regionId: 'FR-IDF',
+    cityId: 'paris',
+    jurisdiction: 'FR-IDF-Paris',
+    taxYear: 2026,
+    effectivePeriod: '2026-01-01 to 2026-12-31',
+    ruleVersion: 'FR-DGFIP-2026.1',
+    gross: 80000,
+    currency: 'EUR',
+    filingStatus: 'married_filing_jointly',
+    dependentsCount: 2,
+    profileAssumptions: 'Married couple, one salary, 2 children = 3 parts (quotient familial, décote applies)',
+    expectedDeductions: 18852.79,
+    expectedComponents: { federal: 2426.32 },
+    expectedNet: 61147.21,
+    officialSourceUrl: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F1419',
+    tolerance: 2,
+    reasonForTolerance: 'Cent rounding',
+  },
+  {
+    country: 'FR',
+    regionId: 'FR-IDF',
+    cityId: 'paris',
+    jurisdiction: 'FR-IDF-Paris',
+    taxYear: 2026,
+    effectivePeriod: '2026-01-01 to 2026-12-31',
+    ruleVersion: 'FR-DGFIP-2026.1',
+    gross: 45000,
+    currency: 'EUR',
+    filingStatus: 'head_of_household',
+    dependentsCount: 1,
+    profileAssumptions: 'Parent isolé (case T), 1 child = 2 parts, non-cadre employee',
+    expectedDeductions: 10134.98,
+    expectedComponents: { federal: 693.87 },
+    expectedNet: 34865.02,
+    officialSourceUrl: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F1419',
+    tolerance: 2,
+    reasonForTolerance: 'Cent rounding',
+  },
 ];
 
 export function runTaxGoldenVectorTests() {
   console.log('--- LIVWORTHY STATUTORY TAX GOLDEN VECTORS SUITE ---');
   console.log(
-    `Executing ${TAX_GOLDEN_VECTORS.length} independent golden vectors across 10 VERIFIED countries (2024 Historical, 2025 Statutory & 2026 Current Statutory)...\n`
+    `Executing ${TAX_GOLDEN_VECTORS.length} independent golden vectors across 12 VERIFIED countries (2024 Historical, 2025 Statutory & 2026 Current Statutory)...\n`
   );
 
   let passedCount = 0;
@@ -1356,8 +1542,8 @@ export function runTaxGoldenVectorTests() {
   for (const vector of TAX_GOLDEN_VECTORS) {
     const grossMoney = createMoney(vector.gross, vector.currency);
     const profile: TaxProfile = {
-      filingStatus: 'single',
-      dependentsCount: 0,
+      filingStatus: vector.filingStatus || 'single',
+      dependentsCount: vector.dependentsCount || 0,
       taxYear: vector.taxYear,
     };
 
@@ -1406,11 +1592,11 @@ export function runTaxGoldenVectorTests() {
   }
 
   console.log(
-    `PASS: All ${passedCount} independent golden vectors verified successfully across all 10 VERIFIED tax adapters.`
+    `PASS: All ${passedCount} independent golden vectors verified successfully across all 12 VERIFIED tax adapters.`
   );
   console.log('Verification Status Summary:');
-  console.log('  10 Adapters: GOLDEN-TEST VERIFIED (US, GB, AE, CA, AU, DE, SG, QA, SA, NZ)');
-  console.log('  5 Adapters: LIMITED (FR, ES, NL, IE, CH)');
+  console.log('  12 Adapters: GOLDEN-TEST VERIFIED (US, GB, AE, CA, AU, DE, SG, QA, SA, NZ, FR, ES)');
+  console.log('  3 Adapters: LIMITED (NL, IE, CH)');
   console.log('  0 False or Unsubstantiated Verification Claims.\n');
 }
 

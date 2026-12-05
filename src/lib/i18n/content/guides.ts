@@ -780,6 +780,238 @@ export const LOCALIZED_GUIDES: Record<string, Record<string, LocalizedGuideConte
       status: 'PUBLISHED',
     },
   },
+  'madrid-50k': {
+    en: {
+      guideSlug: 'madrid-50k',
+      locale: 'en',
+      title: 'Is €50K a Good Salary in Madrid? (2026 Reality Check)',
+      h1: 'Is €50K a Good Salary in Madrid?',
+      directAnswer: 'Yes. €50,000 gross in Madrid leaves €36,190 net per year — €3,016 per month over 12 payments, or €2,585 per payment over 14 pagas. Social contributions are €3,250 (6.50%) and IRPF is €10,560, split between the state cuota (€5,602) and the Madrid regional cuota (€4,958). After typical rent of €1,100 and about €895 of monthly living costs, roughly €1,021 per month remains.',
+      intro: 'Madrid combines Spain’s highest salaries with moderate capital-city costs. This guide walks through the full calculation for €50,000: the two IRPF scales, the 12 vs 14 pagas question, and what is left after Madrid living costs.',
+      breakdownNarrative: 'The deductions are Seguridad Social (€3,250 per year at 6.50%) and IRPF (€10,560), which is charged in two parts — a state scale and the Community of Madrid’s own scale, the lightest in mainland Spain. In Catalonia the same salary nets €882 less per year. Net pay of €3,016 per month compares with typical Madrid 1-bedroom rent of €1,100, so a single renter keeps about a third of take-home pay after all benchmark costs.',
+      recommendation: 'Judge any Madrid offer by three numbers: the annual net in your autonomous community, a realistic rent in your target district, and your everyday budget. Our salary-after-tax calculator runs your own scenario — including 12 or 14 pagas — in seconds.',
+      faq: [
+        {
+          question: 'How much net is €50,000 gross in Madrid?',
+          answer: 'For a single person with no children: €36,190 per year, or €3,016 per month over 12 payments (€2,585 per payment over 14 pagas), after €3,250 of social contributions and €10,560 of IRPF.',
+        },
+        {
+          question: 'Is 12 or 14 pagas better?',
+          answer: 'The annual net is identical either way. With 14 pagas each monthly payment is smaller and you receive two extra payments (usually in June/July and December); with 12, the same money arrives in larger monthly payments.',
+        },
+      ],
+      seoTitle: 'Is €50K a Good Salary in Madrid? Net Pay & Living Costs (2026)',
+      seoDescription: 'See what €50,000 gross really leaves in Madrid: €3,016 net per month after Seguridad Social and both IRPF scales, minus rent and living costs.',
+      status: 'PUBLISHED',
+    },
+    es: {
+      guideSlug: 'madrid-50k',
+      locale: 'es',
+      title: 'Sueldo neto en Madrid: cuánto te queda de 50.000 € brutos',
+      h1: 'De 50.000 € brutos a tu cuenta: el sueldo neto real en Madrid',
+      directAnswer: 'Con un sueldo bruto de 50.000 € al año en Madrid, el neto es de 36.190,21 € al año: 3.015,85 € al mes en 12 pagas, o 2.585,02 € por paga en 14 pagas. La Seguridad Social se lleva 3.250 € (el 6,50 %) y el IRPF, 10.559,79 € — 5.602,25 € de cuota estatal y 4.957,54 € de cuota autonómica madrileña. La carga total es del 27,6 %. Tras un alquiler típico de 1.100 € y unos 895 € de gastos, te quedan unos 1.021 € al mes.',
+      intro: 'En España las ofertas se anuncian en bruto anual, y esa cifra dice muy poco de lo que llega a tu cuenta. En Madrid, además, no basta con aplicar «el IRPF» como si fuera un solo impuesto: hay dos escalas, la estatal y la autonómica, y la de Madrid es la más baja de la España peninsular. Esta guía deshace la cuenta completa de un sueldo de 50.000 € — Seguridad Social, las dos cuotas, 12 o 14 pagas y coste de vida — hasta el número que importa: lo que te queda a fin de mes.',
+      breakdownNarrative: 'De 50.000 € brutos se descuentan 3.250 € de Seguridad Social y 10.559,79 € de IRPF (5.602,25 € estatales y 4.957,54 € autonómicos). Quedan 36.190,21 € netos: 3.015,85 € al mes en 12 pagas o 2.585,02 € por paga en 14. En Cataluña el neto bajaría a 35.307,50 €. Tras 1.100 € de alquiler y 895 € de gastos, sobran unos 1.021 € al mes.',
+      sections: [
+        {
+          heading: 'La cuenta completa, paso a paso',
+          paragraphs: [
+            'Empezamos por el principio: 50.000 € brutos al año. El primer descuento no es el IRPF, sino la Seguridad Social: el 6,50 % de tu base de cotización, 3.250 € al año (270,83 € al mes). Ese 6,50 % se reparte en 2026 entre contingencias comunes (4,70 %), desempleo (1,55 %), formación profesional (0,10 %) y el mecanismo de equidad intergeneracional, el MEI (0,15 %); tu empresa paga además en torno a otro 30 % que no aparece en tu nómina. La cotización tiene un tope — 61.214,40 € de base anual en 2026 — que con este sueldo aún no se alcanza. Lo que queda tras cotizar, 46.750 €, es tu rendimiento neto del trabajo, el punto de partida del impuesto.',
+            'Antes de aplicar las escalas, la ley permite restar dos cosas. La primera es la reducción por rendimientos del trabajo del artículo 20: con 46.750 € ya no te corresponde, porque se agota al llegar a 19.747,50 € (en rentas bajas llega hasta 7.302 €, y por eso los sueldos modestos pagan proporcionalmente mucho menos). La segunda son los 2.000 € fijos de otros gastos deducibles. Tu base liquidable queda así en 44.750 €.',
+            'Sobre esos 44.750 € se calculan las dos cuotas del IRPF de la siguiente sección: 5.602,25 € de cuota estatal y 4.957,54 € de cuota autonómica, en total 10.559,79 €. La resta final: 50.000 € menos 3.250 € menos 10.559,79 € igual a 36.190,21 € netos al año. La retención de tu nómina es este impuesto cobrado por adelantado: si tu único ingreso es este sueldo, retención y cuota final coinciden casi al céntimo.',
+          ],
+        },
+        {
+          heading: 'Dos escalas, un solo impuesto: así funciona el IRPF en Madrid',
+          paragraphs: [
+            'El IRPF se cobra en dos mitades. La escala estatal (artículo 63 de la Ley del IRPF) es igual en toda España: del 9,5 % al 24,5 % en seis tramos. La otra mitad la fija cada comunidad autónoma con su propia escala, y ahí Madrid juega en otra liga.',
+            'La escala madrileña tiene solo cinco tramos y tipos más bajos: 8,5 % hasta 13.362,22 €, 10,7 % hasta 19.004,63 €, 12,8 % hasta 35.425,68 €, 17,4 % hasta 57.320,40 € y 20,5 % a partir de ahí. Además, el mínimo personal — la parte de renta que no tributa — se aplica dentro de cada escala: 5.550 € en la estatal y 5.956,65 € en la madrileña, porque Madrid lo tiene aumentado. Por eso la cuota estatal del ejemplo es 5.602,25 € y la autonómica, 4.957,54 €, aunque ambas parten de la misma base.',
+            'Un detalle clave: tu tipo marginal — lo que pagarías por el próximo euro — suma los dos tramos en los que cae tu base: 18,5 % estatal más 17,4 % madrileño, un 35,9 %. Pero tu tipo efectivo de IRPF es mucho menor, un 21,1 %, porque los primeros euros tributan a los tipos bajos. Confundir marginal y efectivo es el error más común al valorar una oferta.',
+          ],
+        },
+        {
+          heading: 'Madrid frente a Cataluña: 883 € al año por el mismo trabajo',
+          paragraphs: [
+            'Traslada este mismo sueldo a Barcelona y la cuenta cambia sin que cambie el trabajo. Cataluña aplica desde 2025 una escala propia de ocho tramos, del 9,5 % al 25,5 %, y su cuota autonómica sobre la misma base es de 5.840,25 €. El neto anual baja a 35.307,50 €: 882,71 € menos al año que en Madrid, unos 74 € al mes, solo por residir en otra comunidad.',
+            'Las comunidades sin escala propia aplican la supletoria del artículo 74, idéntica a la estatal; con ella, el neto de 50.000 € sería de 35.545,50 €, también por debajo de Madrid. El País Vasco y Navarra quedan fuera: recaudan el IRPF con normas forales propias. Conclusión práctica: en España, comparar ofertas entre ciudades sin mirar la escala autonómica es comparar mal.',
+          ],
+        },
+        {
+          heading: '12 o 14 pagas: qué cambia y qué no cambia',
+          paragraphs: [
+            'La pregunta clásica de las calculadoras españolas tiene una respuesta corta: el neto anual no cambia ni un céntimo. Con 12 pagas cobras 3.015,85 € al mes. Con 14, cobras 2.585,02 € por paga — las doce mensuales más las dos extraordinarias, normalmente en junio o julio y en diciembre — y la suma es exactamente los mismos 36.190,21 €. Seguridad Social e IRPF se calculan sobre el salario anual, no sobre el número de pagas.',
+            'Lo que sí cambia es tu flujo de caja. Con 14 pagas, el mes a mes es más justo (2.585,02 € frente a unos 1.995 € de gastos típicos) y las extras funcionan como un ahorro forzoso que llega en verano y en Navidad. Con 12 pagas, tú decides qué hacer con la diferencia. Ninguna opción es «mejor» fiscalmente. Eso sí: al comparar ofertas, exige siempre la cifra anual, porque un mensual aparentemente mayor puede ser el mismo salario en 12 pagas.',
+          ],
+        },
+        {
+          heading: 'Coste de vida en Madrid: en qué se va el neto',
+          paragraphs: [
+            'El alquiler manda. Nuestro dato de referencia para Madrid, construido sobre estadísticas del INE, sitúa un piso de un dormitorio en 1.100 € al mes (el de dos dormitorios ronda 1.500 €). Salamanca o Chamberí quedan por encima; los distritos bien comunicados fuera de la M-30, por debajo. Frente a un neto de 3.015,85 €, ese alquiler se lleva el 36,5 %: alto, pero lejos del 45–50 % de París o Londres.',
+            'El resto de la cesta mensual suma unos 895 €: 260 € de alimentación, 170 € de restaurantes, 160 € de suministros (luz, agua, calefacción), 35 € de internet, 20 € de móvil, 55 € de transporte — el abono mensual madrileño —, 25 € de salud y 170 € de ocio. En total, 1.995 € al mes de gasto típico para una persona sola que alquila. Son cifras de referencia: compartir piso o elegir un distrito más barato las reduce mucho.',
+          ],
+        },
+        {
+          heading: 'Lo que queda a fin de mes',
+          paragraphs: [
+            'La resta final: 3.015,85 € de neto mensual menos 1.995 € de gastos dejan 1.020,85 € al mes, unos 12.250 € al año — una capacidad de ahorro del 33,8 % sobre el neto. Permite construir un colchón, invertir con regularidad o asumir un gasto grande sin deuda. Con 14 pagas la foto mensual es más estrecha, pero las extras devuelven el mismo total anual.',
+            'Tres factores mueven este resultado: el alquiler (cada 100 € de renta son 100 € de ahorro), la comunidad autónoma (883 € al año entre Madrid y Cataluña) y el bruto negociado: por encima de esta base, cada 1.000 € extra dejan unos 599 € netos tras la Seguridad Social (6,50 %) y el IRPF al marginal combinado del 35,9 %. Quien conoce estas palancas negocia con ventaja.',
+          ],
+        },
+      ],
+      recommendation: 'Valora cualquier oferta en Madrid con tres cifras: el neto anual con la escala de tu comunidad, un alquiler realista en tu distrito y tu cesta mensual de gastos. En nuestra calculadora de sueldo neto repites esta cuenta con tu salario, tu comunidad y 12 o 14 pagas en menos de un minuto.',
+      recommendationHeading: 'Nuestra recomendación',
+      faq: [
+        {
+          question: '¿Cuánto es el neto de 50.000 € brutos en Madrid?',
+          answer: 'Para una persona soltera sin hijos: 36.190,21 € al año — 3.015,85 € al mes en 12 pagas o 2.585,02 € por paga en 14. Se descuentan 3.250 € de Seguridad Social y 10.559,79 € de IRPF.',
+        },
+        {
+          question: '¿Se paga menos IRPF en Madrid que en Cataluña?',
+          answer: 'Sí. Con 50.000 € brutos, la cuota autonómica es de 4.957,54 € en Madrid frente a 5.840,25 € en Cataluña: el neto anual es 882,71 € mayor en Madrid. La escala estatal es idéntica; toda la diferencia está en la autonómica.',
+        },
+        {
+          question: '¿Es mejor cobrar en 12 o en 14 pagas?',
+          answer: 'Fiscalmente es indiferente: el neto anual es el mismo, 36.190,21 €. Con 14 pagas recibes menos al mes (2.585,02 €) y dos extras en verano y Navidad; con 12, más cada mes (3.015,85 €). Es flujo de caja, no impuestos.',
+        },
+        {
+          question: '¿La retención de mi nómina es el impuesto definitivo?',
+          answer: 'La retención es un anticipo mensual. Si tu único ingreso es un sueldo de un solo pagador, coincide casi exactamente con la cuota final del IRPF, como en este ejemplo. Con otros ingresos o deducciones, la declaración ajusta la diferencia.',
+        },
+      ],
+      faqHeading: 'Preguntas frecuentes',
+      sources: [
+        { name: 'Agencia Tributaria: Manual práctico de Renta — escalas estatal y autonómicas del IRPF', url: 'https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos.html' },
+        { name: 'BOE: Decreto Legislativo 1/2010 — texto refundido tributario de la Comunidad de Madrid (escala autonómica)', url: 'https://www.boe.es/buscar/act.php?id=BOCM-m-2010-90068' },
+        { name: 'Seguridad Social: bases y tipos de cotización', url: 'https://www.seg-social.es' },
+        { name: 'Instituto Nacional de Estadística (INE): indicadores de vivienda y precios', url: 'https://www.ine.es' },
+      ],
+      sourcesHeading: 'Fuentes',
+      relatedLinks: [
+        { href: '/es/salary-after-tax', label: 'Calcula tu sueldo neto en España' },
+        { href: '/countries/es', label: 'España: salarios, impuestos y coste de vida' },
+        { href: '/cities/madrid', label: 'Madrid: salarios y coste de vida' },
+        { href: '/guides/madrid-50k', label: 'Versión en inglés de esta guía' },
+      ],
+      seoTitle: 'Sueldo neto en Madrid: 50.000 € brutos → 3.015,85 € al mes',
+      seoDescription: '50.000 € brutos en Madrid dejan 36.190,21 € netos al año (3.015,85 €/mes en 12 pagas o 2.585,02 € en 14). IRPF estatal y autonómico, Seguridad Social y coste de vida, paso a paso.',
+      status: 'PUBLISHED',
+    },
+  },
+  'paris-65k': {
+    en: {
+      guideSlug: 'paris-65k',
+      locale: 'en',
+      title: 'Is €65K a Good Salary in Paris? (2026 Reality Check)',
+      h1: 'Is €65K a Good Salary in Paris?',
+      directAnswer: 'Yes, with tight housing math. €65,000 gross in Paris leaves €44,029 net per year — €3,669 per month — for a single person. Employee contributions are €13,447 (20.7% of gross) and income tax is €7,523, a 32.3% total burden. The taxable net (net imposable) is €48,064, higher than the €51,553 net before tax suggests once non-deductible CSG is added back. After typical rent of €1,500 and about €1,186 of monthly living costs, roughly €983 per month remains.',
+      intro: 'Paris pays France’s top salaries and charges its top rents. This guide walks through the full calculation for €65,000: the cotisations, the quotient familial, withholding at source, and what is left after Paris living costs.',
+      breakdownNarrative: 'The deductions are employee cotisations (€13,447 per year: CSG/CRDS, vieillesse pension, Agirc-Arrco, CET) and income tax (€7,523), computed on a net imposable of €48,064 after the 10% work-expenses abattement. A couple filing jointly on the same single salary would pay only €2,490 of tax thanks to the quotient familial. Net pay of €3,669 per month compares with typical Paris 1-bedroom rent of €1,500 — 41% of take-home pay.',
+      recommendation: 'Judge any Paris offer by three numbers: the net à payer for your household composition, a realistic rent in your target arrondissement or suburb, and your everyday budget. Our salary-after-tax calculator runs your own scenario — single, couple, or with children — in seconds.',
+      faq: [
+        {
+          question: 'How much net is €65,000 gross in Paris?',
+          answer: 'For a single person: €44,029 per year, or €3,669 per month, after €13,447 of employee contributions and €7,523 of income tax.',
+        },
+        {
+          question: 'What is the difference between net imposable and net à payer?',
+          answer: 'The net imposable (€48,064 here) is the tax base: gross minus deductible contributions, plus the non-deductible CSG/CRDS share added back, minus the 10% abattement. The net à payer (€44,029) is what actually reaches your bank after tax.',
+        },
+      ],
+      seoTitle: 'Is €65K a Good Salary in Paris? Net Pay & Living Costs (2026)',
+      seoDescription: 'See what €65,000 gross really leaves in Paris: €3,669 net per month after cotisations and income tax, minus rent and living costs.',
+      status: 'PUBLISHED',
+    },
+    fr: {
+      guideSlug: 'paris-65k',
+      locale: 'fr',
+      title: 'Salaire net à Paris : ce qu’il reste vraiment de 65 000 € brut',
+      h1: 'De 65 000 € brut au net à payer : le vrai calcul à Paris',
+      directAnswer: 'Avec un salaire brut de 65 000 € à Paris, le net à payer est de 44 029,34 € par an, soit 3 669,11 € par mois, pour une personne seule. Les cotisations salariales prélèvent 13 447,43 € (20,7 % du brut) et l’impôt sur le revenu 7 523,23 €, soit une charge totale de 32,3 %. Le revenu net imposable, lui, s’établit à 48 064,12 € : c’est sur cette base — et non sur le salaire payé — que l’impôt est calculé. Après un loyer type de 1 500 € et environ 1 186 € de dépenses mensuelles, il reste près de 983 € par mois.',
+      intro: 'En France, les offres s’expriment en brut annuel, mais entre le brut et le virement sur votre compte, il y a la fiche de paie la plus dense d’Europe : une vingtaine de lignes de cotisations, puis un impôt calculé par foyer, pas par personne. Ce guide refait le calcul complet pour 65 000 € à Paris — cotisations, net imposable, quotient familial, prélèvement à la source — jusqu’au coût de la vie parisien et à ce qu’il reste à la fin du mois.',
+      breakdownNarrative: 'Sur 65 000 € bruts, les cotisations salariales retirent 13 447,43 € et l’impôt sur le revenu 7 523,23 €, calculé sur un net imposable de 48 064,12 € après abattement de 10 %. Il reste 44 029,34 €, soit 3 669,11 € par mois. Un couple imposé en commun sur ce même salaire unique ne paierait que 2 489,66 € d’impôt grâce au quotient familial. Face à un loyer type de 1 500 € et 1 186 € de dépenses, il reste environ 983 € par mois.',
+      sections: [
+        {
+          heading: 'Le calcul complet, étape par étape',
+          paragraphs: [
+            'Point de départ : 65 000 € bruts annuels, le chiffre de votre contrat. Premier prélèvement, les cotisations salariales : 13 447,43 €, détaillées plus bas. Il reste 51 552,57 €, le « net avant impôt », soit 4 296,05 € par mois. C’est le montant sur lequel votre employeur applique le prélèvement à la source.',
+            'Deuxième étape, souvent mal comprise : le revenu net imposable. On réintègre d’abord la part non déductible de la CSG/CRDS — 1 852,01 € — car cette fraction n’a pas vocation à réduire l’impôt. Puis on applique l’abattement forfaitaire de 10 % pour frais professionnels, soit 5 340,46 € (plafonné à 14 555 € pour les revenus 2025). Résultat : un net imposable de 48 064,12 €, supérieur au net réellement perçu avant impôt une fois l’abattement appliqué — c’est normal, et c’est la base du barème.',
+            'Troisième étape : le barème progressif, appliqué par part de quotient familial. Pour une personne seule (1 part) : 0 % jusqu’à 11 600 €, 11 % jusqu’à 29 579 €, 30 % jusqu’à 84 577 €. L’impôt ressort à 7 523,23 €, soit 11,6 % du brut — très loin des 30 % de la tranche marginale, qui ne s’applique qu’au dernier euro gagné. Reste le net à payer : 44 029,34 € par an, 3 669,11 € par mois.',
+          ],
+        },
+        {
+          heading: 'Trois « nets » à ne pas confondre',
+          paragraphs: [
+            'La fiche de paie française affiche trois nets différents, et les confondre fausse toutes les comparaisons. Le net avant impôt (51 552,57 € ici) est le brut moins les cotisations. Le net imposable (48 064,12 €) est une base de calcul fiscale : il sert à l’administration, pas à votre budget — il réintègre la CSG non déductible et déduit l’abattement de 10 %. Le net à payer (44 029,34 €) est le seul qui compte au quotidien : c’est le virement mensuel, impôt déjà prélevé.',
+            'Quand un employeur ou un simulateur annonce un « net », vérifiez toujours duquel il s’agit. À 65 000 € bruts, l’écart entre le net imposable et le net à payer dépasse 4 000 € par an.',
+          ],
+        },
+        {
+          heading: 'Les cotisations : 20,7 % qui financent la protection sociale',
+          paragraphs: [
+            'Les 13 447,43 € de cotisations se décomposent en quatre blocs. La CSG/CRDS, 6 194,66 € : 9,7 % assis sur 98,25 % du brut, qui finance la protection sociale au sens large. L’assurance vieillesse, 3 576,14 € : 6,90 % dans la limite du plafond de la Sécurité sociale (48 060 € en 2026) plus 0,40 % sur la totalité du salaire. La retraite complémentaire Agirc-Arrco, 3 573,78 € : 4,01 % sous le plafond, 9,72 % au-dessus. Et la CET, 102,85 €, qui équilibre le régime complémentaire.',
+            'Ces cotisations ne sont pas un impôt déguisé : elles ouvrent vos droits à la retraite, à l’assurance maladie et au chômage. C’est pour cela qu’un budget parisien ne comporte ni prime d’assurance santé ni épargne retraite obligatoire en plus. Les salariés cadres ajoutent une petite cotisation APEC (0,024 %) ; notre calcul suit le barème salarié non-cadre, le plus courant.',
+          ],
+        },
+        {
+          heading: 'Le quotient familial : l’impôt se calcule par foyer',
+          paragraphs: [
+            'C’est la grande particularité française : l’impôt se calcule sur le foyer fiscal, en divisant le revenu imposable par un nombre de parts. Une personne seule compte 1 part, un couple marié ou pacsé imposé en commun 2 parts, puis chaque enfant ajoute une demi-part (une part entière à partir du troisième). On applique le barème à une part, puis on multiplie : les tranches basses servent ainsi plusieurs fois, ce qui écrase l’impôt des foyers.',
+            'Concrètement, sur ce même salaire unique de 65 000 €, un couple sans enfant (2 parts) paie 2 489,66 € d’impôt au lieu de 7 523,23 €, et conserve 4 088,58 € par mois — environ 420 € de plus chaque mois. Autre exemple : un couple avec deux enfants (3 parts) et un seul salaire de 80 000 € paie 2 426,32 € d’impôt pour un net de 61 147,21 €, soit 5 095,60 € par mois. L’avantage des parts supplémentaires est toutefois plafonné : 1 807 € par demi-part pour les revenus 2025 (4 262 € pour la première part d’un parent isolé), afin de limiter l’effet pour les hauts revenus.',
+          ],
+        },
+        {
+          heading: 'Le prélèvement à la source : comment l’impôt sort chaque mois',
+          paragraphs: [
+            'Depuis 2019, l’impôt n’attend plus l’année suivante : votre employeur le prélève chaque mois sur le net avant impôt, à un taux calculé par l’administration à partir de votre dernière déclaration. Pour notre célibataire à 65 000 €, cela représente environ 627 € par mois. Le taux est personnalisé : un couple peut opter pour des taux individualisés afin que le conjoint le moins payé ne supporte pas un taux calculé sur les revenus du foyer. La déclaration de printemps reste obligatoire : elle régularise l’écart entre le prélevé et l’impôt définitif, à l’euro près.',
+          ],
+        },
+        {
+          heading: 'Coût de la vie à Paris : où passe le net, et ce qu’il reste',
+          paragraphs: [
+            'Le loyer décide de tout. Notre référence parisienne, construite sur les données de l’INSEE, situe un logement d’une pièce à 1 500 € par mois (deux pièces autour de 2 200 €). Rapporté au net de 3 669,11 €, c’est 40,9 % du revenu — le ratio le plus tendu des grandes capitales de ce guide. Le reste du panier mensuel type ajoute environ 1 186 € : 350 € d’alimentation, 230 € de restaurants, 210 € de charges et d’énergie, 35 € d’internet, 20 € de mobile, 86 € de transport — le passe Navigo couvre toute l’Île-de-France pour 86,40 € —, 35 € de santé et 220 € de loisirs. Total : 2 686 € de dépenses types pour une personne seule locataire.',
+            'La soustraction finale : 3 669,11 € de net moins 2 686 € de dépenses laissent 983,11 € par mois, environ 11 800 € par an, soit une capacité d’épargne de 26,8 % du net. Les deux leviers qui changent vraiment ce résultat sont le loyer (une colocation ou une proche banlieue bien desservie libère plusieurs centaines d’euros) et la composition du foyer : à salaire égal, le quotient familial d’un couple ajoute ici environ 420 € de net chaque mois. Le brut négocié vient ensuite — au-delà de ce niveau, chaque euro supplémentaire est taxé à la tranche de 30 %, après environ 20 % de cotisations.',
+          ],
+        },
+      ],
+      recommendation: 'Jugez toute offre parisienne sur trois chiffres : le net à payer pour votre composition de foyer, un loyer réaliste dans le secteur visé et votre budget mensuel réel. Notre calculateur de salaire net refait ce calcul avec votre brut, votre situation — seul, en couple, avec enfants — en quelques secondes.',
+      recommendationHeading: 'Notre recommandation',
+      faq: [
+        {
+          question: 'Quel est le net de 65 000 € brut à Paris ?',
+          answer: 'Pour une personne seule : 44 029,34 € par an, soit 3 669,11 € par mois, après 13 447,43 € de cotisations salariales et 7 523,23 € d’impôt sur le revenu.',
+        },
+        {
+          question: 'Quelle différence entre net imposable et net à payer ?',
+          answer: 'Le net imposable (48 064,12 € ici) est la base de calcul de l’impôt : brut moins cotisations déductibles, plus la CSG non déductible réintégrée, moins l’abattement de 10 %. Le net à payer (44 029,34 €) est ce qui arrive sur votre compte, impôt déjà prélevé.',
+        },
+        {
+          question: 'Comment le quotient familial change-t-il l’impôt ?',
+          answer: 'Le revenu du foyer est divisé par le nombre de parts (1 pour un célibataire, 2 pour un couple, plus les enfants) avant l’application du barème. Sur ce même salaire de 65 000 €, un couple sans enfant paie 2 489,66 € d’impôt contre 7 523,23 € pour un célibataire. L’avantage est plafonné à 1 807 € par demi-part supplémentaire.',
+        },
+        {
+          question: 'Le prélèvement à la source est-il l’impôt définitif ?',
+          answer: 'C’est un acompte mensuel, prélevé par l’employeur au taux transmis par l’administration (environ 627 € par mois dans notre exemple). La déclaration de printemps régularise : si le prélevé dépasse l’impôt définitif, le trop-perçu est remboursé ; sinon, le solde est prélevé en fin d’année.',
+        },
+      ],
+      faqHeading: 'Questions fréquentes',
+      sources: [
+        { name: 'Service-public.gouv.fr : calcul de l’impôt sur le revenu (barème, quotient familial, décote)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F1419' },
+        { name: 'Impots.gouv.fr : le barème de l’impôt sur le revenu', url: 'https://www.impots.gouv.fr' },
+        { name: 'URSSAF : taux de cotisations du salarié du secteur privé', url: 'https://www.urssaf.fr' },
+        { name: 'INSEE : prix et loyers en Île-de-France', url: 'https://www.insee.fr' },
+      ],
+      sourcesHeading: 'Sources',
+      relatedLinks: [
+        { href: '/fr/salary-after-tax', label: 'Calculez votre salaire net' },
+        { href: '/countries/fr', label: 'France : salaires, impôts et coût de la vie' },
+        { href: '/cities/paris', label: 'Paris : salaires et coût de la vie' },
+        { href: '/guides/paris-65k', label: 'Version anglaise de ce guide' },
+      ],
+      seoTitle: 'Salaire net à Paris : 65 000 € brut → 3 669,11 € net par mois',
+      seoDescription: '65 000 € bruts à Paris laissent 44 029,34 € nets par an (3 669,11 €/mois). Cotisations, net imposable, quotient familial, prélèvement à la source et coût de la vie, étape par étape.',
+      status: 'PUBLISHED',
+    },
+  },
 };
 
 export function getLocalizedGuide(guideSlug: string, locale: string): LocalizedGuideContent | null {

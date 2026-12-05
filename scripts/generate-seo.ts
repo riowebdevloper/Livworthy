@@ -1412,10 +1412,11 @@ export function runSeoGenerator() {
   const STAGE4_LOCALIZED_GUIDE_CITY_LOCALES = new Set([
     'es', 'fr', 'ar', 'de', 'pt', 'hi', 'ur', 'zh', 'ja', 'nl',
   ]);
-  // Gap 2 (Germany Phase 1) + Gap 3 (Gulf completion) + Gap 4 (Netherlands):
-  // a small set of deep, natively written localized flagship guides is
-  // exempt from demotion rule (2) and stays indexable — the two German
-  // guides, the Arabic Riyadh flagship and the Dutch Amsterdam flagship.
+  // Gap 2 (Germany Phase 1) + Gap 3 (Gulf completion) + Gap 4 (Netherlands)
+  // + Gap 6 (Spain/France): a small set of deep, natively written localized
+  // flagship guides is exempt from demotion rule (2) and stays indexable —
+  // the two German guides, the Arabic Riyadh flagship, the Dutch Amsterdam
+  // flagship, the Spanish Madrid flagship and the French Paris flagship.
   // Only these exact paths are promoted; every other localized guide/city
   // page remains noindex, follow.
   const STAGE4_PROMOTED_LOCALIZED_GUIDE_PATHS = new Set([
@@ -1423,6 +1424,8 @@ export function runSeoGenerator() {
     'de/guides/munich-90k/index.html',
     'ar/guides/riyadh-300k/index.html',
     'nl/guides/amsterdam-75k/index.html',
+    'es/guides/madrid-50k/index.html',
+    'fr/guides/paris-65k/index.html',
   ]);
   let stage4Demotions = 0;
   for (const page of pages) {

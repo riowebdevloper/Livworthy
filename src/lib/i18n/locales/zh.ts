@@ -71,6 +71,9 @@ export const zhDictionary: I18nDictionary = {
     dependentsLabel: '供养亲属人数',
     thirtyPercentRulingLabel: '30% 外籍人士免税规则',
     thirtyPercentRulingHelp: '我持有荷兰税务局 (Belastingdienst) 出具的有效30%免税规则决定',
+    pagasLabel: '每年发放次数 (pagas)',
+    pagasHelp: '选择 14 pagas 时，相同的年净收入会分成 14 次发放（通常在 6 月/7 月和 12 月各多发一次）。',
+    pagasNetLabel: '每次发放净额',
     btnCalculate: '测算税后到手收入与实际购买力',
     quickScenarios: {
       nyc100k: '纽约 $100k 单身',

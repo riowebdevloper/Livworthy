@@ -32,6 +32,7 @@ export const SalaryAfterTaxView: React.FC<SalaryAfterTaxViewProps> = ({
   });
   const [filingStatus, setFilingStatus] = useState<FilingStatus>('single');
   const [thirtyPercentRuling, setThirtyPercentRuling] = useState<boolean>(false);
+  const [pagas, setPagas] = useState<12 | 14>(12);
   const [taxYear, setTaxYear] = useState<number>(LATEST_VERIFIED_TAX_YEAR);
   const [payFrequency, setPayFrequency] = useState<'annual' | 'monthly' | 'biweekly'>('annual');
   const [taxResult, setTaxResult] = useState<TaxResult | null>(null);
@@ -76,6 +77,7 @@ export const SalaryAfterTaxView: React.FC<SalaryAfterTaxViewProps> = ({
             dependentsCount: 0,
             taxYear,
             thirtyPercentRuling: city.countryId === 'NL' ? thirtyPercentRuling : undefined,
+            pagas: city.countryId === 'ES' ? pagas : undefined,
           },
           { signal: controller.signal }
         );
@@ -99,7 +101,7 @@ export const SalaryAfterTaxView: React.FC<SalaryAfterTaxViewProps> = ({
       clearTimeout(timer);
       controller.abort();
     };
-  }, [grossSalaryMajor, selectedCityId, filingStatus, taxYear, thirtyPercentRuling, currency, city, onCalculationResult]);
+  }, [grossSalaryMajor, selectedCityId, filingStatus, taxYear, thirtyPercentRuling, pagas, currency, city, onCalculationResult]);
 
   const getFreqAmount = (annualMinor: number) => {
     if (payFrequency === 'monthly') return Math.round(annualMinor / 12);
@@ -261,6 +263,42 @@ export const SalaryAfterTaxView: React.FC<SalaryAfterTaxViewProps> = ({
                 </span>
               </span>
             </label>
+          </div>
+        )}
+
+        {/* Spain pagas selector — ES locations only. Spanish contracts pay
+            12 monthly payments or 14 (extra payments in summer and at
+            Christmas); the annual tax is identical, only the per-payment
+            take-home changes. */}
+        {city.countryId === 'ES' && (
+          <div className="mt-6 pt-4 border-t border-[#F7F8F5]">
+            <span className="block text-xs font-semibold text-[#102A2E] uppercase tracking-wider">
+              {dict.calculator.pagasLabel || 'Payments per year (pagas)'}
+            </span>
+            <div className="flex items-center space-x-1 bg-[#F7F8F5] p-1 rounded-lg border border-[#DCE3E0] mt-2 w-fit">
+              {([12, 14] as const).map((count) => (
+                <button
+                  key={count}
+                  type="button"
+                  onClick={() => setPagas(count)}
+                  className={`px-3 py-1 text-xs font-semibold rounded-md transition-colors ${
+                    pagas === count ? 'bg-white text-[#102A2E] shadow-xs' : 'text-[#60706D] hover:text-[#102A2E]'
+                  }`}
+                >
+                  {count} pagas
+                </button>
+              ))}
+            </div>
+            <span className="block text-xs text-[#60706D] mt-2">
+              {dict.calculator.pagasHelp ||
+                'With 14 pagas the same annual net is split into 14 payments (two extra payments, usually in June/July and December).'}
+            </span>
+            {taxResult?.netPerPayPeriod && (
+              <span className="block text-sm font-semibold text-[#102A2E] mt-2">
+                {(dict.calculator.pagasNetLabel || 'Take-home per payment') + ': '}
+                {formatMoney(taxResult.netPerPayPeriod)}
+              </span>
+            )}
           </div>
         )}
 

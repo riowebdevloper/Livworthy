@@ -44,6 +44,8 @@ export interface CalculateSalaryAfterTaxRequest {
   taxYear?: number;
   /** Netherlands only: opt-in expatregeling (30% ruling) toggle. */
   thirtyPercentRuling?: boolean;
+  /** Spain only: number of salary payments per year (12 or 14 pagas). */
+  pagas?: 12 | 14;
 }
 
 export interface CalculateCostOfLivingRequest {

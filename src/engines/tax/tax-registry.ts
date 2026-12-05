@@ -43,7 +43,7 @@ export class TaxRegistry {
     string,
     { name: string; status: TaxVerificationStatus; notes: string }
   > = {
-    // 10 VERIFIED ADAPTERS (Supported by executable golden-vector test suites)
+    // 12 VERIFIED ADAPTERS (Supported by executable golden-vector test suites)
     US: {
       name: 'United States',
       status: 'VERIFIED',
@@ -94,13 +94,18 @@ export class TaxRegistry {
       status: 'VERIFIED',
       notes: 'Inland Revenue (IRD) post-July 2024/2026 thresholds and ACC earner levy verified with golden vectors.',
     },
-
-    // 5 LIMITED ADAPTERS (Executable dedicated adapters with documented scope limitations)
     FR: {
       name: 'France',
-      status: 'LIMITED',
-      notes: 'DGFiP progressive scale and URSSAF CSG/CRDS/Retraite for single employee; quotient familial not fully modeled.',
+      status: 'VERIFIED',
+      notes: 'DGFiP barème with quotient familial (parts by household composition, plafonnement per half-part, décote single/joint) and statutory URSSAF cotisations (CSG/CRDS, vieillesse, Agirc-Arrco, CET) verified against service-public.gouv.fr worked examples; cadre-specific APEC and the CEHR high-income contribution are not modeled.',
     },
+    ES: {
+      name: 'Spain',
+      status: 'VERIFIED',
+      notes: 'IRPF state scale (art. 63) plus autonomous scales for Madrid and Catalonia (other communities use the statutory art. 74 default scale), per-scale personal minimum, art. 20 work-income reduction, TGSS contributions with MEI and the cuota de solidaridad, and 12/14 pagas — verified against independent worked examples computed from the AEAT Manual práctico scales; community-specific deductions are not modeled.',
+    },
+
+    // 3 LIMITED ADAPTERS (Executable dedicated adapters with documented scope limitations)
     NL: {
       name: 'Netherlands',
       status: 'LIMITED',
@@ -115,11 +120,6 @@ export class TaxRegistry {
       name: 'Ireland',
       status: 'LIMITED',
       notes: 'Revenue standard rate band (2024 €42k / 2026 €44k), personal tax credits, USC, and PRSI Class A for single filer.',
-    },
-    ES: {
-      name: 'Spain',
-      status: 'LIMITED',
-      notes: 'IRPF national and regional scales with standard personal allowance; autonomous regional deductions limited.',
     },
 
     // 24 COMMERCIAL MARKETS WITHOUT EXECUTABLE ADAPTER (Return TAX_CALCULATION_UNAVAILABLE)

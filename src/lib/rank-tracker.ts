@@ -243,6 +243,17 @@ export const PRIORITY_KEYWORD_CLUSTERS: Omit<TrackedKeywordItem, 'id' | 'current
     recommendedAction: 'Calculadora de retenciones federales y estatales en español.',
   },
   {
+    keyword: 'calculadora sueldo neto españa',
+    targetUrl: 'https://www.livworthy.com/es/guides/madrid-50k',
+    locale: 'es',
+    country: 'ES',
+    device: 'mobile',
+    targetPosition: 'Top 3',
+    competingSerpType: 'Calculadoras Financieras + Simulador AEAT',
+    serpFeaturesPresent: ['Herramienta Interactiva', 'Preguntas Relacionadas (PAA)'],
+    recommendedAction: 'Guía insignia en español con motor IRPF verificado (escalas estatal y autonómicas) y calculadora enlazada.',
+  },
+  {
     keyword: 'تكلفة المعيشة في دبي',
     targetUrl: 'https://www.livworthy.com/ar/cost-of-living',
     locale: 'ar',

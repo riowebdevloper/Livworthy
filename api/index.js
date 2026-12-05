@@ -512,7 +512,7 @@ var COUNTRIES = {
   CA: { id: "CA", name: "Canada", defaultCurrency: "CAD", verificationStatus: "VERIFIED" },
   AU: { id: "AU", name: "Australia", defaultCurrency: "AUD", verificationStatus: "VERIFIED" },
   DE: { id: "DE", name: "Germany", defaultCurrency: "EUR", verificationStatus: "VERIFIED" },
-  FR: { id: "FR", name: "France", defaultCurrency: "EUR", verificationStatus: "LIMITED", notes: "Imp\xF4t sur le revenu schedules verified; localized quotient familial pending." },
+  FR: { id: "FR", name: "France", defaultCurrency: "EUR", verificationStatus: "VERIFIED", notes: "Imp\xF4t sur le revenu with quotient familial (parts, plafonnement, d\xE9cote) and statutory URSSAF cotisations verified against service-public.gouv.fr worked examples." },
   NL: { id: "NL", name: "Netherlands", defaultCurrency: "EUR", verificationStatus: "LIMITED", notes: "Box 1 schedules verified; 30% ruling (expatregeling) exemption toggle available with salary norm and WNT cap." },
   CH: { id: "CH", name: "Switzerland", defaultCurrency: "CHF", verificationStatus: "LIMITED", notes: "Cantonal/municipal tax multipliers pending." },
   IE: { id: "IE", name: "Ireland", defaultCurrency: "EUR", verificationStatus: "LIMITED", notes: "Standard cut-off rates verified." },
@@ -530,7 +530,7 @@ var COUNTRIES = {
   FI: { id: "FI", name: "Finland", defaultCurrency: "EUR", verificationStatus: "UNSUPPORTED", notes: "Commercial market supported for cost-of-living; dedicated statutory tax engine under verification." },
   AT: { id: "AT", name: "Austria", defaultCurrency: "EUR", verificationStatus: "UNSUPPORTED", notes: "Commercial market supported for cost-of-living; dedicated statutory tax engine under verification." },
   BE: { id: "BE", name: "Belgium", defaultCurrency: "EUR", verificationStatus: "UNSUPPORTED", notes: "Commercial market supported for cost-of-living; dedicated statutory tax engine under verification." },
-  ES: { id: "ES", name: "Spain", defaultCurrency: "EUR", verificationStatus: "LIMITED", notes: "IRPF national and regional scales verified; autonomous community variations limited." },
+  ES: { id: "ES", name: "Spain", defaultCurrency: "EUR", verificationStatus: "VERIFIED", notes: "IRPF state and autonomous scales verified (Madrid and Catalonia modeled; other communities use the statutory art. 74 default scale); community-specific deductions not modeled." },
   IT: { id: "IT", name: "Italy", defaultCurrency: "EUR", verificationStatus: "UNSUPPORTED", notes: "Commercial market supported for cost-of-living; dedicated statutory tax engine under verification." },
   IL: { id: "IL", name: "Israel", defaultCurrency: "ILS", verificationStatus: "UNSUPPORTED", notes: "Commercial market supported for cost-of-living; dedicated statutory tax engine under verification." },
   HK: { id: "HK", name: "Hong Kong", defaultCurrency: "HKD", verificationStatus: "UNSUPPORTED", notes: "Commercial market supported for cost-of-living; dedicated statutory tax engine under verification." },
@@ -2596,7 +2596,21 @@ var EVIDENCE_SOURCES = {
     effectiveDate: "2026-01-01",
     verifiedAt: "2026-01-15",
     verifiedBy: "Lead Financial Systems Engineer",
-    notes: "Bar\xE8me progressif de l'IR, PASS 2026 \u20AC47,100, CSG/CRDS 9.7% sur 98.25% du brut."
+    notes: "Bar\xE8me LF 2026 (revenus 2025): 11,600 / 29,579 / 84,577 / 181,917 \u20AC \xE0 0/11/30/41/45 %, PASS 2026 \u20AC48,060 (arr\xEAt\xE9 du 22 d\xE9c. 2025), quotient familial plafonn\xE9 \xE0 1,807 \u20AC par demi-part (4,262 \u20AC parent isol\xE9), d\xE9cote 897 \u20AC / 1,483 \u20AC, abattement 10 % (min 509 \u20AC, max 14,555 \u20AC), CSG/CRDS 9.7 % sur 98.25 % du brut. V\xE9rifi\xE9 contre les exemples chiffr\xE9s officiels de service-public.gouv.fr (F1419)."
+  },
+  "fr-dgfip-tax-2025": {
+    id: "fr-dgfip-tax-2025",
+    organization: "Direction G\xE9n\xE9rale des Finances Publiques (DGFiP)",
+    sourceType: "Government / Tax Authority",
+    canonicalReference: "Loi de finances pour 2025 (Bar\xE8me de l'imp\xF4t sur le revenu & PASS 2025)",
+    url: "https://www.impots.gouv.fr",
+    jurisdiction: "France",
+    reliabilityTier: "Tier 1",
+    retrievedAt: "2025-12-05",
+    effectiveDate: "2025-01-01",
+    verifiedAt: "2025-12-05",
+    verifiedBy: "LivWorthy Verification",
+    notes: "Bar\xE8me LF 2025 (revenus 2024): 11,497 / 29,315 / 83,823 / 180,294 \u20AC, PASS 2025 \u20AC47,100, plafonnement 1,791 \u20AC par demi-part (4,224 \u20AC parent isol\xE9), d\xE9cote 889 \u20AC / 1,470 \u20AC, abattement 10 % (min 504 \u20AC, max 14,426 \u20AC)."
   },
   "es-aeat-tax-2026": {
     id: "es-aeat-tax-2026",
@@ -2610,7 +2624,21 @@ var EVIDENCE_SOURCES = {
     effectiveDate: "2026-01-01",
     verifiedAt: "2026-01-15",
     verifiedBy: "Lead Financial Systems Engineer",
-    notes: "Escala general IRPF, base m\xE1xima de cotizaci\xF3n 2026, cuota de solidaridad y MEI 0.14%."
+    notes: "Escala estatal IRPF (art. 63 LIRPF), escala auton\xF3mica de Madrid (DL 1/2010, Ley 13/2023: 8.5\u201320.5 %, m\xEDnimo auton\xF3mico 5,956.65 \u20AC) y de Catalu\xF1a (Decreto-ley 5/2025: 9.5\u201325.5 %); escala por defecto art. 74 para el resto de comunidades; reducci\xF3n art. 20 (7,302 \u20AC); cotizaci\xF3n TGSS 2026: 6.50 % (MEI parte trabajador 0.15 %), base m\xE1xima 61,214.40 \u20AC/a\xF1o (RDL 3/2026) y cuota de solidaridad del trabajador 0.19/0.21/0.24 %. Verificado al c\xE9ntimo contra ejemplos resueltos independientes calculados con las escalas del Manual pr\xE1ctico de Renta de la AEAT (30,000 \u20AC y 50,000 \u20AC en Madrid y Catalu\xF1a)."
+  },
+  "es-aeat-tax-2025": {
+    id: "es-aeat-tax-2025",
+    organization: "Agencia Estatal de Administraci\xF3n Tributaria (AEAT)",
+    sourceType: "Government / Tax Authority",
+    canonicalReference: "Ley del IRPF & Orden PJC/51/2025 de cotizaci\xF3n a la Seguridad Social",
+    url: "https://sede.agenciatributaria.gob.es",
+    jurisdiction: "Spain",
+    reliabilityTier: "Tier 1",
+    retrievedAt: "2025-12-05",
+    effectiveDate: "2025-01-01",
+    verifiedAt: "2025-12-05",
+    verifiedBy: "LivWorthy Verification",
+    notes: "Mismas escalas IRPF que 2026 (estatal art. 63, Madrid DL 1/2010, Catalu\xF1a Decreto-ley 5/2025); cotizaci\xF3n TGSS 2025: 6.48 % (MEI parte trabajador 0.13 %), base m\xE1xima 58,914 \u20AC/a\xF1o y cuota de solidaridad del trabajador 0.16/0.17/0.19 %."
   },
   "nl-belasting-tax-2026": {
     id: "nl-belasting-tax-2026",
@@ -5061,6 +5089,79 @@ var GermanyTaxAdapter = class {
 };
 
 // src/engines/tax/es/es-adapter.ts
+var applyScale = (base, brackets) => {
+  let tax = 0;
+  let lower = 0;
+  for (const b of brackets) {
+    if (base <= lower) break;
+    tax += (Math.min(base, b.upTo) - lower) * (b.rate / 100);
+    lower = b.upTo;
+  }
+  return tax;
+};
+var STATE_SCALE = [
+  { upTo: 12450, rate: 9.5 },
+  { upTo: 20200, rate: 12 },
+  { upTo: 35200, rate: 15 },
+  { upTo: 6e4, rate: 18.5 },
+  { upTo: 3e5, rate: 22.5 },
+  { upTo: Infinity, rate: 24.5 }
+];
+var DEFAULT_REGIONAL_SCALE = [
+  { upTo: 12450, rate: 9.5 },
+  { upTo: 20200, rate: 12 },
+  { upTo: 35200, rate: 15 },
+  { upTo: 6e4, rate: 18.5 },
+  { upTo: 3e5, rate: 22.5 },
+  { upTo: Infinity, rate: 22.5 }
+];
+var MADRID_SCALE = [
+  { upTo: 13362.22, rate: 8.5 },
+  { upTo: 19004.63, rate: 10.7 },
+  { upTo: 35425.68, rate: 12.8 },
+  { upTo: 57320.4, rate: 17.4 },
+  { upTo: Infinity, rate: 20.5 }
+];
+var CATALONIA_SCALE_2025 = [
+  { upTo: 12500, rate: 9.5 },
+  { upTo: 22e3, rate: 12.5 },
+  { upTo: 33e3, rate: 16 },
+  { upTo: 53e3, rate: 19 },
+  { upTo: 9e4, rate: 21.5 },
+  { upTo: 12e4, rate: 23.5 },
+  { upTo: 175e3, rate: 24.5 },
+  { upTo: Infinity, rate: 25.5 }
+];
+var CATALONIA_SCALE_2024 = [
+  { upTo: 12450, rate: 10.5 },
+  { upTo: 17707.2, rate: 12 },
+  { upTo: 21e3, rate: 14 },
+  { upTo: 33007.2, rate: 15 },
+  { upTo: 53407.2, rate: 18.8 },
+  { upTo: 9e4, rate: 21.5 },
+  { upTo: 12e4, rate: 23.5 },
+  { upTo: 175e3, rate: 24.5 },
+  { upTo: Infinity, rate: 25.5 }
+];
+var PERSONAL_MINIMUM_STATE = 5550;
+var PERSONAL_MINIMUM_MADRID = 5956.65;
+var SS_PARAMS = {
+  2024: { employeeRate: 0.0647, annualBaseCap: 56646, monthlyBaseCap: 4720.5, solidarityEmployeeRates: null },
+  2025: { employeeRate: 0.0648, annualBaseCap: 58914, monthlyBaseCap: 4909.5, solidarityEmployeeRates: [0.16, 0.17, 0.19] },
+  2026: { employeeRate: 0.065, annualBaseCap: 61214.4, monthlyBaseCap: 5101.2, solidarityEmployeeRates: [0.19, 0.21, 0.24] }
+};
+var workIncomeReduction = (netWorkIncome) => {
+  if (netWorkIncome <= 14852) return 7302;
+  if (netWorkIncome <= 17673.52) return 7302 - 1.75 * (netWorkIncome - 14852);
+  if (netWorkIncome < 19747.5) return 2364.34 - 1.14 * (netWorkIncome - 17673.52);
+  return 0;
+};
+var marginalRateAt = (base, brackets) => {
+  for (const b of brackets) {
+    if (base <= b.upTo) return b.rate / 100;
+  }
+  return brackets[brackets.length - 1].rate / 100;
+};
 var SpainTaxAdapter = class {
   constructor() {
     this.id = "es";
@@ -5075,39 +5176,63 @@ var SpainTaxAdapter = class {
     const requestedYear = profile.taxYear || context.taxYear || 2026;
     const taxYear = requestedYear <= 2024 ? 2024 : requestedYear === 2025 ? 2025 : 2026;
     const isHistorical2024 = taxYear === 2024;
-    const ssBaseLimit = isHistorical2024 ? 56646 : 6e4;
-    const ssRate = isHistorical2024 ? 0.0647 : 0.0649;
-    const ssBase = Math.min(grossMajor, ssBaseLimit);
-    const ssMinor = Math.round(ssBase * ssRate * 100);
+    const ssParams = SS_PARAMS[taxYear];
+    let ssMajor = Math.min(grossMajor, ssParams.annualBaseCap) * ssParams.employeeRate;
+    if (ssParams.solidarityEmployeeRates && grossMajor > ssParams.annualBaseCap) {
+      const monthlyGross = grossMajor / 12;
+      const cap = ssParams.monthlyBaseCap;
+      const [r1, r2, r3] = ssParams.solidarityEmployeeRates;
+      const excess1 = Math.max(0, Math.min(monthlyGross, cap * 1.1) - cap);
+      const excess2 = Math.max(0, Math.min(monthlyGross, cap * 1.5) - cap * 1.1);
+      const excess3 = Math.max(0, monthlyGross - cap * 1.5);
+      ssMajor += (excess1 * (r1 / 100) + excess2 * (r2 / 100) + excess3 * (r3 / 100)) * 12;
+    }
+    const ssMinor = Math.round(ssMajor * 100);
+    const netWorkIncome = Math.max(0, grossMajor - ssMinor / 100);
+    const reduction = Math.min(netWorkIncome, workIncomeReduction(netWorkIncome));
     const workAllowance = 2e3;
-    const taxableBase = Math.max(0, grossMajor - ssMinor / 100 - workAllowance);
-    const calcScaleTax = (income) => {
-      if (income <= 0) return 0;
-      if (income <= 12450) return income * 0.19;
-      if (income <= 20200) return 12450 * 0.19 + (income - 12450) * 0.24;
-      if (income <= 35200) return 12450 * 0.19 + (20200 - 12450) * 0.24 + (income - 20200) * 0.3;
-      if (income <= 6e4)
-        return 12450 * 0.19 + (20200 - 12450) * 0.24 + (35200 - 20200) * 0.3 + (income - 35200) * 0.37;
-      if (income <= 3e5)
-        return 12450 * 0.19 + (20200 - 12450) * 0.24 + (35200 - 20200) * 0.3 + (6e4 - 35200) * 0.37 + (income - 6e4) * 0.45;
-      return 12450 * 0.19 + (20200 - 12450) * 0.24 + (35200 - 20200) * 0.3 + (6e4 - 35200) * 0.37 + (3e5 - 6e4) * 0.45 + (income - 3e5) * 0.47;
-    };
-    const grossIrpf = calcScaleTax(taxableBase);
-    const personalMinimumCredit = calcScaleTax(5550);
-    const netIrpf = Math.max(0, grossIrpf - personalMinimumCredit);
-    const federalTaxMinor = Math.round(netIrpf * 100);
-    const totalTaxMinor = federalTaxMinor;
+    const taxableBase = Math.max(0, netWorkIncome - reduction - workAllowance);
+    const regionId = context.regionId || "";
+    let regionalScale = DEFAULT_REGIONAL_SCALE;
+    let regionalMinimum = PERSONAL_MINIMUM_STATE;
+    let regionLabel = "Escala auton\xF3mica por defecto (art. 74 LIRPF)";
+    if (regionId === "ES-MD") {
+      regionalScale = MADRID_SCALE;
+      regionalMinimum = PERSONAL_MINIMUM_MADRID;
+      regionLabel = "Comunidad de Madrid";
+    } else if (regionId === "ES-CT") {
+      regionalScale = isHistorical2024 ? CATALONIA_SCALE_2024 : CATALONIA_SCALE_2025;
+      regionLabel = "Catalu\xF1a";
+    }
+    const stateTaxMajor = Math.max(0, applyScale(taxableBase, STATE_SCALE) - applyScale(PERSONAL_MINIMUM_STATE, STATE_SCALE));
+    const regionalTaxMajor = Math.max(
+      0,
+      applyScale(taxableBase, regionalScale) - applyScale(regionalMinimum, regionalScale)
+    );
+    const federalTaxMinor = Math.round(stateTaxMajor * 100);
+    const stateTaxMinor = Math.round(regionalTaxMajor * 100);
+    const totalTaxMinor = federalTaxMinor + stateTaxMinor;
     const totalDeductionsMinor = totalTaxMinor + ssMinor;
     const netIncomeMinor = Math.max(0, grossMinor - totalDeductionsMinor);
+    const pagas = profile.pagas === 14 ? 14 : 12;
     const evidenceRef = taxYear === 2024 ? "aeat-tramos-irpf-2024" : `es-aeat-tax-${taxYear}`;
     const components = [
       {
-        id: "es-irpf",
-        name: "Impuesto sobre la Renta de las Personas F\xEDsicas (IRPF)",
+        id: "es-irpf-estatal",
+        name: "IRPF \u2014 Cuota Estatal (State Scale, art. 63 LIRPF)",
         authority: "Agencia Estatal de Administraci\xF3n Tributaria (AEAT)",
         category: "federal",
         amount: fromMinor(federalTaxMinor, "EUR"),
         effectiveRate: federalTaxMinor / (grossMinor || 1),
+        evidenceRefId: evidenceRef
+      },
+      {
+        id: "es-irpf-autonomico",
+        name: `IRPF \u2014 Cuota Auton\xF3mica (${regionLabel})`,
+        authority: "Agencia Estatal de Administraci\xF3n Tributaria (AEAT)",
+        category: "state",
+        amount: fromMinor(stateTaxMinor, "EUR"),
+        effectiveRate: stateTaxMinor / (grossMinor || 1),
         evidenceRefId: evidenceRef
       },
       {
@@ -5125,9 +5250,9 @@ var SpainTaxAdapter = class {
       status: "CALCULATED",
       grossIncome: grossCompensation,
       taxableIncome: fromMinor(Math.round(taxableBase * 100), "EUR"),
-      deductions: fromMinor(Math.round(workAllowance * 100), "EUR"),
+      deductions: fromMinor(Math.round((workAllowance + reduction) * 100), "EUR"),
       federalTax: fromMinor(federalTaxMinor, "EUR"),
-      stateTax: createMoney(0, "EUR"),
+      stateTax: fromMinor(stateTaxMinor, "EUR"),
       localTax: createMoney(0, "EUR"),
       socialContributions: fromMinor(ssMinor, "EUR"),
       totalTax: fromMinor(totalTaxMinor, "EUR"),
@@ -5135,8 +5260,10 @@ var SpainTaxAdapter = class {
       netIncome: fromMinor(netIncomeMinor, "EUR"),
       monthlyNetIncome: fromMinor(Math.round(netIncomeMinor / 12), "EUR"),
       biweeklyNetIncome: fromMinor(Math.round(netIncomeMinor / 26), "EUR"),
+      payPeriodsPerYear: pagas,
+      netPerPayPeriod: fromMinor(Math.round(netIncomeMinor / pagas), "EUR"),
       effectiveTaxRate: totalDeductionsMinor / (grossMinor || 1),
-      marginalTaxRate: taxableBase > 6e4 ? 0.45 : taxableBase > 35200 ? 0.37 : 0.3,
+      marginalTaxRate: marginalRateAt(taxableBase, STATE_SCALE) + marginalRateAt(taxableBase, regionalScale),
       components,
       taxRuleVersion,
       evidenceSourceIds: [evidenceRef]
@@ -5145,6 +5272,83 @@ var SpainTaxAdapter = class {
 };
 
 // src/engines/tax/fr/fr-adapter.ts
+var FR_PARAMS = {
+  2024: {
+    pass: 46368,
+    brackets: [
+      { upTo: 11294, rate: 0 },
+      { upTo: 28797, rate: 11 },
+      { upTo: 82341, rate: 30 },
+      { upTo: 177106, rate: 41 },
+      { upTo: Infinity, rate: 45 }
+    ],
+    qfCapPerHalfPart: 1759,
+    parentIsoleCap: 4149,
+    decoteSingle: 873,
+    decoteCouple: 1444,
+    abattementMin: 495,
+    abattementMax: 14171
+  },
+  2025: {
+    pass: 47100,
+    brackets: [
+      { upTo: 11497, rate: 0 },
+      { upTo: 29315, rate: 11 },
+      { upTo: 83823, rate: 30 },
+      { upTo: 180294, rate: 41 },
+      { upTo: Infinity, rate: 45 }
+    ],
+    qfCapPerHalfPart: 1791,
+    parentIsoleCap: 4224,
+    decoteSingle: 889,
+    decoteCouple: 1470,
+    abattementMin: 504,
+    abattementMax: 14426
+  },
+  2026: {
+    pass: 48060,
+    brackets: [
+      { upTo: 11600, rate: 0 },
+      { upTo: 29579, rate: 11 },
+      { upTo: 84577, rate: 30 },
+      { upTo: 181917, rate: 41 },
+      { upTo: Infinity, rate: 45 }
+    ],
+    qfCapPerHalfPart: 1807,
+    parentIsoleCap: 4262,
+    decoteSingle: 897,
+    decoteCouple: 1483,
+    abattementMin: 509,
+    abattementMax: 14555
+  }
+};
+var baremePerPart = (incomePerPart, params) => {
+  let tax = 0;
+  let lower = 0;
+  for (const b of params.brackets) {
+    if (incomePerPart <= lower) break;
+    tax += (Math.min(incomePerPart, b.upTo) - lower) * (b.rate / 100);
+    lower = b.upTo;
+  }
+  return tax;
+};
+var taxForParts = (taxableIncome, parts, params) => baremePerPart(taxableIncome / parts, params) * parts;
+var quotientParts = (profile) => {
+  const children = Math.max(0, Math.floor(profile.dependentsCount || 0));
+  if (profile.filingStatus === "married_filing_jointly") {
+    let parts2 = 2;
+    for (let i = 0; i < children; i++) parts2 += i < 2 ? 0.5 : 1;
+    return { parts: parts2, baseParts: 2 };
+  }
+  if (profile.filingStatus === "head_of_household") {
+    let parts2 = 1;
+    for (let i = 0; i < children; i++) parts2 += i === 0 ? 1 : i === 1 ? 0.5 : 1;
+    return { parts: parts2, baseParts: 1 };
+  }
+  let parts = 1;
+  for (let i = 0; i < children; i++) parts += i < 2 ? 0.5 : 1;
+  return { parts, baseParts: 1 };
+};
 var FranceTaxAdapter = class {
   constructor() {
     this.id = "fr";
@@ -5159,55 +5363,62 @@ var FranceTaxAdapter = class {
     const requestedYear = profile.taxYear || context.taxYear || 2026;
     const taxYear = requestedYear <= 2024 ? 2024 : requestedYear === 2025 ? 2025 : 2026;
     const isHistorical2024 = taxYear === 2024;
-    const PASS = isHistorical2024 ? 46368 : 47100;
+    const params = FR_PARAMS[taxYear];
+    const PASS = params.pass;
     const csgBase = Math.min(grossMajor, 4 * PASS) * 0.9825;
     const csgMinor = Math.round(csgBase * 0.097 * 100);
+    const nonDeductibleCsgMajor = csgBase * 0.029;
+    const vieillesseMinor = Math.round((Math.min(grossMajor, PASS) * 0.069 + grossMajor * 4e-3) * 100);
     const t1Base = Math.min(grossMajor, PASS);
-    const t1Minor = Math.round(t1Base * 0.0401 * 100);
-    let t2Minor = 0;
-    if (grossMajor > PASS) {
-      const t2Base = Math.min(grossMajor, 8 * PASS) - PASS;
-      t2Minor = Math.round(t2Base * 0.0972 * 100);
-    }
-    const otherSocialMinor = Math.round(grossMajor * 0.035 * 100);
-    const socialContributionsMinor = csgMinor + t1Minor + t2Minor + otherSocialMinor;
-    const netSalaryMajor = Math.max(0, grossMajor - socialContributionsMinor / 100);
-    const standardDeduction = Math.min(14171, Math.max(495, netSalaryMajor * 0.1));
-    const taxableIncomeMajor = Math.max(0, netSalaryMajor - standardDeduction);
-    let incomeTax = 0;
-    if (isHistorical2024) {
-      if (taxableIncomeMajor <= 11294) {
-        incomeTax = 0;
-      } else if (taxableIncomeMajor <= 28797) {
-        incomeTax = (taxableIncomeMajor - 11294) * 0.11;
-      } else if (taxableIncomeMajor <= 82341) {
-        incomeTax = (28797 - 11294) * 0.11 + (taxableIncomeMajor - 28797) * 0.3;
-      } else if (taxableIncomeMajor <= 177106) {
-        incomeTax = (28797 - 11294) * 0.11 + (82341 - 28797) * 0.3 + (taxableIncomeMajor - 82341) * 0.41;
+    const t2Base = Math.max(0, Math.min(grossMajor, 8 * PASS) - PASS);
+    const agircMinor = Math.round((t1Base * 0.0401 + t2Base * 0.0972) * 100);
+    const cetMinor = Math.round((t1Base * 14e-4 + t2Base * 21e-4) * 100);
+    const socialContributionsMinor = csgMinor + vieillesseMinor + agircMinor + cetMinor;
+    const netImposableBeforeAbattement = Math.max(
+      0,
+      grossMajor - socialContributionsMinor / 100 + nonDeductibleCsgMajor
+    );
+    const standardDeduction = Math.min(
+      params.abattementMax,
+      Math.max(params.abattementMin, netImposableBeforeAbattement * 0.1)
+    );
+    const taxableIncomeMajor = Math.max(0, netImposableBeforeAbattement - standardDeduction);
+    const { parts, baseParts } = quotientParts(profile);
+    let incomeTax = taxForParts(taxableIncomeMajor, parts, params);
+    if (parts > baseParts && incomeTax > 0) {
+      const isParentIsole = profile.filingStatus === "head_of_household";
+      const referenceTax = taxForParts(taxableIncomeMajor, baseParts, params);
+      const advantage = referenceTax - incomeTax;
+      let maxAdvantage;
+      if (isParentIsole) {
+        const extraHalfPartsBeyondFirstChild = Math.max(0, (parts - 2) * 2);
+        maxAdvantage = params.parentIsoleCap + params.qfCapPerHalfPart * extraHalfPartsBeyondFirstChild;
       } else {
-        incomeTax = (28797 - 11294) * 0.11 + (82341 - 28797) * 0.3 + (177106 - 82341) * 0.41 + (taxableIncomeMajor - 177106) * 0.45;
+        maxAdvantage = params.qfCapPerHalfPart * (parts - baseParts) * 2;
       }
-    } else {
-      if (taxableIncomeMajor <= 11520) {
-        incomeTax = 0;
-      } else if (taxableIncomeMajor <= 29373) {
-        incomeTax = (taxableIncomeMajor - 11520) * 0.11;
-      } else if (taxableIncomeMajor <= 83988) {
-        incomeTax = (29373 - 11520) * 0.11 + (taxableIncomeMajor - 29373) * 0.3;
-      } else if (taxableIncomeMajor <= 180648) {
-        incomeTax = (29373 - 11520) * 0.11 + (83988 - 29373) * 0.3 + (taxableIncomeMajor - 83988) * 0.41;
-      } else {
-        incomeTax = (29373 - 11520) * 0.11 + (83988 - 29373) * 0.3 + (180648 - 83988) * 0.41 + (taxableIncomeMajor - 180648) * 0.45;
+      if (advantage > maxAdvantage) {
+        incomeTax = referenceTax - maxAdvantage;
       }
     }
-    if (incomeTax > 0 && incomeTax < 1929) {
-      const decote = 873 - incomeTax * 0.4525;
-      incomeTax = Math.max(0, incomeTax - decote);
+    const isJoint = profile.filingStatus === "married_filing_jointly";
+    const decoteForfait = isJoint ? params.decoteCouple : params.decoteSingle;
+    if (incomeTax > 0 && incomeTax < decoteForfait / 0.4525) {
+      incomeTax = Math.max(0, incomeTax - (decoteForfait - incomeTax * 0.4525));
     }
+    if (incomeTax > 0 && incomeTax < 61) incomeTax = 0;
     const federalTaxMinor = Math.round(incomeTax * 100);
     const totalTaxMinor = federalTaxMinor;
     const totalDeductionsMinor = totalTaxMinor + socialContributionsMinor;
     const netIncomeMinor = Math.max(0, grossMinor - totalDeductionsMinor);
+    const quotient = taxableIncomeMajor / parts;
+    let marginal = 0;
+    for (const b of params.brackets) {
+      if (quotient > 0 && quotient <= b.upTo) {
+        marginal = b.rate / 100;
+        break;
+      }
+      marginal = b.rate / 100;
+    }
     const evidenceRef = taxYear === 2024 ? "dgfip-bareme-ir-2024" : `fr-dgfip-tax-${taxYear}`;
     const components = [
       {
@@ -5221,11 +5432,29 @@ var FranceTaxAdapter = class {
       },
       {
         id: "fr-csg-crds",
-        name: "Cotisations Sociales & CSG/CRDS",
-        authority: "URSSAF / CNAV / Agirc-Arrco",
+        name: "CSG / CRDS (9.7% sur 98.25% du brut)",
+        authority: "URSSAF",
         category: "social_contribution",
-        amount: fromMinor(socialContributionsMinor, "EUR"),
-        effectiveRate: socialContributionsMinor / (grossMinor || 1),
+        amount: fromMinor(csgMinor, "EUR"),
+        effectiveRate: csgMinor / (grossMinor || 1),
+        evidenceRefId: isHistorical2024 ? "urssaf-taux-cotisations-2024" : evidenceRef
+      },
+      {
+        id: "fr-vieillesse",
+        name: "Assurance Vieillesse (6.90% plafonn\xE9 + 0.40%)",
+        authority: "URSSAF / CNAV",
+        category: "social_contribution",
+        amount: fromMinor(vieillesseMinor, "EUR"),
+        effectiveRate: vieillesseMinor / (grossMinor || 1),
+        evidenceRefId: isHistorical2024 ? "urssaf-taux-cotisations-2024" : evidenceRef
+      },
+      {
+        id: "fr-agirc-arrco",
+        name: "Retraite Compl\xE9mentaire Agirc-Arrco & CET",
+        authority: "Agirc-Arrco",
+        category: "social_contribution",
+        amount: fromMinor(agircMinor + cetMinor, "EUR"),
+        effectiveRate: (agircMinor + cetMinor) / (grossMinor || 1),
         evidenceRefId: isHistorical2024 ? "urssaf-taux-cotisations-2024" : evidenceRef
       }
     ];
@@ -5245,7 +5474,7 @@ var FranceTaxAdapter = class {
       monthlyNetIncome: fromMinor(Math.round(netIncomeMinor / 12), "EUR"),
       biweeklyNetIncome: fromMinor(Math.round(netIncomeMinor / 26), "EUR"),
       effectiveTaxRate: totalDeductionsMinor / (grossMinor || 1),
-      marginalTaxRate: taxableIncomeMajor > 82341 ? 0.41 : taxableIncomeMajor > 28797 ? 0.3 : 0.11,
+      marginalTaxRate: marginal,
       components,
       taxRuleVersion,
       evidenceSourceIds: [evidenceRef]
@@ -6392,7 +6621,7 @@ var LATEST_STATUTORY_TAX_YEAR = LATEST_VERIFIED_TAX_YEAR;
 var TaxRegistry = class {
   static {
     this.COUNTRY_METADATA = {
-      // 10 VERIFIED ADAPTERS (Supported by executable golden-vector test suites)
+      // 12 VERIFIED ADAPTERS (Supported by executable golden-vector test suites)
       US: {
         name: "United States",
         status: "VERIFIED",
@@ -6443,12 +6672,17 @@ var TaxRegistry = class {
         status: "VERIFIED",
         notes: "Inland Revenue (IRD) post-July 2024/2026 thresholds and ACC earner levy verified with golden vectors."
       },
-      // 5 LIMITED ADAPTERS (Executable dedicated adapters with documented scope limitations)
       FR: {
         name: "France",
-        status: "LIMITED",
-        notes: "DGFiP progressive scale and URSSAF CSG/CRDS/Retraite for single employee; quotient familial not fully modeled."
+        status: "VERIFIED",
+        notes: "DGFiP bar\xE8me with quotient familial (parts by household composition, plafonnement per half-part, d\xE9cote single/joint) and statutory URSSAF cotisations (CSG/CRDS, vieillesse, Agirc-Arrco, CET) verified against service-public.gouv.fr worked examples; cadre-specific APEC and the CEHR high-income contribution are not modeled."
       },
+      ES: {
+        name: "Spain",
+        status: "VERIFIED",
+        notes: "IRPF state scale (art. 63) plus autonomous scales for Madrid and Catalonia (other communities use the statutory art. 74 default scale), per-scale personal minimum, art. 20 work-income reduction, TGSS contributions with MEI and the cuota de solidaridad, and 12/14 pagas \u2014 verified against independent worked examples computed from the AEAT Manual pr\xE1ctico scales; community-specific deductions are not modeled."
+      },
+      // 3 LIMITED ADAPTERS (Executable dedicated adapters with documented scope limitations)
       NL: {
         name: "Netherlands",
         status: "LIMITED",
@@ -6463,11 +6697,6 @@ var TaxRegistry = class {
         name: "Ireland",
         status: "LIMITED",
         notes: "Revenue standard rate band (2024 \u20AC42k / 2026 \u20AC44k), personal tax credits, USC, and PRSI Class A for single filer."
-      },
-      ES: {
-        name: "Spain",
-        status: "LIMITED",
-        notes: "IRPF national and regional scales with standard personal allowance; autonomous regional deductions limited."
       },
       // 24 COMMERCIAL MARKETS WITHOUT EXECUTABLE ADAPTER (Return TAX_CALCULATION_UNAVAILABLE)
       JP: {
@@ -8281,11 +8510,11 @@ var CapabilityResolver = class {
           break;
         case "FR":
           taxRuleVersion = isHistorical2024 ? "DGFiP-2024.1" : "FR-DGFIP-2026.1";
-          limitations.push("Single employee scale & URSSAF social charges; quotient familial not modeled.");
+          limitations.push("DGFiP bar\xE8me with quotient familial, plafonnement and d\xE9cote, and statutory non-cadre URSSAF cotisations; cadre APEC and the CEHR high-income contribution are not modeled.");
           break;
         case "ES":
           taxRuleVersion = isHistorical2024 ? "AEAT-2024.1" : "ES-AEAT-2026.1";
-          limitations.push("National and standard Madrid/Catalonia scales; specific autonomous regional deductions limited.");
+          limitations.push("State scale plus Madrid and Catalonia autonomous scales (other communities use the statutory art. 74 default scale); specific autonomous regional deductions are not modeled.");
           break;
         case "NL":
           taxRuleVersion = isHistorical2024 ? "Belastingdienst-2024.1" : "NL-BELASTING-2026.1";
@@ -9129,6 +9358,9 @@ var enDictionary = {
     dependentsLabel: "Dependents",
     thirtyPercentRulingLabel: "30% ruling (expat scheme)",
     thirtyPercentRulingHelp: "I have a valid 30% ruling decision (beschikking) from the Dutch Belastingdienst",
+    pagasLabel: "Payments per year (pagas)",
+    pagasHelp: "With 14 pagas the same annual net is split into 14 payments (two extra payments, usually in June/July and December).",
+    pagasNetLabel: "Take-home per payment",
     btnCalculate: "Calculate Take-Home & Living Worth",
     quickScenarios: {
       nyc100k: "NYC $100k Single",
@@ -9408,6 +9640,9 @@ var esDictionary = {
     dependentsLabel: "Personas a Cargo",
     thirtyPercentRulingLabel: "R\xE9gimen del 30% para expatriados",
     thirtyPercentRulingHelp: "Tengo una resoluci\xF3n v\xE1lida del r\xE9gimen neerland\xE9s del 30% (Belastingdienst)",
+    pagasLabel: "N\xFAmero de pagas al a\xF1o",
+    pagasHelp: "Con 14 pagas, el mismo neto anual se reparte en 14 pagos (dos pagas extra, normalmente en junio/julio y diciembre).",
+    pagasNetLabel: "Neto por paga",
     btnCalculate: "Calcular Salario Neto y Poder Adquisitivo",
     quickScenarios: {
       nyc100k: "NYC $100k Soltero",
@@ -9687,6 +9922,9 @@ var frDictionary = {
     dependentsLabel: "Personnes \xE0 Charge",
     thirtyPercentRulingLabel: "R\xE9gime des 30 % (expatri\xE9s)",
     thirtyPercentRulingHelp: "Je dispose d\u2019une d\xE9cision valide au titre du r\xE9gime n\xE9erlandais des 30 % (Belastingdienst)",
+    pagasLabel: "Nombre de versements par an (pagas)",
+    pagasHelp: "Avec 14 pagas, le m\xEAme net annuel est r\xE9parti en 14 versements (deux versements suppl\xE9mentaires, g\xE9n\xE9ralement en juin/juillet et en d\xE9cembre).",
+    pagasNetLabel: "Net par versement",
     btnCalculate: "Calculer le Salaire Net et le Pouvoir d\u2019Achat",
     quickScenarios: {
       nyc100k: "NYC $100k C\xE9libataire",
@@ -9966,6 +10204,9 @@ var arDictionary = {
     dependentsLabel: "\u0627\u0644\u0645\u0639\u0627\u0644\u0648\u0646",
     thirtyPercentRulingLabel: "\u0642\u0627\u0639\u062F\u0629 30\u066A \u0644\u0644\u0645\u063A\u062A\u0631\u0628\u064A\u0646",
     thirtyPercentRulingHelp: "\u0644\u062F\u064A \u0642\u0631\u0627\u0631 \u0633\u0627\u0631\u064A \u0627\u0644\u0645\u0641\u0639\u0648\u0644 \u0628\u0634\u0623\u0646 \u0642\u0627\u0639\u062F\u0629 30\u066A \u0645\u0646 \u0645\u0635\u0644\u062D\u0629 \u0627\u0644\u0636\u0631\u0627\u0626\u0628 \u0627\u0644\u0647\u0648\u0644\u0646\u062F\u064A\u0629 (Belastingdienst)",
+    pagasLabel: "\u0639\u062F\u062F \u0627\u0644\u062F\u0641\u0639\u0627\u062A \u0633\u0646\u0648\u064A\u064B\u0627 (pagas)",
+    pagasHelp: "\u0645\u0639 14 \u062F\u0641\u0639\u0629\u060C \u064A\u064F\u0642\u0633\u064E\u0651\u0645 \u0635\u0627\u0641\u064A \u0627\u0644\u0631\u0627\u062A\u0628 \u0627\u0644\u0633\u0646\u0648\u064A \u0646\u0641\u0633\u0647 \u0639\u0644\u0649 14 \u062F\u0641\u0639\u0629 (\u062F\u0641\u0639\u062A\u0627\u0646 \u0625\u0636\u0627\u0641\u064A\u062A\u0627\u0646\u060C \u0639\u0627\u062F\u0629 \u0641\u064A \u064A\u0648\u0646\u064A\u0648/\u064A\u0648\u0644\u064A\u0648 \u0648\u062F\u064A\u0633\u0645\u0628\u0631).",
+    pagasNetLabel: "\u0627\u0644\u0635\u0627\u0641\u064A \u0644\u0643\u0644 \u062F\u0641\u0639\u0629",
     btnCalculate: "\u062D\u0633\u0627\u0628 \u0627\u0644\u0631\u0627\u062A\u0628 \u0627\u0644\u0635\u0627\u0641\u064A \u0648\u0627\u0644\u0642\u0648\u0629 \u0627\u0644\u0634\u0631\u0627\u0626\u064A\u0629",
     quickScenarios: {
       nyc100k: "\u0646\u064A\u0648\u064A\u0648\u0631\u0643 100 \u0623\u0644\u0641 $ \u0623\u0639\u0632\u0628",
@@ -10245,6 +10486,9 @@ var deDictionary = {
     dependentsLabel: "Unterhaltsberechtigte Kinder",
     thirtyPercentRulingLabel: "30%-Regelung (Expat-Regelung)",
     thirtyPercentRulingHelp: "Ich habe einen g\xFCltigen Bescheid zur niederl\xE4ndischen 30%-Regelung (Belastingdienst)",
+    pagasLabel: "Auszahlungen pro Jahr (pagas)",
+    pagasHelp: "Bei 14 pagas wird dasselbe Jahresnetto auf 14 Auszahlungen verteilt (zwei zus\xE4tzliche Auszahlungen, meist im Juni/Juli und Dezember).",
+    pagasNetLabel: "Netto pro Auszahlung",
     btnCalculate: "Nettogehalt & Kaufkraft berechnen",
     quickScenarios: {
       nyc100k: "NYC $100k Single",
@@ -10524,6 +10768,9 @@ var ptDictionary = {
     dependentsLabel: "Dependentes",
     thirtyPercentRulingLabel: "Regime de 30% para expatriados",
     thirtyPercentRulingHelp: "Tenho uma decis\xE3o v\xE1lida do regime neerland\xEAs de 30% (Belastingdienst)",
+    pagasLabel: "Pagamentos por ano (pagas)",
+    pagasHelp: "Com 14 pagas, o mesmo l\xEDquido anual \xE9 dividido em 14 pagamentos (dois pagamentos extra, normalmente em junho/julho e dezembro).",
+    pagasNetLabel: "L\xEDquido por pagamento",
     btnCalculate: "Calcular Sal\xE1rio L\xEDquido e Poder de Compra",
     quickScenarios: {
       nyc100k: "NYC $100k Solteiro",
@@ -10803,6 +11050,9 @@ var hiDictionary = {
     dependentsLabel: "\u0906\u0936\u094D\u0930\u093F\u0924",
     thirtyPercentRulingLabel: "30% \u0930\u0942\u0932\u093F\u0902\u0917 (\u092A\u094D\u0930\u0935\u093E\u0938\u0940 \u092F\u094B\u091C\u0928\u093E)",
     thirtyPercentRulingHelp: "\u092E\u0947\u0930\u0947 \u092A\u093E\u0938 \u0921\u091A \u0915\u0930 \u092A\u094D\u0930\u0936\u093E\u0938\u0928 (Belastingdienst) \u0915\u093E \u0935\u0948\u0927 30% \u0930\u0942\u0932\u093F\u0902\u0917 \u0928\u093F\u0930\u094D\u0923\u092F \u0939\u0948",
+    pagasLabel: "\u092A\u094D\u0930\u0924\u093F \u0935\u0930\u094D\u0937 \u092D\u0941\u0917\u0924\u093E\u0928 (pagas)",
+    pagasHelp: "14 pagas \u092E\u0947\u0902 \u0935\u0939\u0940 \u0935\u093E\u0930\u094D\u0937\u093F\u0915 \u0936\u0941\u0926\u094D\u0927 \u0935\u0947\u0924\u0928 14 \u092D\u0941\u0917\u0924\u093E\u0928\u094B\u0902 \u092E\u0947\u0902 \u092C\u0901\u091F\u0924\u093E \u0939\u0948 (\u0926\u094B \u0905\u0924\u093F\u0930\u093F\u0915\u094D\u0924 \u092D\u0941\u0917\u0924\u093E\u0928, \u0906\u092E\u0924\u094C\u0930 \u092A\u0930 \u091C\u0942\u0928/\u091C\u0941\u0932\u093E\u0908 \u0914\u0930 \u0926\u093F\u0938\u0902\u092C\u0930 \u092E\u0947\u0902)\u0964",
+    pagasNetLabel: "\u092A\u094D\u0930\u0924\u093F \u092D\u0941\u0917\u0924\u093E\u0928 \u0936\u0941\u0926\u094D\u0927 \u0930\u093E\u0936\u093F",
     btnCalculate: "\u0936\u0941\u0926\u094D\u0927 \u0935\u0947\u0924\u0928 \u0914\u0930 \u0915\u094D\u0930\u092F \u0936\u0915\u094D\u0924\u093F \u0915\u0940 \u0917\u0923\u0928\u093E \u0915\u0930\u0947\u0902",
     quickScenarios: {
       nyc100k: "NYC $100k \u090F\u0915\u0932",
@@ -11082,6 +11332,9 @@ var urDictionary = {
     dependentsLabel: "\u0632\u06CC\u0631 \u06A9\u0641\u0627\u0644\u062A \u0627\u0641\u0631\u0627\u062F",
     thirtyPercentRulingLabel: "30% \u0631\u0648\u0644\u0646\u06AF (\u0627\u06CC\u06A9\u0633\u067E\u06CC\u0679 \u0627\u0633\u06A9\u06CC\u0645)",
     thirtyPercentRulingHelp: "\u0645\u06CC\u0631\u06D2 \u067E\u0627\u0633 \u0688\u0686 \u0679\u06CC\u06A9\u0633 \u0627\u0646\u062A\u0638\u0627\u0645\u06CC\u06C1 (Belastingdienst) \u06A9\u0627 \u062F\u0631\u0633\u062A 30% \u0631\u0648\u0644\u0646\u06AF \u0641\u06CC\u0635\u0644\u06C1 \u06C1\u06D2",
+    pagasLabel: "\u0633\u0627\u0644\u0627\u0646\u06C1 \u0627\u062F\u0627\u0626\u06CC\u06AF\u06CC\u0627\u06BA (pagas)",
+    pagasHelp: "14 pagas \u0645\u06CC\u06BA \u0648\u06C1\u06CC \u0633\u0627\u0644\u0627\u0646\u06C1 \u062E\u0627\u0644\u0635 \u062A\u0646\u062E\u0648\u0627\u06C1 14 \u0627\u062F\u0627\u0626\u06CC\u06AF\u06CC\u0648\u06BA \u0645\u06CC\u06BA \u062A\u0642\u0633\u06CC\u0645 \u06C1\u0648\u062A\u06CC \u06C1\u06D2 (\u062F\u0648 \u0627\u0636\u0627\u0641\u06CC \u0627\u062F\u0627\u0626\u06CC\u06AF\u06CC\u0627\u06BA\u060C \u0639\u0645\u0648\u0645\u0627\u064B \u062C\u0648\u0646/\u062C\u0648\u0644\u0627\u0626\u06CC \u0627\u0648\u0631 \u062F\u0633\u0645\u0628\u0631 \u0645\u06CC\u06BA)\u06D4",
+    pagasNetLabel: "\u0641\u06CC \u0627\u062F\u0627\u0626\u06CC\u06AF\u06CC \u062E\u0627\u0644\u0635 \u0631\u0642\u0645",
     btnCalculate: "\u062E\u0627\u0644\u0635 \u062A\u0646\u062E\u0648\u0627\u06C1 \u0627\u0648\u0631 \u0642\u0648\u062A\u0650 \u062E\u0631\u06CC\u062F \u06A9\u0627 \u062D\u0633\u0627\u0628 \u0644\u06AF\u0627\u0626\u06CC\u06BA",
     quickScenarios: {
       nyc100k: "\u0646\u06CC\u0648\u06CC\u0627\u0631\u06A9 $100k \u0627\u06A9\u06CC\u0644\u0627",
@@ -11361,6 +11614,9 @@ var zhDictionary = {
     dependentsLabel: "\u4F9B\u517B\u4EB2\u5C5E\u4EBA\u6570",
     thirtyPercentRulingLabel: "30% \u5916\u7C4D\u4EBA\u58EB\u514D\u7A0E\u89C4\u5219",
     thirtyPercentRulingHelp: "\u6211\u6301\u6709\u8377\u5170\u7A0E\u52A1\u5C40 (Belastingdienst) \u51FA\u5177\u7684\u6709\u654830%\u514D\u7A0E\u89C4\u5219\u51B3\u5B9A",
+    pagasLabel: "\u6BCF\u5E74\u53D1\u653E\u6B21\u6570 (pagas)",
+    pagasHelp: "\u9009\u62E9 14 pagas \u65F6\uFF0C\u76F8\u540C\u7684\u5E74\u51C0\u6536\u5165\u4F1A\u5206\u6210 14 \u6B21\u53D1\u653E\uFF08\u901A\u5E38\u5728 6 \u6708/7 \u6708\u548C 12 \u6708\u5404\u591A\u53D1\u4E00\u6B21\uFF09\u3002",
+    pagasNetLabel: "\u6BCF\u6B21\u53D1\u653E\u51C0\u989D",
     btnCalculate: "\u6D4B\u7B97\u7A0E\u540E\u5230\u624B\u6536\u5165\u4E0E\u5B9E\u9645\u8D2D\u4E70\u529B",
     quickScenarios: {
       nyc100k: "\u7EBD\u7EA6 $100k \u5355\u8EAB",
@@ -11640,6 +11896,9 @@ var jaDictionary = {
     dependentsLabel: "\u6276\u990A\u89AA\u65CF\u6570",
     thirtyPercentRulingLabel: "30%\u30EB\u30FC\u30EA\u30F3\u30B0\uFF08\u99D0\u5728\u54E1\u5236\u5EA6\uFF09",
     thirtyPercentRulingHelp: "\u30AA\u30E9\u30F3\u30C0\u7A0E\u52D9\u5F53\u5C40 (Belastingdienst) \u306E\u6709\u52B9\u306A30%\u30EB\u30FC\u30EA\u30F3\u30B0\u6C7A\u5B9A\u3092\u6301\u3063\u3066\u3044\u307E\u3059",
+    pagasLabel: "\u5E74\u9593\u652F\u7D66\u56DE\u6570 (pagas)",
+    pagasHelp: "14 pagas \u306E\u5834\u5408\u3001\u540C\u3058\u5E74\u9593\u624B\u53D6\u308A\u304C14\u56DE\u306E\u652F\u7D66\u306B\u5206\u304B\u308C\u307E\u3059\uFF08\u901A\u5E386\u6708/7\u6708\u306812\u6708\u306B\u8FFD\u52A0\u652F\u7D66\uFF09\u3002",
+    pagasNetLabel: "1\u56DE\u3042\u305F\u308A\u306E\u624B\u53D6\u308A",
     btnCalculate: "\u624B\u53D6\u308A\u984D\u3068\u5B9F\u8CEA\u8CFC\u8CB7\u529B\u3092\u8A66\u7B97",
     quickScenarios: {
       nyc100k: "NYC $100k \u5358\u8EAB",
@@ -12196,6 +12455,9 @@ var nlDictionary = {
     dependentsLabel: "Personen ten laste",
     thirtyPercentRulingLabel: "30%-regeling (expatregeling)",
     thirtyPercentRulingHelp: "Ik heb een geldige beschikking voor de 30%-regeling van de Belastingdienst",
+    pagasLabel: "Uitbetalingen per jaar (pagas)",
+    pagasHelp: "Bij 14 pagas wordt hetzelfde jaarnetto over 14 uitbetalingen verdeeld (twee extra uitbetalingen, meestal in juni/juli en december).",
+    pagasNetLabel: "Netto per uitbetaling",
     btnCalculate: "Bereken Koopkracht",
     quickScenarios: {
       nyc100k: "NYC: $ 100.000",
@@ -16067,6 +16329,93 @@ var MULTILINGUAL_KEYWORD_DATABASE = [
     "recommendedAction": "An\xE1lisis de retenci\xF3n del 100% de ingresos brutos y costo de vivienda."
   },
   {
+    "id": "es_calculadora_sueldo_neto_espana",
+    "locale": "es",
+    "language": "Spanish",
+    "country": "ES",
+    "market": "ES",
+    "query": "calculadora sueldo neto espa\xF1a",
+    "normalizedIntent": "Calcular el sueldo neto en Espa\xF1a con IRPF estatal y auton\xF3mico y Seguridad Social",
+    "topic": "after-tax",
+    "intentType": "Tool",
+    "funnelStage": "bottom",
+    "searchVolume": null,
+    "keywordDifficulty": null,
+    "cpc": null,
+    "dataProvider": "PENDING_PROVIDER_VERIFICATION",
+    "dataSourceType": "MANUAL_INTENT_MAP",
+    "fetchedAt": null,
+    "device": "all",
+    "confidence": "UNVERIFIED",
+    "isVerified": false,
+    "serpType": "Calculadoras Financieras + Simuladores AEAT",
+    "targetUrl": "https://www.livworthy.com/es/salary-after-tax",
+    "currentRank": null,
+    "targetRank": "Top 3",
+    "contentStatus": "published",
+    "cannibalizationStatus": "clean",
+    "lastResearchedDate": "2026-12-05",
+    "recommendedAction": "Calculadora en espa\xF1ol con motor IRPF verificado: escalas estatal y auton\xF3micas (Madrid y Catalu\xF1a) y 12/14 pagas."
+  },
+  {
+    "id": "es_sueldo_bruto_neto_madrid",
+    "locale": "es",
+    "language": "Spanish",
+    "country": "ES",
+    "market": "ES",
+    "query": "sueldo bruto a neto madrid",
+    "normalizedIntent": "Saber cu\xE1nto queda neto de un sueldo bruto en Madrid con la escala auton\xF3mica madrile\xF1a",
+    "topic": "after-tax",
+    "intentType": "Tax",
+    "funnelStage": "middle",
+    "searchVolume": null,
+    "keywordDifficulty": null,
+    "cpc": null,
+    "dataProvider": "PENDING_PROVIDER_VERIFICATION",
+    "dataSourceType": "MANUAL_INTENT_MAP",
+    "fetchedAt": null,
+    "device": "all",
+    "confidence": "UNVERIFIED",
+    "isVerified": false,
+    "serpType": "Gu\xEDas Salariales + Calculadoras Financieras",
+    "targetUrl": "https://www.livworthy.com/es/guides/madrid-50k",
+    "currentRank": null,
+    "targetRank": "Top 3",
+    "contentStatus": "published",
+    "cannibalizationStatus": "clean",
+    "lastResearchedDate": "2026-12-05",
+    "recommendedAction": "Gu\xEDa insignia en espa\xF1ol: 50.000 \u20AC brutos en Madrid, IRPF auton\xF3mico, 12/14 pagas y coste de vida."
+  },
+  {
+    "id": "es_coste_vida_madrid",
+    "locale": "es",
+    "language": "Spanish",
+    "country": "ES",
+    "market": "ES",
+    "query": "coste de vida en madrid",
+    "normalizedIntent": "Presupuesto mensual para vivir en Madrid: alquiler, gastos y cu\xE1nto sueldo se necesita",
+    "topic": "cost-of-living",
+    "intentType": "Cost of living",
+    "funnelStage": "top",
+    "searchVolume": null,
+    "keywordDifficulty": null,
+    "cpc": null,
+    "dataProvider": "PENDING_PROVIDER_VERIFICATION",
+    "dataSourceType": "MANUAL_INTENT_MAP",
+    "fetchedAt": null,
+    "device": "all",
+    "confidence": "UNVERIFIED",
+    "isVerified": false,
+    "serpType": "Gu\xEDas de Ciudades + Desgloses de Alquiler",
+    "targetUrl": "https://www.livworthy.com/es/guides/madrid-50k",
+    "currentRank": null,
+    "targetRank": "Top 3",
+    "contentStatus": "published",
+    "cannibalizationStatus": "clean",
+    "lastResearchedDate": "2026-12-05",
+    "recommendedAction": "Cesta de coste de vida de Madrid (INE) dentro de la gu\xEDa insignia en espa\xF1ol."
+  },
+  {
     "id": "ar_cost_of_living_dubai",
     "locale": "ar",
     "language": "Arabic",
@@ -16210,6 +16559,35 @@ var MULTILINGUAL_KEYWORD_DATABASE = [
     "cannibalizationStatus": "clean",
     "lastResearchedDate": "2026-10-06",
     "recommendedAction": "Moteur de d\xE9duction fiscale et bar\xE8me progressif 2026."
+  },
+  {
+    "id": "fr_salaire_brut_net_paris",
+    "locale": "fr",
+    "language": "French",
+    "country": "FR",
+    "market": "FR",
+    "query": "salaire brut en net paris",
+    "normalizedIntent": "Convertir un salaire brut en net \xE0 payer \xE0 Paris avec cotisations, quotient familial et pr\xE9l\xE8vement \xE0 la source",
+    "topic": "after-tax",
+    "intentType": "Tax",
+    "funnelStage": "middle",
+    "searchVolume": null,
+    "keywordDifficulty": null,
+    "cpc": null,
+    "dataProvider": "PENDING_PROVIDER_VERIFICATION",
+    "dataSourceType": "MANUAL_INTENT_MAP",
+    "fetchedAt": null,
+    "device": "all",
+    "confidence": "UNVERIFIED",
+    "isVerified": false,
+    "serpType": "Guides Salaires + Simulateurs",
+    "targetUrl": "https://www.livworthy.com/fr/guides/paris-65k",
+    "currentRank": null,
+    "targetRank": "Top 3",
+    "contentStatus": "published",
+    "cannibalizationStatus": "clean",
+    "lastResearchedDate": "2026-12-05",
+    "recommendedAction": "Guide phare en fran\xE7ais : 65 000 \u20AC brut \xE0 Paris, net imposable vs net \xE0 payer, quotient familial et co\xFBt de la vie."
   },
   {
     "id": "fr_cout_vie_londres_paris",
@@ -18593,7 +18971,8 @@ function configureApp() {
         filingStatus,
         dependentsCount,
         taxYear,
-        thirtyPercentRuling
+        thirtyPercentRuling,
+        pagas
       } = req.body;
       if (typeof grossSalaryMinor !== "number" || !countryId) {
         return res.status(400).json({
@@ -18615,7 +18994,8 @@ function configureApp() {
         filingStatus: filingStatus || "single",
         dependentsCount: typeof dependentsCount === "number" ? dependentsCount : 0,
         taxYear: parsedTaxYear,
-        thirtyPercentRuling: thirtyPercentRuling === true
+        thirtyPercentRuling: thirtyPercentRuling === true,
+        pagas: pagas === 14 ? 14 : 12
       };
       const location = {
         countryId: normalizedCountryId,

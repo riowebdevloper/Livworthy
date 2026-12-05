@@ -71,6 +71,9 @@ export const nlDictionary: I18nDictionary = {
     dependentsLabel: 'Personen ten laste',
     thirtyPercentRulingLabel: '30%-regeling (expatregeling)',
     thirtyPercentRulingHelp: 'Ik heb een geldige beschikking voor de 30%-regeling van de Belastingdienst',
+    pagasLabel: 'Uitbetalingen per jaar (pagas)',
+    pagasHelp: 'Bij 14 pagas wordt hetzelfde jaarnetto over 14 uitbetalingen verdeeld (twee extra uitbetalingen, meestal in juni/juli en december).',
+    pagasNetLabel: 'Netto per uitbetaling',
     btnCalculate: 'Bereken Koopkracht',
     quickScenarios: {
       nyc100k: 'NYC: $ 100.000',

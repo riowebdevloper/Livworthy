@@ -71,6 +71,9 @@ export const enDictionary: I18nDictionary = {
     dependentsLabel: 'Dependents',
     thirtyPercentRulingLabel: '30% ruling (expat scheme)',
     thirtyPercentRulingHelp: 'I have a valid 30% ruling decision (beschikking) from the Dutch Belastingdienst',
+    pagasLabel: 'Payments per year (pagas)',
+    pagasHelp: 'With 14 pagas the same annual net is split into 14 payments (two extra payments, usually in June/July and December).',
+    pagasNetLabel: 'Take-home per payment',
     btnCalculate: 'Calculate Take-Home & Living Worth',
     quickScenarios: {
       nyc100k: 'NYC $100k Single',

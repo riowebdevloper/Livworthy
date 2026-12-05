@@ -71,6 +71,9 @@ export const arDictionary: I18nDictionary = {
     dependentsLabel: 'المعالون',
     thirtyPercentRulingLabel: 'قاعدة 30٪ للمغتربين',
     thirtyPercentRulingHelp: 'لدي قرار ساري المفعول بشأن قاعدة 30٪ من مصلحة الضرائب الهولندية (Belastingdienst)',
+    pagasLabel: 'عدد الدفعات سنويًا (pagas)',
+    pagasHelp: 'مع 14 دفعة، يُقسَّم صافي الراتب السنوي نفسه على 14 دفعة (دفعتان إضافيتان، عادة في يونيو/يوليو وديسمبر).',
+    pagasNetLabel: 'الصافي لكل دفعة',
     btnCalculate: 'حساب الراتب الصافي والقوة الشرائية',
     quickScenarios: {
       nyc100k: 'نيويورك 100 ألف $ أعزب',

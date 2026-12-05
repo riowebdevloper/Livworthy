@@ -71,6 +71,9 @@ export const frDictionary: I18nDictionary = {
     dependentsLabel: 'Personnes à Charge',
     thirtyPercentRulingLabel: 'Régime des 30 % (expatriés)',
     thirtyPercentRulingHelp: 'Je dispose d’une décision valide au titre du régime néerlandais des 30 % (Belastingdienst)',
+    pagasLabel: 'Nombre de versements par an (pagas)',
+    pagasHelp: 'Avec 14 pagas, le même net annuel est réparti en 14 versements (deux versements supplémentaires, généralement en juin/juillet et en décembre).',
+    pagasNetLabel: 'Net par versement',
     btnCalculate: 'Calculer le Salaire Net et le Pouvoir d’Achat',
     quickScenarios: {
       nyc100k: 'NYC $100k Célibataire',

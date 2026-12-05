@@ -242,6 +242,50 @@ export const VERIFIED_COUNTRY_EDITORIAL: Record<string, CountryEditorialProfile>
     primarySources: ['Inland Revenue (IRD)', 'Stats NZ (Tatauranga Aotearoa)', 'Reserve Bank of New Zealand (RBNZ)'],
     lastUpdated: 'December 2026',
   },
+  ES: {
+    countryId: 'ES',
+    countryName: 'Spain',
+    defaultCurrency: 'EUR',
+    salaryEnvironment:
+      'Spain quotes salaries as an annual gross figure (salario bruto anual), and Madrid is the country’s pay capital: the capital region posts the highest average earnings in Spain, with finance, tech, consulting, and the public administration concentrated there, while Barcelona anchors a second hub in tech, pharma, and design. LivWorthy’s cost-of-living index puts Madrid at 58.6 against New York City at 100, with Barcelona slightly higher at 61.4 on housing pressure. One structural quirk shapes every Spanish payslip: contracts pay either 12 monthly payments or 14 (the 12 monthly payments plus extra payments—pagas extraordinarias—usually in June or July and at Christmas), which changes the size of each payment but never the annual tax.',
+    taxSystemOverview:
+      'The IRPF is a genuinely two-level tax. The state scale (art. 63 of the Ley del IRPF) runs from 9.5% to 24.5%, and each autonomous community legislates its own second scale on the same base; the two cuotas are added together. The €5,550 personal minimum is relieved separately inside each scale, and lower earners also get the art. 20 work-income reduction (up to €7,302, tapering away by €19,747.50 of net work income) plus the standard €2,000 of deductible expenses. On a €50,000 Madrid salary the combined effective burden—income tax plus social contributions—comes to about 27.6%, noticeably gentler than Germany or France at the same pay.',
+    socialContributions:
+      'Employees pay Seguridad Social at a flat 6.50% in 2026 (4.70% contingencias comunes, 1.55% unemployment, 0.10% professional training, plus the 0.15% employee share of the MEI intergenerational-equity mechanism) on earnings up to the maximum contribution base of €61,214.40 a year. Above that base, pay attracts only the small employee share of the cuota de solidaridad (0.19%–0.24% on the excess, 2026 rates). The employer carries the much larger share—roughly 30% on top of gross—which is why Spanish employers negotiate in total-cost terms.',
+    subnationalTaxation:
+      'The autonomous community you work in moves your net pay by real money. Madrid legislates the lightest scale in mainland Spain—8.5% rising to just 20.5%, on its own slightly wider brackets, with an increased regional personal minimum of €5,956.65. Catalonia, after its 2025 reform (Decreto-ley 5/2025), runs 9.5% to 25.5% across eight brackets. On €50,000 gross, Madrid keeps €36,190 a year against €35,308 in Catalonia—€883 a year for the same job. Communities that have not legislated their own scale fall under the statutory default scale of art. 74, and the foral territories (Basque Country and Navarra) run their own tax agencies entirely.',
+    costOfLivingAndRegionalVariation:
+      'Madrid combines the country’s highest salaries with a cost base that is moderate by Western European standards: a cost-of-living index of 58.6 (NYC = 100). Barcelona indexes slightly higher at 61.4, driven by its tighter rental market, while Valencia, Sevilla, and the northern cities sit well below both. The practical result is that a Madrid salary stretches further than the same nominal pay in Paris, Amsterdam, or Munich.',
+    housingAffordability:
+      'Rent is the budget line that decides life in Madrid. LivWorthy’s INE-based benchmark puts a typical 1-bedroom apartment at €1,100 a month (2-bedrooms around €1,500), with central districts like Salamanca and Chamberí pricing above the benchmark and metro-connected districts outside the M-30 below it. Against the €3,016 monthly net of a €50,000 salary (12 pagas), that benchmark rent absorbs about 36% of take-home pay—manageable by capital-city standards, but the first thing to negotiate around.',
+    purchasingPowerContext:
+      'Spain’s purchasing-power story is the mirror image of the Gulf: taxes are real but moderate, public healthcare removes the insurance line from most budgets, and everyday costs—groceries, eating out, regional transport—run well below northern Europe. On benchmark Madrid costs (about €1,995 a month all-in for a single renter), a €50,000 salary leaves roughly €1,020 a month of savings capacity, which is why Madrid keeps climbing relocation shortlists for mid-career professionals.',
+    dataProvenance: 'OBSERVED',
+    primarySources: ['Agencia Estatal de Administración Tributaria (AEAT)', 'Tesorería General de la Seguridad Social (TGSS)', 'Instituto Nacional de Estadística (INE)'],
+    lastUpdated: 'December 2026',
+  },
+  FR: {
+    countryId: 'FR',
+    countryName: 'France',
+    defaultCurrency: 'EUR',
+    salaryEnvironment:
+      'France quotes salaries as an annual gross (salaire brut annuel), and the Paris region dominates professional pay: headquarters, finance, tech, and luxury concentrate in Île-de-France, with Lyon, Nantes, and Toulouse forming a second tier. LivWorthy’s cost-of-living index puts Paris at 76.3 against New York City at 100—the most expensive city in this guide set after London and the US hubs. French payslips are famously long: a €65,000 gross salary passes through roughly twenty contribution lines before it becomes the net that lands in the bank, and understanding which lines are tax and which are social insurance is the key to reading any French offer.',
+    taxSystemOverview:
+      'Income tax (impôt sur le revenu) is assessed on the household, not the individual. After the 10% abattement for work expenses, the progressive barème—0% to €11,600, then 11%, 30%, 41%, and 45% (2025 income)—is applied per part of the quotient familial: 1 part for a single person, 2 for a couple, plus half-parts and full parts for children. The advantage from the extra parts is capped (€1,807 per half-part for 2025 income, with a higher €4,262 cap for a single parent’s first child), a décote softens the bill for low-tax households, and since 2019 the tax is collected monthly through the prélèvement à la source. On a €65,000 single salary in Paris, the final impôt is €7,523—an effective income-tax rate of about 11.6%, far below what the marginal brackets suggest.',
+    socialContributions:
+      'The heavy lifting on a French payslip is social, not fiscal. Employee cotisations take about 20.7% of a €65,000 gross: CSG/CRDS at 9.7% on 98.25% of pay, assurance vieillesse at 6.90% up to the plafond de la Sécurité sociale (€48,060 in 2026) plus 0.40% uncapped, and the Agirc-Arrco supplementary pension (4.01% below the plafond, 9.72% above it, plus the CET). Those contributions buy the pension, healthcare, and unemployment system—which is why French net pay looks low next to gross while household budgets carry no health-insurance line. Cadre (executive-status) employees add a small APEC contribution on top.',
+    subnationalTaxation:
+      'France has no regional or municipal income tax: the barème, the quotient familial, and the caps are identical in Paris, Lyon, or Lille. Where you live changes your rent, not your tax rate—which makes the Paris decision a pure cost-of-living calculation, unlike Spain or Germany where the region moves the tax itself.',
+    costOfLivingAndRegionalVariation:
+      'Paris is the clear cost peak of France (index 76.3, NYC = 100), and the premium is almost entirely housing. Lyon and Nantes deliver professional salary markets at materially lower rents, and the gap between a Paris net and a Lyon net buys noticeably more life outside the capital. Inside Paris, the benchmark basket assumes metro-zone living; moving one ring out trades commute time for several hundred euros a month.',
+    housingAffordability:
+      'LivWorthy’s INSEE-based benchmark puts a typical Paris 1-bedroom at €1,500 a month (2-bedrooms around €2,200), before charges and the taxe d’habitation that now applies only to second homes. Against the €3,669 monthly net of a €65,000 salary, that rent absorbs about 41% of take-home pay—the tightest housing ratio in this guide set, and the reason Paris offers must be judged on net-after-rent, not on gross.',
+    purchasingPowerContext:
+      'France trades headline net pay for services: healthcare is covered through the cotisations already deducted, the Navigo pass covers all Paris-region transit for €86.40 a month, and childcare and family benefits (allocations familiales) sit outside the payslip entirely. On benchmark Paris costs (about €2,686 a month for a single renter), a €65,000 salary leaves roughly €983 a month of savings capacity—and a couple filing jointly on the same single salary keeps about €420 a month more, because the quotient familial cuts the impôt from €7,523 to €2,490.',
+    dataProvenance: 'OBSERVED',
+    primarySources: ['Direction Générale des Finances Publiques (DGFiP)', 'URSSAF', 'Institut national de la statistique et des études économiques (INSEE)'],
+    lastUpdated: 'December 2026',
+  },
 };
 
 export function renderCountryEditorialHtml(countryId: string): string {
