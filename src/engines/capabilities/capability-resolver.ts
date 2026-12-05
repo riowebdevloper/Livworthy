@@ -121,6 +121,10 @@ export class CapabilityResolver {
           taxRuleVersion = isHistorical2024 ? 'Belastingdienst-2024.1' : 'NL-BELASTING-2026.1';
           limitations.push('Box 1 income tax & national insurance; 30% ruling (expatregeling) applied only when the opt-in toggle is selected.');
           break;
+        case 'FI':
+          taxRuleVersion = 'FI-VERO-2026.1';
+          limitations.push('2026 schedule only: state scale (Act 1140/2025), municipal tax for 30 verified municipalities (Helsinki default), church tax only when the opt-in toggle is selected, TyEL 7.30% and unemployment 0.89% employee contributions.');
+          break;
         case 'IE':
           taxRuleVersion = isHistorical2024 ? 'Revenue-2024.1' : 'IE-REVENUE-2026.1';
           limitations.push('Single filer standard rate band, personal tax credit, USC, and PRSI Class A.');

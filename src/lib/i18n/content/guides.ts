@@ -1012,6 +1012,139 @@ export const LOCALIZED_GUIDES: Record<string, Record<string, LocalizedGuideConte
       status: 'PUBLISHED',
     },
   },
+  'helsinki-48k': {
+    en: {
+      guideSlug: 'helsinki-48k',
+      locale: 'en',
+      title: 'Is €48K a Good Salary in Helsinki? (2026 Reality Check)',
+      h1: 'Is €48K a Good Salary in Helsinki?',
+      directAnswer: 'Yes. €48,000 gross leaves €36,019.75 net per year — €3,001.65 per month — for a single person in Helsinki with no church tax. Total deductions are €11,980.25 (25.0%): state tax after the work income credit €4,721.28, Helsinki municipal tax at 5.30% €2,273.51, TyEL pension €3,504, unemployment €427.20, health contributions €894.26 and the €160 YLE tax. After typical one-bedroom rent of €1,020 and about €989 of other monthly spending, roughly €993 per month remains.',
+      intro: 'Helsinki pairs Nordic public services with a municipal tax system that makes your home town a real pay variable. This guide walks through the full calculation for €48,000: every deduction layer, the church tax variant, and what is left after Helsinki living costs.',
+      breakdownNarrative: 'Finland taxes earned income in layers: the progressive state scale (softened by the työtulovähennys work income credit), municipal tax set by your home municipality — Helsinki charges 5.30%, among the lowest in mainland Finland — and statutory employee contributions (TyEL pension 7.30%, unemployment 0.89%, health insurance). Church tax is not included: members of the Evangelical Lutheran church in Helsinki pay an additional 1.00%, which lowers net pay to €2,965.90 per month. At €3,967/month, the Helsinki-region median full-time wage (Statistics Finland) sits almost exactly at this salary.',
+      recommendation: 'Judge any Helsinki offer by three numbers: net pay in your real home municipality, a realistic rent in your target district, and your everyday budget. Our salary-after-tax calculator runs your own scenario — 30 Finnish municipalities included — in seconds.',
+      faq: [
+        {
+          question: 'How much net is €48,000 gross in Helsinki?',
+          answer: 'For a single person with no church tax: €36,019.75 per year, or €3,001.65 per month, after total deductions of €11,980.25 (25.0%). Church members net €2,965.90 per month.',
+        },
+        {
+          question: 'Why does the municipality matter in Finland?',
+          answer: 'Municipal tax is a major part of Finnish income tax and each municipality sets its own rate: 5.30% in Helsinki versus 10.90% in Pomarkku. On €48,000 that difference alone is about €2,402 per year.',
+        },
+      ],
+      seoTitle: 'Is €48K a Good Salary in Helsinki? Net Pay & Living Costs (2026)',
+      seoDescription: 'See what €48,000 gross really leaves in Helsinki: €3,001.65 net per month after state tax, municipal tax and TyEL, minus rent and living costs.',
+      status: 'PUBLISHED',
+    },
+    fi: {
+      guideSlug: 'helsinki-48k',
+      locale: 'fi',
+      title: 'Palkkalaskuri ja elinkustannukset: mitä 4 000 €:n palkasta jää käteen Helsingissä',
+      h1: 'Palkkalaskuri ja elinkustannukset: mitä 4 000 €:n palkasta jää käteen Helsingissä',
+      directAnswer: 'Lyhyt vastaus: 4 000 euron kuukausipalkasta — 48 000 euroa vuodessa — jää Helsingissä käteen 3 001,65 euroa kuukaudessa, kun et kuulu kirkkoon. Veroja ja lakisääteisiä maksuja menee yhteensä 11 980,25 euroa vuodessa eli 25,0 % brutosta. Suurimmat erät ovat valtion tulovero työtulovähennyksen jälkeen (4 721,28 €), TyEL-eläkemaksu (3 504 €) ja Helsingin kunnallisvero 5,30 % (2 273,51 €). Kun netosta vähennetään kaksion vuokra noin 1 020 € ja muu tavallinen arki noin 989 €, säästöön jää noin 993 euroa kuukaudessa. Jos kuulut evankelis-luterilaiseen kirkkoon, kirkollisvero (1,00 %) laskee neton 2 965,90 euroon kuukaudessa.',
+      intro: '4 000 euroa kuukaudessa on hyvin tavallinen helsinkiläinen palkka: Tilastokeskuksen mukaan pääkaupunkiseudun kokoaikaisten mediaanitulo on 3 967 € kuukaudessa, eli esimerkkimme osuu lähes tarkalleen keskelle. Silti työtarjouksen brutto kertoo vain puolet totuudesta. Suomessa lopputuloksen ratkaisevat valtion progressiivinen asteikko, kotikuntasi veroprosentti ja se, kuulutko kirkkoon. Tällä sivulla laskemme koko esimerkin auki vaihe vaiheelta: ensin brutosta nettoon, sitten Helsingin vuokraan ja arjen menoihin — ja lopuksi siihen summaan, joka tilillä kuun lopussa oikeasti on jäljellä.',
+      breakdownNarrative: '48 000 € brutosta vähennetään 11 980,25 € (25,0 %): valtionvero työtulovähennyksen jälkeen 4 721,28 €, kunnallisvero 2 273,51 €, TyEL 3 504 €, työttömyysvakuutus 427,20 €, sairausvakuutusmaksut 894,26 € ja yleisradiovero 160 €. Netto on 36 019,75 € vuodessa eli 3 001,65 € kuukaudessa. Noin 2 009 €:n kuukausimenojen jälkeen säästöön jää noin 993 €.',
+      sections: [
+        {
+          heading: 'Laskelma vaihe vaiheelta: brutosta nettoon',
+          paragraphs: [
+            'Aloita aina vuosiluvusta, koska Suomen tulovero lasketaan koko vuoden tulosta. 48 000 euron brutosta vähennetään ensin työntekijän lakisääteiset maksut: TyEL-eläkemaksu 7,30 % eli 3 504 €, työttömyysvakuutusmaksu 0,89 % eli 427,20 € ja sairausvakuutuksen päivärahamaksu 0,88 % eli 422,40 €. Nämä maksut ovat verovähennyskelpoisia, joten ne pienentävät verotettavaa tuloa — se on pieni mutta todellinen helpotus, jonka moni palkkalaskuri jättää huomiotta.',
+            'Kun brutosta vähennetään maksut ja 750 euron automaattinen tulonhankkimisvähennys, puhtaaksi ansiotuloksi jää 42 896,40 €. Siihen sovelletaan valtion progressiivista asteikkoa: vero ennen vähennyksiä on 7 993,35 €. Tästä vähennetään työtulovähennys, joka on tässä tuloluokassa 3 272,07 €. Huomaa ero: työtulovähennys pienentää suoraan veroa, ei verotettavaa tuloa, joten se näkyy tilillä eurolleen. Valtionveroksi jää 4 721,28 €.',
+            'Kunnallisvero lasketaan samasta tulosta. Helsingissä perusvähennys on tässä tuloluokassa jo nolla, joten vero on suoraan 5,30 % × 42 896,40 € = 2 273,51 €. Lisäksi tulevat sairaanhoitomaksu 471,86 € ja yleisradiovero tasan 160 €, joka on sen vuosienimmäismäärä. Kun kaikki lasketaan yhteen — 4 721,28 + 2 273,51 + 471,86 + 160 + 3 504 + 427,20 + 422,40 — vähennyksiä kertyy 11 980,25 €. Netto on siis 36 019,75 € vuodessa eli 3 001,65 € kuukaudessa.',
+          ],
+        },
+        {
+          heading: 'Kunnallisvero: kotikuntasi ratkaisee yllättävän paljon',
+          paragraphs: [
+            'Suomessa kotikunta ei ole pelkkä osoitetieto: se määrää kunnallisveroprosenttisi. Helsinki perii 5,30 %, mikä on Manner-Suomen alhaisimpia. Espoo on samassa 5,30 %:ssa, Vantaa perii 6,40 %, ja halvin kunta Kauniainen tyytyy 4,70 %:iin. Toisessa ääripäässä Pomarkun 10,90 % on yli kaksinkertainen Helsinkiin verrattuna.',
+            'Käytännössä ero näkyy tilillä. Samalla 48 000 euron palkalla Pomarkussa kunnallisveroa menisi noin 2 402 € vuodessa enemmän kuin Helsingissä — noin 200 € kuukaudessa — ilman että palkka muuttuu eurollakaan. Siksi kahden työtarjouksen vertaileminen eri paikkakunnilla pelkän bruttopalkan perusteella johtaa helposti harhaan: katso aina netto omassa kotikunnassasi.',
+            'Muista myös, että kunnallisveroprosentit päätetään joka vuosi erikseen. Tämän sivun luvut ovat Verohallinnon vahvistamasta vuoden 2026 luettelosta. Kun muutat tai verovuosi vaihtuu, tarkista prosentti uudelleen — muutto naapurikuntaankin voi liikuttaa nettoasi enemmän kuin pieni palkankorotus.',
+          ],
+        },
+        {
+          heading: 'TyEL ja työttömyysvakuutus: maksut eivät ole veroa',
+          paragraphs: [
+            'TyEL-maksu 7,30 % on laskelman toiseksi suurin yksittäinen erä, mutta sitä ei kannata ajatella verona. Se kartuttaa omaa työeläkettäsi: jokainen maksettu euro kasvattaa tulevaa eläkettäsi. Vuonna 2026 maksu on ensimmäistä kertaa sama kaikille työntekijöille — aiempi 53–62-vuotiaiden korotettu maksu poistui, joten ikä ei enää muuta prosenttia.',
+            'Työttömyysvakuutusmaksu 0,89 % rahoittaa ansiosidonnaista työttömyysturvaa, ja sairausvakuutuksen päivärahamaksu 0,88 % peritään, kun vuositulosi ylittää 17 255 €. Molemmat ovat vähennyskelpoisia, minkä laskelmamme huomioi automaattisesti. Työnantaja maksaa näiden päälle vielä omat, selvästi suuremmat osuutensa — ne eivät näy palkkalaskelmallasi eivätkä pienennä nettoasi, mutta ne ovat osa työsi todellista hintaa.',
+          ],
+        },
+        {
+          heading: 'Kirkollisvero: vain jäsenet maksavat',
+          paragraphs: [
+            'Kirkollisvero on Suomen verotuksen erikoisuus: sitä maksavat vain evankelis-luterilaisen ja ortodoksisen kirkon jäsenet. Helsingissä luterilaisen seurakunnan vero on 1,00 % ja ortodoksisen 1,80 % kunnallisveron perusteesta. Tämän sivun päälaskelma on tehty ilman kirkollisveroa, koska jäsenyys on henkilökohtainen valinta — mutta ero kannattaa tuntea, koska se näkyy palkkalaskelmalla joka kuukausi.',
+            'Jos kuulut kirkkoon, samasta 48 000 euron palkasta menisi kirkollisveroa 428,96 € vuodessa ja netoksi jäisi 2 965,90 € kuukaudessa — noin 36 € vähemmän joka kuukausi. Kirkosta eroaminen lopettaa veron seuraavan vuoden alusta. Laskurissamme voit kytkeä kirkollisveron päälle ja pois ja katsoa eron omilla luvuillasi, sen sijaan että arvaisit sen vaikutuksen.',
+          ],
+        },
+        {
+          heading: 'Elinkustannukset Helsingissä: vuokra nielee kolmanneksen',
+          paragraphs: [
+            'Helsingin vuokrat ovat Tilastokeskuksen vuokratilaston mukaan keskimäärin 21,37 € neliöltä kuukaudessa (2026). Käytännössä se tarkoittaa noin 800 € yksiöstä ja noin 1 020 € kaksiosta. Kaksio vie 34 % tämän palkan netosta — hieman yli yleisen 30 %:n suositusrajan, kun taas yksiö jää sen alle. Asuntovalinta on siis Helsingissä suurin yksittäinen säästöpäätös.',
+            'Muut kuukausimenot asettuvat näin: ruokaostokset noin 340 €, ulkona syöminen 180 €, sähkö ja lämmitys 110 €, internet ja puhelin 50 €, julkisen terveydenhuollon asiakasmaksut noin 25 € ja muu arki ja vapaa-aika 210 €. Julkinen liikenne on helppo pitää edullisena: HSL:n AB-vyöhykkeen kausilippu maksaa 73,90 € kuukaudessa ja kattaa metron, ratikat, bussit, lähijunat ja Suomenlinnan lautan, joten autoa ei useimmiten tarvita lainkaan.',
+            'Yhteensä tavallinen yhden hengen arki Helsingissä maksaa vuokran kanssa noin 2 009 € kuukaudessa. Luku ei ole nuukabudjetti vaan normaali taso, joka sallii ravintolat, harrastukset ja kulttuurin — juuri siksi se on reilu vertailukohta työtarjouksia arvioidessa.',
+          ],
+        },
+        {
+          heading: 'Palkankorotus: paljonko lisäeurosta jää käteen',
+          paragraphs: [
+            'Kun arvioit korotusta tai bonusta, katso raja- etkä keskimääräistä veroastetta. Tällä tulotasolla seuraava ansaittu euro verotetaan valtion asteikossa 33,25 %:lla. Sen päälle tulevat kunnallisvero 5,30 %, sairaanhoitomaksu 1,10 % ja työntekijän maksut 9,07 % — yhteensä noin 48,7 % lisäeurosta menee veroihin ja maksuihin, vaikka koko palkan keskimääräinen vähennysaste on vain 25,0 %. Ero johtuu progressiosta ja siitä, että työtulovähennys on jo käytetty täysimääräisenä.',
+            'Käytännössä 3 000 €:n vuosikorotuksesta jäisi käteen karkeasti 1 540 € vuodessa eli noin 128 € kuukaudessa. Se ei tee korotuksesta turhaa — netto kasvaa joka kerta — mutta se selittää, miksi bruttona isoltakin tuntuva korotus näyttää tilillä pienemmältä. Neuvottelussa kannattaakin puhua bruton lisäksi myös siitä, mitä korotus tarkoittaa nettona juuri sinun kunnassasi.',
+          ],
+        },
+        {
+          heading: 'Mitä kuukauden lopussa jää jäljelle',
+          paragraphs: [
+            'Lopputulos on yksinkertainen: 3 001,65 € netto miinus noin 2 009 € elinkustannuksia jättää säästöön noin 993 € kuukaudessa — vuodessa lähes 11 900 €. Säästöaste on noin kolmannes netosta, mikä on yhdelle hengelle vahva taso pääkaupunkiseudulla ja riittää esimerkiksi puskurin rakentamiseen tai säännölliseen sijoittamiseen.',
+            'Kolme vipua liikuttaa tulosta eniten. Vuokra: yksiö kaksion sijaan vapauttaa heti noin 220 € kuukaudessa. Kotikunta: muutto korkean veroprosentin kuntaan voi syödä 200 € kuukaudessa ilman palkanmuutosta. Ja kirkollisvero: jäsenyys maksaa tässä esimerkissä noin 36 € kuukaudessa. Kun tunnet nämä kolme lukua, osaat lukea minkä tahansa suomalaisen työtarjouksen oikein — nettona, et bruttona.',
+          ],
+        },
+      ],
+      recommendation: 'Arvioi jokainen työtarjous samoilla kolmella luvulla: netto omassa kotikunnassasi, realistinen vuokra kohdealueellasi ja oma kuukausibudjettisi. Palkkalaskurimme laskee neton 30 kunnan virallisilla vuoden 2026 luvuilla — kokeile omaa palkkaasi, myös kirkollisverolla ja ilman.',
+      recommendationHeading: 'Suosituksemme',
+      faq: [
+        {
+          question: 'Paljonko 4 000 €:n palkasta jää käteen Helsingissä?',
+          answer: '3 001,65 € kuukaudessa ilman kirkollisveroa (36 019,75 € vuodessa). Vähennykset ovat yhteensä 11 980,25 € eli 25,0 % brutosta. Kirkon jäsenellä netto on 2 965,90 € kuukaudessa.',
+        },
+        {
+          question: 'Mikä on Helsingin kunnallisveroprosentti vuonna 2026?',
+          answer: '5,30 %. Se on Manner-Suomen alhaisimpia: halvin on Kauniainen 4,70 % ja kallein Pomarkku 10,90 % (Verohallinnon päätös VH/6585/00.01.00/2025).',
+        },
+        {
+          question: 'Mikä on TyEL-maksu vuonna 2026?',
+          answer: '7,30 % palkasta kaikilla työntekijöillä iästä riippumatta. Maksu kartuttaa omaa työeläkettäsi ja on verovähennyskelpoinen.',
+        },
+        {
+          question: 'Onko kirkollisvero pakko maksaa?',
+          answer: 'Ei. Kirkollisveroa maksavat vain evankelis-luterilaisen tai ortodoksisen kirkon jäsenet. Helsingissä luterilainen vero on 1,00 %, joka on 48 000 €:n palkalla 428,96 € vuodessa.',
+        },
+        {
+          question: 'Onko 48 000 € hyvä palkka Helsingissä?',
+          answer: 'Kyllä. Se vastaa lähes tarkalleen pääkaupunkiseudun kokoaikaisten mediaanituloa, 3 967 € kuukaudessa (Tilastokeskus). Nettotulo riittää kaksion vuokraan ja jättää noin 993 € kuukaudessa säästöön tavallisella budjetilla.',
+        },
+        {
+          question: 'Miksi nettopalkka eroaa verokortin prosentista?',
+          answer: 'Verokortin ennakonpidätysprosentti pyöristetään ylöspäin seuraavaan puoleen prosenttiyksikköön, ja se on vain ennakko. Lopullinen verotus määräytyy verovuoden päätyttyä — tämä laskelma näyttää lopullisen veron vuoden 2026 säännöillä.',
+        },
+      ],
+      sources: [
+        { name: 'Verohallinto: ennakonpidätyksen laskentaperusteet vuodelle 2026', url: 'https://www.vero.fi/syventavat-vero-ohjeet/paatokset/47363/verohallinnon-paatos-ennakonpidatysprosenttien-laskentaperusteista-palkkatuloa-varten-ja-ennakonkannossa-maarattavan-ennakkoveron-laskentaperusteista-vuodelle-2026/' },
+        { name: 'Laki 1140/2025: valtion tuloveroasteikko 2026 (Finlex)', url: 'https://www.finlex.fi/fi/lainsaadanto/2025/1140' },
+        { name: 'Verohallinnon päätös kunnallis- ja kirkollisveroprosenteista 2026 (VH/6585/00.01.00/2025)', url: 'https://www.edilex.fi/saadoskokoelma/20251012.pdf' },
+        { name: 'Tilastokeskus: asuntojen vuokrat (StatFin)', url: 'https://stat.fi/en/statistics/asvu' },
+        { name: 'HSL: lippujen hinnat 1.1.2026 alkaen', url: 'https://staticfiles.hsl.fi/globalassets/hsl/uutisten-pdf-liitteet/lippujen-hinnat_a4_01012026_fi_final.pdf' },
+      ],
+      sourcesHeading: 'Lähteet',
+      relatedLinks: [
+        { href: '/fi/salary-after-tax', label: 'Laske oma nettopalkkasi' },
+        { href: '/cities/helsinki', label: 'Helsinki: palkat ja elinkustannukset' },
+        { href: '/countries/fi', label: 'Suomi: verotus ja elinkustannukset' },
+        { href: '/guides/helsinki-48k', label: 'Tämä opas englanniksi' },
+      ],
+      seoTitle: 'Palkkalaskuri Helsinki: 48 000 € brutto → 3 001,65 € netto kuukaudessa',
+      seoDescription: '4 000 €:n palkasta jää Helsingissä käteen 3 001,65 € kuukaudessa. Valtionvero, kunnallisvero 5,30 %, TyEL, kirkollisvero ja elinkustannukset laskettuna auki vaihe vaiheelta vuoden 2026 virallisilla luvuilla.',
+      status: 'PUBLISHED',
+    },
+  },
 };
 
 export function getLocalizedGuide(guideSlug: string, locale: string): LocalizedGuideContent | null {

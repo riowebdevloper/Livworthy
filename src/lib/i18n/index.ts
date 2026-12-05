@@ -11,6 +11,7 @@ import { zhDictionary } from './locales/zh';
 import { jaDictionary } from './locales/ja';
 import { itDictionary } from './locales/it';
 import { nlDictionary } from './locales/nl';
+import { fiDictionary } from './locales/fi';
 import { koDictionary } from './locales/ko';
 import { ruDictionary } from './locales/ru';
 import { trDictionary } from './locales/tr';
@@ -43,6 +44,7 @@ export const DICTIONARIES: Record<string, I18nDictionary> = {
   ja: jaDictionary,
   it: itDictionary,
   nl: nlDictionary,
+  fi: fiDictionary,
   ko: koDictionary,
   ru: ruDictionary,
   tr: trDictionary,
@@ -246,4 +248,5 @@ export const TRANSLATIONS: Record<string, LegacyTranslations> = {
   zh: createLegacyBridge(DICTIONARIES.zh),
   ja: createLegacyBridge(DICTIONARIES.ja),
   nl: createLegacyBridge(DICTIONARIES.nl),
+  fi: createLegacyBridge(DICTIONARIES.fi),
 };

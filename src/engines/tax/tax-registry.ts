@@ -7,6 +7,7 @@ import { CanadaTaxAdapter } from './ca/ca-adapter';
 import { SwitzerlandTaxAdapter } from './ch/ch-adapter';
 import { GermanyTaxAdapter } from './de/de-adapter';
 import { SpainTaxAdapter } from './es/es-adapter';
+import { FinlandTaxAdapter } from './fi/fi-adapter';
 import { FranceTaxAdapter } from './fr/fr-adapter';
 import { IrelandTaxAdapter } from './ie/ie-adapter';
 import { NetherlandsTaxAdapter } from './nl/nl-adapter';
@@ -43,7 +44,7 @@ export class TaxRegistry {
     string,
     { name: string; status: TaxVerificationStatus; notes: string }
   > = {
-    // 12 VERIFIED ADAPTERS (Supported by executable golden-vector test suites)
+    // 13 VERIFIED ADAPTERS (Supported by executable golden-vector test suites)
     US: {
       name: 'United States',
       status: 'VERIFIED',
@@ -105,6 +106,12 @@ export class TaxRegistry {
       notes: 'IRPF state scale (art. 63) plus autonomous scales for Madrid and Catalonia (other communities use the statutory art. 74 default scale), per-scale personal minimum, art. 20 work-income reduction, TGSS contributions with MEI and the cuota de solidaridad, and 12/14 pagas — verified against independent worked examples computed from the AEAT Manual práctico scales; community-specific deductions are not modeled.',
     },
 
+    FI: {
+      name: 'Finland',
+      status: 'VERIFIED',
+      notes: 'Vero 2026 statutory model verified with golden vectors: state earned-income scale (Act 1140/2025), municipal tax for 30 municipalities (Vero decision VH/6585/00.01.00/2025, Helsinki 5.30% default), opt-in church tax at parish rates, työtulovähennys work income credit with state-first spill, perusvähennys basic deduction, TyEL 7.30% and unemployment 0.89% employee contributions, health insurance contributions and the YLE tax. Reproduces Vero\'s published EUR 60,000 Helsinki worked example to the cent. 2026 schedule only.',
+    },
+
     // 3 LIMITED ADAPTERS (Executable dedicated adapters with documented scope limitations)
     NL: {
       name: 'Netherlands',
@@ -122,7 +129,7 @@ export class TaxRegistry {
       notes: 'Revenue standard rate band (2024 €42k / 2026 €44k), personal tax credits, USC, and PRSI Class A for single filer.',
     },
 
-    // 24 COMMERCIAL MARKETS WITHOUT EXECUTABLE ADAPTER (Return TAX_CALCULATION_UNAVAILABLE)
+    // 23 COMMERCIAL MARKETS WITHOUT EXECUTABLE ADAPTER (Return TAX_CALCULATION_UNAVAILABLE)
     JP: {
       name: 'Japan',
       status: 'UNSUPPORTED',
@@ -145,11 +152,6 @@ export class TaxRegistry {
     },
     DK: {
       name: 'Denmark',
-      status: 'UNSUPPORTED',
-      notes: 'Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification.',
-    },
-    FI: {
-      name: 'Finland',
       status: 'UNSUPPORTED',
       notes: 'Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification.',
     },
@@ -254,6 +256,7 @@ export class TaxRegistry {
     new GermanyTaxAdapter(),
     new FranceTaxAdapter(),
     new SpainTaxAdapter(),
+    new FinlandTaxAdapter(),
     new NetherlandsTaxAdapter(),
     new IrelandTaxAdapter(),
     new SwitzerlandTaxAdapter(),
@@ -283,6 +286,7 @@ export class TaxRegistry {
     CH: [2024, 2026],
     IE: [2024, 2026],
     ES: [2024, 2026],
+    FI: [2026],
   };
 
   private static fallbackAdapter = new FallbackUnsupportedTaxAdapter();

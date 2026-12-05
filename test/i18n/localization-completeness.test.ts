@@ -21,7 +21,7 @@ console.log('======================================================\n');
 
 // 1. Tier-1 Locales Configuration
 console.log('--- 1. Tier-1 Locales Registry & Configuration ---');
-assert.strictEqual(TIER_1_LOCALES.length, 11, 'Must have exactly 11 Tier-1 production locales');
+assert.strictEqual(TIER_1_LOCALES.length, 12, 'Must have exactly 12 Tier-1 production locales');
 
 const expectedTier1: Tier1Locale[] = [
   'en',
@@ -35,6 +35,7 @@ const expectedTier1: Tier1Locale[] = [
   'zh',
   'ja',
   'nl',
+  'fi',
 ];
 
 for (const loc of expectedTier1) {
@@ -50,7 +51,7 @@ assert.strictEqual(isRtlLocale('ur'), true, 'Urdu must be RTL');
 assert.strictEqual(isRtlLocale('en'), false, 'English must be LTR');
 assert.strictEqual(isRtlLocale('de'), false, 'German must be LTR');
 assert.strictEqual(isRtlLocale('ja'), false, 'Japanese must be LTR');
-console.log('✅ PASS: All 11 Tier-1 locales registered with correct RTL/LTR direction');
+console.log('✅ PASS: All 12 Tier-1 locales registered with correct RTL/LTR direction');
 
 // 2. Dictionary Completeness & Zero Missing Keys
 console.log('\n--- 2. Dictionary Completeness Audit (100% Coverage) ---');

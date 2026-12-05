@@ -607,6 +607,67 @@ export const CITY_COL_BENCHMARKS: Record<string, CityColBenchmark> = {
     evidenceSourceId: 'de-destatis-munich-2024',
   },
 
+  // --- FINLAND ---
+  helsinki: {
+    currency: 'EUR',
+    rentBase: { studio: 800, '1-bedroom': 1020, '2-bedroom': 1350, '3-bedroom': 1600 },
+    groceriesPerAdult: 340,
+    groceriesPerChild: 210,
+    diningPerAdult: 180,
+    baseUtilities: 110,
+    utilitiesPerExtraPerson: 35,
+    internetMonthly: 25,
+    mobilePerAdult: 25,
+    publicTransitPerAdult: 73.9, // HSL AB-zone 30-day season ticket 2026
+    carMonthlyPerVehicle: 480,
+    rideshareMonthly: 60,
+    healthcareSingle: 25,
+    healthcareFamily: 60,
+    lifestyleBasePerAdult: { essential: 110, moderate: 210, comfortable: 420 },
+    childcarePerChild: 300, // Helsinki municipal ECEC fee, income-based, capped (EUR 335/mo from Aug 2026)
+    sourceDate: '2026-11',
+    evidenceSourceId: 'fi-statfin-helsinki-rents-2026',
+    metadata: {
+      housing: {
+        statisticType: 'modeled_estimate',
+        sourceId: 'fi-statfin-helsinki-rents-2026',
+        observationPeriod: '2026-Q3',
+        lastVerifiedDate: '2026-12-05',
+        methodologyNote:
+          'Statistics Finland (StatFin table 15fa, rents of dwellings) Helsinki non-subsidised rents 2026 Q3: EUR 21.37/m2/month average, EUR 26.71/m2 one-room, EUR 20.37/m2 two-room. Applied to typical unit sizes (studio ~30 m2, 1-bedroom ~50 m2, 2-bedroom ~68 m2, 3-bedroom ~82 m2) and cross-checked against Numbeo Helsinki (1-bedroom city centre EUR 1,152, outside centre EUR 811, Nov 2026).',
+        unit: 'EUR/month',
+      },
+      transit: {
+        statisticType: 'official_fare',
+        sourceId: 'fi-hsl-fares-2026',
+        observationPeriod: '2026',
+        lastVerifiedDate: '2026-12-05',
+        methodologyNote:
+          'HSL (Helsinki Regional Transport Authority) official 2026 price list: AB-zone 30-day season ticket for residents of HSL municipalities EUR 73.90.',
+        unit: 'EUR/month',
+        baseFare: 73.9,
+      },
+      food: {
+        statisticType: 'household_estimate',
+        sourceId: 'fi-numbeo-helsinki-2026',
+        observationPeriod: '2026-11',
+        lastVerifiedDate: '2026-12-05',
+        methodologyNote:
+          'Basket calibrated so the single-adult moderate monthly total excluding rent tracks Numbeo Helsinki single-person estimated monthly costs of about EUR 1,038 excl. rent (Nov 2026): groceries EUR 340, dining EUR 180.',
+        unit: 'EUR/month',
+      },
+      childcare: {
+        statisticType: 'benchmark',
+        sourceId: 'fi-helsinki-ecec-fees-2026',
+        observationPeriod: '2026',
+        lastVerifiedDate: '2026-12-05',
+        methodologyNote:
+          'City of Helsinki municipal early childhood education and care fee is income-based and capped by statute: maximum EUR 311/month until July 2026 and EUR 335/month from August 2026 (index adjustment). Benchmark uses EUR 300.',
+        unit: 'EUR/month',
+      },
+    },
+  },
+
   // --- FRANCE ---
   paris: {
     currency: 'EUR',

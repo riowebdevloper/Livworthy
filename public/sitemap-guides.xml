@@ -141,6 +141,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.livworthy.com/guides/helsinki-48k</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.livworthy.com/guides/dublin-65k</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

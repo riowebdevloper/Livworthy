@@ -2242,5 +2242,126 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
     ],
     capabilityRequirements: { tax: true, col: true },
   },
+  'helsinki-48k': {
+    slug: 'guides/helsinki-48k',
+    pageType: 'salary-guide',
+    cityId: 'helsinki',
+    countryId: 'FI',
+    regionId: 'FI-US',
+    salaryMajor: 48000,
+    currency: 'EUR',
+    primaryKeyword: 'is 48k a good salary in Helsinki',
+    secondaryKeywords: [
+      '48k salary Helsinki',
+      '48000 after tax Finland',
+      '48k take home Helsinki',
+      'is 48k enough in Helsinki',
+      'Finland tax on 48000',
+      'Helsinki municipal tax rate',
+      'palkkalaskuri',
+    ],
+    seoTitle: 'Is €48K a Good Salary in Helsinki in 2026? | LivWorthy',
+    h1: 'Is €48K a Good Salary in Helsinki?',
+    metaDescription:
+      'See what a €48,000 salary is worth in Helsinki after Finnish state tax, Helsinki municipal tax (5.30%), TyEL pension and unemployment contributions, rent and living costs.',
+    directAnswer:
+      'Yes — €48,000 is a good, solidly middle salary in Helsinki: it is almost exactly the Helsinki-region median full-time wage of €3,967/month (Statistics Finland, structure of earnings). Finland taxes it in several layers — the progressive state scale, Helsinki municipal tax at 5.30%, the employee TyEL pension contribution (7.30%) and unemployment insurance (0.89%) — but the work income credit (työtulovähennys) softens the bill. Total deductions are €11,980 a year (25.0%), leaving €3,001.65/month net (€36,019.75 annually). With a Helsinki one-bedroom at ~€1,020/month, a single renter keeps ~€993/month after a full moderate budget.',
+    sections: [
+      {
+        id: 'verdict',
+        h2: 'Is €48K a good salary in Helsinki?',
+        paragraphs: [
+          'In [Helsinki](/cities/helsinki), €48,000 (€4,000/month) is the archetypal professional salary — teachers, nurses, engineers and public-sector specialists cluster around it. It rents a one-bedroom in districts like Kallio, Töölö or Pasila, covers Finland\'s high-quality public services, and still leaves roughly a third of take-home pay for savings. It is not a luxury income in one of the euro area\'s pricier capitals, but it is a comfortable one.',
+        ],
+      },
+      {
+        id: 'finnish-payroll',
+        h2: 'Finnish tax and contribution breakdown on €48,000',
+        paragraphs: [
+          'Finnish earned income is taxed by the state and by your home municipality, alongside statutory employee contributions. On €48,000 in Helsinki for 2026, the [Finnish Tax Administration (Vero) statutory model](source:fi-vero-tax-2026) gives:',
+        ],
+        subsections: [
+          { h3: 'State income tax (valtion tulovero)', content: 'Progressive scale from 12.64% to 37.5% (Act 1140/2025). After the työtulovähennys work income credit of €3,272.07, state tax is €4,721.28/year.' },
+          { h3: 'Municipal tax (kunnallisvero)', content: 'Helsinki levies 5.30% — one of the lowest rates in mainland Finland ([municipal rates range from 4.70% in Kauniainen to 10.90% in Pomarkku](source:fi-vero-municipal-rates-2026)). On €48,000 that is €2,273.51/year.' },
+          { h3: 'TyEL pension contribution', content: 'The employee earnings-related pension contribution is [7.30% of wages for all ages in 2026](source:fi-etk-tyel-2026) — €3,504/year. It is your own pension accrual, not a lost tax.' },
+          { h3: 'Unemployment and health insurance', content: 'Unemployment insurance 0.89% (€427.20), health insurance daily allowance 0.88% (€422.40) and the medical care contribution 1.10% of municipal taxable income (€471.86), plus the €160 public broadcasting (YLE) tax.' },
+          { h3: 'Church tax (kirkollisvero) — optional', content: 'Only church members pay it. In Helsinki the Evangelical Lutheran parish rate is 1.00%, which would add €428.96/year and reduce net pay to €2,965.90/month. Non-members pay €0 — the calculator models it as an opt-in toggle.' },
+        ],
+      },
+      {
+        id: 'take-home',
+        h2: 'Monthly take-home pay on €48K in Helsinki',
+        paragraphs: [
+          'Net take-home pay is €3,001.65 per month (€36,019.75 annually) for a single employee in Helsinki without church tax — total deductions of €11,980.25 (25.0% of gross). That is a materially lighter deduction load than Berlin (€80K loses 39.9%) because Finland\'s municipal rate in Helsinki is low and the work income credit is generous at this income. Model a different gross salary or municipality in the [salary after tax calculator](/salary-after-tax).',
+        ],
+      },
+      {
+        id: 'municipality-matters',
+        h2: 'Why your municipality changes your net pay',
+        paragraphs: [
+          'Finland is unusual in Europe: your home municipality sets a major part of your income tax. The same €48,000 salary in Pomarkku (10.90%) pays about €2,402/year more municipal tax than in Helsinki (5.30%) — roughly €200/month of take-home pay decided purely by where you live. Helsinki, Espoo and Kauniainen sit at the low end of the [official 2026 municipal rate list](source:fi-vero-municipal-rates-2026), which is one reason the capital region keeps its salary advantage.',
+        ],
+      },
+      {
+        id: 'housing-rent',
+        h2: 'Housing and rent in Helsinki',
+        paragraphs: [
+          'Helsinki rents are set by a large municipal and cooperative housing stock alongside the free market. [Statistics Finland\'s rent statistics](source:fi-statfin-helsinki-rents-2026) put non-subsidised rents at €21.37/m²/month on average in 2026, which works out to roughly €800/month for a studio and €1,020/month for a one-bedroom (kaksio). Helsinki\'s rent burden is ranked against other global cities in the [Salary-to-Rent Index](/reports/salary-to-rent-index).',
+        ],
+      },
+      {
+        id: 'budget-table',
+        h2: 'Example monthly budget on €48K in Helsinki',
+        table: {
+          headers: ['Budget Item', 'Monthly Cost (EUR)', '% of Net Pay'],
+          rows: [
+            ['Net Take-Home Pay (Helsinki, no church tax)', '€3,002', '100.0%'],
+            ['Rent (1-bedroom / kaksio)', '€1,020', '34.0%'],
+            ['Utilities & heating', '€110', '3.7%'],
+            ['Groceries', '€340', '11.3%'],
+            ['Dining out', '€180', '6.0%'],
+            ['HSL public transit (AB season ticket)', '€74', '2.5%'],
+            ['Internet & mobile', '€50', '1.7%'],
+            ['Healthcare (public system user fees)', '€25', '0.8%'],
+            ['Lifestyle & personal', '€210', '7.0%'],
+            ['Monthly Discretionary Savings', '€993', '33.1%'],
+          ],
+        },
+      },
+      {
+        id: 'transit',
+        h2: 'The HSL season ticket advantage',
+        paragraphs: [
+          'Most Helsinki residents skip car ownership: the [HSL AB-zone 30-day season ticket costs €73.90 in 2026](source:fi-hsl-fares-2026) and covers metro, trams, buses, commuter trains and the Suomenlinna ferry across Helsinki and Espoo. Cycling infrastructure and winter-maintained paths make the transit-first budget realistic year-round.',
+        ],
+      },
+      {
+        id: 'methodology',
+        h2: 'Methodology and sources',
+        paragraphs: [
+          'Calculated using the [Finnish Tax Administration (Vero) 2026 statutory schedules](source:fi-vero-tax-2026) — state scale (Act 1140/2025), work income credit and basic deduction (Act 1141/2025), municipal rates (Vero decision VH/6585/00.01.00/2025), TyEL and unemployment contribution rates confirmed by the Ministry of Social Affairs and Health — with Helsinki rents from [Statistics Finland](source:fi-statfin-helsinki-rents-2026). The model reproduces Vero\'s own published €60,000 Helsinki worked example to the cent.',
+        ],
+      },
+    ],
+    faq: [
+      { question: 'What is monthly take-home on €48,000 in Finland?', answer: '€3,001.65 per month in Helsinki (€36,019.75/year) for a single filer without church tax — state tax after the work income credit €4,721.28/year, municipal tax €2,273.51, TyEL pension €3,504, unemployment €427.20, health contributions €894.26 and the €160 YLE tax.' },
+      { question: 'What is the municipal tax rate in Helsinki?', answer: '5.30% for 2026 — among the lowest in mainland Finland, where rates run from 4.70% (Kauniainen) to 10.90% (Pomarkku). Your home municipality is a real lever on Finnish take-home pay.' },
+      { question: 'How much is the TyEL pension contribution in 2026?', answer: '7.30% of gross wages for employees of all ages (the higher 53–62 rate was abolished). It is deducted from your pay, counts as a tax-deductible contribution, and accrues your own earnings-related pension.' },
+      { question: 'Do I have to pay church tax in Finland?', answer: 'Only if you are a member of the Evangelical Lutheran or Orthodox church. In Helsinki the Lutheran parish rate is 1.00% (€428.96/year on €48,000); resigning from the church removes the charge from the following year.' },
+      { question: 'What is the median salary in Helsinki?', answer: 'Statistics Finland puts median full-time earnings in the Helsinki region at €3,967/month, so a €4,000/month (€48,000/year) salary sits right at the capital-region median.' },
+      { question: 'Is €48,000 a good salary in Helsinki?', answer: 'Yes — it is a solid professional salary, essentially the capital-region median. The headline shrinks to €3,002 a month after Finland\'s layered deductions, but Helsinki costs are moderate for a Nordic capital: a typical one-bedroom at €1,020 still leaves around €993 a month in savings on a full moderate budget.' },
+      { question: 'How much tax do I pay on €48,000 in Finland?', answer: 'Total deductions are **25.0% of your gross** (€11,980.25/year). The biggest blocks are the state income tax after the work income credit (€4,721.28), the TyEL pension contribution (€3,504) and Helsinki municipal tax (€2,273.51). LivWorthy\'s Finland calculator breaks down every layer for any salary and 30 municipalities.' },
+      { question: 'How much rent can I afford in Helsinki on €48,000?', answer: 'A typical one-bedroom (kaksio) runs about **€1,020 a month** — 34% of your €3,002 take-home, just above the classic 30% affordability line. Studios average ~€800 (27%), which pulls the burden back under the line. LivWorthy\'s Helsinki cost-of-living data shows rents alongside the rest of the monthly budget.' },
+    ],
+    relatedLinks: [
+      { title: 'Helsinki City Intelligence', url: '/cities/helsinki', description: 'Explore Helsinki cost of living and tax tables.', category: 'city' },
+      { title: 'Finland Country Intelligence', url: '/countries/fi', description: 'Overview of Finnish statutory tax: state scale, municipal tax and TyEL.', category: 'city' },
+      { title: 'Is €80K a Good Salary in Berlin?', url: '/guides/berlin-80k', description: 'Compare with Berlin compensation and deductions.', category: 'guide' },
+      { title: 'Is €75K a Good Salary in Amsterdam?', url: '/guides/amsterdam-75k', description: 'Compare with Amsterdam compensation and the 30% ruling.', category: 'guide' },
+      { title: 'Salary After Tax Calculator', url: '/salary-after-tax', description: 'Run your own Finnish salary and municipality.', category: 'tool' },
+    ],
+    evidenceSourceIds: ['fi-vero-tax-2026', 'fi-vero-municipal-rates-2026', 'fi-etk-tyel-2026', 'fi-employment-fund-2026', 'fi-statfin-helsinki-rents-2026', 'fi-hsl-fares-2026'],
+    capabilityRequirements: { tax: true, col: true },
+  },
   ...EXTENDED_SEO_LANDING_PAGES,
 };

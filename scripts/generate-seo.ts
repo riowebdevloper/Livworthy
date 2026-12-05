@@ -1410,13 +1410,14 @@ export function runSeoGenerator() {
     'salary-after-tax/dubai',
   ]);
   const STAGE4_LOCALIZED_GUIDE_CITY_LOCALES = new Set([
-    'es', 'fr', 'ar', 'de', 'pt', 'hi', 'ur', 'zh', 'ja', 'nl',
+    'es', 'fr', 'ar', 'de', 'pt', 'hi', 'ur', 'zh', 'ja', 'nl', 'fi',
   ]);
   // Gap 2 (Germany Phase 1) + Gap 3 (Gulf completion) + Gap 4 (Netherlands)
-  // + Gap 6 (Spain/France): a small set of deep, natively written localized
-  // flagship guides is exempt from demotion rule (2) and stays indexable —
-  // the two German guides, the Arabic Riyadh flagship, the Dutch Amsterdam
-  // flagship, the Spanish Madrid flagship and the French Paris flagship.
+  // + Gap 6 (Spain/France) + Gap 7 (Finland): a small set of deep, natively
+  // written localized flagship guides is exempt from demotion rule (2) and
+  // stays indexable — the two German guides, the Arabic Riyadh flagship,
+  // the Dutch Amsterdam flagship, the Spanish Madrid flagship, the French
+  // Paris flagship and the Finnish Helsinki flagship.
   // Only these exact paths are promoted; every other localized guide/city
   // page remains noindex, follow.
   const STAGE4_PROMOTED_LOCALIZED_GUIDE_PATHS = new Set([
@@ -1426,6 +1427,7 @@ export function runSeoGenerator() {
     'nl/guides/amsterdam-75k/index.html',
     'es/guides/madrid-50k/index.html',
     'fr/guides/paris-65k/index.html',
+    'fi/guides/helsinki-48k/index.html',
   ]);
   let stage4Demotions = 0;
   for (const page of pages) {
@@ -2720,7 +2722,7 @@ ${items
   // English routes (noindex, canonical to root), so the en sitemap is dropped
   // from both the sitemap index and generation; the stale-file cleanup below
   // removes any previously generated sitemap-en.xml from dist/ and public/.
-  const tier1Locales = ['es', 'fr', 'ar', 'de', 'pt', 'hi', 'ur', 'zh', 'ja', 'nl'];
+  const tier1Locales = ['es', 'fr', 'ar', 'de', 'pt', 'hi', 'ur', 'zh', 'ja', 'nl', 'fi'];
   const localeSitemaps: { name: string; content: string }[] = [];
   for (const loc of tier1Locales) {
     const locPages = indexablePages.filter((p) => p.relativePath === `${loc}/index.html` || p.relativePath.startsWith(`${loc}/`)).map((p) => ({ canonicalUrl: p.canonicalUrl, changefreq: p.changefreq, priority: p.priority }));

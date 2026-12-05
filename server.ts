@@ -684,6 +684,8 @@ function configureApp() {
         taxYear,
         thirtyPercentRuling,
         pagas,
+        municipalityId,
+        churchTax,
       } = req.body;
 
       if (typeof grossSalaryMinor !== 'number' || !countryId) {
@@ -710,6 +712,8 @@ function configureApp() {
         taxYear: parsedTaxYear,
         thirtyPercentRuling: thirtyPercentRuling === true,
         pagas: (pagas === 14 ? 14 : 12) as 12 | 14,
+        municipalityId: typeof municipalityId === 'string' ? municipalityId : undefined,
+        churchTax: churchTax === true,
       };
       const location = {
         countryId: normalizedCountryId,

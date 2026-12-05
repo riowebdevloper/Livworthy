@@ -4,8 +4,8 @@ import { LONG_FORM_LOCALES, LONG_FORM_COPY } from '../../src/lib/i18n/long-form'
 
 console.log('=== Long-form localization regression ===');
 
-const expected = ['en','es','fr','ar','de','pt','hi','ur','zh','ja','it','nl','ko','ru','tr','pl','id','vi','bn','pa','ms','th','tl'];
-assert.deepStrictEqual([...LONG_FORM_LOCALES].sort(), [...expected].sort(), '23 production long-form locales must be present');
+const expected = ['en','es','fr','ar','de','pt','hi','ur','zh','ja','it','nl','fi','ko','ru','tr','pl','id','vi','bn','pa','ms','th','tl'];
+assert.deepStrictEqual([...LONG_FORM_LOCALES].sort(), [...expected].sort(), '24 production long-form locales must be present');
 
 for (const locale of expected) {
   const copy = LONG_FORM_COPY[locale];

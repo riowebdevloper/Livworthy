@@ -37,7 +37,7 @@ const region = (loc: string, id: string, fallback: string) => {
 
 export function createLocalizedLongFormPages(baseUrl: string): LocalizedSeoPage[] {
   const pages: LocalizedSeoPage[] = [];
-  const tier1 = new Set(['en', 'es', 'fr', 'ar', 'de', 'pt', 'hi', 'ur', 'zh', 'ja', 'nl']);
+  const tier1 = new Set(['en', 'es', 'fr', 'ar', 'de', 'pt', 'hi', 'ur', 'zh', 'ja', 'nl', 'fi']);
   const verifiedHubCities = new Set(['nyc', 'london', 'dubai', 'toronto', 'sf', 'austin', 'sydney', 'berlin', 'singapore']);
   const verifiedCountries = new Set(['US', 'GB', 'CA', 'AU', 'DE', 'AE', 'SG']);
 

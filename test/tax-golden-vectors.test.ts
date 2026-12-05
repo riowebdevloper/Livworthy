@@ -16,6 +16,9 @@ export interface TaxGoldenVector {
   /** Optional household profile overrides (defaults: single filer, 0 dependents). Used by the France quotient-familial vectors. */
   filingStatus?: 'single' | 'married_filing_jointly' | 'head_of_household';
   dependentsCount?: number;
+  /** Finland only: opt-in church tax and home municipality (FI adapter profile fields). */
+  churchTax?: boolean;
+  municipalityId?: string;
   profileAssumptions: string;
   expectedDeductions: number;
   expectedComponents?: Record<string, number>;
@@ -1529,12 +1532,80 @@ export const TAX_GOLDEN_VECTORS: TaxGoldenVector[] = [
     tolerance: 2,
     reasonForTolerance: 'Cent rounding',
   },
+
+  // =========================================================================
+  // FINLAND (FI) 2026 — Vero statutory model. Vector 1 is Vero's own
+  // published worked example from the 2026 withholding-basis decision
+  // (reproduced to the cent, component by component). Vectors 2–3 are
+  // hand-computed from the same statutory formula (Acts 1140/2025 and
+  // 1141/2025; municipal rates per Vero decision VH/6585/00.01.00/2025)
+  // and cross-checked at component level against published Finnish
+  // payroll data (municipal tax, health care contribution, daily
+  // allowance and YLE tax all match independently published figures).
+  // =========================================================================
+  {
+    country: 'FI',
+    regionId: 'FI-US',
+    cityId: 'helsinki',
+    jurisdiction: 'FI-US-Helsinki',
+    taxYear: 2026,
+    effectivePeriod: '2026-01-01 to 2026-12-31',
+    ruleVersion: 'FI-VERO-2026.1',
+    gross: 60000,
+    currency: 'EUR',
+    churchTax: true,
+    municipalityId: 'helsinki',
+    profileAssumptions: 'Single filer, no dependents, Helsinki municipal rate 5.30%, Evangelical Lutheran church member (parish rate 1.00%). Vero official worked example: state tax after credit EUR 8,575.05, municipal EUR 2,851.82, church EUR 538.08, health care EUR 591.89, YLE EUR 160, daily allowance EUR 528, TyEL + unemployment EUR 4,914.',
+    expectedDeductions: 18158.84,
+    expectedNet: 41841.16,
+    officialSourceUrl: 'https://www.vero.fi/syventavat-vero-ohjeet/paatokset/47363/verohallinnon-paatos-ennakonpidatysprosenttien-laskentaperusteista-palkkatuloa-varten-ja-ennakonkannossa-maarattavan-ennakkoveron-laskentaperusteista-vuodelle-2026/',
+    tolerance: 2,
+    reasonForTolerance: 'Cent rounding (engine reproduces the official example exactly; delta 0.00)',
+  },
+  {
+    country: 'FI',
+    regionId: 'FI-US',
+    cityId: 'helsinki',
+    jurisdiction: 'FI-US-Helsinki',
+    taxYear: 2026,
+    effectivePeriod: '2026-01-01 to 2026-12-31',
+    ruleVersion: 'FI-VERO-2026.1',
+    gross: 48000,
+    currency: 'EUR',
+    churchTax: false,
+    municipalityId: 'helsinki',
+    profileAssumptions: 'Single filer, no dependents, Helsinki municipal rate 5.30%, no church tax. Hand-computed: TyEL EUR 3,504, unemployment EUR 427.20, daily allowance EUR 422.40, pure earned income EUR 42,896.40, state tax after credit EUR 4,721.28, municipal EUR 2,273.51, health care EUR 471.86, YLE EUR 160.',
+    expectedDeductions: 11980.25,
+    expectedNet: 36019.75,
+    officialSourceUrl: 'https://www.finlex.fi/fi/lainsaadanto/2025/1140',
+    tolerance: 2,
+    reasonForTolerance: 'Cent rounding',
+  },
+  {
+    country: 'FI',
+    regionId: 'FI-US',
+    cityId: 'helsinki',
+    jurisdiction: 'FI-US-Helsinki',
+    taxYear: 2026,
+    effectivePeriod: '2026-01-01 to 2026-12-31',
+    ruleVersion: 'FI-VERO-2026.1',
+    gross: 48000,
+    currency: 'EUR',
+    churchTax: true,
+    municipalityId: 'helsinki',
+    profileAssumptions: 'Single filer, no dependents, Helsinki municipal rate 5.30%, Evangelical Lutheran church member (parish rate 1.00% → church tax EUR 428.96). Same base computation as the no-church vector.',
+    expectedDeductions: 12409.21,
+    expectedNet: 35590.79,
+    officialSourceUrl: 'https://www.edilex.fi/saadoskokoelma/20251012.pdf',
+    tolerance: 2,
+    reasonForTolerance: 'Cent rounding',
+  },
 ];
 
 export function runTaxGoldenVectorTests() {
   console.log('--- LIVWORTHY STATUTORY TAX GOLDEN VECTORS SUITE ---');
   console.log(
-    `Executing ${TAX_GOLDEN_VECTORS.length} independent golden vectors across 12 VERIFIED countries (2024 Historical, 2025 Statutory & 2026 Current Statutory)...\n`
+    `Executing ${TAX_GOLDEN_VECTORS.length} independent golden vectors across 13 VERIFIED countries (2024 Historical, 2025 Statutory & 2026 Current Statutory)...\n`
   );
 
   let passedCount = 0;
@@ -1545,6 +1616,8 @@ export function runTaxGoldenVectorTests() {
       filingStatus: vector.filingStatus || 'single',
       dependentsCount: vector.dependentsCount || 0,
       taxYear: vector.taxYear,
+      churchTax: vector.churchTax,
+      municipalityId: vector.municipalityId,
     };
 
     const result = TaxRegistry.calculate(grossMoney, profile, {
@@ -1592,10 +1665,10 @@ export function runTaxGoldenVectorTests() {
   }
 
   console.log(
-    `PASS: All ${passedCount} independent golden vectors verified successfully across all 12 VERIFIED tax adapters.`
+    `PASS: All ${passedCount} independent golden vectors verified successfully across all 13 VERIFIED tax adapters.`
   );
   console.log('Verification Status Summary:');
-  console.log('  12 Adapters: GOLDEN-TEST VERIFIED (US, GB, AE, CA, AU, DE, SG, QA, SA, NZ, FR, ES)');
+  console.log('  13 Adapters: GOLDEN-TEST VERIFIED (US, GB, AE, CA, AU, DE, SG, QA, SA, NZ, FR, ES, FI)');
   console.log('  3 Adapters: LIMITED (NL, IE, CH)');
   console.log('  0 False or Unsubstantiated Verification Claims.\n');
 }

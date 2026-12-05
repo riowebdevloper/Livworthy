@@ -286,6 +286,28 @@ export const VERIFIED_COUNTRY_EDITORIAL: Record<string, CountryEditorialProfile>
     primarySources: ['Direction Générale des Finances Publiques (DGFiP)', 'URSSAF', 'Institut national de la statistique et des études économiques (INSEE)'],
     lastUpdated: 'December 2026',
   },
+  FI: {
+    countryId: 'FI',
+    countryName: 'Finland',
+    defaultCurrency: 'EUR',
+    salaryEnvironment:
+      'Finland’s professional labour market is concentrated in the Helsinki capital region (Uusimaa): technology around Espoo and Helsinki, a large public sector, healthcare, and a strong engineering and gaming industry. Salaries are quoted as a gross monthly figure, and collective agreements set floors in most sectors. Statistics Finland puts median full-time earnings at €3,739 a month nationally and €3,967 a month in the Helsinki region, so a €4,000 monthly salary is almost exactly the capital-region median. LivWorthy’s cost-of-living index puts Helsinki at 71.9 against New York City at 100.',
+    taxSystemOverview:
+      'Finland runs a dual earned-income tax. The state applies a progressive scale (Act 1140/2025): 12.64% from the first euro, rising through 19% and 30.25% to 33.25% above €40,100 and 37.5% above €52,100 of pure earned income. Two reliefs shape the final bill: the työtulovähennys work income credit (18% of work income, max €3,430 plus €105 per child, offset against state tax first) and the perusvähennys basic deduction in municipal taxation (max €4,265). A small public broadcasting (YLE) tax — 2.5% above €15,150, capped at €160 — completes the national layer. Finland taxes individuals separately; there is no joint filing for spouses. On a €48,000 Helsinki salary, total deductions are €11,980 a year (25.0%), leaving €3,001.65 a month.',
+    socialContributions:
+      'The employee’s statutory contributions are pension-led. The TyEL earnings-related pension contribution is 7.30% of wages in 2026 for all ages — the higher rate that used to apply at ages 53–62 was abolished — and it accrues the employee’s own pension. Unemployment insurance takes 0.89%, and health insurance adds a 0.88% daily allowance contribution on wages plus a 1.10% medical care contribution levied on the municipal tax base. All three wage-based contributions are tax-deductible. Employers pay substantially larger shares on top (the average total TyEL contribution is 24.90%), none of which touches the payslip net.',
+    subnationalTaxation:
+      'The municipal layer is Finland’s defining tax feature: every home municipality sets its own income tax rate, and it is a real pay variable. For 2026 the mainland rates run from 4.70% in Kauniainen to 10.90% in Pomarkku, with an official average of 7.60%; Helsinki and Espoo both charge 5.30% and Vantaa 6.40% (Vero decision VH/6585/00.01.00/2025). On the same €48,000 salary, moving from Helsinki to the highest-rate municipality costs about €2,402 a year in extra municipal tax. Members of the Evangelical Lutheran or Orthodox church additionally pay church tax at their parish rate (1.00–2.00% Lutheran, 1.75–2.25% Orthodox); non-members pay none.',
+    costOfLivingAndRegionalVariation:
+      'Helsinki is Finland’s clear cost peak, and the premium is mostly housing: Statistics Finland’s rent statistics put non-subsidised Helsinki rents at €21.37 per square metre per month in 2026. Tampere, Turku, and Oulu offer professional labour markets at materially lower rents, but their municipal tax rates (7.60%, 7.10%, and 8.10%) claw back part of the saving — in Finland the rent-versus-tax trade-off has to be computed, not assumed. Smaller university cities such as Jyväskylä and Kuopio deliver the strongest purchasing power on ordinary salaries.',
+    housingAffordability:
+      'LivWorthy’s Statistics Finland-based Helsinki benchmark puts a typical studio at €800 a month and a 1-bedroom (kaksio) at €1,020 — about 34% of the €3,002 monthly net on a €48,000 salary. A large municipal and cooperative housing stock, plus the general housing allowance (yleinen asumistuki) for lower-income households, keeps Helsinki rents below the other Nordic capitals. Public transport rarely needs supplementing with a car: the HSL AB-zone season ticket is €73.90 a month.',
+    purchasingPowerContext:
+      'Finland is a euro-area member, so euro earners face no currency conversion on savings. What the Finnish payslip buys beyond its net is service coverage: healthcare through the public system with small capped user fees, municipal early childhood education capped at €335 a month per child (from August 2026), and free education. On benchmark Helsinki costs of about €2,009 a month for a single renter, a €48,000 salary leaves roughly €993 a month of savings capacity — about a third of take-home pay.',
+    dataProvenance: 'OBSERVED',
+    primarySources: ['Finnish Tax Administration (Verohallinto)', 'Statistics Finland (Tilastokeskus)', 'Bank of Finland (Suomen Pankki)'],
+    lastUpdated: 'December 2026',
+  },
 };
 
 export function renderCountryEditorialHtml(countryId: string): string {

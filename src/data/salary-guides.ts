@@ -387,6 +387,22 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
   },
 
   // ==========================================
+  // FINLAND
+  // ==========================================
+  'helsinki-48k': {
+    slug: 'helsinki-48k',
+    title: 'Is €48K a Good Salary in Helsinki?',
+    cityId: 'helsinki',
+    countryId: 'FI',
+    regionId: 'FI-US',
+    salaryMajor: 48_000,
+    currency: 'EUR',
+    headlineSummary: '€48,000 is almost exactly the capital-region median full-time wage in Finland — a solid, typical professional salary in Helsinki.',
+    lifestyleContext: 'Under the verified Vero 2026 model (state scale, Helsinki municipal tax 5.30%, TyEL 7.30% and unemployment 0.89%), net take-home is €3,001.65/month (25.0% effective rate). With a Helsinki one-bedroom at ~€1,020/mo, a single renter keeps ~€990/mo after a full moderate budget.',
+    benchmarkContext: 'Statistics Finland puts median full-time earnings in the Helsinki region at €3,967/month, so €4,000/month sits right at the capital-region median.',
+  },
+
+  // ==========================================
   // IRELAND
   // ==========================================
   'dublin-65k': {

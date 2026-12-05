@@ -23,7 +23,7 @@ export const COUNTRIES: Record<string, Country> = {
   NO: { id: 'NO', name: 'Norway', defaultCurrency: 'NOK', verificationStatus: 'UNSUPPORTED', notes: 'Commercial market supported for cost-of-living; dedicated statutory tax engine under verification.' },
   SE: { id: 'SE', name: 'Sweden', defaultCurrency: 'SEK', verificationStatus: 'UNSUPPORTED', notes: 'Commercial market supported for cost-of-living; dedicated statutory tax engine under verification.' },
   DK: { id: 'DK', name: 'Denmark', defaultCurrency: 'DKK', verificationStatus: 'UNSUPPORTED', notes: 'Commercial market supported for cost-of-living; dedicated statutory tax engine under verification.' },
-  FI: { id: 'FI', name: 'Finland', defaultCurrency: 'EUR', verificationStatus: 'UNSUPPORTED', notes: 'Commercial market supported for cost-of-living; dedicated statutory tax engine under verification.' },
+  FI: { id: 'FI', name: 'Finland', defaultCurrency: 'EUR', verificationStatus: 'VERIFIED', notes: 'Vero 2026 statutory engine verified (state scale Act 1140/2025, municipal rates for 30 municipalities per Vero decision VH/6585/00.01.00/2025, TyEL 7.30%, unemployment 0.89%); Helsinki cost-of-living benchmark from Statistics Finland rents and HSL fares.' },
   AT: { id: 'AT', name: 'Austria', defaultCurrency: 'EUR', verificationStatus: 'UNSUPPORTED', notes: 'Commercial market supported for cost-of-living; dedicated statutory tax engine under verification.' },
   BE: { id: 'BE', name: 'Belgium', defaultCurrency: 'EUR', verificationStatus: 'UNSUPPORTED', notes: 'Commercial market supported for cost-of-living; dedicated statutory tax engine under verification.' },
   ES: { id: 'ES', name: 'Spain', defaultCurrency: 'EUR', verificationStatus: 'VERIFIED', notes: 'IRPF state and autonomous scales verified (Madrid and Catalonia modeled; other communities use the statutory art. 74 default scale); community-specific deductions not modeled.' },
@@ -658,7 +658,7 @@ export const CITIES: Record<string, City> = {
     taxJurisdictionId: 'tax-fi-federal',
     colIndexBase100NYC: 71.9,
     metroAreaName: 'Helsinki Metropolitan Area',
-    verificationStatus: 'UNSUPPORTED',
+    verificationStatus: 'VERIFIED',
   },
 
   // --- Austria ---
@@ -1150,7 +1150,7 @@ export const TAX_JURISDICTIONS: Record<string, TaxJurisdiction> = {
   'tax-no-federal': { id: 'tax-no-federal', countryId: 'NO', name: 'Skatteetaten (Norwegian Tax Administration)', adapterKey: 'unsupported' },
   'tax-se-federal': { id: 'tax-se-federal', countryId: 'SE', name: 'Skatteverket (Swedish Tax Agency)', adapterKey: 'unsupported' },
   'tax-dk-federal': { id: 'tax-dk-federal', countryId: 'DK', name: 'Skattestyrelsen (Danish Customs and Tax)', adapterKey: 'unsupported' },
-  'tax-fi-federal': { id: 'tax-fi-federal', countryId: 'FI', name: 'Verohallinto (Finnish Tax Administration)', adapterKey: 'unsupported' },
+  'tax-fi-federal': { id: 'tax-fi-federal', countryId: 'FI', name: 'Verohallinto (Finnish Tax Administration)', adapterKey: 'fi' },
   'tax-at-federal': { id: 'tax-at-federal', countryId: 'AT', name: 'Bundesministerium für Finanzen (BMF)', adapterKey: 'unsupported' },
   'tax-be-federal': { id: 'tax-be-federal', countryId: 'BE', name: 'SPF Finances (Federal Public Service Finance)', adapterKey: 'unsupported' },
   'tax-it-federal': { id: 'tax-it-federal', countryId: 'IT', name: 'Agenzia delle Entrate', adapterKey: 'unsupported' },

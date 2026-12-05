@@ -527,7 +527,7 @@ var COUNTRIES = {
   NO: { id: "NO", name: "Norway", defaultCurrency: "NOK", verificationStatus: "UNSUPPORTED", notes: "Commercial market supported for cost-of-living; dedicated statutory tax engine under verification." },
   SE: { id: "SE", name: "Sweden", defaultCurrency: "SEK", verificationStatus: "UNSUPPORTED", notes: "Commercial market supported for cost-of-living; dedicated statutory tax engine under verification." },
   DK: { id: "DK", name: "Denmark", defaultCurrency: "DKK", verificationStatus: "UNSUPPORTED", notes: "Commercial market supported for cost-of-living; dedicated statutory tax engine under verification." },
-  FI: { id: "FI", name: "Finland", defaultCurrency: "EUR", verificationStatus: "UNSUPPORTED", notes: "Commercial market supported for cost-of-living; dedicated statutory tax engine under verification." },
+  FI: { id: "FI", name: "Finland", defaultCurrency: "EUR", verificationStatus: "VERIFIED", notes: "Vero 2026 statutory engine verified (state scale Act 1140/2025, municipal rates for 30 municipalities per Vero decision VH/6585/00.01.00/2025, TyEL 7.30%, unemployment 0.89%); Helsinki cost-of-living benchmark from Statistics Finland rents and HSL fares." },
   AT: { id: "AT", name: "Austria", defaultCurrency: "EUR", verificationStatus: "UNSUPPORTED", notes: "Commercial market supported for cost-of-living; dedicated statutory tax engine under verification." },
   BE: { id: "BE", name: "Belgium", defaultCurrency: "EUR", verificationStatus: "UNSUPPORTED", notes: "Commercial market supported for cost-of-living; dedicated statutory tax engine under verification." },
   ES: { id: "ES", name: "Spain", defaultCurrency: "EUR", verificationStatus: "VERIFIED", notes: "IRPF state and autonomous scales verified (Madrid and Catalonia modeled; other communities use the statutory art. 74 default scale); community-specific deductions not modeled." },
@@ -1128,7 +1128,7 @@ var CITIES = {
     taxJurisdictionId: "tax-fi-federal",
     colIndexBase100NYC: 71.9,
     metroAreaName: "Helsinki Metropolitan Area",
-    verificationStatus: "UNSUPPORTED"
+    verificationStatus: "VERIFIED"
   },
   // --- Austria ---
   vienna: {
@@ -2751,6 +2751,118 @@ var EVIDENCE_SOURCES = {
     verifiedAt: "2026-01-10",
     verifiedBy: "Senior Living Cost Analyst",
     notes: "Mandatory Personal Injury Protection (PIP) and Property Damage Liability (PDL) statutory vehicle guidelines in Florida."
+  },
+  "fi-vero-tax-2026": {
+    id: "fi-vero-tax-2026",
+    organization: "Finnish Tax Administration (Verohallinto / Vero)",
+    sourceType: "Government / Tax Authority",
+    canonicalReference: "Act 1140/2025 (state earned-income scale 2026) & Act 1141/2025 (TVL 106 \xA7 basic deduction, TVL 125 \xA7 work income credit); Vero withholding-basis decision VH/5046/00.01.00/2025",
+    url: "https://www.vero.fi/syventavat-vero-ohjeet/paatokset/47363/verohallinnon-paatos-ennakonpidatysprosenttien-laskentaperusteista-palkkatuloa-varten-ja-ennakonkannossa-maarattavan-ennakkoveron-laskentaperusteista-vuodelle-2026/",
+    jurisdiction: "Finland",
+    reliabilityTier: "Tier 1",
+    retrievedAt: "2026-12-05",
+    effectiveDate: "2026-01-01",
+    verifiedAt: "2026-12-05",
+    verifiedBy: "Lead Financial Systems Engineer",
+    notes: "State scale 2026: 12.64% from the first euro; EUR 22,000 \u2192 EUR 2,780.80 + 19%; EUR 32,600 \u2192 EUR 4,794.80 + 30.25%; EUR 40,100 \u2192 EUR 7,063.55 + 33.25%; EUR 52,100 \u2192 EUR 11,053.55 + 37.5% (Finlex act text, https://www.finlex.fi/fi/lainsaadanto/2025/1140). Ty\xF6tulov\xE4hennys: 18% of work income, max EUR 3,430 (+EUR 105 per minor child), reduced by 2% of pure earned income only between EUR 35,000 and EUR 50,550. Perusv\xE4hennys: max EUR 4,265, \u221218% of the excess (municipal taxation only). EUR 750 automatic work-expense deduction (TVL 95 \xA7). Health insurance: sairaanhoitomaksu 1.10% of municipal taxable income; p\xE4iv\xE4rahamaksu 0.88% of wages at annual work income \u2265 EUR 17,255. YLE tax 2.5% above EUR 15,150, cap EUR 160. Engine reproduces Vero's published EUR 60,000 Helsinki worked example (withholding-basis decision, worked example) to the cent."
+  },
+  "fi-vero-municipal-rates-2026": {
+    id: "fi-vero-municipal-rates-2026",
+    organization: "Finnish Tax Administration (Verohallinto / Vero)",
+    sourceType: "Government / Tax Authority",
+    canonicalReference: "Vero decision VH/6585/00.01.00/2025 on 2026 municipal income tax rates and church tax rates (S\xE4\xE4d\xF6skokoelma 1012/2025)",
+    url: "https://www.edilex.fi/saadoskokoelma/20251012.pdf",
+    jurisdiction: "Finland",
+    reliabilityTier: "Tier 1",
+    retrievedAt: "2026-12-05",
+    effectiveDate: "2026-01-01",
+    verifiedAt: "2026-12-05",
+    verifiedBy: "Lead Financial Systems Engineer",
+    notes: "Official 2026 rate list for all mainland municipalities and parishes. Mainland municipal range 4.70% (Kauniainen) to 10.90% (Pomarkku), official average 7.60%; Evangelical Lutheran parish rates 1.00\u20132.00%, Orthodox 1.75\u20132.25%. The engine models 30 municipalities individually, including Helsinki 5.30% / 1.00% / 1.80%, Espoo 5.30%, Tampere 7.60%, Turku 7.10%, Oulu 8.10%."
+  },
+  "fi-etk-tyel-2026": {
+    id: "fi-etk-tyel-2026",
+    organization: "Finnish Centre for Pensions (El\xE4keturvakeskus, ETK) / Ministry of Social Affairs and Health",
+    sourceType: "Government / Tax Authority",
+    canonicalReference: "Confirmed earnings-related pension insurance contributions for 2026 (STM confirmation; ETK guidance)",
+    url: "https://www.tyoelake.fi/en/in-the-future-all-employees-will-pay-the-same-amount-in-pension-contribution-in-2026-it-is-7-3-per-cent-of-their-wage/",
+    jurisdiction: "Finland",
+    reliabilityTier: "Tier 1",
+    retrievedAt: "2026-12-05",
+    effectiveDate: "2026-01-01",
+    verifiedAt: "2026-12-05",
+    verifiedBy: "Lead Financial Systems Engineer",
+    notes: "Employee TyEL pension contribution is 7.30% of wages for all employees in 2026 (the age-banded 53\u201362 rate of earlier years was abolished); total average TyEL contribution 24.90%. Confirmed by the Ministry of Social Affairs and Health (valtioneuvosto.fi release, 2026 contributions)."
+  },
+  "fi-employment-fund-2026": {
+    id: "fi-employment-fund-2026",
+    organization: "Employment Fund (Ty\xF6llisyysrahasto) / Ministry of Social Affairs and Health",
+    sourceType: "Government / Tax Authority",
+    canonicalReference: "Unemployment insurance contributions 2026 (STM release; Employment Fund contribution decision)",
+    url: "https://stm.fi/-/tyottomyysvakuutusmaksut-nousevat-vuonna-2026",
+    jurisdiction: "Finland",
+    reliabilityTier: "Tier 1",
+    retrievedAt: "2026-12-05",
+    effectiveDate: "2026-01-01",
+    verifiedAt: "2026-12-05",
+    verifiedBy: "Lead Financial Systems Engineer",
+    notes: "Employee unemployment insurance contribution 0.89% of wages in 2026 (employer average 1.09%; total 1.98%), set under the Act on Financing of Unemployment Benefits (555/1998)."
+  },
+  "fi-statfin-helsinki-rents-2026": {
+    id: "fi-statfin-helsinki-rents-2026",
+    organization: "Statistics Finland (Tilastokeskus)",
+    sourceType: "Official Statistics Bureau",
+    canonicalReference: "StatFin table 15fa \u2014 Rents of dwellings, quarterly statistics (asvu)",
+    url: "https://stat.fi/en/statistics/asvu",
+    jurisdiction: "Finland / Helsinki",
+    reliabilityTier: "Tier 1",
+    retrievedAt: "2026-12-05",
+    effectiveDate: "2026-07-01",
+    verifiedAt: "2026-12-05",
+    verifiedBy: "Senior Living Cost Analyst",
+    notes: "Helsinki non-subsidised dwelling rents: EUR 21.34/m2/month (2026 Q2) and EUR 21.37 (2026 Q3) on average; one-room EUR 26.71/m2, two-room EUR 20.37/m2 (2026 Q3). Benchmark rents apply these rates to typical unit sizes and are labelled modeled estimates."
+  },
+  "fi-hsl-fares-2026": {
+    id: "fi-hsl-fares-2026",
+    organization: "Helsinki Regional Transport Authority (HSL)",
+    sourceType: "Public Utility Commission",
+    canonicalReference: "HSL ticket prices from 1 January 2026 (official price list)",
+    url: "https://staticfiles.hsl.fi/globalassets/hsl/uutisten-pdf-liitteet/lippujen-hinnat_a4_01012026_fi_final.pdf",
+    jurisdiction: "Finland / Helsinki region",
+    reliabilityTier: "Tier 1",
+    retrievedAt: "2026-12-05",
+    effectiveDate: "2026-01-01",
+    verifiedAt: "2026-12-05",
+    verifiedBy: "Senior Living Cost Analyst",
+    notes: "AB-zone 30-day season ticket for residents of HSL municipalities: EUR 73.90 (2026 price list). Single AB ticket EUR 3.30."
+  },
+  "fi-helsinki-ecec-fees-2026": {
+    id: "fi-helsinki-ecec-fees-2026",
+    organization: "City of Helsinki / Ministry of Education and Culture (OKM)",
+    sourceType: "Government / Tax Authority",
+    canonicalReference: "Act on Client Fees in Early Childhood Education and Care (1503/2016); City of Helsinki client fee bulletin (fees as of 1 August 2026)",
+    url: "https://www.hel.fi/en/childhood-and-education/early-childhood-education/early-childhood-education-fee",
+    jurisdiction: "Finland / Helsinki",
+    reliabilityTier: "Tier 1",
+    retrievedAt: "2026-12-05",
+    effectiveDate: "2026-08-01",
+    verifiedAt: "2026-12-05",
+    verifiedBy: "Senior Living Cost Analyst",
+    notes: "Municipal ECEC client fees are income-based (10.7% above family-size income thresholds) and capped by statute: maximum EUR 311/month until 31 July 2026, EUR 335/month from 1 August 2026 after the biennial index adjustment (OKM fee tables; City of Helsinki bulletin 1 May 2026). Helsinki benchmark childcare uses EUR 300/month, below the cap."
+  },
+  "fi-numbeo-helsinki-2026": {
+    id: "fi-numbeo-helsinki-2026",
+    organization: "Numbeo",
+    sourceType: "Modeled Planning Benchmark",
+    canonicalReference: "Numbeo Cost of Living in Helsinki (page updated 25 November 2026)",
+    url: "https://www.numbeo.com/cost-of-living/in/Helsinki",
+    jurisdiction: "Finland / Helsinki",
+    reliabilityTier: "Tier 2",
+    retrievedAt: "2026-12-05",
+    effectiveDate: "2026-11-25",
+    verifiedAt: "2026-12-05",
+    verifiedBy: "Senior Living Cost Analyst",
+    notes: "Cross-check only \u2014 never a primary source. Single-person estimated monthly costs EUR 1,038.20 excl. rent; 1-bedroom apartment city centre EUR 1,151.96, outside centre EUR 811.36; monthly public transport pass EUR 74. Used to sanity-check the Statistics Finland-based Helsinki benchmark basket."
   }
 };
 var EVIDENCE_REGISTRY = EVIDENCE_SOURCES;
@@ -5271,6 +5383,267 @@ var SpainTaxAdapter = class {
   }
 };
 
+// src/engines/tax/fi/fi-adapter.ts
+var FI_MUNICIPALITIES = [
+  { id: "helsinki", name: "Helsinki", municipalRate: 0.053, lutheranRate: 0.01, orthodoxRate: 0.018 },
+  { id: "espoo", name: "Espoo", municipalRate: 0.053, lutheranRate: 0.01, orthodoxRate: 0.018 },
+  { id: "vantaa", name: "Vantaa", municipalRate: 0.064, lutheranRate: 0.01, orthodoxRate: 0.018 },
+  { id: "kauniainen", name: "Kauniainen", municipalRate: 0.047, lutheranRate: 0.01, orthodoxRate: 0.018 },
+  { id: "tampere", name: "Tampere", municipalRate: 0.076, lutheranRate: 0.0125, orthodoxRate: 0.02 },
+  { id: "oulu", name: "Oulu", municipalRate: 0.081, lutheranRate: 0.013, orthodoxRate: 0.0225 },
+  { id: "turku", name: "Turku", municipalRate: 0.071, lutheranRate: 0.012, orthodoxRate: 0.0175 },
+  { id: "jyvaskyla", name: "Jyv\xE4skyl\xE4", municipalRate: 0.081, lutheranRate: 0.0145, orthodoxRate: 0.0195 },
+  { id: "lahti", name: "Lahti", municipalRate: 0.086, lutheranRate: 0.0145, orthodoxRate: 0.018 },
+  { id: "kuopio", name: "Kuopio", municipalRate: 0.081, lutheranRate: 0.0145, orthodoxRate: 0.02 },
+  { id: "pori", name: "Pori", municipalRate: 0.087, lutheranRate: 0.015, orthodoxRate: 0.02 },
+  { id: "kouvola", name: "Kouvola", municipalRate: 0.089, lutheranRate: 0.0155, orthodoxRate: 0.0195 },
+  { id: "joensuu", name: "Joensuu", municipalRate: 0.081, lutheranRate: 0.015, orthodoxRate: 0.02 },
+  { id: "lappeenranta", name: "Lappeenranta", municipalRate: 0.083, lutheranRate: 0.014, orthodoxRate: 0.0195 },
+  { id: "hameenlinna", name: "H\xE4meenlinna", municipalRate: 0.084, lutheranRate: 0.013, orthodoxRate: 0.018 },
+  { id: "vaasa", name: "Vaasa", municipalRate: 0.084, lutheranRate: 0.014, orthodoxRate: 0.02 },
+  { id: "rovaniemi", name: "Rovaniemi", municipalRate: 0.089, lutheranRate: 0.014, orthodoxRate: 0.0225 },
+  { id: "seinajoki", name: "Sein\xE4joki", municipalRate: 0.092, lutheranRate: 0.016, orthodoxRate: 0.02 },
+  { id: "mikkeli", name: "Mikkeli", municipalRate: 0.094, lutheranRate: 0.0145, orthodoxRate: 0.0195 },
+  { id: "kotka", name: "Kotka", municipalRate: 0.094, lutheranRate: 0.015, orthodoxRate: 0.0195 },
+  { id: "salo", name: "Salo", municipalRate: 0.081, lutheranRate: 0.0145, orthodoxRate: 0.0175 },
+  { id: "porvoo", name: "Porvoo", municipalRate: 0.071, lutheranRate: 0.014, orthodoxRate: 0.018 },
+  { id: "kokkola", name: "Kokkola", municipalRate: 0.092, lutheranRate: 0.0165, orthodoxRate: 0.02 },
+  { id: "hyvinkaa", name: "Hyvink\xE4\xE4", municipalRate: 0.077, lutheranRate: 0.0125, orthodoxRate: 0.018 },
+  { id: "jarvenpaa", name: "J\xE4rvenp\xE4\xE4", municipalRate: 0.078, lutheranRate: 0.0125, orthodoxRate: 0.018 },
+  { id: "rauma", name: "Rauma", municipalRate: 0.079, lutheranRate: 0.015, orthodoxRate: 0.0175 },
+  { id: "lohja", name: "Lohja", municipalRate: 0.079, lutheranRate: 0.015, orthodoxRate: 0.018 },
+  { id: "kajaani", name: "Kajaani", municipalRate: 0.084, lutheranRate: 0.016, orthodoxRate: 0.0225 },
+  { id: "pomarkku", name: "Pomarkku", municipalRate: 0.109, lutheranRate: 0.015, orthodoxRate: 0.02 }
+];
+var FI_DEFAULT_MUNICIPALITY = FI_MUNICIPALITIES[0];
+var FI_STATE_SCALE_2026 = [
+  { floor: 0, taxAtFloor: 0, rate: 0.1264 },
+  { floor: 22e3, taxAtFloor: 2780.8, rate: 0.19 },
+  { floor: 32600, taxAtFloor: 4794.8, rate: 0.3025 },
+  { floor: 40100, taxAtFloor: 7063.55, rate: 0.3325 },
+  { floor: 52100, taxAtFloor: 11053.55, rate: 0.375 }
+];
+var WORK_EXPENSE_DEDUCTION = 750;
+var TYEL_RATE = 0.073;
+var UNEMPLOYMENT_RATE = 89e-4;
+var DAILY_ALLOWANCE_RATE = 88e-4;
+var DAILY_ALLOWANCE_THRESHOLD = 17255;
+var HEALTH_CARE_RATE = 0.011;
+var BASIC_DEDUCTION_MAX = 4265;
+var BASIC_DEDUCTION_PHASE_OUT = 0.18;
+var CREDIT_RATE = 0.18;
+var CREDIT_MAX = 3430;
+var CREDIT_PER_CHILD = 105;
+var CREDIT_PHASE_OUT_START = 35e3;
+var CREDIT_PHASE_OUT_END = 50550;
+var CREDIT_PHASE_OUT_RATE = 0.02;
+var YLE_THRESHOLD = 15150;
+var YLE_RATE = 0.025;
+var YLE_CAP = 160;
+var round2 = (n) => Math.round(n * 100) / 100;
+function stateTaxBeforeCredit(taxable) {
+  let bracket = FI_STATE_SCALE_2026[0];
+  for (const b of FI_STATE_SCALE_2026) {
+    if (taxable >= b.floor) bracket = b;
+  }
+  return bracket.taxAtFloor + (taxable - bracket.floor) * bracket.rate;
+}
+function stateMarginalRate(taxable) {
+  let rate = FI_STATE_SCALE_2026[0].rate;
+  for (const b of FI_STATE_SCALE_2026) {
+    if (taxable >= b.floor) rate = b.rate;
+  }
+  return rate;
+}
+function resolveMunicipality(profile, context) {
+  const wanted = (profile.municipalityId || context.cityId || "").toLowerCase();
+  return FI_MUNICIPALITIES.find((m) => m.id === wanted) ?? FI_DEFAULT_MUNICIPALITY;
+}
+var FinlandTaxAdapter = class {
+  constructor() {
+    this.id = "fi";
+    this.name = "Finland Vero Statutory Tax Engine";
+  }
+  supports(context) {
+    return context.countryId === "FI";
+  }
+  calculate(grossCompensation, profile, context) {
+    const grossMinor = grossCompensation.amountMinor;
+    const gross = toMajor(grossCompensation);
+    const municipality = resolveMunicipality(profile, context);
+    const churchMember = profile.churchTax === true;
+    const parishRate = profile.churchAffiliation === "orthodox" ? municipality.orthodoxRate : municipality.lutheranRate;
+    const tyel = round2(gross * TYEL_RATE);
+    const unemployment = round2(gross * UNEMPLOYMENT_RATE);
+    const dailyAllowance = gross >= DAILY_ALLOWANCE_THRESHOLD ? round2(gross * DAILY_ALLOWANCE_RATE) : 0;
+    const pureEarnedIncome = Math.max(0, gross - WORK_EXPENSE_DEDUCTION - tyel - unemployment - dailyAllowance);
+    const basicDeduction = Math.max(
+      0,
+      BASIC_DEDUCTION_MAX - BASIC_DEDUCTION_PHASE_OUT * Math.max(0, pureEarnedIncome - BASIC_DEDUCTION_MAX)
+    );
+    const stateTaxable = pureEarnedIncome;
+    const municipalTaxable = Math.max(0, pureEarnedIncome - basicDeduction);
+    const stateBeforeCredit = stateTaxBeforeCredit(stateTaxable);
+    let municipalTax = municipalTaxable * municipality.municipalRate;
+    let churchTaxAmount = churchMember ? municipalTaxable * parishRate : 0;
+    let healthCare = municipalTaxable * HEALTH_CARE_RATE;
+    const creditMax = CREDIT_MAX + CREDIT_PER_CHILD * Math.max(0, profile.dependentsCount || 0);
+    const creditPhaseOut = CREDIT_PHASE_OUT_RATE * Math.min(Math.max(pureEarnedIncome - CREDIT_PHASE_OUT_START, 0), CREDIT_PHASE_OUT_END - CREDIT_PHASE_OUT_START);
+    const credit = Math.max(0, Math.min(CREDIT_RATE * gross, creditMax) - creditPhaseOut);
+    let stateTax = Math.max(0, stateBeforeCredit - credit);
+    let excessCredit = Math.max(0, credit - stateBeforeCredit);
+    const warnings = [];
+    if (excessCredit > 0) {
+      const spillBase = municipalTax + churchTaxAmount + healthCare;
+      if (spillBase > 0) {
+        const applied = Math.min(excessCredit, spillBase);
+        municipalTax -= applied * (municipalTax / spillBase);
+        churchTaxAmount -= applied * (churchTaxAmount / spillBase);
+        healthCare -= applied * (healthCare / spillBase);
+        excessCredit -= applied;
+      }
+      if (excessCredit > 5e-3) {
+        warnings.push("Part of the work income credit exceeds the modelled taxes and is not refundable.");
+      }
+    }
+    stateTax = round2(stateTax);
+    municipalTax = round2(Math.max(0, municipalTax));
+    churchTaxAmount = round2(Math.max(0, churchTaxAmount));
+    healthCare = round2(Math.max(0, healthCare));
+    const yleTax = round2(Math.min(YLE_CAP, YLE_RATE * Math.max(0, stateTaxable - YLE_THRESHOLD)));
+    const federalTax = round2(stateTax + healthCare + yleTax);
+    const socialContributions = round2(tyel + unemployment + dailyAllowance);
+    const totalTax = round2(federalTax + municipalTax + churchTaxAmount);
+    const totalDeductions = round2(totalTax + socialContributions);
+    const netIncome = round2(gross - totalDeductions);
+    const federalMinor = Math.round(federalTax * 100);
+    const municipalMinor = Math.round(municipalTax * 100);
+    const churchMinor = Math.round(churchTaxAmount * 100);
+    const socialMinor = Math.round(socialContributions * 100);
+    const totalTaxMinor = federalMinor + municipalMinor + churchMinor;
+    const totalDeductionsMinor = totalTaxMinor + socialMinor;
+    const netIncomeMinor = Math.max(0, grossMinor - totalDeductionsMinor);
+    const marginalRate = stateMarginalRate(stateTaxable) + municipality.municipalRate + HEALTH_CARE_RATE + (churchMember ? parishRate : 0) + TYEL_RATE + UNEMPLOYMENT_RATE + (gross >= DAILY_ALLOWANCE_THRESHOLD ? DAILY_ALLOWANCE_RATE : 0);
+    const eff = (minor) => minor / (grossMinor || 1);
+    const components = [
+      {
+        id: "fi-state-income-tax",
+        name: "State earned-income tax (valtion tulovero)",
+        authority: "Finnish Tax Administration (Vero)",
+        category: "federal",
+        amount: fromMinor(Math.round(stateTax * 100), "EUR"),
+        effectiveRate: eff(Math.round(stateTax * 100)),
+        description: `Progressive state scale (Act 1140/2025) on pure earned income of EUR ${stateTaxable.toFixed(2)}, after the work income credit (ty\xF6tulov\xE4hennys) of EUR ${credit.toFixed(2)}.`,
+        evidenceRefId: "fi-vero-tax-2026"
+      },
+      {
+        id: "fi-municipal-tax",
+        name: `Municipal tax \u2014 ${municipality.name} (kunnallisvero)`,
+        authority: "Finnish Tax Administration (Vero)",
+        category: "state",
+        amount: fromMinor(municipalMinor, "EUR"),
+        effectiveRate: eff(municipalMinor),
+        marginalRate: municipality.municipalRate,
+        description: `${municipality.name} municipal rate ${(municipality.municipalRate * 100).toFixed(2)}% for 2026 (Vero decision VH/6585/00.01.00/2025) on municipal taxable income of EUR ${municipalTaxable.toFixed(2)} after the basic deduction (perusv\xE4hennys) of EUR ${basicDeduction.toFixed(2)}.`,
+        evidenceRefId: "fi-vero-municipal-rates-2026"
+      },
+      {
+        id: "fi-health-care-contribution",
+        name: "Health insurance medical care contribution (sairaanhoitomaksu)",
+        authority: "Finnish Tax Administration (Vero)",
+        category: "federal",
+        amount: fromMinor(Math.round(healthCare * 100), "EUR"),
+        effectiveRate: eff(Math.round(healthCare * 100)),
+        marginalRate: HEALTH_CARE_RATE,
+        description: "1.10% of municipal taxable income, levied on the municipal tax base.",
+        evidenceRefId: "fi-vero-tax-2026"
+      },
+      {
+        id: "fi-yle-tax",
+        name: "Public broadcasting tax (yleisradiovero)",
+        authority: "Finnish Tax Administration (Vero)",
+        category: "federal",
+        amount: fromMinor(Math.round(yleTax * 100), "EUR"),
+        effectiveRate: eff(Math.round(yleTax * 100)),
+        description: "2.5% of taxable income above EUR 15,150, capped at EUR 160 per year.",
+        evidenceRefId: "fi-vero-tax-2026"
+      },
+      {
+        id: "fi-tyel-pension",
+        name: "Employee pension contribution (TyEL)",
+        authority: "Finnish Centre for Pensions (ETK)",
+        category: "social_contribution",
+        amount: fromMinor(Math.round(tyel * 100), "EUR"),
+        effectiveRate: eff(Math.round(tyel * 100)),
+        marginalRate: TYEL_RATE,
+        description: "7.30% of gross wages for all ages in 2026 (Ministry of Social Affairs and Health confirmation). Deductible from earned income.",
+        evidenceRefId: "fi-etk-tyel-2026"
+      },
+      {
+        id: "fi-unemployment-insurance",
+        name: "Unemployment insurance contribution (ty\xF6tt\xF6myysvakuutusmaksu)",
+        authority: "Employment Fund (Ty\xF6llisyysrahasto)",
+        category: "social_contribution",
+        amount: fromMinor(Math.round(unemployment * 100), "EUR"),
+        effectiveRate: eff(Math.round(unemployment * 100)),
+        marginalRate: UNEMPLOYMENT_RATE,
+        description: "0.89% of gross wages in 2026. Deductible from earned income.",
+        evidenceRefId: "fi-employment-fund-2026"
+      },
+      {
+        id: "fi-daily-allowance",
+        name: "Health insurance daily allowance contribution (p\xE4iv\xE4rahamaksu)",
+        authority: "Finnish Tax Administration (Vero)",
+        category: "social_contribution",
+        amount: fromMinor(Math.round(dailyAllowance * 100), "EUR"),
+        effectiveRate: eff(Math.round(dailyAllowance * 100)),
+        marginalRate: gross >= DAILY_ALLOWANCE_THRESHOLD ? DAILY_ALLOWANCE_RATE : 0,
+        description: gross >= DAILY_ALLOWANCE_THRESHOLD ? "0.88% of gross wages (annual work income at least EUR 17,255). Deductible from earned income." : "Not levied: annual work income is below the EUR 17,255 threshold for 2026.",
+        evidenceRefId: "fi-vero-tax-2026"
+      }
+    ];
+    if (churchMember) {
+      components.push({
+        id: "fi-church-tax",
+        name: `Church tax \u2014 ${municipality.name} parish (kirkollisvero)`,
+        authority: "Finnish Tax Administration (Vero)",
+        category: "local",
+        amount: fromMinor(churchMinor, "EUR"),
+        effectiveRate: eff(churchMinor),
+        marginalRate: parishRate,
+        description: `${(parishRate * 100).toFixed(2)}% ${profile.churchAffiliation === "orthodox" ? "Orthodox" : "Evangelical Lutheran"} parish rate in ${municipality.name} for 2026, levied only on church members.`,
+        evidenceRefId: "fi-vero-municipal-rates-2026"
+      });
+    }
+    return {
+      status: "CALCULATED",
+      grossIncome: grossCompensation,
+      taxableIncome: fromMinor(Math.round(stateTaxable * 100), "EUR"),
+      deductions: fromMinor(Math.round((WORK_EXPENSE_DEDUCTION + basicDeduction) * 100), "EUR"),
+      federalTax: fromMinor(federalMinor, "EUR"),
+      stateTax: fromMinor(municipalMinor, "EUR"),
+      localTax: fromMinor(churchMinor, "EUR"),
+      socialContributions: fromMinor(socialMinor, "EUR"),
+      totalTax: fromMinor(totalTaxMinor, "EUR"),
+      totalDeductionsAndTaxes: fromMinor(totalDeductionsMinor, "EUR"),
+      netIncome: fromMinor(netIncomeMinor, "EUR"),
+      monthlyNetIncome: fromMinor(Math.round(netIncomeMinor / 12), "EUR"),
+      biweeklyNetIncome: fromMinor(Math.round(netIncomeMinor / 26), "EUR"),
+      effectiveTaxRate: totalDeductionsMinor / (grossMinor || 1),
+      marginalTaxRate: marginalRate,
+      components,
+      taxRuleVersion: "FI-VERO-2026.1",
+      evidenceSourceIds: [
+        "fi-vero-tax-2026",
+        "fi-vero-municipal-rates-2026",
+        "fi-etk-tyel-2026",
+        "fi-employment-fund-2026"
+      ],
+      warnings: warnings.length > 0 ? warnings : void 0
+    };
+  }
+};
+
 // src/engines/tax/fr/fr-adapter.ts
 var FR_PARAMS = {
   2024: {
@@ -6621,7 +6994,7 @@ var LATEST_STATUTORY_TAX_YEAR = LATEST_VERIFIED_TAX_YEAR;
 var TaxRegistry = class {
   static {
     this.COUNTRY_METADATA = {
-      // 12 VERIFIED ADAPTERS (Supported by executable golden-vector test suites)
+      // 13 VERIFIED ADAPTERS (Supported by executable golden-vector test suites)
       US: {
         name: "United States",
         status: "VERIFIED",
@@ -6682,6 +7055,11 @@ var TaxRegistry = class {
         status: "VERIFIED",
         notes: "IRPF state scale (art. 63) plus autonomous scales for Madrid and Catalonia (other communities use the statutory art. 74 default scale), per-scale personal minimum, art. 20 work-income reduction, TGSS contributions with MEI and the cuota de solidaridad, and 12/14 pagas \u2014 verified against independent worked examples computed from the AEAT Manual pr\xE1ctico scales; community-specific deductions are not modeled."
       },
+      FI: {
+        name: "Finland",
+        status: "VERIFIED",
+        notes: "Vero 2026 statutory model verified with golden vectors: state earned-income scale (Act 1140/2025), municipal tax for 30 municipalities (Vero decision VH/6585/00.01.00/2025, Helsinki 5.30% default), opt-in church tax at parish rates, ty\xF6tulov\xE4hennys work income credit with state-first spill, perusv\xE4hennys basic deduction, TyEL 7.30% and unemployment 0.89% employee contributions, health insurance contributions and the YLE tax. Reproduces Vero's published EUR 60,000 Helsinki worked example to the cent. 2026 schedule only."
+      },
       // 3 LIMITED ADAPTERS (Executable dedicated adapters with documented scope limitations)
       NL: {
         name: "Netherlands",
@@ -6698,7 +7076,7 @@ var TaxRegistry = class {
         status: "LIMITED",
         notes: "Revenue standard rate band (2024 \u20AC42k / 2026 \u20AC44k), personal tax credits, USC, and PRSI Class A for single filer."
       },
-      // 24 COMMERCIAL MARKETS WITHOUT EXECUTABLE ADAPTER (Return TAX_CALCULATION_UNAVAILABLE)
+      // 23 COMMERCIAL MARKETS WITHOUT EXECUTABLE ADAPTER (Return TAX_CALCULATION_UNAVAILABLE)
       JP: {
         name: "Japan",
         status: "UNSUPPORTED",
@@ -6721,11 +7099,6 @@ var TaxRegistry = class {
       },
       DK: {
         name: "Denmark",
-        status: "UNSUPPORTED",
-        notes: "Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification."
-      },
-      FI: {
-        name: "Finland",
         status: "UNSUPPORTED",
         notes: "Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification."
       },
@@ -6831,6 +7204,7 @@ var TaxRegistry = class {
       new GermanyTaxAdapter(),
       new FranceTaxAdapter(),
       new SpainTaxAdapter(),
+      new FinlandTaxAdapter(),
       new NetherlandsTaxAdapter(),
       new IrelandTaxAdapter(),
       new SwitzerlandTaxAdapter(),
@@ -6860,7 +7234,8 @@ var TaxRegistry = class {
       NL: [2024, 2026],
       CH: [2024, 2026],
       IE: [2024, 2026],
-      ES: [2024, 2026]
+      ES: [2024, 2026],
+      FI: [2026]
     };
   }
   static {
@@ -7505,6 +7880,64 @@ var CITY_COL_BENCHMARKS = {
     childcarePerChild: 550,
     sourceDate: "2024-12",
     evidenceSourceId: "de-destatis-munich-2024"
+  },
+  // --- FINLAND ---
+  helsinki: {
+    currency: "EUR",
+    rentBase: { studio: 800, "1-bedroom": 1020, "2-bedroom": 1350, "3-bedroom": 1600 },
+    groceriesPerAdult: 340,
+    groceriesPerChild: 210,
+    diningPerAdult: 180,
+    baseUtilities: 110,
+    utilitiesPerExtraPerson: 35,
+    internetMonthly: 25,
+    mobilePerAdult: 25,
+    publicTransitPerAdult: 73.9,
+    // HSL AB-zone 30-day season ticket 2026
+    carMonthlyPerVehicle: 480,
+    rideshareMonthly: 60,
+    healthcareSingle: 25,
+    healthcareFamily: 60,
+    lifestyleBasePerAdult: { essential: 110, moderate: 210, comfortable: 420 },
+    childcarePerChild: 300,
+    // Helsinki municipal ECEC fee, income-based, capped (EUR 335/mo from Aug 2026)
+    sourceDate: "2026-11",
+    evidenceSourceId: "fi-statfin-helsinki-rents-2026",
+    metadata: {
+      housing: {
+        statisticType: "modeled_estimate",
+        sourceId: "fi-statfin-helsinki-rents-2026",
+        observationPeriod: "2026-Q3",
+        lastVerifiedDate: "2026-12-05",
+        methodologyNote: "Statistics Finland (StatFin table 15fa, rents of dwellings) Helsinki non-subsidised rents 2026 Q3: EUR 21.37/m2/month average, EUR 26.71/m2 one-room, EUR 20.37/m2 two-room. Applied to typical unit sizes (studio ~30 m2, 1-bedroom ~50 m2, 2-bedroom ~68 m2, 3-bedroom ~82 m2) and cross-checked against Numbeo Helsinki (1-bedroom city centre EUR 1,152, outside centre EUR 811, Nov 2026).",
+        unit: "EUR/month"
+      },
+      transit: {
+        statisticType: "official_fare",
+        sourceId: "fi-hsl-fares-2026",
+        observationPeriod: "2026",
+        lastVerifiedDate: "2026-12-05",
+        methodologyNote: "HSL (Helsinki Regional Transport Authority) official 2026 price list: AB-zone 30-day season ticket for residents of HSL municipalities EUR 73.90.",
+        unit: "EUR/month",
+        baseFare: 73.9
+      },
+      food: {
+        statisticType: "household_estimate",
+        sourceId: "fi-numbeo-helsinki-2026",
+        observationPeriod: "2026-11",
+        lastVerifiedDate: "2026-12-05",
+        methodologyNote: "Basket calibrated so the single-adult moderate monthly total excluding rent tracks Numbeo Helsinki single-person estimated monthly costs of about EUR 1,038 excl. rent (Nov 2026): groceries EUR 340, dining EUR 180.",
+        unit: "EUR/month"
+      },
+      childcare: {
+        statisticType: "benchmark",
+        sourceId: "fi-helsinki-ecec-fees-2026",
+        observationPeriod: "2026",
+        lastVerifiedDate: "2026-12-05",
+        methodologyNote: "City of Helsinki municipal early childhood education and care fee is income-based and capped by statute: maximum EUR 311/month until July 2026 and EUR 335/month from August 2026 (index adjustment). Benchmark uses EUR 300.",
+        unit: "EUR/month"
+      }
+    }
   },
   // --- FRANCE ---
   paris: {
@@ -8520,6 +8953,10 @@ var CapabilityResolver = class {
           taxRuleVersion = isHistorical2024 ? "Belastingdienst-2024.1" : "NL-BELASTING-2026.1";
           limitations.push("Box 1 income tax & national insurance; 30% ruling (expatregeling) applied only when the opt-in toggle is selected.");
           break;
+        case "FI":
+          taxRuleVersion = "FI-VERO-2026.1";
+          limitations.push("2026 schedule only: state scale (Act 1140/2025), municipal tax for 30 verified municipalities (Helsinki default), church tax only when the opt-in toggle is selected, TyEL 7.30% and unemployment 0.89% employee contributions.");
+          break;
         case "IE":
           taxRuleVersion = isHistorical2024 ? "Revenue-2024.1" : "IE-REVENUE-2026.1";
           limitations.push("Single filer standard rate band, personal tax credit, USC, and PRSI Class A.");
@@ -8575,7 +9012,8 @@ var TIER_1_LOCALES = [
   "ur",
   "zh",
   "ja",
-  "nl"
+  "nl",
+  "fi"
 ];
 var SUPPORTED_LOCALES = {
   // Tier 1 Production Locales (Full UI + SEO + Sitemaps)
@@ -8997,10 +9435,10 @@ var SUPPORTED_LOCALES = {
     dir: "ltr",
     flag: "\u{1F1EB}\u{1F1EE}",
     script: "Latn",
-    tier: 3,
+    tier: 1,
     intlLocale: "fi-FI",
-    lifecycleStatus: "QA",
-    isIndexable: false
+    lifecycleStatus: "INDEXABLE",
+    isIndexable: true
   },
   cs: {
     code: "cs",
@@ -9358,6 +9796,9 @@ var enDictionary = {
     dependentsLabel: "Dependents",
     thirtyPercentRulingLabel: "30% ruling (expat scheme)",
     thirtyPercentRulingHelp: "I have a valid 30% ruling decision (beschikking) from the Dutch Belastingdienst",
+    municipalityLabel: "Municipality (kunta)",
+    churchTaxLabel: "Church tax (kirkollisvero)",
+    churchTaxHelp: "I am a member of the Evangelical Lutheran or Orthodox church in Finland (church tax is levied on members only)",
     pagasLabel: "Payments per year (pagas)",
     pagasHelp: "With 14 pagas the same annual net is split into 14 payments (two extra payments, usually in June/July and December).",
     pagasNetLabel: "Take-home per payment",
@@ -9640,6 +10081,9 @@ var esDictionary = {
     dependentsLabel: "Personas a Cargo",
     thirtyPercentRulingLabel: "R\xE9gimen del 30% para expatriados",
     thirtyPercentRulingHelp: "Tengo una resoluci\xF3n v\xE1lida del r\xE9gimen neerland\xE9s del 30% (Belastingdienst)",
+    municipalityLabel: "Municipio (kunta)",
+    churchTaxLabel: "Impuesto eclesi\xE1stico (kirkollisvero)",
+    churchTaxHelp: "Soy miembro de la Iglesia evang\xE9lica luterana u ortodoxa de Finlandia (el impuesto eclesi\xE1stico solo se aplica a los miembros)",
     pagasLabel: "N\xFAmero de pagas al a\xF1o",
     pagasHelp: "Con 14 pagas, el mismo neto anual se reparte en 14 pagos (dos pagas extra, normalmente en junio/julio y diciembre).",
     pagasNetLabel: "Neto por paga",
@@ -9922,6 +10366,9 @@ var frDictionary = {
     dependentsLabel: "Personnes \xE0 Charge",
     thirtyPercentRulingLabel: "R\xE9gime des 30 % (expatri\xE9s)",
     thirtyPercentRulingHelp: "Je dispose d\u2019une d\xE9cision valide au titre du r\xE9gime n\xE9erlandais des 30 % (Belastingdienst)",
+    municipalityLabel: "Commune (kunta)",
+    churchTaxLabel: "Taxe d'\xE9glise (kirkollisvero)",
+    churchTaxHelp: "Je suis membre de l'\xC9glise \xE9vang\xE9lique luth\xE9rienne ou orthodoxe de Finlande (la taxe d'\xE9glise ne s'applique qu'aux membres)",
     pagasLabel: "Nombre de versements par an (pagas)",
     pagasHelp: "Avec 14 pagas, le m\xEAme net annuel est r\xE9parti en 14 versements (deux versements suppl\xE9mentaires, g\xE9n\xE9ralement en juin/juillet et en d\xE9cembre).",
     pagasNetLabel: "Net par versement",
@@ -10204,6 +10651,9 @@ var arDictionary = {
     dependentsLabel: "\u0627\u0644\u0645\u0639\u0627\u0644\u0648\u0646",
     thirtyPercentRulingLabel: "\u0642\u0627\u0639\u062F\u0629 30\u066A \u0644\u0644\u0645\u063A\u062A\u0631\u0628\u064A\u0646",
     thirtyPercentRulingHelp: "\u0644\u062F\u064A \u0642\u0631\u0627\u0631 \u0633\u0627\u0631\u064A \u0627\u0644\u0645\u0641\u0639\u0648\u0644 \u0628\u0634\u0623\u0646 \u0642\u0627\u0639\u062F\u0629 30\u066A \u0645\u0646 \u0645\u0635\u0644\u062D\u0629 \u0627\u0644\u0636\u0631\u0627\u0626\u0628 \u0627\u0644\u0647\u0648\u0644\u0646\u062F\u064A\u0629 (Belastingdienst)",
+    municipalityLabel: "\u0627\u0644\u0628\u0644\u062F\u064A\u0629 (kunta)",
+    churchTaxLabel: "\u0636\u0631\u064A\u0628\u0629 \u0627\u0644\u0643\u0646\u064A\u0633\u0629 (kirkollisvero)",
+    churchTaxHelp: "\u0623\u0646\u0627 \u0639\u0636\u0648 \u0641\u064A \u0627\u0644\u0643\u0646\u064A\u0633\u0629 \u0627\u0644\u0625\u0646\u062C\u064A\u0644\u064A\u0629 \u0627\u0644\u0644\u0648\u062B\u0631\u064A\u0629 \u0623\u0648 \u0627\u0644\u0623\u0631\u062B\u0648\u0630\u0643\u0633\u064A\u0629 \u0641\u064A \u0641\u0646\u0644\u0646\u062F\u0627 (\u062A\u064F\u0641\u0631\u0636 \u0636\u0631\u064A\u0628\u0629 \u0627\u0644\u0643\u0646\u064A\u0633\u0629 \u0639\u0644\u0649 \u0627\u0644\u0623\u0639\u0636\u0627\u0621 \u0641\u0642\u0637)",
     pagasLabel: "\u0639\u062F\u062F \u0627\u0644\u062F\u0641\u0639\u0627\u062A \u0633\u0646\u0648\u064A\u064B\u0627 (pagas)",
     pagasHelp: "\u0645\u0639 14 \u062F\u0641\u0639\u0629\u060C \u064A\u064F\u0642\u0633\u064E\u0651\u0645 \u0635\u0627\u0641\u064A \u0627\u0644\u0631\u0627\u062A\u0628 \u0627\u0644\u0633\u0646\u0648\u064A \u0646\u0641\u0633\u0647 \u0639\u0644\u0649 14 \u062F\u0641\u0639\u0629 (\u062F\u0641\u0639\u062A\u0627\u0646 \u0625\u0636\u0627\u0641\u064A\u062A\u0627\u0646\u060C \u0639\u0627\u062F\u0629 \u0641\u064A \u064A\u0648\u0646\u064A\u0648/\u064A\u0648\u0644\u064A\u0648 \u0648\u062F\u064A\u0633\u0645\u0628\u0631).",
     pagasNetLabel: "\u0627\u0644\u0635\u0627\u0641\u064A \u0644\u0643\u0644 \u062F\u0641\u0639\u0629",
@@ -10486,6 +10936,9 @@ var deDictionary = {
     dependentsLabel: "Unterhaltsberechtigte Kinder",
     thirtyPercentRulingLabel: "30%-Regelung (Expat-Regelung)",
     thirtyPercentRulingHelp: "Ich habe einen g\xFCltigen Bescheid zur niederl\xE4ndischen 30%-Regelung (Belastingdienst)",
+    municipalityLabel: "Gemeinde (kunta)",
+    churchTaxLabel: "Kirchensteuer (kirkollisvero)",
+    churchTaxHelp: "Ich bin Mitglied der evangelisch-lutherischen oder orthodoxen Kirche in Finnland (Kirchensteuer wird nur von Mitgliedern erhoben)",
     pagasLabel: "Auszahlungen pro Jahr (pagas)",
     pagasHelp: "Bei 14 pagas wird dasselbe Jahresnetto auf 14 Auszahlungen verteilt (zwei zus\xE4tzliche Auszahlungen, meist im Juni/Juli und Dezember).",
     pagasNetLabel: "Netto pro Auszahlung",
@@ -10768,6 +11221,9 @@ var ptDictionary = {
     dependentsLabel: "Dependentes",
     thirtyPercentRulingLabel: "Regime de 30% para expatriados",
     thirtyPercentRulingHelp: "Tenho uma decis\xE3o v\xE1lida do regime neerland\xEAs de 30% (Belastingdienst)",
+    municipalityLabel: "Munic\xEDpio (kunta)",
+    churchTaxLabel: "Imposto religioso (kirkollisvero)",
+    churchTaxHelp: "Sou membro da Igreja Evang\xE9lica Luterana ou Ortodoxa da Finl\xE2ndia (o imposto religioso aplica-se apenas a membros)",
     pagasLabel: "Pagamentos por ano (pagas)",
     pagasHelp: "Com 14 pagas, o mesmo l\xEDquido anual \xE9 dividido em 14 pagamentos (dois pagamentos extra, normalmente em junho/julho e dezembro).",
     pagasNetLabel: "L\xEDquido por pagamento",
@@ -11050,6 +11506,9 @@ var hiDictionary = {
     dependentsLabel: "\u0906\u0936\u094D\u0930\u093F\u0924",
     thirtyPercentRulingLabel: "30% \u0930\u0942\u0932\u093F\u0902\u0917 (\u092A\u094D\u0930\u0935\u093E\u0938\u0940 \u092F\u094B\u091C\u0928\u093E)",
     thirtyPercentRulingHelp: "\u092E\u0947\u0930\u0947 \u092A\u093E\u0938 \u0921\u091A \u0915\u0930 \u092A\u094D\u0930\u0936\u093E\u0938\u0928 (Belastingdienst) \u0915\u093E \u0935\u0948\u0927 30% \u0930\u0942\u0932\u093F\u0902\u0917 \u0928\u093F\u0930\u094D\u0923\u092F \u0939\u0948",
+    municipalityLabel: "\u0928\u0917\u0930\u092A\u093E\u0932\u093F\u0915\u093E (kunta)",
+    churchTaxLabel: "\u091A\u0930\u094D\u091A \u0915\u0930 (kirkollisvero)",
+    churchTaxHelp: "\u092E\u0948\u0902 \u092B\u093C\u093F\u0928\u0932\u0948\u0902\u0921 \u0915\u0947 \u0907\u0935\u0947\u0902\u091C\u0947\u0932\u093F\u0915\u0932 \u0932\u0942\u0925\u0930\u0928 \u092F\u093E \u0911\u0930\u094D\u0925\u094B\u0921\u0949\u0915\u094D\u0938 \u091A\u0930\u094D\u091A \u0915\u093E \u0938\u0926\u0938\u094D\u092F \u0939\u0942\u0901 (\u091A\u0930\u094D\u091A \u0915\u0930 \u0915\u0947\u0935\u0932 \u0938\u0926\u0938\u094D\u092F\u094B\u0902 \u092A\u0930 \u0932\u0917\u0924\u093E \u0939\u0948)",
     pagasLabel: "\u092A\u094D\u0930\u0924\u093F \u0935\u0930\u094D\u0937 \u092D\u0941\u0917\u0924\u093E\u0928 (pagas)",
     pagasHelp: "14 pagas \u092E\u0947\u0902 \u0935\u0939\u0940 \u0935\u093E\u0930\u094D\u0937\u093F\u0915 \u0936\u0941\u0926\u094D\u0927 \u0935\u0947\u0924\u0928 14 \u092D\u0941\u0917\u0924\u093E\u0928\u094B\u0902 \u092E\u0947\u0902 \u092C\u0901\u091F\u0924\u093E \u0939\u0948 (\u0926\u094B \u0905\u0924\u093F\u0930\u093F\u0915\u094D\u0924 \u092D\u0941\u0917\u0924\u093E\u0928, \u0906\u092E\u0924\u094C\u0930 \u092A\u0930 \u091C\u0942\u0928/\u091C\u0941\u0932\u093E\u0908 \u0914\u0930 \u0926\u093F\u0938\u0902\u092C\u0930 \u092E\u0947\u0902)\u0964",
     pagasNetLabel: "\u092A\u094D\u0930\u0924\u093F \u092D\u0941\u0917\u0924\u093E\u0928 \u0936\u0941\u0926\u094D\u0927 \u0930\u093E\u0936\u093F",
@@ -11332,6 +11791,9 @@ var urDictionary = {
     dependentsLabel: "\u0632\u06CC\u0631 \u06A9\u0641\u0627\u0644\u062A \u0627\u0641\u0631\u0627\u062F",
     thirtyPercentRulingLabel: "30% \u0631\u0648\u0644\u0646\u06AF (\u0627\u06CC\u06A9\u0633\u067E\u06CC\u0679 \u0627\u0633\u06A9\u06CC\u0645)",
     thirtyPercentRulingHelp: "\u0645\u06CC\u0631\u06D2 \u067E\u0627\u0633 \u0688\u0686 \u0679\u06CC\u06A9\u0633 \u0627\u0646\u062A\u0638\u0627\u0645\u06CC\u06C1 (Belastingdienst) \u06A9\u0627 \u062F\u0631\u0633\u062A 30% \u0631\u0648\u0644\u0646\u06AF \u0641\u06CC\u0635\u0644\u06C1 \u06C1\u06D2",
+    municipalityLabel: "\u0628\u0644\u062F\u06CC\u06C1 (kunta)",
+    churchTaxLabel: "\u0686\u0631\u0686 \u0679\u06CC\u06A9\u0633 (kirkollisvero)",
+    churchTaxHelp: "\u0645\u06CC\u06BA \u0641\u0646 \u0644\u06CC\u0646\u0688 \u06A9\u06D2 \u0627\u06CC\u0648\u06CC\u0646\u062C\u0644\u06CC\u06A9\u0644 \u0644\u0648\u062A\u06BE\u0631\u0646 \u06CC\u0627 \u0622\u0631\u062A\u06BE\u0648\u0688\u0648\u06A9\u0633 \u0686\u0631\u0686 \u06A9\u0627 \u0631\u06A9\u0646 \u06C1\u0648\u06BA (\u0686\u0631\u0686 \u0679\u06CC\u06A9\u0633 \u0635\u0631\u0641 \u0627\u0631\u0627\u06A9\u06CC\u0646 \u067E\u0631 \u0639\u0627\u0626\u062F \u06C1\u0648\u062A\u0627 \u06C1\u06D2)",
     pagasLabel: "\u0633\u0627\u0644\u0627\u0646\u06C1 \u0627\u062F\u0627\u0626\u06CC\u06AF\u06CC\u0627\u06BA (pagas)",
     pagasHelp: "14 pagas \u0645\u06CC\u06BA \u0648\u06C1\u06CC \u0633\u0627\u0644\u0627\u0646\u06C1 \u062E\u0627\u0644\u0635 \u062A\u0646\u062E\u0648\u0627\u06C1 14 \u0627\u062F\u0627\u0626\u06CC\u06AF\u06CC\u0648\u06BA \u0645\u06CC\u06BA \u062A\u0642\u0633\u06CC\u0645 \u06C1\u0648\u062A\u06CC \u06C1\u06D2 (\u062F\u0648 \u0627\u0636\u0627\u0641\u06CC \u0627\u062F\u0627\u0626\u06CC\u06AF\u06CC\u0627\u06BA\u060C \u0639\u0645\u0648\u0645\u0627\u064B \u062C\u0648\u0646/\u062C\u0648\u0644\u0627\u0626\u06CC \u0627\u0648\u0631 \u062F\u0633\u0645\u0628\u0631 \u0645\u06CC\u06BA)\u06D4",
     pagasNetLabel: "\u0641\u06CC \u0627\u062F\u0627\u0626\u06CC\u06AF\u06CC \u062E\u0627\u0644\u0635 \u0631\u0642\u0645",
@@ -11614,6 +12076,9 @@ var zhDictionary = {
     dependentsLabel: "\u4F9B\u517B\u4EB2\u5C5E\u4EBA\u6570",
     thirtyPercentRulingLabel: "30% \u5916\u7C4D\u4EBA\u58EB\u514D\u7A0E\u89C4\u5219",
     thirtyPercentRulingHelp: "\u6211\u6301\u6709\u8377\u5170\u7A0E\u52A1\u5C40 (Belastingdienst) \u51FA\u5177\u7684\u6709\u654830%\u514D\u7A0E\u89C4\u5219\u51B3\u5B9A",
+    municipalityLabel: "\u5E02\u9547 (kunta)",
+    churchTaxLabel: "\u6559\u4F1A\u7A0E (kirkollisvero)",
+    churchTaxHelp: "\u6211\u662F\u82AC\u5170\u798F\u97F3\u8DEF\u5FB7\u6559\u4F1A\u6216\u4E1C\u6B63\u6559\u4F1A\u7684\u6210\u5458\uFF08\u6559\u4F1A\u7A0E\u4EC5\u5411\u6210\u5458\u5F81\u6536\uFF09",
     pagasLabel: "\u6BCF\u5E74\u53D1\u653E\u6B21\u6570 (pagas)",
     pagasHelp: "\u9009\u62E9 14 pagas \u65F6\uFF0C\u76F8\u540C\u7684\u5E74\u51C0\u6536\u5165\u4F1A\u5206\u6210 14 \u6B21\u53D1\u653E\uFF08\u901A\u5E38\u5728 6 \u6708/7 \u6708\u548C 12 \u6708\u5404\u591A\u53D1\u4E00\u6B21\uFF09\u3002",
     pagasNetLabel: "\u6BCF\u6B21\u53D1\u653E\u51C0\u989D",
@@ -11896,6 +12361,9 @@ var jaDictionary = {
     dependentsLabel: "\u6276\u990A\u89AA\u65CF\u6570",
     thirtyPercentRulingLabel: "30%\u30EB\u30FC\u30EA\u30F3\u30B0\uFF08\u99D0\u5728\u54E1\u5236\u5EA6\uFF09",
     thirtyPercentRulingHelp: "\u30AA\u30E9\u30F3\u30C0\u7A0E\u52D9\u5F53\u5C40 (Belastingdienst) \u306E\u6709\u52B9\u306A30%\u30EB\u30FC\u30EA\u30F3\u30B0\u6C7A\u5B9A\u3092\u6301\u3063\u3066\u3044\u307E\u3059",
+    municipalityLabel: "\u81EA\u6CBB\u4F53 (kunta)",
+    churchTaxLabel: "\u6559\u4F1A\u7A0E (kirkollisvero)",
+    churchTaxHelp: "\u30D5\u30A3\u30F3\u30E9\u30F3\u30C9\u306E\u798F\u97F3\u30EB\u30BF\u30FC\u6D3E\u6559\u4F1A\u307E\u305F\u306F\u6B63\u6559\u4F1A\u306E\u4F1A\u54E1\u3067\u3059\uFF08\u6559\u4F1A\u7A0E\u306F\u4F1A\u54E1\u306B\u306E\u307F\u8AB2\u3055\u308C\u307E\u3059\uFF09",
     pagasLabel: "\u5E74\u9593\u652F\u7D66\u56DE\u6570 (pagas)",
     pagasHelp: "14 pagas \u306E\u5834\u5408\u3001\u540C\u3058\u5E74\u9593\u624B\u53D6\u308A\u304C14\u56DE\u306E\u652F\u7D66\u306B\u5206\u304B\u308C\u307E\u3059\uFF08\u901A\u5E386\u6708/7\u6708\u306812\u6708\u306B\u8FFD\u52A0\u652F\u7D66\uFF09\u3002",
     pagasNetLabel: "1\u56DE\u3042\u305F\u308A\u306E\u624B\u53D6\u308A",
@@ -12455,6 +12923,9 @@ var nlDictionary = {
     dependentsLabel: "Personen ten laste",
     thirtyPercentRulingLabel: "30%-regeling (expatregeling)",
     thirtyPercentRulingHelp: "Ik heb een geldige beschikking voor de 30%-regeling van de Belastingdienst",
+    municipalityLabel: "Gemeente (kunta)",
+    churchTaxLabel: "Kerkbelasting (kirkollisvero)",
+    churchTaxHelp: "Ik ben lid van de Evangelisch-Lutherse of Orthodoxe kerk in Finland (kerkbelasting geldt alleen voor leden)",
     pagasLabel: "Uitbetalingen per jaar (pagas)",
     pagasHelp: "Bij 14 pagas wordt hetzelfde jaarnetto over 14 uitbetalingen verdeeld (twee extra uitbetalingen, meestal in juni/juli en december).",
     pagasNetLabel: "Netto per uitbetaling",
@@ -12665,6 +13136,291 @@ var nlDictionary = {
     systemDiagnosticsAriaLabel: "Systeemdiagnose",
     refreshDiagnosticsTitle: "Diagnose vernieuwen",
     closeDiagnosticsAriaLabel: "Diagnosedialoog sluiten"
+  }
+};
+
+// src/lib/i18n/locales/fi.ts
+var fiDictionary = {
+  locale: "fi",
+  common: {
+    brand: "LivWorthy",
+    tagline: "Maailmanlaajuinen palkka-, vero- ja elinkustannustieto",
+    livingIntelligence: "Elinkustannustieto",
+    calculating: "Lasketaan...",
+    calculate: "Laske",
+    annual: "Vuosittain",
+    monthly: "Kuukausittain",
+    year: "Vuosi",
+    month: "Kuukausi",
+    share: "Jaa",
+    copied: "Kopioitu leikep\xF6yd\xE4lle",
+    home: "Etusivu",
+    back: "Takaisin",
+    next: "Seuraava",
+    close: "Sulje",
+    disclaimer: "Deterministiset arviot perustuvat virallisiin verotaulukoihin ja tilastollisiin selvityksiin. Ei muodollista veroneuvontaa.",
+    verifiedTaxBaseline: "Lakis\xE4\xE4teisesti varmennettu veropohja 2026",
+    tier1SourcesBadge: "Viralliset valtion ensisijaiset l\xE4hteet (Tier 1)",
+    singleAdult: "Yksin asuva (sinkku)",
+    couple: "Pariskunta / kaksi tulonsaajaa",
+    family: "Perhe (2 aikuista, 1 lapsi)",
+    action: "Toiminto",
+    evidence: "N\xE4ytt\xF6 ja tietol\xE4hteet",
+    methodology: "Laskentamenetelm\xE4",
+    diagnostics: "J\xE4rjestelm\xE4diagnostiikka"
+  },
+  nav: {
+    howItWorks: "N\xE4in se toimii",
+    sources: "L\xE4hteet",
+    coverage: "Markkinakattavuus",
+    relocation: "Muutto ja relokaatio",
+    jobOfferComparison: "Ty\xF6tarjousten vertailu",
+    reports: "Empiiriset raportit",
+    guides: "Kaupunkioppaat",
+    blog: "Blogi",
+    compare: "Vertaa kaupunkeja",
+    tabSalaryWorth: "Riitt\xE4\xE4k\xF6 palkkani?",
+    tabSalaryNeeded: "Paljonko minun pit\xE4\xE4 tienata?",
+    tabSalaryAfterTax: "Nettopalkka verojen j\xE4lkeen",
+    tabCostOfLiving: "Elinkustannukset",
+    tabCompare: "Vertaa kaupunkeja",
+    tabJobOffers: "Vertaa ty\xF6tarjouksia",
+    tabBudgetTracker: "Budjettiseuranta",
+    tabRetirementTracker: "El\xE4kesuunnittelija",
+    tabRetireAbroad: "El\xE4kkeelle ulkomaille",
+    tabGuides: "Kaupunkien palkkaoppaat"
+  },
+  calculator: {
+    chooseCity: "1. Valitse kaupunki / sijainti",
+    annualSalary: "2. Vuosibruttopalkka",
+    salaryHelp: "Palkka ennen veroja ja maksuja (peruspalkka).",
+    statutoryJurisdiction: "Lakis\xE4\xE4teinen veroalue: {jurisdiction}",
+    popularScenarios: "Suosittuja skenaarioita:",
+    heroHeadline: "Mik\xE4 on palkkasi todellinen arvo?",
+    heroSubheadline: "Sy\xF6t\xE4 palkka ja kaupunki, niin laskemme nettotulosi, menosi ja todellisen s\xE4\xE4st\xF6kertym\xE4si.",
+    heroSupporting: "Tarkista, kattaako palkkasi elinkustannukset ja j\xE4\xE4k\xF6 rahaa s\xE4\xE4st\xF6\xF6n.",
+    householdType: "Kotitalouden tyyppi",
+    rentOverride: "Oma kuukausivuokra",
+    rentOverridePlaceholder: "esim. 1 200",
+    rentOverrideHelp: "Ohita tilastollinen mediaaniarvo.",
+    taxYearLabel: "Verovuosi",
+    filingStatusLabel: "Verotusmuoto / perhetilanne",
+    dependentsLabel: "Huollettavat lapset",
+    thirtyPercentRulingLabel: "30 %:n s\xE4\xE4nt\xF6 (ulkomaalaisj\xE4rjestely)",
+    thirtyPercentRulingHelp: "Minulla on voimassa oleva Alankomaiden 30 %:n s\xE4\xE4nt\xF6\xE4 koskeva p\xE4\xE4t\xF6s (Belastingdienst)",
+    municipalityLabel: "Kotikunta",
+    churchTaxLabel: "Kirkollisvero",
+    churchTaxHelp: "Kuulun evankelis-luterilaiseen tai ortodoksiseen kirkkoon (kirkollisvero perit\xE4\xE4n vain j\xE4senilt\xE4)",
+    pagasLabel: "Palkanmaksukerrat vuodessa (pagas)",
+    pagasHelp: "14 pagalla sama vuosinettona jaetaan 14 maksukertaan (kaksi ylim\xE4\xE4r\xE4ist\xE4 maksua, yleens\xE4 kes\xE4-hein\xE4kuussa ja joulukuussa).",
+    pagasNetLabel: "Netto per maksukerta",
+    btnCalculate: "Laske nettopalkka ja ostovoima",
+    quickScenarios: {
+      nyc100k: "New York 100 000 $ sinkku",
+      london60k: "Lontoo 60 000 \xA3 sinkku",
+      dubai300k: "Dubai 300 000 AED",
+      toronto90k: "Toronto 90 000 $ sinkku"
+    }
+  },
+  results: {
+    summaryTitle: "Arvioitu nettotulo ja k\xE4ytett\xE4viss\xE4 oleva budjetti",
+    annualGross: "Vuosibruttopalkka",
+    annualTakeHome: "Vuosinettotulo",
+    monthlyTakeHome: "Kuukausinettotulo",
+    monthlyLivingCosts: "Kuukausittaiset elinkustannukset",
+    monthlyDisposable: "Kuukausittain k\xE4ytett\xE4viss\xE4",
+    savingsCapacity: "Todellinen kuukausittainen s\xE4\xE4st\xF6kyky",
+    savingsRate: "Ennustettu s\xE4\xE4st\xF6aste",
+    effectiveTaxRate: "Efektiivinen veroaste",
+    housingBurden: "Asumiskustannustaakka",
+    taxesAndDeductions: "Verot ja lakis\xE4\xE4teiset maksut",
+    essentialLiving: "V\xE4ltt\xE4m\xE4tt\xF6m\xE4t elinkustannukset",
+    discretionaryLiving: "Vapaa-aika ja henkil\xF6kohtaiset menot",
+    spendableSurplus: "Vapaasti k\xE4ytett\xE4viss\xE4 oleva ylij\xE4\xE4m\xE4",
+    deficitWarning: "Varoitus: Ennustetut elinkustannukset ylitt\xE4v\xE4t arvioidun nettotulon t\xE4ss\xE4 sijainnissa.",
+    healthySurplus: "Positiivinen ylij\xE4\xE4m\xE4: Nettotulosi kattaa kaikki kustannukset ja mahdollistaa s\xE4\xE4nn\xF6llisen s\xE4\xE4st\xE4misen.",
+    taxPending: "Verolaskelma odottaa lakis\xE4\xE4teist\xE4 vahvistusta.",
+    shareSummaryTitle: "LivWorthy-taloustiivistelm\xE4",
+    estimatedLivingCosts: "Arvioidut elinkustannukset",
+    benchmarkContext: "Tilastollinen vertailuarvo",
+    customizeAssumptions: "Muokkaa oletuksia"
+  },
+  salaryNeeded: {
+    headline: "Paljonko sinun pit\xE4\xE4 tienata?",
+    subheadline: "Valitse haluamasi s\xE4\xE4st\xF6tavoite tai elintaso ja laske siihen tarvittava bruttopalkka.",
+    targetSavings: "Tavoiteltu kuukausis\xE4\xE4st\xF6",
+    desiredLifestyle: "Tavoiteltu elintaso",
+    requiredGross: "Vaadittava bruttopalkka",
+    requiredNet: "Vaadittava kuukausinettopalkka",
+    calculatedGrossSalary: "Tarvittava bruttopalkka",
+    explorePlan: "Katso taloussuunnitelma tarkemmin"
+  },
+  salaryAfterTax: {
+    headline: "Palkkalaskuri virallisilla veroprosenteilla",
+    subheadline: "L\xE4pin\xE4kyv\xE4 palkanlaskenta ajantasaisten lakis\xE4\xE4teisten tariffien ja maksujen perusteella.",
+    federalTax: "Valtion tulovero",
+    stateLocalTax: "Kunnallis-, kirkollis- tai aluevero",
+    socialSecurity: "El\xE4ke- ja ty\xF6tt\xF6myysvakuutus",
+    medicare: "Sairausvakuutusmaksut",
+    totalDeductions: "Lakis\xE4\xE4teiset v\xE4hennykset yhteens\xE4",
+    netTakeHome: "Nettopalkka k\xE4teen",
+    effectiveTaxNote: "Yhdistetty efektiivinen v\xE4hennysaste"
+  },
+  costOfLiving: {
+    headline: "Kotitalouden elinkustannukset eriteltyin\xE4",
+    subheadline: "Valtiollisesti tarkistetut kulutusvertailuarvot asumiselle, ruoalle, k\xE4ytt\xF6menoille ja liikkumiselle.",
+    housingRent: "Asuminen ja vuokra",
+    groceriesFood: "Ruokaostokset ja ravinto",
+    diningOut: "Ulkona sy\xF6minen ja ravintolat",
+    utilitiesInternet: "K\xE4ytt\xF6menot, s\xE4hk\xF6 ja internet",
+    publicTransit: "Julkinen liikenne",
+    totalMonthlyLiving: "Elinkustannukset yhteens\xE4 kuukaudessa",
+    householdTypeSelect: "Valitse kotitalousprofiili"
+  },
+  compare: {
+    headline: "Vertaa palkkaa ja elinkustannuksia kaupunkien v\xE4lill\xE4",
+    subheadline: "Mallinna ostovoimaeroja, veroetuja ja vastaavuuspalkkoja maailman metropolien v\xE4lill\xE4.",
+    cityA: "Kaupunki A (l\xE4ht\xF6paikka)",
+    cityB: "Kaupunki B (kohde)",
+    salaryA: "Palkka kaupungissa A",
+    equivalentSalary: "Vastaava palkka kaupungissa B",
+    purchasingPowerDelta: "Ostovoimaero",
+    verdictLabel: "Ostovoimatulos"
+  },
+  jobOffers: {
+    headline: "Vertaa kansainv\xE4lisi\xE4 ty\xF6tarjouksia",
+    subheadline: "Arvioi palkkapaketteja eri valuuttojen, veroj\xE4rjestelmien ja todellisten paikallisten kustannusten yli.",
+    offerA: "Tarjous A",
+    offerB: "Tarjous B",
+    offerVerdict: "Tarjouksen arvio ja todellinen ostovoima",
+    higherRealIncome: "{winner} tarjoaa {delta} enemm\xE4n vapaasti k\xE4ytett\xE4v\xE4\xE4 reaalituloa."
+  },
+  errors: {
+    TAX_CALCULATION_UNAVAILABLE: "T\xE4m\xE4n verovuoden tai sijainnin virallisia verotaulukoita ei ole viel\xE4 julkaistu. LivWorthy ei keksi synteettisi\xE4 arvoja.",
+    INVALID_SALARY: "Sy\xF6t\xE4 kelvollinen positiivinen palkkasumma.",
+    CITY_NOT_SUPPORTED: "Valittua kaupunkia ei ole viel\xE4 tietokannassa.",
+    DATA_STALE: "Taustatiedot k\xE4yv\xE4t l\xE4pi vuosittaista virallista tarkistusta.",
+    FX_UNAVAILABLE: "Valuuttakurssipalvelu ei ole tilap\xE4isesti tavoitettavissa. Viimeisin vahvistettu kurssi on k\xE4yt\xF6ss\xE4.",
+    NETWORK_ERROR: "Verkkovirhe. Yrit\xE4 laskentaa uudelleen."
+  },
+  growth: {
+    shareYourResult: "Jaa tuloksesi",
+    downloadShareCard: "Lataa tuloskortti",
+    monthlyUpdates: "Saat joka kuukausi p\xE4ivitetyt palkka- ja elinkustannustiedot kaupungistasi",
+    emailUpdatesAriaLabel: "S\xE4hk\xF6postiosoite kuukausittaisia palkka- ja elinkustannusp\xE4ivityksi\xE4 varten",
+    subscribe: "Tilaa",
+    subscribed: "Tilattu! Kuukausip\xE4ivitykset saapuvat s\xE4hk\xF6postiisi.",
+    invalidEmail: "Sy\xF6t\xE4 kelvollinen s\xE4hk\xF6postiosoite.",
+    subscribeFailed: "Tilaus ep\xE4onnistui. Yrit\xE4 uudelleen.",
+    followLivworthy: "Seuraa LivWorthy\xE4"
+  },
+  footer: {
+    aboutDesc: "LivWorthy on riippumaton talousanalyysialusta kansainv\xE4listen palkkojen, verojen ja elinkustannusten deterministisiin laskelmiin.",
+    calculatorsTitle: "Laskurit",
+    intelligenceTitle: "Maailmanlaajuinen tieto",
+    institutionalTitle: "K\xE4yt\xE4nn\xF6t ja standardit",
+    cityComparisons: "Kaupunkivertailut",
+    empiricalReports: "Empiiriset tutkimusraportit \u2192",
+    editorialPolicy: "Toimituksellinen k\xE4yt\xE4nt\xF6",
+    dataPolicy: "Tiedon eheysk\xE4yt\xE4nt\xF6",
+    corrections: "Ilmoita tietovirhe",
+    terms: "K\xE4ytt\xF6ehdot",
+    privacy: "Tietosuoja",
+    copyright: "LivWorthy Inc. Kaikki oikeudet pid\xE4tet\xE4\xE4n.",
+    tier1DataPriority: "Lakis\xE4\xE4teinen tietoprioriteetti, taso 1",
+    countriesDirectory: "Maahakemisto",
+    citiesDirectory: "Kaupunkihakemisto",
+    popularCityIncomeHubs: "Suositut kaupunkien tulokeskukset",
+    cityHubDescription: "Napsauta kaupunkia mukauttaaksesi laskurin vertailuarvoja",
+    systemArchitectureDiagnostics: "J\xE4rjestelm\xE4arkkitehtuuri ja diagnostiikka",
+    aboutLivworthy: "Tietoa LivWorthyst\xE4",
+    exploreAllGuides: "Tutustu kaikkiin {count}+ maa- ja kaupunkioppaisiin \u2192",
+    guideCountLabel: "{count}+ opasta",
+    legalNavigationLabel: "Oikeudelliset huomautukset ja k\xE4yt\xE4nn\xF6t"
+  },
+  languageSelector: {
+    title: "Valitse kieli",
+    searchPlaceholder: "Hae kieli\xE4...",
+    currentLanguage: "Nykyinen kieli",
+    switchSuggestion: "Haluatko k\xE4ytt\xE4\xE4 LivWorthy\xE4 kielell\xE4 {language}?",
+    switchCta: "Vaihda kieleen {language}",
+    dismiss: "Sulje",
+    allLanguages: "Kaikki saatavilla olevat kielet"
+  },
+  reports: {
+    hubTitle: "Empiirinen tutkimus ja vertailuindeksit",
+    hubSubtitle: "L\xE4pin\xE4kyv\xE4\xE4, viitattavaa tutkimustietoa nettotulojen s\xE4ilymisest\xE4, rajaostovoimasta ja kaupunkien elinkustannuksista 39 markkinalla.",
+    instituteBadge: "Kvantitatiivisen taloustutkimuksen instituutti",
+    modelBadge: "Deterministinen mallinnus ilman teko\xE4lyarvioita",
+    globalSalaryWorthTitle: "Maailmanlaajuinen palkan arvo -indeksi 2026",
+    purchasingPowerTitle: "Ostovoimavertailuraportti",
+    salaryToRentTitle: "Palkka\u2013vuokra-suhdeindeksi",
+    relocationGapTitle: "Muuttopalkkakuiluraportti",
+    takeHomePayTitle: "Maailmanlaajuinen nettopalkkavertailu",
+    downloadCsv: "Lataa CSV-aineisto",
+    downloadJson: "Lataa raakadata JSON-muodossa",
+    methodologyHeading: "Menetelm\xE4t ja tilastolliset rajat",
+    sourcesHeading: "Valtion ensisijaiset l\xE4hteet",
+    citationHeading: "Akateeminen viittaus ja l\xE4hteet"
+  },
+  accessibility: {
+    logoHomeAriaLabel: "LivWorthy-etusivu",
+    logoHomeTitle: "LivWorthy-etusivu",
+    siteNavigationAriaLabel: "Sivuston navigaatio",
+    navHowItWorksAriaLabel: "N\xE4in se toimii \u2014 menetelm\xE4t",
+    navSourcesAriaLabel: "L\xE4hteet \u2014 tieto- ja n\xE4ytt\xF6rekisteri",
+    navCoverageAriaLabel: "Maailmanlaajuinen markkina- ja verokattavuus",
+    navRelocationAriaLabel: "Muutto- ja relokaatiokeskus",
+    calculatorTabsAriaLabel: "Laskuritilat",
+    footerHomeTitle: "LivWorthy-etusivu",
+    footerCalculatorsTitle: "Napsauta n\xE4hd\xE4ksesi kaikki palkkalaskurit",
+    footerGuidesTitle: "Napsauta n\xE4hd\xE4ksesi kaikki maa- ja kaupunkioppaat",
+    footerMethodologyTitle: "Napsauta n\xE4hd\xE4ksesi laskentamenetelm\xE4t ja standardit",
+    footerCityCalculatorsTitle: "Napsauta avataksesi kaupunkien palkkalaskurit",
+    evidenceDrawerAriaLabel: "Tietojen alkuper\xE4 ja n\xE4ytt\xF6",
+    evidenceDrawerCloseAriaLabel: "Sulje n\xE4ytt\xF6ikkuna",
+    evidenceDrawerCloseBtn: "Sulje n\xE4ytt\xF6ikkuna",
+    evidenceActiveRuleLabel: "Aktiivinen s\xE4\xE4nt\xF6j\xE4rjestelm\xE4:",
+    evidenceSourcesHeading: "Viralliset viitel\xE4hteet",
+    evidenceNoSourcesTitle: "Ei aktiivisia l\xE4hteit\xE4 ladattuna",
+    evidenceNoSourcesDesc: "N\xE4ytt\xF6 muodostuu dynaamisesti laskennan perusteella. Alueille, joilla ei ole omaa sovitinta, ei keksit\xE4 tietoja.",
+    evidenceProvenanceTitle: "LivWorthy-alkuper\xE4takuu",
+    evidenceProvenanceDesc: "Jokainen veroprogressio, perusv\xE4hennys ja viitevuokra on dokumentoitu virallisilla julkaisuilla. Yksik\xE4\xE4n kaava ei perustu teko\xE4lyarvioihin.",
+    evidenceOfficialBulletin: "Virallinen lehti / virallinen julkaisu",
+    evidenceStatutoryDisclaimer: "Kaikki laskelmat suoritetaan deterministisesti vahvistetuilla verotaulukoilla. Ei keinotekoisia arvioita.",
+    viewAnnualAriaLabel: "N\xE4yt\xE4 vuosiarvot",
+    viewMonthlyAriaLabel: "N\xE4yt\xE4 kuukausiarvot",
+    customizationDrawerCloseAriaLabel: "Sulje mukautusikkuna",
+    selectCityAAriaLabel: "Valitse kaupunki A",
+    selectCityBAriaLabel: "Valitse kaupunki B",
+    compareTableAriaLabel: "Kaupunkivertailutaulukko, talous",
+    locationAAriaLabel: "Sijainti A",
+    locationBAriaLabel: "Sijainti B",
+    housingAllowanceAriaLabel: "Asumistuki / muuttokorvaus (vuosittain)",
+    flightsRelocationAriaLabel: "Muuttolennot",
+    hotelRelocationAriaLabel: "Hotellikustannukset siirtym\xE4aikana",
+    depositRelocationAriaLabel: "Vuokratakuu",
+    shippingRelocationAriaLabel: "Kuljetus- ja muuttokustannukset",
+    locationSelectAriaLabel: "Sijainti",
+    selectCityAriaLabel: "Valitse kaupunki",
+    locationJurisdictionAriaLabel: "Sijainti ja veroalue",
+    taxYearSelectAriaLabel: "Verovuosi",
+    filingStatusSelectAriaLabel: "Verotusmuoto / veroluokka",
+    targetLocationAriaLabel: "Kohdesijainti",
+    languageSuggestionAriaLabel: "Kielisuositus",
+    dismissLanguageSuggestionAriaLabel: "Piilota kielisuositus",
+    nycCalculatorAriaLabel: "Interaktiivinen New Yorkin palkkalaskuri",
+    directAnswerAriaLabel: "Suora talousvastaus ja faktayhteenveto",
+    breadcrumbAriaLabel: "Murupolku",
+    navigateHomeTitle: "Takaisin p\xE4\xE4laskuriin",
+    methodologyDialogAriaLabel: "Laskentamenetelm\xE4t",
+    methodologyCloseAriaLabel: "Sulje menetelm\xE4ikkuna",
+    methodologyDetailsAriaLabel: "N\xE4yt\xE4 menetelm\xE4n yksityiskohdat",
+    closeCorrectionDialogAriaLabel: "Sulje ikkuna",
+    correctionDescriptionPlaceholder: "Kuvaile poikkeama, kyseinen veroprosentti tai arvo...",
+    systemDiagnosticsAriaLabel: "J\xE4rjestelm\xE4diagnostiikka",
+    refreshDiagnosticsTitle: "P\xE4ivit\xE4 diagnostiikka",
+    closeDiagnosticsAriaLabel: "Sulje diagnostiikkaikkuna"
   }
 };
 
@@ -15791,6 +16547,7 @@ var DICTIONARIES = {
   ja: jaDictionary,
   it: itDictionary,
   nl: nlDictionary,
+  fi: fiDictionary,
   ko: koDictionary,
   ru: ruDictionary,
   tr: trDictionary,
@@ -15859,7 +16616,8 @@ var TRANSLATIONS = {
   ur: createLegacyBridge(DICTIONARIES.ur),
   zh: createLegacyBridge(DICTIONARIES.zh),
   ja: createLegacyBridge(DICTIONARIES.ja),
-  nl: createLegacyBridge(DICTIONARIES.nl)
+  nl: createLegacyBridge(DICTIONARIES.nl),
+  fi: createLegacyBridge(DICTIONARIES.fi)
 };
 
 // src/lib/seo/multilingual-keywords.ts
@@ -17632,6 +18390,151 @@ var MULTILINGUAL_KEYWORD_DATABASE = [
     "cannibalizationStatus": "clean",
     "lastResearchedDate": "2026-10-07",
     "recommendedAction": "Opisyal na datos sa upa at buwanang gastusin."
+  },
+  {
+    "id": "fi_palkkalaskuri",
+    "locale": "fi",
+    "language": "Finnish",
+    "country": "FI",
+    "market": "FI",
+    "query": "palkkalaskuri",
+    "normalizedIntent": "Bruttopalkasta nettopalkan laskeminen Suomen verotuksella (valtio, kunta, TyEL, ty\xF6tt\xF6myysvakuutus)",
+    "topic": "after-tax",
+    "intentType": "Tax",
+    "funnelStage": "bottom",
+    "searchVolume": null,
+    "keywordDifficulty": null,
+    "cpc": null,
+    "dataProvider": "PENDING_PROVIDER_VERIFICATION",
+    "dataSourceType": "MANUAL_INTENT_MAP",
+    "fetchedAt": null,
+    "device": "all",
+    "confidence": "UNVERIFIED",
+    "isVerified": false,
+    "serpType": "Palkkalaskurit + Verohallinto",
+    "targetUrl": "https://www.livworthy.com/fi/salary-after-tax",
+    "currentRank": null,
+    "targetRank": "Top 3",
+    "contentStatus": "published",
+    "cannibalizationStatus": "clean",
+    "lastResearchedDate": "2026-12-05",
+    "recommendedAction": "Veron 2026 viralliset taulukot ja kunnallisveroprosentit suorana vastauksena."
+  },
+  {
+    "id": "fi_nettopalkka_laskuri",
+    "locale": "fi",
+    "language": "Finnish",
+    "country": "FI",
+    "market": "FI",
+    "query": "nettopalkka laskuri",
+    "normalizedIntent": "Kuukausittaisen nettopalkan laskeminen kotikunnan veroprosentilla",
+    "topic": "after-tax",
+    "intentType": "Tax",
+    "funnelStage": "bottom",
+    "searchVolume": null,
+    "keywordDifficulty": null,
+    "cpc": null,
+    "dataProvider": "PENDING_PROVIDER_VERIFICATION",
+    "dataSourceType": "MANUAL_INTENT_MAP",
+    "fetchedAt": null,
+    "device": "all",
+    "confidence": "UNVERIFIED",
+    "isVerified": false,
+    "serpType": "Palkkalaskurit + Verohallinto",
+    "targetUrl": "https://www.livworthy.com/fi/salary-after-tax",
+    "currentRank": null,
+    "targetRank": "Top 3",
+    "contentStatus": "published",
+    "cannibalizationStatus": "clean",
+    "lastResearchedDate": "2026-12-05",
+    "recommendedAction": "Kotikuntakohtainen kunnallisvero ja ty\xF6tulov\xE4hennys laskurissa."
+  },
+  {
+    "id": "fi_veroprosentti_laskuri",
+    "locale": "fi",
+    "language": "Finnish",
+    "country": "FI",
+    "market": "FI",
+    "query": "veroprosentti laskuri",
+    "normalizedIntent": "Kokonaisveroprosentin ja ennakonpid\xE4tysprosentin arviointi 2026 taulukoilla",
+    "topic": "after-tax",
+    "intentType": "Tax",
+    "funnelStage": "middle",
+    "searchVolume": null,
+    "keywordDifficulty": null,
+    "cpc": null,
+    "dataProvider": "PENDING_PROVIDER_VERIFICATION",
+    "dataSourceType": "MANUAL_INTENT_MAP",
+    "fetchedAt": null,
+    "device": "all",
+    "confidence": "UNVERIFIED",
+    "isVerified": false,
+    "serpType": "Palkkalaskurit + Verohallinto",
+    "targetUrl": "https://www.livworthy.com/fi/salary-after-tax",
+    "currentRank": null,
+    "targetRank": "Top 3",
+    "contentStatus": "published",
+    "cannibalizationStatus": "clean",
+    "lastResearchedDate": "2026-12-05",
+    "recommendedAction": "Efektiivinen veroaste eriteltyin\xE4 valtion, kunnan ja maksujen osuuksiin."
+  },
+  {
+    "id": "fi_paljonko_jaa_kateen_helsinki",
+    "locale": "fi",
+    "language": "Finnish",
+    "country": "FI",
+    "market": "FI",
+    "query": "paljonko j\xE4\xE4 k\xE4teen 4000 palkasta",
+    "normalizedIntent": "Mit\xE4 4 000 euron kuukausipalkasta j\xE4\xE4 k\xE4teen Helsingiss\xE4 verojen ja maksujen j\xE4lkeen",
+    "topic": "after-tax",
+    "intentType": "Informational",
+    "funnelStage": "middle",
+    "searchVolume": null,
+    "keywordDifficulty": null,
+    "cpc": null,
+    "dataProvider": "PENDING_PROVIDER_VERIFICATION",
+    "dataSourceType": "MANUAL_INTENT_MAP",
+    "fetchedAt": null,
+    "device": "all",
+    "confidence": "UNVERIFIED",
+    "isVerified": false,
+    "serpType": "Palkkaoppaat + Verohallinto",
+    "targetUrl": "https://www.livworthy.com/fi/guides/helsinki-48k",
+    "currentRank": null,
+    "targetRank": "Top 3",
+    "contentStatus": "published",
+    "cannibalizationStatus": "clean",
+    "lastResearchedDate": "2026-12-05",
+    "recommendedAction": "Tarkka esimerkkilaskelma: 48 000 \u20AC/v, Helsingin kunnallisvero 5,30 %, netto 3 001,65 \u20AC/kk."
+  },
+  {
+    "id": "fi_elinkustannukset_helsinki",
+    "locale": "fi",
+    "language": "Finnish",
+    "country": "FI",
+    "market": "FI",
+    "query": "elinkustannukset helsinki",
+    "normalizedIntent": "Helsingin vuokrat ja kuukausittaiset elinkustannukset eriteltyin\xE4 Tilastokeskuksen tiedoilla",
+    "topic": "cost-of-living",
+    "intentType": "Informational",
+    "funnelStage": "middle",
+    "searchVolume": null,
+    "keywordDifficulty": null,
+    "cpc": null,
+    "dataProvider": "PENDING_PROVIDER_VERIFICATION",
+    "dataSourceType": "MANUAL_INTENT_MAP",
+    "fetchedAt": null,
+    "device": "all",
+    "confidence": "UNVERIFIED",
+    "isVerified": false,
+    "serpType": "Kaupunkitilastot + Tilastokeskus",
+    "targetUrl": "https://www.livworthy.com/fi/guides/helsinki-48k",
+    "currentRank": null,
+    "targetRank": "Top 3",
+    "contentStatus": "published",
+    "cannibalizationStatus": "clean",
+    "lastResearchedDate": "2026-12-05",
+    "recommendedAction": "Tilastokeskuksen vuokratilasto ja HSL:n kausilippu budjettitaulukossa."
   }
 ];
 
@@ -18972,7 +19875,9 @@ function configureApp() {
         dependentsCount,
         taxYear,
         thirtyPercentRuling,
-        pagas
+        pagas,
+        municipalityId,
+        churchTax
       } = req.body;
       if (typeof grossSalaryMinor !== "number" || !countryId) {
         return res.status(400).json({
@@ -18995,7 +19900,9 @@ function configureApp() {
         dependentsCount: typeof dependentsCount === "number" ? dependentsCount : 0,
         taxYear: parsedTaxYear,
         thirtyPercentRuling: thirtyPercentRuling === true,
-        pagas: pagas === 14 ? 14 : 12
+        pagas: pagas === 14 ? 14 : 12,
+        municipalityId: typeof municipalityId === "string" ? municipalityId : void 0,
+        churchTax: churchTax === true
       };
       const location = {
         countryId: normalizedCountryId,

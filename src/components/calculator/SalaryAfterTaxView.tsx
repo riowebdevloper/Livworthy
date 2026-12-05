@@ -8,6 +8,7 @@ import { CurrencyInput } from '../ui/CurrencyInput';
 import { LATEST_VERIFIED_TAX_YEAR, TAX_YEAR_OPTIONS, isFutureUnverifiedTaxYear } from '../../lib/tax-year-policy';
 import { useI18n } from '../../context/I18nContext';
 import { ShareResultPanel } from './ShareResultPanel';
+import { FI_MUNICIPALITIES } from '../../engines/tax/fi/fi-adapter';
 
 interface SalaryAfterTaxViewProps {
   initialCityId?: string;
@@ -33,6 +34,8 @@ export const SalaryAfterTaxView: React.FC<SalaryAfterTaxViewProps> = ({
   const [filingStatus, setFilingStatus] = useState<FilingStatus>('single');
   const [thirtyPercentRuling, setThirtyPercentRuling] = useState<boolean>(false);
   const [pagas, setPagas] = useState<12 | 14>(12);
+  const [municipalityId, setMunicipalityId] = useState<string>('helsinki');
+  const [churchTax, setChurchTax] = useState<boolean>(false);
   const [taxYear, setTaxYear] = useState<number>(LATEST_VERIFIED_TAX_YEAR);
   const [payFrequency, setPayFrequency] = useState<'annual' | 'monthly' | 'biweekly'>('annual');
   const [taxResult, setTaxResult] = useState<TaxResult | null>(null);
@@ -78,6 +81,8 @@ export const SalaryAfterTaxView: React.FC<SalaryAfterTaxViewProps> = ({
             taxYear,
             thirtyPercentRuling: city.countryId === 'NL' ? thirtyPercentRuling : undefined,
             pagas: city.countryId === 'ES' ? pagas : undefined,
+            municipalityId: city.countryId === 'FI' ? municipalityId : undefined,
+            churchTax: city.countryId === 'FI' ? churchTax : undefined,
           },
           { signal: controller.signal }
         );
@@ -101,7 +106,7 @@ export const SalaryAfterTaxView: React.FC<SalaryAfterTaxViewProps> = ({
       clearTimeout(timer);
       controller.abort();
     };
-  }, [grossSalaryMajor, selectedCityId, filingStatus, taxYear, thirtyPercentRuling, pagas, currency, city, onCalculationResult]);
+  }, [grossSalaryMajor, selectedCityId, filingStatus, taxYear, thirtyPercentRuling, pagas, municipalityId, churchTax, currency, city, onCalculationResult]);
 
   const getFreqAmount = (annualMinor: number) => {
     if (payFrequency === 'monthly') return Math.round(annualMinor / 12);
@@ -260,6 +265,50 @@ export const SalaryAfterTaxView: React.FC<SalaryAfterTaxViewProps> = ({
                 <span className="block text-xs text-[#60706D] mt-0.5">
                   {dict.calculator.thirtyPercentRulingHelp ||
                     'I have a valid 30% ruling decision (beschikking) from the Dutch Belastingdienst'}
+                </span>
+              </span>
+            </label>
+          </div>
+        )}
+
+        {/* Finland municipality + church tax — FI locations only. Finnish
+            municipal tax is set by the home municipality (kunta), and
+            church tax is levied only on members of the national churches. */}
+        {city.countryId === 'FI' && (
+          <div className="mt-6 pt-4 border-t border-[#F7F8F5]">
+            <label
+              htmlFor="fi-municipality-select"
+              className="block text-xs font-semibold text-[#102A2E] uppercase tracking-wider"
+            >
+              {dict.calculator.municipalityLabel || 'Municipality (kunta)'}
+            </label>
+            <select
+              id="fi-municipality-select"
+              value={municipalityId}
+              onChange={(e) => setMunicipalityId(e.target.value)}
+              className="block w-full rounded-lg border border-[#DCE3E0] bg-[#FFFFFF] px-3 py-3 text-base font-bold text-[#102A2E] focus:border-[#167D75] focus:outline-hidden mt-2"
+            >
+              {FI_MUNICIPALITIES.map((m) => (
+                <option key={m.id} value={m.id}>
+                  {m.name} — {(m.municipalRate * 100).toFixed(2)}%
+                </option>
+              ))}
+            </select>
+            <label htmlFor="fi-church-tax-toggle" className="flex items-start space-x-3 cursor-pointer mt-4">
+              <input
+                id="fi-church-tax-toggle"
+                type="checkbox"
+                checked={churchTax}
+                onChange={(e) => setChurchTax(e.target.checked)}
+                className="mt-0.5 h-4 w-4 rounded border-[#DCE3E0] accent-[#167D75]"
+              />
+              <span>
+                <span className="block text-xs font-semibold text-[#102A2E] uppercase tracking-wider">
+                  {dict.calculator.churchTaxLabel || 'Church tax (kirkollisvero)'}
+                </span>
+                <span className="block text-xs text-[#60706D] mt-0.5">
+                  {dict.calculator.churchTaxHelp ||
+                    'I am a member of the Evangelical Lutheran or Orthodox church in Finland (church tax is levied on members only)'}
                 </span>
               </span>
             </label>

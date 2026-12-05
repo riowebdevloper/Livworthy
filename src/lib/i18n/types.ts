@@ -22,7 +22,8 @@ export type Tier1Locale =
   | 'ur'
   | 'zh'
   | 'ja'
-  | 'nl';
+  | 'nl'
+  | 'fi';
 
 export type Tier2Locale =
   | 'it'
@@ -50,7 +51,6 @@ export type Tier3Locale =
   | 'sv'
   | 'no'
   | 'da'
-  | 'fi'
   | 'cs'
   | 'sk'
   | 'ro'
@@ -179,6 +179,10 @@ export interface I18nCalculatorTranslations {
   /** Netherlands-only: opt-in expatregeling (30% ruling) toggle in the salary-after-tax calculator. Optional so non-Tier-1 dictionaries stay valid; defined for all Tier-1 locales. */
   thirtyPercentRulingLabel?: string;
   thirtyPercentRulingHelp?: string;
+  /** Finland-only: home municipality selector and opt-in church tax toggle in the salary-after-tax calculator. Optional so non-Tier-1 dictionaries stay valid; defined for all Tier-1 locales. */
+  municipalityLabel?: string;
+  churchTaxLabel?: string;
+  churchTaxHelp?: string;
   /** Spain-only: 12 vs 14 pagas selector in the salary-after-tax calculator. Optional so non-Tier-1 dictionaries stay valid. */
   pagasLabel?: string;
   pagasHelp?: string;

@@ -17,6 +17,23 @@ export interface TaxProfile {
    */
   thirtyPercentRuling?: boolean;
   /**
+   * Finland only: home municipality for the municipal income tax
+   * (kunnallisvero). Keys match the FI adapter's verified 2026
+   * municipality table (Vero decision VH/6585/00.01.00/2025); the city
+   * selection normally supplies it (Helsinki is the default).
+   */
+  municipalityId?: string;
+  /**
+   * Finland only: opt-in church tax (kirkollisvero). Church tax is levied
+   * only on members of the Evangelical Lutheran or Orthodox church, at the
+   * parish rate of the home municipality (2026 mainland range: 1.00–2.00%
+   * Lutheran, 1.75–2.25% Orthodox). Defaults to the Evangelical Lutheran
+   * parish rate unless `churchAffiliation` says otherwise.
+   */
+  churchTax?: boolean;
+  /** Finland only: which national church's parish rate applies when `churchTax` is on. */
+  churchAffiliation?: 'lutheran' | 'orthodox';
+  /**
    * Spain only: number of salary payments per year (pagas). Spanish
    * employment contracts pay either 12 monthly payments or 14 (12 monthly
    * plus extra payments in June/July and December). The annual tax result

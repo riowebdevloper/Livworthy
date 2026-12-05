@@ -26,10 +26,10 @@ export function runCountryCapabilityConsistencyTests() {
   console.log(`Registered Tax Adapters: ${loadedCount}`);
   console.log(`Tax Calculation Supported Markets: ${supportedTaxCountryIds.join(', ')}`);
 
-  assert(loadedCount === 15, `Exactly 15 executable tax adapters must be registered (got ${loadedCount})`);
+  assert(loadedCount === 16, `Exactly 16 executable tax adapters must be registered (got ${loadedCount})`);
   assert(
-    supportedTaxCountryIds.length === 15,
-    `getSupportedCountryIds() must return exactly 15 countries (got ${supportedTaxCountryIds.length})`
+    supportedTaxCountryIds.length === 16,
+    `getSupportedCountryIds() must return exactly 16 countries (got ${supportedTaxCountryIds.length})`
   );
 
   // 2. CAPABILITY INTEGRITY INVARIANT: No tax calculation support without an executable adapter

@@ -804,12 +804,19 @@ const LOCALE_SEO_METADATA: Record<Tier1Locale, {
     directLead: "Direct Antwoord",
     directPassage: "De echte waarde van een salaris zit in wat er overblijft na belasting en huur. In Amsterdam houdt een alleenstaande van € 75.000 bruto ongeveer € 4.298 netto per maand over — met de 30%-regeling voor expats zelfs € 5.210 — terwijl een tweekamerappartement rond € 1.850 per maand kost.",
   },
+  fi: {
+    title: "Nettopalkkalaskuri ja elinkustannukset maailmanlaajuisesti | LivWorthy",
+    description: "Laske, mikä palkkasi todellinen arvo on 65 kaupungissa ympäri maailmaa verojen, markkinavuokran ja kiinteiden menojen jälkeen — mukana Suomen kunnallisvero kotikunnan mukaan ja valtion tuloveroasteikko.",
+    h1: "Mikä on palkkasi todellinen arvo?",
+    directLead: "Suora vastaus",
+    directPassage: "Palkan todellinen arvo on se, mitä jää jäljelle verojen ja vuokran jälkeen. Helsingissä 48 000 euron vuosipalkasta jää yksin asuvalle käteen noin 3 002 euroa kuukaudessa, kun kaksion vuokra on noin 1 020 euroa kuukaudessa.",
+  },
 };
 
 export function createLocalizedPages(baseUrl: string, homeStructuredData: any): SeoPage[] {
   const pages: SeoPage[] = [];
 
-  const locales: Tier1Locale[] = ['en', 'es', 'fr', 'ar', 'de', 'pt', 'hi', 'ur', 'zh', 'ja', 'nl'];
+  const locales: Tier1Locale[] = ['en', 'es', 'fr', 'ar', 'de', 'pt', 'hi', 'ur', 'zh', 'ja', 'nl', 'fi'];
 
   for (const loc of locales) {
     const t = TRANSLATIONS[loc];

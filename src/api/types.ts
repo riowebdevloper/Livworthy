@@ -46,6 +46,10 @@ export interface CalculateSalaryAfterTaxRequest {
   thirtyPercentRuling?: boolean;
   /** Spain only: number of salary payments per year (12 or 14 pagas). */
   pagas?: 12 | 14;
+  /** Finland only: home municipality for the municipal income tax. */
+  municipalityId?: string;
+  /** Finland only: opt-in church tax (members of the national churches only). */
+  churchTax?: boolean;
 }
 
 export interface CalculateCostOfLivingRequest {
