@@ -5,6 +5,8 @@
  * repetitive generic boilerplate on public city intelligence pages.
  */
 
+import { renderCityAfterTaxHtml } from './city-after-tax';
+
 export interface CityEditorialProfile {
   cityId: string;
   cityName: string;
@@ -445,6 +447,8 @@ export function renderCityEditorialHtml(cityId: string): string {
           ${profile.peerCityComparison}
         </p>
       </section>
+
+      ${renderCityAfterTaxHtml(cityId)}
 
       <!-- Section 9: Data Provenance & Freshness -->
       <section class="p-5 bg-slate-50 border border-slate-200 rounded-xl space-y-2 text-xs">

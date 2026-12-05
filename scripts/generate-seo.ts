@@ -25,6 +25,7 @@ import {
   createEmpiricalReportsPages,
 } from './seo-generators-content';
 import { VERIFIED_CITY_EDITORIAL, renderCityEditorialHtml } from '../src/data/city-editorial';
+import { cityAfterTaxFaqSchema } from '../src/data/city-after-tax';
 import { VERIFIED_COUNTRY_EDITORIAL, renderCountryEditorialHtml } from '../src/data/country-editorial';
 import {
   canBeIndexed,
@@ -996,6 +997,7 @@ export function runSeoGenerator() {
             name: country ? country.name : city.countryId,
           },
         },
+        ...(cityAfterTaxFaqSchema(city.id) ? [cityAfterTaxFaqSchema(city.id)] : []),
       ],
     };
 
