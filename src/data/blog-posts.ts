@@ -125,6 +125,107 @@ export const BLOG_POSTS: BlogPost[] = [
       { label: 'Guide: Living on $100K in New York City', href: '/guides/nyc-100k', kind: 'guide' },
     ],
   },
+  {
+    slug: 'salary-needed-to-live-in-nyc',
+    title: 'How Much Salary Do You Actually Need to Live in New York City?',
+    description:
+      'About $89,300 gross covers a standard single-person life in New York City. Here is the backwards math: the rent, the 29.1% tax stack, and the 40x rule landlords screen you with.',
+    excerpt:
+      'Most people ask what a salary gets them in New York. The better question runs the other way: pick the life first, then find the salary that pays for it. For a standard single-person basket, that salary is about $89,300.',
+    date: '2026-12-06',
+    category: 'Cost of Living',
+    readingMinutes: 6,
+    heroStats: [
+      { label: 'Salary needed (single, NYC)', value: '≈ $89,300 / year', note: 'Gross, to cover the standard basket' },
+      { label: 'Typical 1-bed rent', value: '$2,655 / month', note: 'The biggest line in the basket' },
+      { label: 'Take-home on $100K', value: '$5,907 / month', note: 'After 29.1% total deductions' },
+      { label: 'The 40x rule', value: '$4,200 rent → $168,000', note: 'Gross salary a landlord asks for' },
+    ],
+    sections: [
+      {
+        heading: 'The short answer',
+        paragraphs: [
+          'Okay so, let\'s not bury the answer. To live in New York City on your own — a typical one-bedroom, ordinary everyday spending, nothing extravagant — you need a gross salary of roughly $89,300 a year. That\'s the figure our [Salary Needed calculator](/salary-needed) lands on when you run the question backwards: start from what life in the city costs, then find the salary that covers it.',
+          'Notice what that number is not. It is not the salary that makes New York feel easy, and it is definitely not the salary that makes it feel rich. It is the salary that covers the standard basket — rent, bills, groceries, transport, the basics of a normal month — without the month ending in the red. Everything above it is where breathing room starts, and above that, savings.',
+          'But hold on — where does a number like $89,300 actually come from? It sounds oddly precise for something as messy as living in New York. Fair question. Let\'s build it up the way you\'d build any honest budget: first what goes out, then what has to come in.',
+        ],
+      },
+      {
+        heading: 'Step one: start with the rent',
+        paragraphs: [
+          'Start with the biggest line in the basket, because in New York it isn\'t close. A typical one-bedroom rents for about $2,655 a month — in line with the US Department of Housing and Urban Development\'s [Fair Market Rent figures](https://www.huduser.gov/portal/datasets/fmr.html) for the city, and the rent we use across our New York worked examples.',
+          'To feel what that rent does, hold it against a real paycheck. On a $100,000 salary, take-home pay in NYC is $5,907 a month. The rent alone takes $2,655 of it — about 45%. Before groceries, before transit, before a single dollar of fun, almost half the month\'s money is already spoken for.',
+          'After rent, that leaves about $3,252 of the $5,907 for everything else — food, transport, utilities, your phone, your life. And here is the honest part: in a careful budget, roughly $1,660 of that survives to the end of the month as savings. The rest is simply what living in this city costs, month after month.',
+          'That\'s the shape of the basket the salary has to cover. Our [2026 Salary-to-Rent Index](/reports/salary-to-rent-index) measures this same squeeze across the world\'s major metros, and New York sits near the top of it — which is exactly why the gross salary needed here surprises people.',
+        ],
+      },
+      {
+        heading: 'Step two: push the basket back through the tax stack',
+        paragraphs: [
+          'Here\'s where most salary-needed articles quietly cheat. They take the monthly costs, multiply by twelve, and call the result the salary you need. In New York that shortcut is wrong by tens of thousands of dollars, because rent is paid out of net pay — and net is what survives one of the heaviest deduction stacks in the country.',
+          'On $100,000 in NYC, total deductions come to 29.1% of gross. The stack has four layers: [federal income tax](https://www.irs.gov/filing/federal-income-tax-rates-and-brackets), [New York State tax](https://www.tax.ny.gov/pdf/publications/withholding/nys50_t_nys.pdf), New York City\'s own resident income tax, and [Social Security and Medicare contributions](https://www.ssa.gov/oact/progdata/taxRates.html). Very few American cities add a city tax on top of a state tax. New York does, and it\'s a big reason the same salary feels smaller here than almost anywhere else in the US.',
+          'So the salary-needed question has to run backwards. Fix the basket first — the rent, the everyday costs, a normal month. Then ask what gross salary, after the city takes its roughly three-in-ten cut, actually leaves that basket covered. Run it with the real deduction rules instead of a guessed percentage, and for the standard New York basket the answer lands at approximately $89,300 gross.',
+          'And the $100,000 example shows you where that line sits in real life. At $100K you\'re past it — the basket is covered and about $1,660 a month still reaches savings. That\'s why $100K works in New York without ever feeling generous. We walk that full example line by line in our [guide to living on $100K in NYC](/guides/nyc-100k).',
+        ],
+      },
+      {
+        heading: 'The other gatekeeper: the 40x rule',
+        paragraphs: [
+          'There\'s a second number New York throws at you, and this one doesn\'t come from a calculator. It comes from landlords. Most of them screen tenants with the 40x rule: your gross annual salary must be at least 40 times the monthly rent. It\'s their shortcut for deciding whether you can afford the lease — before you\'ve said a word about your actual budget.',
+          'Run it in both directions and it gets real very quickly:',
+        ],
+        bullets: [
+          'A $4,200-a-month apartment — an ordinary Manhattan rent, not a penthouse — needs a salary of about $168,000 before most landlords will take the application seriously.',
+          'A $100,000 salary, divided by 40, caps you at $2,500 a month in rent.',
+          'And a typical one-bedroom, at about $2,655, sits just above that $2,500 line.',
+        ],
+      },
+      {
+        heading: 'So why do so many $100K earners still feel squeezed?',
+        paragraphs: [
+          'Because the two numbers don\'t quite meet. The salary that covers a normal life — about $89,300 — is lower than the salary that comfortably passes a landlord\'s screen for a typical apartment. That small mismatch explains a lot of classic New York behaviour: the move out to Brooklyn or Queens, the guarantor on the lease, the roommate arrangement that was only supposed to last a year.',
+          'One more thing worth knowing: the 40x rule is calculated on your gross salary, even though the rent itself is paid out of your net. It\'s a screening rule of thumb, not a law and not a budget. Passing it doesn\'t mean the rent is comfortable — it just means the landlord is comfortable.',
+        ],
+      },
+      {
+        heading: 'How to find your own number',
+        paragraphs: [
+          'Your number won\'t be exactly $89,300, because your basket isn\'t the standard one. Maybe you\'ll split a place and cut the rent line down. Maybe you\'re supporting family, or you need a car. The headline matters less than the method, and the method is always the same four steps:',
+        ],
+        bullets: [
+          'Start with the rent you would actually pay — not the rent you wish existed.',
+          'Add your real everyday costs. The basket only works if it\'s honest.',
+          'Gross the total up through the city\'s actual tax stack, never a flat guess.',
+          'Check the result against the 40x rule, because your landlord definitely will.',
+        ],
+      },
+      {
+        heading: 'Run your own basket',
+        paragraphs: [
+          'That is exactly the order the [Salary Needed calculator](/salary-needed) runs in — basket first, salary second. And if you already have an offer in hand, run the same maths forwards with the [Salary After Tax calculator](/salary-after-tax): take the leftover after tax, set it against your basket, and if the leftover comes up short, the offer isn\'t really the offer — whatever the letter says.',
+        ],
+      },
+      {
+        heading: 'Frequently asked questions',
+        paragraphs: [
+          'How much rent can I afford on a $100K salary in NYC? By the landlords\' 40x rule, up to $2,500 a month. The catch is that a typical one-bedroom runs about $2,655 — roughly 45% of the $5,907 monthly take-home — so plenty of $100K earners end up slightly above the rule, or looking outside Manhattan.',
+          'What is the 40x rule in NYC renting? It\'s the screening rule most New York landlords use: your gross annual salary must be at least 40 times the monthly rent. A $4,200 rent therefore needs a salary of about $168,000. It\'s a landlord\'s rule of thumb, not a law — and it\'s calculated on gross pay, even though rent is paid out of net.',
+          'How much can I save a month on $100K in NYC? Around $1,660 a month, once the $5,907 take-home has covered the $2,655 rent and everyday living costs. Rent is the swing factor in the whole budget: every $200 less in rent is roughly $200 more that can be saved.',
+          'Can I live alone on a $100K salary in NYC? Yes. After the $2,655 rent, about $3,252 of the $5,907 take-home remains for everything else. That\'s tight for Manhattan, but genuinely workable across much of Brooklyn and Queens — living alone is doable on $100K; it\'s the savings rate, not survival, that the rent squeezes.',
+        ],
+      },
+    ],
+    callout: {
+      title: 'The one-line version',
+      text: 'Pick the life first, then find the salary. In New York, a standard single-person basket needs about $89,300 gross — and your landlord separately wants 40 times the rent.',
+    },
+    related: [
+      { label: 'Salary Needed Calculator', href: '/salary-needed', kind: 'calculator' },
+      { label: 'Salary After Tax Calculator', href: '/salary-after-tax', kind: 'calculator' },
+      { label: 'Guide: Living on $100K in New York City', href: '/guides/nyc-100k', kind: 'guide' },
+      { label: '2026 Global Salary-to-Rent Ratio Index', href: '/reports/salary-to-rent-index', kind: 'report' },
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
