@@ -254,8 +254,8 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     salaryMajor: 300_000,
     currency: 'SAR',
     headlineSummary: 'With 0% personal income tax, SAR 300,000/year (SAR 25,000/month) is a strong professional salary in Riyadh — and rent takes a far smaller bite than in Dubai.',
-    lifestyleContext: 'Yields the full SAR 25,000/month (SAR 300,000/year) in net take-home pay: the verified ZATCA engine applies 0% income tax and 0% employee payroll deductions. After the GASTAT benchmark basket — 1-bedroom rent (SAR 5,200/mo), utilities, groceries, dining, a car, and everyday spending totalling ~SAR 10,660/month — you retain ~SAR 14,340/month in uncommitted savings.',
-    benchmarkContext: 'Riyadh’s cost-of-living index is 58.4 (NYC = 100), and benchmark rent absorbs just 20.8% of net pay versus 28.8% for the equivalent Dubai flagship package.',
+    lifestyleContext: 'Yields the full SAR 25,000/month (SAR 300,000/year) in net take-home pay: the verified ZATCA engine applies 0% income tax on salaries and 0% employee payroll deductions. After the benchmark basket — 1-bedroom rent (SAR 4,366/mo, Numbeo city-centre average), utilities, groceries, dining, a car, and everyday spending totalling ~SAR 9,826/month — you retain ~SAR 15,174/month in uncommitted savings.',
+    benchmarkContext: 'Riyadh’s cost-of-living index is 58.4 (NYC = 100), and benchmark rent absorbs just 17.5% of net pay versus 28.8% for the equivalent Dubai flagship package.',
   },
 
   // ==========================================

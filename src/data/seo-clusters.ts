@@ -1499,9 +1499,9 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
     seoTitle: 'Dubai vs Riyadh Cost of Living & Salary Comparison | LivWorthy',
     h1: 'Dubai vs Riyadh: Salary and Cost of Living',
     metaDescription:
-      'Compare Dubai and Riyadh on verified 300K packages: both pay 25,000 a month tax-free — but Riyadh’s benchmark rent takes 20.8% of it against Dubai’s 28.8%.',
+      'Compare Dubai and Riyadh on verified 300K packages: both pay 25,000 a month tax-free — but Riyadh’s benchmark rent takes 17.5% of it against Dubai’s 28.8%.',
     directAnswer:
-      `Both cities pay the flagship package in full: a 300,000 salary nets exactly 25,000 a month in Dubai (AED) and in Riyadh (SAR), because the UAE charges 0% personal income tax and Saudi Arabia charges 0% income tax with no employee payroll deductions ([ZATCA basis](source:sa-zatca-tax-2026)). The difference is what the money meets: the benchmark 1-bedroom rent is AED 7,200 in Dubai (28.8% of net) against SAR ${RIYADH_RENT_1BR.toLocaleString('en-US')} in Riyadh (${RIYADH_RENT_SHARE}% of net, [GASTAT benchmark](source:sa-gastat-riyadh-2024)), so after the full living basket Riyadh leaves roughly SAR 14,340 a month against Dubai’s AED 9,200.`,
+      `Both cities pay the flagship package in full: a 300,000 salary nets exactly 25,000 a month in Dubai (AED) and in Riyadh (SAR), because the UAE charges 0% personal income tax and Saudi Arabia charges 0% income tax with no employee payroll deductions ([ZATCA basis](source:sa-zatca-tax-2026)). The difference is what the money meets: the benchmark 1-bedroom rent is AED 7,200 in Dubai (28.8% of net) against SAR ${RIYADH_RENT_1BR.toLocaleString('en-US')} in Riyadh (${RIYADH_RENT_SHARE}% of net, [Numbeo city-centre average](source:sa-numbeo-riyadh-2026)), so after the full living basket Riyadh leaves roughly SAR 15,174 a month against Dubai’s AED 9,200.`,
     sections: [
       {
         id: 'at-a-glance',
@@ -1517,8 +1517,8 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
             ['Net pay per month', 'AED 25,000', 'SAR 25,000'],
             ['Benchmark 1-bedroom rent', 'AED 7,200', `SAR ${RIYADH_RENT_1BR.toLocaleString('en-US')}`],
             ['Rent as a share of net pay', '28.8%', `${RIYADH_RENT_SHARE}%`],
-            ['Full monthly living basket (incl. rent)', 'AED 15,800', 'SAR ~10,660'],
-            ['Left after the full basket', 'AED 9,200 / month', 'SAR ~14,340 / month'],
+            ['Full monthly living basket (incl. rent)', 'AED 15,800', 'SAR ~9,826'],
+            ['Left after the full basket', 'AED 9,200 / month', 'SAR ~15,174 / month'],
           ],
         },
       },
@@ -1534,15 +1534,15 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         id: 'rent-burden',
         h2: 'Rent burden: the whole comparison in one line',
         paragraphs: [
-          `Dubai’s benchmark 1-bedroom (Marina basis, per the flagship guide) is AED 7,200 a month — 28.8% of the flagship net. Riyadh’s GASTAT-benchmarked 1-bedroom is SAR ${RIYADH_RENT_1BR.toLocaleString('en-US')} — ${RIYADH_RENT_SHARE}% of the same-sized net. That eight-point gap is the single largest structural difference between the two packages, and it widens for families: Riyadh’s benchmark 2-bedroom is SAR 7,500, while Dubai family districts price well beyond the flagship areas.`,
-          'The rest of the basket follows the same direction. Riyadh’s full monthly basket — rent, utilities, groceries, dining, a car, and everyday spending — totals roughly SAR 10,660. Dubai’s equivalent basket totals AED 15,800, driven by utilities (air conditioning is not optional), schooling-adjacent costs for families, and a services economy priced for the salaries it serves.',
+          `Dubai’s benchmark 1-bedroom (Marina basis, per the flagship guide) is AED 7,200 a month — 28.8% of the flagship net. Riyadh’s benchmark 1-bedroom (Numbeo city-centre average) is SAR ${RIYADH_RENT_1BR.toLocaleString('en-US')} — ${RIYADH_RENT_SHARE}% of the same-sized net. That eleven-point gap is the single largest structural difference between the two packages, and it widens for families: Riyadh’s benchmark 2-bedroom is SAR 7,500, while Dubai family districts price well beyond the flagship areas.`,
+          'The rest of the basket follows the same direction. Riyadh’s full monthly basket — rent, utilities, groceries, dining, a car, and everyday spending — totals roughly SAR 9,826. Dubai’s equivalent basket totals AED 15,800, driven by utilities (air conditioning is not optional), schooling-adjacent costs for families, and a services economy priced for the salaries it serves.',
         ],
       },
       {
         id: 'what-remains',
         h2: 'What remains at the end of the month',
         paragraphs: [
-          'Dubai leaves AED 9,200 a month — about $2,505 at the peg. Riyadh leaves roughly SAR 14,340 — about $3,824 at the peg. The Riyadh flagship earner therefore banks on the order of $1,300 a month more, roughly $16,000 a year, from a package that looks identical on the offer letter. That is the entire financial case for Riyadh at this tier, and it is a strong one for anyone whose goal is a fixed savings target on a fixed-term contract.',
+          'Dubai leaves AED 9,200 a month — about $2,505 at the peg. Riyadh leaves roughly SAR 15,174 — about $4,046 at the peg. The Riyadh flagship earner therefore banks on the order of $1,500 a month more, roughly $18,500 a year, from a package that looks identical on the offer letter. That is the entire financial case for Riyadh at this tier, and it is a strong one for anyone whose goal is a fixed savings target on a fixed-term contract.',
           'Dubai’s counterweight is not on this page’s table: depth of employers, schools, flights, and an expat social infrastructure built over decades, plus a property market open to foreign buyers in designated areas. The numbers say Riyadh; the lifestyle ledger is where Dubai argues back.',
         ],
       },
@@ -1557,15 +1557,15 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         id: 'methodology',
         h2: 'Methodology and sources',
         paragraphs: [
-          'Both sides use verified flagship figures: Dubai AED 300,000 → AED 25,000 a month at 0% tax with the Marina rent benchmark, from the Dubai flagship guide; Riyadh SAR 300,000 → SAR 25,000 a month at 0% tax and 0% employee deductions under the verified Saudi (ZATCA) engine, with the rent and basket taken from the GASTAT city benchmark. The auto-computed engine panel is not shown for this pair because the comparison engine cannot normalise SAR in its current FX snapshot — this page publishes the verified figures only.',
+          'Both sides use verified flagship figures: Dubai AED 300,000 → AED 25,000 a month at 0% tax with the Marina rent benchmark, from the Dubai flagship guide; Riyadh SAR 300,000 → SAR 25,000 a month at 0% tax and 0% employee deductions under the verified Saudi (ZATCA) engine, with the 1-bedroom rent taken from Numbeo’s Riyadh city-centre average (updated 25 November 2026) and the rest of the basket from the GASTAT city benchmark. The auto-computed engine panel is not shown for this pair because the comparison engine cannot normalise SAR in its current FX snapshot — this page publishes the verified figures only.',
         ],
       },
     ],
     faq: [
-      { question: 'Is Riyadh cheaper than Dubai?', answer: `Yes — on the flagship numbers, substantially. The benchmark 1-bedroom rent is SAR ${RIYADH_RENT_1BR.toLocaleString('en-US')} (${RIYADH_RENT_SHARE}% of net pay) against AED 7,200 in Dubai (28.8%), and the full monthly basket is roughly SAR 10,660 against AED 15,800.` },
+      { question: 'Is Riyadh cheaper than Dubai?', answer: `Yes — on the flagship numbers, substantially. The benchmark 1-bedroom rent is SAR ${RIYADH_RENT_1BR.toLocaleString('en-US')} (${RIYADH_RENT_SHARE}% of net pay) against AED 7,200 in Dubai (28.8%), and the full monthly basket is roughly SAR 9,826 against AED 15,800.` },
       { question: 'Do you pay income tax in Saudi Arabia or Dubai?', answer: 'Neither. Both the UAE and Saudi Arabia charge 0% personal income tax, and for expatriate employees there are no employee payroll deductions in Riyadh either — gross salary equals net salary in both cities.' },
-      { question: 'How much can you save on SAR 300,000 in Riyadh?', answer: 'Roughly SAR 14,340 a month after the full benchmark basket (rent SAR ' + RIYADH_RENT_1BR.toLocaleString('en-US') + ', utilities, groceries, dining, a car and everyday spending of about SAR 10,660 in total) — about $3,824 a month at the riyal’s dollar peg.' },
-      { question: 'Is a Dubai salary of AED 300,000 the same as SAR 300,000 in Riyadh?', answer: 'Almost: both currencies are US-dollar pegged, so AED 25,000 a month is about $6,807 and SAR 25,000 is about $6,667 — within roughly 2%. The real difference is costs, not pay: Riyadh leaves about $1,300 a month more after the full basket.' },
+      { question: 'How much can you save on SAR 300,000 in Riyadh?', answer: 'Roughly SAR 15,174 a month after the full benchmark basket (rent SAR ' + RIYADH_RENT_1BR.toLocaleString('en-US') + ', utilities, groceries, dining, a car and everyday spending of about SAR 9,826 in total) — about $4,046 a month at the riyal’s dollar peg.' },
+      { question: 'Is a Dubai salary of AED 300,000 the same as SAR 300,000 in Riyadh?', answer: 'Almost: both currencies are US-dollar pegged, so AED 25,000 a month is about $6,807 and SAR 25,000 is about $6,667 — within roughly 2%. The real difference is costs, not pay: Riyadh leaves about $1,500 a month more after the full basket.' },
     ],
     relatedLinks: [
       { title: 'Is AED 300K a Good Salary in Dubai?', url: '/guides/dubai-300k', description: 'The full Dubai flagship budget.', category: 'guide' },
@@ -1574,7 +1574,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
       { title: 'Saudi Arabia Country Profile', url: '/countries/sa', description: 'Saudi salary and cost-of-living overview.', category: 'city' },
       { title: 'Global Salary-to-Rent Ratio Index', url: '/reports/salary-to-rent-index', description: 'Rent burden ranked across every flagship city.', category: 'report' },
     ],
-    evidenceSourceIds: ['ae-dsc-col-2024', 'sa-gastat-riyadh-2024', 'sa-zatca-tax-2026'],
+    evidenceSourceIds: ['ae-dsc-col-2024', 'sa-gastat-riyadh-2024', 'sa-numbeo-riyadh-2026', 'sa-zatca-tax-2026'],
     capabilityRequirements: { tax: true, col: true, comparison: true },
     suppressComputedPanel: true,
   },
@@ -1717,9 +1717,9 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
     seoTitle: 'Is SAR 300K a Good Salary in Riyadh in 2026? | LivWorthy',
     h1: 'Is SAR 300K a Good Salary in Riyadh?',
     metaDescription:
-      'See how far SAR 300,000 per year goes in Riyadh after 0% income tax: SAR 25,000/month take-home, benchmark rent of SAR 5,200, a full monthly budget, and realistic savings.',
+      'See how far SAR 300,000 per year goes in Riyadh after 0% income tax: SAR 25,000/month take-home, benchmark rent of SAR 4,366, a full monthly budget, and realistic savings.',
     directAnswer:
-      'Yes, SAR 300,000 per year (SAR 25,000 per month) is a strong professional salary in Riyadh. Saudi Arabia applies [0% personal income tax](source:sa-zatca-tax-2026) to employment income, and expatriate employees have no payroll deductions at all, so your monthly gross of SAR 25,000 is received in full. The number that makes Riyadh special is rent: the [GASTAT-based benchmark](source:sa-gastat-riyadh-2024) for a typical 1-bedroom is SAR 5,200 a month — just 20.8% of net pay, against Dubai\'s 28.8%. On the full benchmark budget below, a single professional keeps roughly SAR 14,340 a month in savings.',
+      'Yes, SAR 300,000 per year (SAR 25,000 per month) is a strong professional salary in Riyadh. Saudi Arabia applies [0% personal income tax](source:sa-zatca-tax-2026) to employment income, and expatriate employees have no payroll deductions at all, so your monthly gross of SAR 25,000 is received in full. The number that makes Riyadh special is rent: a typical 1-bedroom in the city centre averages [SAR 4,366 a month on Numbeo](source:sa-numbeo-riyadh-2026) (updated 25 November 2026; centre listings span roughly SAR 3,000–7,500) — just 17.5% of net pay, against Dubai\'s 28.8%. On the full benchmark budget below, a single professional keeps roughly SAR 15,174 a month in savings.',
     sections: [
       {
         id: 'verdict',
@@ -1733,14 +1733,15 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         h2: 'Tax treatment: what expats actually pay in Saudi Arabia',
         paragraphs: [
           'Saudi Arabia has [no personal income tax on salaries](source:sa-zatca-tax-2026) — not for citizens, not for expatriates, at any income level. No wage withholding, no bracket schedule, no employee tax return. The social insurance system you will hear about, GOSI, is built around Saudi nationals; expatriates sit outside its salary contributions, and the one branch that touches foreign workers (occupational hazards) is employer-paid, never deducted from your pay.',
-          'So what do expats actually pay? At the point of purchase, not on the payslip: consumption carries VAT, and imported goods carry customs costs inside their shelf price. Your salary is untaxed; your spending is where the state takes its share.',
+          'One boundary matters: the 0% rate is a salary rule, not a blanket exemption. If you freelance or run a business on the side, profits earned by non-Saudis from freelance or business activity are taxed at 20% — the zero-tax headline covers employment income only.',
+          'So what do expats actually pay? At the point of purchase, not on the payslip: consumption carries 15% VAT, and imported goods carry customs costs inside their shelf price. Your salary is untaxed; your spending is where the state takes its share.',
         ],
       },
       {
         id: 'housing-rent',
         h2: 'Housing and rent on SAR 25,000 per month',
         paragraphs: [
-          'Rent is where Riyadh quietly beats every other Gulf flagship. The [GASTAT-based city benchmark](source:sa-gastat-riyadh-2024) prices a typical studio at SAR 3,500 a month, a 1-bedroom at SAR 5,200, a 2-bedroom at SAR 7,500, and a 3-bedroom at SAR 11,500, with tenancies registered on the national Ejar platform. Expat compounds price above that benchmark; standard apartments in northern districts like Al Malqa and Hittin track it closely. Riyadh\'s rent burden is ranked worldwide in the [Salary-to-Rent Index](/reports/salary-to-rent-index).',
+          'Rent is where Riyadh quietly beats every other Gulf flagship. The [GASTAT-based city benchmark](source:sa-gastat-riyadh-2024) prices a typical studio at SAR 3,500 a month, a 2-bedroom at SAR 7,500, and a 3-bedroom at SAR 11,500. For the 1-bedroom this guide headlines, [Numbeo\'s Riyadh city-centre average](source:sa-numbeo-riyadh-2026) — updated 25 November 2026 — is the more current read: SAR 4,366 a month, with centre listings spanning roughly SAR 3,000 to SAR 7,500. Tenancies are registered on the national Ejar platform. Expat compounds price above that benchmark; standard apartments in northern districts like Al Malqa and Hittin track it closely. Budgeting is unusually predictable, too: a five-year freeze on Riyadh residential rents took effect in September 2025, capping rents through 2030. Riyadh\'s rent burden is ranked worldwide in the [Salary-to-Rent Index](/reports/salary-to-rent-index).',
         ],
       },
       {
@@ -1750,7 +1751,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
           headers: ['Budget Item', 'Monthly Cost (SAR)', '% of Net Salary'],
           rows: [
             ['Net Take-Home Pay (0% Tax)', '25,000 SAR', '100.0%'],
-            ['Rent (Typical 1-Bedroom)', '5,200 SAR', '20.8%'],
+            ['Rent (Typical 1-Bedroom)', '4,366 SAR', '17.5%'],
             ['Utilities', '550 SAR', '2.2%'],
             ['Internet & Mobile', '460 SAR', '1.8%'],
             ['Groceries & Supermarket Provisions', '1,100 SAR', '4.4%'],
@@ -1758,7 +1759,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
             ['Car (Fuel, Insurance & Upkeep)', '1,500 SAR', '6.0%'],
             ['Healthcare & Personal', '150 SAR', '0.6%'],
             ['Lifestyle & Everyday Spending', '850 SAR', '3.4%'],
-            ['Monthly Discretionary Savings', '14,340 SAR', '57.4%'],
+            ['Monthly Discretionary Savings', '15,174 SAR', '60.7%'],
           ],
         },
       },
@@ -1766,7 +1767,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         id: 'transport',
         h2: 'Transport: car city, with a metro alternative',
         paragraphs: [
-          'Riyadh was built around the car, and the benchmark budgets SAR 1,500 a month per vehicle for fuel, insurance, and upkeep. The newer option is the Riyadh Metro: the benchmark public-transport figure is just SAR 150 a month. Skip the car and the same budget saves SAR 15,690 a month instead of SAR 14,340.',
+          'Riyadh was built around the car, and the benchmark budgets SAR 1,500 a month per vehicle for fuel, insurance, and upkeep. The newer option is the Riyadh Metro: the benchmark public-transport figure is just SAR 150 a month. Skip the car and the same budget saves SAR 16,524 a month instead of SAR 15,174.',
         ],
       },
       {
@@ -1780,36 +1781,36 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         id: 'savings-potential',
         h2: 'Savings potential on SAR 300K',
         paragraphs: [
-          'Saving SAR 14,340 a month is SAR 172,080 a year — over 57% of everything you earn, kept. Go car-free on the metro and it rises to about SAR 188,280 a year. Zero withholding plus a 20.8% rent burden is the entire story, and it compounds fast on a two-to-four-year posting.',
+          'Saving SAR 15,174 a month is SAR 182,088 a year — over 60% of everything you earn, kept. Go car-free on the metro and it rises to about SAR 198,288 a year. Zero withholding plus a 17.5% rent burden is the entire story, and it compounds fast on a two-to-four-year posting.',
         ],
       },
       {
         id: 'comparisons',
         h2: 'Riyadh SAR 300K vs Dubai AED 300K',
         paragraphs: [
-          'The two Gulf flagships start from the same headline: [300K in Dubai](/guides/dubai-300k) also pays 25,000 a month with 0% tax, and both currencies are pegged to the US dollar, so the comparison is unusually clean. A Marina 1-bedroom in Dubai runs AED 7,200 — 28.8% of net — and the full Dubai budget saves AED 9,200 a month. In Riyadh the 1-bedroom is SAR 5,200 (20.8%) and the budget saves SAR 14,340. Dubai sells lifestyle; Riyadh sells savings rate.',
+          'The two Gulf flagships start from the same headline: [300K in Dubai](/guides/dubai-300k) also pays 25,000 a month with 0% tax, and both currencies are pegged to the US dollar, so the comparison is unusually clean. A Marina 1-bedroom in Dubai runs AED 7,200 — 28.8% of net — and the full Dubai budget saves AED 9,200 a month. In Riyadh the 1-bedroom is SAR 4,366 (17.5%) and the budget saves SAR 15,174. Dubai sells lifestyle; Riyadh sells savings rate.',
         ],
       },
       {
         id: 'methodology',
         h2: 'Methodology and sources',
         paragraphs: [
-          'Take-home pay is produced by LivWorthy\'s verified Saudi statutory engine (rule version SA-ZATCA-2026.1), applying the [0% employment-income tax treatment](source:sa-zatca-tax-2026) confirmed by the Zakat, Tax and Customs Authority. Living costs come from the [GASTAT Riyadh benchmark basket](source:sa-gastat-riyadh-2024) for a single adult at a moderate standard.',
+          'Take-home pay is produced by LivWorthy\'s verified Saudi statutory engine (rule version SA-ZATCA-2026.1), applying the [0% employment-income tax treatment](source:sa-zatca-tax-2026) confirmed by the Zakat, Tax and Customs Authority. Living costs come from the [GASTAT Riyadh benchmark basket](source:sa-gastat-riyadh-2024) for a single adult at a moderate standard, with the headline 1-bedroom rent set to [Numbeo\'s Riyadh city-centre average](source:sa-numbeo-riyadh-2026) (SAR 4,366, updated 25 November 2026).',
         ],
       },
     ],
     faq: [
       { question: 'What is the monthly take-home on SAR 300,000 in Riyadh?', answer: 'Exactly SAR 25,000 per month. With 0% personal income tax and no expatriate payroll deductions, gross pay equals net pay at every salary level.' },
       { question: 'Do expats pay income tax in Saudi Arabia?', answer: 'No. Employment income is untaxed for resident and foreign employees alike under the Income Tax Law administered by ZATCA. Expats are also outside GOSI salary contributions, which apply to Saudi nationals.' },
-      { question: 'How much is rent for a 1-bedroom apartment in Riyadh?', answer: 'The GASTAT-based benchmark is SAR 5,200 per month (studios around SAR 3,500, 2-bedrooms around SAR 7,500). Expat compounds price above the open-market benchmark.' },
+      { question: 'How much is rent for a 1-bedroom apartment in Riyadh?', answer: 'The headline benchmark is SAR 4,366 per month — Numbeo\'s city-centre average, updated 25 November 2026, with centre listings spanning roughly SAR 3,000–7,500 (the GASTAT-based basket puts studios around SAR 3,500 and 2-bedrooms around SAR 7,500). Expat compounds price above the open-market benchmark.' },
       { question: 'Can a family live comfortably on SAR 25,000 per month in Riyadh?', answer: 'Yes, with the usual Gulf caveat about schooling. A benchmark 2-bedroom costs SAR 7,500 and the basket budgets SAR 2,500 per child per month for childcare; school fees are the swing item, so a schooling allowance matters.' },
-      { question: 'How much can you save on SAR 300K in Riyadh?', answer: 'About SAR 14,340 per month on the full benchmark budget (SAR 172,080 per year) — roughly SAR 15,690 per month if you live car-free near the metro.' },
+      { question: 'How much can you save on SAR 300K in Riyadh?', answer: 'About SAR 15,174 per month on the full benchmark budget (SAR 182,088 per year) — roughly SAR 16,524 per month if you live car-free near the metro.' },
     ],
     relatedLinks: [
       { title: 'Saudi Arabia Salary After Tax Calculator', url: '/salary-after-tax', description: 'Run any Saudi package through the verified engine.', category: 'tool' },
       { title: 'Riyadh City Intelligence', url: '/cities/riyadh', description: 'Riyadh living costs and rent benchmarks.', category: 'guide' },
       { title: 'Is 300K AED a Good Salary in Dubai?', url: '/guides/dubai-300k', description: 'The Dubai flagship benchmark.', category: 'guide' },
-      { title: 'Global Salary-to-Rent Index', url: '/reports/salary-to-rent-index', description: 'How Riyadh\'s 20.8% rent burden ranks.', category: 'report' },
+      { title: 'Global Salary-to-Rent Index', url: '/reports/salary-to-rent-index', description: 'How Riyadh\'s 17.5% rent burden ranks.', category: 'report' },
       { title: 'Saudi Arabia Country Profile', url: '/countries/sa', description: 'Tax and living intelligence for Saudi Arabia.', category: 'guide' },
     ],
     capabilityRequirements: { tax: true, col: true },

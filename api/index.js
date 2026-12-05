@@ -2188,6 +2188,20 @@ var EVIDENCE_SOURCES = {
     verifiedBy: "Senior Living Cost Analyst",
     notes: "Riyadh rental index (Ejar platform integration), utility benchmarks, and cost of living basket."
   },
+  "sa-numbeo-riyadh-2026": {
+    id: "sa-numbeo-riyadh-2026",
+    organization: "Numbeo",
+    sourceType: "Modeled Planning Benchmark",
+    canonicalReference: "Numbeo Cost of Living in Riyadh (page updated 25 November 2026)",
+    url: "https://www.numbeo.com/cost-of-living/in/Riyadh",
+    jurisdiction: "Riyadh, Saudi Arabia",
+    reliabilityTier: "Tier 2",
+    retrievedAt: "2026-12-05",
+    effectiveDate: "2026-11-25",
+    verifiedAt: "2026-12-05",
+    verifiedBy: "Senior Living Cost Analyst",
+    notes: "1-bedroom apartment in Riyadh city centre averages SAR 4,365.56/month (contributor range SAR 3,000\u20137,500). Adopted as the headline Riyadh 1-bedroom rent (rounded SAR 4,366) after independent verification on 5 Dec 2026 (cross-checked against Expatica centre SAR 4,130 and the Calcnomy 1-bed range SAR 2,500\u20134,800) showed the GASTAT-based SAR 5,200 figure sits ~19% above the centre average. The rest of the Riyadh basket remains GASTAT-based (sa-gastat-riyadh-2024)."
+  },
   "sa-gastat-jeddah-2024": {
     id: "sa-gastat-jeddah-2024",
     organization: "General Authority for Statistics (GASTAT)",
@@ -8694,7 +8708,10 @@ var CITY_COL_BENCHMARKS = {
   // --- SAUDI ARABIA ---
   riyadh: {
     currency: "SAR",
-    rentBase: { studio: 3500, "1-bedroom": 5200, "2-bedroom": 7500, "3-bedroom": 11500 },
+    // 1-bedroom rent corrected 5,200 → 4,366 on 5 Dec 2026: independent verification
+    // showed SAR 5,200 is ~19% above Numbeo's Riyadh centre average (SAR 4,365.56,
+    // range 3,000–7,500, updated 25 Nov 2026). All other lines stay GASTAT-based.
+    rentBase: { studio: 3500, "1-bedroom": 4366, "2-bedroom": 7500, "3-bedroom": 11500 },
     groceriesPerAdult: 1100,
     groceriesPerChild: 700,
     diningPerAdult: 850,
@@ -8710,7 +8727,17 @@ var CITY_COL_BENCHMARKS = {
     lifestyleBasePerAdult: { essential: 350, moderate: 850, comfortable: 1800 },
     childcarePerChild: 2500,
     sourceDate: "2024-12",
-    evidenceSourceId: "sa-gastat-riyadh-2024"
+    evidenceSourceId: "sa-gastat-riyadh-2024",
+    metadata: {
+      housing: {
+        statisticType: "benchmark",
+        sourceId: "sa-numbeo-riyadh-2026",
+        observationPeriod: "2026-11",
+        lastVerifiedDate: "2026-12-05",
+        methodologyNote: "Headline 1-bedroom rent is Numbeo\u2019s Riyadh city-centre average: SAR 4,365.56/month (rounded SAR 4,366), page updated 25 November 2026, contributor range SAR 3,000\u20137,500. All other Riyadh basket lines remain on the GASTAT benchmark (sa-gastat-riyadh-2024).",
+        unit: "SAR/month"
+      }
+    }
   },
   jeddah: {
     currency: "SAR",

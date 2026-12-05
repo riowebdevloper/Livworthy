@@ -367,7 +367,7 @@ export const VERIFIED_CITY_EDITORIAL: Record<string, CityEditorialProfile> = {
     transportAndMobility:
       'Abu Dhabi is a driving city. The benchmark budgets AED 1,700 a month per car (fuel is inexpensive, but insurance, financing, and the Darb toll system add up), or AED 500 for a rideshare-based month and AED 250 for public transport. Corniche cycling paths and the city’s bus network work for short hops, but most professionals budget for a car from day one.',
     peerCityComparison:
-      'Against Dubai, Abu Dhabi is the quieter, cheaper sibling: the benchmark 1-bedroom here is AED 5,500 against AED 6,800 in Dubai—about 19% less rent for the same 0% tax treatment and the same dirham. Against Riyadh, the comparison flips: Riyadh’s benchmark 1-bedroom (SAR 5,200) undercuts Abu Dhabi on rent, but Abu Dhabi counters with the UAE’s deeper international schooling, healthcare, and flight network.',
+      'Against Dubai, Abu Dhabi is the quieter, cheaper sibling: the benchmark 1-bedroom here is AED 5,500 against AED 6,800 in Dubai—about 19% less rent for the same 0% tax treatment and the same dirham. Against Riyadh, the comparison flips: Riyadh’s benchmark 1-bedroom (SAR 4,366) undercuts Abu Dhabi on rent, but Abu Dhabi counters with the UAE’s deeper international schooling, healthcare, and flight network.',
     dataProvenance: 'OBSERVED',
     primarySources: [
       { name: 'Statistics Centre Abu Dhabi (SCAD)', url: 'https://www.scad.gov.ae/' },

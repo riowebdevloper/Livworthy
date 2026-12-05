@@ -817,7 +817,10 @@ export const CITY_COL_BENCHMARKS: Record<string, CityColBenchmark> = {
   // --- SAUDI ARABIA ---
   riyadh: {
     currency: 'SAR',
-    rentBase: { studio: 3500, '1-bedroom': 5200, '2-bedroom': 7500, '3-bedroom': 11500 },
+    // 1-bedroom rent corrected 5,200 → 4,366 on 5 Dec 2026: independent verification
+    // showed SAR 5,200 is ~19% above Numbeo's Riyadh centre average (SAR 4,365.56,
+    // range 3,000–7,500, updated 25 Nov 2026). All other lines stay GASTAT-based.
+    rentBase: { studio: 3500, '1-bedroom': 4366, '2-bedroom': 7500, '3-bedroom': 11500 },
     groceriesPerAdult: 1100,
     groceriesPerChild: 700,
     diningPerAdult: 850,
@@ -834,6 +837,17 @@ export const CITY_COL_BENCHMARKS: Record<string, CityColBenchmark> = {
     childcarePerChild: 2500,
     sourceDate: '2024-12',
     evidenceSourceId: 'sa-gastat-riyadh-2024',
+    metadata: {
+      housing: {
+        statisticType: 'benchmark',
+        sourceId: 'sa-numbeo-riyadh-2026',
+        observationPeriod: '2026-11',
+        lastVerifiedDate: '2026-12-05',
+        methodologyNote:
+          'Headline 1-bedroom rent is Numbeo’s Riyadh city-centre average: SAR 4,365.56/month (rounded SAR 4,366), page updated 25 November 2026, contributor range SAR 3,000–7,500. All other Riyadh basket lines remain on the GASTAT benchmark (sa-gastat-riyadh-2024).',
+        unit: 'SAR/month',
+      },
+    },
   },
   jeddah: {
     currency: 'SAR',
