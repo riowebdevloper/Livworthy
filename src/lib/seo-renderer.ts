@@ -720,7 +720,7 @@ export class SeoPageRenderer {
           </div>
         </section>
       `;
-    } else if (page.pageType === 'comparison' && page.cityAId && page.cityBId) {
+    } else if (page.pageType === 'comparison' && page.cityAId && page.cityBId && !page.suppressComputedPanel) {
       const computed = SeoEngineAdapter.computeComparison(page.slug, page.cityAId, page.cityBId);
       for (const id of computed.evidenceSourceIds) {
         if (!evidenceSourceIds.includes(id)) evidenceSourceIds.push(id);
@@ -812,13 +812,13 @@ export class SeoPageRenderer {
                 const city = CITIES[page.cityId];
                 const cityName = city?.name || page.cityId;
                 const countryCode = (city?.countryId || 'US').toUpperCase();
-                const salaryTaxUrl = page.cityId === 'nyc' ? '/salary-after-tax/new-york' : `/salary-after-tax?city=${encodeURIComponent(page.cityId)}`;
+                const salaryTaxUrl = `/salary-after-tax?city=${encodeURIComponent(page.cityId)}`;
                 const compareUrl =
                   page.cityId === 'nyc'
                     ? '/compare/new-york-vs-london'
                     : `/compare?city=${encodeURIComponent(page.cityId)}`;
-                const salaryNeededUrl = page.cityId === 'nyc' ? '/salary-needed/new-york' : `/salary-needed?city=${encodeURIComponent(page.cityId)}`;
-                const costOfLivingUrl = page.cityId === 'nyc' ? '/cost-of-living/new-york' : `/cost-of-living?city=${encodeURIComponent(page.cityId)}`;
+                const salaryNeededUrl = `/salary-needed?city=${encodeURIComponent(page.cityId)}`;
+                const costOfLivingUrl = `/cost-of-living?city=${encodeURIComponent(page.cityId)}`;
 
                 const taxDeductionsDesc =
                   page.cityId === 'zurich' || countryCode === 'CH'

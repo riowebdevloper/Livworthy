@@ -105,7 +105,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
     ],
     relatedLinks: [
       { title: 'Is 300K AED a Good Salary in Dubai?', url: '/guides/dubai-300k', description: 'Financial analysis of 300K AED compensation.' },
-      { title: 'Dubai Salary After Tax Calculator', url: '/salary-after-tax/dubai', description: 'Interactive UAE cash flow calculator.' },
+      { title: 'Dubai Salary After Tax Calculator', url: '/salary-after-tax?city=dubai', description: 'Interactive UAE cash flow calculator.' },
       { title: 'NYC vs Dubai Comparison Guide', url: '/compare/new-york-vs-dubai', description: 'Tax and purchasing power comparison.' },
     ],
     capabilityRequirements: { tax: true, col: true },
@@ -215,7 +215,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
     ],
     relatedLinks: [
       { title: 'Is 300K AED a Good Salary in Dubai?', url: '/guides/dubai-300k', description: 'Compare Abu Dhabi with Dubai compensation.' },
-      { title: 'Dubai Salary After Tax Calculator', url: '/salary-after-tax/dubai', description: 'Interactive UAE cash flow tool.' },
+      { title: 'Dubai Salary After Tax Calculator', url: '/salary-after-tax?city=dubai', description: 'Interactive UAE cash flow tool.' },
       { title: 'UAE Country Guide', url: '/countries/ae', description: 'Statutory tax and cost overview of the UAE.' },
     ],
     capabilityRequirements: { tax: true, col: true },

@@ -376,6 +376,180 @@ export const VERIFIED_CITY_EDITORIAL: Record<string, CityEditorialProfile> = {
     ],
     lastUpdated: 'December 2026',
   },
+  vancouver: {
+    cityId: 'vancouver',
+    cityName: 'Vancouver',
+    countryName: 'Canada',
+    currency: 'CAD',
+    typicalSalaryContext:
+      'Vancouver’s full-time median income sits around CA$61,000, and the shape of the local economy explains why the spread around it is wide: film and TV production, a large tech cluster anchored by US satellite offices, port and logistics work, and public-sector health and education. Entry-level professional roles commonly land between CA$55,000 and CA$75,000, while senior software, engineering, and specialist healthcare roles run CA$110,000 to CA$160,000. A CA$100,000 salary — the worked example on this page — puts a single earner comfortably above the local median, though Vancouver’s housing market absorbs that advantage faster than in any other Canadian city.',
+    takeHomePayAnalysis:
+      'A CA$100,000 salary in Vancouver nets CA$73,782 a year — CA$6,149 a month — after federal income tax, British Columbia income tax, CPP contributions, and EI premiums: a combined effective deduction of 26.2%. The mechanics match the rest of Canada, but the provincial layer differs from Ontario’s: BC’s first bracket is among the lowest in the country, while its upper brackets climb higher, so the same CA$100,000 keeps slightly less in Vancouver (CA$6,149/month) than the verified Toronto figure (CA$6,184/month). CPP and EI are capped, so past roughly CA$70,000 each additional dollar is taxed as income only.',
+    housingMarketContext:
+      'Housing is Vancouver’s defining cost. The benchmark 1-bedroom rent is CA$2,600 a month, with 2-bedrooms at CA$3,450 — purpose-built rentals and condo landlords set the market, and vacancy rates are chronically low. At the CA$100,000 flagship salary, that 1-bedroom benchmark absorbs 42% of net pay (CA$2,600 of CA$6,149), well above the 30% affordability rule of thumb. Kitsilano, Mount Pleasant, and the West End command premiums; Burnaby, New Westminster, and Richmond trade a SkyTrain ride for several hundred dollars a month of relief.',
+    everydayLivingCosts:
+      'The non-housing benchmark basket for a single adult runs about CA$1,405 a month at a moderate lifestyle: groceries CA$430, dining CA$250, utilities CA$160, internet CA$80, and mobile CA$65, before transport and discretionary spending. British Columbia no longer charges MSP premiums, and the benchmark healthcare allowance is a modest CA$40 a month for dental and prescriptions not covered by employer plans. Utility bills are comparatively gentle by Canadian standards — hydroelectric power keeps electricity cheap, and winters are mild — but grocery and restaurant prices carry a clear west-coast premium over the national average.',
+    taxConsiderations:
+      'Three quirks matter in BC. First, the province’s bottom income-tax rate (5.06% on the first bracket) is the lowest in Canada, which flatters starter salaries; its top rate of 20.5% is among the highest, which matters at executive pay. Second, RRSP contributions are the main lever most employees have: contributing reduces taxable income at your marginal rate, and the CA$100,000 example on this page assumes none were made. Third, BC layers a 5% GST and 7% PST on spending rather than a harmonized tax, so the consumption-tax bite shows up in prices, not on the payslip.',
+    singleVsFamilyContext:
+      'A single professional on CA$100,000 keeps roughly CA$2,140 a month after the full benchmark basket — real savings capacity. For a family, the arithmetic tightens quickly: a 2-bedroom at CA$3,450 plus benchmark childcare of CA$1,350 per child means a second income is close to mandatory in the city proper, and many families trade into Burnaby, Surrey, or Coquitlam for space. Dual professional incomes around CA$180,000 combined restore a comfortable surplus even with one child in care.',
+    transportAndMobility:
+      'TransLink’s network — SkyTrain, SeaBus, and buses — covers the metro well, and the benchmark transit allowance is CA$140 a month per adult. Cycling infrastructure is genuinely good by North American standards. A car, benchmarked at CA$610 a month all-in, is optional for city-proper living but near-essential in the outer suburbs; insurance through ICBC is a notable fixed cost either way. Many Vancouver professionals run a car-free household and put the difference straight into savings.',
+    peerCityComparison:
+      'Against Toronto, Vancouver is a story of near-identical taxes and worse rent: the same CA$100,000 keeps CA$6,149 a month here versus CA$6,184 in Toronto, but the benchmark 1-bedroom costs CA$2,600 versus CA$2,450, so Toronto edges the monthly surplus. Against US peers, Vancouver salaries in tech often look low in nominal terms next to Seattle — but the comparison only becomes honest after tax, rent, and healthcare are all counted, which is what the comparison tools on this site are for.',
+    dataProvenance: 'DERIVED',
+    primarySources: [
+      { name: 'Statistics Canada (Labour Force Survey)', url: 'https://www.statcan.gc.ca/' },
+      { name: 'Canada Revenue Agency (CRA Payroll Schedules)', url: 'https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll.html' },
+      { name: 'Canada Mortgage and Housing Corporation (CMHC)', url: 'https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/market-reports/rental-market-reports-major-centres' },
+    ],
+    lastUpdated: 'December 2026',
+  },
+  melbourne: {
+    cityId: 'melbourne',
+    cityName: 'Melbourne',
+    countryName: 'Australia',
+    currency: 'AUD',
+    typicalSalaryContext:
+      'A$100,000 — the worked example on this page — exceeds the Victorian full-time median wage by more than a quarter. Melbourne’s economy runs on health, education, professional services, and a large public sector, with finance and tech layered on top: mid-career professional salaries cluster between A$90,000 and A$130,000, while entry-level roles start nearer A$60,000 to A$75,000. The city’s long-standing pitch against Sydney is that professional pay is only slightly lower while housing costs meaningfully less — the numbers below are where that claim gets tested.',
+    takeHomePayAnalysis:
+      'An A$100,000 salary in Melbourne nets A$77,212 a year — A$6,434 a month. Australia taxes income federally only, so the whole calculation is one progressive scale (A$20,788 of income tax at this salary) plus the 2% Medicare levy (A$2,000): an effective deduction of 22.8%. Victoria adds no state income tax. Separately, your employer pays 12% superannuation (A$12,000 a year) on top of an A$100,000 salary into your super fund when the offer is quoted “plus super” — it is retirement saving you own, but it never appears in your bank account, and it is excluded from the take-home figures here.',
+    housingMarketContext:
+      'The benchmark 1-bedroom rent is A$2,150 a month, with 2-bedrooms at A$2,850. At the A$100,000 flagship salary, that 1-bedroom absorbs about 33% of net pay — close to the 30% comfort line, and dramatically kinder than Sydney’s benchmark A$2,950. Inner suburbs (Fitzroy, Carlton, South Yarra) price well above the benchmark; the middle ring along tram and train lines is where the benchmark is realistic. Melbourne’s rental market is also more house-heavy than Sydney’s, so sharers and couples often rent whole houses for apartment money further out.',
+    everydayLivingCosts:
+      'The single-adult non-housing basket runs about A$1,395 a month at a moderate lifestyle: groceries A$390, dining A$240, utilities A$200, internet A$75, and mobile A$50, before transport and discretionary spending. The benchmark healthcare allowance is A$50 a month — Medicare covers the public system, and the amount reflects gap fees and extras for those without private cover. Melbourne winters are cold enough that heating is a real line item, and utility bills are the basket component most likely to surprise newcomers arriving from warmer capitals.',
+    taxConsiderations:
+      'Three Australian specifics matter. First, the Medicare levy (2%) is separate from income tax and funds the public health system; high earners without private hospital cover pay an additional surcharge. Second, HELP/HECS student debts are repaid through the tax system at rates that rise with income — the figures here assume no HELP debt, and a graduate with one keeps noticeably less. Third, superannuation is taxed inside the fund at concessional rates, which is why “package” offers that fold super into the headline number are not comparable with “plus super” offers until you separate the two.',
+    singleVsFamilyContext:
+      'A single earner on A$100,000 keeps roughly A$2,890 a month after the full benchmark basket — among the strongest surplus positions of any city on this site at a comparable salary. Families face benchmark childcare of A$1,550 per child per month before the Child Care Subsidy, which rebates a substantial share for most working families, and a 2-bedroom benchmark of A$2,850. Two professional incomes make Melbourne genuinely comfortable; a single income with two children in care is tight but workable in the middle ring.',
+    transportAndMobility:
+      'Melbourne’s tram network is the largest in the world and the benchmark transit allowance is A$160 a month per adult (a full-fare myki pass). The city is flat and increasingly bike-friendly in the inner north. A car is benchmarked at A$540 a month all-in and is optional inside the tram belt, but families in the outer suburbs generally run one. Commute times, not transport prices, are the real cost variable: cross-city drives from the growth suburbs routinely exceed an hour.',
+    peerCityComparison:
+      'Against Sydney, Melbourne is the value play: federal tax is identical, so the entire difference is housing and lifestyle costs. Sydney’s verified flagship (A$120,000 keeping A$7,590 a month against A$2,950 rent) leaves about A$2,540 of surplus after its full basket; Melbourne at A$100,000 already leaves roughly A$2,890, and at A$120,000 the same tax scale would leave more still. Against London or Toronto the comparison turns on currency and public services, but on pure rent-to-net arithmetic Melbourne is one of the strongest big-city offers in the English-speaking world.',
+    dataProvenance: 'DERIVED',
+    primarySources: [
+      { name: 'Australian Bureau of Statistics (ABS)', url: 'https://www.abs.gov.au/statistics/labour/earnings-and-working-conditions' },
+      { name: 'Australian Taxation Office (ATO Individual Schedules)', url: 'https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents' },
+      { name: 'ABS Consumer Price Index (Melbourne)', url: 'https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia' },
+    ],
+    lastUpdated: 'December 2026',
+  },
+  paris: {
+    cityId: 'paris',
+    cityName: 'Paris',
+    countryName: 'France',
+    currency: 'EUR',
+    typicalSalaryContext:
+      'A €65,000 gross salary — the worked example on this page — places an individual well within the top 15% of earners in France, against a national median net wage of roughly €2,200 a month. Paris concentrates the country’s headquarters, finance, luxury, and tech employment, so professional salaries run well above the national picture: experienced cadres in Paris commonly earn €55,000 to €85,000, while early-career roles start nearer €35,000 to €45,000. Judging a Paris offer by French national averages misleads in both directions — the salary is high for France, and so is the rent it has to cover.',
+    takeHomePayAnalysis:
+      'A €65,000 salary in Paris nets €44,029 a year — €3,669 a month. France deducts in two stages: employee social contributions (cotisations salariales) remove roughly a quarter of the gross, and income tax is then withheld at source (prélèvement à la source) under the quotient familial, where a single filer counts as one part. The combined effective deduction at this salary is 32.3%. What the payslip buys in return is substantial: health coverage through the Assurance Maladie, pension rights, and unemployment insurance are all funded inside that deduction rather than purchased afterwards.',
+    housingMarketContext:
+      'The benchmark 1-bedroom rent is €1,500 a month (OLAP-referenced for the Paris agglomeration), with 2-bedrooms at €2,200. At the €65,000 flagship salary, that 1-bedroom absorbs about 41% of net pay — Paris is a rent-burdened city even for top-15% earners. Central arrondissements price far above the benchmark; the benchmark is realistic in the outer arrondissements and the near suburbs (petite couronne) on a Métro line. French tenant protections are strong and dossiers are demanding: landlords typically require documented income of at least three times the rent, which a €65,000 salary satisfies for the benchmark apartment.',
+    everydayLivingCosts:
+      'The single-adult non-housing basket runs about €1,186 a month at a moderate lifestyle: groceries €350, dining €230, utilities €210, internet €35, and mobile €20, before transport and discretionary spending. France’s regulated and semi-regulated pricing keeps connectivity strikingly cheap by international standards, and the €35 benchmark healthcare allowance reflects mutuelle top-up premiums and small out-of-pocket costs on top of public coverage. Market food culture cuts both ways: cooking well is cheap, and restaurant spending is the basket line most under the earner’s own control.',
+    taxConsiderations:
+      'The quotient familial is the concept newcomers miss: household income is divided into parts (one for a single person, two for a couple, extra fractions for children) before the progressive scale applies, so family status changes the tax on the same salary materially. The figures here are the single, one-part case. Two more specifics: employer social contributions are substantially larger than the employee share shown on your side of the payslip (they never touch your net), and the prélèvement à la source rate on your first French payslips may be a default rate until the tax administration personalises it — your annual return reconciles the difference.',
+    singleVsFamilyContext:
+      'A single earner on €65,000 keeps roughly €983 a month after the full benchmark basket — comfortable, with real savings capacity if the rent stays at benchmark. For families, Paris arithmetic is rescued by two French institutions: the quotient familial lowers the tax rate itself, and benchmark childcare of €650 per child is partly offset by family allowances and tax credits. A 2-bedroom at €2,200 on one €65,000 income is tight; on two professional incomes, Paris becomes one of Europe’s better-value capitals for the services it bundles.',
+    transportAndMobility:
+      'The Navigo pass covers Métro, RER, buses, and trams across Île-de-France for a benchmark €86 a month per adult, and employers must reimburse at least half of it — a French peculiarity that quietly improves the net position further (the figures here conservatively do not count it). A car is benchmarked at €450 a month and is a liability inside Paris itself: parking is scarce and expensive, and most single professionals are better off car-free with occasional rentals for weekends.',
+    peerCityComparison:
+      'Against Berlin, Paris trades a higher tax-and-contribution wedge at moderate salaries for bundled services and stronger family offsets: Berlin’s verified flagship keeps €4,004 of €80,000 (39.9% deducted) against Paris keeping €3,669 of €65,000 (32.3% deducted) — but Berlin’s benchmark rent is €1,250 against Paris’s €1,500, so the monthly surplus ends closer than the gross salaries suggest (€1,670 in Berlin versus roughly €983 in Paris). Against London, Paris salaries are lower in nominal terms while rents, food, and transport all price lower; the honest comparison is surplus after the full basket, not the headline salary.',
+    dataProvenance: 'DERIVED',
+    primarySources: [
+      { name: 'INSEE (National Institute of Statistics and Economic Studies)', url: 'https://www.insee.fr/' },
+      { name: 'Direction Générale des Finances Publiques (impots.gouv.fr)', url: 'https://www.impots.gouv.fr' },
+      { name: 'Service-Public.fr (French Administration)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/' },
+    ],
+    lastUpdated: 'December 2026',
+  },
+  amsterdam: {
+    cityId: 'amsterdam',
+    cityName: 'Amsterdam',
+    countryName: 'Netherlands',
+    currency: 'EUR',
+    typicalSalaryContext:
+      'The Dutch modal salary (modaal inkomen) sits around €44,000, and €75,000 — the worked example on this page — is an upper-middle professional wage in the Netherlands’ tech and corporate capital: senior engineers, product specialists, and finance professionals cluster between €65,000 and €95,000 in Amsterdam, well above what the same roles pay in most other Dutch cities. The expat labour market is unusually deep here, which is why the 30% ruling looms so large in local salary conversations — but the standard-basis figures on this page are the ones that apply to everyone.',
+    takeHomePayAnalysis:
+      'A €75,000 salary in Amsterdam nets €51,571 a year — €4,298 a month — on the standard resident basis. Box 1 income tax is softened by two credits that come straight off the tax bill: the general tax credit (algemene heffingskorting) and the labour credit (arbeidskorting), both of which phase down as income rises. The result is an effective deduction of 31.2%, well below the headline bracket rates. With the 30% ruling granted, the same salary keeps substantially more — that scenario is deliberately not the basis here. Note also that the mandatory health-insurance premium (benchmark €145 a month) is paid by you to your insurer and never appears as a payslip deduction.',
+    housingMarketContext:
+      'Housing is Amsterdam’s pressure point. The benchmark 1-bedroom rent is €1,850 a month, with 2-bedrooms at €2,500, in a market where the free sector (vrije sector) is small, contested, and effectively the only option for newcomers — the social sector’s income caps and waiting lists exclude most arriving professionals. At the €75,000 flagship salary, the benchmark 1-bedroom absorbs about 43% of net pay. The practical relief valves are the satellite cities on fast rail lines — Haarlem, Utrecht, Almere — where the same money rents noticeably more space.',
+    everydayLivingCosts:
+      'The single-adult non-housing basket runs about €1,345 a month at a moderate lifestyle, and its composition is distinctly Dutch: groceries €340, dining €230, utilities €230, internet €45, mobile €25 — and €145 of mandatory health-insurance premium (basisverzekering), which functions as a fixed monthly cost even though it is not a tax. The healthcare allowance (zorgtoeslag) rebates part of the premium at lower incomes but phases out well below €75,000. Energy contracts are the volatile line: Dutch households felt Europe’s gas-price shock directly, and the utilities benchmark assumes a post-shock contract.',
+    taxConsiderations:
+      'Three Dutch specifics decide real-world outcomes. First, the 30% ruling (expatregeling): a qualifying hire from abroad receives 30% of salary as a tax-free allowance for a set term, transforming the net — the Belastingdienst page linked below is the authority, and eligibility is the employer’s application, not the employee’s entitlement. Second, holiday allowance (vakantiegeld): most contracts pay 8% on top of, or folded into, the quoted gross — check which before comparing offers, because it moves the real gross by thousands. Third, the tax credits phase out with income, so each additional euro near €75,000 is taxed harder than the 31.2% average suggests.',
+    singleVsFamilyContext:
+      'A single earner on €75,000 keeps roughly €1,100 a month after the full benchmark basket — a solid surplus that the rent, not the tax, keeps from being larger. Families face benchmark childcare of €1,200 per child per month before the childcare benefit (kinderopvangtoeslag), which rebates a large share for working parents, and a 2-bedroom benchmark of €2,500 that pushes many households toward the satellite cities. Two professional incomes restore a strong position quickly, helped by the fact that the second income is taxed individually, not stacked on the first.',
+    transportAndMobility:
+      'Amsterdam is the one city on this site where the bicycle is the primary transport system: most residents cycle most trips, and the marginal cost is close to zero. Public transport (GVB plus NS rail) is benchmarked at €110 a month per adult for those who use it heavily. A car is benchmarked at €490 a month and is actively discouraged inside the canal belt — parking permits are wait-listed and expensive. For expats, the transport line is where Amsterdam quietly beats every peer city: the benchmark surplus already assumes you spend on transit, and cycling households keep that money too.',
+    peerCityComparison:
+      'Against Berlin, Amsterdam wins the tax comparison and loses the rent comparison: €75,000 here keeps €4,298 a month (31.2% deducted) against Berlin’s verified €4,004 from €80,000 (39.9% deducted) — yet Berlin’s €1,250 benchmark rent leaves it the larger monthly surplus (€1,670 versus roughly €1,100). Against London, Amsterdam offers a similar professional ecosystem with lower headline pay, lower tax friction for ruling-holders, and a housing shortage that rivals London’s. The deciding variable in all three cities is the same: the rent you actually sign, not the salary you negotiate.',
+    dataProvenance: 'DERIVED',
+    primarySources: [
+      { name: 'Statistics Netherlands (CBS)', url: 'https://www.cbs.nl/' },
+      { name: 'Belastingdienst (Dutch Tax Administration)', url: 'https://www.belastingdienst.nl/' },
+      { name: 'Government of the Netherlands', url: 'https://www.government.nl' },
+    ],
+    lastUpdated: 'December 2026',
+  },
+  chicago: {
+    cityId: 'chicago',
+    cityName: 'Chicago',
+    countryName: 'United States',
+    currency: 'USD',
+    typicalSalaryContext:
+      'Chicago’s individual median full-time income sits around $52,000, and $100,000 — the worked example on this page — is a very strong salary locally: it is the city’s long-running value proposition that a salary which merely survives in New York or San Francisco lives well here. Finance, law, consulting, healthcare, and a deep corporate-headquarters economy pay $90,000 to $150,000 for mid-to-senior professionals, while logistics and manufacturing management anchor the middle. The question Chicago answers better than any other big US city is how much lifestyle a given gross salary actually buys.',
+    takeHomePayAnalysis:
+      'A $100,000 salary in Chicago nets $74,367 a year — $6,197 a month. Three deductions share the payslip: federal income tax, FICA (Social Security and Medicare), and Illinois income tax at a flat 4.95% with a small personal exemption. There is no city or county wage tax — the third layer that New York City adds simply does not exist here. Total deductions are 25.6% for a single filer, so the same $100,000 keeps $290 a month more in Chicago than the verified New York figure ($5,907). Illinois’s flat structure also makes the math predictable: raises are taxed at one state rate at every level.',
+    housingMarketContext:
+      'The HUD-benchmarked 1-bedroom rent is $1,800 a month, with 2-bedrooms at $2,350. At the $100,000 flagship salary, that 1-bedroom absorbs about 29% of net pay — right at the 30% affordability line, a position no other top-tier US city on this site matches at the same salary. Lincoln Park, Logan Square, and the West Loop price above the benchmark; Pilsen, Hyde Park, and the far North Side price below it. Chicago’s housing stock is deep and varied, and unlike the coastal markets, the benchmark apartment is findable without broker fees or bidding wars in most neighborhoods.',
+    everydayLivingCosts:
+      'The single-adult non-housing basket runs about $1,315 a month at a moderate lifestyle: groceries $370, dining $210, utilities $180, internet $65, and mobile $65, before transport and discretionary spending. The benchmark healthcare allowance is $140 a month for employee premium share and routine out-of-pocket costs. Winter is the swing factor: heating bills in January and February can run well above the monthly average baked into the utilities benchmark, and a prudent Chicago budget annualizes utilities rather than trusting the summer bills.',
+    taxConsiderations:
+      'Illinois’s flat 4.95% income tax is the headline, but the full picture has two offsets. First, Chicago’s combined sales tax is among the highest in the US at over 10% — it never touches the payslip, but it taxes spending, and it is part of why the everyday basket costs what it does. Second, Illinois property taxes are steep, which matters the moment a renter becomes a buyer: the tax advantage of Chicago over New York narrows considerably for homeowners. On the payslip itself, though, the story is simple — federal, FICA, one flat state rate, done.',
+    singleVsFamilyContext:
+      'A single earner on $100,000 keeps roughly $3,080 a month after the full benchmark basket — the strongest surplus of any US city on this site at this salary. Families face benchmark childcare of $1,250 per child per month and a 2-bedroom benchmark of $2,350; even so, a single $100,000 income with one child in care stays workable in most neighborhoods, and dual professional incomes in Chicago reach coastal-level savings without coastal rents. The suburbs along the Metra lines trade commute time for larger homes at similar money.',
+    transportAndMobility:
+      'The CTA’s L trains and buses cover the city well, and the benchmark transit allowance is just $75 a month per adult — among the cheapest big-city passes in the US. A car is benchmarked at $580 a month all-in and is genuinely optional inside the city; many households run one only after moving to the suburbs. Winter driving and garage costs push real car ownership above the benchmark for those who keep a vehicle street-parked through a Chicago winter.',
+    peerCityComparison:
+      'Against New York, Chicago is the arithmetic winner at equal salary: the same $100,000 keeps $6,197 a month here versus $5,907 in New York, and the benchmark 1-bedroom costs $1,800 versus $2,655 — a combined monthly advantage of roughly $1,420 in surplus terms ($3,080 versus $1,660 after full baskets). Against Seattle, Chicago’s flat state tax costs it a few points of take-home, but its rents run lower. Chicago’s trade is not money — it is winter. On the numbers alone, it is the strongest big-city salary proposition in the United States on this site.',
+    dataProvenance: 'DERIVED',
+    primarySources: [
+      { name: 'US Bureau of Labor Statistics (OEWS)', url: 'https://www.bls.gov/oes/' },
+      { name: 'US Department of Housing and Urban Development (HUD FMR)', url: 'https://www.huduser.gov/portal/datasets/fmr.html' },
+      { name: 'Internal Revenue Service (Federal Income Tax Brackets)', url: 'https://www.irs.gov/filing/federal-income-tax-rates-and-brackets' },
+    ],
+    lastUpdated: 'December 2026',
+  },
+  seattle: {
+    cityId: 'seattle',
+    cityName: 'Seattle',
+    countryName: 'United States',
+    currency: 'USD',
+    typicalSalaryContext:
+      'Seattle’s salary distribution is dominated by one industry: mid-level engineering and product roles at the large tech employers benchmark around the $130,000 worked example on this page, with senior roles running $160,000 to $200,000 in base pay before equity. Outside tech, the picture is more ordinary — healthcare, the university, and the port economy pay closer to national medians — which makes Seattle a genuinely two-tier salary city. The figures here are base-salary figures; equity compensation, which can rival salary at senior tech levels, is treated in the tax section rather than the take-home table.',
+    takeHomePayAnalysis:
+      'A $130,000 salary in Seattle nets $100,121 a year — $8,343 a month. Washington levies no personal income tax, so the payslip carries federal income tax and FICA only, plus a small WA Cares Fund payroll contribution that applies to most employees: total deductions of 23.0% for a single filer. That is several points lighter than the same salary would bear in California or New York, and it compounds — at the $200,000 band in the table below, Seattle’s effective rate is still only about 25.5%, because there is no state layer stacking on top of the federal brackets as income rises.',
+    housingMarketContext:
+      'The HUD-benchmarked 1-bedroom rent is $2,100 a month, with 2-bedrooms at $2,750. At the $130,000 flagship salary, that 1-bedroom absorbs about 25% of net pay — a comfortable burden by big-city standards, reflecting that Seattle rents, while high, have not detached from tech salaries the way San Francisco’s did. Capitol Hill, Ballard, and Fremont price around the benchmark; South Lake Union and downtown price above it; the light-rail corridor south and the Eastside price differently again, with Bellevue often matching Seattle rents for a suburban product.',
+    everydayLivingCosts:
+      'The single-adult non-housing basket runs about $1,379 a month at a moderate lifestyle: groceries $400, dining $220, utilities $160, internet $70, and mobile $65, before transport and discretionary spending. The benchmark healthcare allowance is $145 a month. Seattle’s hydro-powered electricity is cheap and its summers are mild, so utilities run kind; groceries and dining carry the premium instead, pricing close to other west-coast metros. The basket’s quiet assumption is a tech-employer benefits package — a reader without one should treat the healthcare line as a floor, not an estimate.',
+    taxConsiderations:
+      'Washington’s tax structure is the mirror image of most states: no tax on wages, but a high combined sales tax (above 10% in Seattle) that taxes consumption, a state capital-gains tax on long-term gains above a high annual threshold that matters to equity-paid tech workers, and the WA Cares contribution (under 1% of wages) funding long-term-care insurance. For a salary earner, the practical consequence is that take-home is simple and predictable, while the tax cost of living in Seattle shows up in prices and, for senior tech staff, in the treatment of stock gains rather than salary.',
+    singleVsFamilyContext:
+      'A single earner on $130,000 keeps roughly $4,860 a month after the full benchmark basket — the largest surplus on this page set, driven by the missing state tax layer. Families face benchmark childcare of $1,400 per child per month, among the highest in the US, and a 2-bedroom benchmark of $2,750; even so, one tech income supports a family in the city in a way that one income cannot in San Francisco or New York, and dual incomes in Seattle reach very high savings rates. The Eastside suburbs are the standard family trade: more space, top-rated schools, similar rents.',
+    transportAndMobility:
+      'Sound Transit’s light rail now links the airport, downtown, the university, and the Eastside, and the benchmark transit allowance is $99 a month per adult (ORCA). A car is benchmarked at $600 a month and remains common — Seattle’s hills, rain, and dispersed job centers push many households to keep one — but downtown and Capitol Hill residents can plausibly go car-free. Congestion, not price, is the real transport cost: cross-lake commutes at peak hours are the metro’s defining frustration.',
+    peerCityComparison:
+      'Against Chicago, Seattle pays more and keeps more: $130,000 here nets $8,343 a month at a 23.0% effective rate, while Chicago’s $100,000 nets $6,197 at 25.6% — but Chicago’s benchmark rent is $300 a month lower, so the surplus gap is narrower than the salary gap. Against New York, Seattle’s cost-of-living index (83.2 on this site’s NYC = 100 scale) understates the real difference for tech workers, because the tax gap widens with income: every additional dollar in New York meets state and city brackets that simply do not exist in Washington.',
+    dataProvenance: 'DERIVED',
+    primarySources: [
+      { name: 'US Bureau of Labor Statistics (OEWS)', url: 'https://www.bls.gov/oes/' },
+      { name: 'US Department of Housing and Urban Development (HUD FMR)', url: 'https://www.huduser.gov/portal/datasets/fmr.html' },
+      { name: 'Internal Revenue Service (Federal Income Tax Brackets)', url: 'https://www.irs.gov/filing/federal-income-tax-rates-and-brackets' },
+    ],
+    lastUpdated: 'December 2026',
+  },
 };
 
 export function renderCityEditorialHtml(cityId: string): string {

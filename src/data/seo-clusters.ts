@@ -1,5 +1,12 @@
 import { SeoLandingPage } from '../types/seo-page';
 import { EXTENDED_SEO_LANDING_PAGES } from './seo-clusters-extended';
+import { CITY_COL_BENCHMARKS } from './city-benchmarks';
+
+// Dubai vs Riyadh (Gap 9): the Riyadh 1-bedroom rent lives in exactly one
+// place — the GASTAT city benchmark below. The comparison entry reads it
+// from there, so a benchmark correction flows through with no second copy.
+const RIYADH_RENT_1BR = CITY_COL_BENCHMARKS['riyadh'].rentBase['1-bedroom'];
+const RIYADH_RENT_SHARE = ((RIYADH_RENT_1BR / 25000) * 100).toFixed(1);
 
 export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
   // ==========================================
@@ -180,7 +187,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         h2: 'How much can you save on $100K in NYC?',
         paragraphs: [
           'A disciplined saver sharing an apartment ($1,400 rent share) can save over $2,400 monthly (nearly $30,000 annually). Living alone in a $2,655 Fair Market Rent apartment leaves approximately $1,660 per month for 401(k), IRA, and emergency fund contributions.',
-          'To model custom payroll withholdings with 401(k) or pre-tax health insurance deductions, test your scenario in our [NYC Salary After Tax Calculator](/salary-after-tax/new-york). To calculate the exact gross salary needed for your preferred neighborhood rent, explore the [Salary Needed to Live in NYC Tool](/salary-needed/new-york).',
+          'To model custom payroll withholdings with 401(k) or pre-tax health insurance deductions, test your scenario in our [NYC Salary After Tax Calculator](/salary-after-tax?city=nyc). To calculate the exact gross salary needed for your preferred neighborhood rent, explore the [Salary Needed to Live in NYC Tool](/salary-needed?city=nyc).',
         ],
       },
       {
@@ -246,12 +253,12 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
     ],
     relatedLinks: [
       { title: 'NYC City Income & Tax Profile', url: '/cities/nyc', description: 'Comprehensive New York City cost, tax, and earnings intelligence.', category: 'city' },
-      { title: 'NYC Salary After Tax Calculator', url: '/salary-after-tax/new-york', description: 'Deterministic take-home pay calculator across all NYC income tiers.', category: 'tool' },
+      { title: 'NYC Salary After Tax Calculator', url: '/salary-after-tax?city=nyc', description: 'Deterministic take-home pay calculator across all NYC income tiers.', category: 'tool' },
       { title: 'Is $90K a Good Salary in Miami?', url: '/guides/miami-90k', description: 'Compare NYC purchasing power with Florida no-state-tax compensation.', category: 'guide' },
       { title: 'Is CHF 130K a Good Salary in Zurich?', url: '/guides/zurich-130k', description: 'Compare NYC disposable savings with Switzerland’s financial capital.', category: 'guide' },
       { title: 'Is $150K a Good Salary in NYC?', url: '/guides/nyc-150k', description: 'See how purchasing power expands at $150,000 in New York City.', category: 'guide' },
-      { title: 'Salary Needed to Live in NYC', url: '/salary-needed/new-york', description: 'Discover the exact gross income needed for your lifestyle.', category: 'tool' },
-      { title: 'Cost of Living in New York City', url: '/cost-of-living/new-york', description: 'Full breakdown of rent, transit, groceries, and healthcare.', category: 'city' },
+      { title: 'Salary Needed to Live in NYC', url: '/salary-needed?city=nyc', description: 'Discover the exact gross income needed for your lifestyle.', category: 'tool' },
+      { title: 'Cost of Living in New York City', url: '/cost-of-living?city=nyc', description: 'Full breakdown of rent, transit, groceries, and healthcare.', category: 'city' },
       { title: 'NYC vs London Cost of Living', url: '/compare/new-york-vs-london', description: 'Bilateral comparison of taxes, rent, and disposable income.', category: 'comparison' },
       { title: 'NYC vs Dubai Salary Comparison', url: '/compare/new-york-vs-dubai', description: 'Compare high-tax NYC with 0% personal tax Dubai.', category: 'comparison' },
     ],
@@ -379,9 +386,9 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
     ],
     relatedLinks: [
       { title: 'Is $100K a Good Salary in NYC?', url: '/guides/nyc-100k', description: 'Analyze the $100,000 benchmark in New York City.', category: 'guide' },
-      { title: 'NYC Salary After Tax Calculator', url: '/salary-after-tax/new-york', description: 'Calculate take-home pay across all NYC income tiers.', category: 'tool' },
-      { title: 'Salary Needed to Live in NYC', url: '/salary-needed/new-york', description: 'Discover the exact gross income needed for your household.', category: 'tool' },
-      { title: 'Cost of Living in New York City', url: '/cost-of-living/new-york', description: 'Comprehensive expense data for housing, food, and utilities.', category: 'city' },
+      { title: 'NYC Salary After Tax Calculator', url: '/salary-after-tax?city=nyc', description: 'Calculate take-home pay across all NYC income tiers.', category: 'tool' },
+      { title: 'Salary Needed to Live in NYC', url: '/salary-needed?city=nyc', description: 'Discover the exact gross income needed for your household.', category: 'tool' },
+      { title: 'Cost of Living in New York City', url: '/cost-of-living?city=nyc', description: 'Comprehensive expense data for housing, food, and utilities.', category: 'city' },
       { title: 'NYC vs London Cost of Living', url: '/compare/new-york-vs-london', description: 'Cross-border comparison of compensation and living standards.', category: 'comparison' },
       { title: 'NYC vs Dubai Salary Comparison', url: '/compare/new-york-vs-dubai', description: 'Compare NYC purchasing power with zero-tax Dubai.', category: 'comparison' },
     ],
@@ -468,8 +475,8 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
     relatedLinks: [
       { title: 'Is $100K a Good Salary in NYC?', url: '/guides/nyc-100k', description: 'Analyze lifestyle and purchasing power on $100K.', category: 'guide' },
       { title: 'Is $150K a Good Salary in NYC?', url: '/guides/nyc-150k', description: 'Analyze purchasing power on $150K.', category: 'guide' },
-      { title: 'Salary Needed to Live in NYC', url: '/salary-needed/new-york', description: 'Calculate gross compensation required for your target savings.', category: 'tool' },
-      { title: 'NYC Cost of Living', url: '/cost-of-living/new-york', description: 'Explore rent, food, transit, and household expenditure.', category: 'city' },
+      { title: 'Salary Needed to Live in NYC', url: '/salary-needed?city=nyc', description: 'Calculate gross compensation required for your target savings.', category: 'tool' },
+      { title: 'NYC Cost of Living', url: '/cost-of-living?city=nyc', description: 'Explore rent, food, transit, and household expenditure.', category: 'city' },
       { title: 'NYC vs London Salary Comparison', url: '/compare/new-york-vs-london', description: 'Compare NYC taxes with UK PAYE and NI.', category: 'comparison' },
       { title: 'NYC vs Dubai Salary Comparison', url: '/compare/new-york-vs-dubai', description: 'Compare NYC with zero-tax Dubai compensation.', category: 'comparison' },
     ],
@@ -548,8 +555,8 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
       { question: 'How much do you need to make to live in Manhattan?', answer: 'To live alone in Manhattan under landlord qualification rules, you typically need at least $140,000 to $170,000 due to median rents exceeding $3,500–$4,200/month.' },
     ],
     relatedLinks: [
-      { title: 'NYC Salary After Tax Calculator', url: '/salary-after-tax/new-york', description: 'See exact take-home pay tables for New York City.', category: 'tool' },
-      { title: 'Cost of Living in New York City', url: '/cost-of-living/new-york', description: 'Explore rent, food, transit, and household expenditure.', category: 'city' },
+      { title: 'NYC Salary After Tax Calculator', url: '/salary-after-tax?city=nyc', description: 'See exact take-home pay tables for New York City.', category: 'tool' },
+      { title: 'Cost of Living in New York City', url: '/cost-of-living?city=nyc', description: 'Explore rent, food, transit, and household expenditure.', category: 'city' },
       { title: 'Is $100K a Good Salary in NYC?', url: '/guides/nyc-100k', description: 'See what $100,000 buys in New York City.', category: 'guide' },
       { title: 'Is $150K a Good Salary in NYC?', url: '/guides/nyc-150k', description: 'Evaluate upper-middle lifestyle at $150,000.', category: 'guide' },
       { title: 'NYC vs London Cost of Living', url: '/compare/new-york-vs-london', description: 'Compare income requirements between NYC and London.', category: 'comparison' },
@@ -644,8 +651,8 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
       { question: 'What is the cheapest borough to live in NYC?', answer: 'The Bronx and Staten Island offer the lowest median rents, followed by eastern Queens and outer Brooklyn neighborhoods.' },
     ],
     relatedLinks: [
-      { title: 'Salary Needed to Live in NYC', url: '/salary-needed/new-york', description: 'Calculate the gross compensation required for your lifestyle.', category: 'tool' },
-      { title: 'NYC Salary After Tax Calculator', url: '/salary-after-tax/new-york', description: 'See exact take-home pay tables for New York City.', category: 'tool' },
+      { title: 'Salary Needed to Live in NYC', url: '/salary-needed?city=nyc', description: 'Calculate the gross compensation required for your lifestyle.', category: 'tool' },
+      { title: 'NYC Salary After Tax Calculator', url: '/salary-after-tax?city=nyc', description: 'See exact take-home pay tables for New York City.', category: 'tool' },
       { title: 'Is $100K a Good Salary in NYC?', url: '/guides/nyc-100k', description: 'Evaluate what $100,000 buys in New York City.', category: 'guide' },
       { title: 'NYC vs London Cost of Living', url: '/compare/new-york-vs-london', description: 'Compare NYC living costs with London.', category: 'comparison' },
       { title: 'NYC vs Dubai Cost of Living', url: '/compare/new-york-vs-dubai', description: 'Compare NYC living costs with Dubai.', category: 'comparison' },
@@ -726,11 +733,11 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
       { question: 'Is healthcare free in London for expats?', answer: 'UK residents and visa holders who pay the Immigration Health Surcharge (IHS) have full access to NHS hospital and GP care without insurance deductibles.' },
     ],
     relatedLinks: [
-      { title: 'NYC Salary After Tax Calculator', url: '/salary-after-tax/new-york', description: 'Interactive take-home pay calculator across all NYC income tiers.', category: 'tool' },
-      { title: 'NYC Cost of Living Guide', url: '/cost-of-living/new-york', description: 'Detailed breakdown of New York City living costs.', category: 'city' },
+      { title: 'NYC Salary After Tax Calculator', url: '/salary-after-tax?city=nyc', description: 'Interactive take-home pay calculator across all NYC income tiers.', category: 'tool' },
+      { title: 'NYC Cost of Living Guide', url: '/cost-of-living?city=nyc', description: 'Detailed breakdown of New York City living costs.', category: 'city' },
       { title: 'Is $100K a Good Salary in NYC?', url: '/guides/nyc-100k', description: 'Analyze the $100,000 benchmark in New York City.', category: 'guide' },
       { title: 'Is £75K a Good Salary in London?', url: '/guides/london-75k', description: 'Analyze the £75,000 benchmark in London.', category: 'guide' },
-      { title: 'London Salary After Tax Calculator', url: '/salary-after-tax/london', description: 'Calculate take-home pay under UK PAYE.', category: 'tool' },
+      { title: 'London Salary After Tax Calculator', url: '/salary-after-tax?city=london', description: 'Calculate take-home pay under UK PAYE.', category: 'tool' },
       { title: 'NYC vs Dubai Salary Comparison', url: '/compare/new-york-vs-dubai', description: 'Compare NYC with zero-tax Dubai compensation.', category: 'comparison' },
     ],
     capabilityRequirements: { tax: true, col: true, comparison: true },
@@ -803,8 +810,8 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
     relatedLinks: [
       { title: 'Is $100K a Good Salary in NYC?', url: '/guides/nyc-100k', description: 'Analyze the $100,000 benchmark in New York City.', category: 'guide' },
       { title: 'Is 300K AED a Good Salary in Dubai?', url: '/guides/dubai-300k', description: 'Analyze the 300,000 AED benchmark in Dubai.', category: 'guide' },
-      { title: 'Dubai Salary After Tax Calculator', url: '/salary-after-tax/dubai', description: 'Calculate take-home pay and living costs in Dubai.', category: 'tool' },
-      { title: 'NYC Cost of Living', url: '/cost-of-living/new-york', description: 'Full breakdown of New York City expenses.', category: 'city' },
+      { title: 'Dubai Salary After Tax Calculator', url: '/salary-after-tax?city=dubai', description: 'Calculate take-home pay and living costs in Dubai.', category: 'tool' },
+      { title: 'NYC Cost of Living', url: '/cost-of-living?city=nyc', description: 'Full breakdown of New York City expenses.', category: 'city' },
       { title: 'London vs Dubai Salary Comparison', url: '/compare/london-vs-dubai', description: 'Compare London taxes with Dubai.', category: 'comparison' },
     ],
     capabilityRequirements: { tax: true, col: true, comparison: true },
@@ -931,8 +938,8 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
     ],
     relatedLinks: [
       { title: 'Is £100K a Good Salary in London?', url: '/guides/london-100k', description: 'Analyze the six-figure £100K milestone in London.', category: 'guide' },
-      { title: 'London Salary After Tax Calculator', url: '/salary-after-tax/london', description: 'Calculate take-home pay across UK income tiers.', category: 'tool' },
-      { title: 'Salary Needed to Live in London', url: '/salary-needed/london', description: 'Calculate gross compensation required for your London lifestyle.', category: 'tool' },
+      { title: 'London Salary After Tax Calculator', url: '/salary-after-tax?city=london', description: 'Calculate take-home pay across UK income tiers.', category: 'tool' },
+      { title: 'Salary Needed to Live in London', url: '/salary-needed?city=london', description: 'Calculate gross compensation required for your London lifestyle.', category: 'tool' },
       { title: 'London vs Dubai Cost of Living', url: '/compare/london-vs-dubai', description: 'Compare London living standards with zero-tax Dubai.', category: 'comparison' },
       { title: 'NYC vs London Cost of Living', url: '/compare/new-york-vs-london', description: 'Compare London compensation with New York City.', category: 'comparison' },
     ],
@@ -1039,8 +1046,8 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
     ],
     relatedLinks: [
       { title: 'Is £75K a Good Salary in London?', url: '/guides/london-75k', description: 'Analyze the £75,000 salary tier in London.', category: 'guide' },
-      { title: 'London Salary After Tax Calculator', url: '/salary-after-tax/london', description: 'Explore UK PAYE take-home across all tiers.', category: 'tool' },
-      { title: 'Salary Needed to Live in London', url: '/salary-needed/london', description: 'Discover income needed for your London living standards.', category: 'tool' },
+      { title: 'London Salary After Tax Calculator', url: '/salary-after-tax?city=london', description: 'Explore UK PAYE take-home across all tiers.', category: 'tool' },
+      { title: 'Salary Needed to Live in London', url: '/salary-needed?city=london', description: 'Discover income needed for your London living standards.', category: 'tool' },
       { title: 'London vs Dubai Cost of Living', url: '/compare/london-vs-dubai', description: 'Compare London compensation with zero-tax Dubai.', category: 'comparison' },
       { title: 'NYC vs London Cost of Living', url: '/compare/new-york-vs-london', description: 'Compare London compensation with New York City.', category: 'comparison' },
     ],
@@ -1119,7 +1126,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
     relatedLinks: [
       { title: 'Is £75K a Good Salary in London?', url: '/guides/london-75k', description: 'Analyze purchasing power on £75,000 in London.', category: 'guide' },
       { title: 'Is £100K a Good Salary in London?', url: '/guides/london-100k', description: 'Analyze purchasing power on £100,000 in London.', category: 'guide' },
-      { title: 'Salary Needed to Live in London', url: '/salary-needed/london', description: 'Calculate the required gross salary for your London lifestyle.', category: 'tool' },
+      { title: 'Salary Needed to Live in London', url: '/salary-needed?city=london', description: 'Calculate the required gross salary for your London lifestyle.', category: 'tool' },
       { title: 'London vs Dubai Cost of Living', url: '/compare/london-vs-dubai', description: 'Compare London taxes with zero-tax Dubai.', category: 'comparison' },
       { title: 'NYC vs London Cost of Living', url: '/compare/new-york-vs-london', description: 'Compare London net salary with New York City.', category: 'comparison' },
     ],
@@ -1191,7 +1198,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
       { question: 'How much is the London Living Wage?', answer: 'The voluntary London Living Wage set by the Living Wage Foundation is £13.15 per hour, equivalent to roughly £27,350 per year for full-time work.' },
     ],
     relatedLinks: [
-      { title: 'London Salary After Tax Calculator', url: '/salary-after-tax/london', description: 'See exact take-home pay tables for London.', category: 'tool' },
+      { title: 'London Salary After Tax Calculator', url: '/salary-after-tax?city=london', description: 'See exact take-home pay tables for London.', category: 'tool' },
       { title: 'Is £75K a Good Salary in London?', url: '/guides/london-75k', description: 'Evaluate living standards on £75,000 in London.', category: 'guide' },
       { title: 'Is £100K a Good Salary in London?', url: '/guides/london-100k', description: 'Evaluate living standards on £100,000 in London.', category: 'guide' },
       { title: 'London vs Dubai Cost of Living', url: '/compare/london-vs-dubai', description: 'Compare London requirements with Dubai.', category: 'comparison' },
@@ -1275,8 +1282,8 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
     relatedLinks: [
       { title: 'Is £75K a Good Salary in London?', url: '/guides/london-75k', description: 'Analyze £75K in London.', category: 'guide' },
       { title: 'Is 300K AED a Good Salary in Dubai?', url: '/guides/dubai-300k', description: 'Analyze 300K AED in Dubai.', category: 'guide' },
-      { title: 'London Salary After Tax Calculator', url: '/salary-after-tax/london', description: 'Calculate take-home pay in London.', category: 'tool' },
-      { title: 'Dubai Salary After Tax Calculator', url: '/salary-after-tax/dubai', description: 'Calculate take-home pay in Dubai.', category: 'tool' },
+      { title: 'London Salary After Tax Calculator', url: '/salary-after-tax?city=london', description: 'Calculate take-home pay in London.', category: 'tool' },
+      { title: 'Dubai Salary After Tax Calculator', url: '/salary-after-tax?city=dubai', description: 'Calculate take-home pay in Dubai.', category: 'tool' },
       { title: 'NYC vs London Cost of Living', url: '/compare/new-york-vs-london', description: 'Compare London with New York City.', category: 'comparison' },
     ],
     capabilityRequirements: { tax: true, col: true, comparison: true },
@@ -1285,6 +1292,293 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
   // ==========================================
   // CLUSTER 3: DUBAI
   // ==========================================
+  'compare-london-vs-berlin': {
+    slug: 'compare/london-vs-berlin',
+    pageType: 'comparison',
+    cityAId: 'london',
+    cityBId: 'berlin',
+    primaryKeyword: 'London vs Berlin cost of living',
+    secondaryKeywords: [
+      'Berlin vs London salary',
+      'London vs Berlin rent',
+      'moving from London to Berlin',
+      'Berlin vs London take home pay',
+    ],
+    seoTitle: 'London vs Berlin Cost of Living & Salary Comparison | LivWorthy',
+    h1: 'London vs Berlin: Salary and Cost of Living',
+    metaDescription:
+      'Compare London and Berlin on verified flagship salaries: £75K in London keeps £4,505/mo, €80K in Berlin keeps €4,004/mo — then rent decides the winner.',
+    directAnswer:
+      'On the verified flagship salaries, London pays more and Berlin keeps more. A £75,000 London salary nets £4,505 a month after [PAYE Income Tax and National Insurance](source:uk-hmrc-tax-2026) (27.9% deducted), while an €80,000 Berlin salary nets €4,004 a month after [wage tax and social contributions](source:de-bmf-tax-2026) (39.9% deducted). Rent reverses the story: the benchmark 1-bedroom costs £1,950 in London (43% of net) against €1,250 in Berlin (31% of net), so after rent and the full living basket, Berlin leaves roughly €1,670 a month against London’s £1,285.',
+    sections: [
+      {
+        id: 'at-a-glance',
+        h2: 'London vs Berlin at a glance',
+        paragraphs: [
+          'The two capitals sit at opposite ends of Europe’s salary-versus-cost trade. London is the higher-gross, higher-cost market; Berlin is the lower-gross, lower-cost one. Comparing the gross salaries alone (£75,000 against €80,000) tells you almost nothing — the tax wedge and the rent market pull in opposite directions, and the honest answer only appears at the bottom line: what is left after tax, rent, and everyday costs.',
+        ],
+        table: {
+          caption: 'Verified flagship salaries, single filer, Tax Year 2026',
+          headers: ['', 'London (£75,000)', 'Berlin (€80,000)'],
+          rows: [
+            ['Net pay per year', '£54,060', '€48,049'],
+            ['Net pay per month', '£4,505', '€4,004'],
+            ['Effective deductions', '27.9%', '39.9%'],
+            ['Benchmark 1-bedroom rent', '£1,950', '€1,250'],
+            ['Rent as a share of net pay', '43%', '31%'],
+            ['Living basket (excluding rent)', '£1,270 / month', '€1,084 / month'],
+            ['Left after rent and basket', '£1,285 / month', '€1,670 / month'],
+          ],
+        },
+      },
+      {
+        id: 'take-home',
+        h2: 'Take-home pay: two very different tax wedges',
+        paragraphs: [
+          'London’s £75,000 is taxed through one PAYE calculation: Income Tax (nothing on the first £12,570, 20% up to £50,270, 40% above) plus employee National Insurance at 8% falling to 2%. The combined deduction is 27.9% — £4,505 a month reaches the account.',
+          'Berlin’s €80,000 crosses two blocks: wage tax (Lohnsteuer) of €15,694 a year in Steuerklasse I, and social contributions (Sozialabgaben) of €16,257 covering pension, health, unemployment, and long-term-care insurance. Together they take 39.9%, leaving €4,004 a month — with no church tax; a registered church member in Berlin pays 9% of the wage tax on top and keeps less. What Berlin’s wedge buys is visible: health coverage and a state pension are funded inside the deduction, where a London earner arranges pension saving on top of take-home pay.',
+        ],
+      },
+      {
+        id: 'rent-burden',
+        h2: 'Rent burden: where Berlin wins it back',
+        paragraphs: [
+          'The benchmark 1-bedroom rent is £1,950 a month in London (Zone 2 basis) — 43% of the flagship net pay, deep into rent-burden territory. In Berlin the equivalent benchmark is €1,250, which is 31% of net: still not cheap, but on the right side of the 30–35% band housing economists treat as sustainable.',
+          'The everyday basket widens the gap slightly rather than closing it: £1,270 a month in London excluding rent, against €1,084 in Berlin, where the Deutschlandticket flattens transport costs and food and utilities price lower. Add the two together and London’s flagship earner spends £3,220 of £4,505 on living costs; Berlin’s spends €2,334 of €4,004.',
+        ],
+      },
+      {
+        id: 'what-remains',
+        h2: 'What remains at the end of the month',
+        paragraphs: [
+          'London leaves £1,285 a month; Berlin leaves €1,670. Converted at this site’s benchmark exchange snapshot (1 January 2026, £1 ≈ €1.165), London’s remainder is worth roughly €1,497 — so Berlin’s flagship earner banks about €170 a month more despite the smaller economy and the heavier tax wedge. The mechanism is entirely the rent: Berlin’s tax system takes €533-equivalent more of the headline, and its housing market hands back more than that.',
+          'The caveat is salary trajectory. London’s ceiling is far higher — senior finance and tech roles at £120,000+ are common in a way Berlin does not match — and at those levels the surplus flips decisively to London. At the flagship professional tier compared here, though, Berlin is the better savings machine.',
+        ],
+      },
+      {
+        id: 'who-suits',
+        h2: 'Who each city suits',
+        paragraphs: [
+          'Choose London if your industry pays its global premium there — finance, law, senior tech — if you expect your salary to climb well past the flagship tier, or if the English-speaking market and its career density matter more than this year’s savings rate. Choose Berlin if you are at the early-to-mid professional tier, value the surplus you can bank now, want the EU’s largest economy as your base, or are comparing a Berlin offer against a mid-tier London one: on equal professional footing, Berlin’s numbers win at this level.',
+        ],
+      },
+      {
+        id: 'methodology',
+        h2: 'Methodology and sources',
+        paragraphs: [
+          'Both sides use LivWorthy’s independently verified flagship figures (13 November 2026 verification set): London £75,000 → £4,505 a month against HMRC schedules; Berlin €80,000 → €4,004 a month (wage tax €15,694 plus social contributions €16,257, Steuerklasse I, no church tax) against BMF and Destatis data. Rents and baskets are the site’s city benchmarks for each city. The auto-computed engine panel is not shown for this pair: the German band engine is being reconciled to the verified Berlin basis, and this page publishes only figures we can stand behind.',
+        ],
+      },
+    ],
+    faq: [
+      { question: 'Is it cheaper to live in Berlin or London?', answer: 'Berlin, decisively at the flagship tier: the benchmark 1-bedroom is €1,250 against London’s £1,950, and the everyday basket is €1,084 against £1,270. Berlin’s higher tax wedge (39.9% vs 27.9%) claws back part of that advantage, but not all of it.' },
+      { question: 'How much is £75,000 after tax in London?', answer: '£4,505 a month — £54,060 a year — after Income Tax and employee National Insurance, an effective deduction of 27.9% for a single filer with the standard Personal Allowance.' },
+      { question: 'How much is €80,000 after tax in Berlin?', answer: '€4,004 a month — €48,049 a year — for a single employee in Steuerklasse I with no church tax. Wage tax of €15,694 and social contributions of €16,257 take 39.9% in total.' },
+      { question: 'Which city lets you save more, London or Berlin?', answer: 'At the flagship salaries compared here, Berlin: roughly €1,670 a month remains after rent and the living basket, against £1,285 (about €1,497 at the benchmark snapshot) in London. At senior salaries well above £100,000, London’s higher ceiling reverses the result.' },
+    ],
+    relatedLinks: [
+      { title: 'Is £75K a Good Salary in London?', url: '/guides/london-75k', description: 'The full London flagship budget.', category: 'guide' },
+      { title: 'Is €80K a Good Salary in Berlin?', url: '/guides/berlin-80k', description: 'The full Berlin flagship budget.', category: 'guide' },
+      { title: 'Berlin auf Deutsch: Nettogehalt erklärt', url: '/de/guides/berlin-80k', description: 'The Berlin flagship in German.', category: 'guide' },
+      { title: 'London City Page', url: '/cities/london', description: 'London salary, tax and living-cost intelligence.', category: 'city' },
+      { title: 'Berlin City Page', url: '/cities/berlin', description: 'Berlin salary, tax and living-cost intelligence.', category: 'city' },
+    ],
+    evidenceSourceIds: ['uk-hmrc-tax-2026', 'uk-ons-london-2024', 'de-bmf-tax-2026', 'de-destatis-berlin-2024'],
+    capabilityRequirements: { tax: true, col: true, comparison: true },
+    suppressComputedPanel: true,
+  },
+
+  'compare-new-york-vs-toronto': {
+    slug: 'compare/new-york-vs-toronto',
+    pageType: 'comparison',
+    cityAId: 'nyc',
+    cityBId: 'toronto',
+    primaryKeyword: 'NYC vs Toronto cost of living',
+    secondaryKeywords: [
+      'Toronto vs New York salary',
+      'New York vs Toronto rent',
+      'moving from Toronto to New York',
+      'NYC vs Toronto take home pay',
+    ],
+    seoTitle: 'NYC vs Toronto Cost of Living & Salary Comparison | LivWorthy',
+    h1: 'New York City vs Toronto: Salary and Cost of Living',
+    metaDescription:
+      'Compare NYC and Toronto on verified $100K salaries: NYC keeps $5,907/mo, Toronto keeps CA$6,184/mo — rent and the exchange rate decide the rest.',
+    directAnswer:
+      'At the same headline salary, Toronto keeps more of its own pay and New York pays more in absolute terms. A $100,000 NYC salary nets $5,907 a month after federal, state, city and FICA taxes (29.1% deducted, against [IRS schedules](source:us-hud-nyc-fmr-2026)), while a CA$100,000 Toronto salary nets CA$6,184 a month after federal tax, Ontario tax, CPP and EI (25.8% deducted, [CRA basis](source:ca-cra-tax-2026)). Rent takes 45% of net in New York ($2,655 HUD benchmark) against 40% in Toronto (CA$2,450), leaving $1,660 a month in NYC and CA$1,988 in Toronto after the full living basket.',
+    sections: [
+      {
+        id: 'at-a-glance',
+        h2: 'NYC vs Toronto at a glance',
+        paragraphs: [
+          'This is North America’s classic cross-border comparison: the continent’s financial capital against Canada’s. The two $100,000 headlines are not the same money — the exchange rate matters, and this page keeps each side in its own currency first, then converts at the benchmark snapshot so the bottom lines can be compared honestly.',
+        ],
+        table: {
+          caption: 'Verified flagship salaries, single filer, Tax Year 2026',
+          headers: ['', 'New York City ($100,000)', 'Toronto (CA$100,000)'],
+          rows: [
+            ['Net pay per year', '$70,879', 'CA$74,206'],
+            ['Net pay per month', '$5,907', 'CA$6,184'],
+            ['Effective deductions', '29.1%', '25.8%'],
+            ['Benchmark 1-bedroom rent', '$2,655', 'CA$2,450'],
+            ['Rent as a share of net pay', '45%', '40%'],
+            ['Living basket (excluding rent)', '$1,592 / month', 'CA$1,746 / month'],
+            ['Left after rent and basket', '$1,660 / month', 'CA$1,988 / month'],
+          ],
+        },
+      },
+      {
+        id: 'take-home',
+        h2: 'Take-home pay: three taxes against two-plus-contributions',
+        paragraphs: [
+          'New York is the only major North American city that taxes a paycheck three ways: federal income tax, New York State tax, and the NYC resident income tax, with FICA on top — 29.1% of a $100,000 salary in total. Toronto’s structure is lighter: federal tax of CA$13,302 and Ontario tax of CA$6,723, plus capped CPP contributions (CA$4,646) and EI premiums (CA$1,123), for 25.8% in total. Toronto’s earner keeps 74.2 cents of every dollar; New York’s keeps 70.9.',
+          'Above this tier the gap widens in New York’s disfavour on rate — its state and city brackets keep stacking — but US salaries in finance and tech also scale far beyond CA$100,000 equivalents, which is why the rate comparison alone never settles the question.',
+        ],
+      },
+      {
+        id: 'rent-burden',
+        h2: 'Rent burden: both expensive, New York more so',
+        paragraphs: [
+          'The HUD Fair Market Rent benchmark puts a New York 1-bedroom at $2,655 — 45% of the flagship net pay. Toronto’s benchmark 1-bedroom is CA$2,450, which is 40% of its net pay. Both cities fail the 30% affordability rule at the $100,000 tier; New York fails it harder, and its landlord 40× rule means the benchmark apartment technically requires a $106,200 salary to qualify without a guarantor.',
+          'The rest of the basket is closer than the rents: $1,592 a month in New York excluding rent against CA$1,746 in Toronto, where the transit pass is pricier but healthcare out-of-pocket costs are far lower under provincial coverage.',
+        ],
+      },
+      {
+        id: 'what-remains',
+        h2: 'What remains at the end of the month',
+        paragraphs: [
+          'New York leaves $1,660 a month; Toronto leaves CA$1,988. At this site’s benchmark exchange snapshot (1 January 2026, CA$1 = US$0.735), Toronto’s remainder is worth roughly $1,462 — so at exactly $100,000 on both sides, New York still banks slightly more in dollar terms, because its gross converts at par while Toronto’s net is discounted by the exchange rate. Toronto’s win is structural, not absolute: a lighter tax wedge, a smaller rent share, and publicly funded healthcare that removes the US insurance line from the basket entirely.',
+          'The practical reading: a Toronto-to-New-York move needs a raise well beyond the exchange rate to be a financial upgrade, and a New York-to-Toronto move at the same nominal salary is usually a lifestyle upgrade and a small dollar-savings downgrade — unless the Toronto offer is above CA$120,000, where the arithmetic flips.',
+        ],
+      },
+      {
+        id: 'who-suits',
+        h2: 'Who each city suits',
+        paragraphs: [
+          'Choose New York if your ceiling matters — global finance, senior tech, media — and you expect to climb well past $100,000, where US pay scales outrun Canada’s even after the heavier tax stack. Choose Toronto if you are at the flagship tier and staying there a while, value the 40%-instead-of-45% rent burden and a surplus that is larger in its own currency (CA$1,988 against $1,660), or want the Canadian immigration and healthcare framework underneath your budget. For remote workers paid in USD, Toronto is the arbitrage: a US-dollar income against Canadian-dollar costs.',
+        ],
+      },
+      {
+        id: 'methodology',
+        h2: 'Methodology and sources',
+        paragraphs: [
+          'Both sides use LivWorthy’s independently verified flagship figures (13 November 2026 verification set): NYC $100,000 → $5,907 a month (29.1%) against IRS, New York State and HUD data; Toronto CA$100,000 → CA$6,184 a month (federal CA$13,302, Ontario CA$6,723, CPP CA$4,646, EI CA$1,123) against CRA and Statistics Canada data. Rents and baskets are the site’s city benchmarks. The auto-computed engine panel is not shown for this pair, because the Canada engine’s raw output at this band differs from the independently verified Toronto figure — this page publishes the verified figure only.',
+        ],
+      },
+    ],
+    faq: [
+      { question: 'Is Toronto cheaper than New York?', answer: 'Yes on the two lines that dominate: rent (CA$2,450 benchmark vs $2,655) and total deductions (25.8% vs 29.1%). After rent and the full basket, Toronto leaves CA$1,988 a month against New York’s $1,660 — though in US-dollar terms at the benchmark snapshot, New York’s remainder is slightly larger.' },
+      { question: 'How much is $100,000 after tax in NYC?', answer: '$5,907 a month — $70,879 a year — after federal income tax, FICA, New York State tax and the NYC resident income tax, an effective deduction of 29.1%.' },
+      { question: 'How much is CA$100,000 after tax in Toronto?', answer: 'CA$6,184 a month — CA$74,206 a year. Federal tax (CA$13,302), Ontario tax (CA$6,723), CPP (CA$4,646) and EI (CA$1,123) take 25.8% in total.' },
+      { question: 'Is $100,000 a good salary in both cities?', answer: 'Yes, but it works harder in Toronto. In New York it is the classic flagship professional salary — comfortable for a single earner, with $1,660 a month left after the full basket. In Toronto the same headline keeps a larger share of itself (74.2% vs 70.9%) and leaves CA$1,988 a month in local currency, though that is worth slightly less than New York’s remainder once converted to US dollars.' },
+    ],
+    relatedLinks: [
+      { title: 'Is $100K a Good Salary in NYC?', url: '/guides/nyc-100k', description: 'The full NYC flagship budget.', category: 'guide' },
+      { title: 'Is CA$100K a Good Salary in Toronto?', url: '/guides/toronto-100k', description: 'The full Toronto flagship budget.', category: 'guide' },
+      { title: 'NYC City Page', url: '/cities/nyc', description: 'New York salary, tax and living-cost intelligence.', category: 'city' },
+      { title: 'Toronto City Page', url: '/cities/toronto', description: 'Toronto salary, tax and living-cost intelligence.', category: 'city' },
+      { title: 'Toronto vs Vancouver', url: '/compare/toronto-vs-vancouver', description: 'Canada’s two big-city markets compared.', category: 'comparison' },
+    ],
+    evidenceSourceIds: ['us-hud-nyc-fmr-2026', 'us-bls-cex-nyc-2026', 'ca-cra-tax-2026', 'ca-statcan-toronto-2024'],
+    capabilityRequirements: { tax: true, col: true, comparison: true },
+    suppressComputedPanel: true,
+  },
+
+  'compare-dubai-vs-riyadh': {
+    slug: 'compare/dubai-vs-riyadh',
+    pageType: 'comparison',
+    cityAId: 'dubai',
+    cityBId: 'riyadh',
+    primaryKeyword: 'Dubai vs Riyadh cost of living',
+    secondaryKeywords: [
+      'Riyadh vs Dubai salary',
+      'Dubai vs Riyadh rent',
+      'moving from Dubai to Riyadh',
+      'Saudi vs UAE expat salary',
+    ],
+    seoTitle: 'Dubai vs Riyadh Cost of Living & Salary Comparison | LivWorthy',
+    h1: 'Dubai vs Riyadh: Salary and Cost of Living',
+    metaDescription:
+      'Compare Dubai and Riyadh on verified 300K packages: both pay 25,000 a month tax-free — but Riyadh’s benchmark rent takes 20.8% of it against Dubai’s 28.8%.',
+    directAnswer:
+      `Both cities pay the flagship package in full: a 300,000 salary nets exactly 25,000 a month in Dubai (AED) and in Riyadh (SAR), because the UAE charges 0% personal income tax and Saudi Arabia charges 0% income tax with no employee payroll deductions ([ZATCA basis](source:sa-zatca-tax-2026)). The difference is what the money meets: the benchmark 1-bedroom rent is AED 7,200 in Dubai (28.8% of net) against SAR ${RIYADH_RENT_1BR.toLocaleString('en-US')} in Riyadh (${RIYADH_RENT_SHARE}% of net, [GASTAT benchmark](source:sa-gastat-riyadh-2024)), so after the full living basket Riyadh leaves roughly SAR 14,340 a month against Dubai’s AED 9,200.`,
+    sections: [
+      {
+        id: 'at-a-glance',
+        h2: 'Dubai vs Riyadh at a glance',
+        paragraphs: [
+          'The Gulf’s two expat heavyweights run the same tax offer — zero — and very different cost structures. Dubai is the established hub with the deeper expat infrastructure and the higher prices; Riyadh is the fast-growing challenger where Vision 2030 hiring has pushed professional salaries to Dubai levels while everyday costs remain far lower. With tax a wash, this comparison is decided entirely by rent and the basket.',
+        ],
+        table: {
+          caption: 'Verified flagship packages, Tax Year 2026',
+          headers: ['', 'Dubai (AED 300,000)', 'Riyadh (SAR 300,000)'],
+          rows: [
+            ['Personal income tax', '0%', '0%'],
+            ['Net pay per month', 'AED 25,000', 'SAR 25,000'],
+            ['Benchmark 1-bedroom rent', 'AED 7,200', `SAR ${RIYADH_RENT_1BR.toLocaleString('en-US')}`],
+            ['Rent as a share of net pay', '28.8%', `${RIYADH_RENT_SHARE}%`],
+            ['Full monthly living basket (incl. rent)', 'AED 15,800', 'SAR ~10,660'],
+            ['Left after the full basket', 'AED 9,200 / month', 'SAR ~14,340 / month'],
+          ],
+        },
+      },
+      {
+        id: 'take-home',
+        h2: 'Take-home pay: identical, and identically zero-taxed',
+        paragraphs: [
+          'There is no tax wedge to compare. Dubai pays the full AED 300,000 — the UAE levies no personal income tax and withholds nothing from wages. Riyadh pays the full SAR 300,000 — Saudi Arabia levies no personal income tax, and the verified Saudi engine applies no employee payroll deductions for the expatriate case (GOSI contributions for expatriate employees are an employer-side cost). Gross equals net in both cities, at this salary and at every other band.',
+          'Both currencies are pegged to the US dollar — the dirham at 3.6725 in this site’s benchmark snapshot, the riyal at 3.75 — so the two 25,000s are genuinely close in hard-currency terms: about $6,807 a month in Dubai against about $6,667 in Riyadh, a gap of roughly 2%. Everything that follows is cost, not pay.',
+        ],
+      },
+      {
+        id: 'rent-burden',
+        h2: 'Rent burden: the whole comparison in one line',
+        paragraphs: [
+          `Dubai’s benchmark 1-bedroom (Marina basis, per the flagship guide) is AED 7,200 a month — 28.8% of the flagship net. Riyadh’s GASTAT-benchmarked 1-bedroom is SAR ${RIYADH_RENT_1BR.toLocaleString('en-US')} — ${RIYADH_RENT_SHARE}% of the same-sized net. That eight-point gap is the single largest structural difference between the two packages, and it widens for families: Riyadh’s benchmark 2-bedroom is SAR 7,500, while Dubai family districts price well beyond the flagship areas.`,
+          'The rest of the basket follows the same direction. Riyadh’s full monthly basket — rent, utilities, groceries, dining, a car, and everyday spending — totals roughly SAR 10,660. Dubai’s equivalent basket totals AED 15,800, driven by utilities (air conditioning is not optional), schooling-adjacent costs for families, and a services economy priced for the salaries it serves.',
+        ],
+      },
+      {
+        id: 'what-remains',
+        h2: 'What remains at the end of the month',
+        paragraphs: [
+          'Dubai leaves AED 9,200 a month — about $2,505 at the peg. Riyadh leaves roughly SAR 14,340 — about $3,824 at the peg. The Riyadh flagship earner therefore banks on the order of $1,300 a month more, roughly $16,000 a year, from a package that looks identical on the offer letter. That is the entire financial case for Riyadh at this tier, and it is a strong one for anyone whose goal is a fixed savings target on a fixed-term contract.',
+          'Dubai’s counterweight is not on this page’s table: depth of employers, schools, flights, and an expat social infrastructure built over decades, plus a property market open to foreign buyers in designated areas. The numbers say Riyadh; the lifestyle ledger is where Dubai argues back.',
+        ],
+      },
+      {
+        id: 'who-suits',
+        h2: 'Who each city suits',
+        paragraphs: [
+          'Choose Riyadh if the contract is about accumulation — a defined savings goal, a regional-headquarters or giga-project role, or a willingness to trade social breadth for the Gulf’s best rent-to-salary ratio. Choose Dubai if your industry’s regional centre of gravity matters (media, trading, tech, aviation), if family infrastructure and schooling depth are decisive, or if you expect to hop employers within the Gulf — Dubai’s market is simply deeper. A growing number of professionals run the sequence in order: Riyadh years to build the capital, Dubai years to spend the life.',
+        ],
+      },
+      {
+        id: 'methodology',
+        h2: 'Methodology and sources',
+        paragraphs: [
+          'Both sides use verified flagship figures: Dubai AED 300,000 → AED 25,000 a month at 0% tax with the Marina rent benchmark, from the Dubai flagship guide; Riyadh SAR 300,000 → SAR 25,000 a month at 0% tax and 0% employee deductions under the verified Saudi (ZATCA) engine, with the rent and basket taken from the GASTAT city benchmark. The auto-computed engine panel is not shown for this pair because the comparison engine cannot normalise SAR in its current FX snapshot — this page publishes the verified figures only.',
+        ],
+      },
+    ],
+    faq: [
+      { question: 'Is Riyadh cheaper than Dubai?', answer: `Yes — on the flagship numbers, substantially. The benchmark 1-bedroom rent is SAR ${RIYADH_RENT_1BR.toLocaleString('en-US')} (${RIYADH_RENT_SHARE}% of net pay) against AED 7,200 in Dubai (28.8%), and the full monthly basket is roughly SAR 10,660 against AED 15,800.` },
+      { question: 'Do you pay income tax in Saudi Arabia or Dubai?', answer: 'Neither. Both the UAE and Saudi Arabia charge 0% personal income tax, and for expatriate employees there are no employee payroll deductions in Riyadh either — gross salary equals net salary in both cities.' },
+      { question: 'How much can you save on SAR 300,000 in Riyadh?', answer: 'Roughly SAR 14,340 a month after the full benchmark basket (rent SAR ' + RIYADH_RENT_1BR.toLocaleString('en-US') + ', utilities, groceries, dining, a car and everyday spending of about SAR 10,660 in total) — about $3,824 a month at the riyal’s dollar peg.' },
+      { question: 'Is a Dubai salary of AED 300,000 the same as SAR 300,000 in Riyadh?', answer: 'Almost: both currencies are US-dollar pegged, so AED 25,000 a month is about $6,807 and SAR 25,000 is about $6,667 — within roughly 2%. The real difference is costs, not pay: Riyadh leaves about $1,300 a month more after the full basket.' },
+    ],
+    relatedLinks: [
+      { title: 'Is AED 300K a Good Salary in Dubai?', url: '/guides/dubai-300k', description: 'The full Dubai flagship budget.', category: 'guide' },
+      { title: 'Is SAR 300K a Good Salary in Riyadh?', url: '/guides/riyadh-300k', description: 'The full Riyadh flagship budget.', category: 'guide' },
+      { title: 'Dubai City Page', url: '/cities/dubai', description: 'Dubai salary, tax and living-cost intelligence.', category: 'city' },
+      { title: 'Saudi Arabia Country Profile', url: '/countries/sa', description: 'Saudi salary and cost-of-living overview.', category: 'city' },
+      { title: 'Global Salary-to-Rent Ratio Index', url: '/reports/salary-to-rent-index', description: 'Rent burden ranked across every flagship city.', category: 'report' },
+    ],
+    evidenceSourceIds: ['ae-dsc-col-2024', 'sa-gastat-riyadh-2024', 'sa-zatca-tax-2026'],
+    capabilityRequirements: { tax: true, col: true, comparison: true },
+    suppressComputedPanel: true,
+  },
+
   'dubai-300k': {
     slug: 'guides/dubai-300k',
     pageType: 'salary-guide',
@@ -1394,7 +1688,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
       { question: 'Do I need to file a tax return in Dubai?', answer: 'No — for employment income there\'s no personal income tax in the UAE, so there\'s no individual tax return to file on your salary. (Your home country may still have its own rules if you remain tax-resident there, which is worth checking before you move.) Our Dubai guide covers the admin side of relocating on an AED 300K package.' },
     ],
     relatedLinks: [
-      { title: 'Dubai Salary After Tax Calculator', url: '/salary-after-tax/dubai', description: 'Explore net pay and living expenses in Dubai.', category: 'tool' },
+      { title: 'Dubai Salary After Tax Calculator', url: '/salary-after-tax?city=dubai', description: 'Explore net pay and living expenses in Dubai.', category: 'tool' },
       { title: 'London vs Dubai Salary Comparison', url: '/compare/london-vs-dubai', description: 'Compare London compensation with zero-tax Dubai.', category: 'comparison' },
       { title: 'NYC vs Dubai Salary Comparison', url: '/compare/new-york-vs-dubai', description: 'Compare NYC compensation with Dubai.', category: 'comparison' },
       { title: 'Is £75K a Good Salary in London?', url: '/guides/london-75k', description: 'Analyze the London £75K benchmark.', category: 'guide' },
@@ -1607,8 +1901,8 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
       { title: 'Is 300K AED a Good Salary in Dubai?', url: '/guides/dubai-300k', description: 'Analyze purchasing power on 300,000 AED in Dubai.', category: 'guide' },
       { title: 'London vs Dubai Cost of Living', url: '/compare/london-vs-dubai', description: 'Compare Dubai living costs with London.', category: 'comparison' },
       { title: 'NYC vs Dubai Salary Comparison', url: '/compare/new-york-vs-dubai', description: 'Compare Dubai compensation with New York City.', category: 'comparison' },
-      { title: 'London Salary After Tax Calculator', url: '/salary-after-tax/london', description: 'Compare with UK PAYE calculations.', category: 'tool' },
-      { title: 'NYC Salary After Tax Calculator', url: '/salary-after-tax/new-york', description: 'Compare with NYC triple-tax calculations.', category: 'tool' },
+      { title: 'London Salary After Tax Calculator', url: '/salary-after-tax?city=london', description: 'Compare with UK PAYE calculations.', category: 'tool' },
+      { title: 'NYC Salary After Tax Calculator', url: '/salary-after-tax?city=nyc', description: 'Compare with NYC triple-tax calculations.', category: 'tool' },
     ],
     capabilityRequirements: { tax: true, col: true },
   },

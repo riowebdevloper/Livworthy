@@ -52,6 +52,15 @@ export interface SeoLandingPage {
   salaryMajor?: number;
   currency?: CurrencyCode;
 
+  /**
+   * Comparison pages only: skip the auto-computed engine panel and carry the
+   * comparison entirely in the editorial body. Used when the live engine
+   * cannot reproduce the independently verified flagship figures for a pair
+   * (or cannot compute the pair at all), so no unverified adapter output is
+   * published — the same hold discipline as the Berlin band table.
+   */
+  suppressComputedPanel?: boolean;
+
   primaryKeyword: string;
   secondaryKeywords: string[];
 

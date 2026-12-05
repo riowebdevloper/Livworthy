@@ -107,7 +107,7 @@ export const UK_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
     ],
     relatedLinks: [
       { title: 'Is £75K a Good Salary in London?', url: '/guides/london-75k', description: 'Compare Manchester purchasing power with London.' },
-      { title: 'London Salary After Tax Calculator', url: '/salary-after-tax/london', description: 'Interactive UK HMRC PAYE calculator.' },
+      { title: 'London Salary After Tax Calculator', url: '/salary-after-tax?city=london', description: 'Interactive UK HMRC PAYE calculator.' },
       { title: 'Is £45K a Good Salary in Birmingham?', url: '/guides/birmingham-45k', description: 'Compare Manchester with West Midlands living costs.' },
     ],
     capabilityRequirements: { tax: true, col: true },
@@ -220,7 +220,7 @@ export const UK_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
     relatedLinks: [
       { title: 'Is £50K a Good Salary in Manchester?', url: '/guides/manchester-50k', description: 'Compare Birmingham with North West living costs.' },
       { title: 'Is £75K a Good Salary in London?', url: '/guides/london-75k', description: 'Compare Birmingham purchasing power with London.' },
-      { title: 'London Salary After Tax Calculator', url: '/salary-after-tax/london', description: 'Interactive UK HMRC PAYE calculator.' },
+      { title: 'London Salary After Tax Calculator', url: '/salary-after-tax?city=london', description: 'Interactive UK HMRC PAYE calculator.' },
     ],
     capabilityRequirements: { tax: true, col: true },
   },
@@ -332,7 +332,7 @@ export const UK_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
     relatedLinks: [
       { title: 'Is £75K a Good Salary in London?', url: '/guides/london-75k', description: 'Compare Scottish taxes with London purchasing power.' },
       { title: 'Is £50K a Good Salary in Manchester?', url: '/guides/manchester-50k', description: 'Compare Edinburgh with English Northern Powerhouse living costs.' },
-      { title: 'London Salary After Tax Calculator', url: '/salary-after-tax/london', description: 'Interactive UK and Scottish tax calculator.' },
+      { title: 'London Salary After Tax Calculator', url: '/salary-after-tax?city=london', description: 'Interactive UK and Scottish tax calculator.' },
     ],
     capabilityRequirements: { tax: true, col: true },
   },

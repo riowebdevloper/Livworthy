@@ -258,21 +258,24 @@ export function runNycPhaseRegressionTests() {
     salaryHtml.includes('href="/guides/nyc-100k"'),
     '19. salary-after-tax links directly to /guides/nyc-100k'
   );
+  // Gap 9 / §5.4: the per-city tool shells are noindex, so internal links
+  // target the indexable calculator pre-set to the city instead of the
+  // shell URLs these assertions originally encoded.
   assert(
-    salaryHtml.includes('href="/cost-of-living/new-york"'),
-    '19b. salary-after-tax links directly to /cost-of-living/new-york'
+    salaryHtml.includes('href="/cost-of-living?city=nyc"'),
+    '19b. salary-after-tax links directly to /cost-of-living?city=nyc'
   );
   assert(
-    colHtml.includes('href="/salary-after-tax/new-york"'),
-    '19c. cost-of-living links directly to /salary-after-tax/new-york'
+    colHtml.includes('href="/salary-after-tax?city=nyc"'),
+    '19c. cost-of-living links directly to /salary-after-tax?city=nyc'
   );
   assert(
-    guideHtml.includes('href="/salary-after-tax/new-york"'),
-    '19d. guides/nyc-100k links directly to /salary-after-tax/new-york'
+    guideHtml.includes('href="/salary-after-tax?city=nyc"'),
+    '19d. guides/nyc-100k links directly to /salary-after-tax?city=nyc'
   );
   assert(
-    compareHtml.includes('href="/salary-after-tax/new-york"'),
-    '19e. compare/new-york-vs-london links directly to /salary-after-tax/new-york'
+    compareHtml.includes('href="/salary-after-tax?city=nyc"'),
+    '19e. compare/new-york-vs-london links directly to /salary-after-tax?city=nyc'
   );
 
   // 20. unsupported NYC filing statuses are not presented as verified calculations

@@ -1,5 +1,5 @@
 /**
- * "Salary After Tax in <City>" sections for the six flagship city pages
+ * "Salary After Tax in <City>" sections for the flagship city pages
  * (SEO Gap 5 — the niche's most commercial query pattern previously had no
  * dedicated indexable home; the remedy deepens the existing city pages
  * instead of resurrecting thin per-city calculator shells).
@@ -184,6 +184,144 @@ export const CITY_AFTER_TAX: Record<string, CityAfterTaxProfile> = {
       {
         q: 'Is superannuation included in my salary, or paid on top?',
         a: 'It depends on your contract — check the wording first. On a \u201C$120,000 plus super\u201D offer, your employer pays the 12% super guarantee (A$14,400 a year) on top, and your take-home is the A$7,590 a month shown here. On a \u201Cpackage including super\u201D offer, the super comes out of the headline figure and your cash salary is lower.',
+      },
+    ],
+  },
+  vancouver: {
+    cityId: 'vancouver',
+    bands: [60000, 80000, 100000, 120000, 150000],
+    flagship: { gross: 100000, netYear: 73782, netMonth: 6149, effPct: 26.2 },
+    intro:
+      'A CA$100,000 salary in Vancouver leaves you CA$73,782 a year after tax — CA$6,149 a month. The payslip carries the same four deductions as anywhere in Canada — federal income tax, provincial income tax (British Columbia in place of Ontario), Canada Pension Plan (CPP) contributions and Employment Insurance (EI) premiums — totalling 26.2% for a single filer. British Columbia\u2019s low first brackets help at starter salaries, but its extra top brackets bite harder than Ontario\u2019s as pay rises, which is why the same CA$100,000 keeps a touch less in Vancouver than in Toronto. The table below runs the same calculation from CA$60,000 to CA$150,000.',
+    basisNote:
+      'Basis: single filer, basic personal amounts only, Tax Year 2026 CRA federal and British Columbia schedules including CPP and EI, computed with LivWorthy\u2019s verified Canada tax engine. The CA$100,000 row matches the figure published in LivWorthy\u2019s Vancouver salary guide, computed on the same verified engine. The remaining bands are calculator-computed for a single filer; they exclude RRSP contributions, the BC climate action credit and other credits.',
+    faqs: [
+      {
+        q: 'What is the salary after tax in Vancouver on CA$100,000?',
+        a: 'CA$6,149 a month — CA$73,782 a year. Federal tax, British Columbia tax, CPP contributions and EI premiums together take 26.2% of a single filer\u2019s CA$100,000 salary.',
+      },
+      {
+        q: 'How much tax do I pay on CA$100,000 in British Columbia?',
+        a: 'CA$26,218 a year in total deductions — 26.2% of gross pay. CPP and EI are capped contributions, so above the CA$100,000 band a growing share of each extra dollar is income tax only, split between Ottawa and British Columbia.',
+      },
+      {
+        q: 'How much is a CA$100,000 salary biweekly in Vancouver?',
+        a: 'About CA$2,838 per biweekly paycheck after tax, CPP and EI — the CA$6,149 monthly take-home spread across 26 pay periods.',
+      },
+    ],
+  },
+  melbourne: {
+    cityId: 'melbourne',
+    bands: [60000, 80000, 100000, 120000, 150000],
+    flagship: { gross: 100000, netYear: 77212, netMonth: 6434, effPct: 22.8 },
+    intro:
+      'On an A$100,000 salary in Melbourne, your salary after tax is A$77,212 a year — A$6,434 a month. Victoria, like every Australian state, charges no state income tax: one federal scale plus the 2% Medicare levy is the entire calculation, an effective deduction of 22.8%. Your employer\u2019s 12% superannuation guarantee (A$12,000 a year at this salary) is paid on top into your super fund and never touches the take-home figures below. The table runs from A$60,000 to A$150,000.',
+    basisNote:
+      'Basis: Australian resident for tax purposes, Tax Year 2026 ATO resident rates plus the 2% Medicare levy, computed with LivWorthy\u2019s verified Australia tax engine. The A$100,000 row is income tax of A$20,788 under the ATO resident schedule plus a Medicare levy of A$2,000. The remaining bands are calculator-computed for a single filer; they exclude HELP/HECS repayments and the Medicare Levy Surcharge. Employer superannuation (12%) is paid on top and never deducted.',
+    faqs: [
+      {
+        q: 'What is the salary after tax in Melbourne on A$100,000?',
+        a: 'A$6,434 a month — A$77,212 a year. Income tax plus the 2% Medicare levy take 22.8% in total, and Victoria charges no state income tax on top.',
+      },
+      {
+        q: 'How much tax do I pay on A$100,000 in Australia?',
+        a: 'A$22,788 a year — A$20,788 of income tax plus A$2,000 of Medicare levy, an effective rate of 22.8%. Only the top slice of your pay is taxed at your highest bracket rate, which is why the effective rate sits well below it.',
+      },
+      {
+        q: 'Is superannuation included in my salary, or paid on top?',
+        a: 'It depends on your contract — check the wording first. On a \u201C$100,000 plus super\u201D offer, your employer pays the 12% super guarantee (A$12,000 a year) on top, and your take-home is the A$6,434 a month shown here. On a \u201Cpackage including super\u201D offer, the super comes out of the headline figure and your cash salary is lower.',
+      },
+    ],
+  },
+  paris: {
+    cityId: 'paris',
+    bands: [35000, 45000, 55000, 65000, 80000],
+    flagship: { gross: 65000, netYear: 44029, netMonth: 3669, effPct: 32.3 },
+    intro:
+      'On a \u20AC65,000 salary in Paris, your salary after tax is \u20AC44,029 a year — \u20AC3,669 a month. France takes the money in two stages: employee social contributions (cotisations salariales) come off the gross first — roughly a quarter of it — and income tax is then withheld at source (pr\u00E9l\u00E8vement \u00E0 la source) under the quotient familial, where a single filer counts as one part. Together they take 32.3% at this salary. The table below runs the same single-filer calculation from \u20AC35,000 to \u20AC80,000.',
+    basisNote:
+      'Basis: single filer, one part under the quotient familial, standard salari\u00E9 du priv\u00E9 employee contributions, Tax Year 2026 French schedules, computed with LivWorthy\u2019s verified France tax engine. The \u20AC65,000 row matches the figure published in LivWorthy\u2019s Paris salary guide, computed on the same verified engine. The remaining bands are calculator-computed; they exclude employer Navigo reimbursement, mutuelle top-ups and income from other sources.',
+    faqs: [
+      {
+        q: 'What is the salary after tax in Paris on \u20AC65,000?',
+        a: '\u20AC3,669 a month — \u20AC44,029 a year. Employee social contributions plus income tax withheld at source together take 32.3% of a single filer\u2019s \u20AC65,000 gross salary.',
+      },
+      {
+        q: 'Why does a French payslip show more than one \u201Cnet\u201D figure?',
+        a: 'Because France deducts in two stages. The net \u00E0 payer avant imp\u00F4t is what remains after social contributions; income tax is then withheld at source, leaving the net \u00E0 payer — the amount that actually reaches your account, and the figure this page uses.',
+      },
+      {
+        q: 'What is the quotient familial for a single person?',
+        a: 'One part. France divides household income by the number of parts before applying the tax scale — one part for a single person, two for a couple, more with children — which is why the same salary is taxed more lightly in a couple or family than it is for a single filer.',
+      },
+    ],
+  },
+  amsterdam: {
+    cityId: 'amsterdam',
+    bands: [40000, 55000, 75000, 90000, 110000],
+    flagship: { gross: 75000, netYear: 51571, netMonth: 4298, effPct: 31.2 },
+    intro:
+      'On a \u20AC75,000 salary in Amsterdam, your salary after tax is \u20AC51,571 a year — \u20AC4,298 a month. Dutch Box 1 tax looks steep on paper, but two tax credits — the general tax credit (algemene heffingskorting) and the labour credit (arbeidskorting) — come straight off the bill, which is why the effective deduction lands at 31.2% rather than near the headline bracket rates. These figures are the standard resident basis, without the 30% ruling. One cost does not appear on the payslip at all: the mandatory health-insurance premium (about \u20AC145 a month) is paid by you directly to your insurer. The table below runs from \u20AC40,000 to \u20AC110,000.',
+    basisNote:
+      'Basis: single resident taxpayer, Box 1 income tax after the general tax credit and labour credit, no 30% ruling, Tax Year 2026 Belastingdienst schedules, computed with LivWorthy\u2019s verified Netherlands tax engine. The \u20AC75,000 row matches the figure published in LivWorthy\u2019s Amsterdam salary guide, computed on the same verified engine. The \u20AC75,000 is treated as the full gross salary including any holiday allowance folded into it; the health-insurance premium is a separate monthly payment and is not deducted here.',
+    faqs: [
+      {
+        q: 'What is the salary after tax in Amsterdam on \u20AC75,000?',
+        a: '\u20AC4,298 a month — \u20AC51,571 a year, after Box 1 income tax reduced by the general tax credit and the labour credit. That is an effective deduction of 31.2% for a single resident taxpayer without the 30% ruling.',
+      },
+      {
+        q: 'How does the 30% ruling change these figures?',
+        a: 'Significantly — if your employer grants it. Under the 30% ruling (expatregeling), 30% of your salary is paid as a tax-free allowance, so your taxable income drops and your monthly net rises well above the \u20AC4,298 shown here. The ruling is not automatic: it requires a qualifying scarce-expertise hire from abroad, so these pages deliberately use the standard basis that applies to everyone.',
+      },
+      {
+        q: 'Is holiday allowance (vakantiegeld) included in a Dutch salary offer?',
+        a: 'Usually, but check the wording. Most Dutch contracts pay an 8% holiday allowance — either folded into the annual gross figure or paid on top each May/June. If your \u20AC75,000 offer excludes it, your real gross is \u20AC81,000 and your net is higher than the \u20AC75,000 row in the table.',
+      },
+    ],
+  },
+  chicago: {
+    cityId: 'chicago',
+    bands: [60000, 80000, 100000, 120000, 150000],
+    flagship: { gross: 100000, netYear: 74367, netMonth: 6197, effPct: 25.6 },
+    intro:
+      'On a $100,000 salary in Chicago, your salary after tax is $74,367 a year — $6,197 a month. Three deductions share the payslip: federal income tax, FICA (Social Security and Medicare), and Illinois state income tax — a flat 4.95% with a small personal exemption, one of the simplest state taxes in the US. Crucially, neither Chicago nor Cook County levies a wage tax, so there is no third layer of the kind New York City adds. Total deductions come to 25.6% for a single filer. The table below runs the same calculation from $60,000 to $150,000.',
+    basisNote:
+      'Basis: single filer, standard deduction, Tax Year 2026 federal and FICA schedules plus the Illinois flat 4.95% income tax, computed with LivWorthy\u2019s verified US tax engine. The $100,000 row matches the figure published in LivWorthy\u2019s Chicago salary guide, computed on the same verified engine. The remaining bands are calculator-computed for a single filer; they exclude 401(k) contributions, pre-tax benefits and itemized deductions.',
+    faqs: [
+      {
+        q: 'What is the salary after tax in Chicago on $100,000?',
+        a: '$6,197 a month — $74,367 a year. Federal income tax, FICA and the Illinois flat 4.95% state tax together take 25.6% of a single filer\u2019s $100,000 salary.',
+      },
+      {
+        q: 'Why does $100,000 keep more in Chicago than in New York City?',
+        a: 'Two reasons: Illinois taxes wages at one flat 4.95% rate, and Chicago adds no city income tax at all. New York stacks a state tax of up to 10.9% and a city resident tax on top of federal tax, so the same $100,000 keeps $5,907 a month there — $290 a month less than in Chicago.',
+      },
+      {
+        q: 'How much is a $100,000 salary biweekly in Chicago?',
+        a: 'About $2,860 per biweekly paycheck after tax — the $6,197 monthly take-home spread across 26 pay periods. Paid monthly, the full $6,197 lands in your account.',
+      },
+    ],
+  },
+  seattle: {
+    cityId: 'seattle',
+    bands: [80000, 100000, 130000, 160000, 200000],
+    flagship: { gross: 130000, netYear: 100121, netMonth: 8343, effPct: 23.0 },
+    intro:
+      'On a $130,000 salary in Seattle, your salary after tax is $100,121 a year — $8,343 a month. Washington is one of the few states with no personal income tax at all, so the payslip carries only federal income tax and FICA (Social Security and Medicare), plus a small state payroll contribution to the WA Cares long-term-care fund that applies to most employees. Total deductions come to 23.0% for a single filer — several points lighter than the same salary in California or New York. The table below runs the same calculation from $80,000 to $200,000, the band most Seattle tech salaries fall into.',
+    basisNote:
+      'Basis: single filer, standard deduction, Tax Year 2026 federal and FICA schedules; Washington levies no state income tax on wages, computed with LivWorthy\u2019s verified US tax engine. The $130,000 row matches the figure published in LivWorthy\u2019s Seattle salary guide, computed on the same verified engine. The remaining bands are calculator-computed for a single filer; they exclude 401(k) contributions, pre-tax benefits and itemized deductions.',
+    faqs: [
+      {
+        q: 'What is the salary after tax in Seattle on $130,000?',
+        a: '$8,343 a month — $100,121 a year. Federal income tax and FICA together take 23.0% of a single filer\u2019s $130,000 salary, and Washington adds no state income tax on wages.',
+      },
+      {
+        q: 'Does Washington really have no state income tax?',
+        a: 'On wages, yes — Washington has no personal income tax, which is a big part of Seattle\u2019s take-home advantage. The state does tax long-term capital gains above a high annual threshold, and most employees pay a small WA Cares Fund payroll contribution (under 1% of wages) toward long-term-care insurance.',
+      },
+      {
+        q: 'How much is a $130,000 salary biweekly in Seattle?',
+        a: 'About $3,851 per biweekly paycheck after tax — the $8,343 monthly take-home spread across 26 pay periods. Paid monthly, the full $8,343 lands in your account.',
       },
     ],
   },

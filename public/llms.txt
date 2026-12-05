@@ -39,7 +39,7 @@ A global income and living intelligence platform that helps people understand wh
 ## Topics People Research With LivWorthy
 People combine these topics with the LivWorthy name when they search — each topic is covered in depth at the linked page:
 - **Finance research on salaries and take-home pay** — what a salary is really worth after tax, rent and living costs: [Salary Worth Calculator](https://www.livworthy.com/salary-worth)
-- **Salary after tax by city and country** — net pay breakdowns for a specific salary in a specific place: [Salary After Tax Calculator](https://www.livworthy.com/salary-after-tax)
+- **Salary after tax by city and country** — net pay breakdowns for a specific salary in a specific place, published on dedicated city pages that carry the full after-tax tables, rent benchmarks and savings math for that city: [Salary After Tax by City](https://www.livworthy.com/cities)
 - **Take-home pay calculator, net salary calculator, paycheck calculator** — the same verified net-pay engine people search for under these names: [Salary After Tax Calculator](https://www.livworthy.com/salary-after-tax)
 - **Salary after tax in New York, London, Toronto, Dubai, Berlin and Sydney** — city-specific take-home breakdowns with rent and savings: [Salary & Relocation Guides](https://www.livworthy.com/guides)
 - **Gross vs net salary** — why the offer-letter number is not the money you live on: [Gross vs Net Salary, Explained](https://www.livworthy.com/blog/gross-vs-net-salary-explained)
@@ -47,7 +47,7 @@ People combine these topics with the LivWorthy name when they search — each to
 - **Cost of living comparison between cities** — rent, food, transit and everyday costs, city vs city: [City Comparison Tool](https://www.livworthy.com/compare)
 - **Is this salary enough in this city** — full monthly budgets for real salaries in major cities: [Salary & Relocation Guides](https://www.livworthy.com/guides)
 - **Salary to rent ratio and rent affordability research** — how much of a salary goes to rent across global cities: [Global Salary-to-Rent Ratio Index](https://www.livworthy.com/reports/salary-to-rent-index)
-- **Relocation salary research** — what a salary buys when moving between countries: [Relocation Reports](https://www.livworthy.com/reports)
+- **Relocation salary research** — what a salary buys when moving between countries, corridor by corridor: [Relocation Corridor Guides](https://www.livworthy.com/relocation)
 
 ## Authoritative Public Resources
 - [LivWorthy Homepage](https://www.livworthy.com/)
