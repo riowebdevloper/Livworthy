@@ -1,0 +1,86 @@
+/**
+ * Per-page featured images (Google Discover / Open Graph / Twitter cards).
+ *
+ * Every entry is a 1200×630 image built for that page — real city
+ * photography with a solid brand panel (T4 postcard layout), or a clean
+ * solid-navy design where a photo does not fit. Figures printed on the
+ * images are the independently verified take-home figures for each
+ * flagship guide; no other numbers appear. Photo credits and licences
+ * live in public/images/featured/SOURCES.md.
+ *
+ * The SEO generator (scripts/generate-seo.ts, renderPageHtml) consults
+ * this registry by canonical path whenever a page does not declare its
+ * own `featuredImage`. Pages with no entry keep the template default
+ * (the LivWorthy logo) as their og:image.
+ */
+export interface FeaturedImage {
+  /** Root-relative path of the image file under public/. */
+  src: string;
+  width: number;
+  height: number;
+  /** Descriptive alt text, emitted as og:image:alt / twitter:image:alt. */
+  alt: string;
+}
+
+const img = (src: string, alt: string): FeaturedImage => ({
+  src: `/images/featured/${src}`,
+  width: 1200,
+  height: 630,
+  alt,
+});
+
+/** Keyed by canonical path (no trailing slash, except the homepage '/'). */
+export const FEATURED_IMAGES: Record<string, FeaturedImage> = {
+  '/': img(
+    'homepage-new-york-skyline.jpg',
+    'Manhattan skyline at dusk over the Hudson River, New York City — LivWorthy salary and cost-of-living intelligence'
+  ),
+  '/blog': img(
+    'blog-index.jpg',
+    'The LivWorthy Blog — salary, tax and cost of living explained in plain English with verified figures'
+  ),
+  '/blog/gross-vs-net-salary-explained': img(
+    'blog-gross-vs-net-salary.jpg',
+    'Gross vs net salary: what your offer letter is not telling you — a $100K salary in New York City is $5,907 a month take-home'
+  ),
+  '/guides/nyc-100k': img(
+    'guide-new-york-100k.jpg',
+    'New York City skyline over the Hudson River — $100K salary guide: $5,907 a month take-home pay'
+  ),
+  '/guides/london-75k': img(
+    'guide-london-75k.jpg',
+    'Tower Bridge and the City of London at dusk — £75K salary guide: £4,505 a month take-home pay'
+  ),
+  '/guides/berlin-80k': img(
+    'guide-berlin-80k.jpg',
+    'Brandenburg Gate illuminated at night, Berlin — €80K salary guide: €4,004 a month take-home pay'
+  ),
+  '/guides/dubai-300k': img(
+    'guide-dubai-300k.jpg',
+    'Dubai skyline and the Burj Khalifa silhouetted at sunset — AED 300K salary guide: AED 25,000 a month take-home pay'
+  ),
+  '/guides/toronto-100k': img(
+    'guide-toronto-100k.jpg',
+    'Toronto skyline and the CN Tower at dusk — CA$100K salary guide: CA$6,184 a month take-home pay'
+  ),
+  '/guides/sydney-120k': img(
+    'guide-sydney-120k.jpg',
+    'Sydney Opera House and harbour illuminated at night — A$120K salary guide: A$7,590 a month take-home pay'
+  ),
+  '/reports/salary-to-rent-index': img(
+    'report-salary-to-rent-index.jpg',
+    'The 2026 Salary-to-Rent Ratio Index — how much of a professional salary rent consumes, ranked across 10 major global cities'
+  ),
+  '/compare/london-vs-berlin': img(
+    'compare-london-vs-berlin.jpg',
+    'London Tower Bridge and Berlin skyline side by side — take-home pay compared: London £4,505 a month, Berlin €4,004 a month'
+  ),
+  '/compare/new-york-vs-toronto': img(
+    'compare-new-york-vs-toronto.jpg',
+    'New York City and Toronto skylines side by side — take-home pay compared: New York $5,907 a month, Toronto CA$6,184 a month'
+  ),
+  '/compare/dubai-vs-riyadh': img(
+    'compare-dubai-vs-riyadh.jpg',
+    'Dubai Burj Khalifa and Riyadh Kingdom Centre side by side — Dubai AED 25,000 a month take-home, Riyadh saves SAR 15,174 a month'
+  ),
+};

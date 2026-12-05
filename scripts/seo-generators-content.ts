@@ -4,10 +4,15 @@ import { TRANSLATIONS, SUPPORTED_LOCALES, SupportedLocale, Tier1Locale, getDicti
 import { LATEST_STATUTORY_TAX_YEAR, TaxRegistry } from '../src/engines/tax/tax-registry';
 import { PLATFORM_IDENTITY } from '../src/data/transparency';
 import { ALL_EMPIRICAL_REPORTS } from '../src/data/reports-data';
+import type { FeaturedImage } from '../src/data/featured-images';
 
 export interface SeoPage {
   relativePath: string;
   canonicalUrl: string;
+  /** Optional per-page featured image (og:image / twitter:image). When
+   * omitted, the generator falls back to the FEATURED_IMAGES registry in
+   * src/data/featured-images.ts, then to the template logo image. */
+  featuredImage?: FeaturedImage;
   title: string;
   description: string;
   robots: 'index, follow' | 'noindex, follow';

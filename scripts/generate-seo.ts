@@ -25,6 +25,7 @@ import {
   createLocalizedPages,
   createEmpiricalReportsPages,
 } from './seo-generators-content';
+import { FEATURED_IMAGES, type FeaturedImage } from '../src/data/featured-images';
 import { VERIFIED_CITY_EDITORIAL, renderCityEditorialHtml } from '../src/data/city-editorial';
 import { cityAfterTaxFaqSchema } from '../src/data/city-after-tax';
 import { VERIFIED_COUNTRY_EDITORIAL, renderCountryEditorialHtml } from '../src/data/country-editorial';
@@ -40,6 +41,7 @@ const BASE_URL = 'https://www.livworthy.com';
 interface SeoPage {
   relativePath: string; // e.g. 'countries/us/index.html'
   canonicalUrl: string; // e.g. 'https://www.livworthy.com/countries/us'
+  featuredImage?: FeaturedImage; // per-page og:image; registry fallback in renderPageHtml
   title: string;
   description: string;
   robots: 'index, follow' | 'noindex, follow';
@@ -2427,6 +2429,7 @@ function renderPageHtml(
     title: string;
     description: string;
     canonicalUrl: string;
+    featuredImage?: FeaturedImage;
     robots: 'index, follow' | 'noindex, follow';
     bodyContent: string;
     structuredData?: any;
@@ -2572,6 +2575,27 @@ function renderPageHtml(
     /<meta\s+name="twitter:description"\s+content=".*?"\s*\/?>/i,
     `<meta name="twitter:description" content="${escapeHtml(page.description)}" />`
   );
+
+  // Per-page featured image for Google Discover and social cards. A page
+  // may declare its own via page.featuredImage; otherwise the registry in
+  // src/data/featured-images.ts is consulted by canonical path. Pages with
+  // neither (including every noindex page) keep the template's default
+  // logo og:image untouched. Indexable pages pair this with the
+  // max-image-preview:large robots meta emitted below, which is what lets
+  // Discover render the large image card.
+  const featuredImage =
+    page.featuredImage ?? FEATURED_IMAGES[page.canonicalUrl.replace(BASE_URL, '') || '/'];
+  if (featuredImage) {
+    const featuredUrl = `${BASE_URL}${featuredImage.src}`;
+    html = html.replace(
+      /<meta\s+property="og:image"\s+content=".*?"\s*\/?>/i,
+      `<meta property="og:image" content="${featuredUrl}" />\n    <meta property="og:image:width" content="${featuredImage.width}" />\n    <meta property="og:image:height" content="${featuredImage.height}" />\n    <meta property="og:image:alt" content="${escapeHtml(featuredImage.alt)}" />`
+    );
+    html = html.replace(
+      /<meta\s+name="twitter:image"\s+content=".*?"\s*\/?>/i,
+      `<meta name="twitter:image" content="${featuredUrl}" />\n    <meta name="twitter:image:alt" content="${escapeHtml(featuredImage.alt)}" />`
+    );
+  }
 
   // Ensure Robots meta tag. Indexable pages also opt into large image
   // previews (Google Discover requires max-image-preview:large for the big
