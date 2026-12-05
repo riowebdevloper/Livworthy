@@ -91,7 +91,7 @@ async function runMultilingualSeoSuite() {
     if (loc === 'en') {
       assert(html.includes('<meta name="robots" content="noindex, follow" />'), `/en is noindex, follow (Stage 4 duplicate demotion)`);
     } else {
-      assert(html.includes('<meta name="robots" content="index, follow" />'), `/${loc} is indexable`);
+      assert(html.includes('<meta name="robots" content="index, follow, max-image-preview:large" />'), `/${loc} is indexable`);
     }
 
     // Title check

@@ -219,16 +219,6 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
           'On a bi-weekly schedule (26 pay periods per year), $100,000 in NYC yields approximately $2,726 net per paycheck. On a semi-monthly schedule (twice per month / 24 pay periods), net pay is approximately $2,953 ($2,953.29 annualized) per paycheck, depending on employer payroll rounding and withholding selections.',
       },
       {
-        question: 'Is $100K considered high income in NYC?',
-        answer:
-          'In New York City, $100,000 is an upper-middle income for an individual, placing you above the citywide individual median worker income of roughly $65,000. However, due to high living costs and three layers of income tax, it is not considered "wealthy" in Manhattan.',
-      },
-      {
-        question: 'What is the monthly take-home on $100K in NYC?',
-        answer:
-          'Under 2026 statutory tax schedules (Federal, New York State, and NYC Resident Income Tax plus FICA), a single person earning $100,000 takes home approximately $5,907 per month ($70,879 annually), representing an effective tax rate of 29.1%.',
-      },
-      {
         question: 'Can you live alone in NYC on $100K?',
         answer:
           'Yes. Many NYC landlords look for an annual income of 40× monthly rent, which commonly corresponds to up to $2,500/month on a $100,000 salary. This budget can cover 1-bedroom apartments in parts of Brooklyn, Queens, uptown Manhattan, or modern studios.',
@@ -242,6 +232,16 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         question: 'Is $100K enough to live in Manhattan?',
         answer:
           'Yes, but living alone in prime downtown neighborhoods is challenging. You can comfortably live in Manhattan with a roommate, or rent an individual apartment in neighborhoods like the Upper East Side, Harlem, Washington Heights, or Inwood.',
+      },
+      {
+        question: 'How much tax do I pay on a $100,000 salary in NYC?',
+        answer:
+          'All-in deductions come to **29.1% of your salary** — roughly $29,100 a year out of $100,000. That stack is what makes NYC different: federal income tax, Social Security and Medicare, New York State tax, and New York City\'s own resident income tax all come off the same paycheck. LivWorthy\'s salary-after-tax calculator shows how the stack changes at other salary levels.',
+      },
+      {
+        question: 'How much can I save a month on $100K in NYC?',
+        answer:
+          'After tax ($5,907 in) and a typical one-bedroom rent ($2,655 out), a realistic saving figure is around **$1,660 a month** — if your other spending stays disciplined. Rent is the swing factor: every $200 less in rent is roughly $200 more saved. Try the numbers with your own rent in LivWorthy\'s NYC salary guide.',
       },
     ],
     relatedLinks: [
@@ -925,6 +925,9 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
       { question: 'Is £75K enough for a couple in London?', answer: 'Yes. A couple can live comfortably on a single £75K income if renting in Zones 2–3 and maintaining moderate leisure spending.' },
       { question: 'What percentile is £75K in the UK?', answer: '£75,000 places an earner in the top 10% of all UK income earners and top 15% in London.' },
       { question: 'How much council tax do you pay in London?', answer: 'Council tax ranges from £1,100 to £2,400 annually depending on borough and property valuation band. Single occupants receive a 25% discount.' },
+      { question: 'Is £75K a good salary in London?', answer: 'Yes — it\'s a strong London salary. £4,505 a month net covers a Zone 2 one-bedroom (£1,950) with room to spare, and still leaves roughly £1,285 a month going into savings. It won\'t make London feel cheap, but you\'re comfortably ahead of the typical London earner. Our £75K in London guide breaks the whole month down.' },
+      { question: 'How much tax do I pay on £75,000?', answer: 'In total, about **£20,940 a year — 27.9% of your salary** — comes off in Income Tax and employee National Insurance, leaving £54,060. At £75,000 you\'re a higher-rate taxpayer: the slice of pay above £50,270 is taxed at 40%, which is why the percentage feels steep. LivWorthy\'s UK tax calculator shows the year-by-year picture for your exact salary.' },
+      { question: 'How much rent can I afford on a £75K salary in London?', answer: 'Letting agents will typically approve you up to **£2,500 a month** (they check that your salary is at least 30× the monthly rent). A more comfortable target is around 30% of your take-home — roughly £1,350 — but real Zone 2 one-bedrooms sit at about **£1,950**, which is the figure most single renters on £75K actually pay. LivWorthy\'s rent affordability calculator tests any rent against your real net pay.' },
     ],
     relatedLinks: [
       { title: 'Is £100K a Good Salary in London?', url: '/guides/london-100k', description: 'Analyze the six-figure £100K milestone in London.', category: 'guide' },
@@ -1386,6 +1389,9 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
       { question: 'How much does rent cost in Dubai for a 1-bedroom?', answer: 'A 1-bedroom apartment in popular expat areas (Dubai Marina, Downtown, JLT) costs between 70,000 and 95,000 AED annually (roughly 5,800 to 7,900 AED/month).' },
       { question: 'What is the 5% Dubai housing fee?', answer: 'The Dubai Municipality charges a 5% housing fee on annual rent, broken down into 12 equal installments and added to your monthly DEWA electricity and water bill.' },
       { question: 'Does Dubai have income tax for foreigners?', answer: 'No. Foreign nationals working in Dubai pay 0% UAE personal income tax on employment salaries.' },
+      { question: 'Is AED 300,000 a good salary in Dubai?', answer: 'Yes — it\'s a strong professional salary, and the 0% income tax makes it go further than the same headline almost anywhere else. You keep the full **AED 25,000 a month**, and even after AED 7,200 for a one-bedroom in Dubai Marina, saving around AED 9,200 a month is realistic. Our AED 300K in Dubai guide lays out the full monthly budget.' },
+      { question: 'How much can I save a month in Dubai on AED 300,000?', answer: 'Around **AED 9,200 a month** is realistic — that\'s what\'s left of your AED 25,000 after Marina rent (AED 7,200) and a comfortable day-to-day lifestyle. Saving over a third of a tax-free salary is why Dubai relocations are often treated as a few-year wealth-building move. Run your own rent and lifestyle through LivWorthy\'s Dubai salary calculator.' },
+      { question: 'Do I need to file a tax return in Dubai?', answer: 'No — for employment income there\'s no personal income tax in the UAE, so there\'s no individual tax return to file on your salary. (Your home country may still have its own rules if you remain tax-resident there, which is worth checking before you move.) Our Dubai guide covers the admin side of relocating on an AED 300K package.' },
     ],
     relatedLinks: [
       { title: 'Dubai Salary After Tax Calculator', url: '/salary-after-tax/dubai', description: 'Explore net pay and living expenses in Dubai.', category: 'tool' },
@@ -1707,6 +1713,9 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
       { question: 'How much rent can you afford on CA$100K in Toronto?', answer: 'Under the standard 30% to 40% housing guideline, you can comfortably spend up to CA$2,400–CA$2,500 per month on rent.' },
       { question: 'What is the median individual income in Toronto?', answer: 'The median individual full-time employment income in the Toronto census metropolitan area is approximately CA$58,000.' },
       { question: 'What are CPP and EI deductions in Ontario?', answer: 'In 2026, employees contribute 5.95% to the Canada Pension Plan (up to the YMPE cap) plus CPP2 enhancement, and 1.63% to Employment Insurance (up to the annual cap).' },
+      { question: 'Is a $100,000 salary good in Toronto?', answer: 'Yes — it\'s a solid, above-median Toronto income for one person. You take home CA$6,184 a month, and even with a typical one-bedroom at CA$2,450, you can still put aside roughly CA$1,988 a month. It doesn\'t stretch to a house purchase on one income easily, but for renting and saving it\'s genuinely comfortable. Our CA$100K in Toronto guide shows the full breakdown.' },
+      { question: 'How much tax do I pay on $100,000 in Ontario?', answer: 'All deductions together take **25.8% of your salary** — about CA$25,800 a year across federal income tax, Ontario income tax, Canada Pension Plan (CPP) contributions and Employment Insurance (EI) premiums. That leaves CA$74,200 a year, or CA$6,184 a month. LivWorthy\'s Ontario tax calculator shows how the total changes at other incomes.' },
+      { question: 'How much is $100,000 biweekly in Toronto?', answer: 'On the standard 26 biweekly pay periods, CA$100,000 in Toronto works out to roughly **CA$2,854 per paycheck** after tax, CPP and EI. Monthly, that\'s CA$6,184 in your account. LivWorthy\'s paycheck calculator can break any Canadian salary down by pay period and province.' },
     ],
     relatedLinks: [
       { title: 'Toronto City Intelligence Hub', url: '/cities/toronto', description: 'Explore Toronto taxes, COL, and living benchmarks.', category: 'city' },
@@ -2007,6 +2016,9 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
       { question: 'What is the median salary in Sydney?', answer: 'The median full-time wage in Sydney is approximately A$90,000 per year.' },
       { question: 'How much is average rent in Sydney per week?', answer: 'Median rent for a 1-bedroom apartment in Sydney is roughly A$650 to A$750 per week (~A$2,800–A$3,250/month).' },
       { question: 'Do Australian states have separate income taxes?', answer: 'No. Australia levies personal income tax exclusively at the federal level through the ATO. There are no state or city income taxes.' },
+      { question: 'Is $120,000 a good salary in Sydney?', answer: 'Yes — it\'s above the typical full-time wage and supports a comfortable single lifestyle, even in Australia\'s most expensive city. From A$7,590 a month, a typical rental at A$2,950 still leaves around A$2,540 a month to save. The catch is property: renting is fine on $120K, buying solo in Sydney is the hard part. Our A$120K in Sydney guide works through the month in full.' },
+      { question: 'How much tax do I pay on $120,000 in Australia?', answer: 'Total deductions are **24.1% of your salary** — roughly A$28,920 a year across income tax and the 2% Medicare levy, leaving A$91,080. Only part of your pay is taxed at your top bracket rate; the lower slices are taxed at lower rates, which is why the overall percentage is well below the headline bracket. LivWorthy\'s Australian tax calculator shows the bracket-by-bracket maths for any salary.' },
+      { question: 'How much super does my employer pay on a $120,000 salary?', answer: 'At the 12% superannuation guarantee rate, your employer contributes **A$14,400 a year** into your super fund — on top of your salary when your package is quoted as salary plus super. It doesn\'t reduce your A$7,590 monthly take-home at all; it\'s extra money building your retirement balance. LivWorthy\'s superannuation calculator projects what that adds up to over time.' },
     ],
     relatedLinks: [
       { title: 'Sydney City Intelligence', url: '/cities/sydney', description: 'Explore Sydney cost of living and tax tables.', category: 'city' },
@@ -2109,6 +2121,9 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
       { question: 'What is Church Tax in Germany?', answer: 'Registered members of Catholic or Protestant churches pay an additional 8% to 9% of their income tax as church tax (Kirchensteuer). Non-members pay €0.' },
       { question: 'Is health insurance included in German tax deductions?', answer: 'Yes. Statutory health insurance is deducted directly from payroll, providing complete medical and hospital coverage without private deductibles.' },
       { question: 'What is the median salary in Berlin?', answer: 'The median full-time salary in Berlin is approximately €46,000 per year.' },
+      { question: 'Is €80,000 a good salary in Berlin?', answer: 'Yes — it\'s an upper-tier Berlin salary, the kind associated with senior tech and managerial roles. The headline shrinks to €4,004 a month after deductions, but Berlin\'s costs are moderate for a Western European capital: a typical one-bed at €1,250 still leaves you saving around €1,670 a month. Our €80K in Berlin guide works through the full monthly picture.' },
+      { question: 'How much tax do I pay on €80,000 in Germany?', answer: 'Total deductions are **39.9% of your gross**. They come in two blocks: income tax (Lohnsteuer) of €15,694 a year, and social contributions (Sozialabgaben — pension, health, unemployment and long-term care insurance) of €16,257 a year. Together that\'s €31,951, leaving €48,049 net. LivWorthy\'s Germany calculator breaks down each block for any salary.' },
+      { question: 'How much rent can I afford in Berlin on €80,000?', answer: 'A typical modern one-bedroom (Warmmiete, heating included) runs about **€1,250 a month** — roughly 31% of your €4,004 take-home, which sits right at the classic affordability line. That\'s far more comfortable than London or NYC at a similar salary level. LivWorthy\'s Berlin cost-of-living guide shows rents alongside the rest of the monthly budget.' },
     ],
     relatedLinks: [
       { title: 'Berlin City Intelligence', url: '/cities/berlin', description: 'Explore Berlin cost of living and tax tables.', category: 'city' },

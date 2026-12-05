@@ -2517,8 +2517,13 @@ function renderPageHtml(
     `<meta name="twitter:description" content="${escapeHtml(page.description)}" />`
   );
 
-  // Ensure Robots meta tag
-  const robotsTag = `<meta name="robots" content="${page.robots}" />`;
+  // Ensure Robots meta tag. Indexable pages also opt into large image
+  // previews (Google Discover requires max-image-preview:large for the big
+  // image card). page.robots itself stays exactly 'index, follow' /
+  // 'noindex, follow' — sitemap building and the Stage 4 demotion pass
+  // compare it by strict equality; only the emitted meta is extended.
+  const robotsContent = isIndexable ? 'index, follow, max-image-preview:large' : page.robots;
+  const robotsTag = `<meta name="robots" content="${robotsContent}" />`;
   if (html.includes('<meta name="robots"')) {
     html = html.replace(/<meta\s+name="robots"\s+content=".*?"\s*\/?>/i, robotsTag);
   } else {

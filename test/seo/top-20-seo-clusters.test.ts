@@ -97,8 +97,8 @@ export function runTop20SeoTests() {
       );
     } else {
       assert(
-        html.includes('<meta name="robots" content="index, follow" />'),
-        `[Robots] ${slug} must be index, follow`
+        html.includes('<meta name="robots" content="index, follow, max-image-preview:large" />'),
+        `[Robots] ${slug} must be index, follow, max-image-preview:large`
       );
       assert(
         allSitemapsContent.includes(`<loc>${expectedCanonical}</loc>`),
