@@ -31,6 +31,7 @@ export const SalaryAfterTaxView: React.FC<SalaryAfterTaxViewProps> = ({
     return getDefaultSalaryForCurrency(loc.currency);
   });
   const [filingStatus, setFilingStatus] = useState<FilingStatus>('single');
+  const [thirtyPercentRuling, setThirtyPercentRuling] = useState<boolean>(false);
   const [taxYear, setTaxYear] = useState<number>(LATEST_VERIFIED_TAX_YEAR);
   const [payFrequency, setPayFrequency] = useState<'annual' | 'monthly' | 'biweekly'>('annual');
   const [taxResult, setTaxResult] = useState<TaxResult | null>(null);
@@ -74,6 +75,7 @@ export const SalaryAfterTaxView: React.FC<SalaryAfterTaxViewProps> = ({
             filingStatus,
             dependentsCount: 0,
             taxYear,
+            thirtyPercentRuling: city.countryId === 'NL' ? thirtyPercentRuling : undefined,
           },
           { signal: controller.signal }
         );
@@ -97,7 +99,7 @@ export const SalaryAfterTaxView: React.FC<SalaryAfterTaxViewProps> = ({
       clearTimeout(timer);
       controller.abort();
     };
-  }, [grossSalaryMajor, selectedCityId, filingStatus, taxYear, currency, city, onCalculationResult]);
+  }, [grossSalaryMajor, selectedCityId, filingStatus, taxYear, thirtyPercentRuling, currency, city, onCalculationResult]);
 
   const getFreqAmount = (annualMinor: number) => {
     if (payFrequency === 'monthly') return Math.round(annualMinor / 12);
@@ -237,6 +239,30 @@ export const SalaryAfterTaxView: React.FC<SalaryAfterTaxViewProps> = ({
             </select>
           </div>
         </div>
+
+        {/* Netherlands expatregeling (30% ruling) opt-in — NL locations only */}
+        {city.countryId === 'NL' && (
+          <div className="mt-6 pt-4 border-t border-[#F7F8F5]">
+            <label htmlFor="thirty-percent-ruling-toggle" className="flex items-start space-x-3 cursor-pointer">
+              <input
+                id="thirty-percent-ruling-toggle"
+                type="checkbox"
+                checked={thirtyPercentRuling}
+                onChange={(e) => setThirtyPercentRuling(e.target.checked)}
+                className="mt-0.5 h-4 w-4 rounded border-[#DCE3E0] accent-[#167D75]"
+              />
+              <span>
+                <span className="block text-xs font-semibold text-[#102A2E] uppercase tracking-wider">
+                  {dict.calculator.thirtyPercentRulingLabel || '30% ruling (expat scheme)'}
+                </span>
+                <span className="block text-xs text-[#60706D] mt-0.5">
+                  {dict.calculator.thirtyPercentRulingHelp ||
+                    'I have a valid 30% ruling decision (beschikking) from the Dutch Belastingdienst'}
+                </span>
+              </span>
+            </label>
+          </div>
+        )}
 
         {/* Frequency Toggle */}
         <div className="mt-6 pt-4 border-t border-[#F7F8F5] flex flex-wrap items-center justify-between gap-3">

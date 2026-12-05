@@ -69,6 +69,8 @@ export const urDictionary: I18nDictionary = {
     taxYearLabel: 'ٹیکس سال',
     filingStatusLabel: 'فائلنگ کی حیثیت',
     dependentsLabel: 'زیر کفالت افراد',
+    thirtyPercentRulingLabel: '30% رولنگ (ایکسپیٹ اسکیم)',
+    thirtyPercentRulingHelp: 'میرے پاس ڈچ ٹیکس انتظامیہ (Belastingdienst) کا درست 30% رولنگ فیصلہ ہے',
     btnCalculate: 'خالص تنخواہ اور قوتِ خرید کا حساب لگائیں',
     quickScenarios: {
       nyc100k: 'نیویارک $100k اکیلا',

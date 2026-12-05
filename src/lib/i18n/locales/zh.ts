@@ -69,6 +69,8 @@ export const zhDictionary: I18nDictionary = {
     taxYearLabel: '适用税年',
     filingStatusLabel: '报税身份',
     dependentsLabel: '供养亲属人数',
+    thirtyPercentRulingLabel: '30% 外籍人士免税规则',
+    thirtyPercentRulingHelp: '我持有荷兰税务局 (Belastingdienst) 出具的有效30%免税规则决定',
     btnCalculate: '测算税后到手收入与实际购买力',
     quickScenarios: {
       nyc100k: '纽约 $100k 单身',

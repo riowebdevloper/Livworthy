@@ -69,6 +69,8 @@ export const deDictionary: I18nDictionary = {
     taxYearLabel: 'Steuerjahr',
     filingStatusLabel: 'Steuerklasse / Familienstand',
     dependentsLabel: 'Unterhaltsberechtigte Kinder',
+    thirtyPercentRulingLabel: '30%-Regelung (Expat-Regelung)',
+    thirtyPercentRulingHelp: 'Ich habe einen gültigen Bescheid zur niederländischen 30%-Regelung (Belastingdienst)',
     btnCalculate: 'Nettogehalt & Kaufkraft berechnen',
     quickScenarios: {
       nyc100k: 'NYC $100k Single',

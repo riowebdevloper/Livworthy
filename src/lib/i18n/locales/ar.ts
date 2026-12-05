@@ -69,6 +69,8 @@ export const arDictionary: I18nDictionary = {
     taxYearLabel: 'السنة الضريبية',
     filingStatusLabel: 'الحالة الاجتماعية / الإقرار',
     dependentsLabel: 'المعالون',
+    thirtyPercentRulingLabel: 'قاعدة 30٪ للمغتربين',
+    thirtyPercentRulingHelp: 'لدي قرار ساري المفعول بشأن قاعدة 30٪ من مصلحة الضرائب الهولندية (Belastingdienst)',
     btnCalculate: 'حساب الراتب الصافي والقوة الشرائية',
     quickScenarios: {
       nyc100k: 'نيويورك 100 ألف $ أعزب',

@@ -513,7 +513,7 @@ var COUNTRIES = {
   AU: { id: "AU", name: "Australia", defaultCurrency: "AUD", verificationStatus: "VERIFIED" },
   DE: { id: "DE", name: "Germany", defaultCurrency: "EUR", verificationStatus: "VERIFIED" },
   FR: { id: "FR", name: "France", defaultCurrency: "EUR", verificationStatus: "LIMITED", notes: "Imp\xF4t sur le revenu schedules verified; localized quotient familial pending." },
-  NL: { id: "NL", name: "Netherlands", defaultCurrency: "EUR", verificationStatus: "LIMITED", notes: "Box 1 schedules verified; 30% ruling exemption toggle pending." },
+  NL: { id: "NL", name: "Netherlands", defaultCurrency: "EUR", verificationStatus: "LIMITED", notes: "Box 1 schedules verified; 30% ruling (expatregeling) exemption toggle available with salary norm and WNT cap." },
   CH: { id: "CH", name: "Switzerland", defaultCurrency: "CHF", verificationStatus: "LIMITED", notes: "Cantonal/municipal tax multipliers pending." },
   IE: { id: "IE", name: "Ireland", defaultCurrency: "EUR", verificationStatus: "LIMITED", notes: "Standard cut-off rates verified." },
   AE: { id: "AE", name: "United Arab Emirates", defaultCurrency: "AED", verificationStatus: "VERIFIED" },
@@ -2230,6 +2230,20 @@ var EVIDENCE_SOURCES = {
     verifiedAt: "2026-01-10",
     verifiedBy: "Senior Financial Systems Engineer",
     notes: "National insurance premiums (AOW, Anw, Wlz) integrated into the first tax bracket."
+  },
+  "belastingdienst-expatregeling-30pct": {
+    id: "belastingdienst-expatregeling-30pct",
+    organization: "Belastingdienst (Dutch Tax and Customs Administration)",
+    sourceType: "Government / Tax Authority",
+    canonicalReference: "Expatregeling (30%-regeling): voorwaarden, salarisnormen en WNT-plafond (art. 31a Wet LB 1964; art. 10ea\u201310eb Uitvoeringsbesluit LB 1965)",
+    url: "https://www.belastingdienst.nl/wps/wcm/connect/en/individuals/content/coming-to-work-in-the-netherlands-30-percent-facility",
+    jurisdiction: "Netherlands",
+    reliabilityTier: "Tier 1",
+    retrievedAt: "2026-12-05",
+    effectiveDate: "2026-01-01",
+    verifiedAt: "2026-12-05",
+    verifiedBy: "Lead Financial Systems Engineer",
+    notes: "Up to 30% of salary payable tax-free for recruited-from-abroad employees with specific expertise. Salary norm (taxable salary excluding allowance must exceed): \u20AC46,107 (2024), \u20AC46,660 (2025), \u20AC48,013 (2026); reduced norm under-30 with master\u2019s degree: \u20AC35,048 / \u20AC35,468 / \u20AC36,497. Allowance base capped at WNT norm \u20AC233,000 (2024), \u20AC246,000 (2025), \u20AC262,000 (2026) \u2014 maximum allowance \u20AC78,600 in 2026. Decision (beschikking) valid up to 5 years; 150 km / 16-of-24-months residence condition. Announced: rate falls to 27% from 1 January 2027 for rulings started on/after 1 January 2024 (business.gov.nl) \u2014 not modeled, as 2027 schedules are unverified."
   },
   "nl-cbs-amsterdam-2024": {
     id: "nl-cbs-amsterdam-2024",
@@ -5368,49 +5382,59 @@ var NetherlandsTaxAdapter = class {
     const requestedYear = profile.taxYear || context.taxYear || 2026;
     const taxYear = requestedYear <= 2024 ? 2024 : requestedYear === 2025 ? 2025 : 2026;
     const isHistorical2024 = taxYear === 2024;
+    let rulingAllowanceMinor = 0;
+    if (profile.thirtyPercentRuling) {
+      const salaryNorm = taxYear === 2024 ? 46107 : taxYear === 2025 ? 46660 : 48013;
+      const rulingCap = taxYear === 2024 ? 233e3 : taxYear === 2025 ? 246e3 : 262e3;
+      rulingAllowanceMinor = Math.round(0.3 * Math.min(grossMajor, rulingCap) * 100);
+      if (grossMinor - rulingAllowanceMinor <= salaryNorm * 100) {
+        rulingAllowanceMinor = Math.max(0, grossMinor - salaryNorm * 100);
+      }
+    }
+    const taxableMajor = (grossMinor - rulingAllowanceMinor) / 100;
     const bracket1Cap = isHistorical2024 ? 75518 : 76817;
     const bracket1Rate = isHistorical2024 ? 0.3697 : 0.3582;
     const bracket2Rate = 0.495;
     let grossTax = 0;
-    if (grossMajor <= bracket1Cap) {
-      grossTax = grossMajor * bracket1Rate;
+    if (taxableMajor <= bracket1Cap) {
+      grossTax = taxableMajor * bracket1Rate;
     } else {
-      grossTax = bracket1Cap * bracket1Rate + (grossMajor - bracket1Cap) * bracket2Rate;
+      grossTax = bracket1Cap * bracket1Rate + (taxableMajor - bracket1Cap) * bracket2Rate;
     }
     let generalCredit = 0;
     const maxGenCredit = isHistorical2024 ? 3362 : 3068;
     const genThreshold = isHistorical2024 ? 24812 : 28406;
     const genTaperRate = isHistorical2024 ? 0.0663 : 0.06337;
-    if (grossMajor <= genThreshold) {
+    if (taxableMajor <= genThreshold) {
       generalCredit = maxGenCredit;
-    } else if (grossMajor < bracket1Cap) {
-      generalCredit = Math.max(0, maxGenCredit - (grossMajor - genThreshold) * genTaperRate);
+    } else if (taxableMajor < bracket1Cap) {
+      generalCredit = Math.max(0, maxGenCredit - (taxableMajor - genThreshold) * genTaperRate);
     }
     let labourCredit = 0;
     if (isHistorical2024) {
-      if (grossMajor <= 11490) {
-        labourCredit = grossMajor * 0.08425;
-      } else if (grossMajor <= 24820) {
-        labourCredit = 968 + (grossMajor - 11490) * 0.31433;
-      } else if (grossMajor <= 39957) {
-        labourCredit = 5158 + (grossMajor - 24820) * 0.02471;
+      if (taxableMajor <= 11490) {
+        labourCredit = taxableMajor * 0.08425;
+      } else if (taxableMajor <= 24820) {
+        labourCredit = 968 + (taxableMajor - 11490) * 0.31433;
+      } else if (taxableMajor <= 39957) {
+        labourCredit = 5158 + (taxableMajor - 24820) * 0.02471;
       } else {
-        labourCredit = Math.max(0, 5532 - (grossMajor - 39957) * 0.0651);
+        labourCredit = Math.max(0, 5532 - (taxableMajor - 39957) * 0.0651);
       }
     } else {
-      if (grossMajor <= 11500) {
-        labourCredit = grossMajor * 0.084;
-      } else if (grossMajor <= 25e3) {
-        labourCredit = 966 + (grossMajor - 11500) * 0.314;
-      } else if (grossMajor <= 4e4) {
-        labourCredit = 5205 + (grossMajor - 25e3) * 0.024;
+      if (taxableMajor <= 11500) {
+        labourCredit = taxableMajor * 0.084;
+      } else if (taxableMajor <= 25e3) {
+        labourCredit = 966 + (taxableMajor - 11500) * 0.314;
+      } else if (taxableMajor <= 4e4) {
+        labourCredit = 5205 + (taxableMajor - 25e3) * 0.024;
       } else {
-        labourCredit = Math.max(0, 5599 - (grossMajor - 4e4) * 0.0651);
+        labourCredit = Math.max(0, 5599 - (taxableMajor - 4e4) * 0.0651);
       }
     }
     const totalCredits = generalCredit + labourCredit;
     const netTax = Math.max(0, grossTax - totalCredits);
-    const volksverzekeringenShare = Math.min(grossMajor, bracket1Cap) * 0.2765;
+    const volksverzekeringenShare = Math.min(taxableMajor, bracket1Cap) * 0.2765;
     const nationalInsuranceMinor = Math.round(Math.min(netTax, volksverzekeringenShare) * 100);
     const incomeTaxMinor = Math.round(Math.max(0, netTax - nationalInsuranceMinor / 100) * 100);
     const totalDeductionsMinor = Math.round(netTax * 100);
@@ -5436,11 +5460,22 @@ var NetherlandsTaxAdapter = class {
         evidenceRefId: isHistorical2024 ? "belastingdienst-premies-2024" : evidenceRef
       }
     ];
+    if (rulingAllowanceMinor > 0) {
+      components.push({
+        id: "nl-expatregeling-30pct",
+        name: "Expatregeling (30% Ruling) \u2014 Belastingvrije Vergoeding",
+        authority: "Belastingdienst",
+        category: "federal",
+        amount: fromMinor(-rulingAllowanceMinor, "EUR"),
+        effectiveRate: -rulingAllowanceMinor / (grossMinor || 1),
+        evidenceRefId: "belastingdienst-expatregeling-30pct"
+      });
+    }
     const taxRuleVersion = isHistorical2024 ? "Belastingdienst-2024.1" : `NL-BELASTING-${taxYear}.1`;
     return {
       status: "CALCULATED",
       grossIncome: grossCompensation,
-      taxableIncome: grossCompensation,
+      taxableIncome: fromMinor(grossMinor - rulingAllowanceMinor, "EUR"),
       deductions: fromMinor(Math.round(totalCredits * 100), "EUR"),
       federalTax: fromMinor(incomeTaxMinor, "EUR"),
       stateTax: createMoney(0, "EUR"),
@@ -5452,10 +5487,10 @@ var NetherlandsTaxAdapter = class {
       monthlyNetIncome: fromMinor(Math.round(netIncomeMinor / 12), "EUR"),
       biweeklyNetIncome: fromMinor(Math.round(netIncomeMinor / 26), "EUR"),
       effectiveTaxRate: totalDeductionsMinor / (grossMinor || 1),
-      marginalTaxRate: grossMajor > bracket1Cap ? 0.495 : bracket1Rate,
+      marginalTaxRate: taxableMajor > bracket1Cap ? 0.495 : bracket1Rate,
       components,
       taxRuleVersion,
-      evidenceSourceIds: [evidenceRef]
+      evidenceSourceIds: rulingAllowanceMinor > 0 ? [evidenceRef, "belastingdienst-expatregeling-30pct"] : [evidenceRef]
     };
   }
 };
@@ -6417,7 +6452,7 @@ var TaxRegistry = class {
       NL: {
         name: "Netherlands",
         status: "LIMITED",
-        notes: "Box 1 progressive scale and basic tax credits; 30% ruling and complex asset boxes not modeled."
+        notes: "Box 1 progressive scale and basic tax credits; 30% ruling (expatregeling) modeled as an opt-in toggle with salary norm and WNT cap; complex asset boxes not modeled."
       },
       CH: {
         name: "Switzerland",
@@ -8254,7 +8289,7 @@ var CapabilityResolver = class {
           break;
         case "NL":
           taxRuleVersion = isHistorical2024 ? "Belastingdienst-2024.1" : "NL-BELASTING-2026.1";
-          limitations.push("Box 1 income tax & national insurance; 30% ruling not applied.");
+          limitations.push("Box 1 income tax & national insurance; 30% ruling (expatregeling) applied only when the opt-in toggle is selected.");
           break;
         case "IE":
           taxRuleVersion = isHistorical2024 ? "Revenue-2024.1" : "IE-REVENUE-2026.1";
@@ -8310,7 +8345,8 @@ var TIER_1_LOCALES = [
   "hi",
   "ur",
   "zh",
-  "ja"
+  "ja",
+  "nl"
 ];
 var SUPPORTED_LOCALES = {
   // Tier 1 Production Locales (Full UI + SEO + Sitemaps)
@@ -8454,10 +8490,10 @@ var SUPPORTED_LOCALES = {
     dir: "ltr",
     flag: "\u{1F1F3}\u{1F1F1}",
     script: "Latn",
-    tier: 2,
+    tier: 1,
     intlLocale: "nl-NL",
-    lifecycleStatus: "PUBLISHED_UI",
-    isIndexable: false
+    lifecycleStatus: "INDEXABLE",
+    isIndexable: true
   },
   ko: {
     code: "ko",
@@ -9091,6 +9127,8 @@ var enDictionary = {
     taxYearLabel: "Tax Year",
     filingStatusLabel: "Filing Status",
     dependentsLabel: "Dependents",
+    thirtyPercentRulingLabel: "30% ruling (expat scheme)",
+    thirtyPercentRulingHelp: "I have a valid 30% ruling decision (beschikking) from the Dutch Belastingdienst",
     btnCalculate: "Calculate Take-Home & Living Worth",
     quickScenarios: {
       nyc100k: "NYC $100k Single",
@@ -9368,6 +9406,8 @@ var esDictionary = {
     taxYearLabel: "A\xF1o Fiscal",
     filingStatusLabel: "Estado Civil / Declaraci\xF3n",
     dependentsLabel: "Personas a Cargo",
+    thirtyPercentRulingLabel: "R\xE9gimen del 30% para expatriados",
+    thirtyPercentRulingHelp: "Tengo una resoluci\xF3n v\xE1lida del r\xE9gimen neerland\xE9s del 30% (Belastingdienst)",
     btnCalculate: "Calcular Salario Neto y Poder Adquisitivo",
     quickScenarios: {
       nyc100k: "NYC $100k Soltero",
@@ -9645,6 +9685,8 @@ var frDictionary = {
     taxYearLabel: "Ann\xE9e Fiscale",
     filingStatusLabel: "Statut Fiscal / D\xE9claration",
     dependentsLabel: "Personnes \xE0 Charge",
+    thirtyPercentRulingLabel: "R\xE9gime des 30 % (expatri\xE9s)",
+    thirtyPercentRulingHelp: "Je dispose d\u2019une d\xE9cision valide au titre du r\xE9gime n\xE9erlandais des 30 % (Belastingdienst)",
     btnCalculate: "Calculer le Salaire Net et le Pouvoir d\u2019Achat",
     quickScenarios: {
       nyc100k: "NYC $100k C\xE9libataire",
@@ -9922,6 +9964,8 @@ var arDictionary = {
     taxYearLabel: "\u0627\u0644\u0633\u0646\u0629 \u0627\u0644\u0636\u0631\u064A\u0628\u064A\u0629",
     filingStatusLabel: "\u0627\u0644\u062D\u0627\u0644\u0629 \u0627\u0644\u0627\u062C\u062A\u0645\u0627\u0639\u064A\u0629 / \u0627\u0644\u0625\u0642\u0631\u0627\u0631",
     dependentsLabel: "\u0627\u0644\u0645\u0639\u0627\u0644\u0648\u0646",
+    thirtyPercentRulingLabel: "\u0642\u0627\u0639\u062F\u0629 30\u066A \u0644\u0644\u0645\u063A\u062A\u0631\u0628\u064A\u0646",
+    thirtyPercentRulingHelp: "\u0644\u062F\u064A \u0642\u0631\u0627\u0631 \u0633\u0627\u0631\u064A \u0627\u0644\u0645\u0641\u0639\u0648\u0644 \u0628\u0634\u0623\u0646 \u0642\u0627\u0639\u062F\u0629 30\u066A \u0645\u0646 \u0645\u0635\u0644\u062D\u0629 \u0627\u0644\u0636\u0631\u0627\u0626\u0628 \u0627\u0644\u0647\u0648\u0644\u0646\u062F\u064A\u0629 (Belastingdienst)",
     btnCalculate: "\u062D\u0633\u0627\u0628 \u0627\u0644\u0631\u0627\u062A\u0628 \u0627\u0644\u0635\u0627\u0641\u064A \u0648\u0627\u0644\u0642\u0648\u0629 \u0627\u0644\u0634\u0631\u0627\u0626\u064A\u0629",
     quickScenarios: {
       nyc100k: "\u0646\u064A\u0648\u064A\u0648\u0631\u0643 100 \u0623\u0644\u0641 $ \u0623\u0639\u0632\u0628",
@@ -10199,6 +10243,8 @@ var deDictionary = {
     taxYearLabel: "Steuerjahr",
     filingStatusLabel: "Steuerklasse / Familienstand",
     dependentsLabel: "Unterhaltsberechtigte Kinder",
+    thirtyPercentRulingLabel: "30%-Regelung (Expat-Regelung)",
+    thirtyPercentRulingHelp: "Ich habe einen g\xFCltigen Bescheid zur niederl\xE4ndischen 30%-Regelung (Belastingdienst)",
     btnCalculate: "Nettogehalt & Kaufkraft berechnen",
     quickScenarios: {
       nyc100k: "NYC $100k Single",
@@ -10476,6 +10522,8 @@ var ptDictionary = {
     taxYearLabel: "Ano Fiscal",
     filingStatusLabel: "Estado Civil / Declara\xE7\xE3o",
     dependentsLabel: "Dependentes",
+    thirtyPercentRulingLabel: "Regime de 30% para expatriados",
+    thirtyPercentRulingHelp: "Tenho uma decis\xE3o v\xE1lida do regime neerland\xEAs de 30% (Belastingdienst)",
     btnCalculate: "Calcular Sal\xE1rio L\xEDquido e Poder de Compra",
     quickScenarios: {
       nyc100k: "NYC $100k Solteiro",
@@ -10753,6 +10801,8 @@ var hiDictionary = {
     taxYearLabel: "\u0915\u0930 \u0935\u0930\u094D\u0937",
     filingStatusLabel: "\u092B\u093E\u0907\u0932\u093F\u0902\u0917 \u0938\u094D\u0925\u093F\u0924\u093F",
     dependentsLabel: "\u0906\u0936\u094D\u0930\u093F\u0924",
+    thirtyPercentRulingLabel: "30% \u0930\u0942\u0932\u093F\u0902\u0917 (\u092A\u094D\u0930\u0935\u093E\u0938\u0940 \u092F\u094B\u091C\u0928\u093E)",
+    thirtyPercentRulingHelp: "\u092E\u0947\u0930\u0947 \u092A\u093E\u0938 \u0921\u091A \u0915\u0930 \u092A\u094D\u0930\u0936\u093E\u0938\u0928 (Belastingdienst) \u0915\u093E \u0935\u0948\u0927 30% \u0930\u0942\u0932\u093F\u0902\u0917 \u0928\u093F\u0930\u094D\u0923\u092F \u0939\u0948",
     btnCalculate: "\u0936\u0941\u0926\u094D\u0927 \u0935\u0947\u0924\u0928 \u0914\u0930 \u0915\u094D\u0930\u092F \u0936\u0915\u094D\u0924\u093F \u0915\u0940 \u0917\u0923\u0928\u093E \u0915\u0930\u0947\u0902",
     quickScenarios: {
       nyc100k: "NYC $100k \u090F\u0915\u0932",
@@ -11030,6 +11080,8 @@ var urDictionary = {
     taxYearLabel: "\u0679\u06CC\u06A9\u0633 \u0633\u0627\u0644",
     filingStatusLabel: "\u0641\u0627\u0626\u0644\u0646\u06AF \u06A9\u06CC \u062D\u06CC\u062B\u06CC\u062A",
     dependentsLabel: "\u0632\u06CC\u0631 \u06A9\u0641\u0627\u0644\u062A \u0627\u0641\u0631\u0627\u062F",
+    thirtyPercentRulingLabel: "30% \u0631\u0648\u0644\u0646\u06AF (\u0627\u06CC\u06A9\u0633\u067E\u06CC\u0679 \u0627\u0633\u06A9\u06CC\u0645)",
+    thirtyPercentRulingHelp: "\u0645\u06CC\u0631\u06D2 \u067E\u0627\u0633 \u0688\u0686 \u0679\u06CC\u06A9\u0633 \u0627\u0646\u062A\u0638\u0627\u0645\u06CC\u06C1 (Belastingdienst) \u06A9\u0627 \u062F\u0631\u0633\u062A 30% \u0631\u0648\u0644\u0646\u06AF \u0641\u06CC\u0635\u0644\u06C1 \u06C1\u06D2",
     btnCalculate: "\u062E\u0627\u0644\u0635 \u062A\u0646\u062E\u0648\u0627\u06C1 \u0627\u0648\u0631 \u0642\u0648\u062A\u0650 \u062E\u0631\u06CC\u062F \u06A9\u0627 \u062D\u0633\u0627\u0628 \u0644\u06AF\u0627\u0626\u06CC\u06BA",
     quickScenarios: {
       nyc100k: "\u0646\u06CC\u0648\u06CC\u0627\u0631\u06A9 $100k \u0627\u06A9\u06CC\u0644\u0627",
@@ -11307,6 +11359,8 @@ var zhDictionary = {
     taxYearLabel: "\u9002\u7528\u7A0E\u5E74",
     filingStatusLabel: "\u62A5\u7A0E\u8EAB\u4EFD",
     dependentsLabel: "\u4F9B\u517B\u4EB2\u5C5E\u4EBA\u6570",
+    thirtyPercentRulingLabel: "30% \u5916\u7C4D\u4EBA\u58EB\u514D\u7A0E\u89C4\u5219",
+    thirtyPercentRulingHelp: "\u6211\u6301\u6709\u8377\u5170\u7A0E\u52A1\u5C40 (Belastingdienst) \u51FA\u5177\u7684\u6709\u654830%\u514D\u7A0E\u89C4\u5219\u51B3\u5B9A",
     btnCalculate: "\u6D4B\u7B97\u7A0E\u540E\u5230\u624B\u6536\u5165\u4E0E\u5B9E\u9645\u8D2D\u4E70\u529B",
     quickScenarios: {
       nyc100k: "\u7EBD\u7EA6 $100k \u5355\u8EAB",
@@ -11584,6 +11638,8 @@ var jaDictionary = {
     taxYearLabel: "\u9069\u7528\u7A0E\u5E74\u5EA6",
     filingStatusLabel: "\u7533\u544A\u533A\u5206\u30FB\u914D\u5076\u8005\u95A2\u4FC2",
     dependentsLabel: "\u6276\u990A\u89AA\u65CF\u6570",
+    thirtyPercentRulingLabel: "30%\u30EB\u30FC\u30EA\u30F3\u30B0\uFF08\u99D0\u5728\u54E1\u5236\u5EA6\uFF09",
+    thirtyPercentRulingHelp: "\u30AA\u30E9\u30F3\u30C0\u7A0E\u52D9\u5F53\u5C40 (Belastingdienst) \u306E\u6709\u52B9\u306A30%\u30EB\u30FC\u30EA\u30F3\u30B0\u6C7A\u5B9A\u3092\u6301\u3063\u3066\u3044\u307E\u3059",
     btnCalculate: "\u624B\u53D6\u308A\u984D\u3068\u5B9F\u8CEA\u8CFC\u8CB7\u529B\u3092\u8A66\u7B97",
     quickScenarios: {
       nyc100k: "NYC $100k \u5358\u8EAB",
@@ -12138,6 +12194,8 @@ var nlDictionary = {
     taxYearLabel: "Belastingjaar",
     filingStatusLabel: "Fiscale Status",
     dependentsLabel: "Personen ten laste",
+    thirtyPercentRulingLabel: "30%-regeling (expatregeling)",
+    thirtyPercentRulingHelp: "Ik heb een geldige beschikking voor de 30%-regeling van de Belastingdienst",
     btnCalculate: "Bereken Koopkracht",
     quickScenarios: {
       nyc100k: "NYC: $ 100.000",
@@ -15538,7 +15596,8 @@ var TRANSLATIONS = {
   hi: createLegacyBridge(DICTIONARIES.hi),
   ur: createLegacyBridge(DICTIONARIES.ur),
   zh: createLegacyBridge(DICTIONARIES.zh),
-  ja: createLegacyBridge(DICTIONARIES.ja)
+  ja: createLegacyBridge(DICTIONARIES.ja),
+  nl: createLegacyBridge(DICTIONARIES.nl)
 };
 
 // src/lib/seo/multilingual-keywords.ts
@@ -16608,7 +16667,7 @@ var MULTILINGUAL_KEYWORD_DATABASE = [
     "confidence": "UNVERIFIED",
     "isVerified": false,
     "serpType": "Salaris Checkers + Belastingdienst",
-    "targetUrl": "https://www.livworthy.com/salary-after-tax",
+    "targetUrl": "https://www.livworthy.com/nl/salary-after-tax",
     "currentRank": null,
     "targetRank": "Top 3",
     "contentStatus": "published",
@@ -16637,13 +16696,42 @@ var MULTILINGUAL_KEYWORD_DATABASE = [
     "confidence": "UNVERIFIED",
     "isVerified": false,
     "serpType": "Expat gidsen + CBS Statistieken",
-    "targetUrl": "https://www.livworthy.com/cost-of-living",
+    "targetUrl": "https://www.livworthy.com/nl/guides/amsterdam-75k",
     "currentRank": null,
     "targetRank": "Top 3",
     "contentStatus": "published",
     "cannibalizationStatus": "clean",
     "lastResearchedDate": "2026-10-07",
     "recommendedAction": "CBS offici\xEBle huurindex en levensonderhoud data."
+  },
+  {
+    "id": "nl_30_procent_regeling_berekenen",
+    "locale": "nl",
+    "language": "Dutch",
+    "country": "NL",
+    "market": "NL",
+    "query": "30% regeling berekenen",
+    "normalizedIntent": "Netto voordeel van de expatregeling (30%-regeling) op het Nederlandse salaris berekenen, inclusief salarisnorm en WNT-plafond",
+    "topic": "after-tax",
+    "intentType": "Tax",
+    "funnelStage": "bottom",
+    "searchVolume": null,
+    "keywordDifficulty": null,
+    "cpc": null,
+    "dataProvider": "PENDING_PROVIDER_VERIFICATION",
+    "dataSourceType": "MANUAL_INTENT_MAP",
+    "fetchedAt": null,
+    "device": "all",
+    "confidence": "UNVERIFIED",
+    "isVerified": false,
+    "serpType": "Salaris Checkers + Belastingdienst",
+    "targetUrl": "https://www.livworthy.com/nl/salary-after-tax",
+    "currentRank": null,
+    "targetRank": "Top 3",
+    "contentStatus": "published",
+    "cannibalizationStatus": "clean",
+    "lastResearchedDate": "2026-12-05",
+    "recommendedAction": "30%-regeling met salarisnorm \u20AC 48.013 en WNT-plafond \u20AC 262.000 (2026) direct antwoord; vanaf 2027 27%."
   },
   {
     "id": "ko_seoul_take_home_pay",
@@ -18330,7 +18418,8 @@ function configureApp() {
         taxJurisdictionId,
         filingStatus,
         dependentsCount,
-        taxYear
+        taxYear,
+        thirtyPercentRuling
       } = req.body;
       if (typeof grossSalaryMinor !== "number" || !countryId) {
         return res.status(400).json({
@@ -18351,7 +18440,8 @@ function configureApp() {
       const profile = {
         filingStatus: filingStatus || "single",
         dependentsCount: typeof dependentsCount === "number" ? dependentsCount : 0,
-        taxYear: parsedTaxYear
+        taxYear: parsedTaxYear,
+        thirtyPercentRuling: thirtyPercentRuling === true
       };
       const location = {
         countryId: normalizedCountryId,

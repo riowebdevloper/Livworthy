@@ -21,11 +21,11 @@ export type Tier1Locale =
   | 'hi'
   | 'ur'
   | 'zh'
-  | 'ja';
+  | 'ja'
+  | 'nl';
 
 export type Tier2Locale =
   | 'it'
-  | 'nl'
   | 'ko'
   | 'ru'
   | 'tr'
@@ -176,6 +176,9 @@ export interface I18nCalculatorTranslations {
   taxYearLabel: string;
   filingStatusLabel: string;
   dependentsLabel: string;
+  /** Netherlands-only: opt-in expatregeling (30% ruling) toggle in the salary-after-tax calculator. Optional so non-Tier-1 dictionaries stay valid; defined for all Tier-1 locales. */
+  thirtyPercentRulingLabel?: string;
+  thirtyPercentRulingHelp?: string;
   btnCalculate: string;
   quickScenarios: {
     nyc100k: string;

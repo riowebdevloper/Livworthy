@@ -797,12 +797,19 @@ const LOCALE_SEO_METADATA: Record<Tier1Locale, {
     directLead: "要約・回答",
     directPassage: "給与の真の価値は、法定税金・社会保険料および住居費を控除した後に残る可処分所得によって決まります。先進国の大都市では税金と家賃が収入の大半を占める一方、所得税ゼロの都市では高い貯蓄率が維持されます。",
   },
+  nl: {
+    title: "Netto Salariscalculator & Kosten van Levensonderhoud Wereldwijd | LivWorthy",
+    description: "Bereken wat je salaris echt waard is in 65 wereldsteden, na loonheffing, marktconforme huur en vaste lasten — inclusief de 30%-regeling voor expats in Nederland.",
+    h1: "Wat is je salaris echt waard?",
+    directLead: "Direct Antwoord",
+    directPassage: "De echte waarde van een salaris zit in wat er overblijft na belasting en huur. In Amsterdam houdt een alleenstaande van € 75.000 bruto ongeveer € 4.298 netto per maand over — met de 30%-regeling voor expats zelfs € 5.210 — terwijl een tweekamerappartement rond € 1.850 per maand kost.",
+  },
 };
 
 export function createLocalizedPages(baseUrl: string, homeStructuredData: any): SeoPage[] {
   const pages: SeoPage[] = [];
 
-  const locales: Tier1Locale[] = ['en', 'es', 'fr', 'ar', 'de', 'pt', 'hi', 'ur', 'zh', 'ja'];
+  const locales: Tier1Locale[] = ['en', 'es', 'fr', 'ar', 'de', 'pt', 'hi', 'ur', 'zh', 'ja', 'nl'];
 
   for (const loc of locales) {
     const t = TRANSLATIONS[loc];

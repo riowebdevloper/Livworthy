@@ -69,6 +69,8 @@ export const nlDictionary: I18nDictionary = {
     taxYearLabel: 'Belastingjaar',
     filingStatusLabel: 'Fiscale Status',
     dependentsLabel: 'Personen ten laste',
+    thirtyPercentRulingLabel: '30%-regeling (expatregeling)',
+    thirtyPercentRulingHelp: 'Ik heb een geldige beschikking voor de 30%-regeling van de Belastingdienst',
     btnCalculate: 'Bereken Koopkracht',
     quickScenarios: {
       nyc100k: 'NYC: $ 100.000',

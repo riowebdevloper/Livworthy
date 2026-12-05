@@ -69,6 +69,8 @@ export const hiDictionary: I18nDictionary = {
     taxYearLabel: 'कर वर्ष',
     filingStatusLabel: 'फाइलिंग स्थिति',
     dependentsLabel: 'आश्रित',
+    thirtyPercentRulingLabel: '30% रूलिंग (प्रवासी योजना)',
+    thirtyPercentRulingHelp: 'मेरे पास डच कर प्रशासन (Belastingdienst) का वैध 30% रूलिंग निर्णय है',
     btnCalculate: 'शुद्ध वेतन और क्रय शक्ति की गणना करें',
     quickScenarios: {
       nyc100k: 'NYC $100k एकल',

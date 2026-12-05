@@ -20,11 +20,11 @@ export const TIER_1_LOCALES: Tier1Locale[] = [
   'ur',
   'zh',
   'ja',
+  'nl',
 ];
 
 export const TIER_2_LOCALES: Tier2Locale[] = [
   'it',
-  'nl',
   'ko',
   'ru',
   'tr',
@@ -224,10 +224,10 @@ export const SUPPORTED_LOCALES: Record<string, LocaleConfig> = {
     dir: 'ltr',
     flag: '🇳🇱',
     script: 'Latn',
-    tier: 2,
+    tier: 1,
     intlLocale: 'nl-NL',
-    lifecycleStatus: 'PUBLISHED_UI',
-    isIndexable: false,
+    lifecycleStatus: 'INDEXABLE',
+    isIndexable: true,
   },
   ko: {
     code: 'ko',

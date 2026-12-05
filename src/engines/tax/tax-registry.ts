@@ -104,7 +104,7 @@ export class TaxRegistry {
     NL: {
       name: 'Netherlands',
       status: 'LIMITED',
-      notes: 'Box 1 progressive scale and basic tax credits; 30% ruling and complex asset boxes not modeled.',
+      notes: 'Box 1 progressive scale and basic tax credits; 30% ruling (expatregeling) modeled as an opt-in toggle with salary norm and WNT cap; complex asset boxes not modeled.',
     },
     CH: {
       name: 'Switzerland',

@@ -664,6 +664,122 @@ export const LOCALIZED_GUIDES: Record<string, Record<string, LocalizedGuideConte
       status: 'PUBLISHED',
     },
   },
+  'amsterdam-75k': {
+    en: {
+      guideSlug: 'amsterdam-75k',
+      locale: 'en',
+      title: 'Is €75K a Good Salary in Amsterdam? (2026 Reality Check)',
+      h1: 'Is €75K a Good Salary in Amsterdam?',
+      directAnswer: 'Yes. €75,000 gross leaves €51,571 net per year — €4,298 per month — after €23,429 of Box 1 wage tax (after the general and labour tax credits), an effective rate of 31.2%. With a valid 30% ruling decision, €22,500 is paid tax-free, only €52,500 remains taxable, and net pay rises to €62,521 per year — €5,210 per month. After €1,850 rent and about €1,125 of other benchmark living costs, roughly €1,323 (without the ruling) to €2,235 (with it) remains each month.',
+      intro: 'Amsterdam pairs the Netherlands’ highest salaries with its highest rents. This guide works the full €75,000 example: every deduction, the 30% ruling scenario expats actually compare, the 8% holiday allowance, and what is left after Amsterdam living costs.',
+      breakdownNarrative: 'Without the ruling, Box 1 wage tax after both tax credits is €23,429, leaving €51,571 net (€4,298 per month). Under the 30% ruling (expatregeling), 30% of salary — €22,500 — is a tax-free allowance, tax is levied on €52,500 only, and net pay rises to €62,521 (€5,210 per month). Eligibility requires recruitment from abroad, a taxable salary above the €48,013 norm (2026), and a Belastingdienst decision; the allowance base is capped at the €262,000 WNT norm.',
+      recommendation: 'Judge any Amsterdam offer by three numbers: net pay with and without the 30% ruling, a realistic rent for your neighbourhood, and your monthly cost basket. Our salary-after-tax calculator runs both scenarios — tick the 30% ruling box for the Netherlands.',
+      faq: [
+        {
+          question: 'How much net is €75,000 gross in Amsterdam?',
+          answer: 'Without the 30% ruling: €51,571 per year, or €4,298 per month. With a valid 30% ruling decision: €62,521 per year, or €5,210 per month, because €22,500 is paid tax-free and only €52,500 is taxed.',
+        },
+        {
+          question: 'Does €75,000 meet the 30% ruling salary norm?',
+          answer: 'Yes. In 2026 the taxable salary after the allowance must exceed €48,013. At €75,000 gross, the taxable part after the 30% allowance is €52,500, comfortably above the norm, so the full 30% can be used.',
+        },
+      ],
+      seoTitle: 'Is €75K a Good Salary in Amsterdam? Net Pay & 30% Ruling (2026)',
+      seoDescription: 'See what €75,000 gross really leaves in Amsterdam: €4,298 net per month, or €5,210 with the 30% ruling — minus rent and living costs.',
+      status: 'PUBLISHED',
+    },
+    nl: {
+      guideSlug: 'amsterdam-75k',
+      locale: 'nl',
+      title: 'Bruto-netto in Amsterdam: wat blijft er over van € 75.000?',
+      h1: 'Bruto-netto in Amsterdam: wat blijft er over van € 75.000?',
+      directAnswer: 'Kort antwoord: van € 75.000 bruto houdt een alleenstaande in Amsterdam € 51.571 netto per jaar over — € 4.298 per maand — na € 23.429 loonheffing in box 1 (na aftrek van de algemene heffingskorting en de arbeidskorting). Wie uit het buitenland is aangeworven en een geldige beschikking voor de 30%-regeling heeft, houdt € 62.521 over: € 5.210 per maand. Dan wordt € 22.500 belastingvrij uitbetaald en blijft er € 52.500 belastbaar loon over. Na € 1.850 huur en circa € 1.125 aan overige vaste lasten blijft er maandelijks € 1.323 (zonder regeling) tot € 2.235 (met regeling) over.',
+      intro: '€ 75.000 is in Nederland een stevig salaris — ruim boven het modaal inkomen (€ 44.000) — maar Amsterdam is ook de duurste woonstad van het land. Wat zo’n salaris echt waard is, zie je pas als je de hele keten doorrekent: eerst de loonheffing, dan de huur en de vaste lasten. Op deze pagina rekenen we het voorbeeld volledig door, in de twee varianten die in Amsterdam het verschil maken: zonder en mét de 30%-regeling. Want wie voor een Amsterdamse baan uit het buitenland komt, vergelijkt nooit alleen het brutobedrag.',
+      breakdownNarrative: 'Van € 75.000 bruto gaat zonder de 30%-regeling € 23.429 aan loonheffing af (box 1, na € 3.436 aan heffingskortingen). Er blijft € 51.571 netto over, € 4.298 per maand. Met de 30%-regeling wordt € 22.500 belastingvrij uitbetaald, de heffing wordt berekend over € 52.500 en het netto stijgt naar € 62.521, oftewel € 5.210 per maand. Na de benchmarkhuur van € 1.850 en € 1.125 aan overige vaste lasten blijft er € 1.323 tot € 2.235 per maand over.',
+      sections: [
+        {
+          heading: 'De berekening stap voor stap: van bruto naar netto',
+          paragraphs: [
+            'De loonheffing in box 1 bestaat uit inkomstenbelasting en premies volksverzekeringen (AOW, Anw en Wlz) in één tarief. Over de eerste € 76.817 belastbaar loon betaal je in onze berekening 35,82%; alles daarboven valt in het toptarief van 49,5%. Bij € 75.000 zit je dus volledig in de eerste schijf: de heffing vóór kortingen komt uit op € 26.865.',
+            'Daarna komen de twee heffingskortingen waar bijna elke werknemer recht op heeft. De algemene heffingskorting en de arbeidskorting samen verlagen de heffing bij dit inkomen met € 3.436. Beide kortingen bouwen af naarmate je inkomen stijgt — daarom voelt een bruto loonsverhoging netto vaak kleiner dan verwacht. Wat overblijft is € 23.429 aan loonheffing: een effectieve druk van 31,2%. Per maand komt er € 4.298 op je rekening.',
+            'Belangrijk detail: de zorgpremie voor je basisverzekering zit níét in deze heffing. Die betaal je zelf aan je zorgverzekeraar — € 145 per maand in het Amsterdamse kostenmandje hieronder.',
+          ],
+        },
+        {
+          heading: 'De 30%-regeling: hetzelfde salaris, € 912,50 meer per maand',
+          paragraphs: [
+            'De 30%-regeling — de Belastingdienst noemt hem inmiddels de expatregeling — is bedoeld voor werknemers die uit het buitenland zijn aangeworven en extraterritoriale kosten maken: de extra kosten van tijdelijk wonen en werken buiten je thuisland. In plaats van die kosten te declareren, mag je werkgever maximaal 30% van je loon (inclusief de vergoeding) belastingvrij uitbetalen.',
+            'In dit voorbeeld betekent dat: € 22.500 van de € 75.000 komt onbelast binnen. De loonheffing wordt alleen berekend over de resterende € 52.500. De heffing vóór kortingen daalt naar € 18.806, en omdat je belastbare loon lager is, vallen ook de heffingskortingen hoger uit: samen € 6.326. De te betalen heffing wordt € 12.479 — een effectieve druk van nog maar 16,6%. Je netto komt uit op € 62.521 per jaar, € 5.210 per maand. Het verschil: € 10.950 per jaar, ruim € 900 per maand, bij exact hetzelfde brutobedrag.',
+          ],
+        },
+        {
+          heading: 'Voorwaarden: wanneer geldt de regeling echt?',
+          paragraphs: [
+            'De regeling is geen automatisme: je moet in loondienst zijn, uit het buitenland zijn aangeworven en specifieke deskundigheid hebben die hier schaars is. Die deskundigheid wordt getoetst aan een salarisnorm: je belastbare loon ná aftrek van de vergoeding moet in 2026 hoger zijn dan € 48.013. Voor werknemers jonger dan 30 met een mastertitel geldt een lagere norm van € 36.497; voor wetenschappelijk onderzoekers en artsen in opleiding tot specialist geldt geen norm. Bij € 75.000 bruto blijft er na de vergoeding € 52.500 belastbaar over — ruim boven de norm, dus de volledige 30% kan worden benut. Verdien je minder, dan wordt de vergoeding zo verlaagd dat je belastbare loon boven de norm blijft.',
+            'Daarnaast geldt de 150 kilometer-eis: in de 24 maanden vóór je eerste werkdag moet je meer dan 16 maanden op meer dan 150 kilometer van de Nederlandse grens hebben gewoond. Wie in België, Luxemburg of de grensstreek van Duitsland of Frankrijk woonde, valt daardoor af. De vergoeding zelf is bovendien afgetopt: ze wordt berekend over maximaal de WNT-norm van € 262.000 (2026), dus de maximale belastingvrije vergoeding is € 78.600 per jaar. Je vraagt de regeling samen met je werkgever aan; de beschikking van de Belastingdienst geldt voor maximaal vijf jaar.',
+            'En let op de aangekondigde wijziging: voor regelingen die op of na 1 januari 2024 zijn gestart, daalt het percentage per 1 januari 2027 van 30% naar 27%, en de salarisnorm stijgt dan naar € 50.436 (jaarlijks geïndexeerd). Wie de regeling al vóór 2024 gebruikte, houdt 30% tot het einde van de looptijd.',
+          ],
+        },
+        {
+          heading: 'Vakantiegeld: de 8% die in buitenlandse overzichten altijd ontbreekt',
+          paragraphs: [
+            'Wie salarissen internationaal vergelijkt, mist bijna altijd het vakantiegeld: wettelijk minimaal 8% over het bruto jaarsalaris, meestal in mei in één keer uitbetaald. Of die 8% in een genoemd bedrag zit, hangt af van het contract — en dat verschil is groot.',
+            'Staat er in je contract € 75.000 exclusief vakantiegeld, dan komt er € 6.000 bovenop en is je werkelijke bruto jaarloon € 81.000. Doorgerekend met dezelfde regels: zonder 30%-regeling houd je dan € 54.343 netto over (€ 4.529 per maand), mét de regeling € 66.477 (€ 5.540 per maand). Vakantiegeld is gewoon belastbaar loon; het voelt in mei als een extraatje, maar het is uitgesteld salaris, geen bonus. Vergelijk een Amsterdams aanbod dus nooit met een buitenlands salaris zonder eerst te controleren welke van de twee varianten op papier staat.',
+          ],
+        },
+        {
+          heading: 'Kosten van levensonderhoud in Amsterdam',
+          paragraphs: [
+            'Dan de uitgavenkant. Ons benchmarkmandje voor een alleenstaande in Amsterdam telt per maand: € 1.850 huur voor een tweekamerappartement (één slaapkamer), € 340 boodschappen, € 230 uit eten en horeca, € 230 gas, water en licht, € 45 internet, € 25 mobiele telefoon, € 110 openbaar vervoer en € 145 zorgpremie voor de verplichte basisverzekering. Samen € 2.975 per maand. De huur is verreweg de grootste post — bijna de helft van het netto maandsalaris zonder de regeling — met ook de grootste spreiding: buiten de Ring of in een omliggende gemeente betaal je snel honderden euro’s minder, in de binnenstad of Zuid juist meer.',
+            'Niet in het mandje: pensioenpremie. Veel werkgevers houden een werknemersdeel voor pensioen in op het loon; de hoogte verschilt per regeling en staat in je contract. Reken je eigen situatie daarom na met je echte huur — de rekentool onderaan deze pagina doet het belastingdeel in beide varianten exact voor je.',
+          ],
+        },
+        {
+          heading: 'Wat er aan het einde van de maand overblijft',
+          paragraphs: [
+            'De eindafrekening voor € 75.000 bruto in Amsterdam: netto € 4.298, min € 2.975 aan huur en vaste lasten, is € 1.323 per maand over — zonder de 30%-regeling. Mét de regeling is dat € 5.210 min € 2.975, dus € 2.235 per maand. Op jaarbasis is dat € 15.876 tot € 26.820 aan vrije ruimte: het verschil tussen “comfortabel rondkomen” en “serieus vermogen opbouwen in dezelfde baan”.',
+            'Drie hefbomen bepalen de uitkomst het meest: de 30%-regeling (aan of uit scheelt € 912,50 netto per maand), de huur (elke € 100 minder huur is € 100 extra over) en de vraag of het vakantiegeld in het genoemde salaris zit. Controleer bij een Amsterdams aanbod dus eerst deze drie punten — pas daarna zegt het brutobedrag iets over wat wonen in Amsterdam echt oplevert.',
+          ],
+        },
+      ],
+      recommendation: 'Beoordeel elk Amsterdams aanbod met dezelfde drie getallen: netto mét en zonder 30%-regeling, een realistische huur en je eigen vaste lasten. Met onze salaris-na-belastingcalculator reken je beide varianten direct door — vink bij Nederland de 30%-regeling aan.',
+      recommendationHeading: 'Ons advies',
+      faq: [
+        {
+          question: 'Hoeveel netto is € 75.000 bruto in Amsterdam?',
+          answer: 'Zonder de 30%-regeling: € 51.571 per jaar, € 4.298 per maand, na € 23.429 loonheffing (effectief 31,2%). Met een geldige beschikking voor de 30%-regeling: € 62.521 per jaar, € 5.210 per maand, omdat € 22.500 belastingvrij wordt uitbetaald en alleen € 52.500 wordt belast.',
+        },
+        {
+          question: 'Wanneer heb ik recht op de 30%-regeling?',
+          answer: 'Als je in loondienst bent, uit het buitenland bent aangeworven, meer dan 16 van de 24 maanden vóór je start op meer dan 150 kilometer van de Nederlandse grens woonde, en je belastbare loon na de vergoeding boven de salarisnorm uitkomt (€ 48.013 in 2026; € 36.497 onder 30 met een mastertitel). Aanvragen doe je samen met je werkgever bij de Belastingdienst; de beschikking geldt maximaal vijf jaar.',
+        },
+        {
+          question: 'Wordt de 30%-regeling in 2027 echt 27%?',
+          answer: 'Ja, dat is vastgelegd. Voor regelingen die op of na 1 januari 2024 zijn gestart, daalt het maximale percentage per 1 januari 2027 naar 27% en stijgt de salarisnorm naar € 50.436 (plus indexatie). Wie de regeling al vóór 2024 toepaste, houdt 30% tot het einde van de looptijd.',
+        },
+        {
+          question: 'Zit het vakantiegeld in die € 75.000?',
+          answer: 'Dat hangt van je contract af. Is € 75.000 exclusief vakantiegeld, dan komt er 8% (€ 6.000) bovenop en is je bruto jaarloon € 81.000; netto is dat € 4.529 per maand zonder en € 5.540 met de 30%-regeling. Controleer dus altijd of een aanbod het vakantiegeld wel of niet meerekent.',
+        },
+      ],
+      faqHeading: 'Veelgestelde vragen',
+      sources: [
+        { name: 'Belastingdienst: voorwaarden expatregeling (30%-regeling), salarisnormen en maximale vergoeding', url: 'https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/ik-kom-in-nederland-werken-30-procent-regeling-aanvragen' },
+        { name: 'Rijksoverheid (business.gov.nl): 30%-regeling wordt 27% vanaf 2027', url: 'https://business.gov.nl/amendments/30-percent-ruling-compensation-down-to-27-percent/' },
+        { name: 'Centraal Bureau voor de Statistiek (CBS): prijs- en huurindexen Amsterdam', url: 'https://www.cbs.nl/' },
+      ],
+      sourcesHeading: 'Bronnen',
+      relatedLinks: [
+        { href: '/nl/salary-after-tax', label: 'Bereken je eigen netto salaris — met 30%-regeling' },
+        { href: '/cities/amsterdam', label: 'Amsterdam in cijfers: salarissen, huur en woonlasten' },
+        { href: '/guides/amsterdam-75k', label: 'Engelse versie: Is €75K a good salary in Amsterdam?' },
+        { href: '/nl/cost-of-living', label: 'Kosten van levensonderhoud: steden vergelijken' },
+      ],
+      seoTitle: 'Bruto-netto Amsterdam: € 75.000 bruto → € 4.298 of € 5.210 netto (30%-regeling)',
+      seoDescription: '€ 75.000 bruto in Amsterdam levert € 4.298 netto per maand op — en € 5.210 met de 30%-regeling. Loonheffing, heffingskortingen, vakantiegeld, huur en vaste lasten stap voor stap doorgerekend.',
+      status: 'PUBLISHED',
+    },
+  },
 };
 
 export function getLocalizedGuide(guideSlug: string, locale: string): LocalizedGuideContent | null {

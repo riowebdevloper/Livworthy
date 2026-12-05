@@ -42,6 +42,8 @@ export interface CalculateSalaryAfterTaxRequest {
   filingStatus?: FilingStatus;
   dependentsCount?: number;
   taxYear?: number;
+  /** Netherlands only: opt-in expatregeling (30% ruling) toggle. */
+  thirtyPercentRuling?: boolean;
 }
 
 export interface CalculateCostOfLivingRequest {

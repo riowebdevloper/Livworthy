@@ -1408,17 +1408,19 @@ export function runSeoGenerator() {
     'salary-after-tax/dubai',
   ]);
   const STAGE4_LOCALIZED_GUIDE_CITY_LOCALES = new Set([
-    'es', 'fr', 'ar', 'de', 'pt', 'hi', 'ur', 'zh', 'ja',
+    'es', 'fr', 'ar', 'de', 'pt', 'hi', 'ur', 'zh', 'ja', 'nl',
   ]);
-  // Gap 2 (Germany Phase 1) + Gap 3 (Gulf completion): a small set of deep,
-  // natively written localized flagship guides is exempt from demotion
-  // rule (2) and stays indexable — the two German guides and the Arabic
-  // Riyadh flagship. Only these exact paths are promoted; every other
-  // localized guide/city page remains noindex, follow.
+  // Gap 2 (Germany Phase 1) + Gap 3 (Gulf completion) + Gap 4 (Netherlands):
+  // a small set of deep, natively written localized flagship guides is
+  // exempt from demotion rule (2) and stays indexable — the two German
+  // guides, the Arabic Riyadh flagship and the Dutch Amsterdam flagship.
+  // Only these exact paths are promoted; every other localized guide/city
+  // page remains noindex, follow.
   const STAGE4_PROMOTED_LOCALIZED_GUIDE_PATHS = new Set([
     'de/guides/berlin-80k/index.html',
     'de/guides/munich-90k/index.html',
     'ar/guides/riyadh-300k/index.html',
+    'nl/guides/amsterdam-75k/index.html',
   ]);
   let stage4Demotions = 0;
   for (const page of pages) {
@@ -2713,7 +2715,7 @@ ${items
   // English routes (noindex, canonical to root), so the en sitemap is dropped
   // from both the sitemap index and generation; the stale-file cleanup below
   // removes any previously generated sitemap-en.xml from dist/ and public/.
-  const tier1Locales = ['es', 'fr', 'ar', 'de', 'pt', 'hi', 'ur', 'zh', 'ja'];
+  const tier1Locales = ['es', 'fr', 'ar', 'de', 'pt', 'hi', 'ur', 'zh', 'ja', 'nl'];
   const localeSitemaps: { name: string; content: string }[] = [];
   for (const loc of tier1Locales) {
     const locPages = indexablePages.filter((p) => p.relativePath === `${loc}/index.html` || p.relativePath.startsWith(`${loc}/`)).map((p) => ({ canonicalUrl: p.canonicalUrl, changefreq: p.changefreq, priority: p.priority }));

@@ -20,16 +20,48 @@ export class NetherlandsTaxAdapter implements TaxAdapter {
     const taxYear = requestedYear <= 2024 ? 2024 : requestedYear === 2025 ? 2025 : 2026;
     const isHistorical2024 = taxYear === 2024;
 
-    // 1. Box 1 Income Tax & National Insurance
+    // 0. Expatregeling (30% ruling) — opt-in via profile.thirtyPercentRuling.
+    // Verified against Belastingdienst (expatregeling / 30%-regeling) and
+    // business.gov.nl on 2026-12-05:
+    // - The employer may pay up to 30% of salary (including the allowance)
+    //   tax-free; Box 1 tax, national insurance and both heffingskortingen
+    //   are then levied on the reduced fiscal wage.
+    // - Specific-expertise salary norm: the taxable salary EXCLUDING the
+    //   allowance must be more than €46,107 (2024) / €46,660 (2025) /
+    //   €48,013 (2026). The reduced norm for under-30 master's graduates
+    //   (€35,048 / €35,468 / €36,497) and the researcher/doctor exemption
+    //   are eligibility variants the profile cannot express, so the
+    //   standard norm is applied here.
+    // - The allowance base is capped at the WNT (Balkenende) norm:
+    //   €233,000 (2024) / €246,000 (2025) / €262,000 (2026), so the maximum
+    //   allowance in 2026 is €78,600.
+    // - The announced reduction to 27% from 1 January 2027 is NOT modeled:
+    //   the registry year-gate returns TAX_CALCULATION_UNAVAILABLE for
+    //   2027, so this adapter never executes an unverified year.
+    let rulingAllowanceMinor = 0;
+    if (profile.thirtyPercentRuling) {
+      const salaryNorm = taxYear === 2024 ? 46107 : taxYear === 2025 ? 46660 : 48013;
+      const rulingCap = taxYear === 2024 ? 233000 : taxYear === 2025 ? 246000 : 262000;
+      rulingAllowanceMinor = Math.round(0.3 * Math.min(grossMajor, rulingCap) * 100);
+      // The taxable salary after the allowance must stay above the norm;
+      // trim the allowance (never below zero) until it does.
+      if (grossMinor - rulingAllowanceMinor <= salaryNorm * 100) {
+        rulingAllowanceMinor = Math.max(0, grossMinor - salaryNorm * 100);
+      }
+    }
+    const taxableMajor = (grossMinor - rulingAllowanceMinor) / 100;
+
+    // 1. Box 1 Income Tax & National Insurance (on the fiscal wage, which is
+    // the gross wage minus any tax-free 30% ruling allowance)
     const bracket1Cap = isHistorical2024 ? 75518 : 76817;
     const bracket1Rate = isHistorical2024 ? 0.3697 : 0.3582;
     const bracket2Rate = 0.495;
 
     let grossTax = 0;
-    if (grossMajor <= bracket1Cap) {
-      grossTax = grossMajor * bracket1Rate;
+    if (taxableMajor <= bracket1Cap) {
+      grossTax = taxableMajor * bracket1Rate;
     } else {
-      grossTax = bracket1Cap * bracket1Rate + (grossMajor - bracket1Cap) * bracket2Rate;
+      grossTax = bracket1Cap * bracket1Rate + (taxableMajor - bracket1Cap) * bracket2Rate;
     }
 
     // 2. Algemene Heffingskorting (General Tax Credit)
@@ -38,40 +70,40 @@ export class NetherlandsTaxAdapter implements TaxAdapter {
     const genThreshold = isHistorical2024 ? 24812 : 28406;
     const genTaperRate = isHistorical2024 ? 0.0663 : 0.06337;
 
-    if (grossMajor <= genThreshold) {
+    if (taxableMajor <= genThreshold) {
       generalCredit = maxGenCredit;
-    } else if (grossMajor < bracket1Cap) {
-      generalCredit = Math.max(0, maxGenCredit - (grossMajor - genThreshold) * genTaperRate);
+    } else if (taxableMajor < bracket1Cap) {
+      generalCredit = Math.max(0, maxGenCredit - (taxableMajor - genThreshold) * genTaperRate);
     }
 
     // 3. Arbeidskorting (Labour Tax Credit)
     let labourCredit = 0;
     if (isHistorical2024) {
-      if (grossMajor <= 11490) {
-        labourCredit = grossMajor * 0.08425;
-      } else if (grossMajor <= 24820) {
-        labourCredit = 968 + (grossMajor - 11490) * 0.31433;
-      } else if (grossMajor <= 39957) {
-        labourCredit = 5158 + (grossMajor - 24820) * 0.02471;
+      if (taxableMajor <= 11490) {
+        labourCredit = taxableMajor * 0.08425;
+      } else if (taxableMajor <= 24820) {
+        labourCredit = 968 + (taxableMajor - 11490) * 0.31433;
+      } else if (taxableMajor <= 39957) {
+        labourCredit = 5158 + (taxableMajor - 24820) * 0.02471;
       } else {
-        labourCredit = Math.max(0, 5532 - (grossMajor - 39957) * 0.0651);
+        labourCredit = Math.max(0, 5532 - (taxableMajor - 39957) * 0.0651);
       }
     } else {
-      if (grossMajor <= 11500) {
-        labourCredit = grossMajor * 0.084;
-      } else if (grossMajor <= 25000) {
-        labourCredit = 966 + (grossMajor - 11500) * 0.314;
-      } else if (grossMajor <= 40000) {
-        labourCredit = 5205 + (grossMajor - 25000) * 0.024;
+      if (taxableMajor <= 11500) {
+        labourCredit = taxableMajor * 0.084;
+      } else if (taxableMajor <= 25000) {
+        labourCredit = 966 + (taxableMajor - 11500) * 0.314;
+      } else if (taxableMajor <= 40000) {
+        labourCredit = 5205 + (taxableMajor - 25000) * 0.024;
       } else {
-        labourCredit = Math.max(0, 5599 - (grossMajor - 40000) * 0.0651);
+        labourCredit = Math.max(0, 5599 - (taxableMajor - 40000) * 0.0651);
       }
     }
 
     const totalCredits = generalCredit + labourCredit;
     const netTax = Math.max(0, grossTax - totalCredits);
 
-    const volksverzekeringenShare = Math.min(grossMajor, bracket1Cap) * 0.2765;
+    const volksverzekeringenShare = Math.min(taxableMajor, bracket1Cap) * 0.2765;
     const nationalInsuranceMinor = Math.round(Math.min(netTax, volksverzekeringenShare) * 100);
     const incomeTaxMinor = Math.round(Math.max(0, netTax - nationalInsuranceMinor / 100) * 100);
 
@@ -101,12 +133,26 @@ export class NetherlandsTaxAdapter implements TaxAdapter {
       },
     ];
 
+    if (rulingAllowanceMinor > 0) {
+      // The tax-free allowance is shown as a negative (credit) line: it is
+      // part of gross pay, but no wage tax or premiums are levied on it.
+      components.push({
+        id: 'nl-expatregeling-30pct',
+        name: 'Expatregeling (30% Ruling) — Belastingvrije Vergoeding',
+        authority: 'Belastingdienst',
+        category: 'federal',
+        amount: fromMinor(-rulingAllowanceMinor, 'EUR'),
+        effectiveRate: -rulingAllowanceMinor / (grossMinor || 1),
+        evidenceRefId: 'belastingdienst-expatregeling-30pct',
+      });
+    }
+
     const taxRuleVersion = isHistorical2024 ? 'Belastingdienst-2024.1' : `NL-BELASTING-${taxYear}.1`;
 
     return {
       status: 'CALCULATED',
       grossIncome: grossCompensation,
-      taxableIncome: grossCompensation,
+      taxableIncome: fromMinor(grossMinor - rulingAllowanceMinor, 'EUR'),
       deductions: fromMinor(Math.round(totalCredits * 100), 'EUR'),
       federalTax: fromMinor(incomeTaxMinor, 'EUR'),
       stateTax: createMoney(0, 'EUR'),
@@ -118,10 +164,10 @@ export class NetherlandsTaxAdapter implements TaxAdapter {
       monthlyNetIncome: fromMinor(Math.round(netIncomeMinor / 12), 'EUR'),
       biweeklyNetIncome: fromMinor(Math.round(netIncomeMinor / 26), 'EUR'),
       effectiveTaxRate: totalDeductionsMinor / (grossMinor || 1),
-      marginalTaxRate: grossMajor > bracket1Cap ? 0.495 : bracket1Rate,
+      marginalTaxRate: taxableMajor > bracket1Cap ? 0.495 : bracket1Rate,
       components,
       taxRuleVersion,
-      evidenceSourceIds: [evidenceRef],
+      evidenceSourceIds: rulingAllowanceMinor > 0 ? [evidenceRef, 'belastingdienst-expatregeling-30pct'] : [evidenceRef],
     };
   }
 }

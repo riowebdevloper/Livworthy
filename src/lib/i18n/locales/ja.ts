@@ -69,6 +69,8 @@ export const jaDictionary: I18nDictionary = {
     taxYearLabel: '適用税年度',
     filingStatusLabel: '申告区分・配偶者関係',
     dependentsLabel: '扶養親族数',
+    thirtyPercentRulingLabel: '30%ルーリング（駐在員制度）',
+    thirtyPercentRulingHelp: 'オランダ税務当局 (Belastingdienst) の有効な30%ルーリング決定を持っています',
     btnCalculate: '手取り額と実質購買力を試算',
     quickScenarios: {
       nyc100k: 'NYC $100k 単身',

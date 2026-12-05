@@ -69,6 +69,8 @@ export const ptDictionary: I18nDictionary = {
     taxYearLabel: 'Ano Fiscal',
     filingStatusLabel: 'Estado Civil / Declaração',
     dependentsLabel: 'Dependentes',
+    thirtyPercentRulingLabel: 'Regime de 30% para expatriados',
+    thirtyPercentRulingHelp: 'Tenho uma decisão válida do regime neerlandês de 30% (Belastingdienst)',
     btnCalculate: 'Calcular Salário Líquido e Poder de Compra',
     quickScenarios: {
       nyc100k: 'NYC $100k Solteiro',

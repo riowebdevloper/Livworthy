@@ -8,6 +8,14 @@ export interface TaxProfile {
   taxYear: number;
   pensionContributionMinor?: number; // Pre-tax 401k/IRA/pension
   healthDeductionMinor?: number; // Pre-tax healthcare premium
+  /**
+   * Netherlands only: opt-in expatregeling (30% ruling). When true, the NL
+   * adapter treats up to 30% of salary as a tax-free allowance, subject to
+   * the Belastingdienst salary norm and the WNT cap for the modeled year.
+   * Only meaningful when the employee holds a valid Belastingdienst
+   * decision (beschikking); eligibility itself is not adjudicated here.
+   */
+  thirtyPercentRuling?: boolean;
 }
 
 export interface TaxBracket {

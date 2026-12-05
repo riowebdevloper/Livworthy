@@ -8,7 +8,7 @@ export const COUNTRIES: Record<string, Country> = {
   AU: { id: 'AU', name: 'Australia', defaultCurrency: 'AUD', verificationStatus: 'VERIFIED' },
   DE: { id: 'DE', name: 'Germany', defaultCurrency: 'EUR', verificationStatus: 'VERIFIED' },
   FR: { id: 'FR', name: 'France', defaultCurrency: 'EUR', verificationStatus: 'LIMITED', notes: 'Impôt sur le revenu schedules verified; localized quotient familial pending.' },
-  NL: { id: 'NL', name: 'Netherlands', defaultCurrency: 'EUR', verificationStatus: 'LIMITED', notes: 'Box 1 schedules verified; 30% ruling exemption toggle pending.' },
+  NL: { id: 'NL', name: 'Netherlands', defaultCurrency: 'EUR', verificationStatus: 'LIMITED', notes: 'Box 1 schedules verified; 30% ruling (expatregeling) exemption toggle available with salary norm and WNT cap.' },
   CH: { id: 'CH', name: 'Switzerland', defaultCurrency: 'CHF', verificationStatus: 'LIMITED', notes: 'Cantonal/municipal tax multipliers pending.' },
   IE: { id: 'IE', name: 'Ireland', defaultCurrency: 'EUR', verificationStatus: 'LIMITED', notes: 'Standard cut-off rates verified.' },
   AE: { id: 'AE', name: 'United Arab Emirates', defaultCurrency: 'AED', verificationStatus: 'VERIFIED' },

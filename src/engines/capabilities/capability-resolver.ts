@@ -119,7 +119,7 @@ export class CapabilityResolver {
           break;
         case 'NL':
           taxRuleVersion = isHistorical2024 ? 'Belastingdienst-2024.1' : 'NL-BELASTING-2026.1';
-          limitations.push('Box 1 income tax & national insurance; 30% ruling not applied.');
+          limitations.push('Box 1 income tax & national insurance; 30% ruling (expatregeling) applied only when the opt-in toggle is selected.');
           break;
         case 'IE':
           taxRuleVersion = isHistorical2024 ? 'Revenue-2024.1' : 'IE-REVENUE-2026.1';

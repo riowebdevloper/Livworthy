@@ -69,6 +69,8 @@ export const enDictionary: I18nDictionary = {
     taxYearLabel: 'Tax Year',
     filingStatusLabel: 'Filing Status',
     dependentsLabel: 'Dependents',
+    thirtyPercentRulingLabel: '30% ruling (expat scheme)',
+    thirtyPercentRulingHelp: 'I have a valid 30% ruling decision (beschikking) from the Dutch Belastingdienst',
     btnCalculate: 'Calculate Take-Home & Living Worth',
     quickScenarios: {
       nyc100k: 'NYC $100k Single',

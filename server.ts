@@ -682,6 +682,7 @@ function configureApp() {
         filingStatus,
         dependentsCount,
         taxYear,
+        thirtyPercentRuling,
       } = req.body;
 
       if (typeof grossSalaryMinor !== 'number' || !countryId) {
@@ -706,6 +707,7 @@ function configureApp() {
         filingStatus: filingStatus || 'single',
         dependentsCount: typeof dependentsCount === 'number' ? dependentsCount : 0,
         taxYear: parsedTaxYear,
+        thirtyPercentRuling: thirtyPercentRuling === true,
       };
       const location = {
         countryId: normalizedCountryId,
