@@ -436,10 +436,10 @@ export function runSeoGenerator() {
 
               <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between py-2 border-b border-[#F7F8F5] gap-1">
                 <div>
-                  <div class="font-bold text-sm text-[#167D75]">Estimated Take-Home <span class="text-xs text-[#60706D] font-normal">(29.1% total tax &amp; FICA)</span></div>
+                  <div class="font-bold text-sm text-[#167D75]">Estimated Take-Home <span class="text-xs text-[#60706D] font-normal">(29.3% total tax &amp; FICA)</span></div>
                   <div class="text-xs text-[#60706D]">After federal, state, local resident taxes &amp; social contributions</div>
                 </div>
-                <div class="text-2xl sm:text-3xl font-extrabold text-[#167D75]">$70,879<span class="text-sm font-medium text-[#60706D]">/yr</span></div>
+                <div class="text-2xl sm:text-3xl font-extrabold text-[#167D75]">$70,734<span class="text-sm font-medium text-[#60706D]">/yr</span></div>
               </div>
 
               <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between py-2 border-b border-[#F7F8F5] gap-1">
@@ -458,7 +458,7 @@ export function runSeoGenerator() {
                   </div>
                   <div class="text-left sm:text-right shrink-0">
                     <span class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#167D75]">+$19,919</span>
-                    <span class="text-sm font-bold text-[#60706D] block mt-0.5">+$1,660 / month</span>
+                    <span class="text-sm font-bold text-[#60706D] block mt-0.5">+$1,647 / month</span>
                   </div>
                 </div>
               </div>
@@ -604,7 +604,7 @@ export function runSeoGenerator() {
                   Full tax withholding breakdown across IRS federal, NY state, and NYC resident taxes, combined with five-borough median rent and monthly savings margins.
                 </p>
                 <div class="mt-4 pt-3 border-t border-[#F7F8F5] flex items-center justify-between text-xs font-medium text-[#102A2E]">
-                  <span>29.1% Total Tax Drag</span>
+                  <span>29.3% Total Tax Drag</span>
                   <a href="/guides/nyc-100k" class="font-bold text-[#167D75] hover:underline">Read Guide →</a>
                 </div>
               </article>

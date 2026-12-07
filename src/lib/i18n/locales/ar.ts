@@ -144,6 +144,7 @@ export const arDictionary: I18nDictionary = {
     publicTransit: 'المواصلات العامة والتنقل',
     totalMonthlyLiving: 'إجمالي المصروفات الشهرية المعيشية',
     householdTypeSelect: 'اختيار تركيبة الأسرة',
+    benchmarkUnavailable: 'معيار تكلفة المعيشة غير متاح لهذه المدينة.',
   },
   compare: {
     headline: 'مقارنة الرواتب وتكاليف المعيشة بين المدن',
@@ -224,7 +225,7 @@ export const arDictionary: I18nDictionary = {
     hubTitle: 'البحوث التجريبية والمؤشرات القياسية الدولية',
     hubSubtitle:
       'دراسات كمية شفافة قابلة للاقتباس الأكاديمي تقارن القوة الشرائية الحقيقية والاحتفاظ بالدخل عبر 39 سوقاً دولياً.',
-    instituteBadge: 'معهد البحوث الكمية الإحصائية',
+    instituteBadge: 'LivWorthy',
     modelBadge: 'نمذجة حتمية خالية من الذكاء الاصطناعي العشوائي',
     globalSalaryWorthTitle: 'المؤشر العالمي لقيمة الرواتب 2026',
     purchasingPowerTitle: 'تقرير مقارنة القوة الشرائية بين العواصم',

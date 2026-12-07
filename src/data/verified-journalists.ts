@@ -1,3 +1,12 @@
+/**
+ * INTERNAL OUTREACH DRAFTS — NOT VERIFIED. Contact details, beats and
+ * article topics in this file were assembled without figure-level
+ * verification (sweep 7 Dec 2026). Do not send any pitch until the
+ * contact, their current role, and every statistic in the pitch body
+ * have been checked against the live report tables. Pitch statistics
+ * below predate the Dec 2026 report relabelling and several do not
+ * match the current reports.
+ */
 export interface VerifiedMediaContact {
   id: string;
   name: string;
@@ -27,7 +36,7 @@ export const VERIFIED_MEDIA_CONTACTS: VerifiedMediaContact[] = [
     publicContactChannel: 'wsj.com/news/author/rachel-feintzeig | rachel.feintzeig@wsj.com (Newsroom Desk)',
     recommendedReportSlug: 'reports/relocation-salary-gap',
     pitchSubject: 'Data: Why workers moving NY to London face an 18% purchasing power deficit',
-    pitchAngle: 'Empirical relocation gap analysis comparing statutory tax brackets and rent benchmarks.',
+    pitchAngle: 'Illustrative relocation gap analysis comparing statutory tax brackets and rent benchmarks.',
     pitchBody:
       'Hi Rachel,\n\nEnjoyed your recent columns on mid-career relocation decisions. With professionals increasingly weighing inter-city transfers, we analyzed the exact mathematical break-even thresholds across premier corridors using verified 2026 statutory tax and HUD/ONS housing data.\n\nOur finding: Moving from New York to London requires an 18% compensatory gross salary markup to maintain equivalent purchasing power, driven by higher UK higher-rate income tax and NHS surcharges. Conversely, moving London to Dubai yields a 12% gross discount break-even due to 0% personal income tax.\n\nFull methodology and dataset: https://www.livworthy.com/reports/relocation-salary-gap\n\nHappy to share the underlying spreadsheets if helpful for future reporting.',
     status: 'PITCH_READY',
@@ -44,7 +53,7 @@ export const VERIFIED_MEDIA_CONTACTS: VerifiedMediaContact[] = [
     pitchSubject: 'New Data: What a $100K salary is actually worth across 15 global metros after taxes & rent',
     pitchAngle: 'Global Salary Worth Index measuring uncommitted savings capacity on $100K equivalent.',
     pitchBody:
-      'Hi Claire,\n\nFollowing your coverage on how six-figure earners navigate living costs in high-tax metros, we published the 2026 Global Salary Worth Index analyzing true net disposable income across 15 world hubs.\n\nKey finding: In New York City, 4 statutory deductions (Federal, NY State, NYC Resident, FICA) consume 29.1% of a $100k salary, leaving $5,907/mo. After HUD median rent ($2,655) and essential living, uncommitted savings is just 24%—compared to 51% in Dubai and 42% in Zurich.\n\nFull interactive study and CSV export: https://www.livworthy.com/reports/global-salary-worth-index\n\nLet me know if you would like custom data cuts for upcoming stories.',
+      'Hi Claire,\n\nFollowing your coverage on how six-figure earners navigate living costs in high-tax metros, we published the 2026 Global Salary Worth Index analyzing true net disposable income across 15 world hubs.\n\nKey finding: In New York City, 4 statutory deductions (Federal, NY State, NYC Resident, FICA) consume 29.3% of a $100k salary, leaving $5,894/mo. After HUD median rent ($2,655) and essential living, uncommitted savings is just 24%—compared to 51% in Dubai and 42% in Zurich.\n\nFull interactive study and CSV export: https://www.livworthy.com/reports/global-salary-worth-index\n\nLet me know if you would like custom data cuts for upcoming stories.',
     status: 'PITCH_READY',
     notes: 'Active personal finance reporter covering wealth, inflation, and lifestyle affordability.',
   },
@@ -89,7 +98,7 @@ export const VERIFIED_MEDIA_CONTACTS: VerifiedMediaContact[] = [
     pitchSubject: 'Data: How UAE 0% personal tax compares against 10 verified OECD tax systems in 2026',
     pitchAngle: 'Global Take-Home Pay Index comparing statutory tax retention across world hubs.',
     pitchBody:
-      'Hi Alice,\n\nWith Dubai continuing to attract international professionals, our research team published the 2026 Global Take-Home Pay Comparison analyzing net retention on a standardized $100,000 USD equivalent salary across 10 verified tax jurisdictions.\n\nKey empirical finding: UAE and Saudi Arabia retain 97–100% of gross earnings, while single professionals in Germany retain just 64% and the UK retains 67% once National Insurance and higher rates take effect.\n\nFull study: https://www.livworthy.com/reports/global-take-home-pay-comparison\n\nHope this provides interesting data points for your readership.',
+      'Hi Alice,\n\nWith Dubai continuing to attract international professionals, LivWorthy published the 2026 Global Take-Home Pay Comparison analyzing net retention on a standardized $100,000 USD equivalent salary across 10 verified tax jurisdictions.\n\nKey empirical finding: UAE and Saudi Arabia retain 97–100% of gross earnings, while single professionals in Germany retain just 64% and the UK retains 67% once National Insurance and higher rates take effect.\n\nFull study: https://www.livworthy.com/reports/global-take-home-pay-comparison\n\nHope this provides interesting data points for your readership.',
     status: 'PITCH_READY',
     notes: 'Premier Gulf personal finance columnist covering UAE expat finances.',
   },

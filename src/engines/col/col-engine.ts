@@ -9,6 +9,7 @@ import {
   HousingType,
 } from '../../types/col';
 import { CITY_COL_BENCHMARKS, CityColBenchmark } from '../../data/city-benchmarks';
+import { CITIES } from '../../data/locations';
 
 export { CITY_COL_BENCHMARKS };
 export type { CityColBenchmark };
@@ -45,12 +46,48 @@ export class CostOfLivingEngine {
     household: HouseholdProfile,
     overrides?: ColOverrides
   ): CostOfLivingResult {
-    const benchmark = CITY_COL_BENCHMARKS[cityId] || CITY_COL_BENCHMARKS['nyc'];
+    const benchmark = CITY_COL_BENCHMARKS[cityId];
+    if (!benchmark) {
+      // No local benchmark: return an explicit unavailable state. Never
+      // substitute another city's basket (previously NYC's was shown, in USD
+      // at "High" confidence, for 24 cities — audit 7 Dec 2026).
+      const currency = (CITIES[cityId]?.currency || 'USD') as CurrencyCode;
+      const zero = fromMinor(0, currency);
+      return {
+        status: 'UNAVAILABLE',
+        unavailableReason:
+          'No verified cost-of-living benchmark is published for this city yet, so no rent or living-cost estimate is shown rather than substituting another city’s figures.',
+        monthlyTotal: zero,
+        annualTotal: zero,
+        monthlyWithRent: zero,
+        monthlyWithoutRent: zero,
+        categories: [],
+        housingMonthly: zero,
+        essentialMonthly: zero,
+        discretionaryMonthly: zero,
+        confidenceScore: 'Unavailable — no local benchmark',
+        evidenceSourceIds: [],
+        datasetVersion: 'unavailable',
+        benchmarkSourceDate: 'unavailable',
+        dataFreshness: 'UNKNOWN',
+        assumptionsSummary: 'Cost-of-living benchmark unavailable for this city.',
+      };
+    }
     const currency = benchmark.currency;
 
     // Area multiplier for housing
     const areaMultiplier =
       household.areaType === 'budget' ? 0.85 : household.areaType === 'premium' ? 1.35 : 1.0;
+
+    // Honest confidence (sweep 7 Dec 2026): only categories with figure-level
+    // source metadata earn 'High'. Most baskets are LivWorthy modeled
+    // estimates (round-number planning figures, Dec 2024) — label them so.
+    const catConfidence = (
+      meta: { statisticType?: string } | undefined,
+      modeledLevel: 'Moderate' | 'Low' = 'Moderate'
+    ): 'High' | 'Moderate' | 'Low' =>
+      meta && meta.statisticType !== 'modeled_estimate' ? 'High' : modeledLevel;
+    const modeledNote = `LivWorthy modeled planning estimate (benchmark dated ${benchmark.sourceDate}); not a figure-level official statistic for this category.`;
 
     // 1. Housing
     const baseRentMajor = benchmark.rentBase[household.housingType] * areaMultiplier;
@@ -74,13 +111,13 @@ export class CostOfLivingEngine {
       monthlyHigh: fromMinor(housingHighMinor, currency),
       annualEstimate: fromMinor(rentMonthlyMinor * 12, currency),
       isOverridden: rentIsOverridden,
-      confidence: rentIsOverridden ? 'High' : 'High',
+      confidence: rentIsOverridden ? 'High' : catConfidence(benchmark.metadata?.housing),
       sourceDate: benchmark.metadata?.housing?.observationPeriod || benchmark.sourceDate,
       observationPeriod: benchmark.metadata?.housing?.observationPeriod || benchmark.sourceDate,
       evidenceSourceId: benchmark.metadata?.housing?.sourceId || benchmark.evidenceSourceId,
       notes: rentIsOverridden
         ? 'Direct user override applied.'
-        : benchmark.metadata?.housing?.methodologyNote || 'HUD Fair Market Rents (FY 2026) for New York, NY HUD Metro FMR Area.',
+        : benchmark.metadata?.housing?.methodologyNote || modeledNote,
     };
 
     // 2. Food & Groceries
@@ -110,11 +147,11 @@ export class CostOfLivingEngine {
       monthlyLow: fromMinor(Math.round(foodMonthlyMinor * 0.85), currency),
       monthlyHigh: fromMinor(Math.round(foodMonthlyMinor * 1.2), currency),
       annualEstimate: fromMinor(foodMonthlyMinor * 12, currency),
-      confidence: 'High',
+      confidence: catConfidence(benchmark.metadata?.food),
       sourceDate: benchmark.metadata?.food?.observationPeriod || benchmark.sourceDate,
       observationPeriod: benchmark.metadata?.food?.observationPeriod || benchmark.sourceDate,
       evidenceSourceId: benchmark.metadata?.food?.sourceId || (cityId === 'nyc' ? 'us-bls-cex-nyc-2026' : benchmark.evidenceSourceId),
-      notes: benchmark.metadata?.food?.methodologyNote || (cityId === 'nyc' ? 'Based on BLS Consumer Expenditure Survey metropolitan food-at-home and food-away weights.' : 'Official statistics consumer price index regional food-at-home and dining expenditure weights.'),
+      notes: benchmark.metadata?.food?.methodologyNote || (cityId === 'nyc' ? 'Based on BLS Consumer Expenditure Survey metropolitan food-at-home and food-away weights.' : modeledNote),
     };
 
     // 3. Utilities & Connectivity
@@ -134,7 +171,7 @@ export class CostOfLivingEngine {
       monthlyLow: fromMinor(Math.round(utilitiesMinor * 0.9), currency),
       monthlyHigh: fromMinor(Math.round(utilitiesMinor * 1.25), currency),
       annualEstimate: fromMinor(utilitiesMinor * 12, currency),
-      confidence: 'High',
+      confidence: catConfidence(benchmark.metadata?.utilities),
       sourceDate: benchmark.metadata?.utilities?.observationPeriod || benchmark.sourceDate,
       observationPeriod: benchmark.metadata?.utilities?.observationPeriod || benchmark.sourceDate,
       evidenceSourceId: benchmark.metadata?.utilities?.sourceId || (cityId === 'nyc' ? 'us-bls-cex-nyc-2026' : benchmark.evidenceSourceId),
@@ -169,11 +206,11 @@ export class CostOfLivingEngine {
       monthlyLow: fromMinor(Math.round(transportMinor * 0.9), currency),
       monthlyHigh: fromMinor(Math.round(transportMinor * 1.15), currency),
       annualEstimate: fromMinor(transportMinor * 12, currency),
-      confidence: 'High',
+      confidence: catConfidence(benchmark.metadata?.transit),
       sourceDate: benchmark.metadata?.transit?.observationPeriod || benchmark.sourceDate,
       observationPeriod: benchmark.metadata?.transit?.observationPeriod || benchmark.sourceDate,
       evidenceSourceId: benchmark.metadata?.transit?.sourceId || (cityId === 'nyc' ? 'us-mta-nyc-transit-2026' : benchmark.evidenceSourceId),
-      notes: benchmark.metadata?.transit?.methodologyNote || (cityId === 'nyc' ? 'MTA OMNY weekly fare cap ($35/week) modeled at $151.67/month or vehicle operating costs.' : 'Metropolitan transit agency passes, vehicle operating costs, fuel, and routine maintenance.'),
+      notes: benchmark.metadata?.transit?.methodologyNote || (cityId === 'nyc' ? 'MTA OMNY weekly fare cap ($35/week) modeled at $151.67/month or vehicle operating costs.' : modeledNote),
     };
 
     // 5. Healthcare
@@ -189,7 +226,7 @@ export class CostOfLivingEngine {
       monthlyLow: fromMinor(Math.round(healthcareMinor * 0.8), currency),
       monthlyHigh: fromMinor(Math.round(healthcareMinor * 1.3), currency),
       annualEstimate: fromMinor(healthcareMinor * 12, currency),
-      confidence: 'High',
+      confidence: catConfidence(benchmark.metadata?.healthcare),
       sourceDate: benchmark.metadata?.healthcare?.observationPeriod || benchmark.sourceDate,
       observationPeriod: benchmark.metadata?.healthcare?.observationPeriod || benchmark.sourceDate,
       evidenceSourceId: benchmark.metadata?.healthcare?.sourceId || (cityId === 'nyc' ? 'us-bls-cex-nyc-2026' : benchmark.evidenceSourceId),
@@ -273,7 +310,7 @@ export class CostOfLivingEngine {
     // Individual category observation periods can be older and remain visible per item.
     const dataFreshness = classifyDataFreshness(benchmark.sourceDate);
     const confidenceScore =
-      dataFreshness === 'CURRENT'
+      dataFreshness === 'CURRENT' && benchmark.metadata?.housing
         ? 'High-confidence estimate'
         : dataFreshness === 'AGING'
           ? 'Moderate data coverage'
@@ -283,6 +320,7 @@ export class CostOfLivingEngine {
     } · ${household.housingType || '1-bedroom'} · ${household.areaType || 'typical'} area · ${(household.transportMode || 'public_transit').replace(/_/g, ' ')} · ${effectiveLifestyle} lifestyle`;
 
     return {
+      status: 'AVAILABLE',
       monthlyTotal: fromMinor(monthlyTotalMinor, currency),
       annualTotal: fromMinor(monthlyTotalMinor * 12, currency),
       monthlyWithRent: fromMinor(monthlyTotalMinor, currency),

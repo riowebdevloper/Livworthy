@@ -35,12 +35,12 @@ function runTests() {
   console.log(`NYC $100K 2026 Results: Federal: $${fedMajor}, FICA: $${ficaMajor}, NYS: $${nysMajor}, NYC Local: $${nycMajor}, Net Take-Home: $${netMajor}`);
 
   assert(Math.abs(fedMajor - 13170) <= 1, `2026 Federal tax should be ~$13,170 (actual: $${fedMajor})`);
-  assert(Math.abs(ficaMajor - 7650) <= 1, `2026 FICA should be exact $7,650 (actual: $${ficaMajor})`);
+  assert(Math.abs(ficaMajor - 8061.91) <= 1, `2026 social contributions = FICA $7,650 + NY PFL $411.91 (actual: $${ficaMajor})`);
   // 2026 NYS enacted lower-bracket rates: 3.90%/4.40%/5.15%/5.40%/5.90% (Rev. NYS Tax Law § 601 2026)
   // NYS taxable=92000: 3.90%×8500+4.40%×3200+5.15%×2200+5.40%×66750+5.90%×11350 = 4859.75
   assert(Math.abs(nysMajor - 4860) <= 2, `2026 NYS tax should be ~$4,860 (actual: $${nysMajor})`);
-  assert(Math.abs(nycMajor - 3441) <= 2, `2026 NYC resident local tax should be ~$3,441 (actual: $${nycMajor})`);
-  assert(Math.abs(netMajor - 70879) <= 5, `2026 Take home should be ~$70,879 (actual: $${netMajor})`);
+  assert(Math.abs(nycMajor - 3174.69) <= 2, `2026 NYC resident local tax net of school tax credit should be ~$3,174.69 (actual: $${nycMajor})`);
+  assert(Math.abs(netMajor - 70734) <= 5, `2026 Take home should be ~$70,734 (actual: $${netMajor})`);
 
   // Test 2b: Historical Isolation - $100,000 in New York City (Single, 2024)
   const nyc2024Outcome = SalaryWorthCalculator.calculate({
@@ -50,7 +50,7 @@ function runTests() {
   const tax2024 = nyc2024Outcome.tax;
   assert(tax2024.taxRuleVersion === 'US-FED-NY-NYC-2024.1', '2024 scenario must select US-FED-NY-NYC-2024.1');
   assert(Math.abs(toMajor(tax2024.federalTax) - 13841) <= 1, `2024 Federal tax should be ~$13,841 (actual: $${toMajor(tax2024.federalTax)})`);
-  assert(Math.abs(toMajor(tax2024.netIncome) - 70116) <= 5, `2024 Take home should be ~$70,116 (actual: $${toMajor(tax2024.netIncome)})`);
+  assert(Math.abs(toMajor(tax2024.netIncome) - 70383) <= 5, `2024 Take home incl. NYC school tax credit should be ~$70,383 (actual: $${toMajor(tax2024.netIncome)})`);
 
   // Test 2c: 2026 NYS High-Income Tax Computation Worksheets (Form IT-2105-I / NYS Tax Law § 601(d))
   // Scenarios: $100,000 | $150,000 | $200,000 | $250,000

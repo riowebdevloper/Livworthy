@@ -253,6 +253,7 @@ export interface I18nCostOfLivingTranslations {
   publicTransit: string;
   totalMonthlyLiving: string;
   householdTypeSelect: string;
+  benchmarkUnavailable?: string;
 }
 
 export interface I18nCompareTranslations {

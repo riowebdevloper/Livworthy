@@ -131,6 +131,7 @@ export const plDictionary: I18nDictionary = {
     publicTransit: 'Transport publiczny',
     totalMonthlyLiving: 'Łączne miesięczne koszty życia',
     householdTypeSelect: 'Typ gospodarstwa',
+    benchmarkUnavailable: 'Wskaźnik kosztów życia niedostępny dla tego miasta.',
   },
   compare: {
     headline: 'Porównanie siły nabywczej miast',
@@ -205,7 +206,7 @@ export const plDictionary: I18nDictionary = {
   reports: {
     hubTitle: 'Globalne raporty płacowe',
     hubSubtitle: 'Badania empiryczne nad siłą nabywczą, klinem podatkowym i dostępnością mieszkań.',
-    instituteBadge: 'Instytut LivWorthy',
+    instituteBadge: 'LivWorthy',
     modelBadge: 'Model deterministyczny 2026',
     globalSalaryWorthTitle: 'Raport wartości wynagrodzeń na świecie',
     purchasingPowerTitle: 'Wskaźnik realnej siły nabywczej',

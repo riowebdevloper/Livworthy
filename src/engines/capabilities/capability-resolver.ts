@@ -1,4 +1,5 @@
-import { COUNTRIES } from '../../data/locations';
+import { CITIES, COUNTRIES } from '../../data/locations';
+import { CITY_COL_BENCHMARKS } from '../../data/city-benchmarks';
 import { LATEST_STATUTORY_TAX_YEAR, TaxRegistry, TaxVerificationStatus } from '../tax/tax-registry';
 
 export interface CountryCapability {
@@ -70,11 +71,11 @@ export class CapabilityResolver {
 
       switch (countryId) {
         case 'US':
-          taxRuleVersion = isHistorical2024 ? 'US-FED-NY-NYC-2024.1' : 'US-FED-NY-NYC-2026.1';
-          limitations.push('Single filer standard deduction; localized state/local schedules for major commercial metros.');
+          taxRuleVersion = isHistorical2024 ? 'US-FED-NY-NYC-2024.1' : 'US-FED-NY-NYC-2026.2';
+          limitations.push('Single filer standard deduction; state/local schedules for major metros incl. CA SDI, WA PFML + WA Cares, MA PFML, NY PFL (maximum employee withholding) and the NYC school tax credit. CA 2026 brackets and DC 2026 standard deduction were unpublished at audit date — latest published parameters used and documented.');
           break;
         case 'GB':
-          taxRuleVersion = isHistorical2024 ? 'UK-HMRC-2024.2' : 'GB-HMRC-2026.1';
+          taxRuleVersion = isHistorical2024 ? 'UK-HMRC-2024.2' : 'GB-HMRC-2026.2';
           limitations.push('England/Wales standard & Scottish progressive bands; personal allowance reduction over £100k.');
           break;
         case 'AE':
@@ -94,8 +95,8 @@ export class CapabilityResolver {
           limitations.push('BMF Programmablaufplan wage tax, Steuerklasse I (single, childless, no church tax, non-Saxony, average Zusatzbeitrag), incl. Vorsorgepauschale, solidarity surcharge and statutory social contributions (KV, RV, AV, PV).');
           break;
         case 'SG':
-          taxRuleVersion = isHistorical2024 ? 'IRAS-YA2024' : 'SG-IRAS-YA2026.1';
-          limitations.push('Resident progressive tax schedule; CPF statutory contributions for citizens/PR.');
+          taxRuleVersion = isHistorical2024 ? 'IRAS-YA2024' : 'SG-IRAS-YA2026.2';
+          limitations.push('Resident progressive tax schedule with Earned Income Relief. Default basis is Employment Pass expatriate (no CPF); the Citizen/PR toggle models employee CPF at 20% of Ordinary Wages up to the OW ceiling (age ≤55).');
           break;
         case 'QA':
           taxRuleVersion = isHistorical2024 ? 'GTA-2024.1' : 'QA-GTA-2026.1';
@@ -103,11 +104,11 @@ export class CapabilityResolver {
           break;
         case 'SA':
           taxRuleVersion = isHistorical2024 ? 'GULF-2024.1' : 'SA-ZATCA-2026.1';
-          limitations.push('0% personal income tax on employee compensation; GOSI contributions for Saudi nationals.');
+          limitations.push('Expatriate basis: 0% personal income tax and no employee GOSI contributions. Saudi nationals pay GOSI pension/unemployment contributions from salary (not modeled), so their take-home is materially lower.');
           break;
         case 'NZ':
-          taxRuleVersion = isHistorical2024 ? 'IRD-2024.2' : 'NZ-IRD-2026.1';
-          limitations.push('Post-July 2024 tax thresholds and ACC earner levy.');
+          taxRuleVersion = isHistorical2024 ? 'IRD-2024.2' : 'NZ-IRD-2026.2';
+          limitations.push('Post-July 2024 tax thresholds and ACC earners levy (2026/27: 1.75% incl. GST, max liable earnings NZ$156,641).');
           break;
         case 'FR':
           taxRuleVersion = isHistorical2024 ? 'DGFiP-2024.1' : 'FR-DGFIP-2026.1';
@@ -118,8 +119,8 @@ export class CapabilityResolver {
           limitations.push('State scale plus Madrid and Catalonia autonomous scales (other communities use the statutory art. 74 default scale); specific autonomous regional deductions are not modeled.');
           break;
         case 'NL':
-          taxRuleVersion = isHistorical2024 ? 'Belastingdienst-2024.1' : 'NL-BELASTING-2026.1';
-          limitations.push('Box 1 income tax & national insurance; 30% ruling (expatregeling) applied only when the opt-in toggle is selected.');
+          taxRuleVersion = isHistorical2024 ? 'Belastingdienst-2024.1' : 'NL-BELASTING-2026.2';
+          limitations.push('2026 Box 1 brackets (35.75% / 37.56% / 49.50%), premies volksverzekeringen within bracket 1 only, algemene heffingskorting and arbeidskorting; 30% ruling (expatregeling) applied only when the opt-in toggle is selected.');
           break;
         case 'FI':
           taxRuleVersion = 'FI-VERO-2026.1';
@@ -134,12 +135,12 @@ export class CapabilityResolver {
           limitations.push('2026 schedule only: assessed-tax (year-end settlement) model — §47 earned income deduction, §55 scale, §59 earned income credit with salary-banded caps, 10% local income tax, 2026 four-major-insurance employee shares (pension 4.75% with the mid-year cap change, health 3.595%, long-term care 13.14% of the health premium, employment 0.9%); non-taxable allowances and elective deductions/credits are not modeled.');
           break;
         case 'IE':
-          taxRuleVersion = isHistorical2024 ? 'Revenue-2024.1' : 'IE-REVENUE-2026.1';
-          limitations.push('Single filer standard rate band, personal tax credit, USC, and PRSI Class A.');
+          taxRuleVersion = isHistorical2024 ? 'Revenue-2024.1' : 'IE-REVENUE-2026.2';
+          limitations.push('Single filer standard rate band, personal tax credits, 2026 USC bands, and PRSI Class A (4.20% Jan–Sep 2026, 4.35% from October, blended for annual salary).');
           break;
         case 'CH':
-          taxRuleVersion = isHistorical2024 ? 'ESTV-2024.1' : 'CH-ESTV-ZH-2026.1';
-          limitations.push('Federal direct tax and standard Zurich cantonal/communal multiplier.');
+          taxRuleVersion = isHistorical2024 ? 'ESTV-2024.1' : 'CH-ESTV-ZH-2026.2';
+          limitations.push('Zurich city model: ESTV federal Grundtarif 2026 + Kanton Zürich Grundtarif × 214% (canton 95% + city 119%, excl. church tax), standard deductions, BVG minimum age 35–44; NBU excluded. Other cantons are flat-rate estimates.');
           break;
       }
     } else {
@@ -156,7 +157,7 @@ export class CapabilityResolver {
       verificationStatus: hasTaxAdapter ? support.verificationStatus : 'UNSUPPORTED',
       hasDedicatedTaxAdapter: hasTaxAdapter,
       supportsTaxCalculation: hasTaxAdapter,
-      supportsCOL: true, // Cost of living benchmarks available for all 39 markets
+      supportsCOL: Object.values(CITIES).some((c) => c.countryId === countryId && CITY_COL_BENCHMARKS[c.id]), // only where a sourced city benchmark exists
       supportsSalaryWorth: true, // Evaluates living costs and disposable income (identifying pre-tax status if tax unavailable)
       supportsSalaryNeeded: hasTaxAdapter, // Accurate reverse-solving requires executable tax adapter
       supportsComparison: true, // Cross-city comparison with FX conversion

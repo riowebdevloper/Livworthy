@@ -131,6 +131,7 @@ export const viDictionary: I18nDictionary = {
     publicTransit: 'Phương tiện công cộng',
     totalMonthlyLiving: 'Tổng chi phí sinh hoạt tháng',
     householdTypeSelect: 'Quy mô gia đình',
+    benchmarkUnavailable: 'Chưa có chuẩn chi phí sinh hoạt cho thành phố này.',
   },
   compare: {
     headline: 'So sánh sức mua giữa các thành phố',
@@ -205,7 +206,7 @@ export const viDictionary: I18nDictionary = {
   reports: {
     hubTitle: 'Báo cáo tiền lương và sinh hoạt toàn cầu',
     hubSubtitle: 'Nghiên cứu định lượng về sức mua thực tế, gánh nặng thuế và nhà ở đô thị.',
-    instituteBadge: 'Viện Nghiên cứu LivWorthy',
+    instituteBadge: 'LivWorthy',
     modelBadge: 'Mô hình tiền định 2026',
     globalSalaryWorthTitle: 'Báo cáo giá trị tiền lương toàn cầu',
     purchasingPowerTitle: 'Chỉ số sức mua thực tế',

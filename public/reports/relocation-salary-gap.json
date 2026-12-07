@@ -3,19 +3,19 @@
   "slug": "reports/relocation-salary-gap",
   "title": "International Relocation Salary Gap Report 2026",
   "shortTitle": "Relocation Salary Gap Report",
-  "subtitle": "Mathematical analysis of gross compensation differentials required to break even across premier international migration corridors.",
+  "subtitle": "Illustrative gross compensation differentials for break-even moves across international migration corridors. Examples are hand-set illustrations, not solver output.",
   "metaDescription": "Discover the required salary adjustment when moving between London, Dubai, NYC, Austin, Toronto, and Sydney under 2026 statutory tax and living cost regimes.",
   "publishedDate": "2026-10-04",
-  "lastUpdated": "2026-10-06",
-  "citationString": "LivWorthy Research Institute. (2026). International Relocation Salary Gap Report 2026. https://www.livworthy.com/reports/relocation-salary-gap",
+  "lastUpdated": "2026-12-07",
+  "citationString": "LivWorthy. (2026). International Relocation Salary Gap Report 2026. https://www.livworthy.com/reports/relocation-salary-gap",
   "methodologyNotes": [
-    "Break-even compensation is computed using the LivWorthy deterministic inverse solver matching origin net disposable savings.",
-    "Models single professionals renting median 1-bedroom apartments in destination urban centers.",
+    "Corridor figures are illustrative examples set by LivWorthy for orientation; they are not computed by an inverse solver and percentages across currencies are not FX-adjusted. Use the calculators for a computed comparison.",
+    "Examples assume single professionals renting 1-bedroom apartments at benchmark basket rents in destination urban centers.",
     "Considers first-year relocation friction including visa processing, security deposits, and international transit."
   ],
   "primarySources": [
     {
-      "name": "LivWorthy Inverse Solving Engine",
+      "name": "LivWorthy methodology (illustrative examples)",
       "url": "https://www.livworthy.com/methodology",
       "jurisdiction": "Global"
     },

@@ -144,6 +144,7 @@ export const esDictionary: I18nDictionary = {
     publicTransit: 'Transporte Público',
     totalMonthlyLiving: 'Gastos Mensuales Totales de Vida',
     householdTypeSelect: 'Seleccionar Perfil de Hogar',
+    benchmarkUnavailable: 'Referencia de costo de vida no disponible para esta ciudad.',
   },
   compare: {
     headline: 'Comparar Salarios y Costo de Vida entre Ciudades',
@@ -225,7 +226,7 @@ export const esDictionary: I18nDictionary = {
     hubTitle: 'Investigación Empírica e Índices de Referencia',
     hubSubtitle:
       'Estudios transparentes y reproducibles sobre retención fiscal estatutaria, salarios reales y poder adquisitivo.',
-    instituteBadge: 'Instituto de Investigación Cuantitativa',
+    instituteBadge: 'LivWorthy',
     modelBadge: 'Modelado Determinista Libre de IA',
     globalSalaryWorthTitle: 'Índice Global del Valor del Salario 2026',
     purchasingPowerTitle: 'Informe Comparativo de Poder Adquisitivo',

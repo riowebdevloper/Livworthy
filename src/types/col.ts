@@ -49,6 +49,11 @@ export interface ColOverrides {
 export type DataFreshnessStatus = 'CURRENT' | 'AGING' | 'STALE' | 'UNKNOWN';
 
 export interface CostOfLivingResult {
+  /** 'UNAVAILABLE' when the city has no local benchmark — all money fields are
+   * zero and must not be presented as estimates (audit fix 7 Dec 2026: the
+   * engine previously substituted New York's basket for 24 cities). */
+  status: 'AVAILABLE' | 'UNAVAILABLE';
+  unavailableReason?: string;
   monthlyTotal: Money;
   annualTotal: Money;
   monthlyWithRent: Money;
@@ -57,7 +62,7 @@ export interface CostOfLivingResult {
   housingMonthly: Money;
   essentialMonthly: Money;
   discretionaryMonthly: Money;
-  confidenceScore: 'High-confidence estimate' | 'Moderate data coverage' | 'Limited local data';
+  confidenceScore: 'High-confidence estimate' | 'Moderate data coverage' | 'Limited local data' | 'Unavailable — no local benchmark';
   evidenceSourceIds: string[];
   datasetVersion: string;
   benchmarkSourceDate: string;

@@ -29,18 +29,18 @@ export const VERIFIED_COUNTRY_EDITORIAL: Record<string, CountryEditorialProfile>
     salaryEnvironment:
       'The United States has the biggest and most volatile job market in the world. National median full-time wages sit right around $59,400 according to the BLS. But that national number hides wild swings. While retail and hospitality roles average $32,000 to $48,000, specialized fields like software engineering, private equity, and cardiology regularly pull $150,000 to $350,000+ base pay.',
     taxSystemOverview:
-      'Federal income tax runs on seven progressive brackets: 10%, 12%, 22%, 24%, 32%, 35%, and 37%, indexed every year by the IRS. Most single earners take the standard deduction (around $14,600 for single filers, adjusted annually for inflation). Long-term capital gains held for more than a year get favorable rates (0%, 15%, or 20%) rather than standard wage tax rates.',
+      'Federal income tax runs on seven progressive brackets: 10%, 12%, 22%, 24%, 32%, 35%, and 37%, indexed every year by the IRS. Most single earners take the standard deduction ($16,100 for single filers in 2026, adjusted annually for inflation). Long-term capital gains held for more than a year get favorable rates (0%, 15%, or 20%) rather than standard wage tax rates.',
     socialContributions:
-      'FICA payroll taxes take a steady cut: 6.2% for Social Security on earnings up to the annual wage cap ($168,600), plus 1.45% for Medicare with no earnings cap. If you earn over $200,000 as a single filer, an extra 0.9% Additional Medicare tax kicks in. Your employer matches Social Security and Medicare dollar-for-dollar.',
+      'FICA payroll taxes take a steady cut: 6.2% for Social Security on earnings up to the annual wage cap ($184,500 in 2026), plus 1.45% for Medicare with no earnings cap. If you earn over $200,000 as a single filer, an extra 0.9% Additional Medicare tax kicks in. Your employer matches Social Security and Medicare dollar-for-dollar.',
     subnationalTaxation:
       'Where you live in the US makes a giant difference in your take-home pay. Nine states—including Texas, Florida, Washington, and Nevada—charge zero state personal income tax. At the other extreme, California tops out at 13.3%, and New York charges up to 10.9% (plus another 3.88% if you live in NYC). That alone creates a 10% to 14% swing in net pay on the exact same salary.',
     costOfLivingAndRegionalVariation:
       'Purchasing power in America depends heavily on your zip code. Making $100,000 in San Francisco or Manhattan feels like an ordinary middle-class existence once rent is paid. Take that exact same $100,000 to Dallas, Raleigh, or Columbus, and you’re living in a spacious home with money left over to invest every month.',
     housingAffordability:
-      'Housing is the primary dividing line. HUD Fair Market Rents show median 1-bedroom apartments exceeding $2,300 to $3,200 a month in coastal tech hubs, while comfortable 1-bedrooms throughout the Midwest and South rent for $950 to $1,350.',
+      'Housing is the primary dividing line. HUD Fair Market Rents (40th-percentile gross rents) for 1-bedroom apartments run roughly $2,300 to $3,200 a month in coastal tech hubs, while comfortable 1-bedrooms throughout the Midwest and South rent for $950 to $1,350.',
     purchasingPowerContext:
       'Because the US dollar is the world’s reserve currency, Americans enjoy great purchasing power when traveling abroad or buying imported electronics. But high out-of-pocket health insurance deductibles and student loans can quickly eat into that advantage at home.',
-    dataProvenance: 'OBSERVED',
+    dataProvenance: 'DERIVED',
     primarySources: ['Internal Revenue Service (IRS Rev. Proc.)', 'US Bureau of Labor Statistics (BLS OEWS & CEX)', 'US Department of Housing and Urban Development (HUD FMR)'],
     lastUpdated: 'October 2026',
   },
@@ -53,7 +53,7 @@ export const VERIFIED_COUNTRY_EDITORIAL: Record<string, CountryEditorialProfile>
     taxSystemOverview:
       'HMRC runs PAYE with a generous £12,570 tax-free Personal Allowance. Above that, you pay 20% Basic Rate up to £50,270, 40% Higher Rate up to £125,140, and 45% Additional Rate above that. Don’t forget: between £100,000 and £125,140, your tax-free allowance gets clawed back by £1 for every £2 earned, creating a brutal 60% marginal tax rate.',
     socialContributions:
-      'Employees pay Class 1 National Insurance: 8% on earnings between £12,570 and £50,270, and 2% on earnings above that. Employers also pay 13.8% Secondary National Insurance on earnings over £9,100.',
+      'Employees pay Class 1 National Insurance: 8% on earnings between £12,570 and £50,270, and 2% on earnings above that. Employers also pay 15% Secondary National Insurance on earnings over £5,000 (rate and threshold since April 2025).',
     subnationalTaxation:
       'Scotland sets its own devolved income tax rates with six bands—including a 21% intermediate rate starting at £26,562 and higher top rates than the rest of the UK. Wales and Northern Ireland stick to English tax bands.',
     costOfLivingAndRegionalVariation:
@@ -62,7 +62,7 @@ export const VERIFIED_COUNTRY_EDITORIAL: Record<string, CountryEditorialProfile>
       'Rents in southern England put huge pressure on household budgets. Rent eats over 34% of median pay nationwide, and close to 50% in London. On top of rent, tenants must pay local Council Tax, which adds £120 to £200 a month to every home.',
     purchasingPowerContext:
       'The NHS provides healthcare free at the point of use, saving UK residents from the steep monthly insurance premiums common in the US. Supermarket groceries are also very competitively priced compared to mainland Europe or North America.',
-    dataProvenance: 'OBSERVED',
+    dataProvenance: 'DERIVED',
     primarySources: ['HM Revenue & Customs (HMRC Statutory Rates)', 'Office for National Statistics (ONS ASHE)', 'Ofgem Domestic Energy Price Cap Statistics'],
     lastUpdated: 'October 2026',
   },
@@ -75,7 +75,7 @@ export const VERIFIED_COUNTRY_EDITORIAL: Record<string, CountryEditorialProfile>
     taxSystemOverview:
       'Personal taxes are split between federal and provincial governments, collected jointly by the CRA (except in Quebec, which runs Revenu Québec). Federal tax brackets start at 15% and climb to 33%, with an indexed federal basic personal amount.',
     socialContributions:
-      'Mandatory payroll withholdings include the Canada Pension Plan (CPP, with a 5.95% base rate plus an enhanced second-tier ceiling) and Employment Insurance (EI, 1.66% up to maximum insurable earnings).',
+      'Mandatory payroll withholdings include the Canada Pension Plan (CPP, with a 5.95% base rate plus an enhanced second-tier ceiling) and Employment Insurance (EI, 1.63% in 2026 up to maximum insurable earnings of CA$68,900).',
     subnationalTaxation:
       'Provincial taxes vary widely: Alberta has an 8% to 15% scale (new 8% first bracket in 2026) with no provincial sales tax. In contrast, Ontario charges 5.05% to 13.16% plus the Ontario Health Premium, pushing top combined marginal rates over 53.5%.',
     costOfLivingAndRegionalVariation:
@@ -84,7 +84,7 @@ export const VERIFIED_COUNTRY_EDITORIAL: Record<string, CountryEditorialProfile>
       'CMHC data highlights major housing stress in Greater Vancouver and Southern Ontario, where average home prices are 8 to 11 times local median household earnings. Rent control rules vary: Ontario protects pre-November 2018 units, while newer builds have no rent caps.',
     purchasingPowerContext:
       'Provincial healthcare plans (OHIP, MSP) mean you don’t pay out of pocket for doctor visits or hospital stays. The national CA$10-a-day childcare program has also drastically lowered nursery bills for families across most provinces.',
-    dataProvenance: 'OBSERVED',
+    dataProvenance: 'DERIVED',
     primarySources: ['Canada Revenue Agency (CRA Payroll Schedules)', 'Statistics Canada (Labour Force Survey & Consumer Prices)', 'Canada Mortgage and Housing Corporation (CMHC)'],
     lastUpdated: 'October 2026',
   },
@@ -106,7 +106,7 @@ export const VERIFIED_COUNTRY_EDITORIAL: Record<string, CountryEditorialProfile>
       'Australian rents are quoted weekly. Low vacancy rates (under 1.5% nationwide) have pushed rents up fast, making finding an apartment very competitive in Sydney and Brisbane.',
     purchasingPowerContext:
       'High wages, mandatory superannuation, and Medicare give Australians strong financial security. The Australian dollar fluctuates with global commodity markets, which influences the cost of overseas holidays and imported goods.',
-    dataProvenance: 'OBSERVED',
+    dataProvenance: 'DERIVED',
     primarySources: ['Australian Taxation Office (ATO Tax Tables)', 'Australian Bureau of Statistics (ABS Average Weekly Earnings)', 'Reserve Bank of Australia (RBA Economic Bulletins)'],
     lastUpdated: 'October 2026',
   },
@@ -127,8 +127,8 @@ export const VERIFIED_COUNTRY_EDITORIAL: Record<string, CountryEditorialProfile>
     housingAffordability:
       'Germany is a nation of renters—homeownership is around 47%. The rental brake (Mietpreisbremse) limits rent increases on existing leases, though new construction and freshly renovated flats command open-market rates.',
     purchasingPowerContext:
-      'State benefits like €250/month Kindergeld per child, parental leave benefits (Elterngeld), tuition-free universities, and the €49/month Deutschlandticket help balance out Germany’s high payroll deductions.',
-    dataProvenance: 'OBSERVED',
+      'State benefits like €250/month Kindergeld per child, parental leave benefits (Elterngeld), tuition-free universities, and the €63/month Deutschlandticket help balance out Germany’s high payroll deductions.',
+    dataProvenance: 'DERIVED',
     primarySources: ['Statistisches Bundesamt (Destatis Verdienste)', 'Bundesministerium der Finanzen (BMF Steuerberechnung)', 'Bundesagentur für Arbeit (Entgeltatlas)'],
     lastUpdated: 'October 2026',
   },
@@ -150,7 +150,7 @@ export const VERIFIED_COUNTRY_EDITORIAL: Record<string, CountryEditorialProfile>
       'Rents are paid upfront in 1 to 4 cheques over the year. Landlord-tenant rules are strictly enforced by RERA and municipal rental dispute centers, which regulate annual rent increase caps.',
     purchasingPowerContext:
       'The UAE Dirham is pegged to the US Dollar (3.6725 AED = 1 USD), ensuring complete exchange rate stability. Skipping income tax allows expats to save rapidly, though you must budget for private international school tuition and family healthcare.',
-    dataProvenance: 'OBSERVED',
+    dataProvenance: 'DERIVED',
     primarySources: ['UAE Federal Competitiveness and Statistics Centre (FCSC)', 'UAE Federal Tax Authority (FTA)', 'Central Bank of the UAE (Economic Reports)'],
     lastUpdated: 'October 2026',
   },
@@ -172,7 +172,7 @@ export const VERIFIED_COUNTRY_EDITORIAL: Record<string, CountryEditorialProfile>
       'Around 80% of citizens live in subsidized HDB flats. Expats mostly rent private condos with pools and gyms, where median 1-bedroom apartments cost S$3,000 to S$4,200 a month.',
     purchasingPowerContext:
       'Zero capital gains tax, zero dividend tax, and single-digit effective income tax rates make Singapore an unmatched jurisdiction for building personal wealth and investing.',
-    dataProvenance: 'OBSERVED',
+    dataProvenance: 'DERIVED',
     primarySources: ['Ministry of Manpower Singapore (MOM Labour Force Reports)', 'Inland Revenue Authority of Singapore (IRAS Annual Reports)', 'Department of Statistics Singapore (SingStat)'],
     lastUpdated: 'October 2026',
   },
@@ -194,7 +194,7 @@ export const VERIFIED_COUNTRY_EDITORIAL: Record<string, CountryEditorialProfile>
       'Housing is the budget line that decides life in Riyadh. A typical 1-bedroom apartment in the city centre averages SAR 4,366 a month on Numbeo (updated November 2026; centre listings span roughly SAR 3,000–7,500), against the GASTAT-based basket’s studios around SAR 3,500 and 2-bedrooms around SAR 7,500, with tenancies registered through the national Ejar platform. Expat compounds with shared facilities price above the open-market benchmark, while standard city apartments in districts like Al Malqa or Hittin track it closely. A five-year freeze on Riyadh residential rents from September 2025 caps rents through 2030, making this line unusually predictable.',
     purchasingPowerContext:
       'The Saudi Riyal is pegged to the US Dollar at 3.75 SAR = 1 USD, so dollar earners face zero exchange-rate drift on remittances and savings. Zero income tax on top of a mid-range cost base is what makes Saudi packages famous for raw savings capacity: on benchmark Riyadh costs, a SAR 25,000 monthly salary leaves more than half of take-home pay uncommitted.',
-    dataProvenance: 'OBSERVED',
+    dataProvenance: 'DERIVED',
     primarySources: ['Zakat, Tax and Customs Authority (ZATCA)', 'General Authority for Statistics (GASTAT)', 'Saudi Central Bank (SAMA)', 'Numbeo (Riyadh cost-of-living index, Nov 2026)'],
     lastUpdated: 'December 2026',
   },
@@ -216,7 +216,7 @@ export const VERIFIED_COUNTRY_EDITORIAL: Record<string, CountryEditorialProfile>
       'LivWorthy’s PSA-based Doha benchmark puts a typical 1-bedroom apartment at QAR 6,200 a month (studios around QAR 4,500, 2-bedrooms around QAR 8,800). A deep stock of furnished and serviced apartments—much of it built for the World Cup era—keeps negotiating power with tenants, and rents are commonly quoted with utilities or maintenance bundled.',
     purchasingPowerContext:
       'The Qatari Riyal is pegged to the US Dollar at 3.64 QAR = 1 USD, giving expat savers complete exchange-rate stability. With 0% income tax and mid-range Gulf living costs, a Doha package converts into savings at a rate few taxed jurisdictions can match—provided premium-district rent does not quietly absorb the tax advantage.',
-    dataProvenance: 'OBSERVED',
+    dataProvenance: 'DERIVED',
     primarySources: ['Qatar General Tax Authority (GTA)', 'Planning and Statistics Authority (PSA)', 'Qatar Central Bank (QCB)'],
     lastUpdated: 'December 2026',
   },
@@ -238,7 +238,7 @@ export const VERIFIED_COUNTRY_EDITORIAL: Record<string, CountryEditorialProfile>
       'Housing absorbs the largest share of an Auckland pay packet. LivWorthy’s Stats NZ-based benchmark puts a typical 1-bedroom rental at NZ$2,050 a month (2-bedrooms around NZ$2,750), and rents are conventionally advertised weekly, which catches new arrivals off guard when they annualise an offer. Outside Auckland, the same salary typically frees up several hundred dollars a month.',
     purchasingPowerContext:
       'The New Zealand Dollar floats freely, so migrants paid in NZD carry genuine currency risk on money sent home—unlike the pegged Gulf currencies. What NZ offers instead is a moderate, transparent tax burden (a NZ$100,000 salary keeps roughly three-quarters of its gross after PAYE and the ACC levy) and a cost base well below Sydney or London.',
-    dataProvenance: 'OBSERVED',
+    dataProvenance: 'DERIVED',
     primarySources: ['Inland Revenue (IRD)', 'Stats NZ (Tatauranga Aotearoa)', 'Reserve Bank of New Zealand (RBNZ)'],
     lastUpdated: 'December 2026',
   },
@@ -260,7 +260,7 @@ export const VERIFIED_COUNTRY_EDITORIAL: Record<string, CountryEditorialProfile>
       'Rent is the budget line that decides life in Madrid. LivWorthy’s INE-based benchmark puts a typical 1-bedroom apartment at €1,100 a month (2-bedrooms around €1,500), with central districts like Salamanca and Chamberí pricing above the benchmark and metro-connected districts outside the M-30 below it. Against the €3,016 monthly net of a €50,000 salary (12 pagas), that benchmark rent absorbs about 36% of take-home pay—manageable by capital-city standards, but the first thing to negotiate around.',
     purchasingPowerContext:
       'Spain’s purchasing-power story is the mirror image of the Gulf: taxes are real but moderate, public healthcare removes the insurance line from most budgets, and everyday costs—groceries, eating out, regional transport—run well below northern Europe. On benchmark Madrid costs (about €1,995 a month all-in for a single renter), a €50,000 salary leaves roughly €1,020 a month of savings capacity, which is why Madrid keeps climbing relocation shortlists for mid-career professionals.',
-    dataProvenance: 'OBSERVED',
+    dataProvenance: 'DERIVED',
     primarySources: ['Agencia Estatal de Administración Tributaria (AEAT)', 'Tesorería General de la Seguridad Social (TGSS)', 'Instituto Nacional de Estadística (INE)'],
     lastUpdated: 'December 2026',
   },
@@ -282,7 +282,7 @@ export const VERIFIED_COUNTRY_EDITORIAL: Record<string, CountryEditorialProfile>
       'LivWorthy’s INSEE-based benchmark puts a typical Paris 1-bedroom at €1,500 a month (2-bedrooms around €2,200), before charges and the taxe d’habitation that now applies only to second homes. Against the €3,669 monthly net of a €65,000 salary, that rent absorbs about 41% of take-home pay—the tightest housing ratio in this guide set, and the reason Paris offers must be judged on net-after-rent, not on gross.',
     purchasingPowerContext:
       'France trades headline net pay for services: healthcare is covered through the cotisations already deducted, the Navigo pass covers all Paris-region transit for €86.40 a month, and childcare and family benefits (allocations familiales) sit outside the payslip entirely. On benchmark Paris costs (about €2,686 a month for a single renter), a €65,000 salary leaves roughly €983 a month of savings capacity—and a couple filing jointly on the same single salary keeps about €420 a month more, because the quotient familial cuts the impôt from €7,523 to €2,490.',
-    dataProvenance: 'OBSERVED',
+    dataProvenance: 'DERIVED',
     primarySources: ['Direction Générale des Finances Publiques (DGFiP)', 'URSSAF', 'Institut national de la statistique et des études économiques (INSEE)'],
     lastUpdated: 'December 2026',
   },
@@ -304,7 +304,7 @@ export const VERIFIED_COUNTRY_EDITORIAL: Record<string, CountryEditorialProfile>
       'LivWorthy’s Statistics Finland-based Helsinki benchmark puts a typical studio at €800 a month and a 1-bedroom (kaksio) at €1,020 — about 34% of the €3,002 monthly net on a €48,000 salary. A large municipal and cooperative housing stock, plus the general housing allowance (yleinen asumistuki) for lower-income households, keeps Helsinki rents below the other Nordic capitals. Public transport rarely needs supplementing with a car: the HSL AB-zone season ticket is €73.90 a month.',
     purchasingPowerContext:
       'Finland is a euro-area member, so euro earners face no currency conversion on savings. What the Finnish payslip buys beyond its net is service coverage: healthcare through the public system with small capped user fees, municipal early childhood education capped at €335 a month per child (from August 2026), and free education. On benchmark Helsinki costs of about €2,009 a month for a single renter, a €48,000 salary leaves roughly €993 a month of savings capacity — about a third of take-home pay.',
-    dataProvenance: 'OBSERVED',
+    dataProvenance: 'DERIVED',
     primarySources: ['Finnish Tax Administration (Verohallinto)', 'Statistics Finland (Tilastokeskus)', 'Bank of Finland (Suomen Pankki)'],
     lastUpdated: 'December 2026',
   },
@@ -376,14 +376,14 @@ export function renderCountryEditorialHtml(countryId: string): string {
       <section class="p-5 bg-slate-50 border border-slate-200 rounded-xl space-y-2 text-xs">
         <div class="flex items-center justify-between">
           <span class="font-bold text-slate-900">Data Provenance:</span>
-          <span class="px-2 py-0.5 rounded font-bold ${profile.dataProvenance === 'OBSERVED' ? 'bg-teal-100 text-teal-800' : 'bg-slate-200 text-slate-800'}">${profile.dataProvenance}</span>
+          <span class="px-2 py-0.5 rounded font-bold bg-slate-200 text-slate-800">${profile.dataProvenance === 'DERIVED' ? 'DERIVED / MODELED ESTIMATE' : profile.dataProvenance}</span>
         </div>
         <div>
           <span class="font-semibold text-slate-700">Primary Official Sources:</span>
           <span class="text-slate-600">${profile.primarySources.join(', ')}</span>
         </div>
         <div class="text-slate-500">
-          Last reviewed: ${profile.lastUpdated} • Methodology: Primary revenue authority gazettes, central bank statistics, and national labor surveys.
+          Last reviewed: ${profile.lastUpdated} • Methodology: Statutory tax tables for tax figures; salary, rent and everyday-cost ranges are LivWorthy modeled estimates unless a source is named inline.
         </div>
       </section>
     </div>

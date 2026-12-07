@@ -110,6 +110,7 @@ __export(schema_exports, {
   contentWorkflowEnum: () => contentWorkflowEnum,
   costDatasets: () => costDatasets,
   countries: () => countries,
+  dataCorrections: () => dataCorrections,
   editorialReviews: () => editorialReviews,
   evidenceSources: () => evidenceSources,
   fxRates: () => fxRates,
@@ -487,6 +488,16 @@ var newsletterSignups = pgTable("newsletter_signups", {
   locale: varchar("locale", { length: 8 }).notNull().default("en"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull()
+});
+var dataCorrections = pgTable("data_corrections", {
+  id: varchar("id", { length: 64 }).primaryKey(),
+  topic: varchar("topic", { length: 32 }).notNull(),
+  jurisdiction: varchar("jurisdiction", { length: 128 }),
+  description: text("description").notNull(),
+  sourceUrl: text("source_url"),
+  email: varchar("email", { length: 254 }),
+  status: varchar("status", { length: 32 }).notNull().default("RECEIVED"),
+  createdAt: timestamp("created_at").defaultNow().notNull()
 });
 var gscPerformanceRecords = pgTable("gsc_performance_records", {
   id: varchar("id", { length: 128 }).primaryKey(),
@@ -1395,7 +1406,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2024-11-01",
     effectiveDate: "2024-01-01",
     verifiedAt: "2026-01-10",
-    verifiedBy: "Senior Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "Statutory 7-bracket system (10%, 12%, 22%, 24%, 32%, 35%, 37%), Standard Deduction $14,600 single / $29,200 married filing jointly."
   },
   "us-ssa-fica-2024": {
@@ -1409,7 +1420,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2024-10-15",
     effectiveDate: "2024-01-01",
     verifiedAt: "2026-01-10",
-    verifiedBy: "Senior Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "OASDI tax rate 6.2% on wages up to $168,600 (2024) / $176,100 (2026). Medicare tax rate 1.45% uncapped + 0.9% Additional Medicare Tax on earnings above $200,000."
   },
   "us-nys-tax-2024": {
@@ -1423,7 +1434,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2024-12-01",
     effectiveDate: "2024-01-01",
     verifiedAt: "2026-01-12",
-    verifiedBy: "Senior Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "NYS graduated income tax rates from 4.0% to 10.9% (lower brackets 4.0%, 4.5%, 5.25%, 5.5%, 6.0%; upper brackets 6.85%, 9.65%, 10.3%, 10.9%). NYS Standard Deduction $8,000 single / $16,050 married filing jointly."
   },
   "us-nyc-tax-2024": {
@@ -1437,7 +1448,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2024-12-01",
     effectiveDate: "2024-01-01",
     verifiedAt: "2026-01-12",
-    verifiedBy: "Senior Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "NYC resident income tax rates graduated from 3.078% to 3.876% applied on NY taxable income."
   },
   // --- UNITED STATES 2025 ---
@@ -1452,7 +1463,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2024-11-01",
     effectiveDate: "2025-01-01",
     verifiedAt: "2026-01-10",
-    verifiedBy: "Senior Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "2025 statutory 7-bracket schedule (10%, 12%, 22%, 24%, 32%, 35%, 37%). Bracket thresholds: single $11,925/$48,475/$103,350/$197,300/$250,525/$626,350. Standard Deduction $15,000 single / $30,000 MFJ / $22,500 HoH."
   },
   "us-ssa-fica-2025": {
@@ -1466,7 +1477,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2024-10-15",
     effectiveDate: "2025-01-01",
     verifiedAt: "2026-01-10",
-    verifiedBy: "Senior Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "OASDI 6.2% on wages up to $176,100 maximum annual wage base for 2025. Medicare 1.45% uncapped + 0.9% Additional Medicare Tax above $200,000 (single) / $250,000 (MFJ)."
   },
   "us-nys-tax-2025": {
@@ -1480,7 +1491,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2025-01-15",
     effectiveDate: "2025-01-01",
     verifiedAt: "2026-01-12",
-    verifiedBy: "Senior Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "NYS 2025 graduated income tax rates from 4.0% to 10.9% (lower brackets 4.0%, 4.5%, 5.25%, 5.5%, 6.0% up to $215,400; upper brackets 6.85%, 9.65%, 10.3%, 10.9%). NYS Standard Deduction $8,000 single / $16,050 MFJ. Pre-2026 rate schedule per NYS Tax Law \xA7 601."
   },
   "us-nyc-tax-2025": {
@@ -1494,7 +1505,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2025-01-15",
     effectiveDate: "2025-01-01",
     verifiedAt: "2026-01-12",
-    verifiedBy: "Senior Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "NYC resident income tax rates graduated from 3.078% to 3.876% applied on NY taxable income. Rates unchanged from 2024."
   },
   "us-hud-nyc-fmr-2026": {
@@ -1521,7 +1532,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2024-10-01",
     effectiveDate: "2024-10-01",
     verifiedAt: "2026-01-15",
-    verifiedBy: "Principal Real Estate Data Analyst",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "Median gross rent benchmarks across 1-bed, 2-bed, 3-bed units. Re-benchmarked with NYC Housing and Vacancy Survey (HVS)."
   },
   "us-hud-sf-fmr-2024": {
@@ -1531,12 +1542,12 @@ var EVIDENCE_SOURCES = {
     canonicalReference: "HUD Fair Market Rents for San Francisco, CA Metro FMR Area",
     url: "https://www.huduser.gov/portal/datasets/fmr.html",
     jurisdiction: "San Francisco Metro Area",
-    reliabilityTier: "Tier 1",
+    reliabilityTier: "Tier 2",
     retrievedAt: "2024-10-01",
     effectiveDate: "2024-10-01",
     verifiedAt: "2026-01-15",
-    verifiedBy: "Principal Real Estate Data Analyst",
-    notes: "Median rent and housing cost benchmarks for San Francisco county."
+    verifiedBy: "LivWorthy (Nick Rio)",
+    notes: "Median rent and housing cost benchmarks for San Francisco county. CORRECTED 7 Dec 2026: downgraded to Tier 2 \u2014 the city basket citing this source is a LivWorthy modeled planning estimate (mostly Dec 2024), not a figure-level trace to this publisher."
   },
   "us-hud-la-fmr-2024": {
     id: "us-hud-la-fmr-2024",
@@ -1545,12 +1556,12 @@ var EVIDENCE_SOURCES = {
     canonicalReference: "HUD Fair Market Rents for Los Angeles-Long Beach-Glendale, CA",
     url: "https://www.huduser.gov/portal/datasets/fmr.html",
     jurisdiction: "Los Angeles Metro Area",
-    reliabilityTier: "Tier 1",
+    reliabilityTier: "Tier 2",
     retrievedAt: "2024-10-01",
     effectiveDate: "2024-10-01",
     verifiedAt: "2026-01-15",
-    verifiedBy: "Principal Real Estate Data Analyst",
-    notes: "Los Angeles metro housing survey benchmarks."
+    verifiedBy: "LivWorthy (Nick Rio)",
+    notes: "Los Angeles metro housing survey benchmarks. CORRECTED 7 Dec 2026: downgraded to Tier 2 \u2014 the city basket citing this source is a LivWorthy modeled planning estimate (mostly Dec 2024), not a figure-level trace to this publisher."
   },
   "us-hud-seattle-fmr-2024": {
     id: "us-hud-seattle-fmr-2024",
@@ -1559,12 +1570,12 @@ var EVIDENCE_SOURCES = {
     canonicalReference: "HUD Fair Market Rents for Seattle-Bellevue, WA HUD Metro FMR Area",
     url: "https://www.huduser.gov/portal/datasets/fmr.html",
     jurisdiction: "Seattle Metro Area",
-    reliabilityTier: "Tier 1",
+    reliabilityTier: "Tier 2",
     retrievedAt: "2024-10-01",
     effectiveDate: "2024-10-01",
     verifiedAt: "2026-01-15",
-    verifiedBy: "Principal Real Estate Data Analyst",
-    notes: "King County housing vacancy survey benchmarks."
+    verifiedBy: "LivWorthy (Nick Rio)",
+    notes: "King County housing vacancy survey benchmarks. CORRECTED 7 Dec 2026: downgraded to Tier 2 \u2014 the city basket citing this source is a LivWorthy modeled planning estimate (mostly Dec 2024), not a figure-level trace to this publisher."
   },
   "us-hud-austin-fmr-2024": {
     id: "us-hud-austin-fmr-2024",
@@ -1573,12 +1584,12 @@ var EVIDENCE_SOURCES = {
     canonicalReference: "HUD Fair Market Rents for Austin-Round Rock, TX MSA",
     url: "https://www.huduser.gov/portal/datasets/fmr.html",
     jurisdiction: "Austin Metro Area",
-    reliabilityTier: "Tier 1",
+    reliabilityTier: "Tier 2",
     retrievedAt: "2024-10-01",
     effectiveDate: "2024-10-01",
     verifiedAt: "2026-01-15",
-    verifiedBy: "Principal Real Estate Data Analyst",
-    notes: "Travis & Williamson County rental benchmark data."
+    verifiedBy: "LivWorthy (Nick Rio)",
+    notes: "Travis & Williamson County rental benchmark data. CORRECTED 7 Dec 2026: downgraded to Tier 2 \u2014 the city basket citing this source is a LivWorthy modeled planning estimate (mostly Dec 2024), not a figure-level trace to this publisher."
   },
   "us-hud-chicago-fmr-2024": {
     id: "us-hud-chicago-fmr-2024",
@@ -1587,12 +1598,12 @@ var EVIDENCE_SOURCES = {
     canonicalReference: "HUD Fair Market Rents for Chicago-Naperville-Joliet, IL",
     url: "https://www.huduser.gov/portal/datasets/fmr.html",
     jurisdiction: "Chicago Metro Area",
-    reliabilityTier: "Tier 1",
+    reliabilityTier: "Tier 2",
     retrievedAt: "2024-10-01",
     effectiveDate: "2024-10-01",
     verifiedAt: "2026-01-15",
-    verifiedBy: "Principal Real Estate Data Analyst",
-    notes: "Cook County median rent benchmarks."
+    verifiedBy: "LivWorthy (Nick Rio)",
+    notes: "Cook County median rent benchmarks. CORRECTED 7 Dec 2026: downgraded to Tier 2 \u2014 the city basket citing this source is a LivWorthy modeled planning estimate (mostly Dec 2024), not a figure-level trace to this publisher."
   },
   "us-hud-miami-fmr-2024": {
     id: "us-hud-miami-fmr-2024",
@@ -1601,12 +1612,12 @@ var EVIDENCE_SOURCES = {
     canonicalReference: "HUD Fair Market Rents for Miami-Miami Beach-Kendall, FL",
     url: "https://www.huduser.gov/portal/datasets/fmr.html",
     jurisdiction: "Miami Metro Area",
-    reliabilityTier: "Tier 1",
+    reliabilityTier: "Tier 2",
     retrievedAt: "2024-10-01",
     effectiveDate: "2024-10-01",
     verifiedAt: "2026-01-15",
-    verifiedBy: "Principal Real Estate Data Analyst",
-    notes: "Miami-Dade County rental benchmarks."
+    verifiedBy: "LivWorthy (Nick Rio)",
+    notes: "Miami-Dade County rental benchmarks. CORRECTED 7 Dec 2026: downgraded to Tier 2 \u2014 the city basket citing this source is a LivWorthy modeled planning estimate (mostly Dec 2024), not a figure-level trace to this publisher."
   },
   "us-hud-boston-fmr-2024": {
     id: "us-hud-boston-fmr-2024",
@@ -1615,12 +1626,12 @@ var EVIDENCE_SOURCES = {
     canonicalReference: "HUD Fair Market Rents for Boston-Cambridge-Quincy, MA-NH",
     url: "https://www.huduser.gov/portal/datasets/fmr.html",
     jurisdiction: "Boston Metro Area",
-    reliabilityTier: "Tier 1",
+    reliabilityTier: "Tier 2",
     retrievedAt: "2024-10-01",
     effectiveDate: "2024-10-01",
     verifiedAt: "2026-01-15",
-    verifiedBy: "Principal Real Estate Data Analyst",
-    notes: "Suffolk and Middlesex county rental benchmarks."
+    verifiedBy: "LivWorthy (Nick Rio)",
+    notes: "Suffolk and Middlesex county rental benchmarks. CORRECTED 7 Dec 2026: downgraded to Tier 2 \u2014 the city basket citing this source is a LivWorthy modeled planning estimate (mostly Dec 2024), not a figure-level trace to this publisher."
   },
   "us-hud-dc-fmr-2024": {
     id: "us-hud-dc-fmr-2024",
@@ -1629,12 +1640,12 @@ var EVIDENCE_SOURCES = {
     canonicalReference: "HUD Fair Market Rents for Washington-Arlington-Alexandria, DC-VA-MD",
     url: "https://www.huduser.gov/portal/datasets/fmr.html",
     jurisdiction: "Washington DC Metro Area",
-    reliabilityTier: "Tier 1",
+    reliabilityTier: "Tier 2",
     retrievedAt: "2024-10-01",
     effectiveDate: "2024-10-01",
     verifiedAt: "2026-01-15",
-    verifiedBy: "Principal Real Estate Data Analyst",
-    notes: "District of Columbia and Northern Virginia rental benchmarks."
+    verifiedBy: "LivWorthy (Nick Rio)",
+    notes: "District of Columbia and Northern Virginia rental benchmarks. CORRECTED 7 Dec 2026: downgraded to Tier 2 \u2014 the city basket citing this source is a LivWorthy modeled planning estimate (mostly Dec 2024), not a figure-level trace to this publisher."
   },
   "us-bls-cex-nyc-2026": {
     id: "us-bls-cex-nyc-2026",
@@ -1698,7 +1709,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2024-08-20",
     effectiveDate: "2023-08-20",
     verifiedAt: "2026-01-10",
-    verifiedBy: "Senior Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "Standard subway/local bus fare $2.90, 7-day fare cap $34.00, monthly equivalent transit pass ~$132.00."
   },
   // --- UNITED KINGDOM ---
@@ -1713,7 +1724,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2024-10-01",
     effectiveDate: "2024-04-06",
     verifiedAt: "2026-01-10",
-    verifiedBy: "Senior Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "Personal Allowance \xA312,570 (tapered above \xA3100k), 20% Basic rate, 40% Higher rate, 45% Additional rate over \xA3125,140. Class 1 Primary NI 8% (post-Spring budget cut) / 2% above UEL."
   },
   "uk-ons-london-2024": {
@@ -1723,12 +1734,12 @@ var EVIDENCE_SOURCES = {
     canonicalReference: "Private Rental Market Statistics & Family Spending in the UK: London Region",
     url: "https://www.ons.gov.uk/economy/inflationandpriceindices",
     jurisdiction: "London, United Kingdom",
-    reliabilityTier: "Tier 1",
+    reliabilityTier: "Tier 2",
     retrievedAt: "2024-11-15",
     effectiveDate: "2024-10-01",
     verifiedAt: "2026-01-12",
-    verifiedBy: "Senior Living Cost Analyst",
-    notes: "ONS rental statistics, TfL Zone 1-3 travel card rates, and household expenditure tables for Greater London."
+    verifiedBy: "LivWorthy (Nick Rio)",
+    notes: "ONS rental statistics, TfL Zone 1-3 travel card rates, and household expenditure tables for Greater London. CORRECTED 7 Dec 2026: downgraded to Tier 2 \u2014 the city basket citing this source is a LivWorthy modeled planning estimate (mostly Dec 2024), not a figure-level trace to this publisher."
   },
   "uk-ons-col-2024": {
     id: "uk-ons-col-2024",
@@ -1737,12 +1748,12 @@ var EVIDENCE_SOURCES = {
     canonicalReference: "ONS Regional Consumer Price Index & Living Cost Survey: UK Metros",
     url: "https://www.ons.gov.uk/economy/inflationandpriceindices",
     jurisdiction: "United Kingdom Regional Metros",
-    reliabilityTier: "Tier 1",
+    reliabilityTier: "Tier 2",
     retrievedAt: "2024-11-15",
     effectiveDate: "2024-10-01",
     verifiedAt: "2026-01-12",
-    verifiedBy: "Senior Living Cost Analyst",
-    notes: "Regional consumer price weights across UK metropolitan areas."
+    verifiedBy: "LivWorthy (Nick Rio)",
+    notes: "Regional consumer price weights across UK metropolitan areas. CORRECTED 7 Dec 2026: downgraded to Tier 2 \u2014 the city basket citing this source is a LivWorthy modeled planning estimate (mostly Dec 2024), not a figure-level trace to this publisher."
   },
   // --- UNITED ARAB EMIRATES ---
   "uae-fta-2024": {
@@ -1756,7 +1767,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2024-09-01",
     effectiveDate: "2024-01-01",
     verifiedAt: "2026-01-05",
-    verifiedBy: "Senior Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "0% statutory personal income tax on salary and wage employment income for expatriates and residents."
   },
   "ae-dsc-col-2024": {
@@ -1766,12 +1777,12 @@ var EVIDENCE_SOURCES = {
     canonicalReference: "Dubai Consumer Price Index & RERA Official Rental Index 2024",
     url: "https://www.dsc.gov.ae/",
     jurisdiction: "Dubai, UAE",
-    reliabilityTier: "Tier 1",
+    reliabilityTier: "Tier 2",
     retrievedAt: "2024-12-01",
     effectiveDate: "2024-10-01",
     verifiedAt: "2026-01-15",
-    verifiedBy: "Senior Living Cost Analyst",
-    notes: "RERA tenancy register median rent benchmarks (Downtown, Marina, JLT) and DSC food/utility price surveys."
+    verifiedBy: "LivWorthy (Nick Rio)",
+    notes: "RERA tenancy register median rent benchmarks (Downtown, Marina, JLT) and DSC food/utility price surveys. CORRECTED 7 Dec 2026: downgraded to Tier 2 \u2014 the city basket citing this source is a LivWorthy modeled planning estimate (mostly Dec 2024), not a figure-level trace to this publisher."
   },
   "ae-scad-col-2024": {
     id: "ae-scad-col-2024",
@@ -1780,12 +1791,12 @@ var EVIDENCE_SOURCES = {
     canonicalReference: "SCAD Consumer Price Index & Abu Dhabi Housing Price Report",
     url: "https://www.scad.gov.ae/",
     jurisdiction: "Abu Dhabi, UAE",
-    reliabilityTier: "Tier 1",
+    reliabilityTier: "Tier 2",
     retrievedAt: "2024-11-20",
     effectiveDate: "2024-10-01",
     verifiedAt: "2026-01-15",
-    verifiedBy: "Senior Living Cost Analyst",
-    notes: "Abu Dhabi residential tenancy indicators and household cost basket."
+    verifiedBy: "LivWorthy (Nick Rio)",
+    notes: "Abu Dhabi residential tenancy indicators and household cost basket. CORRECTED 7 Dec 2026: downgraded to Tier 2 \u2014 the city basket citing this source is a LivWorthy modeled planning estimate (mostly Dec 2024), not a figure-level trace to this publisher."
   },
   // --- CANADA ---
   "cra-income-tax-2024": {
@@ -1799,7 +1810,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2024-11-01",
     effectiveDate: "2024-01-01",
     verifiedAt: "2026-01-10",
-    verifiedBy: "Senior Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "Federal 5-bracket schedule (15% to 33%), Basic Personal Amount $15,705 with net income phase-out, Canada employment amount $1,433, base CPP/EI credits and enhanced CPP deduction, Ontario (surtax, tax reduction, LIFT, Health Premium), BC and Alberta schedules. Mechanics completed 7 Dec 2026."
   },
   "cra-cpp-2024": {
@@ -1813,7 +1824,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2024-10-15",
     effectiveDate: "2024-01-01",
     verifiedAt: "2026-01-10",
-    verifiedBy: "Senior Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "Base CPP 5.95% up to YMPE ($68,500) less $3,500 basic exemption, plus CPP2 4.0% between YMPE and YAMPE ($73,200)."
   },
   "cra-ei-2024": {
@@ -1827,7 +1838,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2024-10-15",
     effectiveDate: "2024-01-01",
     verifiedAt: "2026-01-10",
-    verifiedBy: "Senior Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "Employee EI premium rate 1.66% up to maximum insurable earnings of $63,200 (maximum annual contribution $1,049.12)."
   },
   "ca-statcan-toronto-2024": {
@@ -1837,12 +1848,12 @@ var EVIDENCE_SOURCES = {
     canonicalReference: "CMHC Rental Market Report: Greater Toronto Area & StatCan Consumer Price Index",
     url: "https://www.statcan.gc.ca/",
     jurisdiction: "Toronto, Ontario, Canada",
-    reliabilityTier: "Tier 1",
+    reliabilityTier: "Tier 2",
     retrievedAt: "2024-11-20",
     effectiveDate: "2024-10-01",
     verifiedAt: "2026-01-15",
-    verifiedBy: "Senior Living Cost Analyst",
-    notes: "Toronto census metropolitan area median market rents (CMHC) and urban expenditure metrics (TTC pass, food basket, hydro)."
+    verifiedBy: "LivWorthy (Nick Rio)",
+    notes: "Toronto census metropolitan area median market rents (CMHC) and urban expenditure metrics (TTC pass, food basket, hydro). CORRECTED 7 Dec 2026: downgraded to Tier 2 \u2014 the city basket citing this source is a LivWorthy modeled planning estimate (mostly Dec 2024), not a figure-level trace to this publisher."
   },
   "ca-statcan-vancouver-2024": {
     id: "ca-statcan-vancouver-2024",
@@ -1851,12 +1862,12 @@ var EVIDENCE_SOURCES = {
     canonicalReference: "CMHC Rental Market Survey: Metro Vancouver & BC Consumer Prices",
     url: "https://www.statcan.gc.ca/",
     jurisdiction: "Vancouver, BC, Canada",
-    reliabilityTier: "Tier 1",
+    reliabilityTier: "Tier 2",
     retrievedAt: "2024-11-20",
     effectiveDate: "2024-10-01",
     verifiedAt: "2026-01-15",
-    verifiedBy: "Senior Living Cost Analyst",
-    notes: "Metro Vancouver housing and municipal utility expenditure tables."
+    verifiedBy: "LivWorthy (Nick Rio)",
+    notes: "Metro Vancouver housing and municipal utility expenditure tables. CORRECTED 7 Dec 2026: downgraded to Tier 2 \u2014 the city basket citing this source is a LivWorthy modeled planning estimate (mostly Dec 2024), not a figure-level trace to this publisher."
   },
   "ca-statcan-calgary-2024": {
     id: "ca-statcan-calgary-2024",
@@ -1865,12 +1876,12 @@ var EVIDENCE_SOURCES = {
     canonicalReference: "CMHC Rental Market Survey: Calgary CMA",
     url: "https://www.statcan.gc.ca/",
     jurisdiction: "Calgary, Alberta, Canada",
-    reliabilityTier: "Tier 1",
+    reliabilityTier: "Tier 2",
     retrievedAt: "2024-11-20",
     effectiveDate: "2024-10-01",
     verifiedAt: "2026-01-15",
-    verifiedBy: "Senior Living Cost Analyst",
-    notes: "Calgary metro residential benchmarks and living expenditures."
+    verifiedBy: "LivWorthy (Nick Rio)",
+    notes: "Calgary metro residential benchmarks and living expenditures. CORRECTED 7 Dec 2026: downgraded to Tier 2 \u2014 the city basket citing this source is a LivWorthy modeled planning estimate (mostly Dec 2024), not a figure-level trace to this publisher."
   },
   // --- AUSTRALIA ---
   "ato-individual-rates-2024": {
@@ -1884,7 +1895,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2024-07-01",
     effectiveDate: "2024-07-01",
     verifiedAt: "2026-01-10",
-    verifiedBy: "Senior Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "FY2024\u201325 (taxYear 2024) revised Stage 3 rates: 16% ($18,201\u2013$45k), 30% ($45,001\u2013$135k), 37% ($135,001\u2013$190k), 45% ($190,001+); LITO modelled (added 7 Dec 2026 \u2014 previously omitted). Medicare Levy Surcharge excluded (private hospital cover assumed)."
   },
   "ato-medicare-levy-2024": {
@@ -1898,7 +1909,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2024-07-01",
     effectiveDate: "2024-07-01",
     verifiedAt: "2026-01-10",
-    verifiedBy: "Senior Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "Standard 2.0% Medicare levy on taxable income with low-income shade-in thresholds."
   },
   "au-abs-sydney-2024": {
@@ -1908,12 +1919,12 @@ var EVIDENCE_SOURCES = {
     canonicalReference: "ABS Consumer Price Index Australia: Sydney & SQM Research Rental Index",
     url: "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia",
     jurisdiction: "Sydney, NSW, Australia",
-    reliabilityTier: "Tier 1",
+    reliabilityTier: "Tier 2",
     retrievedAt: "2024-11-01",
     effectiveDate: "2024-09-30",
     verifiedAt: "2026-01-15",
-    verifiedBy: "Senior Living Cost Analyst",
-    notes: "Sydney metropolitan weekly median rents and transport/utility household indices."
+    verifiedBy: "LivWorthy (Nick Rio)",
+    notes: "Sydney metropolitan weekly median rents and transport/utility household indices. CORRECTED 7 Dec 2026: downgraded to Tier 2 \u2014 the city basket citing this source is a LivWorthy modeled planning estimate (mostly Dec 2024), not a figure-level trace to this publisher."
   },
   "au-abs-melbourne-2024": {
     id: "au-abs-melbourne-2024",
@@ -1922,12 +1933,12 @@ var EVIDENCE_SOURCES = {
     canonicalReference: "ABS Consumer Price Index: Melbourne Capital City",
     url: "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia",
     jurisdiction: "Melbourne, Victoria, Australia",
-    reliabilityTier: "Tier 1",
+    reliabilityTier: "Tier 2",
     retrievedAt: "2024-11-01",
     effectiveDate: "2024-09-30",
     verifiedAt: "2026-01-15",
-    verifiedBy: "Senior Living Cost Analyst",
-    notes: "Melbourne rental market benchmarks and public transport fare capping (Myki Zone 1+2)."
+    verifiedBy: "LivWorthy (Nick Rio)",
+    notes: "Melbourne rental market benchmarks and public transport fare capping (Myki Zone 1+2). CORRECTED 7 Dec 2026: downgraded to Tier 2 \u2014 the city basket citing this source is a LivWorthy modeled planning estimate (mostly Dec 2024), not a figure-level trace to this publisher."
   },
   // --- GERMANY ---
   "bzst-lohnsteuer-2024": {
@@ -1941,7 +1952,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2024-10-01",
     effectiveDate: "2024-01-01",
     verifiedAt: "2026-01-10",
-    verifiedBy: "Senior Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "Statutory 5-zone progressive polynomial (\xA7 32a EStG), Grundfreibetrag \u20AC11,784, Solidarity surcharge mitigation threshold, Tax Class I (Steuerklasse 1)."
   },
   "gkv-beitragssaetze-2024": {
@@ -1955,7 +1966,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2024-10-01",
     effectiveDate: "2024-01-01",
     verifiedAt: "2026-01-10",
-    verifiedBy: "Senior Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "Statutory employee contributions: KV 7.3% + 0.85% Zusatzbeitrag, PV 2.3% (1.7% + 0.6% childless surcharge; corrected 7 Dec 2026 from 2.2%), RV 9.3%, AV 1.3%. BBG KV/PV \u20AC62,100, RV/AV \u20AC90,600."
   },
   "de-destatis-berlin-2024": {
@@ -1965,12 +1976,12 @@ var EVIDENCE_SOURCES = {
     canonicalReference: "Destatis Verbraucherpreisindex & Berliner Mietspiegel 2024",
     url: "https://www.destatis.de/",
     jurisdiction: "Berlin, Germany",
-    reliabilityTier: "Tier 1",
+    reliabilityTier: "Tier 2",
     retrievedAt: "2024-12-01",
     effectiveDate: "2024-11-01",
     verifiedAt: "2026-01-15",
-    verifiedBy: "Senior Living Cost Analyst",
-    notes: "Berlin qualified rent index benchmarks (Kaltmiete + Nebenkosten), BVG monthly Deutschlandticket (\u20AC49), and municipal cost of living basket."
+    verifiedBy: "LivWorthy (Nick Rio)",
+    notes: "Berlin qualified rent index benchmarks (Kaltmiete + Nebenkosten), BVG monthly Deutschlandticket (\u20AC49), and municipal cost of living basket. CORRECTED 7 Dec 2026: downgraded to Tier 2 \u2014 the city basket citing this source is a LivWorthy modeled planning estimate (mostly Dec 2024), not a figure-level trace to this publisher."
   },
   "de-destatis-munich-2024": {
     id: "de-destatis-munich-2024",
@@ -1979,12 +1990,12 @@ var EVIDENCE_SOURCES = {
     canonicalReference: "Mietspiegel f\xFCr M\xFCnchen 2024 & Destatis Bayern Verbraucherpreise",
     url: "https://www.destatis.de/",
     jurisdiction: "Munich, Bavaria, Germany",
-    reliabilityTier: "Tier 1",
+    reliabilityTier: "Tier 2",
     retrievedAt: "2024-12-01",
     effectiveDate: "2024-11-01",
     verifiedAt: "2026-01-15",
-    verifiedBy: "Senior Living Cost Analyst",
-    notes: "Munich city metropolitan rental and living cost benchmarks."
+    verifiedBy: "LivWorthy (Nick Rio)",
+    notes: "Munich city metropolitan rental and living cost benchmarks. CORRECTED 7 Dec 2026: downgraded to Tier 2 \u2014 the city basket citing this source is a LivWorthy modeled planning estimate (mostly Dec 2024), not a figure-level trace to this publisher."
   },
   // --- SINGAPORE ---
   "iras-tax-rates-2024": {
@@ -1998,7 +2009,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2024-09-01",
     effectiveDate: "2024-01-01",
     verifiedAt: "2026-01-10",
-    verifiedBy: "Senior Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "Progressive resident schedule from 0% (first S$20k) to 24% (>S$1M). Expatriate baseline non-CPF structure."
   },
   "sg-singstat-2024": {
@@ -2008,12 +2019,12 @@ var EVIDENCE_SOURCES = {
     canonicalReference: "SingStat Consumer Price Index & URA Real Estate Rental Index 2024",
     url: "https://www.singstat.gov.sg/",
     jurisdiction: "Singapore",
-    reliabilityTier: "Tier 1",
+    reliabilityTier: "Tier 2",
     retrievedAt: "2024-11-15",
     effectiveDate: "2024-10-01",
     verifiedAt: "2026-01-15",
-    verifiedBy: "Senior Living Cost Analyst",
-    notes: "URA condominium and HDB rental transaction statistics, MRT travel passes, utilities (SP Group), and expat food/lifestyle tables."
+    verifiedBy: "LivWorthy (Nick Rio)",
+    notes: "URA condominium and HDB rental transaction statistics, MRT travel passes, utilities (SP Group), and expat food/lifestyle tables. CORRECTED 7 Dec 2026: downgraded to Tier 2 \u2014 the city basket citing this source is a LivWorthy modeled planning estimate (mostly Dec 2024), not a figure-level trace to this publisher."
   },
   // --- IRELAND ---
   "revenue-paye-rates-2024": {
@@ -2027,7 +2038,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2024-10-01",
     effectiveDate: "2024-01-01",
     verifiedAt: "2026-01-10",
-    verifiedBy: "Senior Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "Standard rate 20% up to \u20AC42,000 (single), Higher rate 40% on balance. Single Person Tax Credit \u20AC1,875, Employee Tax Credit \u20AC1,875."
   },
   "revenue-usc-rates-2024": {
@@ -2041,7 +2052,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2024-10-01",
     effectiveDate: "2024-01-01",
     verifiedAt: "2026-01-10",
-    verifiedBy: "Senior Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "USC rates: 0.5% (\u20AC0-\u20AC12,012), 2% (\u20AC12,012-\u20AC25,760), 4% (\u20AC25,760-\u20AC70,044), 8% balance."
   },
   "dsp-prsi-rates-2024": {
@@ -2055,7 +2066,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2024-10-01",
     effectiveDate: "2024-01-01",
     verifiedAt: "2026-01-10",
-    verifiedBy: "Senior Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "Class A employee PRSI 4.0% with tapered PRSI credit for incomes under \u20AC424/week (increased +0.1% Oct 2024)."
   },
   "ie-cso-dublin-2024": {
@@ -2065,12 +2076,12 @@ var EVIDENCE_SOURCES = {
     canonicalReference: "RTB Rent Index Dublin Metro & CSO Consumer Price Index",
     url: "https://www.cso.ie/",
     jurisdiction: "Dublin, Ireland",
-    reliabilityTier: "Tier 1",
+    reliabilityTier: "Tier 2",
     retrievedAt: "2024-11-20",
     effectiveDate: "2024-10-01",
     verifiedAt: "2026-01-15",
-    verifiedBy: "Senior Living Cost Analyst",
-    notes: "Dublin tenancy registration benchmark rents and CSO national expenditure figures."
+    verifiedBy: "LivWorthy (Nick Rio)",
+    notes: "Dublin tenancy registration benchmark rents and CSO national expenditure figures. CORRECTED 7 Dec 2026: downgraded to Tier 2 \u2014 the city basket citing this source is a LivWorthy modeled planning estimate (mostly Dec 2024), not a figure-level trace to this publisher."
   },
   // --- NEW ZEALAND ---
   "ird-tax-rates-2024-2026": {
@@ -2081,10 +2092,10 @@ var EVIDENCE_SOURCES = {
     url: "https://www.ird.govt.nz/income-tax/income-tax-for-individuals/tax-codes-and-tax-rates-for-individuals/tax-rates-for-individuals",
     jurisdiction: "New Zealand",
     reliabilityTier: "Tier 1",
-    retrievedAt: "2024-08-01",
+    retrievedAt: "2026-12-07",
     effectiveDate: "2024-07-31",
     verifiedAt: "2026-01-10",
-    verifiedBy: "Senior Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "Post-July 2024 thresholds: 10.5% ($0\u2013$15,600), 17.5% ($15,601\u2013$53,500), 30% ($53,501\u2013$78,100), 33% ($78,101\u2013$180,000), 39% ($180,001+)."
   },
   "acc-earners-levy-2024": {
@@ -2098,7 +2109,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2024-04-01",
     effectiveDate: "2024-04-01",
     verifiedAt: "2026-01-10",
-    verifiedBy: "Senior Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "ACC earner levy of 1.60% on earnings up to $142,283 (maximum levy $2,276.52)."
   },
   "nz-stats-auckland-2024": {
@@ -2108,12 +2119,12 @@ var EVIDENCE_SOURCES = {
     canonicalReference: "Tenancy Services Market Rent Database: Auckland & Stats NZ CPI",
     url: "https://www.stats.govt.nz/",
     jurisdiction: "Auckland, New Zealand",
-    reliabilityTier: "Tier 1",
+    reliabilityTier: "Tier 2",
     retrievedAt: "2024-11-10",
     effectiveDate: "2024-10-01",
     verifiedAt: "2026-01-15",
-    verifiedBy: "Senior Living Cost Analyst",
-    notes: "Auckland regional bond data median rents and urban consumer price indicators."
+    verifiedBy: "LivWorthy (Nick Rio)",
+    notes: "Auckland regional bond data median rents and urban consumer price indicators. CORRECTED 7 Dec 2026: downgraded to Tier 2 \u2014 the city basket citing this source is a LivWorthy modeled planning estimate (mostly Dec 2024), not a figure-level trace to this publisher."
   },
   // --- SWITZERLAND ---
   "ch-bfs-zurich-2024": {
@@ -2123,12 +2134,12 @@ var EVIDENCE_SOURCES = {
     canonicalReference: "BFS Landesindex der Konsumentenpreise & Z\xFCrcher Mietpreisindex 2024",
     url: "https://www.bfs.admin.ch/bfs/de/home/statistiken/bau-wohnungswesen/wohnungen/mietpreise.html",
     jurisdiction: "Zurich, Switzerland",
-    reliabilityTier: "Tier 1",
+    reliabilityTier: "Tier 2",
     retrievedAt: "2024-11-20",
     effectiveDate: "2024-10-01",
     verifiedAt: "2026-01-15",
-    verifiedBy: "Senior Living Cost Analyst",
-    notes: "Zurich Canton median gross rental data, mandatory KVG health insurance premiums, and ZVV transport pass rates."
+    verifiedBy: "LivWorthy (Nick Rio)",
+    notes: "Zurich Canton median gross rental data, mandatory KVG health insurance premiums, and ZVV transport pass rates. CORRECTED 7 Dec 2026: downgraded to Tier 2 \u2014 the city basket citing this source is a LivWorthy modeled planning estimate (mostly Dec 2024), not a figure-level trace to this publisher."
   },
   // --- QATAR ---
   "qatar-income-tax-law-2018": {
@@ -2142,7 +2153,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2024-09-01",
     effectiveDate: "2019-01-01",
     verifiedAt: "2026-01-05",
-    verifiedBy: "Senior Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "0% statutory personal income tax on employment wages, allowances, and salaries for residents and expatriates."
   },
   "qa-psa-doha-2024": {
@@ -2152,12 +2163,12 @@ var EVIDENCE_SOURCES = {
     canonicalReference: "PSA Consumer Price Index & Residential Real Estate Price Bulletin: Doha",
     url: "https://www.psa.gov.qa/",
     jurisdiction: "Doha, Qatar",
-    reliabilityTier: "Tier 1",
+    reliabilityTier: "Tier 2",
     retrievedAt: "2024-11-20",
     effectiveDate: "2024-10-01",
     verifiedAt: "2026-01-15",
-    verifiedBy: "Senior Living Cost Analyst",
-    notes: "Doha municipality rental transaction indicators, Doha Metro rates, and Kahramaa water/electricity tables."
+    verifiedBy: "LivWorthy (Nick Rio)",
+    notes: "Doha municipality rental transaction indicators, Doha Metro rates, and Kahramaa water/electricity tables. CORRECTED 7 Dec 2026: downgraded to Tier 2 \u2014 the city basket citing this source is a LivWorthy modeled planning estimate (mostly Dec 2024), not a figure-level trace to this publisher."
   },
   // --- SAUDI ARABIA ---
   "gulf-zero-income-tax-statute": {
@@ -2171,7 +2182,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2024-09-01",
     effectiveDate: "2024-01-01",
     verifiedAt: "2026-01-05",
-    verifiedBy: "Senior Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "0% statutory individual income tax on employment salary for resident employees."
   },
   "sa-gastat-riyadh-2024": {
@@ -2181,12 +2192,12 @@ var EVIDENCE_SOURCES = {
     canonicalReference: "GASTAT Consumer Price Index & Real Estate Market Indicators: Riyadh",
     url: "https://www.stats.gov.sa/",
     jurisdiction: "Riyadh, Saudi Arabia",
-    reliabilityTier: "Tier 1",
+    reliabilityTier: "Tier 2",
     retrievedAt: "2024-11-15",
     effectiveDate: "2024-10-01",
     verifiedAt: "2026-01-15",
-    verifiedBy: "Senior Living Cost Analyst",
-    notes: "Riyadh rental index (Ejar platform integration), utility benchmarks, and cost of living basket."
+    verifiedBy: "LivWorthy (Nick Rio)",
+    notes: "Riyadh rental index (Ejar platform integration), utility benchmarks, and cost of living basket. CORRECTED 7 Dec 2026: downgraded to Tier 2 \u2014 the city basket citing this source is a LivWorthy modeled planning estimate (mostly Dec 2024), not a figure-level trace to this publisher."
   },
   "sa-numbeo-riyadh-2026": {
     id: "sa-numbeo-riyadh-2026",
@@ -2199,7 +2210,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2026-12-05",
     effectiveDate: "2026-11-25",
     verifiedAt: "2026-12-05",
-    verifiedBy: "Senior Living Cost Analyst",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "1-bedroom apartment in Riyadh city centre averages SAR 4,365.56/month (contributor range SAR 3,000\u20137,500). Adopted as the headline Riyadh 1-bedroom rent (rounded SAR 4,366) after independent verification on 5 Dec 2026 (cross-checked against Expatica centre SAR 4,130 and the Calcnomy 1-bed range SAR 2,500\u20134,800) showed the GASTAT-based SAR 5,200 figure sits ~19% above the centre average. The rest of the Riyadh basket remains GASTAT-based (sa-gastat-riyadh-2024)."
   },
   "sa-gastat-jeddah-2024": {
@@ -2209,12 +2220,12 @@ var EVIDENCE_SOURCES = {
     canonicalReference: "GASTAT Consumer Price Index: Makkah Region (Jeddah)",
     url: "https://www.stats.gov.sa/",
     jurisdiction: "Jeddah, Saudi Arabia",
-    reliabilityTier: "Tier 1",
+    reliabilityTier: "Tier 2",
     retrievedAt: "2024-11-15",
     effectiveDate: "2024-10-01",
     verifiedAt: "2026-01-15",
-    verifiedBy: "Senior Living Cost Analyst",
-    notes: "Jeddah coastal metro housing and living expenditure tables."
+    verifiedBy: "LivWorthy (Nick Rio)",
+    notes: "Jeddah coastal metro housing and living expenditure tables. CORRECTED 7 Dec 2026: downgraded to Tier 2 \u2014 the city basket citing this source is a LivWorthy modeled planning estimate (mostly Dec 2024), not a figure-level trace to this publisher."
   },
   // --- NETHERLANDS ---
   "belastingdienst-box1-2024": {
@@ -2228,7 +2239,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2024-10-01",
     effectiveDate: "2024-01-01",
     verifiedAt: "2026-01-10",
-    verifiedBy: "Senior Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "Box 1 bracket 1 36.97% up to \u20AC75,518, bracket 2 49.50% on excess. General tax credit (algemene heffingskorting) and labor tax credit (arbeidskorting)."
   },
   "belastingdienst-premies-2024": {
@@ -2242,7 +2253,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2024-10-01",
     effectiveDate: "2024-01-01",
     verifiedAt: "2026-01-10",
-    verifiedBy: "Senior Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "National insurance premiums (AOW, Anw, Wlz) integrated into the first tax bracket."
   },
   "belastingdienst-expatregeling-30pct": {
@@ -2256,7 +2267,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2026-12-05",
     effectiveDate: "2026-01-01",
     verifiedAt: "2026-12-05",
-    verifiedBy: "Lead Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "Up to 30% of salary payable tax-free for recruited-from-abroad employees with specific expertise. Salary norm (taxable salary excluding allowance must exceed): \u20AC46,107 (2024), \u20AC46,660 (2025), \u20AC48,013 (2026); reduced norm under-30 with master\u2019s degree: \u20AC35,048 / \u20AC35,468 / \u20AC36,497. Allowance base capped at WNT norm \u20AC233,000 (2024), \u20AC246,000 (2025), \u20AC262,000 (2026) \u2014 maximum allowance \u20AC78,600 in 2026. Decision (beschikking) valid up to 5 years; 150 km / 16-of-24-months residence condition. Announced: rate falls to 27% from 1 January 2027 for rulings started on/after 1 January 2024 (business.gov.nl) \u2014 not modeled, as 2027 schedules are unverified."
   },
   "nl-cbs-amsterdam-2024": {
@@ -2266,12 +2277,12 @@ var EVIDENCE_SOURCES = {
     canonicalReference: "CBS Consumentenprijsindex & Huizenprijs- en huurindex Amsterdam",
     url: "https://www.cbs.nl/",
     jurisdiction: "Amsterdam, Netherlands",
-    reliabilityTier: "Tier 1",
+    reliabilityTier: "Tier 2",
     retrievedAt: "2024-11-20",
     effectiveDate: "2024-10-01",
     verifiedAt: "2026-01-15",
-    verifiedBy: "Senior Living Cost Analyst",
-    notes: "Amsterdam free-market rental index (Pararius/CBS), GVB public transport subscription, and municipal cost weights."
+    verifiedBy: "LivWorthy (Nick Rio)",
+    notes: "Amsterdam free-market rental index (Pararius/CBS), GVB public transport subscription, and municipal cost weights. CORRECTED 7 Dec 2026: downgraded to Tier 2 \u2014 the city basket citing this source is a LivWorthy modeled planning estimate (mostly Dec 2024), not a figure-level trace to this publisher."
   },
   "nl-cbs-rotterdam-2024": {
     id: "nl-cbs-rotterdam-2024",
@@ -2280,12 +2291,12 @@ var EVIDENCE_SOURCES = {
     canonicalReference: "CBS Consumentenprijsindex: Rotterdam Region",
     url: "https://www.cbs.nl/",
     jurisdiction: "Rotterdam, Netherlands",
-    reliabilityTier: "Tier 1",
+    reliabilityTier: "Tier 2",
     retrievedAt: "2024-11-20",
     effectiveDate: "2024-10-01",
     verifiedAt: "2026-01-15",
-    verifiedBy: "Senior Living Cost Analyst",
-    notes: "Rotterdam rental benchmarks and RET transit subscriptions."
+    verifiedBy: "LivWorthy (Nick Rio)",
+    notes: "Rotterdam rental benchmarks and RET transit subscriptions. CORRECTED 7 Dec 2026: downgraded to Tier 2 \u2014 the city basket citing this source is a LivWorthy modeled planning estimate (mostly Dec 2024), not a figure-level trace to this publisher."
   },
   // --- FRANCE ---
   "dgfip-bareme-ir-2024": {
@@ -2299,7 +2310,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2024-10-01",
     effectiveDate: "2024-01-01",
     verifiedAt: "2026-01-10",
-    verifiedBy: "Senior Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "Progressive schedule: 0% to \u20AC11,294, 11% to \u20AC28,797, 30% to \u20AC82,341, 41% to \u20AC177,106, 45% above. Quotient familial rules applied."
   },
   "urssaf-taux-cotisations-2024": {
@@ -2313,7 +2324,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2024-10-01",
     effectiveDate: "2024-01-01",
     verifiedAt: "2026-01-10",
-    verifiedBy: "Senior Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "Statutory employee social contributions (CSG 9.2%, CRDS 0.5%, statutory pension and health contributions)."
   },
   "fr-insee-paris-2024": {
@@ -2323,12 +2334,12 @@ var EVIDENCE_SOURCES = {
     canonicalReference: "Observatoire des Loyers de l\u2019Agglom\xE9ration Parisienne (OLAP) & Indice des Prix \xE0 la Consommation",
     url: "https://www.insee.fr/",
     jurisdiction: "Paris, France",
-    reliabilityTier: "Tier 1",
+    reliabilityTier: "Tier 2",
     retrievedAt: "2024-11-20",
     effectiveDate: "2024-10-01",
     verifiedAt: "2026-01-15",
-    verifiedBy: "Senior Living Cost Analyst",
-    notes: "Paris rent control reference medians, Navigo pass rates (\u20AC86.40/mo), and metropolitan living basket."
+    verifiedBy: "LivWorthy (Nick Rio)",
+    notes: "Paris rent control reference medians, Navigo pass rates (\u20AC86.40/mo), and metropolitan living basket. CORRECTED 7 Dec 2026: downgraded to Tier 2 \u2014 the city basket citing this source is a LivWorthy modeled planning estimate (mostly Dec 2024), not a figure-level trace to this publisher."
   },
   "fr-insee-lyon-2024": {
     id: "fr-insee-lyon-2024",
@@ -2337,12 +2348,12 @@ var EVIDENCE_SOURCES = {
     canonicalReference: "Observatoire Local des Loyers de la M\xE9tropole de Lyon 2024",
     url: "https://www.insee.fr/",
     jurisdiction: "Lyon, France",
-    reliabilityTier: "Tier 1",
+    reliabilityTier: "Tier 2",
     retrievedAt: "2024-11-20",
     effectiveDate: "2024-10-01",
     verifiedAt: "2026-01-15",
-    verifiedBy: "Senior Living Cost Analyst",
-    notes: "Lyon metropolitan area rental and consumer indicators."
+    verifiedBy: "LivWorthy (Nick Rio)",
+    notes: "Lyon metropolitan area rental and consumer indicators. CORRECTED 7 Dec 2026: downgraded to Tier 2 \u2014 the city basket citing this source is a LivWorthy modeled planning estimate (mostly Dec 2024), not a figure-level trace to this publisher."
   },
   // --- SPAIN ---
   "aeat-tramos-irpf-2024": {
@@ -2356,7 +2367,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2024-10-01",
     effectiveDate: "2024-01-01",
     verifiedAt: "2026-01-10",
-    verifiedBy: "Senior Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "Combined state and regional progressive brackets (19% to 47%), M\xEDnimo del contribuyente \u20AC5,550, and reduced bracket deductions."
   },
   "tgss-bases-cotizacion-2024": {
@@ -2370,7 +2381,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2024-10-01",
     effectiveDate: "2024-01-01",
     verifiedAt: "2026-01-10",
-    verifiedBy: "Senior Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "Employee social security contributions: common contingencies 4.70%, unemployment 1.55%, professional training 0.10%, MEI 0.12%. Base m\xE1xima \u20AC4,720.50/month."
   },
   "es-ine-madrid-2024": {
@@ -2380,12 +2391,12 @@ var EVIDENCE_SOURCES = {
     canonicalReference: "Sistema Estatal de Referencia del Precio del Alquiler de Vivienda & INE IPC Madrid",
     url: "https://www.ine.es/",
     jurisdiction: "Madrid, Spain",
-    reliabilityTier: "Tier 1",
+    reliabilityTier: "Tier 2",
     retrievedAt: "2024-11-20",
     effectiveDate: "2024-10-01",
     verifiedAt: "2026-01-15",
-    verifiedBy: "Senior Living Cost Analyst",
-    notes: "Madrid metropolitan rental benchmark index, Metro de Madrid Abono Transporte Zone A, and utility expenditures."
+    verifiedBy: "LivWorthy (Nick Rio)",
+    notes: "Madrid metropolitan rental benchmark index, Metro de Madrid Abono Transporte Zone A, and utility expenditures. CORRECTED 7 Dec 2026: downgraded to Tier 2 \u2014 the city basket citing this source is a LivWorthy modeled planning estimate (mostly Dec 2024), not a figure-level trace to this publisher."
   },
   "es-ine-barcelona-2024": {
     id: "es-ine-barcelona-2024",
@@ -2394,12 +2405,12 @@ var EVIDENCE_SOURCES = {
     canonicalReference: "\xCDndex de refer\xE8ncia de preus de lloguer de Catalunya & INE IPC Barcelona",
     url: "https://www.ine.es/",
     jurisdiction: "Barcelona, Catalonia, Spain",
-    reliabilityTier: "Tier 1",
+    reliabilityTier: "Tier 2",
     retrievedAt: "2024-11-20",
     effectiveDate: "2024-10-01",
     verifiedAt: "2026-01-15",
-    verifiedBy: "Senior Living Cost Analyst",
-    notes: "Barcelona rental benchmarks and T-Usual transit card rates."
+    verifiedBy: "LivWorthy (Nick Rio)",
+    notes: "Barcelona rental benchmarks and T-Usual transit card rates. CORRECTED 7 Dec 2026: downgraded to Tier 2 \u2014 the city basket citing this source is a LivWorthy modeled planning estimate (mostly Dec 2024), not a figure-level trace to this publisher."
   },
   "es-ine-valencia-2024": {
     id: "es-ine-valencia-2024",
@@ -2408,12 +2419,12 @@ var EVIDENCE_SOURCES = {
     canonicalReference: "INE IPC Comunitat Valenciana & Preus de Lloguer Valencia",
     url: "https://www.ine.es/",
     jurisdiction: "Valencia, Spain",
-    reliabilityTier: "Tier 1",
+    reliabilityTier: "Tier 2",
     retrievedAt: "2024-11-20",
     effectiveDate: "2024-10-01",
     verifiedAt: "2026-01-15",
-    verifiedBy: "Senior Living Cost Analyst",
-    notes: "Valencia metropolitan rental and living cost basket."
+    verifiedBy: "LivWorthy (Nick Rio)",
+    notes: "Valencia metropolitan rental and living cost basket. CORRECTED 7 Dec 2026: downgraded to Tier 2 \u2014 the city basket citing this source is a LivWorthy modeled planning estimate (mostly Dec 2024), not a figure-level trace to this publisher."
   },
   // --- 2026 STATUTORY EVIDENCE SOURCES ---
   "us-irs-tax-2026": {
@@ -2426,9 +2437,9 @@ var EVIDENCE_SOURCES = {
     reliabilityTier: "Tier 1",
     retrievedAt: "2025-10-15",
     effectiveDate: "2026-01-01",
-    verifiedAt: "2026-01-10",
-    verifiedBy: "Lead Financial Systems Engineer",
-    notes: "Official 2026 statutory 7-bracket schedule (10%, 12%, 22%, 24%, 32%, 35%, 37%), Standard Deduction $16,100 single / $32,200 MFJ / $24,150 HoH."
+    verifiedAt: "2026-12-07",
+    verifiedBy: "Calculator Data Audit (7 Dec 2026)",
+    notes: "Official 2026 statutory 7-bracket schedule (10%, 12%, 22%, 24%, 32%, 35%, 37%), Standard Deduction $16,100 single / $32,200 MFJ / $24,150 HoH. CORRECTED 7 Dec 2026 (calculator audit): state payroll levies previously omitted are now modelled \u2014 CA SDI 1.3% uncapped (EDD), WA PFML employee 1.13% x 71.43% to SS cap + WA Cares 0.58% uncapped, MA PFML employee max 0.46% to SS cap, NY PFL 0.432% capped $411.91 \u2014 plus NYC school tax credit (fixed $63 + rate-reduction), IL exemption $2,925 (2026), CA exemption credit $158 (2026). CA 2026 brackets / DC 2026 standard deduction unpublished at audit date; latest published parameters retained and documented."
   },
   "us-ssa-fica-2026": {
     id: "us-ssa-fica-2026",
@@ -2441,7 +2452,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2025-10-15",
     effectiveDate: "2026-01-01",
     verifiedAt: "2026-01-10",
-    verifiedBy: "Lead Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "OASDI 6.2% on wages up to $184,500 maximum annual wage base; Medicare 1.45% uncapped + 0.9% Additional Medicare Tax above $200k."
   },
   "us-nys-tax-2026": {
@@ -2455,7 +2466,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2025-12-01",
     effectiveDate: "2026-01-01",
     verifiedAt: "2026-01-12",
-    verifiedBy: "Lead Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "NYS 2026 enacted lower-bracket rate reductions: 3.90% (first $8,500), 4.40% ($8,501\u2013$11,700), 5.15% ($11,701\u2013$13,900), 5.40% ($13,901\u2013$80,650), 5.90% ($80,651\u2013$215,400). Upper brackets unchanged: 6.85% (\u2013$1,077,550), 9.65% (\u2013$5M), 10.30% (\u2013$25M), 10.90% (above). NYS Standard Deduction $8,000 single / $16,050 MFJ."
   },
   "us-nyc-tax-2026": {
@@ -2466,10 +2477,10 @@ var EVIDENCE_SOURCES = {
     url: "https://www.tax.ny.gov/pdf/current_forms/it/it2105i.pdf",
     jurisdiction: "New York City (Local Resident)",
     reliabilityTier: "Tier 1",
-    retrievedAt: "2024-12-01",
+    retrievedAt: "2026-12-07",
     effectiveDate: "2026-01-01",
     verifiedAt: "2026-01-12",
-    verifiedBy: "Lead Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "NYC resident income tax rates 3.078% to 3.876% applied on NY taxable income."
   },
   "uk-hmrc-tax-2026": {
@@ -2482,9 +2493,9 @@ var EVIDENCE_SOURCES = {
     reliabilityTier: "Tier 1",
     retrievedAt: "2025-11-15",
     effectiveDate: "2026-04-06",
-    verifiedAt: "2026-01-15",
-    verifiedBy: "Lead Financial Systems Engineer",
-    notes: "Personal Allowance \xA312,570 with \xA31-for-\xA32 taper above \xA3100,000; Basic Rate 20%, Higher Rate 40%, Additional Rate 45%; Class 1 Employee NIC 8% main, 2% upper."
+    verifiedAt: "2026-12-07",
+    verifiedBy: "Calculator Data Audit (7 Dec 2026)",
+    notes: "Personal Allowance \xA312,570 with \xA31-for-\xA32 taper above \xA3100,000; Basic Rate 20%, Higher Rate 40%, Additional Rate 45%; Class 1 Employee NIC 8% main, 2% upper. CORRECTED 7 Dec 2026: Scottish 2026/27 bands updated (starter 19% to \xA316,537, basic 20% to \xA329,526, intermediate 21% to \xA343,662, higher 42% to \xA375,000, advanced 45%, top 48%)."
   },
   "uae-fta-2026": {
     id: "uae-fta-2026",
@@ -2494,10 +2505,10 @@ var EVIDENCE_SOURCES = {
     url: "https://tax.gov.ae",
     jurisdiction: "United Arab Emirates",
     reliabilityTier: "Tier 1",
-    retrievedAt: "2024-10-01",
+    retrievedAt: "2026-12-07",
     effectiveDate: "2026-01-01",
     verifiedAt: "2026-01-15",
-    verifiedBy: "Lead Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "Statutory 0% individual employment personal income tax across all seven emirates."
   },
   "ca-cra-tax-2026": {
@@ -2511,7 +2522,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2026-12-07",
     effectiveDate: "2026-01-01",
     verifiedAt: "2026-12-07",
-    verifiedBy: "Lead Financial Systems Engineer",
+    verifiedBy: "Calculator Data Audit (7 Dec 2026)",
     notes: "CORRECTED 7 Dec 2026: this entry previously recorded an invented 2.7%-indexed 2025 parameter set as verified (federal brackets $57,375/$114,750/$177,882/$253,414 at 15%, BPA $16,129, CPP max $4,430.10, EI max $1,077.48) and the engine omitted the Canada employment amount, base CPP/EI credits, the enhanced CPP deduction and the Ontario Health Premium. Statutory 2026 parameters now in force: federal 14% to $58,523, 20.5% to $117,045, 26% to $181,440, 29% to $258,482, 33% above; BPA $16,452 phasing to $14,829; Canada employment amount $1,501; CPP YMPE $74,600/YAMPE $85,000, max $4,646.45; EI 1.63% to $68,900, max $1,123.07; Ontario brackets from $53,891, BPA $12,989, surtax thresholds $5,818/$7,446, tax-reduction basic amount $300, LIFT and Health Premium modelled; BC and Alberta schedules modelled in full."
   },
   "au-ato-tax-2026": {
@@ -2525,7 +2536,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2026-12-07",
     effectiveDate: "2026-07-01",
     verifiedAt: "2026-12-07",
-    verifiedBy: "Lead Financial Systems Engineer",
+    verifiedBy: "Calculator Data Audit (7 Dec 2026)",
     notes: "CORRECTED 7 Dec 2026: this entry previously recorded the FY2024\u201325/2025\u201326 16% first band as the 2026 scale. Tax-year convention: taxYear 2026 = FY2026\u201327 (1 Jul 2026 \u2013 30 Jun 2027). FY2026\u201327 resident scale: 15% ($18,201\u2013$45,000), 30% to $135,000, 37% to $190,000, 45% above; LITO (max $700) modelled; Medicare levy 2.0% with single low-income threshold $28,011 and shade-in to $35,013; Medicare Levy Surcharge excluded (profile assumes appropriate private hospital cover); employer superannuation guarantee 12% paid on top, never deducted."
   },
   "de-bmf-tax-2026": {
@@ -2539,7 +2550,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2026-12-07",
     effectiveDate: "2026-01-01",
     verifiedAt: "2026-12-07",
-    verifiedBy: "Lead Financial Systems Engineer",
+    verifiedBy: "Calculator Data Audit (7 Dec 2026)",
     notes: "CORRECTED 7 Dec 2026: this entry previously recorded 2025 social parameters as verified (Grundfreibetrag \u20AC12,084, KV 8.25%, PV 2.2%, BBG RV \u20AC96,600/KV \u20AC66,150) and the engine applied the \xA732a tariff to gross pay with no Arbeitnehmer-/Sonderausgaben-Pauschbetrag or Vorsorgepauschale and a wrong solidarity formula. Statutory 2026 PAP model now in force (Steuerklasse I, single childless, no church tax, non-Saxony, average Zusatzbeitrag 2.9%): Grundfreibetrag \u20AC12,348; Pauschbetr\xE4ge \u20AC1,230 + \u20AC36; Vorsorgepauschale per PAP (\u20AC1,900 cap incl. unemployment part, Mindestvorsorgepauschale abolished); solidarity Freigrenze \u20AC20,350 with 11.9% Milderungszone cap; employee KV 8.75%, PV 2.4% (incl. childless surcharge), RV 9.3%, AV 1.3%; BBG KV/PV \u20AC69,750, RV/AV \u20AC101,400."
   },
   "sg-iras-tax-2026": {
@@ -2550,11 +2561,11 @@ var EVIDENCE_SOURCES = {
     url: "https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/individual-income-tax-rates",
     jurisdiction: "Singapore",
     reliabilityTier: "Tier 1",
-    retrievedAt: "2024-10-15",
+    retrievedAt: "2026-12-07",
     effectiveDate: "2026-01-01",
-    verifiedAt: "2026-01-15",
-    verifiedBy: "Lead Financial Systems Engineer",
-    notes: "Progressive resident rate schedule 0% to 24% for YA 2026."
+    verifiedAt: "2026-12-07",
+    verifiedBy: "Calculator Data Audit (7 Dec 2026)",
+    notes: "Progressive resident rate schedule 0% to 24% for YA 2026. CORRECTED 7 Dec 2026: engine previously omitted CPF and Earned Income Relief and lacked the 23% band (S$500k-S$1M). Now: resident bands incl. 23%/24%, S$1,000 Earned Income Relief, default expatriate (no-CPF) basis explicitly labelled, Citizen/PR toggle models employee CPF 20% of Ordinary Wages to the S$8,000/mo OW ceiling (2026) with CPF Relief."
   },
   "qa-gta-tax-2026": {
     id: "qa-gta-tax-2026",
@@ -2564,10 +2575,10 @@ var EVIDENCE_SOURCES = {
     url: "https://www.gta.gov.qa",
     jurisdiction: "State of Qatar",
     reliabilityTier: "Tier 1",
-    retrievedAt: "2024-10-01",
+    retrievedAt: "2026-12-07",
     effectiveDate: "2026-01-01",
     verifiedAt: "2026-01-15",
-    verifiedBy: "Lead Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "Statutory 0% tax on employment salaries and compensation of resident and foreign employees."
   },
   "sa-zatca-tax-2026": {
@@ -2578,11 +2589,11 @@ var EVIDENCE_SOURCES = {
     url: "https://zatca.gov.sa",
     jurisdiction: "Kingdom of Saudi Arabia",
     reliabilityTier: "Tier 1",
-    retrievedAt: "2024-10-01",
+    retrievedAt: "2026-12-07",
     effectiveDate: "2026-01-01",
-    verifiedAt: "2026-01-15",
-    verifiedBy: "Lead Financial Systems Engineer",
-    notes: "0% personal income tax on employee employment income."
+    verifiedAt: "2026-12-07",
+    verifiedBy: "Calculator Data Audit (7 Dec 2026)",
+    notes: "0% personal income tax on employee employment income. CORRECTED 7 Dec 2026: results now carry an explicit expatriate-basis warning \u2014 Saudi nationals pay GOSI employee contributions (~10% capped, ~SAR 30,000/yr at SAR 300,000) which the expatriate-basis engine does not model."
   },
   "nz-ird-tax-2026": {
     id: "nz-ird-tax-2026",
@@ -2592,11 +2603,11 @@ var EVIDENCE_SOURCES = {
     url: "https://www.ird.govt.nz/income-tax/income-tax-for-individuals/tax-codes-and-tax-rates-for-individuals/tax-rates-for-individuals",
     jurisdiction: "New Zealand",
     reliabilityTier: "Tier 1",
-    retrievedAt: "2024-08-01",
+    retrievedAt: "2026-12-07",
     effectiveDate: "2024-07-31",
-    verifiedAt: "2026-01-15",
-    verifiedBy: "Lead Financial Systems Engineer",
-    notes: "Thresholds: 10.5% ($0-$15.6k), 17.5% ($15.6k-$53.5k), 30% ($53.5k-$78.1k), 33% ($78.1k-$180k), 39% (> $180k); ACC Earners Levy 1.60%."
+    verifiedAt: "2026-12-07",
+    verifiedBy: "Calculator Data Audit (7 Dec 2026)",
+    notes: "Thresholds: 10.5% ($0-$15.6k), 17.5% ($15.6k-$53.5k), 30% ($53.5k-$78.1k), 33% ($78.1k-$180k), 39% (> $180k); ACC Earners Levy 1.60%. CORRECTED 7 Dec 2026: ACC earners levy updated to 2026/27 1.75% incl. GST, max liable earnings NZ$156,641 (was stale 1.60% / NZ$142,283)."
   },
   "fr-dgfip-tax-2026": {
     id: "fr-dgfip-tax-2026",
@@ -2606,10 +2617,10 @@ var EVIDENCE_SOURCES = {
     url: "https://www.impots.gouv.fr",
     jurisdiction: "France",
     reliabilityTier: "Tier 1",
-    retrievedAt: "2024-12-15",
+    retrievedAt: "2026-12-07",
     effectiveDate: "2026-01-01",
     verifiedAt: "2026-01-15",
-    verifiedBy: "Lead Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "Bar\xE8me LF 2026 (revenus 2025): 11,600 / 29,579 / 84,577 / 181,917 \u20AC \xE0 0/11/30/41/45 %, PASS 2026 \u20AC48,060 (arr\xEAt\xE9 du 22 d\xE9c. 2025), quotient familial plafonn\xE9 \xE0 1,807 \u20AC par demi-part (4,262 \u20AC parent isol\xE9), d\xE9cote 897 \u20AC / 1,483 \u20AC, abattement 10 % (min 509 \u20AC, max 14,555 \u20AC), CSG/CRDS 9.7 % sur 98.25 % du brut. V\xE9rifi\xE9 contre les exemples chiffr\xE9s officiels de service-public.gouv.fr (F1419)."
   },
   "fr-dgfip-tax-2025": {
@@ -2623,7 +2634,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2025-12-05",
     effectiveDate: "2025-01-01",
     verifiedAt: "2025-12-05",
-    verifiedBy: "LivWorthy Verification",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "Bar\xE8me LF 2025 (revenus 2024): 11,497 / 29,315 / 83,823 / 180,294 \u20AC, PASS 2025 \u20AC47,100, plafonnement 1,791 \u20AC par demi-part (4,224 \u20AC parent isol\xE9), d\xE9cote 889 \u20AC / 1,470 \u20AC, abattement 10 % (min 504 \u20AC, max 14,426 \u20AC)."
   },
   "es-aeat-tax-2026": {
@@ -2634,10 +2645,10 @@ var EVIDENCE_SOURCES = {
     url: "https://sede.agenciatributaria.gob.es",
     jurisdiction: "Spain",
     reliabilityTier: "Tier 1",
-    retrievedAt: "2024-12-20",
+    retrievedAt: "2026-12-07",
     effectiveDate: "2026-01-01",
     verifiedAt: "2026-01-15",
-    verifiedBy: "Lead Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "Escala estatal IRPF (art. 63 LIRPF), escala auton\xF3mica de Madrid (DL 1/2010, Ley 13/2023: 8.5\u201320.5 %, m\xEDnimo auton\xF3mico 5,956.65 \u20AC) y de Catalu\xF1a (Decreto-ley 5/2025: 9.5\u201325.5 %); escala por defecto art. 74 para el resto de comunidades; reducci\xF3n art. 20 (7,302 \u20AC); cotizaci\xF3n TGSS 2026: 6.50 % (MEI parte trabajador 0.15 %), base m\xE1xima 61,214.40 \u20AC/a\xF1o (RDL 3/2026) y cuota de solidaridad del trabajador 0.19/0.21/0.24 %. Verificado al c\xE9ntimo contra ejemplos resueltos independientes calculados con las escalas del Manual pr\xE1ctico de Renta de la AEAT (30,000 \u20AC y 50,000 \u20AC en Madrid y Catalu\xF1a)."
   },
   "es-aeat-tax-2025": {
@@ -2651,7 +2662,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2025-12-05",
     effectiveDate: "2025-01-01",
     verifiedAt: "2025-12-05",
-    verifiedBy: "LivWorthy Verification",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "Mismas escalas IRPF que 2026 (estatal art. 63, Madrid DL 1/2010, Catalu\xF1a Decreto-ley 5/2025); cotizaci\xF3n TGSS 2025: 6.48 % (MEI parte trabajador 0.13 %), base m\xE1xima 58,914 \u20AC/a\xF1o y cuota de solidaridad del trabajador 0.16/0.17/0.19 %."
   },
   "nl-belasting-tax-2026": {
@@ -2662,11 +2673,11 @@ var EVIDENCE_SOURCES = {
     url: "https://www.belastingdienst.nl",
     jurisdiction: "Netherlands",
     reliabilityTier: "Tier 1",
-    retrievedAt: "2024-12-01",
+    retrievedAt: "2026-12-07",
     effectiveDate: "2026-01-01",
-    verifiedAt: "2026-01-15",
-    verifiedBy: "Lead Financial Systems Engineer",
-    notes: "Tarieven box 1 schijven en heffingskortingen 2026."
+    verifiedAt: "2026-12-07",
+    verifiedBy: "Calculator Data Audit (7 Dec 2026)",
+    notes: "Tarieven box 1 schijven en heffingskortingen 2026. CORRECTED 7 Dec 2026: engine ran 2025 parameters for 2026 and overstated premies by ~\u20AC10k. 2026 Box 1 now: 35.75% to \u20AC38,883 (premie 27.65% within bracket 1 only, max \u20AC10,751.15), 37.56% to \u20AC78,426, 49.50% above; AHK max \u20AC3,115 taper 6.398% from \u20AC29,736; arbeidskorting 2026 table. \u20AC75,000 net \u20AC51,523/yr; with 30% ruling \u20AC62,879/yr (\u20AC5,240/mo)."
   },
   "ie-revenue-tax-2026": {
     id: "ie-revenue-tax-2026",
@@ -2676,11 +2687,11 @@ var EVIDENCE_SOURCES = {
     url: "https://www.revenue.ie/en/corporate/press-office/budget-information/2026/index.aspx",
     jurisdiction: "Ireland",
     reliabilityTier: "Tier 1",
-    retrievedAt: "2024-10-15",
+    retrievedAt: "2026-12-07",
     effectiveDate: "2026-01-01",
-    verifiedAt: "2026-01-15",
-    verifiedBy: "Lead Financial Systems Engineer",
-    notes: "Single SRCOP \u20AC44,000, Single Personal Credit \u20AC2,000, Employee PAYE Credit \u20AC2,000; revised USC bands."
+    verifiedAt: "2026-12-07",
+    verifiedBy: "Calculator Data Audit (7 Dec 2026)",
+    notes: "Single SRCOP \u20AC44,000, Single Personal Credit \u20AC2,000, Employee PAYE Credit \u20AC2,000; revised USC bands. CORRECTED 7 Dec 2026: USC 2% band extended to \u20AC28,700 (2026); PRSI Class A 4.20% Jan-Sep 2026 / 4.35% from Oct (annual blend 4.2375%)."
   },
   "ch-estv-tax-2026": {
     id: "ch-estv-tax-2026",
@@ -2690,11 +2701,11 @@ var EVIDENCE_SOURCES = {
     url: "https://www.estv.admin.ch/estv/de/home/direkte-bundessteuer/fachinformationen-dbst/tarife.html",
     jurisdiction: "Switzerland",
     reliabilityTier: "Tier 1",
-    retrievedAt: "2024-11-01",
+    retrievedAt: "2026-12-07",
     effectiveDate: "2026-01-01",
-    verifiedAt: "2026-01-15",
-    verifiedBy: "Lead Financial Systems Engineer",
-    notes: "Tarife der direkten Bundessteuer 2026 und kantonale Steuerf\xFCsse."
+    verifiedAt: "2026-12-07",
+    verifiedBy: "Calculator Data Audit (7 Dec 2026)",
+    notes: "Tarife der direkten Bundessteuer 2026 und kantonale Steuerf\xFCsse. CORRECTED 7 Dec 2026: Zurich cantonal tax was a flat invented rate. Now Kanton Z\xFCrich Grundtarif x 214% (canton 95% + Stadt Z\xFCrich 119%, excl. church tax) + CHF 24 personal tax, ESTV federal Grundtarif 2026, standard deductions, BVG employee minimum age 35-44; NBU excluded and disclosed. Non-Zurich cantons remain labelled flat-rate estimates."
   },
   "ch-bsv-pillar3a-2026": {
     id: "ch-bsv-pillar3a-2026",
@@ -2707,7 +2718,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2025-11-15",
     effectiveDate: "2026-01-01",
     verifiedAt: "2026-01-15",
-    verifiedBy: "Senior Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "Statutory maximum tax-deductible contribution to Pillar 3a for employees affiliated with a 2nd pillar pension fund: 7,258 CHF in 2026."
   },
   "ch-bag-priminfo-2026": {
@@ -2721,7 +2732,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2025-10-15",
     effectiveDate: "2026-01-01",
     verifiedAt: "2026-01-15",
-    verifiedBy: "Lead Living Cost Analyst",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "Mandatory basic health insurance (KVG / LAMal) monthly premiums for adults in Canton Zurich."
   },
   "us-hud-miami-fmr-2026": {
@@ -2735,7 +2746,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2025-10-15",
     effectiveDate: "2025-10-01",
     verifiedAt: "2026-01-10",
-    verifiedBy: "Senior Living Cost Analyst",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "Official FY 2026 40th percentile Fair Market Rents: 1-Bed $2,150, 2-Bed $2,640 in Miami-Dade County."
   },
   "us-fl-dor-tax-2026": {
@@ -2749,7 +2760,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2025-10-01",
     effectiveDate: "2026-01-01",
     verifiedAt: "2026-01-10",
-    verifiedBy: "Lead Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "Official Florida Department of Revenue guidance confirming Florida has no personal income tax on individuals, substantiated by Florida Constitution Article VII, Section 5(a)."
   },
   "us-flhsmv-auto-2026": {
@@ -2763,7 +2774,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2025-10-15",
     effectiveDate: "2026-01-01",
     verifiedAt: "2026-01-10",
-    verifiedBy: "Senior Living Cost Analyst",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "Mandatory Personal Injury Protection (PIP) and Property Damage Liability (PDL) statutory vehicle guidelines in Florida."
   },
   "fi-vero-tax-2026": {
@@ -2777,7 +2788,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2026-12-05",
     effectiveDate: "2026-01-01",
     verifiedAt: "2026-12-05",
-    verifiedBy: "Lead Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "State scale 2026: 12.64% from the first euro; EUR 22,000 \u2192 EUR 2,780.80 + 19%; EUR 32,600 \u2192 EUR 4,794.80 + 30.25%; EUR 40,100 \u2192 EUR 7,063.55 + 33.25%; EUR 52,100 \u2192 EUR 11,053.55 + 37.5% (Finlex act text, https://www.finlex.fi/fi/lainsaadanto/2025/1140). Ty\xF6tulov\xE4hennys: 18% of work income, max EUR 3,430 (+EUR 105 per minor child), reduced by 2% of pure earned income only between EUR 35,000 and EUR 50,550. Perusv\xE4hennys: max EUR 4,265, \u221218% of the excess (municipal taxation only). EUR 750 automatic work-expense deduction (TVL 95 \xA7). Health insurance: sairaanhoitomaksu 1.10% of municipal taxable income; p\xE4iv\xE4rahamaksu 0.88% of wages at annual work income \u2265 EUR 17,255. YLE tax 2.5% above EUR 15,150, cap EUR 160. Engine reproduces Vero's published EUR 60,000 Helsinki worked example (withholding-basis decision, worked example) to the cent."
   },
   "fi-vero-municipal-rates-2026": {
@@ -2791,7 +2802,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2026-12-05",
     effectiveDate: "2026-01-01",
     verifiedAt: "2026-12-05",
-    verifiedBy: "Lead Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "Official 2026 rate list for all mainland municipalities and parishes. Mainland municipal range 4.70% (Kauniainen) to 10.90% (Pomarkku), official average 7.60%; Evangelical Lutheran parish rates 1.00\u20132.00%, Orthodox 1.75\u20132.25%. The engine models 30 municipalities individually, including Helsinki 5.30% / 1.00% / 1.80%, Espoo 5.30%, Tampere 7.60%, Turku 7.10%, Oulu 8.10%."
   },
   "fi-etk-tyel-2026": {
@@ -2805,7 +2816,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2026-12-05",
     effectiveDate: "2026-01-01",
     verifiedAt: "2026-12-05",
-    verifiedBy: "Lead Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "Employee TyEL pension contribution is 7.30% of wages for all employees in 2026 (the age-banded 53\u201362 rate of earlier years was abolished); total average TyEL contribution 24.90%. Confirmed by the Ministry of Social Affairs and Health (valtioneuvosto.fi release, 2026 contributions)."
   },
   "fi-employment-fund-2026": {
@@ -2819,7 +2830,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2026-12-05",
     effectiveDate: "2026-01-01",
     verifiedAt: "2026-12-05",
-    verifiedBy: "Lead Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "Employee unemployment insurance contribution 0.89% of wages in 2026 (employer average 1.09%; total 1.98%), set under the Act on Financing of Unemployment Benefits (555/1998)."
   },
   "fi-statfin-helsinki-rents-2026": {
@@ -2829,12 +2840,12 @@ var EVIDENCE_SOURCES = {
     canonicalReference: "StatFin table 15fa \u2014 Rents of dwellings, quarterly statistics (asvu)",
     url: "https://stat.fi/en/statistics/asvu",
     jurisdiction: "Finland / Helsinki",
-    reliabilityTier: "Tier 1",
+    reliabilityTier: "Tier 2",
     retrievedAt: "2026-12-05",
     effectiveDate: "2026-07-01",
     verifiedAt: "2026-12-05",
-    verifiedBy: "Senior Living Cost Analyst",
-    notes: "Helsinki non-subsidised dwelling rents: EUR 21.34/m2/month (2026 Q2) and EUR 21.37 (2026 Q3) on average; one-room EUR 26.71/m2, two-room EUR 20.37/m2 (2026 Q3). Benchmark rents apply these rates to typical unit sizes and are labelled modeled estimates."
+    verifiedBy: "LivWorthy (Nick Rio)",
+    notes: "Helsinki non-subsidised dwelling rents: EUR 21.34/m2/month (2026 Q2) and EUR 21.37 (2026 Q3) on average; one-room EUR 26.71/m2, two-room EUR 20.37/m2 (2026 Q3). Benchmark rents apply these rates to typical unit sizes and are labelled modeled estimates. CORRECTED 7 Dec 2026: downgraded to Tier 2 \u2014 the city basket citing this source is a LivWorthy modeled planning estimate (mostly Dec 2024), not a figure-level trace to this publisher."
   },
   "fi-hsl-fares-2026": {
     id: "fi-hsl-fares-2026",
@@ -2843,12 +2854,12 @@ var EVIDENCE_SOURCES = {
     canonicalReference: "HSL ticket prices from 1 January 2026 (official price list)",
     url: "https://staticfiles.hsl.fi/globalassets/hsl/uutisten-pdf-liitteet/lippujen-hinnat_a4_01012026_fi_final.pdf",
     jurisdiction: "Finland / Helsinki region",
-    reliabilityTier: "Tier 1",
+    reliabilityTier: "Tier 2",
     retrievedAt: "2026-12-05",
     effectiveDate: "2026-01-01",
     verifiedAt: "2026-12-05",
-    verifiedBy: "Senior Living Cost Analyst",
-    notes: "AB-zone 30-day season ticket for residents of HSL municipalities: EUR 73.90 (2026 price list). Single AB ticket EUR 3.30."
+    verifiedBy: "LivWorthy (Nick Rio)",
+    notes: "AB-zone 30-day season ticket for residents of HSL municipalities: EUR 73.90 (2026 price list). Single AB ticket EUR 3.30. CORRECTED 7 Dec 2026: downgraded to Tier 2 \u2014 the city basket citing this source is a LivWorthy modeled planning estimate (mostly Dec 2024), not a figure-level trace to this publisher."
   },
   "fi-helsinki-ecec-fees-2026": {
     id: "fi-helsinki-ecec-fees-2026",
@@ -2857,12 +2868,12 @@ var EVIDENCE_SOURCES = {
     canonicalReference: "Act on Client Fees in Early Childhood Education and Care (1503/2016); City of Helsinki client fee bulletin (fees as of 1 August 2026)",
     url: "https://www.hel.fi/en/childhood-and-education/early-childhood-education/early-childhood-education-fee",
     jurisdiction: "Finland / Helsinki",
-    reliabilityTier: "Tier 1",
+    reliabilityTier: "Tier 2",
     retrievedAt: "2026-12-05",
     effectiveDate: "2026-08-01",
     verifiedAt: "2026-12-05",
-    verifiedBy: "Senior Living Cost Analyst",
-    notes: "Municipal ECEC client fees are income-based (10.7% above family-size income thresholds) and capped by statute: maximum EUR 311/month until 31 July 2026, EUR 335/month from 1 August 2026 after the biennial index adjustment (OKM fee tables; City of Helsinki bulletin 1 May 2026). Helsinki benchmark childcare uses EUR 300/month, below the cap."
+    verifiedBy: "LivWorthy (Nick Rio)",
+    notes: "Municipal ECEC client fees are income-based (10.7% above family-size income thresholds) and capped by statute: maximum EUR 311/month until 31 July 2026, EUR 335/month from 1 August 2026 after the biennial index adjustment (OKM fee tables; City of Helsinki bulletin 1 May 2026). Helsinki benchmark childcare uses EUR 300/month, below the cap. CORRECTED 7 Dec 2026: downgraded to Tier 2 \u2014 the city basket citing this source is a LivWorthy modeled planning estimate (mostly Dec 2024), not a figure-level trace to this publisher."
   },
   "fi-numbeo-helsinki-2026": {
     id: "fi-numbeo-helsinki-2026",
@@ -2875,7 +2886,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2026-12-05",
     effectiveDate: "2026-11-25",
     verifiedAt: "2026-12-05",
-    verifiedBy: "Senior Living Cost Analyst",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "Cross-check only \u2014 never a primary source. Single-person estimated monthly costs EUR 1,038.20 excl. rent; 1-bedroom apartment city centre EUR 1,151.96, outside centre EUR 811.36; monthly public transport pass EUR 74. Used to sanity-check the Statistics Finland-based Helsinki benchmark basket."
   },
   "jp-nta-tax-2026": {
@@ -2889,7 +2900,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2026-12-05",
     effectiveDate: "2026-01-01",
     verifiedAt: "2026-12-05",
-    verifiedBy: "Lead Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "2026/2027 (\u4EE4\u548C8\u30FB9\u5E74\u5206) schedules after the FY2026 \u5E74\u53CE\u306E\u58C1 reform: employment income deduction \xA5740,000 flat to \xA52,200,000 of salary, then 30% + \xA580,000 (to \xA53.6M), 20% + \xA5440,000 (to \xA56.6M), 10% + \xA51,100,000 (to \xA58.5M), cap \xA51,950,000. Basic deduction by total income: \xA51,040,000 (\u2264 \xA54.89M), \xA5670,000 (\u2264 \xA56.55M), \xA5620,000 (\u2264 \xA523.5M), \xA5480,000 / \xA5320,000 / \xA5160,000 / \xA50 above. Brackets 5/10/20/23/33/40/45% with quick deductions \xA50 / \xA597,500 / \xA5427,500 / \xA5636,000 / \xA51,536,000 / \xA52,796,000 / \xA54,796,000, plus the 2.1% reconstruction special income tax. Engine reproduces published 2026 Tokyo worked examples at component level (\xA56,000,000 salary: income tax \xA5149,300)."
   },
   "jp-resident-tax-2026": {
@@ -2903,7 +2914,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2026-12-05",
     effectiveDate: "2026-01-01",
     verifiedAt: "2026-12-05",
-    verifiedBy: "Lead Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "Resident tax on 2026 income (assessed FY2027): income levy 10% (municipal 6% + prefectural 4%), basic deduction \xA5430,000 \u2014 the MIC outline confirms the FY2026 basic-deduction increase applies to national income tax only and the resident basic deduction stays at \xA5430,000 \u2014 dependent deduction \xA5330,000, adjustment credit (\u8ABF\u6574\u63A7\u9664) on the \xA550,000-per-person basic-deduction difference, per-capita levy \xA54,000 plus the \xA51,000 forest environment tax. The reformed employment income deduction (\xA5740,000 minimum) flows into the resident calculation because resident taxable income follows the income-tax computation."
   },
   "jp-kyokai-kenpo-2026": {
@@ -2917,7 +2928,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2026-12-05",
     effectiveDate: "2026-03-01",
     verifiedAt: "2026-12-05",
-    verifiedBy: "Lead Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "Tokyo health insurance rate FY2026: 9.85% (down from 9.91%), split evenly between employee and employer. Long-term care insurance rate FY2026: 1.62% nationwide (ages 40\u201364), split evenly. From April 2026 premiums a nationwide child & child-rearing support levy (\u5B50\u3069\u3082\u30FB\u5B50\u80B2\u3066\u652F\u63F4\u91D1) of 0.23% is collected with health insurance, split evenly (employee 0.115%)."
   },
   "jp-nenkin-2026": {
@@ -2931,7 +2942,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2026-12-05",
     effectiveDate: "2026-01-01",
     verifiedAt: "2026-12-05",
-    verifiedBy: "Lead Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "Employees\u2019 pension premium rate 18.3% (employee half 9.15%) on the 32 standard-remuneration grades from \xA588,000 to the \xA5650,000 top grade, with the official remuneration bands (e.g. \xA5500,000 grade covers \xA5485,000\u2013\xA5515,000). The same document family publishes the 50 health-insurance grades (\xA558,000\u2013\xA51,390,000) used for health, long-term care and the child-rearing levy."
   },
   "jp-mhlw-employment-2026": {
@@ -2945,7 +2956,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2026-12-05",
     effectiveDate: "2026-04-01",
     verifiedAt: "2026-12-05",
-    verifiedBy: "Lead Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "FY2026 (April 2026 \u2013 March 2027) employment insurance for general businesses: employee share 0.5% of wages (5/1000), reduced from 0.55% in FY2025; agriculture/forestry/fisheries and construction employees pay 0.6%."
   },
   "kr-nts-tax-2026": {
@@ -2959,7 +2970,7 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2026-12-05",
     effectiveDate: "2026-01-01",
     verifiedAt: "2026-12-05",
-    verifiedBy: "Lead Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "Earned income deduction: 70% (\u2264 KRW 5M), KRW 3.5M + 40% (\u2264 15M), KRW 7.5M + 15% (\u2264 45M), KRW 12M + 5% (\u2264 100M), KRW 14.75M + 2% above, cap KRW 20M \u2014 NTS worked example: KRW 33,800,000 salary \u2192 KRW 10,320,000 deduction. Brackets 6/15/24/35/38/40/42/45% at KRW 14M / 50M / 88M / 150M / 300M / 500M / 1B. Earned income credit: 55% of tax to KRW 1.3M of tax, then KRW 715,000 + 30%; caps KRW 740,000 (\u2264 33M), \u22120.8% of excess over 33M floored at KRW 660,000 (\u2264 70M), \u221250% of excess over 70M floored at KRW 500,000 (\u2264 120M), \u221250% of excess over 120M floored at KRW 200,000. Local income tax is 10% of the national tax. Pension contributions are fully deductible (\uC5F0\uAE08\uBCF4\uD5D8\uB8CC\uACF5\uC81C); health, long-term care and employment premiums are fully deductible as the special income deduction (\uD2B9\uBCC4\uC18C\uB4DD\uACF5\uC81C)."
   },
   "kr-social-insurance-2026": {
@@ -2973,8 +2984,36 @@ var EVIDENCE_SOURCES = {
     retrievedAt: "2026-12-05",
     effectiveDate: "2026-01-01",
     verifiedAt: "2026-12-05",
-    verifiedBy: "Lead Financial Systems Engineer",
+    verifiedBy: "LivWorthy (Nick Rio)",
     notes: "2026 employee shares: national pension 4.75% (9.5% total \u2014 the 2025 pension reform raises the rate 0.5pp a year from 9% in 2025 to 13% in 2033), health insurance 3.595% (7.19% total, Ministry of Health and Welfare decision of 28 Aug 2025), long-term care 13.14% of the health premium (0.9448% of pay, MOHW decision of 4 Nov 2025), employment insurance 0.9% (unemployment benefit account). National pension standard monthly income ceiling KRW 6,370,000 and floor KRW 400,000 for Jul 2025\u2013Jun 2026; ceiling KRW 6,590,000 and floor KRW 410,000 from Jul 2026. Engine insurance components reproduce published 2026 payroll figures to the won."
+  },
+  "jp-stat-tokyo-2024": {
+    id: "jp-stat-tokyo-2024",
+    organization: "Statistics Bureau of Japan (\u7DCF\u52D9\u7701\u7D71\u8A08\u5C40)",
+    sourceType: "Modeled Planning Benchmark",
+    canonicalReference: "Family Income and Expenditure Survey (\u5BB6\u8A08\u8ABF\u67FB) \u2014 household expenditure structure",
+    url: "https://www.stat.go.jp/english/data/kakei/1564.htm",
+    jurisdiction: "Japan / Tokyo",
+    reliabilityTier: "Tier 2",
+    retrievedAt: "2026-12-07",
+    effectiveDate: "2024-12-01",
+    verifiedAt: "2026-12-07",
+    verifiedBy: "Calculator Data Audit (7 Dec 2026)",
+    notes: "CORRECTED 7 Dec 2026: this ID was referenced by the Tokyo cost-of-living benchmark but did not exist in the registry. The Tokyo basket (1-bedroom rent \xA5150,000/mo, sourceDate 2024-12) is a modeled planning benchmark informed by FIES expenditure structure, not a figure-level trace to a published Tokyo rent series; treat as an estimate pending a sourced rent refresh."
+  },
+  "kr-kostat-seoul-2024": {
+    id: "kr-kostat-seoul-2024",
+    organization: "Statistics Korea (KOSTAT, \uD1B5\uACC4\uCCAD)",
+    sourceType: "Modeled Planning Benchmark",
+    canonicalReference: "Household Income and Expenditure Survey (\uAC00\uACC4\uB3D9\uD5A5\uC870\uC0AC), 2024",
+    url: "https://www.kostat.go.kr/boardDownload.es?bid=11736&list_no=436048&seq=2",
+    jurisdiction: "South Korea / Seoul",
+    reliabilityTier: "Tier 2",
+    retrievedAt: "2026-12-07",
+    effectiveDate: "2024-12-01",
+    verifiedAt: "2026-12-07",
+    verifiedBy: "Calculator Data Audit (7 Dec 2026)",
+    notes: "CORRECTED 7 Dec 2026: this ID was referenced by the Seoul cost-of-living benchmark but did not exist in the registry. The Seoul basket (1-bedroom rent \u20A91,200,000/mo, sourceDate 2024-12) is a modeled planning benchmark informed by the Household Income and Expenditure Survey, not a figure-level trace to a published Seoul rent series; treat as an estimate pending a sourced rent refresh."
   }
 };
 var EVIDENCE_REGISTRY = EVIDENCE_SOURCES;
@@ -3101,6 +3140,7 @@ var PostgresDatabaseService = class {
     this.db = null;
     this.client = null;
     this.newsletterTableEnsured = false;
+    this.dataCorrectionsTableEnsured = false;
     try {
       const sanitized = sanitizeDbUrl(connectionString);
       this.client = postgres(sanitized, {
@@ -3229,66 +3269,6 @@ var PostgresDatabaseService = class {
       }));
       if (evidenceRows.length > 0) {
         await this.db.insert(evidenceSources).values(evidenceRows).onConflictDoNothing();
-      }
-      const costRows = [];
-      const housingRows = [];
-      const salaryRows = [];
-      for (const city of Object.values(CITIES)) {
-        const factor = (city.colIndexBase100NYC || 100) / 100;
-        const oneBed = Math.round(3400 * factor * 100);
-        const threeBed = Math.round(5800 * factor * 100);
-        const isObserved = city.id === "nyc";
-        const confidenceRating = isObserved ? 0.88 : 0.65;
-        const costSourceRef = isObserved ? "U.S. Bureau of Labor Statistics Consumer Expenditure Survey & NYC Metropolitan Benchmarks" : "Spatial price index model calibrated against metropolitan benchmarks";
-        const housingSourceRef = isObserved ? "U.S. Department of Housing and Urban Development (HUD) Fair Market Rents 2024" : "Spatial rental benchmark model";
-        const salarySourceRef = isObserved ? "U.S. Bureau of Labor Statistics Occupational Employment and Wage Statistics (OEWS)" : "Relative spatial wage benchmark model";
-        costRows.push({
-          id: `cost_${city.id}_2024q4`,
-          cityId: city.id,
-          datasetVersion: "2024.Q4",
-          observationDate: /* @__PURE__ */ new Date("2024-12-01"),
-          housingOneBedMinor: oneBed,
-          housingThreeBedMinor: threeBed,
-          foodMonthlyMinor: Math.round(650 * factor * 100),
-          utilitiesMonthlyMinor: Math.round(220 * factor * 100),
-          transportMonthlyMinor: Math.round(140 * factor * 100),
-          healthcareMonthlyMinor: Math.round(180 * factor * 100),
-          confidenceRating,
-          sourceRef: costSourceRef
-        });
-        housingRows.push({
-          id: `house_${city.id}_1bed`,
-          cityId: city.id,
-          bedroomCount: "one_bed",
-          neighborhoodTier: "city_center",
-          medianMonthlyRentMinor: oneBed,
-          p25MonthlyRentMinor: Math.round(oneBed * 0.85),
-          p75MonthlyRentMinor: Math.round(oneBed * 1.25),
-          currency: city.currency,
-          sourceRef: housingSourceRef
-        });
-        salaryRows.push({
-          id: `sal_${city.id}_swe`,
-          cityId: city.id,
-          roleTitle: "Software Engineer",
-          experienceLevel: "mid",
-          p25AnnualMinor: Math.round(85e3 * factor * 100),
-          p50AnnualMinor: Math.round(12e4 * factor * 100),
-          p75AnnualMinor: Math.round(16e4 * factor * 100),
-          p90AnnualMinor: Math.round(2e5 * factor * 100),
-          currency: city.currency,
-          sampleSize: 250,
-          sourceRef: salarySourceRef
-        });
-      }
-      if (costRows.length > 0) {
-        await this.db.insert(costDatasets).values(costRows).onConflictDoNothing();
-      }
-      if (housingRows.length > 0) {
-        await this.db.insert(housingDatasets).values(housingRows).onConflictDoNothing();
-      }
-      if (salaryRows.length > 0) {
-        await this.db.insert(salaryDatasets).values(salaryRows).onConflictDoNothing();
       }
       const bootstrapEmail = process.env.BOOTSTRAP_ADMIN_EMAIL?.trim();
       const bootstrapPassword = process.env.BOOTSTRAP_ADMIN_PASSWORD?.trim();
@@ -3956,6 +3936,41 @@ var PostgresDatabaseService = class {
       return [];
     }
   }
+  async ensureDataCorrectionsTable() {
+    if (this.dataCorrectionsTableEnsured || !this.client) return;
+    await this.client.unsafe(`
+      CREATE TABLE IF NOT EXISTS data_corrections (
+        id VARCHAR(64) PRIMARY KEY,
+        topic VARCHAR(32) NOT NULL,
+        jurisdiction VARCHAR(128),
+        description TEXT NOT NULL,
+        source_url TEXT,
+        email VARCHAR(254),
+        status VARCHAR(32) NOT NULL DEFAULT 'RECEIVED',
+        created_at TIMESTAMP NOT NULL DEFAULT NOW()
+      );
+    `);
+    this.dataCorrectionsTableEnsured = true;
+  }
+  async submitDataCorrection(entry) {
+    await this.ensureDataCorrectionsTable();
+    const id = `corr_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
+    await this.db.insert(dataCorrections).values({
+      id,
+      topic: entry.topic,
+      jurisdiction: entry.jurisdiction || null,
+      description: entry.description,
+      sourceUrl: entry.sourceUrl || null,
+      email: entry.email || null,
+      status: "RECEIVED",
+      createdAt: /* @__PURE__ */ new Date()
+    });
+    return { id };
+  }
+  async getDataCorrections(limit = 1e3) {
+    await this.ensureDataCorrectionsTable();
+    return await this.db.select().from(dataCorrections).orderBy(desc(dataCorrections.createdAt)).limit(limit);
+  }
 };
 var LocalFallbackDatabaseService = class {
   constructor() {
@@ -3975,6 +3990,7 @@ var LocalFallbackDatabaseService = class {
     this.prOutreach = [];
     this.gscRecords = [];
     this.newsletterSignups = /* @__PURE__ */ new Map();
+    this.dataCorrections = [];
     this.seedInitialData();
   }
   seedInitialData() {
@@ -4355,6 +4371,23 @@ var LocalFallbackDatabaseService = class {
   }
   async getNewsletterSignups(limit = 1e4) {
     return Array.from(this.newsletterSignups.values()).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))).slice(0, limit);
+  }
+  async submitDataCorrection(entry) {
+    const id = `corr_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
+    this.dataCorrections.unshift({
+      id,
+      topic: entry.topic,
+      jurisdiction: entry.jurisdiction || null,
+      description: entry.description,
+      sourceUrl: entry.sourceUrl || null,
+      email: entry.email || null,
+      status: "RECEIVED",
+      createdAt: (/* @__PURE__ */ new Date()).toISOString()
+    });
+    return { id };
+  }
+  async getDataCorrections(limit = 1e3) {
+    return this.dataCorrections.slice(0, limit);
   }
 };
 function createDatabaseService() {
@@ -5208,55 +5241,80 @@ var SwitzerlandTaxAdapter = class {
     const requestedYear = profile.taxYear || context.taxYear || 2026;
     const taxYear = requestedYear <= 2024 ? 2024 : requestedYear === 2025 ? 2025 : 2026;
     const isHistorical2024 = taxYear === 2024;
+    const cantonCode = context.regionId?.replace("CH-", "") || "ZH";
+    const isZurich = cantonCode === "ZH";
     const ahvMinor = Math.round(grossMajor * 0.053 * 100);
-    const alvCap = 148200;
-    const alvBase = Math.min(grossMajor, alvCap);
-    const alvMinor = Math.round(alvBase * 0.011 * 100);
+    const alvMinor = Math.round(Math.min(grossMajor, 148200) * 0.011 * 100);
     const bvgCap = isHistorical2024 ? 88200 : 90720;
     const bvgDeduction = isHistorical2024 ? 25725 : 26460;
-    const coordinatedSalary = Math.max(0, Math.min(grossMajor, bvgCap) - bvgDeduction);
+    const coordinatedSalary = grossMajor > 22680 ? Math.min(64260, Math.max(3780, Math.min(grossMajor, bvgCap) - bvgDeduction)) : 0;
     const bvgMinor = Math.round(coordinatedSalary * 0.05 * 100);
     const socialContributionsMinor = ahvMinor + alvMinor + bvgMinor;
-    const taxableIncomeMajor = Math.max(0, grossMajor - socialContributionsMinor / 100);
+    const netSalaryMajor = Math.max(0, grossMajor - socialContributionsMinor / 100);
+    const professionalExpenses = Math.min(4e3, Math.max(2e3, netSalaryMajor * 0.03));
+    const roundDown100 = (v) => Math.max(0, Math.floor(v / 100) * 100);
+    const federalTaxable = roundDown100(netSalaryMajor - professionalExpenses - 1800);
+    const cantonalTaxable = roundDown100(netSalaryMajor - professionalExpenses - 2900);
+    const taxableIncomeMajor = isZurich ? cantonalTaxable : netSalaryMajor;
+    const federalBands = [
+      [15200, 0],
+      [33200, 77e-4],
+      [43500, 88e-4],
+      [58e3, 0.0264],
+      [76200, 0.0297],
+      [82100, 0.0594],
+      [108900, 0.066],
+      [141500, 0.088],
+      [185100, 0.11],
+      [793900, 0.132],
+      [Infinity, 0.115]
+    ];
     let federalTax = 0;
-    if (taxableIncomeMajor <= 14500) {
-      federalTax = 0;
-    } else if (taxableIncomeMajor <= 31600) {
-      federalTax = (taxableIncomeMajor - 14500) * 77e-4;
-    } else if (taxableIncomeMajor <= 41400) {
-      federalTax = 131.65 + (taxableIncomeMajor - 31600) * 88e-4;
-    } else if (taxableIncomeMajor <= 55200) {
-      federalTax = 217.9 + (taxableIncomeMajor - 41400) * 0.0264;
-    } else if (taxableIncomeMajor <= 72500) {
-      federalTax = 582.2 + (taxableIncomeMajor - 55200) * 0.0297;
-    } else if (taxableIncomeMajor <= 78100) {
-      federalTax = 1096 + (taxableIncomeMajor - 72500) * 0.0594;
-    } else if (taxableIncomeMajor <= 103600) {
-      federalTax = 1428.65 + (taxableIncomeMajor - 78100) * 0.066;
-    } else if (taxableIncomeMajor <= 134600) {
-      federalTax = 3111.65 + (taxableIncomeMajor - 103600) * 0.088;
-    } else if (taxableIncomeMajor <= 176e3) {
-      federalTax = 5839.65 + (taxableIncomeMajor - 134600) * 0.11;
+    if (federalTaxable > 793900) {
+      federalTax = federalTaxable * 0.115;
     } else {
-      federalTax = 10393.65 + (taxableIncomeMajor - 176e3) * 0.132;
+      let prev = 0;
+      for (const [cap, rate] of federalBands) {
+        if (federalTaxable > prev) {
+          federalTax += (Math.min(federalTaxable, cap) - prev) * rate;
+          prev = cap;
+        } else break;
+      }
     }
     const federalTaxMinor = Math.round(federalTax * 100);
-    const cantonCode = context.regionId?.replace("CH-", "") || "ZH";
-    let cantonalEffectiveRate = 0.115;
-    if (cantonCode === "GE") {
-      cantonalEffectiveRate = 0.145;
-    } else if (cantonCode === "BS") {
-      cantonalEffectiveRate = 0.14;
-    } else if (cantonCode === "ZG") {
-      cantonalEffectiveRate = 0.075;
+    let stateTaxMinor;
+    let cantonalMarginal = 0;
+    if (isZurich) {
+      const zhBands = [
+        [7e3, 0],
+        [12e3, 0.02],
+        [16800, 0.03],
+        [24800, 0.04],
+        [34500, 0.05],
+        [45700, 0.06],
+        [58800, 0.07],
+        [76400, 0.08],
+        [110400, 0.09],
+        [144100, 0.1],
+        [197400, 0.11],
+        [266700, 0.12],
+        [Infinity, 0.13]
+      ];
+      let simpleTax = 0;
+      let prev = 0;
+      for (const [cap, rate] of zhBands) {
+        if (cantonalTaxable > prev) {
+          simpleTax += (Math.min(cantonalTaxable, cap) - prev) * rate;
+          cantonalMarginal = rate * 2.14;
+          prev = cap;
+        } else break;
+      }
+      stateTaxMinor = Math.round((simpleTax * 2.14 + (cantonalTaxable > 0 ? 24 : 0)) * 100);
+    } else {
+      const flatRate = cantonCode === "GE" ? 0.145 : cantonCode === "BS" ? 0.14 : cantonCode === "ZG" ? 0.075 : 0.115;
+      cantonalMarginal = flatRate;
+      stateTaxMinor = Math.round(netSalaryMajor * flatRate * 100);
     }
-    if (taxableIncomeMajor > 15e4) {
-      cantonalEffectiveRate += 0.03;
-    } else if (taxableIncomeMajor < 6e4) {
-      cantonalEffectiveRate = Math.max(0.04, cantonalEffectiveRate - 0.04);
-    }
-    const cantonalTaxMajor = taxableIncomeMajor * cantonalEffectiveRate;
-    const stateTaxMinor = Math.round(cantonalTaxMajor * 100);
     const totalTaxMinor = federalTaxMinor + stateTaxMinor;
     const totalDeductionsMinor = totalTaxMinor + socialContributionsMinor;
     const netIncomeMinor = Math.max(0, grossMinor - totalDeductionsMinor);
@@ -5273,7 +5331,7 @@ var SwitzerlandTaxAdapter = class {
       },
       {
         id: "ch-kantonssteuer",
-        name: `Cantonal & Municipal Tax (${cantonCode})`,
+        name: isZurich ? "Cantonal & Municipal Tax (Z\xFCrich: Grundtarif \xD7 214% + CHF 24)" : `Cantonal & Municipal Tax (${cantonCode}, estimate)`,
         authority: `Kantonales Steueramt ${cantonCode}`,
         category: "state",
         amount: fromMinor(stateTaxMinor, "CHF"),
@@ -5290,7 +5348,7 @@ var SwitzerlandTaxAdapter = class {
         evidenceRefId: isHistorical2024 ? "bsv-beitragssaetze-2024" : evidenceRef
       }
     ];
-    const taxRuleVersion = isHistorical2024 ? "ESTV-2024.1" : `CH-ESTV-${cantonCode}-${taxYear}.1`;
+    const taxRuleVersion = isHistorical2024 ? "ESTV-2024.1" : `CH-ESTV-${cantonCode}-${taxYear}.2`;
     return {
       status: "CALCULATED",
       grossIncome: grossCompensation,
@@ -5306,10 +5364,15 @@ var SwitzerlandTaxAdapter = class {
       monthlyNetIncome: fromMinor(Math.round(netIncomeMinor / 12), "CHF"),
       biweeklyNetIncome: fromMinor(Math.round(netIncomeMinor / 26), "CHF"),
       effectiveTaxRate: totalDeductionsMinor / (grossMinor || 1),
-      marginalTaxRate: federalTaxMinor / grossMinor + cantonalEffectiveRate + 0.064,
+      marginalTaxRate: cantonalMarginal + 0.064,
       components,
       taxRuleVersion,
-      evidenceSourceIds: [evidenceRef]
+      evidenceSourceIds: [evidenceRef],
+      warnings: isZurich ? [
+        "Zurich city model: cantonal Grundtarif \xD7 214% (canton 95% + city 119%, excluding church tax), federal Grundtarif, standard deductions, BVG employee minimum at the age 35\u201344 band. Excludes non-occupational accident insurance (NBU, typically ~1% where the employee pays it), church tax, and pension-plan charges above the BVG minimum \u2014 actual take-home varies by age, pension plan and municipality."
+      ] : [
+        "Estimate only: this canton uses a flat effective-rate approximation, not a verified cantonal tariff. Zurich is the modelled canton."
+      ]
     };
   }
 };
@@ -6147,7 +6210,7 @@ var IrelandTaxAdapter = class {
     if (grossMajor > 13e3) {
       const b1 = Math.min(grossMajor, 12012);
       usc += b1 * 5e-3;
-      const uscB2Cap = isHistorical2024 ? 25760 : 27382;
+      const uscB2Cap = isHistorical2024 ? 25760 : taxYear === 2026 ? 28700 : 27382;
       const uscB3Rate = isHistorical2024 ? 0.04 : 0.03;
       if (grossMajor > 12012) {
         const b2 = Math.min(grossMajor, uscB2Cap) - 12012;
@@ -6163,9 +6226,10 @@ var IrelandTaxAdapter = class {
       }
     }
     const uscMinor = Math.round(usc * 100);
+    const prsiRate = isHistorical2024 ? 0.041 : taxYear === 2026 ? 0.042375 : 0.041;
     let prsi = 0;
     if (grossMajor > 352 * 52) {
-      prsi = grossMajor * 0.041;
+      prsi = grossMajor * prsiRate;
       if (grossMajor <= 424 * 52) {
         const maxCreditWeekly = 12;
         const weeklyPay = grossMajor / 52;
@@ -6208,7 +6272,7 @@ var IrelandTaxAdapter = class {
         evidenceRefId: isHistorical2024 ? "dsp-prsi-rates-2024" : evidenceRef
       }
     ];
-    const taxRuleVersion = isHistorical2024 ? "Revenue-2024.1" : `IE-REVENUE-${taxYear}.1`;
+    const taxRuleVersion = isHistorical2024 ? "Revenue-2024.1" : taxYear === 2026 ? "IE-REVENUE-2026.2" : `IE-REVENUE-${taxYear}.1`;
     return {
       status: "CALCULATED",
       grossIncome: grossCompensation,
@@ -6224,7 +6288,7 @@ var IrelandTaxAdapter = class {
       monthlyNetIncome: fromMinor(Math.round(netIncomeMinor / 12), "EUR"),
       biweeklyNetIncome: fromMinor(Math.round(netIncomeMinor / 26), "EUR"),
       effectiveTaxRate: totalDeductionsMinor / (grossMinor || 1),
-      marginalTaxRate: grossMajor > 70044 ? 0.52 : grossMajor > SRCOP ? 0.481 : 0.261,
+      marginalTaxRate: grossMajor > 70044 ? 0.522375 : grossMajor > SRCOP ? 0.472375 : 0.262375,
       components,
       taxRuleVersion,
       evidenceSourceIds: [evidenceRef]
@@ -6762,22 +6826,28 @@ var NetherlandsTaxAdapter = class {
       }
     }
     const taxableMajor = (grossMinor - rulingAllowanceMinor) / 100;
-    const bracket1Cap = isHistorical2024 ? 75518 : 76817;
-    const bracket1Rate = isHistorical2024 ? 0.3697 : 0.3582;
-    const bracket2Rate = 0.495;
+    const is2026 = taxYear === 2026;
+    const bracket1Cap = isHistorical2024 ? 75518 : is2026 ? 38883 : 76817;
+    const bracket1Rate = isHistorical2024 ? 0.3697 : is2026 ? 0.3575 : 0.3582;
+    const bracket2Cap = is2026 ? 78426 : Infinity;
+    const bracket2Rate = is2026 ? 0.3756 : 0.495;
+    const bracket3Rate = 0.495;
     let grossTax = 0;
     if (taxableMajor <= bracket1Cap) {
       grossTax = taxableMajor * bracket1Rate;
-    } else {
+    } else if (taxableMajor <= bracket2Cap) {
       grossTax = bracket1Cap * bracket1Rate + (taxableMajor - bracket1Cap) * bracket2Rate;
+    } else {
+      grossTax = bracket1Cap * bracket1Rate + (bracket2Cap - bracket1Cap) * bracket2Rate + (taxableMajor - bracket2Cap) * bracket3Rate;
     }
     let generalCredit = 0;
-    const maxGenCredit = isHistorical2024 ? 3362 : 3068;
-    const genThreshold = isHistorical2024 ? 24812 : 28406;
-    const genTaperRate = isHistorical2024 ? 0.0663 : 0.06337;
+    const maxGenCredit = isHistorical2024 ? 3362 : is2026 ? 3115 : 3068;
+    const genThreshold = isHistorical2024 ? 24812 : is2026 ? 29736 : 28406;
+    const genTaperRate = isHistorical2024 ? 0.0663 : is2026 ? 0.06398 : 0.06337;
+    const genZeroAbove = is2026 ? 78426 : bracket1Cap;
     if (taxableMajor <= genThreshold) {
       generalCredit = maxGenCredit;
-    } else if (taxableMajor < bracket1Cap) {
+    } else if (taxableMajor < genZeroAbove) {
       generalCredit = Math.max(0, maxGenCredit - (taxableMajor - genThreshold) * genTaperRate);
     }
     let labourCredit = 0;
@@ -6790,6 +6860,16 @@ var NetherlandsTaxAdapter = class {
         labourCredit = 5158 + (taxableMajor - 24820) * 0.02471;
       } else {
         labourCredit = Math.max(0, 5532 - (taxableMajor - 39957) * 0.0651);
+      }
+    } else if (is2026) {
+      if (taxableMajor <= 11965) {
+        labourCredit = taxableMajor * 0.08324;
+      } else if (taxableMajor <= 25845) {
+        labourCredit = 996 + (taxableMajor - 11965) * 0.31009;
+      } else if (taxableMajor <= 45592) {
+        labourCredit = 5300 + (taxableMajor - 25845) * 0.0195;
+      } else {
+        labourCredit = Math.max(0, 5685 - (taxableMajor - 45592) * 0.0651);
       }
     } else {
       if (taxableMajor <= 11500) {
@@ -6841,7 +6921,7 @@ var NetherlandsTaxAdapter = class {
         evidenceRefId: "belastingdienst-expatregeling-30pct"
       });
     }
-    const taxRuleVersion = isHistorical2024 ? "Belastingdienst-2024.1" : `NL-BELASTING-${taxYear}.1`;
+    const taxRuleVersion = isHistorical2024 ? "Belastingdienst-2024.1" : taxYear === 2026 ? "NL-BELASTING-2026.2" : `NL-BELASTING-${taxYear}.1`;
     return {
       status: "CALCULATED",
       grossIncome: grossCompensation,
@@ -6857,7 +6937,7 @@ var NetherlandsTaxAdapter = class {
       monthlyNetIncome: fromMinor(Math.round(netIncomeMinor / 12), "EUR"),
       biweeklyNetIncome: fromMinor(Math.round(netIncomeMinor / 26), "EUR"),
       effectiveTaxRate: totalDeductionsMinor / (grossMinor || 1),
-      marginalTaxRate: taxableMajor > bracket1Cap ? 0.495 : bracket1Rate,
+      marginalTaxRate: taxableMajor > bracket2Cap ? bracket3Rate : taxableMajor > bracket1Cap ? bracket2Rate : bracket1Rate,
       components,
       taxRuleVersion,
       evidenceSourceIds: rulingAllowanceMinor > 0 ? [evidenceRef, "belastingdienst-expatregeling-30pct"] : [evidenceRef]
@@ -6893,8 +6973,10 @@ var NewZealandTaxAdapter = class {
       incomeTax = 15600 * 0.105 + (53500 - 15600) * 0.175 + (78100 - 53500) * 0.3 + (18e4 - 78100) * 0.33 + (grossMajor - 18e4) * 0.39;
     }
     const federalTaxMinor = Math.round(incomeTax * 100);
-    const accLiable = Math.min(grossMajor, 142283);
-    const accMinor = Math.round(accLiable * 0.016 * 100);
+    const accRate = taxYear === 2026 ? 0.0175 : 0.016;
+    const accCap = taxYear === 2026 ? 156641 : 142283;
+    const accLiable = Math.min(grossMajor, accCap);
+    const accMinor = Math.round(accLiable * accRate * 100);
     const socialContributionsMinor = accMinor;
     const totalTaxMinor = federalTaxMinor;
     const totalDeductionsMinor = totalTaxMinor + socialContributionsMinor;
@@ -6912,7 +6994,7 @@ var NewZealandTaxAdapter = class {
       },
       {
         id: "nz-acc-levy",
-        name: "ACC Earner's Levy (1.60%)",
+        name: `ACC Earner's Levy (${taxYear === 2026 ? "1.75%" : "1.60%"})`,
         authority: "Accident Compensation Corporation (ACC)",
         category: "social_contribution",
         amount: fromMinor(accMinor, "NZD"),
@@ -6920,7 +7002,7 @@ var NewZealandTaxAdapter = class {
         evidenceRefId: isHistorical2024 ? "acc-earners-levy-2024" : evidenceRef
       }
     ];
-    const taxRuleVersion = isHistorical2024 ? "IRD-2024.2" : `NZ-IRD-${taxYear}.1`;
+    const taxRuleVersion = isHistorical2024 ? "IRD-2024.2" : taxYear === 2026 ? "NZ-IRD-2026.2" : `NZ-IRD-${taxYear}.1`;
     return {
       status: "CALCULATED",
       grossIncome: grossCompensation,
@@ -6936,7 +7018,7 @@ var NewZealandTaxAdapter = class {
       monthlyNetIncome: fromMinor(Math.round(netIncomeMinor / 12), "NZD"),
       biweeklyNetIncome: fromMinor(Math.round(netIncomeMinor / 26), "NZD"),
       effectiveTaxRate: totalDeductionsMinor / (grossMinor || 1),
-      marginalTaxRate: grossMajor > 18e4 ? 0.406 : grossMajor > 78100 ? 0.346 : 0.316,
+      marginalTaxRate: (grossMajor > 18e4 ? 0.39 : grossMajor > 78100 ? 0.33 : 0.3) + (grossMajor < accCap ? accRate : 0),
       components,
       taxRuleVersion,
       evidenceSourceIds: [evidenceRef]
@@ -7040,7 +7122,10 @@ var SaudiTaxAdapter = class {
       marginalTaxRate: 0,
       components,
       taxRuleVersion,
-      evidenceSourceIds: [evidenceRef]
+      evidenceSourceIds: [evidenceRef],
+      warnings: context.countryId === "SA" ? [
+        "Expatriate basis: 0% personal income tax and no employee GOSI contributions. Saudi nationals pay GOSI pension and unemployment contributions from salary (roughly 10% of contributory wages, capped), so a Saudi national\u2019s take-home on the same gross salary is materially lower \u2014 at SAR 300,000 a year, roughly SAR 30,000 a year lower. GOSI for nationals is not modeled."
+      ] : void 0
     };
   }
 };
@@ -7060,35 +7145,44 @@ var SingaporeTaxAdapter = class {
     const requestedYear = profile.taxYear || context.taxYear || 2026;
     const taxYear = requestedYear <= 2024 ? 2024 : requestedYear === 2025 ? 2025 : 2026;
     const isHistorical2024 = taxYear === 2024;
-    let tax = 0;
-    if (grossMajor <= 2e4) {
-      tax = 0;
-    } else if (grossMajor <= 3e4) {
-      tax = (grossMajor - 2e4) * 0.02;
-    } else if (grossMajor <= 4e4) {
-      tax = 200 + (grossMajor - 3e4) * 0.035;
-    } else if (grossMajor <= 8e4) {
-      tax = 550 + (grossMajor - 4e4) * 0.07;
-    } else if (grossMajor <= 12e4) {
-      tax = 3350 + (grossMajor - 8e4) * 0.115;
-    } else if (grossMajor <= 16e4) {
-      tax = 7950 + (grossMajor - 12e4) * 0.15;
-    } else if (grossMajor <= 2e5) {
-      tax = 13950 + (grossMajor - 16e4) * 0.18;
-    } else if (grossMajor <= 24e4) {
-      tax = 21150 + (grossMajor - 2e5) * 0.19;
-    } else if (grossMajor <= 28e4) {
-      tax = 28750 + (grossMajor - 24e4) * 0.195;
-    } else if (grossMajor <= 32e4) {
-      tax = 36550 + (grossMajor - 28e4) * 0.2;
-    } else if (grossMajor <= 5e5) {
-      tax = 44550 + (grossMajor - 32e4) * 0.22;
-    } else {
-      tax = 84150 + (grossMajor - 5e5) * 0.24;
-    }
+    const bands = [
+      [2e4, 0],
+      [3e4, 0.02],
+      [4e4, 0.035],
+      [8e4, 0.07],
+      [12e4, 0.115],
+      [16e4, 0.15],
+      [2e5, 0.18],
+      [24e4, 0.19],
+      [28e4, 0.195],
+      [32e4, 0.2],
+      [5e5, 0.22],
+      [1e6, 0.23],
+      [Infinity, 0.24]
+    ];
+    const taxOn = (chargeable2) => {
+      let tax2 = 0;
+      let prev = 0;
+      let marginal2 = 0;
+      for (const [cap, rate] of bands) {
+        if (chargeable2 > prev) {
+          tax2 += (Math.min(chargeable2, cap) - prev) * rate;
+          marginal2 = rate;
+          prev = cap;
+        } else break;
+      }
+      return { tax: tax2, marginal: marginal2 };
+    };
+    const owCeilingMonthly = taxYear === 2024 ? 6800 : taxYear === 2025 ? 7400 : 8e3;
+    const monthlyWage = grossMajor / 12;
+    const cpfEmployee = profile.singaporeCitizenPr ? Math.min(monthlyWage, owCeilingMonthly) * 12 * 0.2 : 0;
+    const earnedIncomeRelief = Math.min(1e3, grossMajor);
+    const chargeable = Math.max(0, grossMajor - cpfEmployee - earnedIncomeRelief);
+    const { tax, marginal } = taxOn(chargeable);
     const federalTaxMinor = Math.round(tax * 100);
+    const cpfMinor = Math.round(cpfEmployee * 100);
     const totalTaxMinor = federalTaxMinor;
-    const netIncomeMinor = Math.max(0, grossMinor - totalTaxMinor);
+    const netIncomeMinor = Math.max(0, grossMinor - totalTaxMinor - cpfMinor);
     const evidenceRef = taxYear === 2024 ? "iras-tax-rates-2024" : `sg-iras-tax-${taxYear}`;
     const components = [
       {
@@ -7099,28 +7193,44 @@ var SingaporeTaxAdapter = class {
         amount: fromMinor(federalTaxMinor, "SGD"),
         effectiveRate: federalTaxMinor / (grossMinor || 1),
         evidenceRefId: evidenceRef
-      }
+      },
+      ...cpfMinor > 0 ? [
+        {
+          id: "sg-cpf-employee",
+          name: "CPF Employee Contribution (Citizen/PR, 20% of OW)",
+          authority: "Central Provident Fund Board (CPF)",
+          category: "social_contribution",
+          amount: fromMinor(cpfMinor, "SGD"),
+          effectiveRate: cpfMinor / (grossMinor || 1),
+          evidenceRefId: evidenceRef
+        }
+      ] : []
     ];
-    const taxRuleVersion = isHistorical2024 ? "IRAS-YA2024" : `SG-IRAS-YA${taxYear}.1`;
+    const taxRuleVersion = isHistorical2024 ? "IRAS-YA2024" : `SG-IRAS-YA${taxYear}.2`;
     return {
       status: "CALCULATED",
       grossIncome: grossCompensation,
-      taxableIncome: grossCompensation,
-      deductions: createMoney(0, "SGD"),
+      taxableIncome: fromMinor(Math.round(chargeable * 100), "SGD"),
+      deductions: fromMinor(Math.round((cpfEmployee + earnedIncomeRelief) * 100), "SGD"),
       federalTax: fromMinor(federalTaxMinor, "SGD"),
       stateTax: createMoney(0, "SGD"),
       localTax: createMoney(0, "SGD"),
-      socialContributions: createMoney(0, "SGD"),
+      socialContributions: fromMinor(cpfMinor, "SGD"),
       totalTax: fromMinor(totalTaxMinor, "SGD"),
-      totalDeductionsAndTaxes: fromMinor(totalTaxMinor, "SGD"),
+      totalDeductionsAndTaxes: fromMinor(totalTaxMinor + cpfMinor, "SGD"),
       netIncome: fromMinor(netIncomeMinor, "SGD"),
       monthlyNetIncome: fromMinor(Math.round(netIncomeMinor / 12), "SGD"),
       biweeklyNetIncome: fromMinor(Math.round(netIncomeMinor / 26), "SGD"),
-      effectiveTaxRate: totalTaxMinor / (grossMinor || 1),
-      marginalTaxRate: grossMajor > 5e5 ? 0.24 : grossMajor > 32e4 ? 0.22 : 0.19,
+      effectiveTaxRate: (totalTaxMinor + cpfMinor) / (grossMinor || 1),
+      marginalTaxRate: marginal,
       components,
       taxRuleVersion,
-      evidenceSourceIds: [evidenceRef]
+      evidenceSourceIds: [evidenceRef],
+      warnings: profile.singaporeCitizenPr ? [
+        "Citizen/PR basis: employee CPF at 20% of Ordinary Wages up to the S$8,000/month OW ceiling (age 55 and below, salary paid evenly, no bonus/Additional Wages). CPF is savings, not tax \u2014 it is deducted from cash take-home but credited to your CPF accounts."
+      ] : [
+        "Expatriate (Employment Pass) basis: no CPF contributions. Singapore Citizens and Permanent Residents pay mandatory employee CPF (20% of Ordinary Wages up to the ceiling at age 55 and below) \u2014 at S$100,000 a year that is S$19,200, so citizen/PR cash take-home is materially lower. Use the Citizen/PR toggle for that basis."
+      ]
     };
   }
 };
@@ -7200,8 +7310,8 @@ var UkTaxAdapter = class {
     const isScotland = context.regionId === "GB-SCT";
     if (isScotland) {
       if (taxableMinor > 0) {
-        const t1 = 230600;
-        const t2 = 1399100;
+        const t1 = taxYear === 2026 ? 396700 : 230600;
+        const t2 = taxYear === 2026 ? 1695600 : 1399100;
         const t3 = 3109200;
         const t4 = 6243e3;
         const t5 = 11257e3;
@@ -7254,7 +7364,7 @@ var UkTaxAdapter = class {
     const totalDeductionsMinor = incomeTaxMinor + niMinor;
     const netIncomeMinor = Math.max(0, grossMinor - totalDeductionsMinor);
     const evidenceSourceId = `uk-hmrc-tax-${taxYear}`;
-    const taxRuleVersion = taxYear === 2024 ? "UK-HMRC-2024.2" : `GB-HMRC-${taxYear}.1`;
+    const taxRuleVersion = taxYear === 2024 ? "UK-HMRC-2024.2" : taxYear === 2026 ? "GB-HMRC-2026.2" : `GB-HMRC-${taxYear}.1`;
     const components = [
       {
         id: "uk-income-tax",
@@ -7622,6 +7732,10 @@ var UsTaxAdapter = class {
         const localCalc = calculateGraduatedTax(nysTaxableMinor, NYC_BRACKETS_SINGLE);
         localTaxMinor = localCalc.taxMinor;
         localMarginal = localCalc.topMarginalRate;
+        if (adjustedGrossMinor <= 25e6 && profile.filingStatus === "single") {
+          const rateReduction = nysTaxableMinor <= 12e5 ? Math.round(nysTaxableMinor * 171e-5) : 2100 + Math.round((nysTaxableMinor - 12e5) * 228e-5);
+          localTaxMinor -= 6300 + rateReduction;
+        }
       }
     } else if (reg === "US-CA" || reg === "CA") {
       const caTaxable = Math.max(0, adjustedGrossMinor - 536300);
@@ -7634,10 +7748,12 @@ var UsTaxAdapter = class {
         { upToMinor: 34913700, rate: 0.093 },
         { upToMinor: Infinity, rate: 0.103 }
       ]);
-      stateTaxMinor = caCalc.taxMinor;
+      const caExemptionCreditMinor = taxYear === 2026 ? 15800 : taxYear === 2025 ? 15300 : 14900;
+      stateTaxMinor = Math.max(0, caCalc.taxMinor - caExemptionCreditMinor);
       stateMarginal = caCalc.topMarginalRate;
     } else if (reg === "US-IL" || reg === "IL") {
-      const ilTaxable = Math.max(0, adjustedGrossMinor - 277500);
+      const ilExemption = taxYear === 2026 && adjustedGrossMinor <= 25e6 ? 292500 : 277500;
+      const ilTaxable = Math.max(0, adjustedGrossMinor - ilExemption);
       stateTaxMinor = Math.round(ilTaxable * 0.0495);
       stateMarginal = 0.0495;
     } else if (reg === "US-MA" || reg === "MA") {
@@ -7657,10 +7773,70 @@ var UsTaxAdapter = class {
       stateTaxMinor = dcCalc.taxMinor;
       stateMarginal = dcCalc.topMarginalRate;
     }
-    const totalIncomeTaxMinor = federalTaxMinor + stateTaxMinor + localTaxMinor;
-    const totalDeductionsAndTaxesMinor = totalIncomeTaxMinor + totalFicaMinor;
-    const netIncomeMinor = Math.max(0, grossMinor - totalDeductionsAndTaxesMinor);
     const fedEvidenceId = `us-irs-tax-${taxYear}`;
+    const levyComponents = [];
+    let statePayrollLeviesMinor = 0;
+    const addLevy = (id, name, authority, amountMinor, description) => {
+      if (amountMinor <= 0) return;
+      statePayrollLeviesMinor += amountMinor;
+      levyComponents.push({
+        id,
+        name,
+        authority,
+        category: "social_contribution",
+        amount: fromMinor(amountMinor, currency),
+        effectiveRate: grossMinor > 0 ? amountMinor / grossMinor : 0,
+        description,
+        evidenceRefId: fedEvidenceId
+      });
+    };
+    if (reg === "US-CA" || reg === "CA") {
+      const sdiRate = taxYear === 2026 ? 0.013 : taxYear === 2025 ? 0.012 : 0.011;
+      addLevy(
+        "us-ca-sdi",
+        "California SDI (State Disability Insurance)",
+        "California EDD",
+        Math.round(grossMinor * sdiRate),
+        `${(sdiRate * 100).toFixed(1)}% of wages, no wage cap`
+      );
+    }
+    if ((reg === "US-WA" || reg === "WA" || context.cityId === "seattle") && taxYear === 2026) {
+      addLevy(
+        "us-wa-pfml",
+        "Washington Paid Family & Medical Leave (employee share)",
+        "WA Employment Security Department",
+        Math.round(Math.min(grossMinor, socialSecurityCapMinor) * 0.0113 * 0.7143),
+        "1.13% premium, employee share 71.43%, to the Social Security wage cap"
+      );
+      addLevy(
+        "us-wa-cares",
+        "WA Cares (long-term care premium)",
+        "WA Cares Fund",
+        Math.round(grossMinor * 58e-4),
+        "0.58% of wages, no wage cap"
+      );
+    }
+    if ((reg === "US-MA" || reg === "MA" || context.cityId === "boston") && taxYear === 2026) {
+      addLevy(
+        "us-ma-pfml",
+        "Massachusetts PFML (employee share)",
+        "Massachusetts DFML",
+        Math.round(Math.min(grossMinor, socialSecurityCapMinor) * 46e-4),
+        "0.46% maximum employee withholding to the Social Security wage cap"
+      );
+    }
+    if (isNewYorkState && taxYear === 2026) {
+      addLevy(
+        "us-ny-pfl",
+        "New York Paid Family Leave (employee contribution)",
+        "NY Paid Family Leave",
+        Math.min(Math.round(grossMinor * 432e-5), 41191),
+        "0.432% of wages, capped at $411.91 for 2026"
+      );
+    }
+    const totalIncomeTaxMinor = federalTaxMinor + stateTaxMinor + localTaxMinor;
+    const totalDeductionsAndTaxesMinor = totalIncomeTaxMinor + totalFicaMinor + statePayrollLeviesMinor;
+    const netIncomeMinor = Math.max(0, grossMinor - totalDeductionsAndTaxesMinor);
     const ficaEvidenceId = `us-ssa-fica-${taxYear}`;
     const nysEvidenceId = `us-nys-tax-${taxYear}`;
     const nycEvidenceId = `us-nyc-tax-${taxYear}`;
@@ -7725,9 +7901,10 @@ var UsTaxAdapter = class {
         evidenceRefId: nycEvidenceId
       });
     }
+    components.push(...levyComponents);
     const effectiveTaxRate = grossMinor > 0 ? totalDeductionsAndTaxesMinor / grossMinor : 0;
     const combinedMarginalRate = federalMarginal + stateMarginal + localMarginal + (grossMinor < socialSecurityCapMinor ? SOCIAL_SECURITY_RATE : 0) + MEDICARE_RATE + (grossMinor > addlMedicareThresholdMinor ? ADDL_MEDICARE_RATE : 0);
-    const taxRuleVersion = `US-FED-NY-NYC-${taxYear}.1`;
+    const taxRuleVersion = taxYear === 2026 ? "US-FED-NY-NYC-2026.2" : `US-FED-NY-NYC-${taxYear}.1`;
     const evidenceSourceIds = [
       fedEvidenceId,
       ficaEvidenceId,
@@ -7742,7 +7919,7 @@ var UsTaxAdapter = class {
       federalTax: fromMinor(federalTaxMinor, currency),
       stateTax: fromMinor(stateTaxMinor, currency),
       localTax: fromMinor(localTaxMinor, currency),
-      socialContributions: fromMinor(totalFicaMinor, currency),
+      socialContributions: fromMinor(totalFicaMinor + statePayrollLeviesMinor, currency),
       totalTax: fromMinor(totalIncomeTaxMinor, currency),
       totalDeductionsAndTaxes: fromMinor(totalDeductionsAndTaxesMinor, currency),
       netIncome: fromMinor(netIncomeMinor, currency),
@@ -8450,7 +8627,8 @@ var CITY_COL_BENCHMARKS = {
   // --- UNITED ARAB EMIRATES ---
   dubai: {
     currency: "AED",
-    rentBase: { studio: 4500, "1-bedroom": 6800, "2-bedroom": 9800, "3-bedroom": 14500 },
+    rentBase: { studio: 4500, "1-bedroom": 7200, "2-bedroom": 9800, "3-bedroom": 14500 },
+    // 1-bed = Marina benchmark, reconciled with guide 7 Dec 2026 (was 6,800)
     groceriesPerAdult: 1200,
     groceriesPerChild: 800,
     diningPerAdult: 900,
@@ -8572,7 +8750,8 @@ var CITY_COL_BENCHMARKS = {
   // --- AUSTRALIA ---
   sydney: {
     currency: "AUD",
-    rentBase: { studio: 2200, "1-bedroom": 2700, "2-bedroom": 3600, "3-bedroom": 4600 },
+    rentBase: { studio: 2200, "1-bedroom": 2950, "2-bedroom": 3600, "3-bedroom": 4600 },
+    // 1-bed reconciled with guide 7 Dec 2026 (was 2,700)
     groceriesPerAdult: 420,
     groceriesPerChild: 260,
     diningPerAdult: 260,
@@ -8621,8 +8800,8 @@ var CITY_COL_BENCHMARKS = {
     utilitiesPerExtraPerson: 45,
     internetMonthly: 40,
     mobilePerAdult: 25,
-    publicTransitPerAdult: 49,
-    // Deutschlandticket €49
+    publicTransitPerAdult: 63,
+    // Deutschlandticket €63 (2026 price; was €49 in 2023-24, €58 in 2025)
     carMonthlyPerVehicle: 420,
     rideshareMonthly: 60,
     healthcareSingle: 30,
@@ -8643,7 +8822,8 @@ var CITY_COL_BENCHMARKS = {
     utilitiesPerExtraPerson: 50,
     internetMonthly: 42,
     mobilePerAdult: 25,
-    publicTransitPerAdult: 49,
+    publicTransitPerAdult: 63,
+    // Deutschlandticket €63 (2026)
     carMonthlyPerVehicle: 460,
     rideshareMonthly: 70,
     healthcareSingle: 30,
@@ -8722,8 +8902,8 @@ var CITY_COL_BENCHMARKS = {
     utilitiesPerExtraPerson: 40,
     internetMonthly: 35,
     mobilePerAdult: 20,
-    publicTransitPerAdult: 86,
-    // Navigo pass
+    publicTransitPerAdult: 90.8,
+    // Navigo monthly pass, all zones, 2026 fare
     carMonthlyPerVehicle: 450,
     rideshareMonthly: 75,
     healthcareSingle: 35,
@@ -9076,9 +9256,33 @@ function classifyDataFreshness(sourceDate, now = /* @__PURE__ */ new Date()) {
 }
 var CostOfLivingEngine = class {
   static calculate(cityId, household, overrides) {
-    const benchmark = CITY_COL_BENCHMARKS[cityId] || CITY_COL_BENCHMARKS["nyc"];
+    const benchmark = CITY_COL_BENCHMARKS[cityId];
+    if (!benchmark) {
+      const currency2 = CITIES[cityId]?.currency || "USD";
+      const zero = fromMinor(0, currency2);
+      return {
+        status: "UNAVAILABLE",
+        unavailableReason: "No verified cost-of-living benchmark is published for this city yet, so no rent or living-cost estimate is shown rather than substituting another city\u2019s figures.",
+        monthlyTotal: zero,
+        annualTotal: zero,
+        monthlyWithRent: zero,
+        monthlyWithoutRent: zero,
+        categories: [],
+        housingMonthly: zero,
+        essentialMonthly: zero,
+        discretionaryMonthly: zero,
+        confidenceScore: "Unavailable \u2014 no local benchmark",
+        evidenceSourceIds: [],
+        datasetVersion: "unavailable",
+        benchmarkSourceDate: "unavailable",
+        dataFreshness: "UNKNOWN",
+        assumptionsSummary: "Cost-of-living benchmark unavailable for this city."
+      };
+    }
     const currency = benchmark.currency;
     const areaMultiplier = household.areaType === "budget" ? 0.85 : household.areaType === "premium" ? 1.35 : 1;
+    const catConfidence = (meta, modeledLevel = "Moderate") => meta && meta.statisticType !== "modeled_estimate" ? "High" : modeledLevel;
+    const modeledNote = `LivWorthy modeled planning estimate (benchmark dated ${benchmark.sourceDate}); not a figure-level official statistic for this category.`;
     const baseRentMajor = benchmark.rentBase[household.housingType] * areaMultiplier;
     let rentMonthlyMinor = createMoney(baseRentMajor, currency).amountMinor;
     let rentIsOverridden = false;
@@ -9097,11 +9301,11 @@ var CostOfLivingEngine = class {
       monthlyHigh: fromMinor(housingHighMinor, currency),
       annualEstimate: fromMinor(rentMonthlyMinor * 12, currency),
       isOverridden: rentIsOverridden,
-      confidence: rentIsOverridden ? "High" : "High",
+      confidence: rentIsOverridden ? "High" : catConfidence(benchmark.metadata?.housing),
       sourceDate: benchmark.metadata?.housing?.observationPeriod || benchmark.sourceDate,
       observationPeriod: benchmark.metadata?.housing?.observationPeriod || benchmark.sourceDate,
       evidenceSourceId: benchmark.metadata?.housing?.sourceId || benchmark.evidenceSourceId,
-      notes: rentIsOverridden ? "Direct user override applied." : benchmark.metadata?.housing?.methodologyNote || "HUD Fair Market Rents (FY 2026) for New York, NY HUD Metro FMR Area."
+      notes: rentIsOverridden ? "Direct user override applied." : benchmark.metadata?.housing?.methodologyNote || modeledNote
     };
     let foodMonthlyMajor = household.adults * benchmark.groceriesPerAdult + household.children * benchmark.groceriesPerChild;
     const diningMultiplier = household.lifestyleLevel === "essential" ? 0.4 : household.lifestyleLevel === "comfortable" ? 1.6 : 1;
@@ -9118,11 +9322,11 @@ var CostOfLivingEngine = class {
       monthlyLow: fromMinor(Math.round(foodMonthlyMinor * 0.85), currency),
       monthlyHigh: fromMinor(Math.round(foodMonthlyMinor * 1.2), currency),
       annualEstimate: fromMinor(foodMonthlyMinor * 12, currency),
-      confidence: "High",
+      confidence: catConfidence(benchmark.metadata?.food),
       sourceDate: benchmark.metadata?.food?.observationPeriod || benchmark.sourceDate,
       observationPeriod: benchmark.metadata?.food?.observationPeriod || benchmark.sourceDate,
       evidenceSourceId: benchmark.metadata?.food?.sourceId || (cityId === "nyc" ? "us-bls-cex-nyc-2026" : benchmark.evidenceSourceId),
-      notes: benchmark.metadata?.food?.methodologyNote || (cityId === "nyc" ? "Based on BLS Consumer Expenditure Survey metropolitan food-at-home and food-away weights." : "Official statistics consumer price index regional food-at-home and dining expenditure weights.")
+      notes: benchmark.metadata?.food?.methodologyNote || (cityId === "nyc" ? "Based on BLS Consumer Expenditure Survey metropolitan food-at-home and food-away weights." : modeledNote)
     };
     const extraPersons = Math.max(0, household.adults + household.children - 1);
     const utilitiesMajor = benchmark.baseUtilities + extraPersons * benchmark.utilitiesPerExtraPerson + benchmark.internetMonthly + household.adults * benchmark.mobilePerAdult;
@@ -9135,7 +9339,7 @@ var CostOfLivingEngine = class {
       monthlyLow: fromMinor(Math.round(utilitiesMinor * 0.9), currency),
       monthlyHigh: fromMinor(Math.round(utilitiesMinor * 1.25), currency),
       annualEstimate: fromMinor(utilitiesMinor * 12, currency),
-      confidence: "High",
+      confidence: catConfidence(benchmark.metadata?.utilities),
       sourceDate: benchmark.metadata?.utilities?.observationPeriod || benchmark.sourceDate,
       observationPeriod: benchmark.metadata?.utilities?.observationPeriod || benchmark.sourceDate,
       evidenceSourceId: benchmark.metadata?.utilities?.sourceId || (cityId === "nyc" ? "us-bls-cex-nyc-2026" : benchmark.evidenceSourceId),
@@ -9163,11 +9367,11 @@ var CostOfLivingEngine = class {
       monthlyLow: fromMinor(Math.round(transportMinor * 0.9), currency),
       monthlyHigh: fromMinor(Math.round(transportMinor * 1.15), currency),
       annualEstimate: fromMinor(transportMinor * 12, currency),
-      confidence: "High",
+      confidence: catConfidence(benchmark.metadata?.transit),
       sourceDate: benchmark.metadata?.transit?.observationPeriod || benchmark.sourceDate,
       observationPeriod: benchmark.metadata?.transit?.observationPeriod || benchmark.sourceDate,
       evidenceSourceId: benchmark.metadata?.transit?.sourceId || (cityId === "nyc" ? "us-mta-nyc-transit-2026" : benchmark.evidenceSourceId),
-      notes: benchmark.metadata?.transit?.methodologyNote || (cityId === "nyc" ? "MTA OMNY weekly fare cap ($35/week) modeled at $151.67/month or vehicle operating costs." : "Metropolitan transit agency passes, vehicle operating costs, fuel, and routine maintenance.")
+      notes: benchmark.metadata?.transit?.methodologyNote || (cityId === "nyc" ? "MTA OMNY weekly fare cap ($35/week) modeled at $151.67/month or vehicle operating costs." : modeledNote)
     };
     const isFamily = household.children > 0 || household.adults > 1;
     const healthcareMajor = isFamily ? benchmark.healthcareFamily : benchmark.healthcareSingle;
@@ -9180,7 +9384,7 @@ var CostOfLivingEngine = class {
       monthlyLow: fromMinor(Math.round(healthcareMinor * 0.8), currency),
       monthlyHigh: fromMinor(Math.round(healthcareMinor * 1.3), currency),
       annualEstimate: fromMinor(healthcareMinor * 12, currency),
-      confidence: "High",
+      confidence: catConfidence(benchmark.metadata?.healthcare),
       sourceDate: benchmark.metadata?.healthcare?.observationPeriod || benchmark.sourceDate,
       observationPeriod: benchmark.metadata?.healthcare?.observationPeriod || benchmark.sourceDate,
       evidenceSourceId: benchmark.metadata?.healthcare?.sourceId || (cityId === "nyc" ? "us-bls-cex-nyc-2026" : benchmark.evidenceSourceId),
@@ -9250,9 +9454,10 @@ var CostOfLivingEngine = class {
       });
     }
     const dataFreshness = classifyDataFreshness(benchmark.sourceDate);
-    const confidenceScore = dataFreshness === "CURRENT" ? "High-confidence estimate" : dataFreshness === "AGING" ? "Moderate data coverage" : "Limited local data";
+    const confidenceScore = dataFreshness === "CURRENT" && benchmark.metadata?.housing ? "High-confidence estimate" : dataFreshness === "AGING" ? "Moderate data coverage" : "Limited local data";
     const assumptionsSummary = `${household.adults} adult${household.adults > 1 ? "s" : ""}${household.children > 0 ? `, ${household.children} child` : ""} \xB7 ${household.housingType || "1-bedroom"} \xB7 ${household.areaType || "typical"} area \xB7 ${(household.transportMode || "public_transit").replace(/_/g, " ")} \xB7 ${effectiveLifestyle} lifestyle`;
     return {
+      status: "AVAILABLE",
       monthlyTotal: fromMinor(monthlyTotalMinor, currency),
       annualTotal: fromMinor(monthlyTotalMinor * 12, currency),
       monthlyWithRent: fromMinor(monthlyTotalMinor, currency),
@@ -9294,6 +9499,7 @@ var SalaryWorthCalculator = class {
       scenario.overrides
     );
     const isTaxUnavailable = taxResult.status === "TAX_CALCULATION_UNAVAILABLE";
+    const isColUnavailable = colResult.status === "UNAVAILABLE";
     const takeHomeAnnualMinor = isTaxUnavailable ? 0 : taxResult.netIncome.amountMinor;
     const takeHomeMonthlyMinor = isTaxUnavailable ? 0 : Math.round(takeHomeAnnualMinor / 12);
     let netLivingCostsAnnualMinor = colResult.annualTotal.amountMinor;
@@ -9304,11 +9510,11 @@ var SalaryWorthCalculator = class {
       );
     }
     const netLivingCostsMonthlyMinor = Math.round(netLivingCostsAnnualMinor / 12);
-    const moneyRemainingAnnualMinor = isTaxUnavailable ? 0 : takeHomeAnnualMinor - netLivingCostsAnnualMinor;
-    const moneyRemainingMonthlyMinor = isTaxUnavailable ? 0 : Math.round(moneyRemainingAnnualMinor / 12);
-    const savingsCapacityAnnualMinor = isTaxUnavailable ? 0 : Math.max(0, moneyRemainingAnnualMinor);
-    const savingsCapacityMonthlyMinor = isTaxUnavailable ? 0 : Math.max(0, moneyRemainingMonthlyMinor);
-    const savingsRate = !isTaxUnavailable && grossAnnual.amountMinor > 0 ? savingsCapacityAnnualMinor / grossAnnual.amountMinor * 100 : 0;
+    const moneyRemainingAnnualMinor = isTaxUnavailable || isColUnavailable ? 0 : takeHomeAnnualMinor - netLivingCostsAnnualMinor;
+    const moneyRemainingMonthlyMinor = isTaxUnavailable || isColUnavailable ? 0 : Math.round(moneyRemainingAnnualMinor / 12);
+    const savingsCapacityAnnualMinor = isTaxUnavailable || isColUnavailable ? 0 : Math.max(0, moneyRemainingAnnualMinor);
+    const savingsCapacityMonthlyMinor = isTaxUnavailable || isColUnavailable ? 0 : Math.max(0, moneyRemainingMonthlyMinor);
+    const savingsRate = !isTaxUnavailable && !isColUnavailable && grossAnnual.amountMinor > 0 ? savingsCapacityAnnualMinor / grossAnnual.amountMinor * 100 : 0;
     const allEvidenceSources = isTaxUnavailable ? colResult.evidenceSourceIds : Array.from(/* @__PURE__ */ new Set([...taxResult.evidenceSourceIds, ...colResult.evidenceSourceIds]));
     const taxRuleVersion = isTaxUnavailable ? void 0 : taxResult.taxRuleVersion;
     return {
@@ -9687,11 +9893,11 @@ var CapabilityResolver = class {
       const isHistorical2024 = taxYear <= 2024;
       switch (countryId) {
         case "US":
-          taxRuleVersion = isHistorical2024 ? "US-FED-NY-NYC-2024.1" : "US-FED-NY-NYC-2026.1";
-          limitations.push("Single filer standard deduction; localized state/local schedules for major commercial metros.");
+          taxRuleVersion = isHistorical2024 ? "US-FED-NY-NYC-2024.1" : "US-FED-NY-NYC-2026.2";
+          limitations.push("Single filer standard deduction; state/local schedules for major metros incl. CA SDI, WA PFML + WA Cares, MA PFML, NY PFL (maximum employee withholding) and the NYC school tax credit. CA 2026 brackets and DC 2026 standard deduction were unpublished at audit date \u2014 latest published parameters used and documented.");
           break;
         case "GB":
-          taxRuleVersion = isHistorical2024 ? "UK-HMRC-2024.2" : "GB-HMRC-2026.1";
+          taxRuleVersion = isHistorical2024 ? "UK-HMRC-2024.2" : "GB-HMRC-2026.2";
           limitations.push("England/Wales standard & Scottish progressive bands; personal allowance reduction over \xA3100k.");
           break;
         case "AE":
@@ -9711,8 +9917,8 @@ var CapabilityResolver = class {
           limitations.push("BMF Programmablaufplan wage tax, Steuerklasse I (single, childless, no church tax, non-Saxony, average Zusatzbeitrag), incl. Vorsorgepauschale, solidarity surcharge and statutory social contributions (KV, RV, AV, PV).");
           break;
         case "SG":
-          taxRuleVersion = isHistorical2024 ? "IRAS-YA2024" : "SG-IRAS-YA2026.1";
-          limitations.push("Resident progressive tax schedule; CPF statutory contributions for citizens/PR.");
+          taxRuleVersion = isHistorical2024 ? "IRAS-YA2024" : "SG-IRAS-YA2026.2";
+          limitations.push("Resident progressive tax schedule with Earned Income Relief. Default basis is Employment Pass expatriate (no CPF); the Citizen/PR toggle models employee CPF at 20% of Ordinary Wages up to the OW ceiling (age \u226455).");
           break;
         case "QA":
           taxRuleVersion = isHistorical2024 ? "GTA-2024.1" : "QA-GTA-2026.1";
@@ -9720,11 +9926,11 @@ var CapabilityResolver = class {
           break;
         case "SA":
           taxRuleVersion = isHistorical2024 ? "GULF-2024.1" : "SA-ZATCA-2026.1";
-          limitations.push("0% personal income tax on employee compensation; GOSI contributions for Saudi nationals.");
+          limitations.push("Expatriate basis: 0% personal income tax and no employee GOSI contributions. Saudi nationals pay GOSI pension/unemployment contributions from salary (not modeled), so their take-home is materially lower.");
           break;
         case "NZ":
-          taxRuleVersion = isHistorical2024 ? "IRD-2024.2" : "NZ-IRD-2026.1";
-          limitations.push("Post-July 2024 tax thresholds and ACC earner levy.");
+          taxRuleVersion = isHistorical2024 ? "IRD-2024.2" : "NZ-IRD-2026.2";
+          limitations.push("Post-July 2024 tax thresholds and ACC earners levy (2026/27: 1.75% incl. GST, max liable earnings NZ$156,641).");
           break;
         case "FR":
           taxRuleVersion = isHistorical2024 ? "DGFiP-2024.1" : "FR-DGFIP-2026.1";
@@ -9735,8 +9941,8 @@ var CapabilityResolver = class {
           limitations.push("State scale plus Madrid and Catalonia autonomous scales (other communities use the statutory art. 74 default scale); specific autonomous regional deductions are not modeled.");
           break;
         case "NL":
-          taxRuleVersion = isHistorical2024 ? "Belastingdienst-2024.1" : "NL-BELASTING-2026.1";
-          limitations.push("Box 1 income tax & national insurance; 30% ruling (expatregeling) applied only when the opt-in toggle is selected.");
+          taxRuleVersion = isHistorical2024 ? "Belastingdienst-2024.1" : "NL-BELASTING-2026.2";
+          limitations.push("2026 Box 1 brackets (35.75% / 37.56% / 49.50%), premies volksverzekeringen within bracket 1 only, algemene heffingskorting and arbeidskorting; 30% ruling (expatregeling) applied only when the opt-in toggle is selected.");
           break;
         case "FI":
           taxRuleVersion = "FI-VERO-2026.1";
@@ -9751,12 +9957,12 @@ var CapabilityResolver = class {
           limitations.push("2026 schedule only: assessed-tax (year-end settlement) model \u2014 \xA747 earned income deduction, \xA755 scale, \xA759 earned income credit with salary-banded caps, 10% local income tax, 2026 four-major-insurance employee shares (pension 4.75% with the mid-year cap change, health 3.595%, long-term care 13.14% of the health premium, employment 0.9%); non-taxable allowances and elective deductions/credits are not modeled.");
           break;
         case "IE":
-          taxRuleVersion = isHistorical2024 ? "Revenue-2024.1" : "IE-REVENUE-2026.1";
-          limitations.push("Single filer standard rate band, personal tax credit, USC, and PRSI Class A.");
+          taxRuleVersion = isHistorical2024 ? "Revenue-2024.1" : "IE-REVENUE-2026.2";
+          limitations.push("Single filer standard rate band, personal tax credits, 2026 USC bands, and PRSI Class A (4.20% Jan\u2013Sep 2026, 4.35% from October, blended for annual salary).");
           break;
         case "CH":
-          taxRuleVersion = isHistorical2024 ? "ESTV-2024.1" : "CH-ESTV-ZH-2026.1";
-          limitations.push("Federal direct tax and standard Zurich cantonal/communal multiplier.");
+          taxRuleVersion = isHistorical2024 ? "ESTV-2024.1" : "CH-ESTV-ZH-2026.2";
+          limitations.push("Zurich city model: ESTV federal Grundtarif 2026 + Kanton Z\xFCrich Grundtarif \xD7 214% (canton 95% + city 119%, excl. church tax), standard deductions, BVG minimum age 35\u201344; NBU excluded. Other cantons are flat-rate estimates.");
           break;
       }
     } else {
@@ -9772,8 +9978,8 @@ var CapabilityResolver = class {
       verificationStatus: hasTaxAdapter ? support.verificationStatus : "UNSUPPORTED",
       hasDedicatedTaxAdapter: hasTaxAdapter,
       supportsTaxCalculation: hasTaxAdapter,
-      supportsCOL: true,
-      // Cost of living benchmarks available for all 39 markets
+      supportsCOL: Object.values(CITIES).some((c) => c.countryId === countryId && CITY_COL_BENCHMARKS[c.id]),
+      // only where a sourced city benchmark exists
       supportsSalaryWorth: true,
       // Evaluates living costs and disposable income (identifying pre-tax status if tax unavailable)
       supportsSalaryNeeded: hasTaxAdapter,
@@ -10650,14 +10856,15 @@ var enDictionary = {
   },
   costOfLiving: {
     headline: "Household Living Cost Breakdown",
-    subheadline: "Government-audited consumer expenditure benchmarks for housing, food, utilities, and transport.",
+    subheadline: "Consumer expenditure benchmarks for housing, food, utilities, and transport \u2014 sourced per city, with modeled estimates labelled as estimates.",
     housingRent: "Housing & Rent",
     groceriesFood: "Groceries & Nutrition",
     diningOut: "Dining & Restaurants",
     utilitiesInternet: "Utilities & Connectivity",
     publicTransit: "Public Transportation",
     totalMonthlyLiving: "Household Living Costs",
-    householdTypeSelect: "Select Household Profile"
+    householdTypeSelect: "Select Household Profile",
+    benchmarkUnavailable: "Cost-of-living benchmark unavailable for this city."
   },
   compare: {
     headline: "Compare Salary & Living Costs Between Cities",
@@ -10732,7 +10939,7 @@ var enDictionary = {
   reports: {
     hubTitle: "Empirical Research & Benchmark Indices",
     hubSubtitle: "Transparent, citation-ready research datasets analyzing cross-border compensation, statutory income retention, and urban purchasing power.",
-    instituteBadge: "Quantitative Research Institute",
+    instituteBadge: "LivWorthy",
     modelBadge: "Zero-AI Deterministic Modeling",
     globalSalaryWorthTitle: "Global Salary Worth Index 2026",
     purchasingPowerTitle: "Purchasing Power Comparison Report",
@@ -10942,7 +11149,8 @@ var esDictionary = {
     utilitiesInternet: "Suministros B\xE1sicos e Internet",
     publicTransit: "Transporte P\xFAblico",
     totalMonthlyLiving: "Gastos Mensuales Totales de Vida",
-    householdTypeSelect: "Seleccionar Perfil de Hogar"
+    householdTypeSelect: "Seleccionar Perfil de Hogar",
+    benchmarkUnavailable: "Referencia de costo de vida no disponible para esta ciudad."
   },
   compare: {
     headline: "Comparar Salarios y Costo de Vida entre Ciudades",
@@ -11017,7 +11225,7 @@ var esDictionary = {
   reports: {
     hubTitle: "Investigaci\xF3n Emp\xEDrica e \xCDndices de Referencia",
     hubSubtitle: "Estudios transparentes y reproducibles sobre retenci\xF3n fiscal estatutaria, salarios reales y poder adquisitivo.",
-    instituteBadge: "Instituto de Investigaci\xF3n Cuantitativa",
+    instituteBadge: "LivWorthy",
     modelBadge: "Modelado Determinista Libre de IA",
     globalSalaryWorthTitle: "\xCDndice Global del Valor del Salario 2026",
     purchasingPowerTitle: "Informe Comparativo de Poder Adquisitivo",
@@ -11227,7 +11435,8 @@ var frDictionary = {
     utilitiesInternet: "\xC9nergie, Eau & Internet",
     publicTransit: "Transports en Commun",
     totalMonthlyLiving: "D\xE9penses Mensuelles Globales",
-    householdTypeSelect: "Choisir le Profil du Foyer"
+    householdTypeSelect: "Choisir le Profil du Foyer",
+    benchmarkUnavailable: "R\xE9f\xE9rence du co\xFBt de la vie non disponible pour cette ville."
   },
   compare: {
     headline: "Comparer Salaires et Co\xFBt de la Vie entre Villes",
@@ -11302,7 +11511,7 @@ var frDictionary = {
   reports: {
     hubTitle: "Recherche Empirique & Indices de R\xE9f\xE9rence",
     hubSubtitle: "\xC9tudes transparentes et citables sur le pouvoir d\u2019achat urbain, la fiscalit\xE9 r\xE9elle et la r\xE9mun\xE9ration internationale.",
-    instituteBadge: "Institut de Recherche Quantitative",
+    instituteBadge: "LivWorthy",
     modelBadge: "Mod\xE9lisation D\xE9terministe Sans IA",
     globalSalaryWorthTitle: "Indice Mondial de la Valeur des Salaires 2026",
     purchasingPowerTitle: "Rapport Comparatif du Pouvoir d\u2019Achat",
@@ -11512,7 +11721,8 @@ var arDictionary = {
     utilitiesInternet: "\u0641\u0648\u0627\u062A\u064A\u0631 \u0627\u0644\u0645\u064A\u0627\u0647 \u0648\u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0621 \u0648\u0627\u0644\u0625\u0646\u062A\u0631\u0646\u062A",
     publicTransit: "\u0627\u0644\u0645\u0648\u0627\u0635\u0644\u0627\u062A \u0627\u0644\u0639\u0627\u0645\u0629 \u0648\u0627\u0644\u062A\u0646\u0642\u0644",
     totalMonthlyLiving: "\u0625\u062C\u0645\u0627\u0644\u064A \u0627\u0644\u0645\u0635\u0631\u0648\u0641\u0627\u062A \u0627\u0644\u0634\u0647\u0631\u064A\u0629 \u0627\u0644\u0645\u0639\u064A\u0634\u064A\u0629",
-    householdTypeSelect: "\u0627\u062E\u062A\u064A\u0627\u0631 \u062A\u0631\u0643\u064A\u0628\u0629 \u0627\u0644\u0623\u0633\u0631\u0629"
+    householdTypeSelect: "\u0627\u062E\u062A\u064A\u0627\u0631 \u062A\u0631\u0643\u064A\u0628\u0629 \u0627\u0644\u0623\u0633\u0631\u0629",
+    benchmarkUnavailable: "\u0645\u0639\u064A\u0627\u0631 \u062A\u0643\u0644\u0641\u0629 \u0627\u0644\u0645\u0639\u064A\u0634\u0629 \u063A\u064A\u0631 \u0645\u062A\u0627\u062D \u0644\u0647\u0630\u0647 \u0627\u0644\u0645\u062F\u064A\u0646\u0629."
   },
   compare: {
     headline: "\u0645\u0642\u0627\u0631\u0646\u0629 \u0627\u0644\u0631\u0648\u0627\u062A\u0628 \u0648\u062A\u0643\u0627\u0644\u064A\u0641 \u0627\u0644\u0645\u0639\u064A\u0634\u0629 \u0628\u064A\u0646 \u0627\u0644\u0645\u062F\u0646",
@@ -11587,7 +11797,7 @@ var arDictionary = {
   reports: {
     hubTitle: "\u0627\u0644\u0628\u062D\u0648\u062B \u0627\u0644\u062A\u062C\u0631\u064A\u0628\u064A\u0629 \u0648\u0627\u0644\u0645\u0624\u0634\u0631\u0627\u062A \u0627\u0644\u0642\u064A\u0627\u0633\u064A\u0629 \u0627\u0644\u062F\u0648\u0644\u064A\u0629",
     hubSubtitle: "\u062F\u0631\u0627\u0633\u0627\u062A \u0643\u0645\u064A\u0629 \u0634\u0641\u0627\u0641\u0629 \u0642\u0627\u0628\u0644\u0629 \u0644\u0644\u0627\u0642\u062A\u0628\u0627\u0633 \u0627\u0644\u0623\u0643\u0627\u062F\u064A\u0645\u064A \u062A\u0642\u0627\u0631\u0646 \u0627\u0644\u0642\u0648\u0629 \u0627\u0644\u0634\u0631\u0627\u0626\u064A\u0629 \u0627\u0644\u062D\u0642\u064A\u0642\u064A\u0629 \u0648\u0627\u0644\u0627\u062D\u062A\u0641\u0627\u0638 \u0628\u0627\u0644\u062F\u062E\u0644 \u0639\u0628\u0631 39 \u0633\u0648\u0642\u0627\u064B \u062F\u0648\u0644\u064A\u0627\u064B.",
-    instituteBadge: "\u0645\u0639\u0647\u062F \u0627\u0644\u0628\u062D\u0648\u062B \u0627\u0644\u0643\u0645\u064A\u0629 \u0627\u0644\u0625\u062D\u0635\u0627\u0626\u064A\u0629",
+    instituteBadge: "LivWorthy",
     modelBadge: "\u0646\u0645\u0630\u062C\u0629 \u062D\u062A\u0645\u064A\u0629 \u062E\u0627\u0644\u064A\u0629 \u0645\u0646 \u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064A \u0627\u0644\u0639\u0634\u0648\u0627\u0626\u064A",
     globalSalaryWorthTitle: "\u0627\u0644\u0645\u0624\u0634\u0631 \u0627\u0644\u0639\u0627\u0644\u0645\u064A \u0644\u0642\u064A\u0645\u0629 \u0627\u0644\u0631\u0648\u0627\u062A\u0628 2026",
     purchasingPowerTitle: "\u062A\u0642\u0631\u064A\u0631 \u0645\u0642\u0627\u0631\u0646\u0629 \u0627\u0644\u0642\u0648\u0629 \u0627\u0644\u0634\u0631\u0627\u0626\u064A\u0629 \u0628\u064A\u0646 \u0627\u0644\u0639\u0648\u0627\u0635\u0645",
@@ -11797,7 +12007,8 @@ var deDictionary = {
     utilitiesInternet: "Nebenkosten, Strom & Internet",
     publicTransit: "\xD6ffentlicher Nahverkehr",
     totalMonthlyLiving: "Gesamte monatliche Lebenshaltungskosten",
-    householdTypeSelect: "Haushaltsprofil w\xE4hlen"
+    householdTypeSelect: "Haushaltsprofil w\xE4hlen",
+    benchmarkUnavailable: "Lebenshaltungskosten-Benchmark f\xFCr diese Stadt nicht verf\xFCgbar."
   },
   compare: {
     headline: "Gehalt und Lebenshaltungskosten zwischen St\xE4dten vergleichen",
@@ -11872,7 +12083,7 @@ var deDictionary = {
   reports: {
     hubTitle: "Empirische Forschung & Benchmark-Indizes",
     hubSubtitle: "Transparente, zitierf\xE4hige Forschungsdaten zu Netto-Einkommensretention, Grenzkaufkraft und urbanen Lebenshaltungskosten in 39 M\xE4rkten.",
-    instituteBadge: "Institut f\xFCr quantitative Wirtschaftsforschung",
+    instituteBadge: "LivWorthy",
     modelBadge: "Deterministische Modellierung ohne KI-Sch\xE4tzungen",
     globalSalaryWorthTitle: "Globaler Gehaltswert-Index 2026",
     purchasingPowerTitle: "Kaufkraft-Vergleichsbericht",
@@ -12082,7 +12293,8 @@ var ptDictionary = {
     utilitiesInternet: "Contas de Consumo e Internet",
     publicTransit: "Transporte P\xFAblico",
     totalMonthlyLiving: "Despesas Mensais Totais de Vida",
-    householdTypeSelect: "Selecionar Perfil Familiar"
+    householdTypeSelect: "Selecionar Perfil Familiar",
+    benchmarkUnavailable: "Refer\xEAncia de custo de vida indispon\xEDvel para esta cidade."
   },
   compare: {
     headline: "Comparar Sal\xE1rios e Custo de Vida entre Cidades",
@@ -12157,7 +12369,7 @@ var ptDictionary = {
   reports: {
     hubTitle: "Pesquisas Emp\xEDricas & \xCDndices de Refer\xEAncia",
     hubSubtitle: "Estudos abertos e cit\xE1veis sobre reten\xE7\xE3o tribut\xE1ria l\xEDquida, poder de compra e remunera\xE7\xE3o comparada em 39 mercados internacionais.",
-    instituteBadge: "Instituto de Pesquisa Quantitativa",
+    instituteBadge: "LivWorthy",
     modelBadge: "Modelagem Determin\xEDstica Sem IA Especulativa",
     globalSalaryWorthTitle: "\xCDndice Global do Valor do Sal\xE1rio 2026",
     purchasingPowerTitle: "Relat\xF3rio Comparativo de Poder de Compra",
@@ -12367,7 +12579,8 @@ var hiDictionary = {
     utilitiesInternet: "\u092C\u093F\u091C\u0932\u0940, \u092A\u093E\u0928\u0940 \u090F\u0935\u0902 \u0907\u0902\u091F\u0930\u0928\u0947\u091F",
     publicTransit: "\u0938\u093E\u0930\u094D\u0935\u091C\u0928\u093F\u0915 \u092A\u0930\u093F\u0935\u0939\u0928",
     totalMonthlyLiving: "\u0915\u0941\u0932 \u092E\u093E\u0938\u093F\u0915 \u091C\u0940\u0935\u0928 \u092F\u093E\u092A\u0928 \u0935\u094D\u092F\u092F",
-    householdTypeSelect: "\u092A\u0930\u093F\u0935\u093E\u0930 \u092A\u094D\u0930\u094B\u092B\u093C\u093E\u0907\u0932 \u091A\u0941\u0928\u0947\u0902"
+    householdTypeSelect: "\u092A\u0930\u093F\u0935\u093E\u0930 \u092A\u094D\u0930\u094B\u092B\u093C\u093E\u0907\u0932 \u091A\u0941\u0928\u0947\u0902",
+    benchmarkUnavailable: "\u0907\u0938 \u0936\u0939\u0930 \u0915\u0947 \u0932\u093F\u090F \u091C\u0940\u0935\u0928-\u092F\u093E\u092A\u0928 \u0932\u093E\u0917\u0924 \u092C\u0947\u0902\u091A\u092E\u093E\u0930\u094D\u0915 \u0909\u092A\u0932\u092C\u094D\u0927 \u0928\u0939\u0940\u0902 \u0939\u0948\u0964"
   },
   compare: {
     headline: "\u0936\u0939\u0930\u094B\u0902 \u0915\u0947 \u092C\u0940\u091A \u0935\u0947\u0924\u0928 \u0914\u0930 \u091C\u0940\u0935\u0928 \u0932\u093E\u0917\u0924 \u0915\u0940 \u0924\u0941\u0932\u0928\u093E \u0915\u0930\u0947\u0902",
@@ -12442,7 +12655,7 @@ var hiDictionary = {
   reports: {
     hubTitle: "\u0905\u0928\u0941\u092D\u0935\u091C\u0928\u094D\u092F \u0905\u0928\u0941\u0938\u0902\u0927\u093E\u0928 \u090F\u0935\u0902 \u092E\u093E\u0928\u0915 \u0938\u0942\u091A\u0915\u093E\u0902\u0915",
     hubSubtitle: "39 \u0905\u0902\u0924\u0930\u0930\u093E\u0937\u094D\u091F\u094D\u0930\u0940\u092F \u092C\u093E\u091C\u093E\u0930\u094B\u0902 \u092E\u0947\u0902 \u0935\u0948\u0927\u093E\u0928\u093F\u0915 \u0915\u0930 \u0915\u091F\u094C\u0924\u0940, \u0935\u093E\u0938\u094D\u0924\u0935\u093F\u0915 \u0935\u0947\u0924\u0928 \u0914\u0930 \u0936\u0939\u0930\u0940 \u0915\u094D\u0930\u092F \u0936\u0915\u094D\u0924\u093F \u0915\u093E \u092A\u093E\u0930\u0926\u0930\u094D\u0936\u0940 \u0935\u093F\u0936\u094D\u0932\u0947\u0937\u0923\u0964",
-    instituteBadge: "\u092E\u093E\u0924\u094D\u0930\u093E\u0924\u094D\u092E\u0915 \u0905\u0928\u0941\u0938\u0902\u0927\u093E\u0928 \u0938\u0902\u0938\u094D\u0925\u093E\u0928",
+    instituteBadge: "LivWorthy",
     modelBadge: "\u092C\u093F\u0928\u093E \u090F\u0906\u0908 \u0905\u0928\u0941\u092E\u093E\u0928\u094B\u0902 \u0915\u0947 \u0917\u0923\u093F\u0924\u0940\u092F \u092E\u0949\u0921\u0932\u093F\u0902\u0917",
     globalSalaryWorthTitle: "\u0935\u0948\u0936\u094D\u0935\u093F\u0915 \u0935\u0947\u0924\u0928 \u092E\u0942\u0932\u094D\u092F \u0938\u0942\u091A\u0915\u093E\u0902\u0915 2026",
     purchasingPowerTitle: "\u0915\u094D\u0930\u092F \u0936\u0915\u094D\u0924\u093F \u0924\u0941\u0932\u0928\u093E\u0924\u094D\u092E\u0915 \u0930\u093F\u092A\u094B\u0930\u094D\u091F",
@@ -12652,7 +12865,8 @@ var urDictionary = {
     utilitiesInternet: "\u0628\u062C\u0644\u06CC\u060C \u067E\u0627\u0646\u06CC\u060C \u06AF\u06CC\u0633 \u0627\u0648\u0631 \u0627\u0646\u0679\u0631\u0646\u06CC\u0679",
     publicTransit: "\u067E\u0628\u0644\u06A9 \u0679\u0631\u0627\u0646\u0633\u067E\u0648\u0631\u0679",
     totalMonthlyLiving: "\u06A9\u0644 \u0645\u0627\u06C1\u0627\u0646\u06C1 \u0627\u062E\u0631\u0627\u062C\u0627\u062A\u0650 \u0632\u0646\u062F\u06AF\u06CC",
-    householdTypeSelect: "\u062E\u0627\u0646\u062F\u0627\u0646 \u06A9\u06CC \u0633\u0627\u062E\u062A \u06A9\u0627 \u0627\u0646\u062A\u062E\u0627\u0628"
+    householdTypeSelect: "\u062E\u0627\u0646\u062F\u0627\u0646 \u06A9\u06CC \u0633\u0627\u062E\u062A \u06A9\u0627 \u0627\u0646\u062A\u062E\u0627\u0628",
+    benchmarkUnavailable: "\u0627\u0633 \u0634\u06C1\u0631 \u06A9\u06D2 \u0644\u06CC\u06D2 \u0644\u0627\u06AF\u062A\u0650 \u0632\u0646\u062F\u06AF\u06CC \u06A9\u0627 \u0628\u06CC\u0646\u0686 \u0645\u0627\u0631\u06A9 \u062F\u0633\u062A\u06CC\u0627\u0628 \u0646\u06C1\u06CC\u06BA \u06C1\u06D2\u06D4"
   },
   compare: {
     headline: "\u0634\u06C1\u0631\u0648\u06BA \u06A9\u06D2 \u062F\u0631\u0645\u06CC\u0627\u0646 \u062A\u0646\u062E\u0648\u0627\u06C1 \u0627\u0648\u0631 \u0627\u062E\u0631\u0627\u062C\u0627\u062A \u06A9\u0627 \u0645\u0648\u0627\u0632\u0646\u06C1",
@@ -12727,7 +12941,7 @@ var urDictionary = {
   reports: {
     hubTitle: "\u062A\u062D\u0642\u06CC\u0642\u06CC \u0631\u067E\u0648\u0631\u0679\u0633 \u0627\u0648\u0631 \u0628\u06CC\u0646 \u0627\u0644\u0627\u0642\u0648\u0627\u0645\u06CC \u0627\u0634\u0627\u0631\u06CC\u06D2",
     hubSubtitle: "39 \u0639\u0627\u0644\u0645\u06CC \u0645\u0646\u0688\u06CC\u0648\u06BA \u0645\u06CC\u06BA \u0679\u06CC\u06A9\u0633 \u06A9\u0679\u0648\u062A\u06CC\u0648\u06BA\u060C \u062E\u0627\u0644\u0635 \u0622\u0645\u062F\u0646\u06CC \u0627\u0648\u0631 \u0634\u06C1\u0631\u06CC \u0642\u0648\u062A\u0650 \u062E\u0631\u06CC\u062F \u06A9\u0627 \u0634\u0641\u0627\u0641 \u0627\u0648\u0631 \u062A\u0635\u062F\u06CC\u0642 \u0634\u062F\u06C1 \u062A\u062C\u0632\u06CC\u06C1\u06D4",
-    instituteBadge: "\u0627\u0646\u0633\u0679\u06CC\u0679\u06CC\u0648\u0679 \u0628\u0631\u0627\u0626\u06D2 \u0634\u0645\u0627\u0631\u06CC\u0627\u062A\u06CC \u062A\u062D\u0642\u06CC\u0642",
+    instituteBadge: "LivWorthy",
     modelBadge: "\u0628\u063A\u06CC\u0631 \u0641\u0631\u0636\u06CC \u0627\u06D2 \u0622\u0626\u06CC \u06A9\u06D2 \u062D\u0633\u0627\u0628\u06CC \u0645\u0627\u0688\u0644\u0646\u06AF",
     globalSalaryWorthTitle: "\u0639\u0627\u0644\u0645\u06CC \u062A\u0646\u062E\u0648\u0627\u06C1 \u06A9\u06CC \u0642\u062F\u0631 \u06A9\u0627 \u0627\u0634\u0627\u0631\u06CC\u06C1 2026",
     purchasingPowerTitle: "\u0642\u0648\u062A\u0650 \u062E\u0631\u06CC\u062F \u06A9\u06CC \u062A\u0642\u0627\u0628\u0644\u06CC \u0631\u067E\u0648\u0631\u0679",
@@ -12937,7 +13151,8 @@ var zhDictionary = {
     utilitiesInternet: "\u6C34\u7535\u6C14\u6696\u4E0E\u7F51\u7EDC\u5BBD\u5E26",
     publicTransit: "\u516C\u5171\u4EA4\u901A\u4E0E\u901A\u52E4\u652F\u51FA",
     totalMonthlyLiving: "\u6BCF\u6708\u7EFC\u5408\u751F\u6D3B\u603B\u652F\u51FA",
-    householdTypeSelect: "\u9009\u62E9\u5BB6\u5EAD\u914D\u7F6E\u753B\u50CF"
+    householdTypeSelect: "\u9009\u62E9\u5BB6\u5EAD\u914D\u7F6E\u753B\u50CF",
+    benchmarkUnavailable: "\u8BE5\u57CE\u5E02\u7684\u751F\u6D3B\u6210\u672C\u57FA\u51C6\u6682\u4E0D\u53EF\u7528\u3002"
   },
   compare: {
     headline: "\u8DE8\u57CE\u5E02\u85AA\u916C\u4E0E\u751F\u6D3B\u6210\u672C\u5BF9\u6BD4",
@@ -13012,7 +13227,7 @@ var zhDictionary = {
   reports: {
     hubTitle: "\u5B9E\u8BC1\u7814\u7A76\u4E0E\u5168\u7403\u57FA\u51C6\u6307\u6570",
     hubSubtitle: "\u6DB5\u76D639\u4E2A\u6838\u5FC3\u56FD\u5BB6\u5E02\u573A\u7684\u8DE8\u56FD\u85AA\u916C\u3001\u6CD5\u5B9A\u51C0\u7559\u5B58\u7387\u53CA\u90FD\u4F1A\u8D2D\u4E70\u529B\u900F\u660E\u7814\u7A76\u6570\u636E\u96C6\u3002",
-    instituteBadge: "\u5B9A\u91CF\u7ECF\u6D4E\u5B66\u7814\u7A76\u4E2D\u5FC3",
+    instituteBadge: "LivWorthy",
     modelBadge: "\u96F6\u865A\u6784AI\u786E\u5B9A\u6027\u5EFA\u6A21",
     globalSalaryWorthTitle: "2026\u5168\u7403\u85AA\u8D44\u4EF7\u503C\u6307\u6570\u62A5\u544A",
     purchasingPowerTitle: "\u5168\u7403\u90FD\u4F1A\u8D2D\u4E70\u529B\u5E73\u4EF7\u5BF9\u6BD4\u62A5\u544A",
@@ -13222,7 +13437,8 @@ var jaDictionary = {
     utilitiesInternet: "\u5149\u71B1\u6C34\u8CBB\u30FB\u901A\u4FE1\u8CBB",
     publicTransit: "\u516C\u5171\u4EA4\u901A\u6A5F\u95A2\u30FB\u901A\u52E4\u8CBB",
     totalMonthlyLiving: "\u6708\u9593\u7DCF\u5408\u751F\u6D3B\u8CBB",
-    householdTypeSelect: "\u4E16\u5E2F\u30D7\u30ED\u30D5\u30A1\u30A4\u30EB\u306E\u9078\u629E"
+    householdTypeSelect: "\u4E16\u5E2F\u30D7\u30ED\u30D5\u30A1\u30A4\u30EB\u306E\u9078\u629E",
+    benchmarkUnavailable: "\u3053\u306E\u90FD\u5E02\u306E\u751F\u6D3B\u8CBB\u30D9\u30F3\u30C1\u30DE\u30FC\u30AF\u306F\u5229\u7528\u3067\u304D\u307E\u305B\u3093\u3002"
   },
   compare: {
     headline: "\u90FD\u5E02\u9593\u306E\u7D66\u4E0E\u3068\u751F\u6D3B\u8CBB\u3092\u5FB9\u5E95\u6BD4\u8F03",
@@ -13297,7 +13513,7 @@ var jaDictionary = {
   reports: {
     hubTitle: "\u5B9F\u8A3C\u7D4C\u6E08\u5B66\u7814\u7A76\uFF06\u4E16\u754C\u7684\u57FA\u6E96\u30A4\u30F3\u30C7\u30C3\u30AF\u30B9",
     hubSubtitle: "39\u304B\u56FD\u306E\u30B3\u30A2\u5E02\u5834\u306B\u304A\u3051\u308B\u624B\u53D6\u308A\u6240\u5F97\u6B8B\u5B58\u7387\u3001\u56FD\u5883\u3092\u8D8A\u3048\u305F\u5B9F\u8CEA\u8CFC\u8CB7\u529B\u3001\u90FD\u5E02\u5225\u751F\u6D3B\u8CBB\u306B\u95A2\u3059\u308B\u5F15\u7528\u53EF\u80FD\u306A\u516C\u5F0F\u7814\u7A76\u30C7\u30FC\u30BF\u3002",
-    instituteBadge: "\u8A08\u91CF\u7D4C\u6E08\u5B66\u7814\u7A76\u6240",
+    instituteBadge: "LivWorthy",
     modelBadge: "AI\u63A8\u6E2C\u306B\u4F9D\u5B58\u3057\u306A\u3044\u78BA\u5B9A\u578B\u6570\u7406\u30E2\u30C7\u30EB",
     globalSalaryWorthTitle: "2026\u5E74 \u4E16\u754C\u7D66\u4E0E\u5B9F\u8CEA\u4FA1\u5024\u30A4\u30F3\u30C7\u30C3\u30AF\u30B9",
     purchasingPowerTitle: "\u8CFC\u8CB7\u529B\u5E73\u4FA1\u90FD\u5E02\u9593\u6BD4\u8F03\u30EC\u30DD\u30FC\u30C8",
@@ -13499,7 +13715,8 @@ var itDictionary = {
     utilitiesInternet: "Utenze Domestiche, Energia e Fibra",
     publicTransit: "Trasporto Pubblico Locale e Mobilit\xE0",
     totalMonthlyLiving: "Costo di Vita Mensile Totale",
-    householdTypeSelect: "Tipologia Familiare"
+    householdTypeSelect: "Tipologia Familiare",
+    benchmarkUnavailable: "Benchmark del costo della vita non disponibile per questa citt\xE0."
   },
   compare: {
     headline: "Confronto Retributivo e di Potere d\u2019Acquisto tra Citt\xE0",
@@ -13574,7 +13791,7 @@ var itDictionary = {
   reports: {
     hubTitle: "Osservatorio di Ricerca Economica LivWorthy",
     hubSubtitle: "Studi empirici globali su potere d\u2019acquisto, fiscalit\xE0 e mobilit\xE0 internazionale.",
-    instituteBadge: "Dati Certificati LivWorthy",
+    instituteBadge: "LivWorthy",
     modelBadge: "Modello Deterministico",
     globalSalaryWorthTitle: "Indice Globale del Valore Retributivo 2026",
     purchasingPowerTitle: "Rapporto Internazionale sulla Parit\xE0 di Potere d\u2019Acquisto",
@@ -13784,7 +14001,8 @@ var nlDictionary = {
     utilitiesInternet: "Gas, Water, Licht en Internet",
     publicTransit: "Openbaar Vervoer en Reizen",
     totalMonthlyLiving: "Totale Maandelijkse Levenskosten",
-    householdTypeSelect: "Samenstelling Huishouden"
+    householdTypeSelect: "Samenstelling Huishouden",
+    benchmarkUnavailable: "Benchmark voor kosten van levensonderhoud niet beschikbaar voor deze stad."
   },
   compare: {
     headline: "Steden Vergelijken op Salaris en Koopkracht",
@@ -13859,7 +14077,7 @@ var nlDictionary = {
   reports: {
     hubTitle: "LivWorthy Economisch Onderzoekscentrum",
     hubSubtitle: "Wereldwijde empirische studies over koopkracht, belastingen en internationale mobiliteit.",
-    instituteBadge: "Geverifieerde LivWorthy Data",
+    instituteBadge: "LivWorthy",
     modelBadge: "Deterministisch Model",
     globalSalaryWorthTitle: "Wereldwijde Salariswaarde Index 2026",
     purchasingPowerTitle: "Internationaal Koopkrachtpariteit Rapport",
@@ -14069,7 +14287,8 @@ var fiDictionary = {
     utilitiesInternet: "K\xE4ytt\xF6menot, s\xE4hk\xF6 ja internet",
     publicTransit: "Julkinen liikenne",
     totalMonthlyLiving: "Elinkustannukset yhteens\xE4 kuukaudessa",
-    householdTypeSelect: "Valitse kotitalousprofiili"
+    householdTypeSelect: "Valitse kotitalousprofiili",
+    benchmarkUnavailable: "Elinkustannusten vertailutietoa ei ole saatavilla t\xE4lle kaupungille."
   },
   compare: {
     headline: "Vertaa palkkaa ja elinkustannuksia kaupunkien v\xE4lill\xE4",
@@ -14144,7 +14363,7 @@ var fiDictionary = {
   reports: {
     hubTitle: "Empiirinen tutkimus ja vertailuindeksit",
     hubSubtitle: "L\xE4pin\xE4kyv\xE4\xE4, viitattavaa tutkimustietoa nettotulojen s\xE4ilymisest\xE4, rajaostovoimasta ja kaupunkien elinkustannuksista 39 markkinalla.",
-    instituteBadge: "Kvantitatiivisen taloustutkimuksen instituutti",
+    instituteBadge: "LivWorthy",
     modelBadge: "Deterministinen mallinnus ilman teko\xE4lyarvioita",
     globalSalaryWorthTitle: "Maailmanlaajuinen palkan arvo -indeksi 2026",
     purchasingPowerTitle: "Ostovoimavertailuraportti",
@@ -14354,7 +14573,8 @@ var koDictionary = {
     utilitiesInternet: "\uC218\uB3C4\xB7\uAD11\uC5F4\uBE44 \uBC0F \uD1B5\uC2E0\uC694\uAE08",
     publicTransit: "\uB300\uC911\uAD50\uD1B5 \uBC0F \uC774\uB3D9\uBE44\uC6A9",
     totalMonthlyLiving: "\uC6D4 \uCD1D \uC0DD\uD65C\uBE44 \uC9C0\uCD9C",
-    householdTypeSelect: "\uAC00\uAD6C\uC6D0 \uAD6C\uC131 \uC120\uD0DD"
+    householdTypeSelect: "\uAC00\uAD6C\uC6D0 \uAD6C\uC131 \uC120\uD0DD",
+    benchmarkUnavailable: "\uC774 \uB3C4\uC2DC\uC758 \uC0DD\uD65C\uBE44 \uBCA4\uCE58\uB9C8\uD06C\uB97C \uC774\uC6A9\uD560 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4."
   },
   compare: {
     headline: "\uB3C4\uC2DC \uAC04 \uAE09\uC5EC \uBC0F \uC2E4\uC9C8 \uAD6C\uB9E4\uB825 \uB3D9\uB4F1\uC131 \uBE44\uAD50",
@@ -14429,7 +14649,7 @@ var koDictionary = {
   reports: {
     hubTitle: "LivWorthy \uAE00\uB85C\uBC8C \uACBD\uC81C \uC5F0\uAD6C\uC18C",
     hubSubtitle: "\uAE00\uB85C\uBC8C \uAD6C\uB9E4\uB825 \uD3C9\uAC00, \uACFC\uC138 \uCCB4\uACC4, \uAD6D\uC81C \uC778\uC7AC \uC774\uB3D9\uC5D0 \uB300\uD55C \uC2E4\uC99D\uC801 \uB370\uC774\uD130 \uBCF4\uACE0\uC11C\uC785\uB2C8\uB2E4.",
-    instituteBadge: "LivWorthy \uACF5\uC778 \uB370\uC774\uD130",
+    instituteBadge: "LivWorthy",
     modelBadge: "\uD655\uC815\uC801 \uC0B0\uCD9C \uBAA8\uB378",
     globalSalaryWorthTitle: "2026 \uAE00\uB85C\uBC8C \uC2E4\uC9C8 \uC5F0\uBD09 \uAC00\uCE58 \uC9C0\uC218",
     purchasingPowerTitle: "\uAD6D\uC81C \uAD6C\uB9E4\uB825 \uD3C9\uAC00(PPP) \uBE44\uAD50 \uB9AC\uD3EC\uD2B8",
@@ -14631,7 +14851,8 @@ var ruDictionary = {
     utilitiesInternet: "\u041A\u043E\u043C\u043C\u0443\u043D\u0430\u043B\u044C\u043D\u044B\u0435 \u0443\u0441\u043B\u0443\u0433\u0438 \u0438 \u0438\u043D\u0442\u0435\u0440\u043D\u0435\u0442",
     publicTransit: "\u041E\u0431\u0449\u0435\u0441\u0442\u0432\u0435\u043D\u043D\u044B\u0439 \u0442\u0440\u0430\u043D\u0441\u043F\u043E\u0440\u0442",
     totalMonthlyLiving: "\u0418\u0442\u043E\u0433\u043E \u0435\u0436\u0435\u043C\u0435\u0441\u044F\u0447\u043D\u044B\u0435 \u0440\u0430\u0441\u0445\u043E\u0434\u044B",
-    householdTypeSelect: "\u0422\u0438\u043F \u0434\u043E\u043C\u043E\u0445\u043E\u0437\u044F\u0439\u0441\u0442\u0432\u0430"
+    householdTypeSelect: "\u0422\u0438\u043F \u0434\u043E\u043C\u043E\u0445\u043E\u0437\u044F\u0439\u0441\u0442\u0432\u0430",
+    benchmarkUnavailable: "\u0411\u0435\u043D\u0447\u043C\u0430\u0440\u043A \u0441\u0442\u043E\u0438\u043C\u043E\u0441\u0442\u0438 \u0436\u0438\u0437\u043D\u0438 \u0434\u043B\u044F \u044D\u0442\u043E\u0433\u043E \u0433\u043E\u0440\u043E\u0434\u0430 \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u0435\u043D."
   },
   compare: {
     headline: "\u0421\u0440\u0430\u0432\u043D\u0435\u043D\u0438\u0435 \u043F\u043E\u043A\u0443\u043F\u0430\u0442\u0435\u043B\u044C\u043D\u043E\u0439 \u0441\u043F\u043E\u0441\u043E\u0431\u043D\u043E\u0441\u0442\u0438 \u0433\u043E\u0440\u043E\u0434\u043E\u0432",
@@ -14706,7 +14927,7 @@ var ruDictionary = {
   reports: {
     hubTitle: "\u0413\u043B\u043E\u0431\u0430\u043B\u044C\u043D\u044B\u0435 \u0437\u0430\u0440\u043F\u043B\u0430\u0442\u043D\u044B\u0435 \u043E\u0442\u0447\u0435\u0442\u044B",
     hubSubtitle: "\u042D\u043C\u043F\u0438\u0440\u0438\u0447\u0435\u0441\u043A\u0438\u0435 \u0438\u0441\u0441\u043B\u0435\u0434\u043E\u0432\u0430\u043D\u0438\u044F \u043F\u043E\u043A\u0443\u043F\u0430\u0442\u0435\u043B\u044C\u043D\u043E\u0439 \u0441\u043F\u043E\u0441\u043E\u0431\u043D\u043E\u0441\u0442\u0438, \u043D\u0430\u043B\u043E\u0433\u043E\u0432\u044B\u0445 \u043A\u043B\u0438\u043D\u044C\u0435\u0432 \u0438 \u0434\u043E\u0441\u0442\u0443\u043F\u043D\u043E\u0441\u0442\u0438 \u0436\u0438\u043B\u044C\u044F.",
-    instituteBadge: "\u0418\u043D\u0441\u0442\u0438\u0442\u0443\u0442 LivWorthy",
+    instituteBadge: "LivWorthy",
     modelBadge: "\u0414\u0435\u0442\u0435\u0440\u043C\u0438\u043D\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u0430\u044F \u043C\u043E\u0434\u0435\u043B\u044C 2026",
     globalSalaryWorthTitle: "\u0413\u043B\u043E\u0431\u0430\u043B\u044C\u043D\u044B\u0439 \u043E\u0442\u0447\u0435\u0442 \u043E \u0446\u0435\u043D\u043D\u043E\u0441\u0442\u0438 \u0437\u0430\u0440\u043F\u043B\u0430\u0442",
     purchasingPowerTitle: "\u0418\u043D\u0434\u0435\u043A\u0441 \u0440\u0435\u0430\u043B\u044C\u043D\u043E\u0439 \u043F\u043E\u043A\u0443\u043F\u0430\u0442\u0435\u043B\u044C\u043D\u043E\u0439 \u0441\u043F\u043E\u0441\u043E\u0431\u043D\u043E\u0441\u0442\u0438",
@@ -14908,7 +15129,8 @@ var trDictionary = {
     utilitiesInternet: "Faturalar ve \u0130nternet",
     publicTransit: "Toplu Ta\u015F\u0131ma",
     totalMonthlyLiving: "Toplam Ayl\u0131k Ya\u015Fam Gideri",
-    householdTypeSelect: "Hane Halk\u0131 Tipi"
+    householdTypeSelect: "Hane Halk\u0131 Tipi",
+    benchmarkUnavailable: "Bu \u015Fehir i\xE7in ya\u015Fam maliyeti \xF6l\xE7\xFCt\xFC mevcut de\u011Fil."
   },
   compare: {
     headline: "\u015Eehirler Aras\u0131 Al\u0131m G\xFCc\xFC Kar\u015F\u0131la\u015Ft\u0131rmas\u0131",
@@ -14983,7 +15205,7 @@ var trDictionary = {
   reports: {
     hubTitle: "K\xFCresel Maa\u015F ve Ya\u015Fam Raporlar\u0131",
     hubSubtitle: "Al\u0131m g\xFCc\xFC, vergi y\xFCk\xFC ve konut eri\u015Filebilirli\u011Fi \xFCzerine ampirik ara\u015Ft\u0131rmalar.",
-    instituteBadge: "LivWorthy Enstit\xFCs\xFC",
+    instituteBadge: "LivWorthy",
     modelBadge: "Deterministik Model 2026",
     globalSalaryWorthTitle: "K\xFCresel Maa\u015F De\u011Feri Raporu",
     purchasingPowerTitle: "Reel Al\u0131m G\xFCc\xFC Endeksi",
@@ -15185,7 +15407,8 @@ var plDictionary = {
     utilitiesInternet: "Media i internet",
     publicTransit: "Transport publiczny",
     totalMonthlyLiving: "\u0141\u0105czne miesi\u0119czne koszty \u017Cycia",
-    householdTypeSelect: "Typ gospodarstwa"
+    householdTypeSelect: "Typ gospodarstwa",
+    benchmarkUnavailable: "Wska\u017Anik koszt\xF3w \u017Cycia niedost\u0119pny dla tego miasta."
   },
   compare: {
     headline: "Por\xF3wnanie si\u0142y nabywczej miast",
@@ -15260,7 +15483,7 @@ var plDictionary = {
   reports: {
     hubTitle: "Globalne raporty p\u0142acowe",
     hubSubtitle: "Badania empiryczne nad si\u0142\u0105 nabywcz\u0105, klinem podatkowym i dost\u0119pno\u015Bci\u0105 mieszka\u0144.",
-    instituteBadge: "Instytut LivWorthy",
+    instituteBadge: "LivWorthy",
     modelBadge: "Model deterministyczny 2026",
     globalSalaryWorthTitle: "Raport warto\u015Bci wynagrodze\u0144 na \u015Bwiecie",
     purchasingPowerTitle: "Wska\u017Anik realnej si\u0142y nabywczej",
@@ -15462,7 +15685,8 @@ var idDictionary = {
     utilitiesInternet: "Listrik, Air & Internet",
     publicTransit: "Transportasi Umum",
     totalMonthlyLiving: "Total Biaya Hidup Bulanan",
-    householdTypeSelect: "Komposisi Keluarga"
+    householdTypeSelect: "Komposisi Keluarga",
+    benchmarkUnavailable: "Tolok ukur biaya hidup tidak tersedia untuk kota ini."
   },
   compare: {
     headline: "Bandingkan Daya Beli Antar Kota",
@@ -15537,7 +15761,7 @@ var idDictionary = {
   reports: {
     hubTitle: "Laporan Gaji dan Biaya Hidup Global",
     hubSubtitle: "Riset empiris tentang daya beli, beban pajak, dan keterjangkauan perumahan.",
-    instituteBadge: "Institut LivWorthy",
+    instituteBadge: "LivWorthy",
     modelBadge: "Model Deterministik 2026",
     globalSalaryWorthTitle: "Laporan Nilai Gaji Global",
     purchasingPowerTitle: "Indeks Daya Beli Riil",
@@ -15739,7 +15963,8 @@ var viDictionary = {
     utilitiesInternet: "\u0110i\u1EC7n, N\u01B0\u1EDBc & Internet",
     publicTransit: "Ph\u01B0\u01A1ng ti\u1EC7n c\xF4ng c\u1ED9ng",
     totalMonthlyLiving: "T\u1ED5ng chi ph\xED sinh ho\u1EA1t th\xE1ng",
-    householdTypeSelect: "Quy m\xF4 gia \u0111\xECnh"
+    householdTypeSelect: "Quy m\xF4 gia \u0111\xECnh",
+    benchmarkUnavailable: "Ch\u01B0a c\xF3 chu\u1EA9n chi ph\xED sinh ho\u1EA1t cho th\xE0nh ph\u1ED1 n\xE0y."
   },
   compare: {
     headline: "So s\xE1nh s\u1EE9c mua gi\u1EEFa c\xE1c th\xE0nh ph\u1ED1",
@@ -15814,7 +16039,7 @@ var viDictionary = {
   reports: {
     hubTitle: "B\xE1o c\xE1o ti\u1EC1n l\u01B0\u01A1ng v\xE0 sinh ho\u1EA1t to\xE0n c\u1EA7u",
     hubSubtitle: "Nghi\xEAn c\u1EE9u \u0111\u1ECBnh l\u01B0\u1EE3ng v\u1EC1 s\u1EE9c mua th\u1EF1c t\u1EBF, g\xE1nh n\u1EB7ng thu\u1EBF v\xE0 nh\xE0 \u1EDF \u0111\xF4 th\u1ECB.",
-    instituteBadge: "Vi\u1EC7n Nghi\xEAn c\u1EE9u LivWorthy",
+    instituteBadge: "LivWorthy",
     modelBadge: "M\xF4 h\xECnh ti\u1EC1n \u0111\u1ECBnh 2026",
     globalSalaryWorthTitle: "B\xE1o c\xE1o gi\xE1 tr\u1ECB ti\u1EC1n l\u01B0\u01A1ng to\xE0n c\u1EA7u",
     purchasingPowerTitle: "Ch\u1EC9 s\u1ED1 s\u1EE9c mua th\u1EF1c t\u1EBF",
@@ -16016,7 +16241,8 @@ var bnDictionary = {
     utilitiesInternet: "\u09AC\u09BF\u09A6\u09CD\u09AF\u09C1\u09CE, \u09AA\u09BE\u09A8\u09BF \u0993 \u0987\u09A8\u09CD\u099F\u09BE\u09B0\u09A8\u09C7\u099F",
     publicTransit: "\u0997\u09A3\u09AA\u09B0\u09BF\u09AC\u09B9\u09A8",
     totalMonthlyLiving: "\u09AE\u09CB\u099F \u09AE\u09BE\u09B8\u09BF\u0995 \u099C\u09C0\u09AC\u09A8\u09AF\u09BE\u09A4\u09CD\u09B0\u09BE\u09B0 \u0996\u09B0\u099A",
-    householdTypeSelect: "\u09AA\u09B0\u09BF\u09AC\u09BE\u09B0\u09C7\u09B0 \u0997\u09A0\u09A8"
+    householdTypeSelect: "\u09AA\u09B0\u09BF\u09AC\u09BE\u09B0\u09C7\u09B0 \u0997\u09A0\u09A8",
+    benchmarkUnavailable: "\u098F\u0987 \u09B6\u09B9\u09B0\u09C7\u09B0 \u099C\u09A8\u09CD\u09AF \u099C\u09C0\u09AC\u09A8\u09AF\u09BE\u09A4\u09CD\u09B0\u09BE\u09B0 \u09AC\u09CD\u09AF\u09AF\u09BC\u09C7\u09B0 \u09AC\u09C7\u099E\u09CD\u099A\u09AE\u09BE\u09B0\u09CD\u0995 \u0989\u09AA\u09B2\u09AC\u09CD\u09A7 \u09A8\u09AF\u09BC\u0964"
   },
   compare: {
     headline: "\u09B6\u09B9\u09B0\u0997\u09C1\u09B2\u09CB\u09B0 \u09AE\u09A7\u09CD\u09AF\u09C7 \u0995\u09CD\u09B0\u09AF\u09BC\u0995\u09CD\u09B7\u09AE\u09A4\u09BE\u09B0 \u09A4\u09C1\u09B2\u09A8\u09BE",
@@ -16091,7 +16317,7 @@ var bnDictionary = {
   reports: {
     hubTitle: "\u09AC\u09C8\u09B6\u09CD\u09AC\u09BF\u0995 \u09AC\u09C7\u09A4\u09A8 \u0993 \u099C\u09C0\u09AC\u09A8\u09AF\u09BE\u09A4\u09CD\u09B0\u09BE\u09B0 \u09AA\u09CD\u09B0\u09A4\u09BF\u09AC\u09C7\u09A6\u09A8",
     hubSubtitle: "\u09AA\u09CD\u09B0\u0995\u09C3\u09A4 \u0995\u09CD\u09B0\u09AF\u09BC\u0995\u09CD\u09B7\u09AE\u09A4\u09BE, \u0995\u09B0\u09C7\u09B0 \u09AC\u09CB\u099D\u09BE \u098F\u09AC\u0982 \u0986\u09AC\u09BE\u09B8\u09A8 \u09AC\u09CD\u09AF\u09AC\u09B8\u09CD\u09A5\u09BE\u09B0 \u0993\u09AA\u09B0 \u09AC\u09BE\u09B8\u09CD\u09A4\u09AC\u09BF\u0995 \u0997\u09AC\u09C7\u09B7\u09A3\u09BE\u0964",
-    instituteBadge: "LivWorthy \u0987\u09A8\u09B8\u09CD\u099F\u09BF\u099F\u09BF\u0989\u099F",
+    instituteBadge: "LivWorthy",
     modelBadge: "\u09A1\u09BF\u099F\u09BE\u09B0\u09AE\u09BF\u09A8\u09BF\u09B8\u09CD\u099F\u09BF\u0995 \u09AE\u09A1\u09C7\u09B2 \u09E8\u09E6\u09E8\u09EC",
     globalSalaryWorthTitle: "\u0997\u09CD\u09B2\u09CB\u09AC\u09BE\u09B2 \u09B8\u09CD\u09AF\u09BE\u09B2\u09BE\u09B0\u09BF \u0993\u09AF\u09BC\u09BE\u09B0\u09CD\u09A5 \u09B0\u09BF\u09AA\u09CB\u09B0\u09CD\u099F",
     purchasingPowerTitle: "\u09AA\u09CD\u09B0\u0995\u09C3\u09A4 \u0995\u09CD\u09B0\u09AF\u09BC\u0995\u09CD\u09B7\u09AE\u09A4\u09BE \u09B8\u09C2\u099A\u0995",
@@ -16293,7 +16519,8 @@ var paDictionary = {
     utilitiesInternet: "\u0A2C\u0A3F\u0A1C\u0A32\u0A40, \u0A2A\u0A3E\u0A23\u0A40 \u0A05\u0A24\u0A47 \u0A07\u0A70\u0A1F\u0A30\u0A28\u0A48\u0A71\u0A1F",
     publicTransit: "\u0A1C\u0A28\u0A24\u0A15 \u0A06\u0A35\u0A3E\u0A1C\u0A3E\u0A08",
     totalMonthlyLiving: "\u0A15\u0A41\u0A71\u0A32 \u0A2E\u0A39\u0A40\u0A28\u0A3E\u0A35\u0A3E\u0A30 \u0A16\u0A30\u0A1A\u0A3E",
-    householdTypeSelect: "\u0A2A\u0A30\u0A3F\u0A35\u0A3E\u0A30 \u0A26\u0A3E \u0A06\u0A15\u0A3E\u0A30"
+    householdTypeSelect: "\u0A2A\u0A30\u0A3F\u0A35\u0A3E\u0A30 \u0A26\u0A3E \u0A06\u0A15\u0A3E\u0A30",
+    benchmarkUnavailable: "\u0A07\u0A38 \u0A38\u0A3C\u0A39\u0A3F\u0A30 \u0A32\u0A08 \u0A1C\u0A40\u0A35\u0A28 \u0A32\u0A3E\u0A17\u0A24 \u0A2C\u0A48\u0A02\u0A1A\u0A2E\u0A3E\u0A30\u0A15 \u0A09\u0A2A\u0A32\u0A2C\u0A27 \u0A28\u0A39\u0A40\u0A02 \u0A39\u0A48\u0964"
   },
   compare: {
     headline: "\u0A38\u0A3C\u0A39\u0A3F\u0A30\u0A3E\u0A02 \u0A35\u0A3F\u0A1A\u0A15\u0A3E\u0A30 \u0A16\u0A30\u0A40\u0A26 \u0A38\u0A3C\u0A15\u0A24\u0A40 \u0A26\u0A40 \u0A24\u0A41\u0A32\u0A28\u0A3E",
@@ -16368,7 +16595,7 @@ var paDictionary = {
   reports: {
     hubTitle: "\u0A17\u0A32\u0A4B\u0A2C\u0A32 \u0A24\u0A28\u0A16\u0A3E\u0A39 \u0A05\u0A24\u0A47 \u0A16\u0A30\u0A1A\u0A3E \u0A30\u0A3F\u0A2A\u0A4B\u0A30\u0A1F\u0A3E\u0A02",
     hubSubtitle: "\u0A05\u0A38\u0A32 \u0A16\u0A30\u0A40\u0A26 \u0A38\u0A3C\u0A15\u0A24\u0A40, \u0A1F\u0A48\u0A15\u0A38 \u0A2C\u0A4B\u0A1D \u0A05\u0A24\u0A47 \u0A30\u0A3F\u0A39\u0A3E\u0A07\u0A38\u0A3C\u0A40 \u0A16\u0A30\u0A1A\u0A3F\u0A06\u0A02 \u0A24\u0A47 \u0A16\u0A4B\u0A1C \u0A05\u0A27\u0A3F\u0A10\u0A28\u0964",
-    instituteBadge: "\u0A32\u0A3F\u0A35\u0A35\u0A30\u0A26\u0A40 \u0A07\u0A70\u0A38\u0A1F\u0A40\u0A1A\u0A3F\u0A0A\u0A1F",
+    instituteBadge: "LivWorthy",
     modelBadge: "\u0A21\u0A3F\u0A1F\u0A30\u0A2E\u0A3F\u0A28\u0A3F\u0A38\u0A1F\u0A3F\u0A15 \u0A2E\u0A3E\u0A21\u0A32 2026",
     globalSalaryWorthTitle: "\u0A17\u0A32\u0A4B\u0A2C\u0A32 \u0A24\u0A28\u0A16\u0A3E\u0A39 \u0A2E\u0A41\u0A71\u0A32 \u0A30\u0A3F\u0A2A\u0A4B\u0A30\u0A1F",
     purchasingPowerTitle: "\u0A05\u0A38\u0A32 \u0A16\u0A30\u0A40\u0A26 \u0A38\u0A3C\u0A15\u0A24\u0A40 \u0A38\u0A42\u0A1A\u0A15\u0A3E\u0A02\u0A15",
@@ -16570,7 +16797,8 @@ var msDictionary = {
     utilitiesInternet: "Utiliti & Internet",
     publicTransit: "Pengangkutan Awam",
     totalMonthlyLiving: "Jumlah Kos Sara Hidup Bulanan",
-    householdTypeSelect: "Struktur Keluarga"
+    householdTypeSelect: "Struktur Keluarga",
+    benchmarkUnavailable: "Penanda aras kos sara hidup tidak tersedia untuk bandar ini."
   },
   compare: {
     headline: "Banding Kuasa Membeli Antara Bandar",
@@ -16645,7 +16873,7 @@ var msDictionary = {
   reports: {
     hubTitle: "Laporan Gaji dan Kos Sara Hidup Global",
     hubSubtitle: "Kajian empirikal mengenai kuasa membeli sebenar, beban cukai dan kemampuan perumahan.",
-    instituteBadge: "Institut LivWorthy",
+    instituteBadge: "LivWorthy",
     modelBadge: "Model Deterministik 2026",
     globalSalaryWorthTitle: "Laporan Nilai Gaji Global",
     purchasingPowerTitle: "Indeks Kuasa Membeli Sebenar",
@@ -16847,7 +17075,8 @@ var thDictionary = {
     utilitiesInternet: "\u0E2A\u0E32\u0E18\u0E32\u0E23\u0E13\u0E39\u0E1B\u0E42\u0E20\u0E04\u0E41\u0E25\u0E30\u0E2D\u0E34\u0E19\u0E40\u0E17\u0E2D\u0E23\u0E4C\u0E40\u0E19\u0E47\u0E15",
     publicTransit: "\u0E23\u0E30\u0E1A\u0E1A\u0E02\u0E19\u0E2A\u0E48\u0E07\u0E2A\u0E32\u0E18\u0E32\u0E23\u0E13\u0E30",
     totalMonthlyLiving: "\u0E04\u0E48\u0E32\u0E04\u0E23\u0E2D\u0E07\u0E0A\u0E35\u0E1E\u0E23\u0E27\u0E21\u0E15\u0E48\u0E2D\u0E40\u0E14\u0E37\u0E2D\u0E19",
-    householdTypeSelect: "\u0E02\u0E19\u0E32\u0E14\u0E04\u0E23\u0E2D\u0E1A\u0E04\u0E23\u0E31\u0E27"
+    householdTypeSelect: "\u0E02\u0E19\u0E32\u0E14\u0E04\u0E23\u0E2D\u0E1A\u0E04\u0E23\u0E31\u0E27",
+    benchmarkUnavailable: "\u0E44\u0E21\u0E48\u0E21\u0E35\u0E40\u0E01\u0E13\u0E11\u0E4C\u0E04\u0E48\u0E32\u0E04\u0E23\u0E2D\u0E07\u0E0A\u0E35\u0E1E\u0E2A\u0E33\u0E2B\u0E23\u0E31\u0E1A\u0E40\u0E21\u0E37\u0E2D\u0E07\u0E19\u0E35\u0E49"
   },
   compare: {
     headline: "\u0E40\u0E1B\u0E23\u0E35\u0E22\u0E1A\u0E40\u0E17\u0E35\u0E22\u0E1A\u0E01\u0E33\u0E25\u0E31\u0E07\u0E0B\u0E37\u0E49\u0E2D\u0E23\u0E30\u0E2B\u0E27\u0E48\u0E32\u0E07\u0E40\u0E21\u0E37\u0E2D\u0E07",
@@ -16922,7 +17151,7 @@ var thDictionary = {
   reports: {
     hubTitle: "\u0E23\u0E32\u0E22\u0E07\u0E32\u0E19\u0E40\u0E07\u0E34\u0E19\u0E40\u0E14\u0E37\u0E2D\u0E19\u0E41\u0E25\u0E30\u0E04\u0E48\u0E32\u0E04\u0E23\u0E2D\u0E07\u0E0A\u0E35\u0E1E\u0E17\u0E31\u0E48\u0E27\u0E42\u0E25\u0E01",
     hubSubtitle: "\u0E07\u0E32\u0E19\u0E27\u0E34\u0E08\u0E31\u0E22\u0E40\u0E0A\u0E34\u0E07\u0E1B\u0E23\u0E30\u0E08\u0E31\u0E01\u0E29\u0E4C\u0E40\u0E01\u0E35\u0E48\u0E22\u0E27\u0E01\u0E31\u0E1A\u0E01\u0E33\u0E25\u0E31\u0E07\u0E0B\u0E37\u0E49\u0E2D\u0E08\u0E23\u0E34\u0E07 \u0E20\u0E32\u0E23\u0E30\u0E20\u0E32\u0E29\u0E35 \u0E41\u0E25\u0E30\u0E04\u0E27\u0E32\u0E21\u0E2A\u0E32\u0E21\u0E32\u0E23\u0E16\u0E43\u0E19\u0E01\u0E32\u0E23\u0E40\u0E02\u0E49\u0E32\u0E16\u0E36\u0E07\u0E17\u0E35\u0E48\u0E2D\u0E22\u0E39\u0E48\u0E2D\u0E32\u0E28\u0E31\u0E22",
-    instituteBadge: "\u0E2A\u0E16\u0E32\u0E1A\u0E31\u0E19 LivWorthy",
+    instituteBadge: "LivWorthy",
     modelBadge: "\u0E41\u0E1A\u0E1A\u0E08\u0E33\u0E25\u0E2D\u0E07\u0E40\u0E0A\u0E34\u0E07\u0E01\u0E33\u0E2B\u0E19\u0E14\u0E1B\u0E35 2026",
     globalSalaryWorthTitle: "\u0E23\u0E32\u0E22\u0E07\u0E32\u0E19\u0E21\u0E39\u0E25\u0E04\u0E48\u0E32\u0E40\u0E07\u0E34\u0E19\u0E40\u0E14\u0E37\u0E2D\u0E19\u0E17\u0E31\u0E48\u0E27\u0E42\u0E25\u0E01",
     purchasingPowerTitle: "\u0E14\u0E31\u0E0A\u0E19\u0E35\u0E01\u0E33\u0E25\u0E31\u0E07\u0E0B\u0E37\u0E49\u0E2D\u0E17\u0E35\u0E48\u0E41\u0E17\u0E49\u0E08\u0E23\u0E34\u0E07",
@@ -17124,7 +17353,8 @@ var tlDictionary = {
     utilitiesInternet: "Kuryente, Tubig at Internet",
     publicTransit: "Pampublikong Transportasyon",
     totalMonthlyLiving: "Kabuuang Buwanang Gastos sa Pamumuhay",
-    householdTypeSelect: "Laki ng Pamilya"
+    householdTypeSelect: "Laki ng Pamilya",
+    benchmarkUnavailable: "Walang available na benchmark ng cost of living para sa lungsod na ito."
   },
   compare: {
     headline: "Paghambingin ang Kapangyarihang Bumili ng mga Lungsod",
@@ -17199,7 +17429,7 @@ var tlDictionary = {
   reports: {
     hubTitle: "Pandaigdigang Ulat sa Sahod at Pamumuhay",
     hubSubtitle: "Pananaliksik tungkol sa kapangyarihang bumili, buwis, at abot-kayang pabahay.",
-    instituteBadge: "LivWorthy Institute",
+    instituteBadge: "LivWorthy",
     modelBadge: "Modelong Deterministiko 2026",
     globalSalaryWorthTitle: "Ulat sa Halaga ng Sahod sa Daigdig",
     purchasingPowerTitle: "Index ng Tunay na Kapangyarihang Bumili",
@@ -17510,7 +17740,7 @@ var MULTILINGUAL_KEYWORD_DATABASE = [
     "contentStatus": "published",
     "cannibalizationStatus": "clean",
     "lastResearchedDate": "2026-12-05",
-    "recommendedAction": "Gap 5: 'Salary After Tax in New York City' section with verified band table ($60K-$150K) live on the city page; $100K row verified at $5,907/mo (29.1%)."
+    "recommendedAction": "Gap 5: 'Salary After Tax in New York City' section with verified band table ($60K-$150K) live on the city page; $100K row verified at $5,894/mo (29.3%)."
   },
   {
     "id": "en_london_salary_after_tax_in_city",
@@ -20530,6 +20760,39 @@ function configureApp() {
       });
     }
   });
+  const DataCorrectionSchema = z.object({
+    topic: z.enum(["TAX_RULES", "HOUSING_COL", "CURRENCY_FX", "CITY_METRIC", "OTHER"]),
+    jurisdiction: z.string().trim().max(128).optional(),
+    description: z.string().trim().min(10).max(4e3),
+    sourceUrl: z.string().trim().url().max(2048).optional().or(z.literal("")),
+    email: z.string().trim().toLowerCase().email().max(254).optional().or(z.literal(""))
+  });
+  app.post("/api/data-corrections", rateLimit(10, 60), async (req, res) => {
+    const parseResult = DataCorrectionSchema.safeParse(req.body || {});
+    if (!parseResult.success) {
+      return res.status(400).json({
+        error: "INVALID_CORRECTION",
+        message: "A topic and a description of at least 10 characters are required."
+      });
+    }
+    try {
+      const { topic, jurisdiction, description, sourceUrl, email } = parseResult.data;
+      const result = await dbService.submitDataCorrection({
+        topic,
+        jurisdiction: jurisdiction || null,
+        description,
+        sourceUrl: sourceUrl || null,
+        email: email || null
+      });
+      return res.status(201).json({ success: true, id: result.id, status: "RECEIVED" });
+    } catch (err) {
+      console.error("[DataCorrections] Submit failed:", err);
+      return res.status(503).json({
+        error: "CORRECTION_STORAGE_UNAVAILABLE",
+        message: "Correction storage is temporarily unavailable. Please try again shortly."
+      });
+    }
+  });
   app.post("/api/calculate", rateLimit(60, 60), async (req, res) => {
     try {
       const parseResult = CalculatePayloadSchema.safeParse(req.body);
@@ -20680,7 +20943,8 @@ function configureApp() {
         thirtyPercentRuling,
         pagas,
         municipalityId,
-        churchTax
+        churchTax,
+        singaporeCitizenPr
       } = req.body;
       if (typeof grossSalaryMinor !== "number" || !countryId) {
         return res.status(400).json({
@@ -20705,7 +20969,8 @@ function configureApp() {
         thirtyPercentRuling: thirtyPercentRuling === true,
         pagas: pagas === 14 ? 14 : 12,
         municipalityId: typeof municipalityId === "string" ? municipalityId : void 0,
-        churchTax: churchTax === true
+        churchTax: churchTax === true,
+        singaporeCitizenPr: singaporeCitizenPr === true
       };
       const location = {
         countryId: normalizedCountryId,
@@ -21072,6 +21337,15 @@ function configureApp() {
       return res.send(lines.join("\n"));
     }
     res.json({ signups, total: signups.length });
+  });
+  app.get("/api/admin/data-corrections", rateLimit(30, 60), async (req, res) => {
+    const session = await validateCurrentSession(req, res);
+    if (res.headersSent) return;
+    if (!session || !AuthService.hasPermission(session.role, "view_audit_logs")) {
+      return res.status(403).json({ error: "FORBIDDEN", message: "Insufficient permissions to view data corrections." });
+    }
+    const corrections = await dbService.getDataCorrections(1e3);
+    res.json({ corrections, total: corrections.length });
   });
   app.get("/api/admin/users", rateLimit(30, 60), async (req, res) => {
     const session = await validateCurrentSession(req, res);

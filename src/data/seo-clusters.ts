@@ -36,16 +36,16 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
     seoTitle: 'Is $100K Enough to Live in NYC? 2026 Take-Home Pay & Budget | LivWorthy',
     h1: 'Is $100K a Good Salary in New York City?',
     metaDescription:
-      'Is $100K enough to live in NYC? A $100,000 salary yields $5,907/mo ($70,879 net) after federal, NYS, NYC & FICA taxes. See real 2026 rent, budgets & savings.',
+      'Is $100K enough to live in NYC? A $100,000 salary yields $5,894/mo ($70,734 net) after federal, NYS, NYC & FICA taxes. See real 2026 rent, budgets & savings.',
     directAnswer:
-      'Yes, $100,000 is enough to live comfortably as a single earner in New York City, placing you well above the citywide individual median worker income (~$65,000). Under 2026 statutory tax schedules, net take-home pay is $5,907 per month ($70,879 annually or approximately $2,726 bi-weekly), an effective tax rate of 29.1% across Federal, NY State, NYC Resident, and FICA withholdings. On standard NYC 40× landlord screening, $100K qualifies for up to $2,500/month in rent. Renting independently at the [HUD Fair Market Rent benchmark](source:us-hud-nyc-fmr-2026) ($2,655) leaves approximately $1,660 monthly for uncommitted savings, emergency funds, and discretionary spending. Sharing a 2-bedroom with a roommate ($1,400–$1,600 rent share) increases monthly uncommitted savings to over $2,700.',
+      'Yes, $100,000 is enough to live comfortably as a single earner in New York City, placing you well above the citywide individual median worker income (~$65,000). Under 2026 statutory tax schedules, net take-home pay is $5,894 per month ($70,734 annually or approximately $2,726 bi-weekly), an effective tax rate of 29.3% across Federal, NY State, NYC Resident, and FICA withholdings. On standard NYC 40× landlord screening, $100K qualifies for up to $2,500/month in rent. Renting independently at the [HUD Fair Market Rent benchmark](source:us-hud-nyc-fmr-2026) ($2,655) leaves approximately $1,647 monthly for uncommitted savings, emergency funds, and discretionary spending. Sharing a 2-bedroom with a roommate ($1,400–$1,600 rent share) increases monthly uncommitted savings to over $2,700.',
     sections: [
       {
         id: 'verdict',
         h2: 'Is $100K enough to live in NYC in 2026?',
         paragraphs: [
           'On a $100,000 salary in [New York City](/cities/nyc), rent makes a bigger difference to your monthly budget than almost any small spending cut. In 2026, earning six figures provides genuine financial independence and a comfortable baseline for a single earner, though it does not stretch to luxury high-rises in prime Manhattan.',
-          'Your practical purchasing power depends decisively on your living arrangement. A professional renting an independent 1-bedroom apartment at the 2026 [HUD Fair Market Rent benchmark](source:us-hud-nyc-fmr-2026) ($2,655/mo) in transit-accessible neighborhoods (Astoria, Sunnyside, Crown Heights, or Bushwick) can comfortably save $1,660 every month while enjoying dining, entertainment, and weekend travel. In contrast, splitting a 2-bedroom with a roommate ($1,400–$1,600/mo share) increases savings to over $2,700/mo, whereas renting a luxury doorman studio in SoHo or the West Village on a solo $100K income stretches cash flow to its absolute limit.',
+          'Your practical purchasing power depends decisively on your living arrangement. A professional renting an independent 1-bedroom apartment at the 2026 [HUD Fair Market Rent benchmark](source:us-hud-nyc-fmr-2026) ($2,655/mo) in transit-accessible neighborhoods (Astoria, Sunnyside, Crown Heights, or Bushwick) can comfortably save $1,647 every month while enjoying dining, entertainment, and weekend travel. In contrast, splitting a 2-bedroom with a roommate ($1,400–$1,600/mo share) increases savings to over $2,700/mo, whereas renting a luxury doorman studio in SoHo or the West Village on a solo $100K income stretches cash flow to its absolute limit.',
         ],
       },
       {
@@ -53,7 +53,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         h2: 'How much is $100K after tax in NYC? (Take-home pay breakdown)',
         paragraphs: [
           'New York City residents navigate one of the highest cumulative statutory tax burdens in the United States. Unlike almost every other American municipality, New York City levies its own dedicated resident income tax on top of New York State personal income tax and Federal withholdings.',
-          'Under 2026 statutory tax schedules, a single filer claiming the $16,100 federal standard deduction pays four distinct deduction layers totaling $29,121 (an effective tax rate of 29.1%):',
+          'Under 2026 statutory tax schedules, a single filer claiming the $16,100 federal standard deduction pays four distinct deduction layers totaling $29,266 (an effective tax rate of 29.3%):',
         ],
         subsections: [
           {
@@ -78,7 +78,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         id: 'monthly-take-home',
         h2: 'What is $100K per month and per paycheck after tax?',
         paragraphs: [
-          'Divided across 12 calendar months, a $100,000 gross salary yields approximately $5,907 in monthly net take-home pay ($70,879 annually). Run a different gross salary through the [salary after tax calculator](/salary-after-tax) to see the same breakdown for your own offer.',
+          'Divided across 12 calendar months, a $100,000 gross salary yields approximately $5,894 in monthly net take-home pay ($70,734 annually). Run a different gross salary through the [salary after tax calculator](/salary-after-tax) to see the same breakdown for your own offer.',
           'Depending on your employer’s payroll distribution schedule, here is your exact net pay per paycheck in 2026:',
         ],
         subsections: [
@@ -88,7 +88,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
           },
           {
             h3: 'Semi-Monthly Paycheck (1st and 15th / 24 pay periods)',
-            content: 'Approximately $2,953 net per paycheck ($2,953.29 calculated from $70,879 net annually), arriving twice per calendar month (actual paychecks may vary slightly by cents due to employer payroll rounding).',
+            content: 'Approximately $2,947 net per paycheck (2,947.25 calculated from $70,734 net annually), arriving twice per calendar month (actual paychecks may vary slightly by cents due to employer payroll rounding).',
           },
           {
             h3: 'Weekly Paycheck (Every week / 52 pay periods)',
@@ -122,12 +122,12 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         id: 'monthly-budget',
         h2: 'Example monthly budget on $100K in NYC',
         paragraphs: [
-          'Here is the verified expenditure model for a single professional renting an independent 1-bedroom apartment in New York City under latest verified 2026 benchmarks:',
+          'Here is an illustrative budget built from the LivWorthy benchmark basket (modeled estimate) for a single professional renting an independent 1-bedroom apartment in New York City under latest verified 2026 benchmarks:',
         ],
         table: {
           headers: ['Budget Category', 'Monthly Amount', '% of Net Take-Home'],
           rows: [
-            ['Net Take-Home Pay', '$5,907', '100.0%'],
+            ['Net Take-Home Pay', '$5,894', '100.0%'],
             ['Rent (HUD 1-Bed FMR Benchmark)', '$2,655', '45.0%'],
             ['Utilities, Internet & Mobile', '$320', '5.4%'],
             ['Groceries & Household Essentials', '$440', '7.4%'],
@@ -135,7 +135,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
             ['MTA OMNY Fare-Capped Transit ($35/wk cap)', '$152', '2.6%'],
             ['Healthcare (Premium share & copays)', '$160', '2.7%'],
             ['Personal Care, Apparel & Subscriptions', '$260', '4.4%'],
-            ['Discretionary Savings / Investments / Buffer', '$1,660', '28.1%'],
+            ['Discretionary Savings / Investments / Buffer', '$1,647', '27.9%'],
           ],
         },
       },
@@ -144,7 +144,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         h2: 'Solo apartment vs roommate budget on $100K in NYC',
         paragraphs: [
           'The decision between living alone and sharing an apartment is the single largest determinant of wealth accumulation in New York City.',
-          'Living alone in a 1-bedroom at the [HUD Fair Market Rent benchmark](source:us-hud-nyc-fmr-2026) ($2,655/mo) commits 45.0% of your take-home pay to rent, leaving $1,660/mo ($19,920/yr) for savings and emergencies.',
+          'Living alone in a 1-bedroom at the [HUD Fair Market Rent benchmark](source:us-hud-nyc-fmr-2026) ($2,655/mo) commits 45.0% of your take-home pay to rent, leaving $1,647/mo ($19,920/yr) for savings and emergencies.',
           'Splitting a 2-bedroom apartment with a roommate ($1,500/mo rent share) reduces housing costs to 25.4% of net income and cuts utilities in half ($160 vs $320). This increases discretionary savings to **$2,975/mo** ($35,700/yr)—delivering an extra $15,780 in annual savings that can fully fund both a traditional or Roth IRA ($7,500 in 2026 under IRS Notice 2024-80) and substantial 401(k) contributions.',
         ],
       },
@@ -152,7 +152,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         id: 'single-vs-couple',
         h2: 'Can one person live comfortably on $100K? Can a couple or family live on $100K in NYC?',
         paragraphs: [
-          'For a single earner, $100,000 provides genuine financial flexibility in New York City, enabling an independent 1-bedroom apartment in outer boroughs or comfortable roommate living with $1,660 to $2,700+ monthly in savings.',
+          'For a single earner, $100,000 provides genuine financial flexibility in New York City, enabling an independent 1-bedroom apartment in outer boroughs or comfortable roommate living with $1,647 to $2,700+ monthly in savings.',
           'For a couple living on a single $100K income, the budget tightens considerably. While married filing jointly slightly lowers federal and NYS taxes, dual groceries, MTA transit passes, mobile plans, and healthcare copays increase living costs to ~$5,400/month, leaving a modest monthly buffer of $600 to $800.',
           'For a family with a child, a single $100K income is under severe financial strain in NYC. Center-based infant and toddler care averages $1,800 to $2,600 per month across the five boroughs, which rapidly consumes the remaining disposable income unless subsidized or augmented by a second household earner.',
         ],
@@ -166,7 +166,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         ],
         subsections: [
           {
-            h3: 'Solo Renter (Saving $1,660/mo at $2,655 HUD FMR)',
+            h3: 'Solo Renter (Saving $1,647/mo at $2,655 HUD FMR)',
             content: 'A 3-month baseline safety reserve ($12,741) requires approximately 7.7 months of continuous savings. Reaching a full 6-month emergency fund ($25,482) requires approximately 15.3 months of steady discipline.',
           },
           {
@@ -186,7 +186,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         id: 'savings-potential',
         h2: 'How much can you save on $100K in NYC?',
         paragraphs: [
-          'A disciplined saver sharing an apartment ($1,400 rent share) can save over $2,400 monthly (nearly $30,000 annually). Living alone in a $2,655 Fair Market Rent apartment leaves approximately $1,660 per month for 401(k), IRA, and emergency fund contributions.',
+          'A disciplined saver sharing an apartment ($1,400 rent share) can save over $2,400 monthly (nearly $30,000 annually). Living alone in a $2,655 Fair Market Rent apartment leaves approximately $1,647 per month for 401(k), IRA, and emergency fund contributions.',
           'To model custom payroll withholdings with 401(k) or pre-tax health insurance deductions, test your scenario in our [NYC Salary After Tax Calculator](/salary-after-tax?city=nyc). To calculate the exact gross salary needed for your preferred neighborhood rent, explore the [Salary Needed to Live in NYC Tool](/salary-needed?city=nyc).',
         ],
       },
@@ -195,8 +195,8 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         h2: '$100K in NYC vs Miami, London and Zurich',
         paragraphs: [
           'How does $100K in New York City compare to other major commercial capitals?',
-          'Compared to [Miami ($90K salary)](/guides/miami-90k), Florida’s 0% state income tax means a $90,000 salary in Miami yields $6,012/mo net—slightly more take-home cash than $100,000 in New York City ($5,907/mo)—while median rent in Miami is roughly $500/month cheaper ($2,150 vs $2,655).',
-          'Compared to [Zurich (CHF 130K salary)](/guides/zurich-130k), Switzerland’s low cantonal tax and strong currency deliver more than double the absolute monthly savings (CHF 4,239 vs $1,660).',
+          'Compared to [Miami ($90K salary)](/guides/miami-90k), Florida’s 0% state income tax means a $90,000 salary in Miami yields $6,012/mo net—slightly more take-home cash than $100,000 in New York City ($5,894/mo)—while median rent in Miami is roughly $500/month cheaper ($2,150 vs $2,655).',
+          'Compared to [Zurich (CHF 130K salary)](/guides/zurich-130k), Switzerland’s low cantonal tax and strong currency deliver more than double the absolute monthly savings (CHF 4,141 vs $1,647).',
           'Compared to London (£75,000 / £4,505/mo net), after factoring in free NHS healthcare and slightly lower rental costs in outer zones, purchasing power is broadly comparable.',
         ],
       },
@@ -205,7 +205,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         h2: 'Methodology and assumptions',
         paragraphs: [
           'All calculations are generated deterministically using the official LivWorthy statutory tax engine and baseline cost of living index. Tax computations reflect a single filer taking the standard deduction ($16,100) without employer retirement match or itemized deductions under [IRS Rev. Proc. 2025-32](source:us-irs-tax-2026), NYS Tax Law § 601 ([Form IT-2105-I](source:us-nys-tax-2026)), and [NYC Admin Code § 11-1701](source:us-nyc-tax-2026) for Tax Year 2026.',
-          'Cost of living estimates are benchmarked from verified municipal datasets including the US Department of Housing and Urban Development ([HUD FY 2026 FMR](source:us-hud-nyc-fmr-2026)) and Metropolitan Transportation Authority ([MTA OMNY fare capping](source:us-mta-nyc-transit-2026)). Monthly budget allocations reconcile to the rounded monthly net take-home pay of $5,907 ($4,247 itemized expenses + $1,660 discretionary savings/buffer) derived from the exact statutory annual net of $70,879.16 ($5,906.60 monthly).',
+          'Cost of living estimates are benchmarked from verified municipal datasets including the US Department of Housing and Urban Development ([HUD FY 2026 FMR](source:us-hud-nyc-fmr-2026)) and Metropolitan Transportation Authority ([MTA OMNY fare capping](source:us-mta-nyc-transit-2026)). Monthly budget allocations reconcile to the rounded monthly net take-home pay of $5,894 ($4,247 itemized expenses + $1,647 discretionary savings/buffer) derived from the exact statutory annual net of $70,734.16 ($5,906.60 monthly).',
         ],
       },
     ],
@@ -213,17 +213,17 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
       {
         question: 'Is $100K enough to live in NYC?',
         answer:
-          'Yes, $100,000 is enough to live comfortably as a single person in New York City. It delivers $5,907 per month in net take-home pay after federal, NY State, NYC local, and FICA taxes. Renting a 1-bedroom at the HUD Fair Market Rent benchmark ($2,655) leaves approximately $1,660 per month in uncommitted discretionary savings.',
+          'Yes, $100,000 is enough to live comfortably as a single person in New York City. It delivers $5,894 per month in net take-home pay after federal, NY State, NYC local, and FICA taxes. Renting a 1-bedroom at the HUD Fair Market Rent benchmark ($2,655) leaves approximately $1,647 per month in uncommitted discretionary savings.',
       },
       {
         question: 'What is $100K salary New York take-home pay?',
         answer:
-          'Under 2026 statutory rates, a $100,000 salary in New York City yields $70,879 annually or $5,907 per month. Total statutory taxes equal $29,121 (a 29.1% effective tax rate), consisting of Federal Income Tax ($13,170), FICA Social Security and Medicare ($7,650), NY State Tax ($4,860), and NYC Resident Local Tax ($3,441).',
+          'Under 2026 statutory rates, a $100,000 salary in New York City yields $70,734 annually or $5,894 per month. Total statutory taxes equal $29,266 (a 29.3% effective tax rate), consisting of Federal Income Tax ($13,170), FICA Social Security and Medicare ($7,650), NY State Tax ($4,860), and NYC Resident Local Tax ($3,441).',
       },
       {
         question: 'What is $100K after tax in NYC per paycheck?',
         answer:
-          'On a bi-weekly schedule (26 pay periods per year), $100,000 in NYC yields approximately $2,726 net per paycheck. On a semi-monthly schedule (twice per month / 24 pay periods), net pay is approximately $2,953 ($2,953.29 annualized) per paycheck, depending on employer payroll rounding and withholding selections.',
+          'On a bi-weekly schedule (26 pay periods per year), $100,000 in NYC yields approximately $2,721 net per paycheck. On a semi-monthly schedule (twice per month / 24 pay periods), net pay is approximately $2,947 (2,947.25 annualized) per paycheck, depending on employer payroll rounding and withholding selections.',
       },
       {
         question: 'Can you live alone in NYC on $100K?',
@@ -243,12 +243,12 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
       {
         question: 'How much tax do I pay on a $100,000 salary in NYC?',
         answer:
-          'All-in deductions come to **29.1% of your salary** — roughly $29,100 a year out of $100,000. That stack is what makes NYC different: federal income tax, Social Security and Medicare, New York State tax, and New York City\'s own resident income tax all come off the same paycheck. LivWorthy\'s salary-after-tax calculator shows how the stack changes at other salary levels.',
+          'All-in deductions come to **29.3% of your salary** — roughly $29,100 a year out of $100,000. That stack is what makes NYC different: federal income tax, Social Security and Medicare, New York State tax, and New York City\'s own resident income tax all come off the same paycheck. LivWorthy\'s salary-after-tax calculator shows how the stack changes at other salary levels.',
       },
       {
         question: 'How much can I save a month on $100K in NYC?',
         answer:
-          'After tax ($5,907 in) and a typical one-bedroom rent ($2,655 out), a realistic saving figure is around **$1,660 a month** — if your other spending stays disciplined. Rent is the swing factor: every $200 less in rent is roughly $200 more saved. Try the numbers with your own rent in LivWorthy\'s NYC salary guide.',
+          'After tax ($5,894 in) and a typical one-bedroom rent ($2,655 out), a realistic saving figure is around **$1,647 a month** — if your other spending stays disciplined. Rent is the swing factor: every $200 less in rent is roughly $200 more saved. Try the numbers with your own rent in LivWorthy\'s NYC salary guide.',
       },
     ],
     relatedLinks: [
@@ -287,7 +287,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
     metaDescription:
       'See how far a $150,000 salary goes in NYC after federal, New York State and city taxes, rent, living costs and savings.',
     directAnswer:
-      'Yes, $150,000 is an excellent salary in New York City, placing an earner in the top 15% of individual income earners citywide. After cumulative federal, New York State, and NYC resident taxes (~33.3% effective rate), take-home pay is roughly $8,343 per month ($100,121 annually). At $150K, you comfortably pass the landlord 40x rent rule for apartments up to $3,750/month, allowing you to rent an independent 1-bedroom apartment in prime Manhattan or Brooklyn neighborhoods while maintaining strong monthly savings.',
+      'Yes, $150,000 is an excellent salary in New York City, placing an earner in the top 15% of individual income earners citywide. After cumulative federal, New York State, and NYC resident taxes (~33.3% effective rate), take-home pay is roughly $8,341 per month ($100,089 annually). At $150K, you comfortably pass the landlord 40x rent rule for apartments up to $3,750/month, allowing you to rent an independent 1-bedroom apartment in prime Manhattan or Brooklyn neighborhoods while maintaining strong monthly savings.',
     sections: [
       {
         id: 'verdict',
@@ -307,7 +307,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         id: 'monthly-take-home',
         h2: 'Monthly take-home pay on $150K',
         paragraphs: [
-          'Net take-home pay is approximately $8,343 per month (or roughly $3,851 bi-weekly). This provides substantial headroom above baseline metropolitan living costs.',
+          'Net take-home pay is approximately $8,341 per month (or roughly $3,850 bi-weekly). This provides substantial headroom above baseline metropolitan living costs.',
         ],
       },
       {
@@ -414,7 +414,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
     metaDescription:
       'Calculate your exact NYC take-home pay, paycheck withholdings, and net salary after federal, NY State, and NYC resident income taxes.',
     directAnswer:
-      'For a single filer earning a $100,000 gross salary in 2026, estimated annual net take-home pay is $70,879 ($5,907/month, $2,726 biweekly), with a combined effective tax rate of 29.1% across federal income tax, New York State tax, NYC resident tax, and mandatory FICA payroll contributions (Social Security and Medicare).',
+      'For a single filer earning a $100,000 gross salary in 2026, estimated annual net take-home pay is $70,734 ($5,894/month, $2,726 biweekly), with a combined effective tax rate of 29.3% across federal income tax, New York State tax, NYC resident tax, and mandatory FICA payroll contributions (Social Security and Medicare).',
     sections: [
       {
         id: 'calculate',
@@ -803,7 +803,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
     faq: [
       { question: 'Is Dubai cheaper than New York City?', answer: 'Yes. Overall living costs in Dubai are approximately 25% to 35% lower than in New York City, primarily due to lower rents and 0% personal income tax.' },
       { question: 'Is salary really 100% tax-free in Dubai?', answer: 'Yes. The UAE does not levy personal income tax on employment earnings. However, residents pay a 5% VAT on goods/services and a 5% municipal housing fee on rent.' },
-      { question: 'Can US citizens save on taxes by moving to Dubai?', answer: 'US citizens are taxed on worldwide income. However, they may qualify for the Foreign Earned Income Exclusion (FEIE, ~$126,500) and housing exclusion to legally reduce US tax.' },
+      { question: 'Can US citizens save on taxes by moving to Dubai?', answer: 'US citizens are taxed on worldwide income. However, they may qualify for the Foreign Earned Income Exclusion (FEIE, up to $132,900 for tax year 2026) and housing exclusion to legally reduce US tax.' },
       { question: 'How much does an apartment cost in Dubai vs NYC?', answer: 'A modern 1-bedroom apartment in Dubai costs about $1,800–$2,500/month compared to $3,200–$4,200/month in prime New York City neighborhoods.' },
       { question: 'What is a good salary in Dubai compared to $100K in NYC?', answer: 'An annual salary of 250,000 to 300,000 AED in Dubai provides comparable or superior purchasing power to a $100,000 salary in NYC.' },
     ],
@@ -1309,7 +1309,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
     metaDescription:
       'Compare London and Berlin on verified flagship salaries: £75K in London keeps £4,505/mo, €80K in Berlin keeps €4,004/mo — then rent decides the winner.',
     directAnswer:
-      'On the verified flagship salaries, London pays more and Berlin keeps more. A £75,000 London salary nets £4,505 a month after [PAYE Income Tax and National Insurance](source:uk-hmrc-tax-2026) (27.9% deducted), while an €80,000 Berlin salary nets €4,004 a month after [wage tax and social contributions](source:de-bmf-tax-2026) (39.9% deducted). Rent reverses the story: the benchmark 1-bedroom costs £1,950 in London (43% of net) against €1,250 in Berlin (31% of net), so after rent and the full living basket, Berlin leaves roughly €1,670 a month against London’s £1,285.',
+      'On the verified flagship salaries, London pays more and Berlin keeps more. A £75,000 London salary nets £4,505 a month after [PAYE Income Tax and National Insurance](source:uk-hmrc-tax-2026) (27.9% deducted), while an €80,000 Berlin salary nets €4,004 a month after [wage tax and social contributions](source:de-bmf-tax-2026) (39.9% deducted). Rent reverses the story: the benchmark 1-bedroom costs £1,950 in London (43% of net) against €1,250 in Berlin (31% of net), so after rent and the full living basket, Berlin leaves roughly €1,656 a month against London’s £1,285.',
     sections: [
       {
         id: 'at-a-glance',
@@ -1326,8 +1326,8 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
             ['Effective deductions', '27.9%', '39.9%'],
             ['Benchmark 1-bedroom rent', '£1,950', '€1,250'],
             ['Rent as a share of net pay', '43%', '31%'],
-            ['Living basket (excluding rent)', '£1,270 / month', '€1,084 / month'],
-            ['Left after rent and basket', '£1,285 / month', '€1,670 / month'],
+            ['Living basket (excluding rent)', '£1,270 / month', '€1,098 / month'],
+            ['Left after rent and basket', '£1,285 / month', '€1,656 / month'],
           ],
         },
       },
@@ -1344,7 +1344,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         h2: 'Rent burden: where Berlin wins it back',
         paragraphs: [
           'The benchmark 1-bedroom rent is £1,950 a month in London (Zone 2 basis) — 43% of the flagship net pay, deep into rent-burden territory. In Berlin the equivalent benchmark is €1,250, which is 31% of net: still not cheap, but on the right side of the 30–35% band housing economists treat as sustainable.',
-          'The everyday basket widens the gap slightly rather than closing it: £1,270 a month in London excluding rent, against €1,084 in Berlin, where the Deutschlandticket flattens transport costs and food and utilities price lower. Add the two together and London’s flagship earner spends £3,220 of £4,505 on living costs; Berlin’s spends €2,334 of €4,004.',
+          'The everyday basket widens the gap slightly rather than closing it: £1,270 a month in London excluding rent, against €1,098 in Berlin, where the Deutschlandticket flattens transport costs and food and utilities price lower. Add the two together and London’s flagship earner spends £3,220 of £4,505 on living costs; Berlin’s spends €2,348 of €4,004.',
         ],
       },
       {
@@ -1402,9 +1402,9 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
     seoTitle: 'NYC vs Toronto Cost of Living & Salary Comparison | LivWorthy',
     h1: 'New York City vs Toronto: Salary and Cost of Living',
     metaDescription:
-      'Compare NYC and Toronto on verified $100K salaries: NYC keeps $5,907/mo, Toronto keeps CA$6,184/mo — rent and the exchange rate decide the rest.',
+      'Compare NYC and Toronto on verified $100K salaries: NYC keeps $5,894/mo, Toronto keeps CA$6,184/mo — rent and the exchange rate decide the rest.',
     directAnswer:
-      'At the same headline salary, Toronto keeps more of its own pay and New York pays more in absolute terms. A $100,000 NYC salary nets $5,907 a month after federal, state, city and FICA taxes (29.1% deducted, against [IRS schedules](source:us-hud-nyc-fmr-2026)), while a CA$100,000 Toronto salary nets CA$6,184 a month after federal tax, Ontario tax, CPP and EI (25.8% deducted, [CRA basis](source:ca-cra-tax-2026)). Rent takes 45% of net in New York ($2,655 HUD benchmark) against 40% in Toronto (CA$2,450), leaving $1,660 a month in NYC and CA$1,988 in Toronto after the full living basket.',
+      'At the same headline salary, Toronto keeps more of its own pay and New York pays more in absolute terms. A $100,000 NYC salary nets $5,894 a month after federal, state, city and FICA taxes (29.3% deducted, against [IRS schedules](source:us-hud-nyc-fmr-2026)), while a CA$100,000 Toronto salary nets CA$6,184 a month after federal tax, Ontario tax, CPP and EI (25.8% deducted, [CRA basis](source:ca-cra-tax-2026)). Rent takes 45% of net in New York ($2,655 HUD benchmark) against 40% in Toronto (CA$2,450), leaving $1,647 a month in NYC and CA$1,988 in Toronto after the full living basket.',
     sections: [
       {
         id: 'at-a-glance',
@@ -1416,13 +1416,13 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
           caption: 'Verified flagship salaries, single filer, Tax Year 2026',
           headers: ['', 'New York City ($100,000)', 'Toronto (CA$100,000)'],
           rows: [
-            ['Net pay per year', '$70,879', 'CA$74,206'],
-            ['Net pay per month', '$5,907', 'CA$6,184'],
-            ['Effective deductions', '29.1%', '25.8%'],
+            ['Net pay per year', '$70,734', 'CA$74,206'],
+            ['Net pay per month', '$5,894', 'CA$6,184'],
+            ['Effective deductions', '29.3%', '25.8%'],
             ['Benchmark 1-bedroom rent', '$2,655', 'CA$2,450'],
             ['Rent as a share of net pay', '45%', '40%'],
             ['Living basket (excluding rent)', '$1,592 / month', 'CA$1,746 / month'],
-            ['Left after rent and basket', '$1,660 / month', 'CA$1,988 / month'],
+            ['Left after rent and basket', '$1,647 / month', 'CA$1,988 / month'],
           ],
         },
       },
@@ -1430,7 +1430,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         id: 'take-home',
         h2: 'Take-home pay: three taxes against two-plus-contributions',
         paragraphs: [
-          'New York is the only major North American city that taxes a paycheck three ways: federal income tax, New York State tax, and the NYC resident income tax, with FICA on top — 29.1% of a $100,000 salary in total. Toronto’s structure is lighter: federal tax of CA$13,302 and Ontario tax of CA$6,723, plus capped CPP contributions (CA$4,646) and EI premiums (CA$1,123), for 25.8% in total. Toronto’s earner keeps 74.2 cents of every dollar; New York’s keeps 70.9.',
+          'New York is the only major North American city that taxes a paycheck three ways: federal income tax, New York State tax, and the NYC resident income tax, with FICA on top — 29.3% of a $100,000 salary in total. Toronto’s structure is lighter: federal tax of CA$13,302 and Ontario tax of CA$6,723, plus capped CPP contributions (CA$4,646) and EI premiums (CA$1,123), for 25.8% in total. Toronto’s earner keeps 74.2 cents of every dollar; New York’s keeps 70.9.',
           'Above this tier the gap widens in New York’s disfavour on rate — its state and city brackets keep stacking — but US salaries in finance and tech also scale far beyond CA$100,000 equivalents, which is why the rate comparison alone never settles the question.',
         ],
       },
@@ -1446,7 +1446,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         id: 'what-remains',
         h2: 'What remains at the end of the month',
         paragraphs: [
-          'New York leaves $1,660 a month; Toronto leaves CA$1,988. At this site’s benchmark exchange snapshot (1 January 2026, CA$1 = US$0.735), Toronto’s remainder is worth roughly $1,462 — so at exactly $100,000 on both sides, New York still banks slightly more in dollar terms, because its gross converts at par while Toronto’s net is discounted by the exchange rate. Toronto’s win is structural, not absolute: a lighter tax wedge, a smaller rent share, and publicly funded healthcare that removes the US insurance line from the basket entirely.',
+          'New York leaves $1,647 a month; Toronto leaves CA$1,988. At this site’s benchmark exchange snapshot (1 January 2026, CA$1 = US$0.735), Toronto’s remainder is worth roughly $1,462 — so at exactly $100,000 on both sides, New York still banks slightly more in dollar terms, because its gross converts at par while Toronto’s net is discounted by the exchange rate. Toronto’s win is structural, not absolute: a lighter tax wedge, a smaller rent share, and publicly funded healthcare that removes the US insurance line from the basket entirely.',
           'The practical reading: a Toronto-to-New-York move needs a raise well beyond the exchange rate to be a financial upgrade, and a New York-to-Toronto move at the same nominal salary is usually a lifestyle upgrade and a small dollar-savings downgrade — unless the Toronto offer is above CA$120,000, where the arithmetic flips.',
         ],
       },
@@ -1454,22 +1454,22 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         id: 'who-suits',
         h2: 'Who each city suits',
         paragraphs: [
-          'Choose New York if your ceiling matters — global finance, senior tech, media — and you expect to climb well past $100,000, where US pay scales outrun Canada’s even after the heavier tax stack. Choose Toronto if you are at the flagship tier and staying there a while, value the 40%-instead-of-45% rent burden and a surplus that is larger in its own currency (CA$1,988 against $1,660), or want the Canadian immigration and healthcare framework underneath your budget. For remote workers paid in USD, Toronto is the arbitrage: a US-dollar income against Canadian-dollar costs.',
+          'Choose New York if your ceiling matters — global finance, senior tech, media — and you expect to climb well past $100,000, where US pay scales outrun Canada’s even after the heavier tax stack. Choose Toronto if you are at the flagship tier and staying there a while, value the 40%-instead-of-45% rent burden and a surplus that is larger in its own currency (CA$1,988 against $1,647), or want the Canadian immigration and healthcare framework underneath your budget. For remote workers paid in USD, Toronto is the arbitrage: a US-dollar income against Canadian-dollar costs.',
         ],
       },
       {
         id: 'methodology',
         h2: 'Methodology and sources',
         paragraphs: [
-          'Both sides use LivWorthy’s independently verified flagship figures (13 November 2026 verification set): NYC $100,000 → $5,907 a month (29.1%) against IRS, New York State and HUD data; Toronto CA$100,000 → CA$6,184 a month (federal CA$13,302, Ontario CA$6,723, CPP CA$4,646, EI CA$1,123) against CRA and Statistics Canada data. Rents and baskets are the site’s city benchmarks. LivWorthy’s Canada engine was reconciled to the CRA 2026 statutory schedules on 7 December 2026 and now reproduces the verified Toronto flagship within rounding, so the computed comparison panel below runs on the same verified basis.',
+          'Both sides use LivWorthy’s independently verified flagship figures (13 November 2026 verification set): NYC $100,000 → $5,894 a month (29.3%) against IRS, New York State and HUD data; Toronto CA$100,000 → CA$6,184 a month (federal CA$13,302, Ontario CA$6,723, CPP CA$4,646, EI CA$1,123) against CRA and Statistics Canada data. Rents and baskets are the site’s city benchmarks. LivWorthy’s Canada engine was reconciled to the CRA 2026 statutory schedules on 7 December 2026 and now reproduces the verified Toronto flagship within rounding, so the computed comparison panel below runs on the same verified basis.',
         ],
       },
     ],
     faq: [
-      { question: 'Is Toronto cheaper than New York?', answer: 'Yes on the two lines that dominate: rent (CA$2,450 benchmark vs $2,655) and total deductions (25.8% vs 29.1%). After rent and the full basket, Toronto leaves CA$1,988 a month against New York’s $1,660 — though in US-dollar terms at the benchmark snapshot, New York’s remainder is slightly larger.' },
-      { question: 'How much is $100,000 after tax in NYC?', answer: '$5,907 a month — $70,879 a year — after federal income tax, FICA, New York State tax and the NYC resident income tax, an effective deduction of 29.1%.' },
+      { question: 'Is Toronto cheaper than New York?', answer: 'Yes on the two lines that dominate: rent (CA$2,450 benchmark vs $2,655) and total deductions (25.8% vs 29.3%). After rent and the full basket, Toronto leaves CA$1,988 a month against New York’s $1,647 — though in US-dollar terms at the benchmark snapshot, New York’s remainder is slightly larger.' },
+      { question: 'How much is $100,000 after tax in NYC?', answer: '$5,894 a month — $70,734 a year — after federal income tax, FICA, New York State tax and the NYC resident income tax, an effective deduction of 29.3%.' },
       { question: 'How much is CA$100,000 after tax in Toronto?', answer: 'CA$6,184 a month — CA$74,206 a year. Federal tax (CA$13,302), Ontario tax (CA$6,723), CPP (CA$4,646) and EI (CA$1,123) take 25.8% in total.' },
-      { question: 'Is $100,000 a good salary in both cities?', answer: 'Yes, but it works harder in Toronto. In New York it is the classic flagship professional salary — comfortable for a single earner, with $1,660 a month left after the full basket. In Toronto the same headline keeps a larger share of itself (74.2% vs 70.9%) and leaves CA$1,988 a month in local currency, though that is worth slightly less than New York’s remainder once converted to US dollars.' },
+      { question: 'Is $100,000 a good salary in both cities?', answer: 'Yes, but it works harder in Toronto. In New York it is the classic flagship professional salary — comfortable for a single earner, with $1,647 a month left after the full basket. In Toronto the same headline keeps a larger share of itself (74.2% vs 70.9%) and leaves CA$1,988 a month in local currency, though that is worth slightly less than New York’s remainder once converted to US dollars.' },
     ],
     relatedLinks: [
       { title: 'Is $100K a Good Salary in NYC?', url: '/guides/nyc-100k', description: 'The full NYC flagship budget.', category: 'guide' },
@@ -1798,7 +1798,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
       },
     ],
     faq: [
-      { question: 'What is the monthly take-home on SAR 300,000 in Riyadh?', answer: 'Exactly SAR 25,000 per month. With 0% personal income tax and no expatriate payroll deductions, gross pay equals net pay at every salary level.' },
+      { question: 'What is the monthly take-home on SAR 300,000 in Riyadh?', answer: 'Exactly SAR 25,000 per month for an expatriate employee: 0% personal income tax and no expatriate payroll deductions, so gross equals net. Saudi nationals pay GOSI employee contributions (roughly 10% of contributory wages, capped) — around SAR 30,000 a year at this salary — so national take-home is lower.' },
       { question: 'Do expats pay income tax in Saudi Arabia?', answer: 'No. Employment income is untaxed for resident and foreign employees alike under the Income Tax Law administered by ZATCA. Expats are also outside GOSI salary contributions, which apply to Saudi nationals.' },
       { question: 'How much is rent for a 1-bedroom apartment in Riyadh?', answer: 'The headline benchmark is SAR 4,366 per month — Numbeo\'s city-centre average, updated 25 November 2026, with centre listings spanning roughly SAR 3,000–7,500 (the GASTAT-based basket puts studios around SAR 3,500 and 2-bedrooms around SAR 7,500). Expat compounds price above the open-market benchmark.' },
       { question: 'Can a family live comfortably on SAR 25,000 per month in Riyadh?', answer: 'Yes, with the usual Gulf caveat about schooling. A benchmark 2-bedroom costs SAR 7,500 and the basket budgets SAR 2,500 per child per month for childcare; school fees are the swing item, so a schooling allowance matters.' },
@@ -1893,7 +1893,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
       { question: 'Is income tax in Dubai 0% for everyone?', answer: 'Yes. The UAE does not levy personal income tax on salaries for any nationality working in the country.' },
       { question: 'What is the end of service gratuity in Dubai?', answer: 'Under UAE Labour Law, employees who complete at least one year of continuous service receive end-of-service gratuity pay based on their basic salary.' },
       { question: 'How is a Dubai salary package structured?', answer: 'Expat salaries are usually split into Basic Salary (roughly 60%) and Allowances (housing and transport, roughly 40%). Gratuity is calculated only on the basic salary.' },
-      { question: 'Do US expats pay US taxes on Dubai salaries?', answer: 'US citizens must file annual US tax returns. However, the Foreign Earned Income Exclusion (FEIE) excludes up to ~$126,500 of foreign employment earnings from US tax.' },
+      { question: 'Do US expats pay US taxes on Dubai salaries?', answer: 'US citizens must file annual US tax returns. However, the Foreign Earned Income Exclusion (FEIE) excludes up to $132,900 of foreign employment earnings for tax year 2026 from US tax.' },
       { question: 'How much money do you need to live comfortably in Dubai?', answer: 'A single professional needs roughly 18,000 to 25,000 AED per month to live comfortably, rent a modern 1-bedroom, and save regularly.' },
     ],
     relatedLinks: [
@@ -2395,9 +2395,9 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
       },
       {
         id: 'transit-benefit',
-        h2: 'The €49 Deutschland-Ticket advantage',
+        h2: 'The €63 Deutschland-Ticket advantage',
         paragraphs: [
-          'Public transit in Berlin is world-class. With the €49/month Deutschlandticket, residents get unlimited regional train, S-Bahn, U-Bahn, tram, and bus travel across the entire country of Germany without needing a car.',
+          'Public transit in Berlin is world-class. With the €63/month Deutschlandticket, residents get unlimited regional train, S-Bahn, U-Bahn, tram, and bus travel across the entire country of Germany without needing a car.',
         ],
       },
       {

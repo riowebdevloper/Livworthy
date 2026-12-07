@@ -131,6 +131,7 @@ export const trDictionary: I18nDictionary = {
     publicTransit: 'Toplu Taşıma',
     totalMonthlyLiving: 'Toplam Aylık Yaşam Gideri',
     householdTypeSelect: 'Hane Halkı Tipi',
+    benchmarkUnavailable: 'Bu şehir için yaşam maliyeti ölçütü mevcut değil.',
   },
   compare: {
     headline: 'Şehirler Arası Alım Gücü Karşılaştırması',
@@ -205,7 +206,7 @@ export const trDictionary: I18nDictionary = {
   reports: {
     hubTitle: 'Küresel Maaş ve Yaşam Raporları',
     hubSubtitle: 'Alım gücü, vergi yükü ve konut erişilebilirliği üzerine ampirik araştırmalar.',
-    instituteBadge: 'LivWorthy Enstitüsü',
+    instituteBadge: 'LivWorthy',
     modelBadge: 'Deterministik Model 2026',
     globalSalaryWorthTitle: 'Küresel Maaş Değeri Raporu',
     purchasingPowerTitle: 'Reel Alım Gücü Endeksi',

@@ -30,16 +30,16 @@ export const PLATFORM_IDENTITY = {
   tagline: 'Know what your income is really worth.',
   coreDefinition:
     'A global income and living intelligence platform that helps people understand what their income is really worth in a specific location.',
-  establishedYear: 2024,
+  establishedYear: 2025, // user-confirmed founding year (Crunchbase profile, 7 Dec 2026)
   primaryDomain: 'https://www.livworthy.com',
   productionApp: 'https://www.livworthy.com',
-  publisher: 'LivWorthy Financial Research & Intelligence Team',
+  publisher: 'LivWorthy',
   mission:
     'To provide transparent, deterministic, and verifiable financial living intelligence without advertising distortion, AI hallucinations, or synthetic approximations.',
   zeroAiMathPolicy:
-    'LivWorthy strictly prohibits using generative AI or Large Language Models (LLMs) to estimate taxes, calculate cost of living, perform currency conversions, or derive disposable income. All calculations are executed by deterministic code operating on official statutory tables and validated statistical datasets.',
+    'Tax calculations are executed by deterministic code operating on official statutory tables. Cost-of-living baskets are LivWorthy modeled estimates (labelled as such, with per-category sources where available) and currency conversion uses a dated FX snapshot.',
   privacyCommitment:
-    'Anonymous by design. LivWorthy does not require user registration, does not collect personal names, email addresses, or account credentials for calculations, and processes scenarios client-side or ephemerally.',
+    'Anonymous by design. LivWorthy does not require user registration or account credentials for calculations, and processes scenarios client-side or ephemerally. Email addresses are collected only when a visitor explicitly subscribes to the monthly updates list or submits a data-correction report.',
 };
 
 export const CORE_GLOSSARY: GlossaryTerm[] = [
@@ -261,6 +261,15 @@ export const AUTHORITATIVE_SOURCES: SourceCitation[] = [
 ];
 
 export const CORRECTIONS_LOG = [
+  {
+    id: 'corr-2026-001',
+    date: '2026-12-07',
+    jurisdiction: 'Global (calculator data audit)',
+    summary:
+      'Full calculator data audit and fix phase: COL engine no longer substitutes the NYC basket for benchmark-less cities; Singapore CPF modelled with citizen/PR toggle; Netherlands 2026 Box 1 and 30% ruling corrected (€5,240/mo); US state payroll levies (CA SDI, WA PFML/Cares, MA PFML, NY PFL) and NYC school tax credit added (NYC $100K net $5,894/mo); Zurich cantonal Grundtarif model; India guide figures sourced from Finance Act 2025; modeled living-cost baskets and reports relabelled as estimates.',
+    sourceReference: 'Official sources per jurisdiction; see evidence registry CORRECTED 7 Dec 2026 notes',
+    status: 'VERIFIED_AND_DEPLOYED',
+  },
   {
     id: 'corr-2024-001',
     date: '2024-11-15',

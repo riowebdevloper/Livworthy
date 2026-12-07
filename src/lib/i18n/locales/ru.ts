@@ -131,6 +131,7 @@ export const ruDictionary: I18nDictionary = {
     publicTransit: 'Общественный транспорт',
     totalMonthlyLiving: 'Итого ежемесячные расходы',
     householdTypeSelect: 'Тип домохозяйства',
+    benchmarkUnavailable: 'Бенчмарк стоимости жизни для этого города недоступен.',
   },
   compare: {
     headline: 'Сравнение покупательной способности городов',
@@ -205,7 +206,7 @@ export const ruDictionary: I18nDictionary = {
   reports: {
     hubTitle: 'Глобальные зарплатные отчеты',
     hubSubtitle: 'Эмпирические исследования покупательной способности, налоговых клиньев и доступности жилья.',
-    instituteBadge: 'Институт LivWorthy',
+    instituteBadge: 'LivWorthy',
     modelBadge: 'Детерминированная модель 2026',
     globalSalaryWorthTitle: 'Глобальный отчет о ценности зарплат',
     purchasingPowerTitle: 'Индекс реальной покупательной способности',

@@ -144,6 +144,7 @@ export const jaDictionary: I18nDictionary = {
     publicTransit: '公共交通機関・通勤費',
     totalMonthlyLiving: '月間総合生活費',
     householdTypeSelect: '世帯プロファイルの選択',
+    benchmarkUnavailable: 'この都市の生活費ベンチマークは利用できません。',
   },
   compare: {
     headline: '都市間の給与と生活費を徹底比較',
@@ -224,7 +225,7 @@ export const jaDictionary: I18nDictionary = {
     hubTitle: '実証経済学研究＆世界的基準インデックス',
     hubSubtitle:
       '39か国のコア市場における手取り所得残存率、国境を越えた実質購買力、都市別生活費に関する引用可能な公式研究データ。',
-    instituteBadge: '計量経済学研究所',
+    instituteBadge: 'LivWorthy',
     modelBadge: 'AI推測に依存しない確定型数理モデル',
     globalSalaryWorthTitle: '2026年 世界給与実質価値インデックス',
     purchasingPowerTitle: '購買力平価都市間比較レポート',

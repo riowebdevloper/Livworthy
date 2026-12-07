@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X, AlertCircle, CheckCircle2, ShieldAlert, Send } from 'lucide-react';
 import { useI18n } from '../../context/I18nContext';
+import { submitDataCorrection } from '../../api/client';
 
 interface DataCorrectionModalProps {
   isOpen: boolean;
@@ -20,6 +21,8 @@ export const DataCorrectionModal: React.FC<DataCorrectionModalProps> = ({
   const [sourceUrl, setSourceUrl] = useState<string>('');
   const [email, setEmail] = useState<string>('');
   const [submitted, setSubmitted] = useState<boolean>(false);
+  const [submitError, setSubmitError] = useState<string>('');
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 
   React.useEffect(() => {
     if (!isOpen) return;
@@ -32,20 +35,26 @@ export const DataCorrectionModal: React.FC<DataCorrectionModalProps> = ({
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!description.trim()) return;
-
-    // Ephemeral client-side feedback logging
-    console.info('[LivWorthy Transparency Engine] Data correction report submitted:', {
-      topic,
-      jurisdiction,
-      description,
-      sourceUrl,
-      timestamp: new Date().toISOString(),
-    });
-
-    setSubmitted(true);
+    if (description.trim().length < 10 || isSubmitting) return;
+    setIsSubmitting(true);
+    setSubmitError('');
+    try {
+      // Real storage via POST /api/data-corrections (data_corrections table).
+      await submitDataCorrection({
+        topic,
+        jurisdiction: jurisdiction.trim() || undefined,
+        description: description.trim(),
+        sourceUrl: sourceUrl.trim() || undefined,
+        email: email.trim() || undefined,
+      });
+      setSubmitted(true);
+    } catch {
+      setSubmitError(dict.growth.subscribeFailed);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleReset = () => {
@@ -206,9 +215,13 @@ export const DataCorrectionModal: React.FC<DataCorrectionModalProps> = ({
                 >
                   {dict.common.close}
                 </button>
+                {submitError && (
+                  <span role="alert" className="text-xs font-semibold text-red-700">{submitError}</span>
+                )}
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-[#167D75] hover:bg-[#0D524D] text-white font-semibold rounded-lg transition-colors flex items-center space-x-1.5 cursor-pointer shadow-xs"
+                  disabled={isSubmitting}
+                  className="px-4 py-2 bg-[#167D75] hover:bg-[#0D524D] text-white font-semibold rounded-lg transition-colors flex items-center space-x-1.5 cursor-pointer shadow-xs disabled:opacity-60"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>{dict.common.action}</span>

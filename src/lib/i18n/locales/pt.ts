@@ -144,6 +144,7 @@ export const ptDictionary: I18nDictionary = {
     publicTransit: 'Transporte Público',
     totalMonthlyLiving: 'Despesas Mensais Totais de Vida',
     householdTypeSelect: 'Selecionar Perfil Familiar',
+    benchmarkUnavailable: 'Referência de custo de vida indisponível para esta cidade.',
   },
   compare: {
     headline: 'Comparar Salários e Custo de Vida entre Cidades',
@@ -225,7 +226,7 @@ export const ptDictionary: I18nDictionary = {
     hubTitle: 'Pesquisas Empíricas & Índices de Referência',
     hubSubtitle:
       'Estudos abertos e citáveis sobre retenção tributária líquida, poder de compra e remuneração comparada em 39 mercados internacionais.',
-    instituteBadge: 'Instituto de Pesquisa Quantitativa',
+    instituteBadge: 'LivWorthy',
     modelBadge: 'Modelagem Determinística Sem IA Especulativa',
     globalSalaryWorthTitle: 'Índice Global do Valor do Salário 2026',
     purchasingPowerTitle: 'Relatório Comparativo de Poder de Compra',

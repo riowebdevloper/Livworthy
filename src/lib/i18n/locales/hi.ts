@@ -144,6 +144,7 @@ export const hiDictionary: I18nDictionary = {
     publicTransit: 'सार्वजनिक परिवहन',
     totalMonthlyLiving: 'कुल मासिक जीवन यापन व्यय',
     householdTypeSelect: 'परिवार प्रोफ़ाइल चुनें',
+    benchmarkUnavailable: 'इस शहर के लिए जीवन-यापन लागत बेंचमार्क उपलब्ध नहीं है।',
   },
   compare: {
     headline: 'शहरों के बीच वेतन और जीवन लागत की तुलना करें',
@@ -224,7 +225,7 @@ export const hiDictionary: I18nDictionary = {
     hubTitle: 'अनुभवजन्य अनुसंधान एवं मानक सूचकांक',
     hubSubtitle:
       '39 अंतरराष्ट्रीय बाजारों में वैधानिक कर कटौती, वास्तविक वेतन और शहरी क्रय शक्ति का पारदर्शी विश्लेषण।',
-    instituteBadge: 'मात्रात्मक अनुसंधान संस्थान',
+    instituteBadge: 'LivWorthy',
     modelBadge: 'बिना एआई अनुमानों के गणितीय मॉडलिंग',
     globalSalaryWorthTitle: 'वैश्विक वेतन मूल्य सूचकांक 2026',
     purchasingPowerTitle: 'क्रय शक्ति तुलनात्मक रिपोर्ट',

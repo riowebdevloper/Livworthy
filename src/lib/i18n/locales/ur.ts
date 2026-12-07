@@ -144,6 +144,7 @@ export const urDictionary: I18nDictionary = {
     publicTransit: 'پبلک ٹرانسپورٹ',
     totalMonthlyLiving: 'کل ماہانہ اخراجاتِ زندگی',
     householdTypeSelect: 'خاندان کی ساخت کا انتخاب',
+    benchmarkUnavailable: 'اس شہر کے لیے لاگتِ زندگی کا بینچ مارک دستیاب نہیں ہے۔',
   },
   compare: {
     headline: 'شہروں کے درمیان تنخواہ اور اخراجات کا موازنہ',
@@ -224,7 +225,7 @@ export const urDictionary: I18nDictionary = {
     hubTitle: 'تحقیقی رپورٹس اور بین الاقوامی اشاریے',
     hubSubtitle:
       '39 عالمی منڈیوں میں ٹیکس کٹوتیوں، خالص آمدنی اور شہری قوتِ خرید کا شفاف اور تصدیق شدہ تجزیہ۔',
-    instituteBadge: 'انسٹیٹیوٹ برائے شماریاتی تحقیق',
+    instituteBadge: 'LivWorthy',
     modelBadge: 'بغیر فرضی اے آئی کے حسابی ماڈلنگ',
     globalSalaryWorthTitle: 'عالمی تنخواہ کی قدر کا اشاریہ 2026',
     purchasingPowerTitle: 'قوتِ خرید کی تقابلی رپورٹ',

@@ -62,6 +62,16 @@ export const LivingCostBreakdownCard: React.FC<LivingCostBreakdownCardProps> = (
     setIsEditingRent(false);
   };
 
+  if (col.status === 'UNAVAILABLE') {
+    return (
+      <div id="living-cost-breakdown-card" className="bg-amber-50 rounded-2xl border border-amber-200 shadow-xs p-4 sm:p-6 text-sm text-amber-900 leading-relaxed">
+        <strong>{dict.costOfLiving.benchmarkUnavailable || 'Cost-of-living benchmark unavailable for this city.'}</strong>{' '}
+        {col.unavailableReason ||
+          'No verified local benchmark is published yet, so no estimate is shown.'}
+      </div>
+    );
+  }
+
   return (
     <div id="living-cost-breakdown-card" className="bg-[#FFFFFF] rounded-2xl border border-[#DCE3E0] shadow-xs p-4 sm:p-6">
       {/* Header */}

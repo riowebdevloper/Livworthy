@@ -131,6 +131,7 @@ export const msDictionary: I18nDictionary = {
     publicTransit: 'Pengangkutan Awam',
     totalMonthlyLiving: 'Jumlah Kos Sara Hidup Bulanan',
     householdTypeSelect: 'Struktur Keluarga',
+    benchmarkUnavailable: 'Penanda aras kos sara hidup tidak tersedia untuk bandar ini.',
   },
   compare: {
     headline: 'Banding Kuasa Membeli Antara Bandar',
@@ -205,7 +206,7 @@ export const msDictionary: I18nDictionary = {
   reports: {
     hubTitle: 'Laporan Gaji dan Kos Sara Hidup Global',
     hubSubtitle: 'Kajian empirikal mengenai kuasa membeli sebenar, beban cukai dan kemampuan perumahan.',
-    instituteBadge: 'Institut LivWorthy',
+    instituteBadge: 'LivWorthy',
     modelBadge: 'Model Deterministik 2026',
     globalSalaryWorthTitle: 'Laporan Nilai Gaji Global',
     purchasingPowerTitle: 'Indeks Kuasa Membeli Sebenar',

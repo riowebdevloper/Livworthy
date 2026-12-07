@@ -138,7 +138,10 @@ export function runCountryCapabilityConsistencyTests() {
     !mumbaiOutcome.tax.evidenceSourceIds.length,
     'Mumbai tax must not have fabricated statutory tax evidence'
   );
-  assert(mumbaiOutcome.costOfLiving.evidenceSourceIds.length > 0, 'Mumbai COL evidence must be available');
+  // Audit 7 Dec 2026: Mumbai has no local COL benchmark; the engine must
+  // report UNAVAILABLE instead of substituting another city's basket.
+  assert(mumbaiOutcome.costOfLiving.status === 'UNAVAILABLE', 'Mumbai COL must be UNAVAILABLE (no local benchmark)');
+  assert(mumbaiOutcome.costOfLiving.evidenceSourceIds.length === 0, 'Mumbai COL must not carry fabricated evidence');
 
   console.log('ALL COUNTRY CAPABILITY & EVIDENCE ISOLATION TESTS PASSED SUCCESSFULLY.\n');
 }

@@ -34,7 +34,7 @@ export const VERIFIED_CITY_EDITORIAL: Record<string, CityEditorialProfile> = {
     typicalSalaryContext:
       'New York City is a city of extremes when it comes to paychecks. According to BLS and state labor figures, the median full-time wage across the five boroughs sits right around $68,500. If you’re starting out in media, non-profits, or hospitality, expect $55,000 to $75,000. On the other end, mid-to-senior roles in software engineering, investment banking, and corporate law routinely pull $140,000 to $220,000 base pay—with bonuses pushing that much higher.',
     takeHomePayAnalysis:
-      'Living in NYC means paying taxes to three separate governments: Uncle Sam, New York State (4.0% to 10.9%), and the New York City resident income tax (3.08% to 3.88%), plus standard FICA deductions. If you earn $100,000 as a single filer claiming standard deductions under 2026 tax schedules, you don’t take home $8,333 a month—you take home about $5,907 ($70,879 a year). Exactly 29.1% of your gross earnings goes to statutory withholdings before you pay a single bill.',
+      'Living in NYC means paying taxes to three separate governments: Uncle Sam, New York State (4.0% to 10.9%), and the New York City resident income tax (3.08% to 3.88%), plus standard FICA deductions. If you earn $100,000 as a single filer claiming standard deductions under 2026 tax schedules, you don’t take home $8,333 a month—you take home about $5,894 ($70,734 a year). Exactly 29.3% of your gross earnings goes to statutory withholdings before you pay a single bill.',
     housingMarketContext:
       'Rent is where New York hits you hardest. HUD benchmarks a standard 1-bedroom fair market rent at $2,655 across the New York metro area (FY 2026). But if you want to live in prime Manhattan (like the West Village or Flatiron) or trendy Brooklyn (Williamsburg, DUMBO), expect to pay $3,400 to $4,200. Landlords enforce a strict 40x rent rule: to qualify for a $2,655 apartment without a guarantor, you must show at least $106,200 in gross annual income.',
     everydayLivingCosts:
@@ -47,7 +47,7 @@ export const VERIFIED_CITY_EDITORIAL: Record<string, CityEditorialProfile> = {
       'The subway is New York’s greatest financial equalizer. You don’t need a car, which saves you $500 to $900 a month on auto loans, insurance, and parking headaches. The MTA OMNY fare cap ($35 rolling 7-day cap, equivalent to ~$151.67 per month) provides unlimited 24/7 access to the entire transit grid across Manhattan, Brooklyn, Queens, and the Bronx.',
     peerCityComparison:
       'Compared to London, tech and finance salaries in New York are roughly 35% to 50% higher in dollar terms. But higher rents and out-of-pocket healthcare eat up a lot of that premium. Compared to Austin or Miami, living in New York costs you an extra 12% to 14% of your paycheck in direct state and local income taxes.',
-    dataProvenance: 'OBSERVED',
+    dataProvenance: 'DERIVED',
     primarySources: [
       { name: 'US Bureau of Labor Statistics (OEWS)', url: 'https://www.bls.gov/oes/' },
       { name: 'US Department of Housing and Urban Development (HUD FMR)', url: 'https://www.huduser.gov/portal/datasets/fmr.html' },
@@ -76,7 +76,7 @@ export const VERIFIED_CITY_EDITORIAL: Record<string, CityEditorialProfile> = {
       'TfL is the backbone of London. Most people commute via the Tube, buses, Overground, or the Elizabeth line. A Zone 1–2 monthly Travelcard or contactless cap runs about £165, while commuting in from Zone 4 pushes that to around £240. You don’t want a car in inner London—between the £15 daily Congestion Charge, £12.50 ULEZ fee, and pricey parking permits, driving is an expensive headache.',
     peerCityComparison:
       'London gives you universal healthcare through the NHS without health insurance premiums, which is a massive relief compared to the US. But cash compensation lags behind New York or Zurich, meaning you save fewer raw dollars every month.',
-    dataProvenance: 'OBSERVED',
+    dataProvenance: 'DERIVED',
     primarySources: [
       { name: 'UK Office for National Statistics (ASHE / ONS)', url: 'https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/bulletins/annualsurveyofhoursandearnings/2025' },
       { name: 'HM Revenue & Customs (HMRC Statutory Schedules)', url: 'https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027' },
@@ -105,7 +105,7 @@ export const VERIFIED_CITY_EDITORIAL: Record<string, CityEditorialProfile> = {
       'The Dubai Metro is immaculate along Sheikh Zayed Road, but Dubai is fundamentally built around cars. Most expats lease a vehicle (1,600 to 2,400 AED a month), pay Salik highway tolls (4 AED per gate), and budget for fuel.',
     peerCityComparison:
       'Compared to London or New York, the zero-tax environment lets you build wealth dramatically faster. Compared to Singapore, apartments in Dubai give you far more square footage for your money, though summer heat restricts outdoor life for nearly four months.',
-    dataProvenance: 'OBSERVED',
+    dataProvenance: 'DERIVED',
     primarySources: [
       { name: 'Dubai Statistics Center (DSC)', url: 'https://www.dsc.gov.ae/en-us' },
       { name: 'UAE Federal Tax Authority (FTA)', url: 'https://tax.gov.ae/en/' },
@@ -134,7 +134,7 @@ export const VERIFIED_CITY_EDITORIAL: Record<string, CityEditorialProfile> = {
       'The TTC covers the city with subways, streetcars, and buses for CA$156 a month. Suburban commuters rely on GO Transit trains into Union Station. Having a car in downtown Toronto is an expensive headache with parking spots often renting for CA$200 to CA$350 a month.',
     peerCityComparison:
       'Compared to US tech hubs, Toronto salaries look lower once converted to US dollars, and top tax brackets hit sooner. But you get universal provincial healthcare (OHIP), clean streets, and far safer neighborhoods.',
-    dataProvenance: 'OBSERVED',
+    dataProvenance: 'DERIVED',
     primarySources: [
       { name: 'Statistics Canada (Labour Force Survey)', url: 'https://www.statcan.gc.ca/' },
       { name: 'Canada Revenue Agency (CRA Payroll Schedules)', url: 'https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll.html' },
@@ -163,7 +163,7 @@ export const VERIFIED_CITY_EDITORIAL: Record<string, CityEditorialProfile> = {
       'SF is compact and very walkable. Muni buses and light rail get you around town, and BART connects you across the bay. A monthly Muni pass is $81 ($98 including BART within SF). Many tech workers skip public transit entirely and ride private company Wi-Fi shuttles down to Silicon Valley.',
     peerCityComparison:
       'Moving from SF to Austin or Seattle instantly saves you 9% to 10% in state income taxes. But nowhere else in the world matches San Francisco’s sheer concentration of venture capital, senior tech jobs, and startup equity upside.',
-    dataProvenance: 'OBSERVED',
+    dataProvenance: 'DERIVED',
     primarySources: [
       { name: 'US Bureau of Labor Statistics (OEWS SF Metro)', url: 'https://www.bls.gov/oes/' },
       { name: 'California Franchise Tax Board (FTB)', url: 'https://www.ftb.ca.gov' },
@@ -193,7 +193,7 @@ export const VERIFIED_CITY_EDITORIAL: Record<string, CityEditorialProfile> = {
       'You need a car in Austin. Public transit is limited, and the city sprawls. Between car payments, insurance, gas, and tolls on highways like SH 130 and MoPac, expect to budget $450 to $700 a month for getting around.',
     peerCityComparison:
       'Compared to the Bay Area or New York, the state tax savings alone feel like an immediate raise. Compared to Dallas or Houston, Austin rents carry a 15% to 20% lifestyle premium for its outdoor culture, music scene, and Hill Country vibes.',
-    dataProvenance: 'OBSERVED',
+    dataProvenance: 'DERIVED',
     primarySources: [
       { name: 'US Bureau of Labor Statistics (Austin-Round Rock)', url: 'https://www.bls.gov/oes/' },
       { name: 'Texas Comptroller of Public Accounts', url: 'https://comptroller.texas.gov/economy/fiscal-notes/' },
@@ -222,7 +222,7 @@ export const VERIFIED_CITY_EDITORIAL: Record<string, CityEditorialProfile> = {
       'Sydney’s Opal network combines trains, the metro, buses, and ferries. Adult Opal travel is capped at A$50 a week, meaning you can commute as much as you want without spending more than A$200 a month on transit.',
     peerCityComparison:
       'Sydney offers world-class beaches, clean air, and universal healthcare. Compared to Melbourne, Sydney rents run 20% to 25% higher, but harbor views and sunny coastal lifestyle make up for it.',
-    dataProvenance: 'OBSERVED',
+    dataProvenance: 'DERIVED',
     primarySources: [
       { name: 'Australian Bureau of Statistics (ABS)', url: 'https://www.abs.gov.au/statistics/labour/earnings-and-working-conditions' },
       { name: 'Australian Taxation Office (ATO Individual Schedules)', url: 'https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents' },
@@ -248,10 +248,10 @@ export const VERIFIED_CITY_EDITORIAL: Record<string, CityEditorialProfile> = {
     singleVsFamilyContext:
       'A single earner making €55,000 can live a great life in central Berlin with solid savings. Families get strong state support: the government pays €250 a month per child in Kindergeld, and public Kita daycare is essentially tuition-free by law.',
     transportAndMobility:
-      'You do not need a car in Berlin. The BVG network of U-Bahn, S-Bahn, trams, and buses is legendary. Even better, the nationwide Deutschlandticket gives you unlimited local and regional transit across Berlin and all of Germany for just €49 a month.',
+      'You do not need a car in Berlin. The BVG network of U-Bahn, S-Bahn, trams, and buses is legendary. Even better, the nationwide Deutschlandticket gives you unlimited local and regional transit across Berlin and all of Germany for just €63 a month.',
     peerCityComparison:
       'Salaries in Berlin are about 10% to 15% lower than Munich or Frankfurt, but everyday living costs and creative culture make up for the difference. Compared to New York or London, healthcare and rents are vastly more affordable.',
-    dataProvenance: 'OBSERVED',
+    dataProvenance: 'DERIVED',
     primarySources: [
       { name: 'Statistisches Bundesamt (Destatis)', url: 'https://www.destatis.de/EN/Themes/Labour/Earnings/Earnings-Earnings-Differences/Tables/liste-average-gross-monthly-earnings.html' },
       { name: 'Bundesministerium der Finanzen (BMF Lohnsteuertabellen)', url: 'https://www.bmf-steuerrechner.de/' },
@@ -280,7 +280,7 @@ export const VERIFIED_CITY_EDITORIAL: Record<string, CityEditorialProfile> = {
       'Singapore’s MRT subway is spotless, fully air-conditioned, and costs under S$120 a month for heavy commuters. Private cars are intentionally made absurdly expensive through the Certificate of Entitlement (COE) system, which pushes the price of a basic Toyota sedan over S$140,000.',
     peerCityComparison:
       'Compared to New York or London, Singapore’s low tax rates let you keep an extra 20% to 25% of your gross earnings. Compared to Dubai, Singapore offers year-round walkability, lush greenery, and world-class public transit.',
-    dataProvenance: 'OBSERVED',
+    dataProvenance: 'DERIVED',
     primarySources: [
       { name: 'Ministry of Manpower Singapore (MOM Labour Force Survey)', url: 'https://stats.mom.gov.sg/statistics/employment/' },
       { name: 'Inland Revenue Authority of Singapore (IRAS Tax Schedules)', url: 'https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/individual-income-tax-rates' },
@@ -296,7 +296,7 @@ export const VERIFIED_CITY_EDITORIAL: Record<string, CityEditorialProfile> = {
     typicalSalaryContext:
       'Zurich offers some of the highest nominal and real wages in the world. According to the Federal Statistical Office (BFS) and the Statistical Office of Canton Zurich, the median full-time wage across Zurich is approximately 95,000 CHF per year. Entry-level university graduates and administrative personnel commonly earn between 75,000 and 88,000 CHF. Senior software engineers at Google or financial institutions in Zurich West and Enge regularly earn between 140,000 and 190,000 CHF base pay, with quantitative and executive packages reaching 220,000 CHF or higher.',
     takeHomePayAnalysis:
-      'Swiss taxation is layered but remarkably moderate compared to the rest of Western Europe. You pay Federal Direct Tax (Direkte Bundessteuer), Cantonal Tax (Staatssteuer), and Municipal Tax (Gemeindesteuer for the City of Zurich, with a Steuerfuss around 119%). On a 130,000 CHF gross salary for a single filer under 2026 statutory rates, direct federal, cantonal, and municipal taxes total 18,044 CHF (13.9%), while mandatory social security (AHV/IV/EO/ALV at 6.4% / 8,320 CHF) and occupational pension (Pillar 2 / BVG illustrative statutory-minimum employee deduction of 3,213 CHF for age 35–44) take 11,533 CHF. Net take-home pay is approximately 8,369 CHF per month (100,423 CHF annually), representing an effective overall retention rate of 77.2% (22.8% total deductions). Actual pension deductions depend on your age bracket and employer plan regulations.',
+      'Swiss taxation is layered but remarkably moderate compared to the rest of Western Europe. You pay Federal Direct Tax (Direkte Bundessteuer), Cantonal Tax (Staatssteuer), and Municipal Tax (Gemeindesteuer for the City of Zurich, with a Steuerfuss around 119%). On a 130,000 CHF gross salary for a single filer under 2026 statutory rates, direct federal, cantonal, and municipal taxes total 19,215 CHF (14.8%), while mandatory social security (AHV/IV/EO/ALV at 6.4% / 8,320 CHF) and occupational pension (Pillar 2 / BVG illustrative statutory-minimum employee deduction of 3,213 CHF for age 35–44) take 11,533 CHF. Net take-home pay is approximately 8,271 CHF per month (99,252 CHF annually), representing an effective overall retention rate of 76.3% (23.7% total deductions). Actual pension deductions depend on your age bracket and employer plan regulations.',
     housingMarketContext:
       'Finding an apartment in Zurich is competitive, with citywide vacancy rates hovering around 0.1% to 0.3%. The Federal Statistical Office (BFS) benchmarks typical 1-bedroom fair-market rents at 2,250 CHF per month across Canton Zurich. Prime waterfront or central quarters like Kreis 1 (Altstadt), Kreis 2 (Enge), and Kreis 8 (Seefeld) rent for 2,400 to 3,100 CHF. Popular urban districts like Kreis 4 and Kreis 5 rent between 2,200 and 2,600 CHF, while Oerlikon (Kreis 11) or suburban transit towns (Dübi, Wallisellen, Thalwil) offer modern flats between 1,850 and 2,200 CHF. Landlords strictly adhere to the 1/3 income rule (monthly gross should be at least 3x the gross rent).',
     everydayLivingCosts:
@@ -309,7 +309,7 @@ export const VERIFIED_CITY_EDITORIAL: Record<string, CityEditorialProfile> = {
       'Zurich’s public transit system (ZVV and SBB) is globally celebrated for precision and coverage. With clean trams, buses, and S-Bahn trains running every few minutes, owning a personal car is entirely unnecessary inside the city. A monthly ZVV NetzPass for local zones or the ubiquitous SBB Halbtax (half-fare card at ~190 CHF/year) keeps typical monthly transit expenses between 85 and 150 CHF.',
     peerCityComparison:
       'Compared to London, gross salaries in Zurich are 30% to 50% higher, while effective income tax is nearly 15 percentage points lower, generating significantly higher absolute savings. Compared to Berlin, Zurich consumer prices are roughly 60% higher, but net take-home pay is more than double, resulting in superior global purchasing power.',
-    dataProvenance: 'OBSERVED',
+    dataProvenance: 'DERIVED',
     primarySources: [
       { name: 'Eidgenössische Steuerverwaltung (ESTV)', url: 'https://www.estv.admin.ch/en' },
       { name: 'Bundesamt für Statistik (BFS)', url: 'https://www.bfs.admin.ch' },
@@ -338,7 +338,7 @@ export const VERIFIED_CITY_EDITORIAL: Record<string, CityEditorialProfile> = {
       'Unlike New York or London, Miami remains largely car-dependent outside the immediate Brickell and Downtown core (which is served by the free elevated Metromover). Owning an automobile is essential for most professionals. Florida has some of the highest personal auto insurance rates in the country, averaging $200 to $350 per month. Combined with car financing, fuel, and SunPass highway tolls (e.g., Dolphin Expressway, Palmetto, I-95 express lanes), monthly transport costs typically reach $500 to $650.',
     peerCityComparison:
       'Compared to New York City, a $90,000 salary in Miami yields roughly $580 more in net cash every single month due to zero state and local income tax, and median 1-bedroom rents are roughly $500 cheaper ($2,150 vs $2,655 HUD FMR). Compared to Austin (which also features 0% state income tax), Miami rental and auto insurance costs are roughly 15% to 20% higher, but coastal lifestyle and international airport connectivity provide distinct lifestyle value.',
-    dataProvenance: 'OBSERVED',
+    dataProvenance: 'DERIVED',
     primarySources: [
       { name: 'US Bureau of Labor Statistics (OEWS)', url: 'https://www.bls.gov/oes/' },
       { name: 'US Department of Housing and Urban Development (HUD FMR)', url: 'https://www.huduser.gov/portal/datasets/fmr.html' },
@@ -367,8 +367,8 @@ export const VERIFIED_CITY_EDITORIAL: Record<string, CityEditorialProfile> = {
     transportAndMobility:
       'Abu Dhabi is a driving city. The benchmark budgets AED 1,700 a month per car (fuel is inexpensive, but insurance, financing, and the Darb toll system add up), or AED 500 for a rideshare-based month and AED 250 for public transport. Corniche cycling paths and the city’s bus network work for short hops, but most professionals budget for a car from day one.',
     peerCityComparison:
-      'Against Dubai, Abu Dhabi is the quieter, cheaper sibling: the benchmark 1-bedroom here is AED 5,500 against AED 6,800 in Dubai—about 19% less rent for the same 0% tax treatment and the same dirham. Against Riyadh, the comparison flips: Riyadh’s benchmark 1-bedroom (SAR 4,366) undercuts Abu Dhabi on rent, but Abu Dhabi counters with the UAE’s deeper international schooling, healthcare, and flight network.',
-    dataProvenance: 'OBSERVED',
+      'Against Dubai, Abu Dhabi is the quieter, cheaper sibling: the benchmark 1-bedroom here is AED 5,500 against AED 7,200 in Dubai—about 24% less rent for the same 0% tax treatment and the same dirham. Against Riyadh, the comparison flips: Riyadh’s benchmark 1-bedroom (SAR 4,366) undercuts Abu Dhabi on rent, but Abu Dhabi counters with the UAE’s deeper international schooling, healthcare, and flight network.',
+    dataProvenance: 'DERIVED',
     primarySources: [
       { name: 'Statistics Centre Abu Dhabi (SCAD)', url: 'https://www.scad.gov.ae/' },
       { name: 'UAE Federal Tax Authority (FTA)', url: 'https://tax.gov.ae/en/' },
@@ -471,7 +471,7 @@ export const VERIFIED_CITY_EDITORIAL: Record<string, CityEditorialProfile> = {
     typicalSalaryContext:
       'The Dutch modal salary (modaal inkomen) sits around €44,000, and €75,000 — the worked example on this page — is an upper-middle professional wage in the Netherlands’ tech and corporate capital: senior engineers, product specialists, and finance professionals cluster between €65,000 and €95,000 in Amsterdam, well above what the same roles pay in most other Dutch cities. The expat labour market is unusually deep here, which is why the 30% ruling looms so large in local salary conversations — but the standard-basis figures on this page are the ones that apply to everyone.',
     takeHomePayAnalysis:
-      'A €75,000 salary in Amsterdam nets €51,571 a year — €4,298 a month — on the standard resident basis. Box 1 income tax is softened by two credits that come straight off the tax bill: the general tax credit (algemene heffingskorting) and the labour credit (arbeidskorting), both of which phase down as income rises. The result is an effective deduction of 31.2%, well below the headline bracket rates. With the 30% ruling granted, the same salary keeps substantially more — that scenario is deliberately not the basis here. Note also that the mandatory health-insurance premium (benchmark €145 a month) is paid by you to your insurer and never appears as a payslip deduction.',
+      'A €75,000 salary in Amsterdam nets €51,523 a year — €4,294 a month — on the standard resident basis. Box 1 income tax is softened by two credits that come straight off the tax bill: the general tax credit (algemene heffingskorting) and the labour credit (arbeidskorting), both of which phase down as income rises. The result is an effective deduction of 31.3%, well below the headline bracket rates. With the 30% ruling granted, the same salary keeps substantially more — that scenario is deliberately not the basis here. Note also that the mandatory health-insurance premium (benchmark €145 a month) is paid by you to your insurer and never appears as a payslip deduction.',
     housingMarketContext:
       'Housing is Amsterdam’s pressure point. The benchmark 1-bedroom rent is €1,850 a month, with 2-bedrooms at €2,500, in a market where the free sector (vrije sector) is small, contested, and effectively the only option for newcomers — the social sector’s income caps and waiting lists exclude most arriving professionals. At the €75,000 flagship salary, the benchmark 1-bedroom absorbs about 43% of net pay. The practical relief valves are the satellite cities on fast rail lines — Haarlem, Utrecht, Almere — where the same money rents noticeably more space.',
     everydayLivingCosts:
@@ -483,7 +483,7 @@ export const VERIFIED_CITY_EDITORIAL: Record<string, CityEditorialProfile> = {
     transportAndMobility:
       'Amsterdam is the one city on this site where the bicycle is the primary transport system: most residents cycle most trips, and the marginal cost is close to zero. Public transport (GVB plus NS rail) is benchmarked at €110 a month per adult for those who use it heavily. A car is benchmarked at €490 a month and is actively discouraged inside the canal belt — parking permits are wait-listed and expensive. For expats, the transport line is where Amsterdam quietly beats every peer city: the benchmark surplus already assumes you spend on transit, and cycling households keep that money too.',
     peerCityComparison:
-      'Against Berlin, Amsterdam wins the tax comparison and loses the rent comparison: €75,000 here keeps €4,298 a month (31.2% deducted) against Berlin’s verified €4,004 from €80,000 (39.9% deducted) — yet Berlin’s €1,250 benchmark rent leaves it the larger monthly surplus (€1,670 versus roughly €1,100). Against London, Amsterdam offers a similar professional ecosystem with lower headline pay, lower tax friction for ruling-holders, and a housing shortage that rivals London’s. The deciding variable in all three cities is the same: the rent you actually sign, not the salary you negotiate.',
+      'Against Berlin, Amsterdam wins the tax comparison and loses the rent comparison: €75,000 here keeps €4,294 a month (31.3% deducted) against Berlin’s verified €4,004 from €80,000 (39.9% deducted) — yet Berlin’s €1,250 benchmark rent leaves it the larger monthly surplus (€1,670 versus roughly €1,100). Against London, Amsterdam offers a similar professional ecosystem with lower headline pay, lower tax friction for ruling-holders, and a housing shortage that rivals London’s. The deciding variable in all three cities is the same: the rent you actually sign, not the salary you negotiate.',
     dataProvenance: 'DERIVED',
     primarySources: [
       { name: 'Statistics Netherlands (CBS)', url: 'https://www.cbs.nl/' },
@@ -500,7 +500,7 @@ export const VERIFIED_CITY_EDITORIAL: Record<string, CityEditorialProfile> = {
     typicalSalaryContext:
       'Chicago’s individual median full-time income sits around $52,000, and $100,000 — the worked example on this page — is a very strong salary locally: it is the city’s long-running value proposition that a salary which merely survives in New York or San Francisco lives well here. Finance, law, consulting, healthcare, and a deep corporate-headquarters economy pay $90,000 to $150,000 for mid-to-senior professionals, while logistics and manufacturing management anchor the middle. The question Chicago answers better than any other big US city is how much lifestyle a given gross salary actually buys.',
     takeHomePayAnalysis:
-      'A $100,000 salary in Chicago nets $74,367 a year — $6,197 a month. Three deductions share the payslip: federal income tax, FICA (Social Security and Medicare), and Illinois income tax at a flat 4.95% with a small personal exemption. There is no city or county wage tax — the third layer that New York City adds simply does not exist here. Total deductions are 25.6% for a single filer, so the same $100,000 keeps $290 a month more in Chicago than the verified New York figure ($5,907). Illinois’s flat structure also makes the math predictable: raises are taxed at one state rate at every level.',
+      'A $100,000 salary in Chicago nets $74,367 a year — $6,197 a month. Three deductions share the payslip: federal income tax, FICA (Social Security and Medicare), and Illinois income tax at a flat 4.95% with a small personal exemption. There is no city or county wage tax — the third layer that New York City adds simply does not exist here. Total deductions are 25.6% for a single filer, so the same $100,000 keeps $290 a month more in Chicago than the verified New York figure ($5,894). Illinois’s flat structure also makes the math predictable: raises are taxed at one state rate at every level.',
     housingMarketContext:
       'The HUD-benchmarked 1-bedroom rent is $1,800 a month, with 2-bedrooms at $2,350. At the $100,000 flagship salary, that 1-bedroom absorbs about 29% of net pay — right at the 30% affordability line, a position no other top-tier US city on this site matches at the same salary. Lincoln Park, Logan Square, and the West Loop price above the benchmark; Pilsen, Hyde Park, and the far North Side price below it. Chicago’s housing stock is deep and varied, and unlike the coastal markets, the benchmark apartment is findable without broker fees or bidding wars in most neighborhoods.',
     everydayLivingCosts:
@@ -512,7 +512,7 @@ export const VERIFIED_CITY_EDITORIAL: Record<string, CityEditorialProfile> = {
     transportAndMobility:
       'The CTA’s L trains and buses cover the city well, and the benchmark transit allowance is just $75 a month per adult — among the cheapest big-city passes in the US. A car is benchmarked at $580 a month all-in and is genuinely optional inside the city; many households run one only after moving to the suburbs. Winter driving and garage costs push real car ownership above the benchmark for those who keep a vehicle street-parked through a Chicago winter.',
     peerCityComparison:
-      'Against New York, Chicago is the arithmetic winner at equal salary: the same $100,000 keeps $6,197 a month here versus $5,907 in New York, and the benchmark 1-bedroom costs $1,800 versus $2,655 — a combined monthly advantage of roughly $1,420 in surplus terms ($3,080 versus $1,660 after full baskets). Against Seattle, Chicago’s flat state tax costs it a few points of take-home, but its rents run lower. Chicago’s trade is not money — it is winter. On the numbers alone, it is the strongest big-city salary proposition in the United States on this site.',
+      'Against New York, Chicago is the arithmetic winner at equal salary: the same $100,000 keeps $6,197 a month here versus $5,894 in New York, and the benchmark 1-bedroom costs $1,800 versus $2,655 — a combined monthly advantage of roughly $1,420 in surplus terms ($3,080 versus $1,647 after full baskets). Against Seattle, Chicago’s flat state tax costs it a few points of take-home, but its rents run lower. Chicago’s trade is not money — it is winter. On the numbers alone, it is the strongest big-city salary proposition in the United States on this site.',
     dataProvenance: 'DERIVED',
     primarySources: [
       { name: 'US Bureau of Labor Statistics (OEWS)', url: 'https://www.bls.gov/oes/' },
@@ -529,19 +529,19 @@ export const VERIFIED_CITY_EDITORIAL: Record<string, CityEditorialProfile> = {
     typicalSalaryContext:
       'Seattle’s salary distribution is dominated by one industry: mid-level engineering and product roles at the large tech employers benchmark around the $130,000 worked example on this page, with senior roles running $160,000 to $200,000 in base pay before equity. Outside tech, the picture is more ordinary — healthcare, the university, and the port economy pay closer to national medians — which makes Seattle a genuinely two-tier salary city. The figures here are base-salary figures; equity compensation, which can rival salary at senior tech levels, is treated in the tax section rather than the take-home table.',
     takeHomePayAnalysis:
-      'A $130,000 salary in Seattle nets $100,121 a year — $8,343 a month. Washington levies no personal income tax, so the payslip carries federal income tax and FICA only, plus a small WA Cares Fund payroll contribution that applies to most employees: total deductions of 23.0% for a single filer. That is several points lighter than the same salary would bear in California or New York, and it compounds — at the $200,000 band in the table below, Seattle’s effective rate is still only about 25.5%, because there is no state layer stacking on top of the federal brackets as income rises.',
+      'A $130,000 salary in Seattle nets $98,318 a year — $8,193 a month. Washington levies no personal income tax, so the payslip carries federal income tax and FICA, plus Washington Paid Family & Medical Leave premiums and the WA Cares premium: total deductions of 24.4% for a single filer. That is several points lighter than the same salary would bear in California or New York, and it compounds — at higher bands Seattle’s effective rate rises only with the federal brackets, because there is no state income-tax layer stacking on top.',
     housingMarketContext:
       'The HUD-benchmarked 1-bedroom rent is $2,100 a month, with 2-bedrooms at $2,750. At the $130,000 flagship salary, that 1-bedroom absorbs about 25% of net pay — a comfortable burden by big-city standards, reflecting that Seattle rents, while high, have not detached from tech salaries the way San Francisco’s did. Capitol Hill, Ballard, and Fremont price around the benchmark; South Lake Union and downtown price above it; the light-rail corridor south and the Eastside price differently again, with Bellevue often matching Seattle rents for a suburban product.',
     everydayLivingCosts:
       'The single-adult non-housing basket runs about $1,379 a month at a moderate lifestyle: groceries $400, dining $220, utilities $160, internet $70, and mobile $65, before transport and discretionary spending. The benchmark healthcare allowance is $145 a month. Seattle’s hydro-powered electricity is cheap and its summers are mild, so utilities run kind; groceries and dining carry the premium instead, pricing close to other west-coast metros. The basket’s quiet assumption is a tech-employer benefits package — a reader without one should treat the healthcare line as a floor, not an estimate.',
     taxConsiderations:
-      'Washington’s tax structure is the mirror image of most states: no tax on wages, but a high combined sales tax (above 10% in Seattle) that taxes consumption, a state capital-gains tax on long-term gains above a high annual threshold that matters to equity-paid tech workers, and the WA Cares contribution (under 1% of wages) funding long-term-care insurance. For a salary earner, the practical consequence is that take-home is simple and predictable, while the tax cost of living in Seattle shows up in prices and, for senior tech staff, in the treatment of stock gains rather than salary.',
+      'Washington’s tax structure is the mirror image of most states: no tax on wages, but a high combined sales tax (above 10% in Seattle) that taxes consumption, a state capital-gains tax on long-term gains above a high annual threshold that matters to equity-paid tech workers, and the WA Paid Family & Medical Leave and WA Cares premiums funding paid leave and long-term-care insurance. For a salary earner, the practical consequence is that take-home is simple and predictable, while the tax cost of living in Seattle shows up in prices and, for senior tech staff, in the treatment of stock gains rather than salary.',
     singleVsFamilyContext:
       'A single earner on $130,000 keeps roughly $4,860 a month after the full benchmark basket — the largest surplus on this page set, driven by the missing state tax layer. Families face benchmark childcare of $1,400 per child per month, among the highest in the US, and a 2-bedroom benchmark of $2,750; even so, one tech income supports a family in the city in a way that one income cannot in San Francisco or New York, and dual incomes in Seattle reach very high savings rates. The Eastside suburbs are the standard family trade: more space, top-rated schools, similar rents.',
     transportAndMobility:
       'Sound Transit’s light rail now links the airport, downtown, the university, and the Eastside, and the benchmark transit allowance is $99 a month per adult (ORCA). A car is benchmarked at $600 a month and remains common — Seattle’s hills, rain, and dispersed job centers push many households to keep one — but downtown and Capitol Hill residents can plausibly go car-free. Congestion, not price, is the real transport cost: cross-lake commutes at peak hours are the metro’s defining frustration.',
     peerCityComparison:
-      'Against Chicago, Seattle pays more and keeps more: $130,000 here nets $8,343 a month at a 23.0% effective rate, while Chicago’s $100,000 nets $6,197 at 25.6% — but Chicago’s benchmark rent is $300 a month lower, so the surplus gap is narrower than the salary gap. Against New York, Seattle’s cost-of-living index (83.2 on this site’s NYC = 100 scale) understates the real difference for tech workers, because the tax gap widens with income: every additional dollar in New York meets state and city brackets that simply do not exist in Washington.',
+      'Against Chicago, Seattle pays more and keeps more: $130,000 here nets $8,193 a month at a 24.4% effective rate, while Chicago’s $100,000 nets $6,198 at 25.6% — but Chicago’s benchmark rent is $300 a month lower, so the surplus gap is narrower than the salary gap. Against New York, Seattle’s cost-of-living index (83.2 on this site’s NYC = 100 scale) understates the real difference for tech workers, because the tax gap widens with income: every additional dollar in New York meets state and city brackets that simply do not exist in Washington.',
     dataProvenance: 'DERIVED',
     primarySources: [
       { name: 'US Bureau of Labor Statistics (OEWS)', url: 'https://www.bls.gov/oes/' },
@@ -628,14 +628,14 @@ export function renderCityEditorialHtml(cityId: string): string {
       <section class="p-5 bg-slate-50 border border-slate-200 rounded-xl space-y-2 text-xs">
         <div class="flex items-center justify-between">
           <span class="font-bold text-slate-900">Data Provenance:</span>
-          <span class="px-2 py-0.5 rounded font-bold ${profile.dataProvenance === 'OBSERVED' ? 'bg-teal-100 text-teal-800' : 'bg-slate-200 text-slate-800'}">${profile.dataProvenance}</span>
+          <span class="px-2 py-0.5 rounded font-bold bg-slate-200 text-slate-800">${profile.dataProvenance === 'DERIVED' ? 'DERIVED / MODELED ESTIMATE' : profile.dataProvenance}</span>
         </div>
         <div>
           <span class="font-semibold text-slate-700">Primary Official Sources:</span>
           <span class="text-slate-600">${profile.primarySources.map((s) => `<a href="${s.url}" target="_blank" rel="noopener noreferrer" class="underline decoration-slate-300 underline-offset-2 hover:text-teal-700">${s.name}</a>`).join(', ')}</span>
         </div>
         <div class="text-slate-500">
-          Last reviewed: ${profile.lastUpdated} • Methodology: Deterministic statutory tables and spatial consumer price baskets.
+          Last reviewed: ${profile.lastUpdated} • Methodology: Statutory tax tables for tax figures; salary, rent and everyday-cost ranges are LivWorthy modeled estimates unless a source is named inline.
         </div>
       </section>
     </div>

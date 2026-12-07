@@ -142,6 +142,7 @@ export const nlDictionary: I18nDictionary = {
     publicTransit: 'Openbaar Vervoer en Reizen',
     totalMonthlyLiving: 'Totale Maandelijkse Levenskosten',
     householdTypeSelect: 'Samenstelling Huishouden',
+    benchmarkUnavailable: 'Benchmark voor kosten van levensonderhoud niet beschikbaar voor deze stad.',
   },
   compare: {
     headline: 'Steden Vergelijken op Salaris en Koopkracht',
@@ -220,7 +221,7 @@ export const nlDictionary: I18nDictionary = {
   reports: {
     hubTitle: 'LivWorthy Economisch Onderzoekscentrum',
     hubSubtitle: 'Wereldwijde empirische studies over koopkracht, belastingen en internationale mobiliteit.',
-    instituteBadge: 'Geverifieerde LivWorthy Data',
+    instituteBadge: 'LivWorthy',
     modelBadge: 'Deterministisch Model',
     globalSalaryWorthTitle: 'Wereldwijde Salariswaarde Index 2026',
     purchasingPowerTitle: 'Internationaal Koopkrachtpariteit Rapport',

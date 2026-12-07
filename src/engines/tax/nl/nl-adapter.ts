@@ -53,26 +53,40 @@ export class NetherlandsTaxAdapter implements TaxAdapter {
 
     // 1. Box 1 Income Tax & National Insurance (on the fiscal wage, which is
     // the gross wage minus any tax-free 30% ruling allowance)
-    const bracket1Cap = isHistorical2024 ? 75518 : 76817;
-    const bracket1Rate = isHistorical2024 ? 0.3697 : 0.3582;
-    const bracket2Rate = 0.495;
+    // 2026 (Belastingdienst, below AOW age): 35.75% to €38,883
+    // (8.10% income tax + 27.65% premies volksverzekeringen), 37.56% to
+    // €78,426, 49.50% above. Premies are levied only within bracket 1.
+    // CORRECTED 7 Dec 2026 (calculator audit): adapter previously ran 2025
+    // parameters for 2026 and overstated the premie component by ~€10k.
+    const is2026 = taxYear === 2026;
+    const bracket1Cap = isHistorical2024 ? 75518 : is2026 ? 38883 : 76817;
+    const bracket1Rate = isHistorical2024 ? 0.3697 : is2026 ? 0.3575 : 0.3582;
+    const bracket2Cap = is2026 ? 78426 : Infinity;
+    const bracket2Rate = is2026 ? 0.3756 : 0.495;
+    const bracket3Rate = 0.495;
 
     let grossTax = 0;
     if (taxableMajor <= bracket1Cap) {
       grossTax = taxableMajor * bracket1Rate;
-    } else {
+    } else if (taxableMajor <= bracket2Cap) {
       grossTax = bracket1Cap * bracket1Rate + (taxableMajor - bracket1Cap) * bracket2Rate;
+    } else {
+      grossTax =
+        bracket1Cap * bracket1Rate +
+        (bracket2Cap - bracket1Cap) * bracket2Rate +
+        (taxableMajor - bracket2Cap) * bracket3Rate;
     }
 
     // 2. Algemene Heffingskorting (General Tax Credit)
     let generalCredit = 0;
-    const maxGenCredit = isHistorical2024 ? 3362 : 3068;
-    const genThreshold = isHistorical2024 ? 24812 : 28406;
-    const genTaperRate = isHistorical2024 ? 0.0663 : 0.06337;
+    const maxGenCredit = isHistorical2024 ? 3362 : is2026 ? 3115 : 3068;
+    const genThreshold = isHistorical2024 ? 24812 : is2026 ? 29736 : 28406;
+    const genTaperRate = isHistorical2024 ? 0.0663 : is2026 ? 0.06398 : 0.06337;
+    const genZeroAbove = is2026 ? 78426 : bracket1Cap;
 
     if (taxableMajor <= genThreshold) {
       generalCredit = maxGenCredit;
-    } else if (taxableMajor < bracket1Cap) {
+    } else if (taxableMajor < genZeroAbove) {
       generalCredit = Math.max(0, maxGenCredit - (taxableMajor - genThreshold) * genTaperRate);
     }
 
@@ -87,6 +101,17 @@ export class NetherlandsTaxAdapter implements TaxAdapter {
         labourCredit = 5158 + (taxableMajor - 24820) * 0.02471;
       } else {
         labourCredit = Math.max(0, 5532 - (taxableMajor - 39957) * 0.0651);
+      }
+    } else if (is2026) {
+      // Arbeidskorting 2026 (Belastingdienst table, below AOW age)
+      if (taxableMajor <= 11965) {
+        labourCredit = taxableMajor * 0.08324;
+      } else if (taxableMajor <= 25845) {
+        labourCredit = 996 + (taxableMajor - 11965) * 0.31009;
+      } else if (taxableMajor <= 45592) {
+        labourCredit = 5300 + (taxableMajor - 25845) * 0.0195;
+      } else {
+        labourCredit = Math.max(0, 5685 - (taxableMajor - 45592) * 0.0651);
       }
     } else {
       if (taxableMajor <= 11500) {
@@ -103,6 +128,8 @@ export class NetherlandsTaxAdapter implements TaxAdapter {
     const totalCredits = generalCredit + labourCredit;
     const netTax = Math.max(0, grossTax - totalCredits);
 
+    // Premies volksverzekeringen: 27.65% within bracket 1 only
+    // (2026 cap €38,883 → max €10,751.15).
     const volksverzekeringenShare = Math.min(taxableMajor, bracket1Cap) * 0.2765;
     const nationalInsuranceMinor = Math.round(Math.min(netTax, volksverzekeringenShare) * 100);
     const incomeTaxMinor = Math.round(Math.max(0, netTax - nationalInsuranceMinor / 100) * 100);
@@ -147,7 +174,7 @@ export class NetherlandsTaxAdapter implements TaxAdapter {
       });
     }
 
-    const taxRuleVersion = isHistorical2024 ? 'Belastingdienst-2024.1' : `NL-BELASTING-${taxYear}.1`;
+    const taxRuleVersion = isHistorical2024 ? 'Belastingdienst-2024.1' : taxYear === 2026 ? 'NL-BELASTING-2026.2' : `NL-BELASTING-${taxYear}.1`;
 
     return {
       status: 'CALCULATED',
@@ -164,7 +191,7 @@ export class NetherlandsTaxAdapter implements TaxAdapter {
       monthlyNetIncome: fromMinor(Math.round(netIncomeMinor / 12), 'EUR'),
       biweeklyNetIncome: fromMinor(Math.round(netIncomeMinor / 26), 'EUR'),
       effectiveTaxRate: totalDeductionsMinor / (grossMinor || 1),
-      marginalTaxRate: taxableMajor > bracket1Cap ? 0.495 : bracket1Rate,
+      marginalTaxRate: taxableMajor > bracket2Cap ? bracket3Rate : taxableMajor > bracket1Cap ? bracket2Rate : bracket1Rate,
       components,
       taxRuleVersion,
       evidenceSourceIds: rulingAllowanceMinor > 0 ? [evidenceRef, 'belastingdienst-expatregeling-30pct'] : [evidenceRef],

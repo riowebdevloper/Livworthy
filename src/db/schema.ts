@@ -417,6 +417,19 @@ export const newsletterSignups = pgTable('newsletter_signups', {
   updatedAt: timestamp('updated_at').defaultNow().notNull(),
 });
 
+// 19. Data Correction Reports (public transparency form; real storage —
+// previously the modal only console.info'd and showed a fake success)
+export const dataCorrections = pgTable('data_corrections', {
+  id: varchar('id', { length: 64 }).primaryKey(),
+  topic: varchar('topic', { length: 32 }).notNull(),
+  jurisdiction: varchar('jurisdiction', { length: 128 }),
+  description: text('description').notNull(),
+  sourceUrl: text('source_url'),
+  email: varchar('email', { length: 254 }),
+  status: varchar('status', { length: 32 }).notNull().default('RECEIVED'),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+});
+
 // 17. Google Search Console Performance Records
 export const gscPerformanceRecords = pgTable('gsc_performance_records', {
   id: varchar('id', { length: 128 }).primaryKey(),

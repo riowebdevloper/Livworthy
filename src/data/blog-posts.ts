@@ -67,9 +67,9 @@ export const BLOG_POSTS: BlogPost[] = [
     readingMinutes: 5,
     heroStats: [
       { label: 'Gross salary (NYC offer)', value: '$100,000 / year', note: 'The number on the offer letter' },
-      { label: 'Total deductions', value: '29.1%', note: 'Tax + social contributions' },
-      { label: 'Net take-home', value: '$5,907 / month', note: 'The number you actually live on' },
-      { label: 'Left after rent', value: '~$1,660 / month', note: 'After typical rent of ~$2,655' },
+      { label: 'Total deductions', value: '29.3%', note: 'Tax + social contributions' },
+      { label: 'Net take-home', value: '$5,894 / month', note: 'The number you actually live on' },
+      { label: 'Left after rent', value: '~$1,647 / month', note: 'After typical rent of ~$2,655' },
     ],
     sections: [
       {
@@ -83,8 +83,8 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'A real example: $100,000 in New York City',
         paragraphs: [
-          'Take a concrete case: a $100,000 gross salary in New York City. Run it through the actual deduction rules and the total taken out comes to about 29.1% — [federal income tax](https://www.irs.gov/filing/federal-income-tax-rates-and-brackets), [New York State tax](https://www.tax.ny.gov/pdf/publications/withholding/nys50_t_nys.pdf), New York City tax, plus [Social Security and Medicare contributions](https://www.ssa.gov/oact/progdata/taxRates.html). What survives is a net take-home of $5,907 a month.',
-          'Now put that net pay up against real life in the city. A [typical one-bedroom rent](https://www.huduser.gov/portal/datasets/fmr.html) runs to roughly $2,655 a month, which comes straight off the top of that $5,907. After rent and the rest of everyday living costs, a careful budget on this salary leaves around $1,660 a month that can actually go to savings. That is a perfectly workable life — but it is a very different picture from the one "$100K in New York" paints in your head when you first read the offer.',
+          'Take a concrete case: a $100,000 gross salary in New York City. Run it through the actual deduction rules and the total taken out comes to about 29.3% — [federal income tax](https://www.irs.gov/filing/federal-income-tax-rates-and-brackets), [New York State tax](https://www.tax.ny.gov/pdf/publications/withholding/nys50_t_nys.pdf), New York City tax, plus [Social Security and Medicare contributions](https://www.ssa.gov/oact/progdata/taxRates.html). What survives is a net take-home of $5,894 a month.',
+          'Now put that net pay up against real life in the city. A [typical one-bedroom rent](https://www.huduser.gov/portal/datasets/fmr.html) runs to roughly $2,655 a month, which comes straight off the top of that $5,894. After rent and the rest of everyday living costs, a careful budget on this salary leaves around $1,647 a month that can actually go to savings. That is a perfectly workable life — but it is a very different picture from the one "$100K in New York" paints in your head when you first read the offer.',
           'None of this means the offer is bad. It means the offer letter is an incomplete document. It tells you what the job pays; it says nothing about what the job leaves you.',
         ],
       },
@@ -129,7 +129,7 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: 'salary-needed-to-live-in-nyc',
     title: 'How Much Salary Do You Actually Need to Live in New York City?',
     description:
-      'About $89,300 gross covers a standard single-person life in New York City. Here is the backwards math: the rent, the 29.1% tax stack, and the 40x rule landlords screen you with.',
+      'About $89,300 gross covers a standard single-person life in New York City. Here is the backwards math: the rent, the 29.3% tax stack, and the 40x rule landlords screen you with.',
     excerpt:
       'Most people ask what a salary gets them in New York. The better question runs the other way: pick the life first, then find the salary that pays for it. For a standard single-person basket, that salary is about $89,300.',
     date: '2026-12-06',
@@ -138,7 +138,7 @@ export const BLOG_POSTS: BlogPost[] = [
     heroStats: [
       { label: 'Salary needed (single, NYC)', value: '≈ $89,300 / year', note: 'Gross, to cover the standard basket' },
       { label: 'Typical 1-bed rent', value: '$2,655 / month', note: 'The biggest line in the basket' },
-      { label: 'Take-home on $100K', value: '$5,907 / month', note: 'After 29.1% total deductions' },
+      { label: 'Take-home on $100K', value: '$5,894 / month', note: 'After 29.3% total deductions' },
       { label: 'The 40x rule', value: '$4,200 rent → $168,000', note: 'Gross salary a landlord asks for' },
     ],
     sections: [
@@ -154,8 +154,8 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: 'Step one: start with the rent',
         paragraphs: [
           'Start with the biggest line in the basket, because in New York it isn\'t close. A typical one-bedroom rents for about $2,655 a month — in line with the US Department of Housing and Urban Development\'s [Fair Market Rent figures](https://www.huduser.gov/portal/datasets/fmr.html) for the city, and the rent we use across our New York worked examples.',
-          'To feel what that rent does, hold it against a real paycheck. On a $100,000 salary, take-home pay in NYC is $5,907 a month. The rent alone takes $2,655 of it — about 45%. Before groceries, before transit, before a single dollar of fun, almost half the month\'s money is already spoken for.',
-          'After rent, that leaves about $3,252 of the $5,907 for everything else — food, transport, utilities, your phone, your life. And here is the honest part: in a careful budget, roughly $1,660 of that survives to the end of the month as savings. The rest is simply what living in this city costs, month after month.',
+          'To feel what that rent does, hold it against a real paycheck. On a $100,000 salary, take-home pay in NYC is $5,894 a month. The rent alone takes $2,655 of it — about 45%. Before groceries, before transit, before a single dollar of fun, almost half the month\'s money is already spoken for.',
+          'After rent, that leaves about $3,252 of the $5,894 for everything else — food, transport, utilities, your phone, your life. And here is the honest part: in a careful budget, roughly $1,647 of that survives to the end of the month as savings. The rest is simply what living in this city costs, month after month.',
           'That\'s the shape of the basket the salary has to cover. Our [2026 Salary-to-Rent Index](/reports/salary-to-rent-index) measures this same squeeze across the world\'s major metros, and New York sits near the top of it — which is exactly why the gross salary needed here surprises people.',
         ],
       },
@@ -163,9 +163,9 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: 'Step two: push the basket back through the tax stack',
         paragraphs: [
           'Here\'s where most salary-needed articles quietly cheat. They take the monthly costs, multiply by twelve, and call the result the salary you need. In New York that shortcut is wrong by tens of thousands of dollars, because rent is paid out of net pay — and net is what survives one of the heaviest deduction stacks in the country.',
-          'On $100,000 in NYC, total deductions come to 29.1% of gross. The stack has four layers: [federal income tax](https://www.irs.gov/filing/federal-income-tax-rates-and-brackets), [New York State tax](https://www.tax.ny.gov/pdf/publications/withholding/nys50_t_nys.pdf), New York City\'s own resident income tax, and [Social Security and Medicare contributions](https://www.ssa.gov/oact/progdata/taxRates.html). Very few American cities add a city tax on top of a state tax. New York does, and it\'s a big reason the same salary feels smaller here than almost anywhere else in the US.',
+          'On $100,000 in NYC, total deductions come to 29.3% of gross. The stack has four layers: [federal income tax](https://www.irs.gov/filing/federal-income-tax-rates-and-brackets), [New York State tax](https://www.tax.ny.gov/pdf/publications/withholding/nys50_t_nys.pdf), New York City\'s own resident income tax, and [Social Security and Medicare contributions](https://www.ssa.gov/oact/progdata/taxRates.html). Very few American cities add a city tax on top of a state tax. New York does, and it\'s a big reason the same salary feels smaller here than almost anywhere else in the US.',
           'So the salary-needed question has to run backwards. Fix the basket first — the rent, the everyday costs, a normal month. Then ask what gross salary, after the city takes its roughly three-in-ten cut, actually leaves that basket covered. Run it with the real deduction rules instead of a guessed percentage, and for the standard New York basket the answer lands at approximately $89,300 gross.',
-          'And the $100,000 example shows you where that line sits in real life. At $100K you\'re past it — the basket is covered and about $1,660 a month still reaches savings. That\'s why $100K works in New York without ever feeling generous. We walk that full example line by line in our [guide to living on $100K in NYC](/guides/nyc-100k).',
+          'And the $100,000 example shows you where that line sits in real life. At $100K you\'re past it — the basket is covered and about $1,647 a month still reaches savings. That\'s why $100K works in New York without ever feeling generous. We walk that full example line by line in our [guide to living on $100K in NYC](/guides/nyc-100k).',
         ],
       },
       {
@@ -208,10 +208,10 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'Frequently asked questions',
         paragraphs: [
-          'How much rent can I afford on a $100K salary in NYC? By the landlords\' 40x rule, up to $2,500 a month. The catch is that a typical one-bedroom runs about $2,655 — roughly 45% of the $5,907 monthly take-home — so plenty of $100K earners end up slightly above the rule, or looking outside Manhattan.',
+          'How much rent can I afford on a $100K salary in NYC? By the landlords\' 40x rule, up to $2,500 a month. The catch is that a typical one-bedroom runs about $2,655 — roughly 45% of the $5,894 monthly take-home — so plenty of $100K earners end up slightly above the rule, or looking outside Manhattan.',
           'What is the 40x rule in NYC renting? It\'s the screening rule most New York landlords use: your gross annual salary must be at least 40 times the monthly rent. A $4,200 rent therefore needs a salary of about $168,000. It\'s a landlord\'s rule of thumb, not a law — and it\'s calculated on gross pay, even though rent is paid out of net.',
-          'How much can I save a month on $100K in NYC? Around $1,660 a month, once the $5,907 take-home has covered the $2,655 rent and everyday living costs. Rent is the swing factor in the whole budget: every $200 less in rent is roughly $200 more that can be saved.',
-          'Can I live alone on a $100K salary in NYC? Yes. After the $2,655 rent, about $3,252 of the $5,907 take-home remains for everything else. That\'s tight for Manhattan, but genuinely workable across much of Brooklyn and Queens — living alone is doable on $100K; it\'s the savings rate, not survival, that the rent squeezes.',
+          'How much can I save a month on $100K in NYC? Around $1,647 a month, once the $5,894 take-home has covered the $2,655 rent and everyday living costs. Rent is the swing factor in the whole budget: every $200 less in rent is roughly $200 more that can be saved.',
+          'Can I live alone on a $100K salary in NYC? Yes. After the $2,655 rent, about $3,252 of the $5,894 take-home remains for everything else. That\'s tight for Manhattan, but genuinely workable across much of Brooklyn and Queens — living alone is doable on $100K; it\'s the savings rate, not survival, that the rent squeezes.',
         ],
       },
     ],
@@ -254,7 +254,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'Step one: what actually lands in your account?',
         paragraphs: [
-          'In most of the cities we write about, step one is a subtraction. In New York, a $100,000 salary loses 29.1% to deductions before you see a cent, as we showed in [our gross vs net salary breakdown](/blog/gross-vs-net-salary-explained). In London, a £75,000 salary arrives as £4,505 a month. The offer letter and the paycheck are simply different documents.',
+          'In most of the cities we write about, step one is a subtraction. In New York, a $100,000 salary loses 29.3% to deductions before you see a cent, as we showed in [our gross vs net salary breakdown](/blog/gross-vs-net-salary-explained). In London, a £75,000 salary arrives as £4,505 a month. The offer letter and the paycheck are simply different documents.',
           'Dubai skips that entire step. The UAE has no personal income tax, so there is nothing withheld from an employee\'s wages — the [UAE Federal Tax Authority](https://tax.gov.ae/en/) administers taxes like VAT and corporate tax, but neither of those touches your payslip. AED 300,000 divided by twelve is AED 25,000, and AED 25,000 is your take-home. Gross equals net.',
           'One clarifying aside, because this confuses people: "tax-free" describes your salary, not your whole life in the UAE. You will still pay VAT on much of what you buy, and businesses pay corporate tax. But those are costs baked into prices and company accounts — they never appear as a deduction between your offer letter and your bank account. And for employment income, there is no personal tax return for you to file, either.',
         ],

@@ -144,6 +144,7 @@ export const zhDictionary: I18nDictionary = {
     publicTransit: '公共交通与通勤支出',
     totalMonthlyLiving: '每月综合生活总支出',
     householdTypeSelect: '选择家庭配置画像',
+    benchmarkUnavailable: '该城市的生活成本基准暂不可用。',
   },
   compare: {
     headline: '跨城市薪酬与生活成本对比',
@@ -224,7 +225,7 @@ export const zhDictionary: I18nDictionary = {
     hubTitle: '实证研究与全球基准指数',
     hubSubtitle:
       '涵盖39个核心国家市场的跨国薪酬、法定净留存率及都会购买力透明研究数据集。',
-    instituteBadge: '定量经济学研究中心',
+    instituteBadge: 'LivWorthy',
     modelBadge: '零虚构AI确定性建模',
     globalSalaryWorthTitle: '2026全球薪资价值指数报告',
     purchasingPowerTitle: '全球都会购买力平价对比报告',

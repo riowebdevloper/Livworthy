@@ -26,7 +26,7 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     salaryMajor: 100_000,
     currency: 'USD',
     headlineSummary: 'For a single earner living independently in a typical 1-bedroom apartment, $100,000 is a viable, moderate salary in New York City.',
-    lifestyleContext: 'Yields $5,907/month ($70,879/year) in net take-home pay after federal, NY State, and NYC resident income taxes (29.1% effective rate). After baseline housing ($2,655/mo HUD FY2026 Fair Market Rent), food, and transit, you retain ~$1,660/month in uncommitted discretionary savings.',
+    lifestyleContext: 'Yields $5,894/month ($70,734/year) in net take-home pay after federal, NY State, and NYC resident income taxes (29.3% effective rate). After baseline housing ($2,655/mo HUD FY2026 Fair Market Rent), food, and transit, you retain ~$1,647/month in uncommitted discretionary savings.',
     benchmarkContext: 'Exceeds the median individual worker earnings in NYC (~$65,000) while positioning earners comfortably above essential baseline expenses.',
   },
   'nyc-150k': {
@@ -38,7 +38,7 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     salaryMajor: 150_000,
     currency: 'USD',
     headlineSummary: 'At $150,000, a single professional can live comfortably in prime Manhattan, Brooklyn, or Queens neighborhoods while saving aggressively.',
-    lifestyleContext: 'Delivers $8,343/month ($100,121/year) in net take-home pay under 2026 statutory tax law (33.3% effective rate). After a 1-bedroom apartment ($2,655 HUD FMR to $3,250 prime), monthly uncommitted cash flow exceeds $2,500 for investing and leisure.',
+    lifestyleContext: 'Delivers $8,341/month ($100,089/year) in net take-home pay under 2026 statutory tax law (33.3% total deductions incl. NY Paid Family Leave, after the NYC school tax credit). After a 1-bedroom apartment ($2,655 HUD FMR to $3,250 prime), monthly uncommitted cash flow exceeds $2,500 for investing and leisure.',
     benchmarkContext: 'Places an earner in the top 15% of individual income earners in the NYC metro area.',
   },
   'sf-150k': {
@@ -50,7 +50,7 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     salaryMajor: 150_000,
     currency: 'USD',
     headlineSummary: 'In the high-cost San Francisco Bay Area, $150,000 provides a comfortable living standard for single professionals.',
-    lifestyleContext: 'Yields roughly $8,641/month after California state and federal taxes (30.9% effective rate). After rent in popular neighborhoods (~$2,650/mo) and tech hub living costs, monthly surplus remains strong (~$4,500/mo).',
+    lifestyleContext: 'Yields roughly $8,491/month after federal tax, FICA, California state tax and CA SDI (32.1% total deductions). After rent in popular neighborhoods (~$2,650/mo) and tech hub living costs, monthly surplus remains strong (~$4,500/mo).',
     benchmarkContext: 'Aligned with mid-level tech compensation while well above the citywide individual median.',
   },
   'sf-200k': {
@@ -98,7 +98,7 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     salaryMajor: 130_000,
     currency: 'USD',
     headlineSummary: 'With no Washington state personal income tax, $130,000 provides high take-home power in the Pacific Northwest tech capital.',
-    lifestyleContext: 'Retains ~$8,343/month in net income (23.0% effective rate with 0% WA state personal income tax). Even after typical 1-bedroom rent (~$2,100), single earners have over $4,800 in monthly disposable income.',
+    lifestyleContext: 'Retains ~$8,193/month in net income (24.4% total deductions; 0% WA state personal income tax, but WA PFML + WA Cares premiums apply). Even after typical 1-bedroom rent (~$2,100), single earners have over $4,650 in monthly disposable income.',
     benchmarkContext: 'Sits near mid-level engineering benchmarks across Microsoft and Amazon ecosystems.',
   },
   'la-120k': {
@@ -122,7 +122,7 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     salaryMajor: 110_000,
     currency: 'USD',
     headlineSummary: '$110,000 provides financial security in Boston\'s biotech, higher-ed, and financial hub.',
-    lifestyleContext: 'Delivers ~$6,745/month net under Massachusetts 5% flat income tax (26.4% effective rate). After rent (~$2,500/mo) and MBTA costs, monthly discretionary buffer is ~$2,700.',
+    lifestyleContext: 'Delivers ~$6,702/month net under Massachusetts 5% flat income tax plus MA PFML (26.9% total deductions). After rent (~$2,500/mo) and MBTA costs, monthly discretionary buffer is ~$2,700.',
     benchmarkContext: 'Strong professional wage exceeding the metro area median earner by roughly 45%.',
   },
   'miami-90k': {
@@ -150,7 +150,7 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     salaryMajor: 75_000,
     currency: 'GBP',
     headlineSummary: 'A £75,000 annual salary puts you in the top 10% of individual income earners in London.',
-    lifestyleContext: 'Results in approximately £4,505/month (£54,057/year) net pay under HMRC PAYE and NI Class 1 (27.9% effective tax rate). After typical Zone 2 rent (£1,950), TfL transit, and council tax, discretionary savings average ~£1,340/month.',
+    lifestyleContext: 'Results in approximately £4,505/month (£54,057/year) net pay under HMRC PAYE and NI Class 1 (27.9% effective tax rate). After typical Zone 2 rent (£1,950) and the benchmark living basket (£1,270, incl. TfL transit; council tax varies by borough and is not included), discretionary savings average ~£1,285/month before council tax.',
     benchmarkContext: 'More than 70% higher than the London median full-time wage (~£44,000), affording good financial flexibility.',
   },
   'london-100k': {
@@ -214,7 +214,7 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     salaryMajor: 300_000,
     currency: 'AED',
     headlineSummary: 'With 0% statutory personal income tax on employment income, 300,000 AED/year (25,000 AED/month) offers an exceptional quality of life in Dubai.',
-    lifestyleContext: 'Monthly gross of 25,000 AED is fully received with 0% payroll tax deductions. After modern 1-bedroom rent (~6,800 AED), utilities with 5% housing fee, car lease, and lifestyle dining, monthly uncommitted savings average ~13,220 AED.',
+    lifestyleContext: 'Monthly gross of 25,000 AED is fully received with 0% payroll tax deductions. After Marina 1-bedroom rent (AED 7,200 benchmark) and the full benchmark living basket, monthly uncommitted savings average about AED 9,200.',
     benchmarkContext: 'Represents a senior managerial or professional tier package in the UAE corporate landscape.',
   },
   'dubai-500k': {
@@ -254,7 +254,7 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     salaryMajor: 300_000,
     currency: 'SAR',
     headlineSummary: 'With 0% personal income tax, SAR 300,000/year (SAR 25,000/month) is a strong professional salary in Riyadh — and rent takes a far smaller bite than in Dubai.',
-    lifestyleContext: 'Yields the full SAR 25,000/month (SAR 300,000/year) in net take-home pay: the verified ZATCA engine applies 0% income tax on salaries and 0% employee payroll deductions. After the benchmark basket — 1-bedroom rent (SAR 4,366/mo, Numbeo city-centre average), utilities, groceries, dining, a car, and everyday spending totalling ~SAR 9,826/month — you retain ~SAR 15,174/month in uncommitted savings.',
+    lifestyleContext: 'Yields the full SAR 25,000/month (SAR 300,000/year) in net take-home pay: the verified ZATCA engine applies 0% income tax on salaries and 0% employee payroll deductions for expatriate employees. Saudi nationals pay GOSI employee contributions (roughly 10% of contributory wages, capped) — at SAR 300,000 that is roughly SAR 30,000 a year less in cash take-home, which this expatriate-basis figure does not model. After the benchmark basket — 1-bedroom rent (SAR 4,366/mo, Numbeo city-centre average), utilities, groceries, dining, a car, and everyday spending totalling ~SAR 9,826/month — you retain ~SAR 15,174/month in uncommitted savings.',
     benchmarkContext: 'Riyadh’s cost-of-living index is 58.4 (NYC = 100), and benchmark rent absorbs just 17.5% of net pay versus 28.8% for the equivalent Dubai flagship package.',
   },
 
@@ -338,7 +338,7 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     salaryMajor: 80_000,
     currency: 'EUR',
     headlineSummary: '€80,000 per year is an excellent upper-tier professional salary in Berlin.',
-    lifestyleContext: 'Produces €4,004/month (€48,049/year) net under Tax Class 1 after German wage tax (€15,694/year) and social contributions (€16,257/year) (39.9% effective rate). With Berlin rent (~€1,250 Warmmiete) and essentials (€1,084/month), savings reach ~€1,670/month.',
+    lifestyleContext: 'Produces €4,004/month (€48,049/year) net under Tax Class 1 after German wage tax (€15,694/year) and social contributions (€16,257/year) (39.9% effective rate). With Berlin rent (~€1,250 Warmmiete) and essentials (€1,098/month), savings reach ~€1,656/month.',
     benchmarkContext: 'Far above the Berlin median wage (~€46,000), offering high purchasing power and cultural lifestyle flexibility.',
   },
   'munich-90k': {
@@ -382,7 +382,7 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     salaryMajor: 75_000,
     currency: 'EUR',
     headlineSummary: '€75,000 is an upper-middle professional wage in the Netherlands tech and corporate capital.',
-    lifestyleContext: 'Yields ~€4,298/month net (31.2% effective rate) under Box 1 personal income tax and healthcare contributions. With Amsterdam rents around €1,850/mo, earners retain ~€1,100/mo in savings.',
+    lifestyleContext: 'Yields ~€4,294/month net (31.3% effective rate) under Box 1 personal income tax and healthcare contributions. With Amsterdam rents around €1,850/mo, earners retain ~€1,100/mo in savings.',
     benchmarkContext: 'Far above the Dutch modal salary (modaal inkomen ~€44,000).',
   },
 
@@ -430,7 +430,7 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     salaryMajor: 130_000,
     currency: 'CHF',
     headlineSummary: 'CHF 130,000 is a very competitive salary in Switzerland, yielding massive global disposable savings.',
-    lifestyleContext: 'Under federal and Zurich cantonal tax schedules, net monthly salary is CHF 8,369 (CHF 100,423/year, 22.8% effective rate). Even with Zurich living costs (CHF 2,250 rent, CHF 450 health insurance), monthly savings reach CHF 4,000+.',
+    lifestyleContext: 'Under the federal Grundtarif and Zurich cantonal/municipal schedules (Grundtarif × 214%), net monthly salary is about CHF 8,271 (CHF 99,252/year, 23.7% total deductions incl. social contributions; BVG minimum age 35–44, excl. NBU and church tax). Even with Zurich living costs (CHF 2,250 rent, CHF 380 benchmark health insurance), monthly savings reach about CHF 4,141 on the benchmark basket.',
     benchmarkContext: 'Matches senior professional benchmarks in one of the world’s most prosperous economies.',
   },
 
@@ -458,12 +458,12 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     salaryMajor: 180_000,
     currency: 'SGD',
     headlineSummary: 'S$180,000 per year represents an elite expat and leadership compensation package in Southeast Asia\'s financial hub.',
-    lifestyleContext: 'Delivers ~S$13,538/month take-home (9.8% effective tax). Accommodates prime central condo living (S$3,600–5,000/mo) while banking over S$8,300/month in liquid investments.',
+    lifestyleContext: 'Delivers ~S$13,553/month take-home on the expatriate (Employment Pass, no CPF) basis (9.7% effective tax after Earned Income Relief); citizens/PRs pay employee CPF on top. Accommodates prime central condo living (S$3,600–5,000/mo) while banking over S$8,300/month in liquid investments.',
     benchmarkContext: 'Senior management and banking director compensation tier.',
   },
 
   // ==========================================
-  // INDIA (Cost of Living Modeled; Statutory Tax Under Verification)
+  // INDIA (tax computed from Finance Act 2025 s.115BAC slabs, audit 7 Dec 2026; no COL benchmark published)
   // ==========================================
   'mumbai-25lakh': {
     slug: 'mumbai-25lakh',
@@ -473,9 +473,9 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     regionId: 'IN-MH',
     salaryMajor: 2_500_000,
     currency: 'INR',
-    headlineSummary: '₹25,00,000 annually places an earner in the top 3% of income earners in urban India.',
-    lifestyleContext: 'Under Section 115BAC New Tax Regime estimates (~₹1,68,000/month indicative take-home; statutory engine currently under verification), rent (₹45,000) and living costs in prime Western Suburbs or Navi Mumbai leave upwards of ₹85,000/month for long-term investments.',
-    benchmarkContext: 'Substantially above typical corporate starting brackets; local cost-of-living is statistically modeled while dedicated statutory tax withholding remains in verification status.',
+    headlineSummary: '₹25,00,000 a year is a senior corporate salary in Mumbai.',
+    lifestyleContext: 'Income tax under the Section 115BAC new regime (FY 2025-26 slabs, ₹75,000 standard deduction, 4% health and education cess) is ₹3,19,800 a year, leaving ₹21,80,200 a year — about ₹1,81,683 a month — before employee provident fund and Maharashtra professional tax, which depend on your salary structure. Rent and living costs vary widely between the Western Suburbs, central Mumbai and Navi Mumbai, so savings capacity depends on the neighbourhood you choose.',
+    benchmarkContext: 'Tax figure computed from Finance Act 2025 Section 115BAC slabs; LivWorthy does not yet publish a verified Mumbai cost-of-living benchmark or India tax engine, so no rent or savings estimate is shown.',
   },
   'bengaluru-25lakh': {
     slug: 'bengaluru-25lakh',
@@ -486,8 +486,8 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     salaryMajor: 2_500_000,
     currency: 'INR',
     headlineSummary: '₹25 Lakh is a premier tech salary in Bengaluru (India\'s Silicon Valley), enabling affluent living in Indiranagar, HSR Layout, or Koramangala.',
-    lifestyleContext: 'Yields ~₹1,68,000/month indicative net pay under Section 115BAC estimates (statutory engine currently under verification). With spacious 2BHK rents around ₹38,000, tech professionals easily save over ₹90,000/month.',
-    benchmarkContext: 'Standard for senior software engineers (SDE-2 / SDE-3); local cost-of-living is statistically modeled while dedicated statutory tax withholding remains in verification status.',
+    lifestyleContext: 'Income tax under the Section 115BAC new regime (FY 2025-26 slabs, ₹75,000 standard deduction, 4% health and education cess) is ₹3,19,800 a year, leaving ₹21,80,200 a year — about ₹1,81,683 a month — before employee provident fund and Karnataka professional tax, which depend on your salary structure. Rents in Indiranagar, HSR Layout and Koramangala differ enough that savings capacity depends on where you live.',
+    benchmarkContext: 'Tax figure computed from Finance Act 2025 Section 115BAC slabs; LivWorthy does not yet publish a verified Bengaluru cost-of-living benchmark or India tax engine, so no rent or savings estimate is shown.',
   },
   'mumbai-15lakh': {
     slug: 'mumbai-15lakh',
@@ -498,8 +498,8 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     salaryMajor: 1_500_000,
     currency: 'INR',
     headlineSummary: '₹15,00,000 annually provides a respectable, comfortable middle-class living in India\'s financial capital.',
-    lifestyleContext: 'Yields ~₹1,07,000/month indicative net take-home after standard deduction and Sec 115BAC slabs (statutory engine currently under verification). Covers a 1BHK apartment in suburban Mumbai (~₹28,000) with ₹40,000+ left for SIPs and savings.',
-    benchmarkContext: 'Upper quartile of early-to-mid career corporate professionals in Mumbai; statutory tax withholding remains in verification status.',
+    lifestyleContext: 'Income tax under the Section 115BAC new regime (FY 2025-26 slabs, ₹75,000 standard deduction, 4% health and education cess) is ₹97,500 a year, leaving ₹14,02,500 a year — about ₹1,16,875 a month — before employee provident fund and Maharashtra professional tax, which depend on your salary structure.',
+    benchmarkContext: 'Tax figure computed from Finance Act 2025 Section 115BAC slabs; LivWorthy does not yet publish a verified Mumbai cost-of-living benchmark or India tax engine, so no rent or savings estimate is shown.',
   },
 
   // ==========================================

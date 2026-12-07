@@ -101,8 +101,6 @@ export const Footer: React.FC<FooterProps> = ({
   onSelectCity,
 }) => {
   const { locale, dict, isRtl } = useI18n();
-  const [newsletterEmail, setNewsletterEmail] = useState('');
-  const [isSubscribed, setIsSubscribed] = useState(false);
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -124,43 +122,10 @@ export const Footer: React.FC<FooterProps> = ({
               </h3>
             </div>
             <p className="text-xs text-[#60706D] max-w-xl">
-              Receive verified notifications when official 2027 statutory withholding schedules (IRS, HMRC, CRA, ATO, FTA) are confirmed. Zero spam, unsubscribe anytime.
+              Join the monthly updates list for salary and cost-of-living data, including when official 2027 statutory withholding schedules (IRS, HMRC, CRA, ATO, FTA) are confirmed.
             </p>
           </div>
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (newsletterEmail) {
-                setIsSubscribed(true);
-              }
-            }}
-            className="flex items-center gap-2 w-full md:w-auto"
-          >
-            {isSubscribed ? (
-              <div className="flex items-center space-x-2 text-xs font-semibold text-[#0D625B] bg-[#DDF2EC] px-4 py-2.5 rounded-xl border border-[#167D75]/20">
-                <Check className="w-4 h-4 text-[#167D75] shrink-0" />
-                <span>Subscribed! We will notify you when 2027 schedules are live.</span>
-              </div>
-            ) : (
-              <>
-                <input
-                  type="email"
-                  required
-                  value={newsletterEmail}
-                  onChange={(e) => setNewsletterEmail(e.target.value)}
-                  placeholder="name@example.com"
-                  aria-label="Email address for 2027 tax updates"
-                  className="bg-white border border-[#DCE3E0] rounded-xl px-3.5 py-2 text-xs text-[#102A2E] placeholder-[#94A3B8] focus:outline-none focus:border-[#167D75] w-full sm:w-64"
-                />
-                <button
-                  type="submit"
-                  className="bg-[#102A2E] hover:bg-[#167D75] text-white text-xs font-semibold px-4 py-2 rounded-xl transition-colors shrink-0 cursor-pointer"
-                >
-                  Subscribe
-                </button>
-              </>
-            )}
-          </form>
+          <EmailCaptureForm source="footer" variant="inline" />
         </div>
 
         {/* Main 4-Column Grid */}

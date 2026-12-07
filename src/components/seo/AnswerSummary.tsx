@@ -181,14 +181,14 @@ export const AnswerSummary: React.FC<AnswerSummaryProps> = ({
             </tr>
             <tr className="bg-slate-50/50">
               <td className="py-2 px-3 font-semibold text-[#102A2E]">{dict.costOfLiving.housingRent}</td>
-              <td className="py-2 px-3 text-slate-700">-{rentAnnualFormatted}</td>
-              <td className="py-2 px-3 text-slate-700 font-medium">-{rentMonthlyFormatted}</td>
+              <td className="py-2 px-3 text-slate-700">{outcome.costOfLiving.status === 'UNAVAILABLE' ? '—' : `-${rentAnnualFormatted}`}</td>
+              <td className="py-2 px-3 text-slate-700 font-medium">{outcome.costOfLiving.status === 'UNAVAILABLE' ? '—' : `-${rentMonthlyFormatted}`}</td>
               <td className="py-2 px-3 text-[11px] text-slate-500">{dict.costOfLiving.housingRent}</td>
             </tr>
             <tr>
               <td className="py-2 px-3 font-semibold text-[#102A2E]">{dict.costOfLiving.totalMonthlyLiving}</td>
-              <td className="py-2 px-3 text-slate-700">-{livingCostsAnnualFormatted}</td>
-              <td className="py-2 px-3 text-slate-700 font-medium">-{livingCostsMonthlyFormatted}</td>
+              <td className="py-2 px-3 text-slate-700">{outcome.costOfLiving.status === 'UNAVAILABLE' ? '—' : `-${livingCostsAnnualFormatted}`}</td>
+              <td className="py-2 px-3 text-slate-700 font-medium">{outcome.costOfLiving.status === 'UNAVAILABLE' ? '—' : `-${livingCostsMonthlyFormatted}`}</td>
               <td className="py-2 px-3 text-[11px] text-slate-500">{dict.costOfLiving.subheadline}</td>
             </tr>
             <tr className="bg-[#DDF2EC]/40 font-bold border-t-2 border-teal-600">

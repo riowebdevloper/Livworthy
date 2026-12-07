@@ -131,6 +131,7 @@ export const bnDictionary: I18nDictionary = {
     publicTransit: 'গণপরিবহন',
     totalMonthlyLiving: 'মোট মাসিক জীবনযাত্রার খরচ',
     householdTypeSelect: 'পরিবারের গঠন',
+    benchmarkUnavailable: 'এই শহরের জন্য জীবনযাত্রার ব্যয়ের বেঞ্চমার্ক উপলব্ধ নয়।',
   },
   compare: {
     headline: 'শহরগুলোর মধ্যে ক্রয়ক্ষমতার তুলনা',
@@ -205,7 +206,7 @@ export const bnDictionary: I18nDictionary = {
   reports: {
     hubTitle: 'বৈশ্বিক বেতন ও জীবনযাত্রার প্রতিবেদন',
     hubSubtitle: 'প্রকৃত ক্রয়ক্ষমতা, করের বোঝা এবং আবাসন ব্যবস্থার ওপর বাস্তবিক গবেষণা।',
-    instituteBadge: 'LivWorthy ইনস্টিটিউট',
+    instituteBadge: 'LivWorthy',
     modelBadge: 'ডিটারমিনিস্টিক মডেল ২০২৬',
     globalSalaryWorthTitle: 'গ্লোবাল স্যালারি ওয়ার্থ রিপোর্ট',
     purchasingPowerTitle: 'প্রকৃত ক্রয়ক্ষমতা সূচক',

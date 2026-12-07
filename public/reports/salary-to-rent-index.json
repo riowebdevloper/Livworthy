@@ -4,13 +4,13 @@
   "title": "International Salary-to-Rent Ratio Index 2026",
   "shortTitle": "Salary-to-Rent Ratio Index",
   "subtitle": "Benchmarking housing affordability by measuring central 1-bedroom rent as a percentage of individual net take-home pay.",
-  "metaDescription": "The 2026 Salary-to-Rent Index evaluates median net professional income against HUD, ONS, and DSC rental data across 10 major global cities.",
+  "metaDescription": "The 2026 Salary-to-Rent Index compares illustrative gross salaries (not measured medians) with LivWorthy benchmark basket rents across 10 major global cities.",
   "publishedDate": "2026-10-03",
-  "lastUpdated": "2026-10-06",
-  "citationString": "LivWorthy Research Institute. (2026). International Salary-to-Rent Ratio Index 2026. https://www.livworthy.com/reports/salary-to-rent-index",
+  "lastUpdated": "2026-12-07",
+  "citationString": "LivWorthy. (2026). International Salary-to-Rent Ratio Index 2026. https://www.livworthy.com/reports/salary-to-rent-index",
   "methodologyNotes": [
-    "Housing costs reflect median 1-bedroom apartment rents in central business districts.",
-    "Income baselines reflect median professional worker earnings from municipal and national labor agencies.",
+    "Housing costs are LivWorthy benchmark basket 1-bedroom rents (modeled estimates, Dec 2024; NYC is HUD FMR FY2026).",
+    "Income baselines are illustrative gross salaries chosen for comparison; they are not measured median earnings and should not be quoted as medians.",
     "Rent burden threshold: Below 30% is considered financially sound; 30–40% is moderate; above 40% represents significant housing cost distress."
   ],
   "primarySources": [
@@ -31,15 +31,15 @@
     }
   ],
   "summaryInsights": [
-    "Austin (30%), Zurich (32%), and Dubai (34%) offer the most favorable salary-to-rent profiles (<35% of net pay), affording median professionals substantial uncommitted savings.",
-    "New York City and London exhibit severe housing burdens, where central 1-bed rents absorb 57% and 55% of median net professional take-home pay respectively.",
-    "Austin provides substantially lower rent burdens (30%) than coastal US technology hubs like New York (57%) and San Francisco (41%)."
+    "Austin (30%), Zurich (32%), and Dubai (34%) offer the most favorable salary-to-rent profiles (<35% of net pay), affording substantial uncommitted savings at these illustrative salaries.",
+    "New York City and London exhibit severe housing burdens, where central 1-bed rents absorb 57% and 55% of net take-home pay at these illustrative salaries respectively.",
+    "Austin provides substantially lower rent burdens (30%) than New York (57%) at these illustrative salaries."
   ],
   "tableHeaders": [
     "Metro & Country",
-    "Median Gross Salary",
+    "Illustrative Gross Salary",
     "Net Monthly Pay",
-    "Median 1-Bed Rent",
+    "Benchmark 1-Bed Rent (modeled)",
     "Rent-to-Net Ratio",
     "Housing Burden Tier"
   ],
@@ -55,7 +55,7 @@
     [
       "Zurich, Switzerland",
       "CHF 110,000",
-      "CHF 7,118",
+      "CHF 7,114",
       "CHF 2,250",
       "32%",
       "MODERATE (30–40%)"
@@ -64,8 +64,8 @@
       "Dubai, United Arab Emirates",
       "AED 240,000",
       "AED 20,000",
-      "AED 6,800",
-      "34%",
+      "AED 7,200",
+      "36%",
       "MODERATE (30–40%)"
     ],
     [
@@ -77,19 +77,19 @@
       "MODERATE (30–40%)"
     ],
     [
-      "Sydney, Australia",
-      "AUD 95,000",
-      "AUD 6,173",
-      "AUD 2,700",
-      "44%",
-      "BURDENSOME (>40%)"
-    ],
-    [
       "Munich, Germany",
       "EUR 68,000",
       "EUR 3,465",
       "EUR 1,600",
       "46%",
+      "BURDENSOME (>40%)"
+    ],
+    [
+      "Sydney, Australia",
+      "AUD 95,000",
+      "AUD 6,173",
+      "AUD 2,950",
+      "48%",
       "BURDENSOME (>40%)"
     ],
     [
@@ -119,7 +119,7 @@
     [
       "New York City, United States",
       "USD 75,000",
-      "USD 4,639",
+      "USD 4,629",
       "USD 2,655",
       "57%",
       "BURDENSOME (>40%)"

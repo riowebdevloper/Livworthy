@@ -150,7 +150,7 @@ export const HomeEditorialShowcase: React.FC = () => {
               Full tax withholding breakdown across IRS federal, NY state, and NYC resident taxes, combined with five-borough median rent and monthly savings margins.
             </p>
             <div className="mt-4 pt-3 border-t border-[#F7F8F5] flex items-center justify-between text-xs font-medium text-[#102A2E]">
-              <span>29.1% Total Tax Drag</span>
+              <span>29.3% Total Tax Drag</span>
               <a href="/guides/nyc-100k" className="font-bold text-[#167D75] hover:underline">Read Guide →</a>
             </div>
           </article>

@@ -47,23 +47,23 @@ export const CITY_AFTER_TAX: Record<string, CityAfterTaxProfile> = {
   nyc: {
     cityId: 'nyc',
     bands: [60000, 80000, 100000, 120000, 150000],
-    flagship: { gross: 100000, netYear: 70879, netMonth: 5907, effPct: 29.1 },
+    flagship: { gross: 100000, netYear: 70734, netMonth: 5894, effPct: 29.3 },
     intro:
-      'If you earn $100,000 in New York City, your salary after tax is $70,879 a year — $5,907 a month in your account. No other major US city taxes a paycheck three ways at once: federal income tax, Social Security and Medicare (FICA), New York State tax, and the New York City resident income tax all come off the same salary, taking 29.1% in total for a single filer on the standard deduction. The table below shows take-home pay at the salary bands New Yorkers most commonly earn, from $60,000 to $150,000. The pattern to notice is how the effective rate climbs as the state and city brackets stack on top of the federal ones.',
+      'If you earn $100,000 in New York City, your salary after tax is $70,734 a year — $5,894 a month in your account. No other major US city taxes a paycheck three ways at once: federal income tax, Social Security and Medicare (FICA), New York State tax, and the New York City resident income tax all come off the same salary, taking 29.3% in total for a single filer on the standard deduction. The table below shows take-home pay at the salary bands New Yorkers most commonly earn, from $60,000 to $150,000. The pattern to notice is how the effective rate climbs as the state and city brackets stack on top of the federal ones.',
     basisNote:
       'Basis: single filer, standard deduction, Tax Year 2026 federal, New York State and New York City resident schedules, computed with LivWorthy\u2019s verified US tax engine. The $100,000 row is independently verified against IRS and New York State source data (see the provenance panel below). The remaining bands are calculator-computed for a single filer; they exclude 401(k) contributions, pre-tax benefits and itemized deductions, so an individual payslip can differ.',
     faqs: [
       {
         q: 'What is the salary after tax in New York City on $100,000?',
-        a: '$5,907 a month — $70,879 a year. Federal income tax, FICA (Social Security and Medicare), New York State tax and the NYC resident income tax together take 29.1% of a single filer\u2019s $100,000 salary. The band table above shows the same calculation from $60,000 to $150,000.',
+        a: '$5,894 a month — $70,734 a year. Federal income tax, FICA (Social Security and Medicare), New York State tax and the NYC resident income tax together take 29.3% of a single filer\u2019s $100,000 salary. The band table above shows the same calculation from $60,000 to $150,000.',
       },
       {
         q: 'How much tax do I pay on a $100,000 salary in NYC?',
-        a: 'About $29,100 a year in total — 29.1% of gross pay. NYC is unusual in stacking a city resident tax (3.08% to 3.88%) on top of New York State tax (4% to 10.9%) and federal income tax, which is why the same salary keeps noticeably more in most other US cities.',
+        a: 'About $29,100 a year in total — 29.3% of gross pay. NYC is unusual in stacking a city resident tax (3.08% to 3.88%) on top of New York State tax (4% to 10.9%) and federal income tax, which is why the same salary keeps noticeably more in most other US cities.',
       },
       {
         q: 'How much is a $100,000 salary per paycheck in NYC?',
-        a: 'Paid biweekly, about $2,726 per paycheck — the $5,907 monthly take-home spread across 26 pay periods. Paid monthly, the full $5,907 lands in your account.',
+        a: 'Paid biweekly, about $2,726 per paycheck — the $5,894 monthly take-home spread across 26 pay periods. Paid monthly, the full $5,894 lands in your account.',
       },
     ],
   },
@@ -254,19 +254,19 @@ export const CITY_AFTER_TAX: Record<string, CityAfterTaxProfile> = {
   amsterdam: {
     cityId: 'amsterdam',
     bands: [40000, 55000, 75000, 90000, 110000],
-    flagship: { gross: 75000, netYear: 51571, netMonth: 4298, effPct: 31.2 },
+    flagship: { gross: 75000, netYear: 51523, netMonth: 4294, effPct: 31.3 },
     intro:
-      'On a \u20AC75,000 salary in Amsterdam, your salary after tax is \u20AC51,571 a year — \u20AC4,298 a month. Dutch Box 1 tax looks steep on paper, but two tax credits — the general tax credit (algemene heffingskorting) and the labour credit (arbeidskorting) — come straight off the bill, which is why the effective deduction lands at 31.2% rather than near the headline bracket rates. These figures are the standard resident basis, without the 30% ruling. One cost does not appear on the payslip at all: the mandatory health-insurance premium (about \u20AC145 a month) is paid by you directly to your insurer. The table below runs from \u20AC40,000 to \u20AC110,000.',
+      'On a \u20AC75,000 salary in Amsterdam, your salary after tax is \u20AC51,523 a year — \u20AC4,294 a month. Dutch Box 1 tax looks steep on paper, but two tax credits — the general tax credit (algemene heffingskorting) and the labour credit (arbeidskorting) — come straight off the bill, which is why the effective deduction lands at 31.3% rather than near the headline bracket rates. These figures are the standard resident basis, without the 30% ruling. One cost does not appear on the payslip at all: the mandatory health-insurance premium (about \u20AC145 a month) is paid by you directly to your insurer. The table below runs from \u20AC40,000 to \u20AC110,000.',
     basisNote:
       'Basis: single resident taxpayer, Box 1 income tax after the general tax credit and labour credit, no 30% ruling, Tax Year 2026 Belastingdienst schedules, computed with LivWorthy\u2019s verified Netherlands tax engine. The \u20AC75,000 row matches the figure published in LivWorthy\u2019s Amsterdam salary guide, computed on the same verified engine. The \u20AC75,000 is treated as the full gross salary including any holiday allowance folded into it; the health-insurance premium is a separate monthly payment and is not deducted here.',
     faqs: [
       {
         q: 'What is the salary after tax in Amsterdam on \u20AC75,000?',
-        a: '\u20AC4,298 a month — \u20AC51,571 a year, after Box 1 income tax reduced by the general tax credit and the labour credit. That is an effective deduction of 31.2% for a single resident taxpayer without the 30% ruling.',
+        a: '\u20AC4,294 a month — \u20AC51,523 a year, after Box 1 income tax reduced by the general tax credit and the labour credit. That is an effective deduction of 31.2% for a single resident taxpayer without the 30% ruling.',
       },
       {
         q: 'How does the 30% ruling change these figures?',
-        a: 'Significantly — if your employer grants it. Under the 30% ruling (expatregeling), 30% of your salary is paid as a tax-free allowance, so your taxable income drops and your monthly net rises well above the \u20AC4,298 shown here. The ruling is not automatic: it requires a qualifying scarce-expertise hire from abroad, so these pages deliberately use the standard basis that applies to everyone.',
+        a: 'Significantly — if your employer grants it. Under the 30% ruling (expatregeling), 30% of your salary is paid as a tax-free allowance, so your taxable income drops and your monthly net rises well above the \u20AC4,294 shown here. The ruling is not automatic: it requires a qualifying scarce-expertise hire from abroad, so these pages deliberately use the standard basis that applies to everyone.',
       },
       {
         q: 'Is holiday allowance (vakantiegeld) included in a Dutch salary offer?',
@@ -277,7 +277,7 @@ export const CITY_AFTER_TAX: Record<string, CityAfterTaxProfile> = {
   chicago: {
     cityId: 'chicago',
     bands: [60000, 80000, 100000, 120000, 150000],
-    flagship: { gross: 100000, netYear: 74367, netMonth: 6197, effPct: 25.6 },
+    flagship: { gross: 100000, netYear: 74375, netMonth: 6198, effPct: 25.6 },
     intro:
       'On a $100,000 salary in Chicago, your salary after tax is $74,367 a year — $6,197 a month. Three deductions share the payslip: federal income tax, FICA (Social Security and Medicare), and Illinois state income tax — a flat 4.95% with a small personal exemption, one of the simplest state taxes in the US. Crucially, neither Chicago nor Cook County levies a wage tax, so there is no third layer of the kind New York City adds. Total deductions come to 25.6% for a single filer. The table below runs the same calculation from $60,000 to $150,000.',
     basisNote:
@@ -289,7 +289,7 @@ export const CITY_AFTER_TAX: Record<string, CityAfterTaxProfile> = {
       },
       {
         q: 'Why does $100,000 keep more in Chicago than in New York City?',
-        a: 'Two reasons: Illinois taxes wages at one flat 4.95% rate, and Chicago adds no city income tax at all. New York stacks a state tax of up to 10.9% and a city resident tax on top of federal tax, so the same $100,000 keeps $5,907 a month there — $290 a month less than in Chicago.',
+        a: 'Two reasons: Illinois taxes wages at one flat 4.95% rate, and Chicago adds no city income tax at all. New York stacks a state tax of up to 10.9% and a city resident tax on top of federal tax, so the same $100,000 keeps $5,894 a month there — $290 a month less than in Chicago.',
       },
       {
         q: 'How much is a $100,000 salary biweekly in Chicago?',
@@ -300,23 +300,23 @@ export const CITY_AFTER_TAX: Record<string, CityAfterTaxProfile> = {
   seattle: {
     cityId: 'seattle',
     bands: [80000, 100000, 130000, 160000, 200000],
-    flagship: { gross: 130000, netYear: 100121, netMonth: 8343, effPct: 23.0 },
+    flagship: { gross: 130000, netYear: 98318, netMonth: 8193, effPct: 24.4 },
     intro:
-      'On a $130,000 salary in Seattle, your salary after tax is $100,121 a year — $8,343 a month. Washington is one of the few states with no personal income tax at all, so the payslip carries only federal income tax and FICA (Social Security and Medicare), plus a small state payroll contribution to the WA Cares long-term-care fund that applies to most employees. Total deductions come to 23.0% for a single filer — several points lighter than the same salary in California or New York. The table below runs the same calculation from $80,000 to $200,000, the band most Seattle tech salaries fall into.',
+      'On a $130,000 salary in Seattle, your salary after tax is $98,318 a year — $8,193 a month. Washington is one of the few states with no personal income tax at all, so the payslip carries federal income tax and FICA (Social Security and Medicare), plus Washington Paid Family & Medical Leave premiums and the WA Cares long-term-care premium. Total deductions come to 24.4% for a single filer — several points lighter than the same salary in California or New York. The table below runs the same calculation from $80,000 to $200,000, the band most Seattle tech salaries fall into.',
     basisNote:
       'Basis: single filer, standard deduction, Tax Year 2026 federal and FICA schedules; Washington levies no state income tax on wages, computed with LivWorthy\u2019s verified US tax engine. The $130,000 row matches the figure published in LivWorthy\u2019s Seattle salary guide, computed on the same verified engine. The remaining bands are calculator-computed for a single filer; they exclude 401(k) contributions, pre-tax benefits and itemized deductions.',
     faqs: [
       {
         q: 'What is the salary after tax in Seattle on $130,000?',
-        a: '$8,343 a month — $100,121 a year. Federal income tax and FICA together take 23.0% of a single filer\u2019s $130,000 salary, and Washington adds no state income tax on wages.',
+        a: '$8,193 a month — $98,318 a year. Federal income tax and FICA together take 24.4% of a single filer\u2019s $130,000 salary, and Washington adds no state income tax on wages.',
       },
       {
         q: 'Does Washington really have no state income tax?',
-        a: 'On wages, yes — Washington has no personal income tax, which is a big part of Seattle\u2019s take-home advantage. The state does tax long-term capital gains above a high annual threshold, and most employees pay a small WA Cares Fund payroll contribution (under 1% of wages) toward long-term-care insurance.',
+        a: 'On wages, yes — Washington has no personal income tax, which is a big part of Seattle\u2019s take-home advantage. The state does tax long-term capital gains above a high annual threshold, and most employees pay WA Paid Family & Medical Leave premiums and the WA Cares Fund contribution (0.58% of wages) toward long-term-care insurance.',
       },
       {
         q: 'How much is a $130,000 salary biweekly in Seattle?',
-        a: 'About $3,851 per biweekly paycheck after tax — the $8,343 monthly take-home spread across 26 pay periods. Paid monthly, the full $8,343 lands in your account.',
+        a: 'About $3,782 per biweekly paycheck after tax — the $98,318 annual take-home spread across 26 pay periods. Paid monthly, the full $8,193 lands in your account.',
       },
     ],
   },

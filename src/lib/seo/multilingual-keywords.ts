@@ -156,7 +156,7 @@ export const MULTILINGUAL_KEYWORD_DATABASE: MultilingualKeywordItem[] = [
     "contentStatus": "published",
     "cannibalizationStatus": "clean",
     "lastResearchedDate": "2026-12-05",
-    "recommendedAction": "Gap 5: 'Salary After Tax in New York City' section with verified band table ($60K-$150K) live on the city page; $100K row verified at $5,907/mo (29.1%)."
+    "recommendedAction": "Gap 5: 'Salary After Tax in New York City' section with verified band table ($60K-$150K) live on the city page; $100K row verified at $5,894/mo (29.3%)."
   },
   {
     "id": "en_london_salary_after_tax_in_city",

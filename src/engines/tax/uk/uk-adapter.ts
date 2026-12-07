@@ -42,8 +42,10 @@ export class UkTaxAdapter implements TaxAdapter {
       // Advanced 45% (next £50,140 taxable, up to £112,570)
       // Top 48% (above £112,570 taxable)
       if (taxableMinor > 0) {
-        const t1 = 2_306_00;
-        const t2 = 13_991_00;
+        // 2026/27 Scottish bands (taxable-income thresholds): starter to
+        // £3,967, basic to £16,956 — CORRECTED 7 Dec 2026 (was pre-2026/27).
+        const t1 = taxYear === 2026 ? 3_967_00 : 2_306_00;
+        const t2 = taxYear === 2026 ? 16_956_00 : 13_991_00;
         const t3 = 31_092_00;
         const t4 = 62_430_00;
         const t5 = 112_570_00;
@@ -109,7 +111,7 @@ export class UkTaxAdapter implements TaxAdapter {
     const netIncomeMinor = Math.max(0, grossMinor - totalDeductionsMinor);
 
     const evidenceSourceId = `uk-hmrc-tax-${taxYear}`;
-    const taxRuleVersion = taxYear === 2024 ? 'UK-HMRC-2024.2' : `GB-HMRC-${taxYear}.1`;
+    const taxRuleVersion = taxYear === 2024 ? 'UK-HMRC-2024.2' : taxYear === 2026 ? 'GB-HMRC-2026.2' : `GB-HMRC-${taxYear}.1`;
 
     const components: TaxComponentBreakdown[] = [
       {

@@ -131,6 +131,7 @@ export const idDictionary: I18nDictionary = {
     publicTransit: 'Transportasi Umum',
     totalMonthlyLiving: 'Total Biaya Hidup Bulanan',
     householdTypeSelect: 'Komposisi Keluarga',
+    benchmarkUnavailable: 'Tolok ukur biaya hidup tidak tersedia untuk kota ini.',
   },
   compare: {
     headline: 'Bandingkan Daya Beli Antar Kota',
@@ -205,7 +206,7 @@ export const idDictionary: I18nDictionary = {
   reports: {
     hubTitle: 'Laporan Gaji dan Biaya Hidup Global',
     hubSubtitle: 'Riset empiris tentang daya beli, beban pajak, dan keterjangkauan perumahan.',
-    instituteBadge: 'Institut LivWorthy',
+    instituteBadge: 'LivWorthy',
     modelBadge: 'Model Deterministik 2026',
     globalSalaryWorthTitle: 'Laporan Nilai Gaji Global',
     purchasingPowerTitle: 'Indeks Daya Beli Riil',

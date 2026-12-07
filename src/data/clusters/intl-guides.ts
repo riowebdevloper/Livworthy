@@ -24,7 +24,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
     metaDescription:
       'Detailed financial breakdown of a 500,000 AED executive salary in Dubai. See monthly cash flow under 0% personal tax, villa rents in Arabian Ranches, and family tuition costs.',
     directAnswer:
-      'Yes, 500,000 AED per year (~41,667 AED per month) is an executive-tier salary in Dubai, placing an earner in the top 5% of international corporate professionals. Under UAE law (0% statutory personal income tax), 100% of your gross compensation is retained as net take-home pay. After renting a luxury 1-bedroom apartment in Downtown or Dubai Marina (6,800 AED/month) and baseline living costs, single professionals retain approximately 29,887 AED monthly (~358,600 AED annually) in uncommitted savings.',
+      'Yes, 500,000 AED per year (~41,667 AED per month) is an executive-tier salary in Dubai, placing an earner in the top 5% of international corporate professionals. Under UAE law (0% statutory personal income tax), 100% of your gross compensation is retained as net take-home pay. After renting a 1-bedroom apartment in Dubai Marina (7,200 AED/month benchmark) and baseline living costs, single professionals retain approximately 29,487 AED monthly (~353,800 AED annually) in uncommitted savings.',
     sections: [
       {
         id: 'verdict',
@@ -46,13 +46,13 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'monthly-budget',
         h2: 'Example monthly budget on 500K AED in Dubai',
         paragraphs: [
-          'Here is the verified expenditure model for an independent professional living in Dubai on 500,000 AED:',
+          'Here is an illustrative budget built from the LivWorthy benchmark basket (modeled estimate) for an independent professional living in Dubai on 500,000 AED:',
         ],
         table: {
           headers: ['Budget Category', 'Monthly Amount', '% of Net Take-Home'],
           rows: [
             ['Net Take-Home Pay (0% Tax)', '41,667 AED', '100.0%'],
-            ['Rent (DSC High-Tier 1-Bed Benchmark)', '6,800 AED', '16.3%'],
+            ['Rent (Marina 1-Bed Benchmark)', '7,200 AED', '17.3%'],
             ['DEWA Utilities, A/C District Cooling & Web', '1,450 AED', '3.5%'],
             ['Auto Lease / Premium SUV & Fuel', '2,100 AED', '5.0%'],
             ['Groceries & Imported Gourmet Essentials', '1,800 AED', '4.3%'],
@@ -156,7 +156,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'monthly-budget',
         h2: 'Example monthly budget on 350K AED in Abu Dhabi',
         paragraphs: [
-          'Here is the verified monthly expenditure model for a single professional living in Abu Dhabi on 350,000 AED:',
+          'Here is an illustrative monthly budget built from the LivWorthy benchmark basket (modeled estimate) for a single professional living in Abu Dhabi on 350,000 AED:',
         ],
         table: {
           headers: ['Budget Category', 'Monthly Amount', '% of Net Take-Home'],
@@ -268,7 +268,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'monthly-budget',
         h2: 'Example monthly budget on CA$100K in Vancouver',
         paragraphs: [
-          'Here is the verified monthly expenditure model for a single professional living in Vancouver under 2026 benchmarks:',
+          'Here is an illustrative monthly budget built from the LivWorthy benchmark basket (modeled estimate) for a single professional living in Vancouver under 2026 benchmarks:',
         ],
         table: {
           headers: ['Budget Category', 'Monthly Amount', '% of Net Take-Home'],
@@ -380,7 +380,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'monthly-budget',
         h2: 'Example monthly budget on CA$90K in Calgary',
         paragraphs: [
-          'Here is the verified monthly expenditure model for a single professional living in Calgary under 2026 benchmarks:',
+          'Here is an illustrative monthly budget built from the LivWorthy benchmark basket (modeled estimate) for a single professional living in Calgary under 2026 benchmarks:',
         ],
         table: {
           headers: ['Budget Category', 'Monthly Amount', '% of Net Take-Home'],
@@ -492,7 +492,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'monthly-budget',
         h2: 'Example monthly budget on AU$100K in Melbourne',
         paragraphs: [
-          'Here is the verified monthly expenditure model for a single professional living in Melbourne under 2026 benchmarks:',
+          'Here is an illustrative monthly budget built from the LivWorthy benchmark basket (modeled estimate) for a single professional living in Melbourne under 2026 benchmarks:',
         ],
         table: {
           headers: ['Budget Category', 'Monthly Amount', '% of Net Take-Home'],
@@ -604,7 +604,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'monthly-budget',
         h2: 'Example monthly budget on €90K in Munich',
         paragraphs: [
-          'Here is the verified monthly expenditure model for a single professional living in Munich under 2026 benchmarks:',
+          'Here is an illustrative monthly budget built from the LivWorthy benchmark basket (modeled estimate) for a single professional living in Munich under 2026 benchmarks:',
         ],
         table: {
           headers: ['Budget Category', 'Monthly Amount', '% of Net Take-Home'],
@@ -716,7 +716,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'monthly-budget',
         h2: 'Example monthly budget on €65K in Paris',
         paragraphs: [
-          'Here is the verified monthly expenditure model for a single professional living in Paris under 2026 benchmarks:',
+          'Here is an illustrative monthly budget built from the LivWorthy benchmark basket (modeled estimate) for a single professional living in Paris under 2026 benchmarks:',
         ],
         table: {
           headers: ['Budget Category', 'Monthly Amount', '% of Net Take-Home'],
@@ -806,7 +806,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
     metaDescription:
       'Detailed financial analysis of a €75,000 salary in Amsterdam. See net take-home pay under Dutch Box 1 wage tax, De Pijp rents, and monthly savings capacity.',
     directAnswer:
-      'Yes, €75,000 is an upper-tier corporate and tech salary in Amsterdam, positioning an earner in the top 15% of Dutch professionals and exceeding the national median (~€44,000) by over 70%. Under 2026 Dutch statutory tax law (Box 1 wage tax and Zvw healthcare contribution), a single professional takes home approximately €4,298 per month (€51,571 annually), representing an effective tax rate of 31.2% (or higher take-home if qualifying for the 30% ruling). With central Amsterdam 1-bedroom apartments leasing at ~€1,850/month, single professionals retain over €1,100 monthly in uncommitted savings.',
+      'Yes, €75,000 is an upper-tier corporate and tech salary in Amsterdam, positioning an earner in the top 15% of Dutch professionals and exceeding the national median (~€44,000) by over 70%. Under 2026 Dutch statutory tax law (Box 1 wage tax and Zvw healthcare contribution), a single professional takes home approximately €4,294 per month (€51,523 annually), representing an effective tax rate of 31.3% (or higher take-home if qualifying for the 30% ruling). With central Amsterdam 1-bedroom apartments leasing at ~€1,850/month, single professionals retain over €1,100 monthly in uncommitted savings.',
     sections: [
       {
         id: 'verdict',
@@ -821,19 +821,19 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         h2: 'How much is €75K after tax in the Netherlands?',
         paragraphs: [
           'The Netherlands taxes wage income under Box 1 progressive brackets, incorporating national social insurance (volksverzekeringen) and applying general tax credits (algemene heffingskorting and arbeidskorting).',
-          'Under 2026 statutory schedules without the 30% ruling: Income up to €75,518 is taxed at ~36.97%. After applying statutory labor tax credits, total deductions equal approximately €23,429 (31.2% effective tax rate), leaving €51,571 in annual net take-home pay (€4,298 monthly). (If qualifying for the 30% facility, monthly take-home increases to roughly €4,950).',
+          'Under 2026 Box 1 schedules without the 30% ruling (35.75% up to €38,883, 37.56% up to €78,426, 49.50% above; premies volksverzekeringen within the first bracket only), total deductions after algemene heffingskorting and arbeidskorting equal approximately €23,477 (31.3% effective rate), leaving €51,523 in annual net take-home pay (€4,294 monthly). (If qualifying for the 30% facility, monthly take-home increases to roughly €5,240.)',
         ],
       },
       {
         id: 'monthly-budget',
         h2: 'Example monthly budget on €75K in Amsterdam',
         paragraphs: [
-          'Here is the verified monthly expenditure model for a single professional living in Amsterdam under 2026 benchmarks:',
+          'Here is an illustrative monthly budget built from the LivWorthy benchmark basket (modeled estimate) for a single professional living in Amsterdam under 2026 benchmarks:',
         ],
         table: {
           headers: ['Budget Category', 'Monthly Amount', '% of Net Take-Home'],
           rows: [
-            ['Net Take-Home Pay (Standard Tax)', '€4,298', '100.0%'],
+            ['Net Take-Home Pay (Standard Tax)', '€4,294', '100.0%'],
             ['Rent (Pararius / CBS 1-Bed Benchmark)', '€1,850', '43.0%'],
             ['Utilities, Gas, Electricity & Internet', '€220', '5.1%'],
             ['Groceries & Supermarket Essentials (Albert Heijn)', '€340', '7.9%'],
@@ -848,7 +848,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'neighborhoods',
         h2: 'Where to live in Amsterdam on €75K',
         paragraphs: [
-          'With €4,298 in monthly net pay, target rental allocations between €1,700 and €2,000/month provide access to premier neighborhoods.',
+          'With €4,294 in monthly net pay, target rental allocations between €1,700 and €2,000/month provide access to premier neighborhoods.',
           'De Pijp offers bustling market culture, cafés, and park access with 1-bedrooms leasing from €1,750 to €2,050. Oud-West and Vondelpark border lively cultural venues between €1,800 and €2,100. In Amsterdam Oost or Westerpark, spacious canal-adjacent flats rent from €1,650 to €1,950.',
         ],
       },
@@ -877,7 +877,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
       {
         question: 'What is €75K a month after tax in the Netherlands?',
         answer:
-          'Under standard 2026 Dutch tax law, €75,000 yields approximately €4,298 per month in net take-home pay (or ~€4,950/mo if qualifying for the 30% ruling).',
+          'Under standard 2026 Dutch tax law, €75,000 yields approximately €4,294 per month in net take-home pay (or ~€5,240/mo if qualifying for the 30% ruling).',
       },
       {
         question: 'How much does health insurance cost in the Netherlands?',
@@ -940,7 +940,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'monthly-budget',
         h2: 'Example monthly budget on €65K in Dublin',
         paragraphs: [
-          'Here is the verified monthly expenditure model for a single professional living in Dublin under 2026 benchmarks:',
+          'Here is an illustrative monthly budget built from the LivWorthy benchmark basket (modeled estimate) for a single professional living in Dublin under 2026 benchmarks:',
         ],
         table: {
           headers: ['Budget Category', 'Monthly Amount', '% of Net Take-Home'],
@@ -1031,9 +1031,9 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
     seoTitle: 'Is CHF 130K a Good Salary in Zurich? 2026 Net Pay & Budget | LivWorthy',
     h1: 'Is 130,000 CHF a Good Salary in Zurich?',
     metaDescription:
-      'Is CHF 130K a good salary in Zurich? A 130,000 CHF salary yields 8,369 CHF/mo net (100,423 CHF/yr) after Swiss taxes. See real rent, Krankenkasse & budgets.',
+      'Is CHF 130K a good salary in Zurich? A 130,000 CHF salary yields 8,271 CHF/mo net (99,252 CHF/yr) after Swiss taxes. See real rent, Krankenkasse & budgets.',
     directAnswer:
-      'Yes, 130,000 CHF is a very strong professional salary in Zurich, comfortably exceeding Canton Zurich’s individual median worker earnings (~95,000 CHF) by over 35%. Under 2026 Swiss statutory tax law ([Federal direct tax](source:ch-estv-tax-2026), Canton Zurich tax, City of Zurich municipal tax, and mandatory AHV/IV/EO/ALV social security), a single earner takes home approximately 8,369 CHF per month (100,423 CHF annually), representing an effective tax rate of just 22.8% (or ~7,725 CHF/mo on standard 13-month employment contracts, plus a ~15,450 CHF net payout in December). Mandatory basic health insurance (Krankenkasse LAMal, ~380 CHF/mo) is not deducted from payroll and must be paid individually. With high-standard 1-bedroom apartments in Zurich leasing at ~2,250 CHF/month ([BFS benchmark](source:ch-bfs-zurich-2024)), single professionals retain over 4,000 CHF monthly in clean uncommitted savings.',
+      'Yes, 130,000 CHF is a very strong professional salary in Zurich, comfortably exceeding Canton Zurich’s individual median worker earnings (~95,000 CHF) by over 35%. Under 2026 Swiss statutory tax law ([Federal direct tax](source:ch-estv-tax-2026), Canton Zurich tax, City of Zurich municipal tax, and mandatory AHV/IV/EO/ALV social security), a single earner takes home approximately 8,271 CHF per month (99,252 CHF annually), representing total deductions of 23.7% (or ~7,635 CHF/mo on standard 13-month employment contracts, plus a ~15,269 CHF net payout in December; BVG minimum age 35–44, excl. NBU and church tax). Mandatory basic health insurance (Krankenkasse LAMal, ~380 CHF/mo) is not deducted from payroll and must be paid individually. With high-standard 1-bedroom apartments in Zurich leasing at ~2,250 CHF/month ([BFS benchmark](source:ch-bfs-zurich-2024)), single professionals retain over 4,000 CHF monthly in clean uncommitted savings.',
     sections: [
       {
         id: 'verdict',
@@ -1048,7 +1048,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         h2: 'CHF 130K salary in Zurich and take-home pay (Three-Pillar Breakdown)',
         paragraphs: [
           'The Swiss tax and social security architecture operates across three distinct statutory pillars:',
-          'On a 130,000 CHF gross salary for a single earner in the City of Zurich under 2026 schedules, statutory withholdings total 29,577 CHF (22.8% effective tax rate):',
+          'On a 130,000 CHF gross salary for a single earner in the City of Zurich under 2026 schedules, statutory withholdings total 30,748 CHF (23.7% total deductions):',
         ],
         subsections: [
           {
@@ -1060,8 +1060,8 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
             content: 'Mandatory occupational pension fund contributions (Berufliche Vorsorge / BVG) on coordinated salary between the 26,460 CHF coordination deduction and 90,720 CHF statutory ceiling (coordinated salary of 64,260 CHF). This reflects an illustrative statutory-minimum employee deduction rate for age 35–44 (5.0% employee contribution under BVG Art. 16, matched 50/50 by employers). Actual pension deductions depend on your employer’s pension fund plan regulations, supplementary coverage (Überobligatorium), and age bracket (7% for ages 25–34, 10% for 35–44, 15% for 45–54, 18% for 55–65).',
           },
           {
-            h3: 'Income Taxes: Federal, Cantonal & Municipal (~13.9% / ~18,044 CHF)',
-            content: 'Combines Direct Federal Tax (Direkte Bundessteuer of ~4,420 CHF / 3.4%) under [ESTV statutory schedules](source:ch-estv-tax-2026), plus Canton Zurich state tax (Staatssteuer) and City of Zurich communal tax (Gemeindesteuer at ~119% municipal Steuerfuss, totaling ~13,624 CHF / 10.5%).',
+            h3: 'Income Taxes: Federal, Cantonal & Municipal (~14.8% / ~19,215 CHF)',
+            content: 'Combines Direct Federal Tax (Direkte Bundessteuer of ~3,641 CHF / 2.8%) under [ESTV statutory schedules](source:ch-estv-tax-2026), plus Canton Zurich state tax (Staatssteuer at 95% Steuerfuss) and City of Zurich communal tax (Gemeindesteuer at 119% municipal Steuerfuss) on the cantonal Grundtarif, totaling ~15,573 CHF / 12.0% including the CHF 24 personal tax.',
           },
         ],
       },
@@ -1078,19 +1078,19 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'monthly-budget',
         h2: 'Example monthly budget on 130K CHF in Zurich',
         paragraphs: [
-          'Here is the verified monthly expenditure model for a single professional living in Zurich under latest 2026 benchmarks:',
+          'Here is an illustrative monthly budget built from the LivWorthy benchmark basket (modeled estimate) for a single professional living in Zurich under latest 2026 benchmarks:',
         ],
         table: {
           headers: ['Budget Category', 'Monthly Amount', '% of Net Take-Home'],
           rows: [
-            ['Net Take-Home Pay', '8,369 CHF', '100.0%'],
+            ['Net Take-Home Pay', '8,271 CHF', '100.0%'],
             ['Rent (BFS 1-Bed Zurich Benchmark)', '2,250 CHF', '26.9%'],
             ['Mandatory Health Insurance (Krankenkasse Lamal)', '380 CHF', '4.5%'],
             ['Utilities, Electricity (ewz), Water & Internet', '210 CHF', '2.5%'],
             ['Groceries & Supermarket Essentials (Migros/Coop)', '520 CHF', '6.2%'],
             ['Dining Out, Cafés & Entertainment', '650 CHF', '7.8%'],
             ['ZVV City Public Transport Pass / Halbtax', '120 CHF', '1.4%'],
-            ['Discretionary Savings / Pillar 3a / Investments', '4,239 CHF', '50.7%'],
+            ['Discretionary Savings / Pillar 3a / Investments', '4,141 CHF', '50.1%'],
           ],
         },
       },
@@ -1099,7 +1099,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         h2: 'Single professional monthly savings & capital accumulation in Zurich',
         paragraphs: [
           'On 130,000 CHF in Zurich, a single professional achieves one of the highest capital accumulation rates in the developed world.',
-          'After independent housing (2,250 CHF), health insurance (380 CHF), groceries (520 CHF), and dining (650 CHF), you retain **4,239 CHF per month** ($4,800+ USD) in uncommitted discretionary cash flow. Over a calendar year, this equates to 50,868 CHF in surplus capital.',
+          'After independent housing (2,250 CHF), health insurance (380 CHF), groceries (520 CHF), and dining (650 CHF), you retain **4,141 CHF per month** in uncommitted discretionary cash flow. Over a calendar year, this equates to 49,692 CHF in surplus capital.',
           'By maxing out the tax-deductible [Pillar 3a](source:ch-bsv-pillar3a-2026) contribution (7,258 CHF in 2026), you shield your highest marginal tax dollars, earn an immediate ~1,600 CHF tax refund, and still have over 43,000 CHF in liquid annual savings for index funds, cash reserves, or property down payments.',
         ],
       },
@@ -1147,7 +1147,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         subsections: [
           {
             h3: '3-Month Living Expense Buffer (12,390 CHF)',
-            content: 'Accumulated in under 3.0 months of disciplined saving on your monthly surplus cash flow of 4,239 CHF.',
+            content: 'Accumulated in under 3.0 months of disciplined saving on your monthly surplus cash flow of 4,141 CHF.',
           },
           {
             h3: '6-Month Emergency Fund (24,780 CHF)',
@@ -1180,7 +1180,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
       {
         question: 'What is CHF 130K after tax in Zurich?',
         answer:
-          'Under 2026 statutory rates, 130,000 CHF gross yields approximately 8,369 CHF per month (100,423 CHF annually) after federal, cantonal, and municipal taxes, plus social security and pension withholdings.',
+          'Under 2026 statutory rates, 130,000 CHF gross yields approximately 8,271 CHF per month (99,252 CHF annually) after federal, cantonal, and municipal taxes, plus social security and pension withholdings.',
       },
       {
         question: 'How much is mandatory health insurance in Zurich?',
@@ -1195,7 +1195,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
       {
         question: 'How much can you save on 130K CHF in Zurich?',
         answer:
-          'A single professional in Zurich renting an independent 1-bedroom apartment (2,250 CHF/mo) retains approximately 4,017 to 4,239 CHF per month in uncommitted savings—equivalent to over 50,000 CHF ($56,000+ USD) per year.',
+          'A single professional in Zurich renting an independent 1-bedroom apartment (2,250 CHF/mo) retains approximately 4,141 CHF per month in uncommitted savings—equivalent to about 49,692 CHF per year.',
       },
       {
         question: 'Can a couple or family live on 130K CHF in Zurich?',
@@ -1239,7 +1239,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
     metaDescription:
       'Detailed financial breakdown of an S$180,000 executive salary in Singapore. See net take-home pay under progressive IRAS tax brackets, River Valley condo rents, and monthly savings.',
     directAnswer:
-      'Yes, S$180,000 (~S$15,000 per month) is an upper-tier corporate salary in Singapore, placing an earner in the top 10% of individual income earners nationwide and outperforming the median worker wage by over 2.7×. Benefiting from Singapore’s low progressive tax regime (IRAS), a foreign professional takes home approximately S$13,538 per month (S$162,450 annually), representing an effective tax rate of just 9.8%. With modern private condominiums in central districts renting for ~S$3,600/month, single professionals retain over S$8,300 monthly in clean uncommitted savings.',
+      'Yes, S$180,000 (~S$15,000 per month) is an upper-tier corporate salary in Singapore, placing an earner in the top 10% of individual income earners nationwide and outperforming the median worker wage by over 2.7×. Benefiting from Singapore’s low progressive tax regime (IRAS), a foreign professional takes home approximately S$13,553 per month (S$162,450 annually), representing an effective tax rate of just 9.8%. With modern private condominiums in central districts renting for ~S$3,600/month, single professionals retain over S$8,300 monthly in clean uncommitted savings.',
     sections: [
       {
         id: 'verdict',
@@ -1254,19 +1254,19 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         h2: 'How much is S$180K after tax in Singapore?',
         paragraphs: [
           'The Inland Revenue Authority of Singapore (IRAS) enforces progressive personal income tax brackets with generous initial tax-free amounts and very low marginal tiers.',
-          'For 2026, on S$180,000: The first S$160,000 incurs S$13,950 in tax; earnings between S$160,001 and S$180,000 (at 18%) incur S$3,600. Total annual statutory tax equals S$17,550 (9.8% effective tax rate), leaving S$162,450 in net annual pay (S$13,538 monthly). Expatriates on Employment Passes are not subject to mandatory Central Provident Fund (CPF) withholdings.',
+          'For 2026, on S$180,000: The first S$160,000 incurs S$13,950 in tax; earnings between S$160,001 and S$180,000 (at 18%) incur S$3,600. Total annual statutory tax equals S$17,550 (9.8% effective tax rate), leaving S$162,450 in net annual pay (S$13,553 monthly). Expatriates on Employment Passes are not subject to mandatory Central Provident Fund (CPF) withholdings.',
         ],
       },
       {
         id: 'monthly-budget',
         h2: 'Example monthly budget on S$180K in Singapore',
         paragraphs: [
-          'Here is the verified monthly expenditure model for an expatriate professional living in Singapore on S$180,000:',
+          'Here is an illustrative monthly budget built from the LivWorthy benchmark basket (modeled estimate) for an expatriate professional living in Singapore on S$180,000:',
         ],
         table: {
           headers: ['Budget Category', 'Monthly Amount', '% of Net Take-Home'],
           rows: [
-            ['Net Take-Home Pay', 'S$13,538', '100.0%'],
+            ['Net Take-Home Pay', 'S$13,553', '100.0%'],
             ['Rent (URA Central 1-Bed Condo Benchmark)', 'S$3,600', '26.6%'],
             ['Utilities, SP Group A/C & Fiber Internet', 'S$260', '1.9%'],
             ['Groceries & Supermarket Essentials (FairPrice Finest)', 'S$500', '3.7%'],
@@ -1281,7 +1281,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'neighborhoods',
         h2: 'Where to live in Singapore on S$180K',
         paragraphs: [
-          'With S$13,538 in monthly net pay, target rental allocations between S$3,200 and S$4,200/month provide access to full-facility private condominiums across the island.',
+          'With S$13,553 in monthly net pay, target rental allocations between S$3,200 and S$4,200/month provide access to full-facility private condominiums across the island.',
           'River Valley and Robertson Quay offer vibrant riverside dining and walking access to the CBD with 1-bedrooms renting between S$3,400 and S$4,000. Tanjong Pagar and Marina Bay offer high-rise luxury within the financial core from S$3,600 to S$4,400. In Novena or Newton, quiet residential central living leases from S$3,200 to S$3,800.',
         ],
       },
@@ -1310,7 +1310,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
       {
         question: 'What is S$180K after tax in Singapore?',
         answer:
-          'Under 2026 IRAS tax brackets, S$180,000 gross yields approximately S$13,538 per month (S$162,450 annually) in net take-home pay, representing an effective tax rate of only 9.8%.',
+          'Under 2026 IRAS tax brackets, S$180,000 gross yields approximately S$13,553 per month (S$162,450 annually) in net take-home pay, representing an effective tax rate of only 9.8%.',
       },
       {
         question: 'Do foreign expats pay CPF in Singapore?',
@@ -1373,7 +1373,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'monthly-budget',
         h2: 'Example monthly budget on €50K in Madrid',
         paragraphs: [
-          'Here is the verified monthly expenditure model for a single professional living in Madrid under 2026 benchmarks:',
+          'Here is an illustrative monthly budget built from the LivWorthy benchmark basket (modeled estimate) for a single professional living in Madrid under 2026 benchmarks:',
         ],
         table: {
           headers: ['Budget Category', 'Monthly Amount', '% of Net Take-Home'],

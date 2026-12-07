@@ -144,6 +144,7 @@ export const deDictionary: I18nDictionary = {
     publicTransit: 'Öffentlicher Nahverkehr',
     totalMonthlyLiving: 'Gesamte monatliche Lebenshaltungskosten',
     householdTypeSelect: 'Haushaltsprofil wählen',
+    benchmarkUnavailable: 'Lebenshaltungskosten-Benchmark für diese Stadt nicht verfügbar.',
   },
   compare: {
     headline: 'Gehalt und Lebenshaltungskosten zwischen Städten vergleichen',
@@ -225,7 +226,7 @@ export const deDictionary: I18nDictionary = {
     hubTitle: 'Empirische Forschung & Benchmark-Indizes',
     hubSubtitle:
       'Transparente, zitierfähige Forschungsdaten zu Netto-Einkommensretention, Grenzkaufkraft und urbanen Lebenshaltungskosten in 39 Märkten.',
-    instituteBadge: 'Institut für quantitative Wirtschaftsforschung',
+    instituteBadge: 'LivWorthy',
     modelBadge: 'Deterministische Modellierung ohne KI-Schätzungen',
     globalSalaryWorthTitle: 'Globaler Gehaltswert-Index 2026',
     purchasingPowerTitle: 'Kaufkraft-Vergleichsbericht',

@@ -6,8 +6,8 @@
   "subtitle": "Rigorous statutory comparison of net salary retention across 10 verified national revenue authority jurisdictions.",
   "metaDescription": "Benchmark statutory take-home pay percentages across US, UK, UAE, Canada, Australia, Germany, Singapore, Saudi Arabia, Qatar, and New Zealand.",
   "publishedDate": "2026-10-05",
-  "lastUpdated": "2026-10-06",
-  "citationString": "LivWorthy Research Institute. (2026). Global Take-Home Pay & Statutory Tax Retention Index 2026. https://www.livworthy.com/reports/global-take-home-pay-comparison",
+  "lastUpdated": "2026-12-07",
+  "citationString": "LivWorthy. (2026). Global Take-Home Pay & Statutory Tax Retention Index 2026. https://www.livworthy.com/reports/global-take-home-pay-comparison",
   "methodologyNotes": [
     "Standardizes compensation to normalized $100,000 USD purchasing equivalence across local currencies.",
     "Models single filers under standard 2026 statutory rates including mandatory social security, health, and local resident taxes.",
@@ -47,7 +47,7 @@
   ],
   "summaryInsights": [
     "UAE, Qatar, and Saudi Arabia retain 97–100% of gross earnings due to zero personal income tax regimes (with modest local social insurance where applicable).",
-    "Singapore offers the highest net retention among major developed economies (92.4% on median executive compensation).",
+    "Singapore shows high net retention on the expatriate (Employment Pass, no CPF) basis at the normalized baseline; citizens/PRs pay employee CPF, so their cash retention is materially lower.",
     "Germany and the United Kingdom exhibit the highest statutory deductions (effective rates exceeding 32–36%) when combining income tax and compulsory social security contributions."
   ],
   "tableHeaders": [
@@ -82,9 +82,9 @@
     [
       "Singapore",
       "SGD 135,000",
-      "7.6%",
-      "SGD 124,800",
-      "92%"
+      "7.4%",
+      "SGD 124,950",
+      "93%"
     ],
     [
       "Australia (NSW)",
@@ -96,15 +96,15 @@
     [
       "New Zealand",
       "NZD 165,000",
-      "28.2%",
-      "NZD 118,396",
-      "72%"
+      "28.5%",
+      "NZD 117,931",
+      "71%"
     ],
     [
       "United States (NYC)",
       "USD 100,000",
-      "29.1%",
-      "USD 70,879",
+      "29.3%",
+      "USD 70,734",
       "71%"
     ],
     [

@@ -47,7 +47,7 @@ export const COMPARISONS_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'monthly-comparison-table',
         h2: 'Side-by-side monthly budget comparison (CA$100K Gross)',
         paragraphs: [
-          'Here is the verified expenditure model for a single professional renting an independent 1-bedroom apartment in Toronto versus Vancouver under 2026 statutory benchmarks:',
+          'Here is an illustrative budget built from the LivWorthy benchmark basket (modeled estimate) for a single professional renting an independent 1-bedroom apartment in Toronto versus Vancouver under 2026 statutory benchmarks:',
         ],
         table: {
           headers: ['Budget Category', 'Toronto (CAD)', 'Vancouver (CAD)', 'Difference'],
@@ -129,7 +129,7 @@ export const COMPARISONS_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
     metaDescription:
       'Compare disposable income, ATO income tax, rental costs, and purchasing power between Sydney and Melbourne across professional salary tiers.',
     directAnswer:
-      'Comparing an AU$120,000 salary between Australia’s two largest metropolises shows a definitive cost-of-living advantage for Melbourne: While take-home pay is identical under Australia’s federal tax system (AU$7,590 per month / AU$91,080 annually), Sydney rental housing carries a substantial ~25% premium (AU$2,700/month for a 1-bedroom vs AU$2,150/month in Melbourne). Consequently, a professional in Melbourne retains approximately AU$675 more in monthly uncommitted savings (AU$4,045 vs AU$3,370) at an identical gross salary.',
+      'Comparing an AU$120,000 salary between Australia’s two largest metropolises shows a definitive cost-of-living advantage for Melbourne: While take-home pay is identical under Australia’s federal tax system (AU$7,590 per month / AU$91,080 annually), Sydney rental housing carries a substantial ~37% premium (AU$2,950/month for a 1-bedroom vs AU$2,150/month in Melbourne). Consequently, a professional in Melbourne retains approximately AU$925 more in monthly uncommitted savings (AU$4,045 vs AU$3,120) at an identical gross salary.',
     sections: [
       {
         id: 'verdict',
@@ -151,20 +151,20 @@ export const COMPARISONS_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'monthly-comparison-table',
         h2: 'Side-by-side monthly budget comparison (AU$120K Gross)',
         paragraphs: [
-          'Here is the verified expenditure model for a single professional renting an independent 1-bedroom apartment in Sydney versus Melbourne under 2026 statutory benchmarks:',
+          'Here is an illustrative budget built from the LivWorthy benchmark basket (modeled estimate) for a single professional renting an independent 1-bedroom apartment in Sydney versus Melbourne under 2026 statutory benchmarks:',
         ],
         table: {
           headers: ['Budget Category', 'Sydney (AUD)', 'Melbourne (AUD)', 'Difference'],
           rows: [
             ['Gross Monthly Salary', 'AU$10,000', 'AU$10,000', 'AU$0'],
             ['Net Take-Home Pay (ATO Tax)', 'AU$7,590', 'AU$7,590', 'AU$0'],
-            ['Rent (ABS 1-Bed Benchmark)', 'AU$2,700', 'AU$2,150', '-AU$550 in Melbourne'],
+            ['Rent (1-Bed Benchmark)', 'AU$2,950', 'AU$2,150', '-AU$800 in Melbourne'],
             ['Utilities, Gas, Electricity & NBN', 'AU$230', 'AU$210', '-AU$20 in Melbourne'],
             ['Groceries & Supermarket Essentials', 'AU$440', 'AU$410', '-AU$30 in Melbourne'],
             ['Dining Out, Coffee & Entertainment', 'AU$480', 'AU$450', '-AU$30 in Melbourne'],
             ['Public Transit Pass (Opal vs myki)', 'AU$210', 'AU$180', '-AU$30 in Melbourne'],
             ['Private Health Insurance', 'AU$160', 'AU$145', '-AU$15 in Melbourne'],
-            ['Uncommitted Monthly Savings Buffer', 'AU$3,370', 'AU$4,045', '+AU$675 in Melbourne'],
+            ['Uncommitted Monthly Savings Buffer', 'AU$3,120', 'AU$4,045', '+AU$925 in Melbourne'],
           ],
         },
       },
@@ -255,7 +255,7 @@ export const COMPARISONS_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'monthly-comparison-table',
         h2: 'Side-by-side monthly budget comparison (€85K Gross)',
         paragraphs: [
-          'Here is the verified expenditure model for a single professional renting an independent 1-bedroom apartment in Berlin versus Munich under 2026 statutory benchmarks:',
+          'Here is an illustrative budget built from the LivWorthy benchmark basket (modeled estimate) for a single professional renting an independent 1-bedroom apartment in Berlin versus Munich under 2026 statutory benchmarks:',
         ],
         table: {
           headers: ['Budget Category', 'Berlin (EUR)', 'Munich (EUR)', 'Difference'],
@@ -359,14 +359,14 @@ export const COMPARISONS_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'monthly-comparison-table',
         h2: 'Side-by-side monthly budget comparison (USD $110K Equivalent)',
         paragraphs: [
-          'Here is the verified expenditure model comparing an independent expat professional renting a private 1-bedroom apartment in Singapore versus Dubai under 2026 benchmarks (normalized to USD for clarity):',
+          'Here is an illustrative budget built from the LivWorthy benchmark basket (modeled estimate) comparing an independent expat professional renting a private 1-bedroom apartment in Singapore versus Dubai under 2026 benchmarks (normalized to USD for clarity):',
         ],
         table: {
           headers: ['Budget Category', 'Singapore (USD Equiv)', 'Dubai (USD Equiv)', 'Difference'],
           rows: [
             ['Gross Monthly Compensation', '$9,200', '$9,200', '$0'],
             ['Net Take-Home Pay (After Tax)', '$8,418 (8.5% tax)', '$9,200 (0% tax)', '+$782/mo in Dubai'],
-            ['Rent (Central 1-Bed Benchmark)', '$2,680 (S$3,600)', '$1,850 (6,800 AED)', '-$830/mo in Dubai'],
+            ['Rent (Central 1-Bed Benchmark)', '$2,680 (S$3,600)', '$1,961 (7,200 AED)', '-$719/mo in Dubai'],
             ['Utilities, A/C & Internet', '$190', '$390', '+$200/mo in Dubai'],
             ['Transportation (MRT vs Car Lease/Gas)', '$130 (MRT Pass)', '$550 (Car/Fuel)', '+$420/mo in Dubai'],
             ['Groceries & Supermarket Essentials', '$370', '$450', '+$80/mo in Dubai'],

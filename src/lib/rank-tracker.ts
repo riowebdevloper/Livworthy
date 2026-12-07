@@ -97,7 +97,7 @@ export const PRIORITY_KEYWORD_CLUSTERS: Omit<TrackedKeywordItem, 'id' | 'current
     targetPosition: 'Top 3',
     competingSerpType: 'Paycheck Calculators + Aggregator Tools (SmartAsset, Talent.com)',
     serpFeaturesPresent: ['Featured Snippet', 'People Also Ask'],
-    recommendedAction: 'Gap 5: verified take-home band table ($60K-$150K) now lives on the NYC city page; flagship $100K row independently verified at $5,907/mo (29.1%).',
+    recommendedAction: 'Gap 5: verified take-home band table ($60K-$150K) now lives on the NYC city page; flagship $100K row independently verified at $5,894/mo (29.3%).',
   },
   {
     keyword: 'salary after tax in London',

@@ -164,8 +164,18 @@ export const CostOfLivingView: React.FC<CostOfLivingViewProps> = ({
         </div>
       )}
 
+      {/* Unavailable benchmark state — never substitute another city */}
+      {colResult && colResult.status === 'UNAVAILABLE' && (
+        <div className="p-5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-sm leading-relaxed">
+          <strong>No verified cost-of-living benchmark for {city.name} yet.</strong>{' '}
+          We don’t publish rent or living-cost estimates for a city until we have a
+          sourced local benchmark, so nothing is shown here rather than another
+          city’s figures. Choose another city above to see a sourced breakdown.
+        </div>
+      )}
+
       {/* Breakdown Card */}
-      {colResult && (
+      {colResult && colResult.status !== 'UNAVAILABLE' && (
         <LivingCostBreakdownCard
           col={colResult}
           actualRentMajor={actualRentMajor}
@@ -175,7 +185,7 @@ export const CostOfLivingView: React.FC<CostOfLivingViewProps> = ({
       )}
 
       {/* Share result + email capture */}
-      {colResult && (
+      {colResult && colResult.status !== 'UNAVAILABLE' && (
         <ShareResultPanel
           toolLabel={dict.nav.tabCostOfLiving}
           cityName={city.name}

@@ -41,7 +41,7 @@ export class IrelandTaxAdapter implements TaxAdapter {
       const b1 = Math.min(grossMajor, 12012);
       usc += b1 * 0.005;
 
-      const uscB2Cap = isHistorical2024 ? 25760 : 27382;
+      const uscB2Cap = isHistorical2024 ? 25760 : taxYear === 2026 ? 28700 : 27382; // 2026: 2% band to €28,700 (Revenue)
       const uscB3Rate = isHistorical2024 ? 0.04 : 0.03;
 
       if (grossMajor > 12012) {
@@ -59,10 +59,12 @@ export class IrelandTaxAdapter implements TaxAdapter {
     }
     const uscMinor = Math.round(usc * 100);
 
-    // 3. PRSI (Pay Related Social Insurance, Class A employee 4.1%)
+    // 3. PRSI (Class A employee). 2026: 4.20% Jan–Sep, 4.35% from 1 Oct —
+    // annual model uses the evenly-paid blend 4.2375% (audit 7 Dec 2026).
+    const prsiRate = isHistorical2024 ? 0.041 : taxYear === 2026 ? 0.042375 : 0.041;
     let prsi = 0;
     if (grossMajor > 352 * 52) {
-      prsi = grossMajor * 0.041;
+      prsi = grossMajor * prsiRate;
       if (grossMajor <= 424 * 52) {
         const maxCreditWeekly = 12;
         const weeklyPay = grossMajor / 52;
@@ -109,7 +111,7 @@ export class IrelandTaxAdapter implements TaxAdapter {
       },
     ];
 
-    const taxRuleVersion = isHistorical2024 ? 'Revenue-2024.1' : `IE-REVENUE-${taxYear}.1`;
+    const taxRuleVersion = isHistorical2024 ? 'Revenue-2024.1' : taxYear === 2026 ? 'IE-REVENUE-2026.2' : `IE-REVENUE-${taxYear}.1`;
 
     return {
       status: 'CALCULATED',
@@ -126,7 +128,7 @@ export class IrelandTaxAdapter implements TaxAdapter {
       monthlyNetIncome: fromMinor(Math.round(netIncomeMinor / 12), 'EUR'),
       biweeklyNetIncome: fromMinor(Math.round(netIncomeMinor / 26), 'EUR'),
       effectiveTaxRate: totalDeductionsMinor / (grossMinor || 1),
-      marginalTaxRate: grossMajor > 70044 ? 0.52 : grossMajor > SRCOP ? 0.481 : 0.261,
+      marginalTaxRate: grossMajor > 70044 ? 0.522375 : grossMajor > SRCOP ? 0.472375 : 0.262375,
       components,
       taxRuleVersion,
       evidenceSourceIds: [evidenceRef],

@@ -134,6 +134,7 @@ export const itDictionary: I18nDictionary = {
     publicTransit: 'Trasporto Pubblico Locale e Mobilità',
     totalMonthlyLiving: 'Costo di Vita Mensile Totale',
     householdTypeSelect: 'Tipologia Familiare',
+    benchmarkUnavailable: 'Benchmark del costo della vita non disponibile per questa città.',
   },
   compare: {
     headline: 'Confronto Retributivo e di Potere d’Acquisto tra Città',
@@ -212,7 +213,7 @@ export const itDictionary: I18nDictionary = {
   reports: {
     hubTitle: 'Osservatorio di Ricerca Economica LivWorthy',
     hubSubtitle: 'Studi empirici globali su potere d’acquisto, fiscalità e mobilità internazionale.',
-    instituteBadge: 'Dati Certificati LivWorthy',
+    instituteBadge: 'LivWorthy',
     modelBadge: 'Modello Deterministico',
     globalSalaryWorthTitle: 'Indice Globale del Valore Retributivo 2026',
     purchasingPowerTitle: 'Rapporto Internazionale sulla Parità di Potere d’Acquisto',

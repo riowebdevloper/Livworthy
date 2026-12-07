@@ -49,9 +49,12 @@ export class NewZealandTaxAdapter implements TaxAdapter {
     }
     const federalTaxMinor = Math.round(incomeTax * 100);
 
-    // 2. ACC Earner's Levy (1.60% capped at $142,283)
-    const accLiable = Math.min(grossMajor, 142283);
-    const accMinor = Math.round(accLiable * 0.0160 * 100);
+    // 2. ACC Earner's Levy. 2026/27: 1.75% incl. GST (PAYE deduction rate),
+    // max liable earnings NZ$156,641 (audit 7 Dec 2026; was stale 1.60%).
+    const accRate = taxYear === 2026 ? 0.0175 : 0.016;
+    const accCap = taxYear === 2026 ? 156641 : 142283;
+    const accLiable = Math.min(grossMajor, accCap);
+    const accMinor = Math.round(accLiable * accRate * 100);
 
     const socialContributionsMinor = accMinor;
     const totalTaxMinor = federalTaxMinor;
@@ -72,7 +75,7 @@ export class NewZealandTaxAdapter implements TaxAdapter {
       },
       {
         id: 'nz-acc-levy',
-        name: "ACC Earner's Levy (1.60%)",
+        name: `ACC Earner's Levy (${taxYear === 2026 ? '1.75%' : '1.60%'})`,
         authority: 'Accident Compensation Corporation (ACC)',
         category: 'social_contribution',
         amount: fromMinor(accMinor, 'NZD'),
@@ -81,7 +84,7 @@ export class NewZealandTaxAdapter implements TaxAdapter {
       },
     ];
 
-    const taxRuleVersion = isHistorical2024 ? 'IRD-2024.2' : `NZ-IRD-${taxYear}.1`;
+    const taxRuleVersion = isHistorical2024 ? 'IRD-2024.2' : taxYear === 2026 ? 'NZ-IRD-2026.2' : `NZ-IRD-${taxYear}.1`;
 
     return {
       status: 'CALCULATED',
@@ -98,7 +101,7 @@ export class NewZealandTaxAdapter implements TaxAdapter {
       monthlyNetIncome: fromMinor(Math.round(netIncomeMinor / 12), 'NZD'),
       biweeklyNetIncome: fromMinor(Math.round(netIncomeMinor / 26), 'NZD'),
       effectiveTaxRate: totalDeductionsMinor / (grossMinor || 1),
-      marginalTaxRate: grossMajor > 180000 ? 0.406 : grossMajor > 78100 ? 0.346 : 0.316,
+      marginalTaxRate: (grossMajor > 180000 ? 0.39 : grossMajor > 78100 ? 0.33 : 0.30) + (grossMajor < accCap ? accRate : 0),
       components,
       taxRuleVersion,
       evidenceSourceIds: [evidenceRef],

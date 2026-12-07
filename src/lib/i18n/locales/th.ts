@@ -131,6 +131,7 @@ export const thDictionary: I18nDictionary = {
     publicTransit: 'ระบบขนส่งสาธารณะ',
     totalMonthlyLiving: 'ค่าครองชีพรวมต่อเดือน',
     householdTypeSelect: 'ขนาดครอบครัว',
+    benchmarkUnavailable: 'ไม่มีเกณฑ์ค่าครองชีพสำหรับเมืองนี้',
   },
   compare: {
     headline: 'เปรียบเทียบกำลังซื้อระหว่างเมือง',
@@ -205,7 +206,7 @@ export const thDictionary: I18nDictionary = {
   reports: {
     hubTitle: 'รายงานเงินเดือนและค่าครองชีพทั่วโลก',
     hubSubtitle: 'งานวิจัยเชิงประจักษ์เกี่ยวกับกำลังซื้อจริง ภาระภาษี และความสามารถในการเข้าถึงที่อยู่อาศัย',
-    instituteBadge: 'สถาบัน LivWorthy',
+    instituteBadge: 'LivWorthy',
     modelBadge: 'แบบจำลองเชิงกำหนดปี 2026',
     globalSalaryWorthTitle: 'รายงานมูลค่าเงินเดือนทั่วโลก',
     purchasingPowerTitle: 'ดัชนีกำลังซื้อที่แท้จริง',

@@ -48,7 +48,7 @@ export const US_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'monthly-budget',
         h2: 'Example monthly budget on $200K in SF',
         paragraphs: [
-          'Here is the verified expenditure model for a single professional renting an independent 1-bedroom apartment in San Francisco under 2026 statutory benchmarks:',
+          'Here is an illustrative budget built from the LivWorthy benchmark basket (modeled estimate) for a single professional renting an independent 1-bedroom apartment in San Francisco under 2026 statutory benchmarks:',
         ],
         table: {
           headers: ['Budget Category', 'Monthly Amount', '% of Net Take-Home'],
@@ -250,7 +250,7 @@ export const US_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
     metaDescription:
       'Comprehensive financial analysis of a $130,000 salary in Seattle. See take-home pay with 0% Washington state income tax, King County rents, and monthly disposable savings.',
     directAnswer:
-      'Yes, $130,000 is a strong professional salary in Seattle. Benefiting from 0% Washington State personal income tax, a single earner takes home approximately $8,343 per month ($100,121 annually), representing an effective tax rate of just 23.0%. With typical 1-bedroom apartments in central Seattle leasing at the HUD Fair Market Rent benchmark of $2,100/month, single professionals retain over $4,800 monthly in uncommitted savings.',
+      'Yes, $130,000 is a strong professional salary in Seattle. Benefiting from 0% Washington State personal income tax, a single earner takes home approximately $8,193 per month ($98,318 annually), representing an effective tax rate of just 24.4%. With typical 1-bedroom apartments in central Seattle leasing at the HUD Fair Market Rent benchmark of $2,100/month, single professionals retain over $4,650 monthly in uncommitted savings.',
     sections: [
       {
         id: 'verdict',
@@ -265,20 +265,20 @@ export const US_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         h2: 'How much is $130K after tax in Seattle?',
         paragraphs: [
           'Washington State has no personal state income tax on earned wages. As a result, your statutory withholdings consist solely of Federal Income Tax and mandatory FICA (Social Security and Medicare).',
-          'Under 2026 federal brackets, a single filer claiming the $16,100 standard deduction pays approximately $19,933 in federal income tax (~15.3%) and $9,946 in FICA (7.65%). Total statutory deductions equal $29,879 (23.0% effective tax rate), leaving exactly $100,121 in annual net take-home pay ($8,343 monthly).',
+          'Under 2026 federal brackets, a single filer claiming the $16,100 standard deduction pays approximately $19,934 in federal income tax (~15.3%), $9,946 in FICA (7.65%), $1,049 in WA Paid Family & Medical Leave premiums and $754 in WA Cares premiums. Total statutory deductions equal $31,682 (24.4% effective rate), leaving $98,318 in annual net take-home pay ($8,193 monthly).',
         ],
       },
       {
         id: 'monthly-budget',
         h2: 'Example monthly budget on $130K in Seattle',
         paragraphs: [
-          'Here is the verified monthly expenditure model for a single earner renting independently in Seattle under 2026 benchmarks:',
+          'Here is an illustrative monthly budget built from the LivWorthy benchmark basket (modeled estimate) for a single earner renting independently in Seattle under 2026 benchmarks:',
         ],
         table: {
           headers: ['Budget Category', 'Monthly Amount', '% of Net Take-Home'],
           rows: [
-            ['Net Take-Home Pay', '$8,343', '100.0%'],
-            ['Rent (HUD 1-Bed FMR Benchmark)', '$2,100', '25.2%'],
+            ['Net Take-Home Pay', '$8,193', '100.0%'],
+            ['Rent (HUD 1-Bed FMR Benchmark)', '$2,100', '25.6%'],
             ['Utilities, Electric (Seattle City Light) & Web', '$240', '2.9%'],
             ['Groceries & Supermarket Essentials', '$410', '4.9%'],
             ['Dining Out, Coffee & Entertainment', '$420', '5.0%'],
@@ -321,12 +321,12 @@ export const US_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
       {
         question: 'What is $130K after tax in Washington State?',
         answer:
-          'A single filer earning $130,000 gross in Washington takes home approximately $8,343 per month ($100,121 annually), paying an effective tax rate of 23.0% solely in federal income and FICA taxes.',
+          'A single filer earning $130,000 gross in Washington takes home approximately $8,193 per month ($98,318 annually), paying an effective tax rate of 24.4% solely in federal income and FICA taxes.',
       },
       {
         question: 'Is $130K enough to live alone in Seattle?',
         answer:
-          'Yes, $130,000 is more than enough to live alone in Seattle. You can easily afford a 1-bedroom in prime neighborhoods ($2,100/mo) and still retain over $4,800 per month for investments and discretionary spending.',
+          'Yes, $130,000 is more than enough to live alone in Seattle. You can easily afford a 1-bedroom in prime neighborhoods ($2,100/mo) and still retain over $4,650 per month for investments and discretionary spending.',
       },
     ],
     relatedLinks: [
@@ -384,7 +384,7 @@ export const US_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'monthly-budget',
         h2: 'Example monthly budget on $120K in Los Angeles',
         paragraphs: [
-          'Here is the verified monthly expenditure model for a single professional living in Los Angeles with a vehicle under 2026 benchmarks:',
+          'Here is an illustrative monthly budget built from the LivWorthy benchmark basket (modeled estimate) for a single professional living in Los Angeles with a vehicle under 2026 benchmarks:',
         ],
         table: {
           headers: ['Budget Category', 'Monthly Amount', '% of Net Take-Home'],
@@ -474,7 +474,7 @@ export const US_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
     metaDescription:
       'Detailed financial analysis of a $110,000 salary in Boston. See net take-home pay after Massachusetts flat tax and federal withholding, Cambridge rents, and monthly savings.',
     directAnswer:
-      'Yes, $110,000 is a strong professional salary in Boston, outpacing the metro area individual median worker income by approximately 45%. Under 2026 statutory tax law (Federal, Massachusetts flat 5.0% income tax, and FICA), a single filer takes home approximately $6,745 per month ($80,935 annually), representing an effective tax rate of 26.4%. After baseline housing ($2,500/month HUD Fair Market Rent) and MBTA transit, single earners retain over $2,700/month in uncommitted savings.',
+      'Yes, $110,000 is a strong professional salary in Boston, outpacing the metro area individual median worker income by approximately 45%. Under 2026 statutory tax law (Federal, Massachusetts flat 5.0% income tax, and FICA), a single filer takes home approximately $6,702 per month ($80,429 annually), representing total deductions of 26.9% including MA PFML. After baseline housing ($2,500/month HUD Fair Market Rent) and MBTA transit, single earners retain over $2,700/month in uncommitted savings.',
     sections: [
       {
         id: 'verdict',
@@ -489,19 +489,19 @@ export const US_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         h2: 'How much is $110K after tax in Boston?',
         paragraphs: [
           'Massachusetts enforces a flat state individual income tax rate of 5.0% on earned income (the 4% surtax only applies to incomes exceeding $1 million).',
-          'Under 2026 statutory tax schedules, a single filer pays approximately 26.4% in total statutory deductions. Federal income tax accounts for ~$15,155 (13.8%), FICA withholdings total $8,415 (7.65%), and Massachusetts state income tax equals ~$5,495 (5.0%), leaving $80,935 net take-home pay annually ($6,745 monthly).',
+          'Under 2026 statutory tax schedules, a single filer pays approximately 26.9% in total statutory deductions. Federal income tax accounts for ~$15,370 (14.0%), FICA withholdings total $8,415 (7.65%), Massachusetts state income tax equals ~$5,280 (4.8%) and MA PFML adds $506, leaving $80,429 net take-home pay annually ($6,702 monthly).',
         ],
       },
       {
         id: 'monthly-budget',
         h2: 'Example monthly budget on $110K in Boston',
         paragraphs: [
-          'Here is the verified monthly expenditure model for a single professional living in Boston under 2026 benchmarks:',
+          'Here is an illustrative monthly budget built from the LivWorthy benchmark basket (modeled estimate) for a single professional living in Boston under 2026 benchmarks:',
         ],
         table: {
           headers: ['Budget Category', 'Monthly Amount', '% of Net Take-Home'],
           rows: [
-            ['Net Take-Home Pay', '$6,745', '100.0%'],
+            ['Net Take-Home Pay', '$6,702', '100.0%'],
             ['Rent (HUD 1-Bed FMR Benchmark)', '$2,500', '37.1%'],
             ['Utilities, Heating & Internet', '$260', '3.9%'],
             ['Groceries & Supermarket Essentials', '$410', '6.1%'],
@@ -550,7 +550,7 @@ export const US_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
       {
         question: 'What is $110K per month after tax in Boston?',
         answer:
-          'A $110,000 gross salary yields approximately $6,745 per month in net take-home pay for a single filer claiming standard deductions.',
+          'A $110,000 gross salary yields approximately $6,702 per month in net take-home pay for a single filer claiming standard deductions.',
       },
     ],
     relatedLinks: [
@@ -646,7 +646,7 @@ export const US_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'monthly-budget',
         h2: 'Example monthly budget on $90K in Miami',
         paragraphs: [
-          'Here is the verified monthly expenditure model for a single professional living in Miami under latest 2026 benchmarks:',
+          'Here is an illustrative monthly budget built from the LivWorthy benchmark basket (modeled estimate) for a single professional living in Miami under latest 2026 benchmarks:',
         ],
         table: {
           headers: ['Budget Category', 'Monthly Amount', '% of Net Take-Home'],
@@ -778,7 +778,7 @@ export const US_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
       {
         question: 'How does $90K in Miami compare to New York City?',
         answer:
-          'Because Florida has 0% state income tax and New York City levies federal, state, and city income taxes, a $90,000 salary in Miami yields $6,012/month in net cash—virtually identical to a $100,000 salary in New York City ($5,907/mo). Furthermore, median 1-bedroom rents in Miami-Dade are roughly $500/month cheaper ($2,150 vs $2,655 HUD FMR).',
+          'Because Florida has 0% state income tax and New York City levies federal, state, and city income taxes, a $90,000 salary in Miami yields $6,012/month in net cash—virtually identical to a $100,000 salary in New York City ($5,894/mo). Furthermore, median 1-bedroom rents in Miami-Dade are roughly $500/month cheaper ($2,150 vs $2,655 HUD FMR).',
       },
     ],
     relatedLinks: [

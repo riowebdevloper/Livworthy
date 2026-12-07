@@ -49,6 +49,16 @@ export interface TaxProfile {
    * take-home figure (TaxResult.netPerPayPeriod). Defaults to 12.
    */
   pagas?: 12 | 14;
+  /**
+   * Singapore only: employee is a Singapore Citizen or Permanent Resident
+   * (3rd year+) and pays mandatory CPF contributions. When true, the SG
+   * adapter deducts employee CPF (20% of Ordinary Wages up to the OW
+   * ceiling, age ≤55) and claims CPF Relief + Earned Income Relief.
+   * Defaults to false = Employment Pass expatriate basis (no CPF), which
+   * the result labels explicitly. Added 7 Dec 2026 (calculator audit:
+   * CPF was omitted and one page falsely claimed it was computed).
+   */
+  singaporeCitizenPr?: boolean;
 }
 
 export interface TaxBracket {

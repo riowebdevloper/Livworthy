@@ -41,11 +41,11 @@ export const FEATURED_IMAGES: Record<string, FeaturedImage> = {
   ),
   '/blog/gross-vs-net-salary-explained': img(
     'blog-gross-vs-net-salary.jpg',
-    'Gross vs net salary: what your offer letter is not telling you — a $100K salary in New York City is $5,907 a month take-home'
+    'Gross vs net salary: what your offer letter is not telling you — a $100K salary in New York City is $5,894 a month take-home'
   ),
   '/guides/nyc-100k': img(
     'guide-new-york-100k.jpg',
-    'New York City skyline over the Hudson River — $100K salary guide: $5,907 a month take-home pay'
+    'New York City skyline over the Hudson River — $100K salary guide: $5,894 a month take-home pay'
   ),
   '/guides/london-75k': img(
     'guide-london-75k.jpg',
@@ -77,7 +77,7 @@ export const FEATURED_IMAGES: Record<string, FeaturedImage> = {
   ),
   '/compare/new-york-vs-toronto': img(
     'compare-new-york-vs-toronto.jpg',
-    'New York City and Toronto skylines side by side — take-home pay compared: New York $5,907 a month, Toronto CA$6,184 a month'
+    'New York City and Toronto skylines side by side — take-home pay compared: New York $5,894 a month, Toronto CA$6,184 a month'
   ),
   '/compare/dubai-vs-riyadh': img(
     'compare-dubai-vs-riyadh.jpg',

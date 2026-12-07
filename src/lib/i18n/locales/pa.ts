@@ -131,6 +131,7 @@ export const paDictionary: I18nDictionary = {
     publicTransit: 'ਜਨਤਕ ਆਵਾਜਾਈ',
     totalMonthlyLiving: 'ਕੁੱਲ ਮਹੀਨਾਵਾਰ ਖਰਚਾ',
     householdTypeSelect: 'ਪਰਿਵਾਰ ਦਾ ਆਕਾਰ',
+    benchmarkUnavailable: 'ਇਸ ਸ਼ਹਿਰ ਲਈ ਜੀਵਨ ਲਾਗਤ ਬੈਂਚਮਾਰਕ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।',
   },
   compare: {
     headline: 'ਸ਼ਹਿਰਾਂ ਵਿਚਕਾਰ ਖਰੀਦ ਸ਼ਕਤੀ ਦੀ ਤੁਲਨਾ',
@@ -205,7 +206,7 @@ export const paDictionary: I18nDictionary = {
   reports: {
     hubTitle: 'ਗਲੋਬਲ ਤਨਖਾਹ ਅਤੇ ਖਰਚਾ ਰਿਪੋਰਟਾਂ',
     hubSubtitle: 'ਅਸਲ ਖਰੀਦ ਸ਼ਕਤੀ, ਟੈਕਸ ਬੋਝ ਅਤੇ ਰਿਹਾਇਸ਼ੀ ਖਰਚਿਆਂ ਤੇ ਖੋਜ ਅਧਿਐਨ।',
-    instituteBadge: 'ਲਿਵਵਰਦੀ ਇੰਸਟੀਚਿਊਟ',
+    instituteBadge: 'LivWorthy',
     modelBadge: 'ਡਿਟਰਮਿਨਿਸਟਿਕ ਮਾਡਲ 2026',
     globalSalaryWorthTitle: 'ਗਲੋਬਲ ਤਨਖਾਹ ਮੁੱਲ ਰਿਪੋਰਟ',
     purchasingPowerTitle: 'ਅਸਲ ਖਰੀਦ ਸ਼ਕਤੀ ਸੂਚਕਾਂਕ',

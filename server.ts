@@ -519,6 +519,44 @@ function configureApp() {
     }
   });
 
+  // Data correction reports (transparency): real storage in
+  // data_corrections; admin list at GET /api/admin/data-corrections.
+  // (Previously the modal only console.info'd and faked success.)
+  const DataCorrectionSchema = z.object({
+    topic: z.enum(['TAX_RULES', 'HOUSING_COL', 'CURRENCY_FX', 'CITY_METRIC', 'OTHER']),
+    jurisdiction: z.string().trim().max(128).optional(),
+    description: z.string().trim().min(10).max(4000),
+    sourceUrl: z.string().trim().url().max(2048).optional().or(z.literal('')),
+    email: z.string().trim().toLowerCase().email().max(254).optional().or(z.literal('')),
+  });
+
+  app.post('/api/data-corrections', rateLimit(10, 60), async (req, res) => {
+    const parseResult = DataCorrectionSchema.safeParse(req.body || {});
+    if (!parseResult.success) {
+      return res.status(400).json({
+        error: 'INVALID_CORRECTION',
+        message: 'A topic and a description of at least 10 characters are required.',
+      });
+    }
+    try {
+      const { topic, jurisdiction, description, sourceUrl, email } = parseResult.data;
+      const result = await dbService.submitDataCorrection({
+        topic,
+        jurisdiction: jurisdiction || null,
+        description,
+        sourceUrl: sourceUrl || null,
+        email: email || null,
+      });
+      return res.status(201).json({ success: true, id: result.id, status: 'RECEIVED' });
+    } catch (err) {
+      console.error('[DataCorrections] Submit failed:', err);
+      return res.status(503).json({
+        error: 'CORRECTION_STORAGE_UNAVAILABLE',
+        message: 'Correction storage is temporarily unavailable. Please try again shortly.',
+      });
+    }
+  });
+
   app.post('/api/calculate', rateLimit(60, 60), async (req, res) => {
     try {
       const parseResult = CalculatePayloadSchema.safeParse(req.body);
@@ -686,6 +724,7 @@ function configureApp() {
         pagas,
         municipalityId,
         churchTax,
+        singaporeCitizenPr,
       } = req.body;
 
       if (typeof grossSalaryMinor !== 'number' || !countryId) {
@@ -714,6 +753,7 @@ function configureApp() {
         pagas: (pagas === 14 ? 14 : 12) as 12 | 14,
         municipalityId: typeof municipalityId === 'string' ? municipalityId : undefined,
         churchTax: churchTax === true,
+        singaporeCitizenPr: singaporeCitizenPr === true,
       };
       const location = {
         countryId: normalizedCountryId,
@@ -1154,6 +1194,16 @@ function configureApp() {
       return res.send(lines.join('\n'));
     }
     res.json({ signups, total: signups.length });
+  });
+
+  app.get('/api/admin/data-corrections', rateLimit(30, 60), async (req, res) => {
+    const session = await validateCurrentSession(req, res);
+    if (res.headersSent) return;
+    if (!session || !AuthService.hasPermission(session.role, 'view_audit_logs')) {
+      return res.status(403).json({ error: 'FORBIDDEN', message: 'Insufficient permissions to view data corrections.' });
+    }
+    const corrections = await dbService.getDataCorrections(1000);
+    res.json({ corrections, total: corrections.length });
   });
 
   app.get('/api/admin/users', rateLimit(30, 60), async (req, res) => {

@@ -48,7 +48,7 @@ export const UK_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'monthly-budget',
         h2: 'Example monthly budget on £50K in Manchester',
         paragraphs: [
-          'Here is the verified monthly expenditure model for a single professional living in Manchester under 2026 benchmarks:',
+          'Here is an illustrative monthly budget built from the LivWorthy benchmark basket (modeled estimate) for a single professional living in Manchester under 2026 benchmarks:',
         ],
         table: {
           headers: ['Budget Category', 'Monthly Amount', '% of Net Take-Home'],
@@ -160,7 +160,7 @@ export const UK_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'monthly-budget',
         h2: 'Example monthly budget on £45K in Birmingham',
         paragraphs: [
-          'Here is the verified monthly expenditure model for a single professional living in Birmingham under 2026 benchmarks:',
+          'Here is an illustrative monthly budget built from the LivWorthy benchmark basket (modeled estimate) for a single professional living in Birmingham under 2026 benchmarks:',
         ],
         table: {
           headers: ['Budget Category', 'Monthly Amount', '% of Net Take-Home'],
@@ -272,7 +272,7 @@ export const UK_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'monthly-budget',
         h2: 'Example monthly budget on £55K in Edinburgh',
         paragraphs: [
-          'Here is the verified monthly expenditure model for a single professional living in Edinburgh under 2026 benchmarks:',
+          'Here is an illustrative monthly budget built from the LivWorthy benchmark basket (modeled estimate) for a single professional living in Edinburgh under 2026 benchmarks:',
         ],
         table: {
           headers: ['Budget Category', 'Monthly Amount', '% of Net Take-Home'],

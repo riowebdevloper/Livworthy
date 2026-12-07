@@ -142,3 +142,26 @@ export async function getCapabilities(options?: ApiFetchOptions): Promise<{ coun
 export async function getEvidence(sourceIds?: string[], options?: ApiFetchOptions): Promise<{ sources: any[] }> {
   return apiFetch<{ sources: any[] }>('/api/tax/inspect', options);
 }
+
+export interface DataCorrectionResult {
+  success: boolean;
+  id: string;
+  status: string;
+}
+
+export async function submitDataCorrection(
+  entry: {
+    topic: 'TAX_RULES' | 'HOUSING_COL' | 'CURRENCY_FX' | 'CITY_METRIC' | 'OTHER';
+    jurisdiction?: string;
+    description: string;
+    sourceUrl?: string;
+    email?: string;
+  },
+  options?: ApiFetchOptions
+): Promise<DataCorrectionResult> {
+  return apiFetch<DataCorrectionResult>('/api/data-corrections', {
+    ...options,
+    method: 'POST',
+    body: JSON.stringify(entry),
+  });
+}

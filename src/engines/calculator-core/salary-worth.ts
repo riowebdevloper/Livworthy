@@ -35,6 +35,7 @@ export class SalaryWorthCalculator {
 
     // 4. Net & Disposable
     const isTaxUnavailable = taxResult.status === 'TAX_CALCULATION_UNAVAILABLE';
+    const isColUnavailable = colResult.status === 'UNAVAILABLE';
     const takeHomeAnnualMinor = isTaxUnavailable ? 0 : taxResult.netIncome.amountMinor;
     const takeHomeMonthlyMinor = isTaxUnavailable ? 0 : Math.round(takeHomeAnnualMinor / 12);
 
@@ -48,14 +49,14 @@ export class SalaryWorthCalculator {
     }
     const netLivingCostsMonthlyMinor = Math.round(netLivingCostsAnnualMinor / 12);
 
-    const moneyRemainingAnnualMinor = isTaxUnavailable ? 0 : (takeHomeAnnualMinor - netLivingCostsAnnualMinor);
-    const moneyRemainingMonthlyMinor = isTaxUnavailable ? 0 : Math.round(moneyRemainingAnnualMinor / 12);
+    const moneyRemainingAnnualMinor = isTaxUnavailable || isColUnavailable ? 0 : (takeHomeAnnualMinor - netLivingCostsAnnualMinor);
+    const moneyRemainingMonthlyMinor = isTaxUnavailable || isColUnavailable ? 0 : Math.round(moneyRemainingAnnualMinor / 12);
 
     // Savings capacity: never derive savings from an unavailable tax calculation
-    const savingsCapacityAnnualMinor = isTaxUnavailable ? 0 : Math.max(0, moneyRemainingAnnualMinor);
-    const savingsCapacityMonthlyMinor = isTaxUnavailable ? 0 : Math.max(0, moneyRemainingMonthlyMinor);
+    const savingsCapacityAnnualMinor = isTaxUnavailable || isColUnavailable ? 0 : Math.max(0, moneyRemainingAnnualMinor);
+    const savingsCapacityMonthlyMinor = isTaxUnavailable || isColUnavailable ? 0 : Math.max(0, moneyRemainingMonthlyMinor);
     const savingsRate =
-      !isTaxUnavailable && grossAnnual.amountMinor > 0
+      !isTaxUnavailable && !isColUnavailable && grossAnnual.amountMinor > 0
         ? (savingsCapacityAnnualMinor / grossAnnual.amountMinor) * 100
         : 0;
 

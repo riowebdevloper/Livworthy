@@ -402,7 +402,7 @@ export const CITY_COL_BENCHMARKS: Record<string, CityColBenchmark> = {
   // --- UNITED ARAB EMIRATES ---
   dubai: {
     currency: 'AED',
-    rentBase: { studio: 4500, '1-bedroom': 6800, '2-bedroom': 9800, '3-bedroom': 14500 },
+    rentBase: { studio: 4500, '1-bedroom': 7200, '2-bedroom': 9800, '3-bedroom': 14500 }, // 1-bed = Marina benchmark, reconciled with guide 7 Dec 2026 (was 6,800)
     groceriesPerAdult: 1200,
     groceriesPerChild: 800,
     diningPerAdult: 900,
@@ -526,7 +526,7 @@ export const CITY_COL_BENCHMARKS: Record<string, CityColBenchmark> = {
   // --- AUSTRALIA ---
   sydney: {
     currency: 'AUD',
-    rentBase: { studio: 2200, '1-bedroom': 2700, '2-bedroom': 3600, '3-bedroom': 4600 },
+    rentBase: { studio: 2200, '1-bedroom': 2950, '2-bedroom': 3600, '3-bedroom': 4600 }, // 1-bed reconciled with guide 7 Dec 2026 (was 2,700)
     groceriesPerAdult: 420,
     groceriesPerChild: 260,
     diningPerAdult: 260,
@@ -576,7 +576,7 @@ export const CITY_COL_BENCHMARKS: Record<string, CityColBenchmark> = {
     utilitiesPerExtraPerson: 45,
     internetMonthly: 40,
     mobilePerAdult: 25,
-    publicTransitPerAdult: 49, // Deutschlandticket €49
+    publicTransitPerAdult: 63, // Deutschlandticket €63 (2026 price; was €49 in 2023-24, €58 in 2025)
     carMonthlyPerVehicle: 420,
     rideshareMonthly: 60,
     healthcareSingle: 30,
@@ -596,7 +596,7 @@ export const CITY_COL_BENCHMARKS: Record<string, CityColBenchmark> = {
     utilitiesPerExtraPerson: 50,
     internetMonthly: 42,
     mobilePerAdult: 25,
-    publicTransitPerAdult: 49,
+    publicTransitPerAdult: 63, // Deutschlandticket €63 (2026)
     carMonthlyPerVehicle: 460,
     rideshareMonthly: 70,
     healthcareSingle: 30,
@@ -679,7 +679,7 @@ export const CITY_COL_BENCHMARKS: Record<string, CityColBenchmark> = {
     utilitiesPerExtraPerson: 40,
     internetMonthly: 35,
     mobilePerAdult: 20,
-    publicTransitPerAdult: 86, // Navigo pass
+    publicTransitPerAdult: 90.8, // Navigo monthly pass, all zones, 2026 fare
     carMonthlyPerVehicle: 450,
     rideshareMonthly: 75,
     healthcareSingle: 35,

@@ -310,7 +310,7 @@ test.describe('LivWorthy Financial Intelligence Platform Behavioral E2E Suite', 
     const currentData = await currentRes.json();
     expect(currentData.success).toBe(true);
     expect(currentData.data.taxRuleVersion).toBe('US-FED-NY-NYC-2026.1');
-    expect(currentData.data.netIncome.amountMinor).toBe(7087916);
+    expect(currentData.data.netIncome.amountMinor).toBe(7073416);
 
     // Unsupported country → TAX_CALCULATION_UNAVAILABLE
     const unsupportedRes = await request.post('/api/tax/estimate', {
@@ -986,7 +986,7 @@ test.describe('Canonical Interactive Calculator Routes — Hydration & User Inte
     // Reload preserves the institutional content
     await page.reload();
     await expect(page.locator('h1').first()).toContainText(/NYC.*Salary After Tax/i);
-    await expect(page.locator('text=$70,879.16').first()).toBeVisible();
+    await expect(page.locator('text=$70,734.16').first()).toBeVisible();
   });
 
   test('Direct visit to /cost-of-living mounts interactive CostOfLivingView and responds to user interaction & reload', async ({ page }) => {

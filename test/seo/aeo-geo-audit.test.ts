@@ -94,7 +94,7 @@ function runAuditTests() {
   assert(guideHtml.includes('Gross Annual Salary'), 'Guide fact table includes Gross Annual Salary');
   assert(guideHtml.includes('application/ld+json'), 'Guide includes JSON-LD');
   assert(guideHtml.includes('"@type": "Article"'), 'Guide includes Article schema');
-  assert(guideHtml.includes('LivWorthy Financial Research & Intelligence Team'), 'Guide author is truthful organization');
+  assert(!guideHtml.includes('Financial Research & Intelligence Team'), 'Guide author must not invent a research team');
 
   // Test 6: Homepage Dataset & Organization Schema
   const homePath = path.join(distDir, 'index.html');

@@ -421,6 +421,16 @@ export class UsTaxAdapter implements TaxAdapter {
         const localCalc = calculateGraduatedTax(nysTaxableMinor, NYC_BRACKETS_SINGLE);
         localTaxMinor = localCalc.taxMinor;
         localMarginal = localCalc.topMarginalRate;
+        // NYC school tax credit (refundable, single): fixed $63 plus the
+        // rate-reduction amount — CORRECTED 7 Dec 2026 (was omitted,
+        // understating NYC take-home by ~$266/yr at $100k).
+        if (adjustedGrossMinor <= 250_000_00 && profile.filingStatus === 'single') {
+          const rateReduction =
+            nysTaxableMinor <= 12_000_00
+              ? Math.round(nysTaxableMinor * 0.00171)
+              : 21_00 + Math.round((nysTaxableMinor - 12_000_00) * 0.00228);
+          localTaxMinor -= 63_00 + rateReduction;
+        }
       }
     } else if (reg === 'US-CA' || reg === 'CA') {
       // California Franchise Tax Board
@@ -434,11 +444,17 @@ export class UsTaxAdapter implements TaxAdapter {
         { upToMinor: 349137_00, rate: 0.093 },
         { upToMinor: Infinity, rate: 0.103 },
       ]);
-      stateTaxMinor = caCalc.taxMinor;
+      // CA personal exemption credit (single): $153 (2025) / $158 (2026),
+      // FTB. Brackets above are the published FTB schedule; 2026 brackets
+      // were unpublished at audit date (7 Dec 2026) — see limitations.
+      const caExemptionCreditMinor = taxYear === 2026 ? 158_00 : taxYear === 2025 ? 153_00 : 149_00;
+      stateTaxMinor = Math.max(0, caCalc.taxMinor - caExemptionCreditMinor);
       stateMarginal = caCalc.topMarginalRate;
     } else if (reg === 'US-IL' || reg === 'IL') {
-      // Illinois flat individual income tax rate 4.95%
-      const ilTaxable = Math.max(0, adjustedGrossMinor - 2775_00);
+      // Illinois flat 4.95%; personal exemption $2,925 (2026, IDOR;
+      // $2,775 in 2024/25), phased out above $250k federal AGI (single).
+      const ilExemption = taxYear === 2026 && adjustedGrossMinor <= 250_000_00 ? 2925_00 : 2775_00;
+      const ilTaxable = Math.max(0, adjustedGrossMinor - ilExemption);
       stateTaxMinor = Math.round(ilTaxable * 0.0495);
       stateMarginal = 0.0495;
     } else if (reg === 'US-MA' || reg === 'MA') {
@@ -462,11 +478,55 @@ export class UsTaxAdapter implements TaxAdapter {
     }
     // Texas (US-TX/TX), Washington (US-WA/WA), and Florida (US-FL/FL) have 0% state personal income tax
 
+    // State payroll levies withheld from pay (CORRECTED 7 Dec 2026 — these
+    // were omitted, overstating SF/Seattle/Boston/NYC take-home):
+    // CA SDI 1.3% uncapped (2026; 1.2% 2025, 1.1% 2024, EDD);
+    // WA PFML employee max 1.13% × 71.43% to the SS cap + WA Cares 0.58%
+    // uncapped (2026); MA PFML employee max 0.46% to the SS cap (2026);
+    // NY PFL 0.432% capped at $411.91 (2026). Employers may pay some or
+    // all of the PFML/PFL employee share — maximum withholding modelled.
+    const fedEvidenceId = `us-irs-tax-${taxYear}`;
+    const levyComponents: TaxComponentBreakdown[] = [];
+    let statePayrollLeviesMinor = 0;
+    const addLevy = (id: string, name: string, authority: string, amountMinor: number, description: string) => {
+      if (amountMinor <= 0) return;
+      statePayrollLeviesMinor += amountMinor;
+      levyComponents.push({
+        id, name, authority,
+        category: 'social_contribution',
+        amount: fromMinor(amountMinor, currency),
+        effectiveRate: grossMinor > 0 ? amountMinor / grossMinor : 0,
+        description,
+        evidenceRefId: fedEvidenceId,
+      });
+    };
+    if (reg === 'US-CA' || reg === 'CA') {
+      const sdiRate = taxYear === 2026 ? 0.013 : taxYear === 2025 ? 0.012 : 0.011;
+      addLevy('us-ca-sdi', 'California SDI (State Disability Insurance)', 'California EDD',
+        Math.round(grossMinor * sdiRate), `${(sdiRate * 100).toFixed(1)}% of wages, no wage cap`);
+    }
+    if ((reg === 'US-WA' || reg === 'WA' || context.cityId === 'seattle') && taxYear === 2026) {
+      addLevy('us-wa-pfml', 'Washington Paid Family & Medical Leave (employee share)', 'WA Employment Security Department',
+        Math.round(Math.min(grossMinor, socialSecurityCapMinor) * 0.0113 * 0.7143),
+        '1.13% premium, employee share 71.43%, to the Social Security wage cap');
+      addLevy('us-wa-cares', 'WA Cares (long-term care premium)', 'WA Cares Fund',
+        Math.round(grossMinor * 0.0058), '0.58% of wages, no wage cap');
+    }
+    if ((reg === 'US-MA' || reg === 'MA' || context.cityId === 'boston') && taxYear === 2026) {
+      addLevy('us-ma-pfml', 'Massachusetts PFML (employee share)', 'Massachusetts DFML',
+        Math.round(Math.min(grossMinor, socialSecurityCapMinor) * 0.0046),
+        '0.46% maximum employee withholding to the Social Security wage cap');
+    }
+    if (isNewYorkState && taxYear === 2026) {
+      addLevy('us-ny-pfl', 'New York Paid Family Leave (employee contribution)', 'NY Paid Family Leave',
+        Math.min(Math.round(grossMinor * 0.00432), 411_91),
+        '0.432% of wages, capped at $411.91 for 2026');
+    }
+
     const totalIncomeTaxMinor = federalTaxMinor + stateTaxMinor + localTaxMinor;
-    const totalDeductionsAndTaxesMinor = totalIncomeTaxMinor + totalFicaMinor;
+    const totalDeductionsAndTaxesMinor = totalIncomeTaxMinor + totalFicaMinor + statePayrollLeviesMinor;
     const netIncomeMinor = Math.max(0, grossMinor - totalDeductionsAndTaxesMinor);
 
-    const fedEvidenceId = `us-irs-tax-${taxYear}`;
     const ficaEvidenceId = `us-ssa-fica-${taxYear}`;
     const nysEvidenceId = `us-nys-tax-${taxYear}`;
     const nycEvidenceId = `us-nyc-tax-${taxYear}`;
@@ -537,6 +597,8 @@ export class UsTaxAdapter implements TaxAdapter {
       });
     }
 
+    components.push(...levyComponents);
+
     const effectiveTaxRate = grossMinor > 0 ? totalDeductionsAndTaxesMinor / grossMinor : 0;
     const combinedMarginalRate =
       federalMarginal +
@@ -546,7 +608,7 @@ export class UsTaxAdapter implements TaxAdapter {
       MEDICARE_RATE +
       (grossMinor > addlMedicareThresholdMinor ? ADDL_MEDICARE_RATE : 0);
 
-    const taxRuleVersion = `US-FED-NY-NYC-${taxYear}.1`;
+    const taxRuleVersion = taxYear === 2026 ? 'US-FED-NY-NYC-2026.2' : `US-FED-NY-NYC-${taxYear}.1`;
     const evidenceSourceIds = [
       fedEvidenceId,
       ficaEvidenceId,
@@ -562,7 +624,7 @@ export class UsTaxAdapter implements TaxAdapter {
       federalTax: fromMinor(federalTaxMinor, currency),
       stateTax: fromMinor(stateTaxMinor, currency),
       localTax: fromMinor(localTaxMinor, currency),
-      socialContributions: fromMinor(totalFicaMinor, currency),
+      socialContributions: fromMinor(totalFicaMinor + statePayrollLeviesMinor, currency),
       totalTax: fromMinor(totalIncomeTaxMinor, currency),
       totalDeductionsAndTaxes: fromMinor(totalDeductionsAndTaxesMinor, currency),
       netIncome: fromMinor(netIncomeMinor, currency),

@@ -144,6 +144,7 @@ export const fiDictionary: I18nDictionary = {
     publicTransit: 'Julkinen liikenne',
     totalMonthlyLiving: 'Elinkustannukset yhteensä kuukaudessa',
     householdTypeSelect: 'Valitse kotitalousprofiili',
+    benchmarkUnavailable: 'Elinkustannusten vertailutietoa ei ole saatavilla tälle kaupungille.',
   },
   compare: {
     headline: 'Vertaa palkkaa ja elinkustannuksia kaupunkien välillä',
@@ -225,7 +226,7 @@ export const fiDictionary: I18nDictionary = {
     hubTitle: 'Empiirinen tutkimus ja vertailuindeksit',
     hubSubtitle:
       'Läpinäkyvää, viitattavaa tutkimustietoa nettotulojen säilymisestä, rajaostovoimasta ja kaupunkien elinkustannuksista 39 markkinalla.',
-    instituteBadge: 'Kvantitatiivisen taloustutkimuksen instituutti',
+    instituteBadge: 'LivWorthy',
     modelBadge: 'Deterministinen mallinnus ilman tekoälyarvioita',
     globalSalaryWorthTitle: 'Maailmanlaajuinen palkan arvo -indeksi 2026',
     purchasingPowerTitle: 'Ostovoimavertailuraportti',

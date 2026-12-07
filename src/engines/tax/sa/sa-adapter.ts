@@ -55,6 +55,12 @@ export class SaudiTaxAdapter implements TaxAdapter {
       components,
       taxRuleVersion,
       evidenceSourceIds: [evidenceRef],
+      warnings:
+        context.countryId === 'SA'
+          ? [
+              'Expatriate basis: 0% personal income tax and no employee GOSI contributions. Saudi nationals pay GOSI pension and unemployment contributions from salary (roughly 10% of contributory wages, capped), so a Saudi national’s take-home on the same gross salary is materially lower — at SAR 300,000 a year, roughly SAR 30,000 a year lower. GOSI for nationals is not modeled.',
+            ]
+          : undefined,
     };
   }
 }

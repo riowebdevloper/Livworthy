@@ -81,6 +81,14 @@ export interface IDatabaseService {
     locale?: string;
   }): Promise<{ status: 'subscribed' | 'already_subscribed'; signup: any }>;
   getNewsletterSignups(limit?: number): Promise<any[]>;
+  submitDataCorrection(entry: {
+    topic: string;
+    jurisdiction?: string | null;
+    description: string;
+    sourceUrl?: string | null;
+    email?: string | null;
+  }): Promise<{ id: string }>;
+  getDataCorrections(limit?: number): Promise<any[]>;
 }
 
 function sanitizeDbUrl(raw?: string): string | undefined {
@@ -255,82 +263,11 @@ class PostgresDatabaseService implements IDatabaseService {
         await this.db.insert(schema.evidenceSources).values(evidenceRows).onConflictDoNothing();
       }
 
-      // 5. Seed Core Cost, Housing, and Salary Datasets (batched)
-      const costRows: any[] = [];
-      const housingRows: any[] = [];
-      const salaryRows: any[] = [];
-
-      for (const city of Object.values(CITIES)) {
-        const factor = (city.colIndexBase100NYC || 100) / 100.0;
-        const oneBed = Math.round(3400 * factor * 100);
-        const threeBed = Math.round(5800 * factor * 100);
-
-        const isObserved = city.id === 'nyc';
-        const confidenceRating = isObserved ? 0.88 : 0.65;
-
-        const costSourceRef = isObserved
-          ? 'U.S. Bureau of Labor Statistics Consumer Expenditure Survey & NYC Metropolitan Benchmarks'
-          : 'Spatial price index model calibrated against metropolitan benchmarks';
-
-        const housingSourceRef = isObserved
-          ? 'U.S. Department of Housing and Urban Development (HUD) Fair Market Rents 2024'
-          : 'Spatial rental benchmark model';
-
-        const salarySourceRef = isObserved
-          ? 'U.S. Bureau of Labor Statistics Occupational Employment and Wage Statistics (OEWS)'
-          : 'Relative spatial wage benchmark model';
-
-        costRows.push({
-          id: `cost_${city.id}_2024q4`,
-          cityId: city.id,
-          datasetVersion: '2024.Q4',
-          observationDate: new Date('2024-12-01'),
-          housingOneBedMinor: oneBed,
-          housingThreeBedMinor: threeBed,
-          foodMonthlyMinor: Math.round(650 * factor * 100),
-          utilitiesMonthlyMinor: Math.round(220 * factor * 100),
-          transportMonthlyMinor: Math.round(140 * factor * 100),
-          healthcareMonthlyMinor: Math.round(180 * factor * 100),
-          confidenceRating,
-          sourceRef: costSourceRef,
-        });
-
-        housingRows.push({
-          id: `house_${city.id}_1bed`,
-          cityId: city.id,
-          bedroomCount: 'one_bed',
-          neighborhoodTier: 'city_center',
-          medianMonthlyRentMinor: oneBed,
-          p25MonthlyRentMinor: Math.round(oneBed * 0.85),
-          p75MonthlyRentMinor: Math.round(oneBed * 1.25),
-          currency: city.currency,
-          sourceRef: housingSourceRef,
-        });
-
-        salaryRows.push({
-          id: `sal_${city.id}_swe`,
-          cityId: city.id,
-          roleTitle: 'Software Engineer',
-          experienceLevel: 'mid',
-          p25AnnualMinor: Math.round(85000 * factor * 100),
-          p50AnnualMinor: Math.round(120000 * factor * 100),
-          p75AnnualMinor: Math.round(160000 * factor * 100),
-          p90AnnualMinor: Math.round(200000 * factor * 100),
-          currency: city.currency,
-          sampleSize: 250,
-          sourceRef: salarySourceRef,
-        });
-      }
-
-      if (costRows.length > 0) {
-        await this.db.insert(schema.costDatasets).values(costRows).onConflictDoNothing();
-      }
-      if (housingRows.length > 0) {
-        await this.db.insert(schema.housingDatasets).values(housingRows).onConflictDoNothing();
-      }
-      if (salaryRows.length > 0) {
-        await this.db.insert(schema.salaryDatasets).values(salaryRows).onConflictDoNothing();
-      }
+      // NOTE (sweep 7 Dec 2026): synthetic cost/housing/salary seed rows
+      // (index-scaled rents, salary percentiles, fabricated sampleSize)
+      // were removed. They were not consumed by any public surface and
+      // presented modeled figures as observed datasets. Real datasets
+      // must be seeded from named sources with observation dates.
 
       // 6. Bootstrap Initial Administrator if provided via environment
       const bootstrapEmail = process.env.BOOTSTRAP_ADMIN_EMAIL?.trim();
@@ -1089,6 +1026,56 @@ class PostgresDatabaseService implements IDatabaseService {
       return [];
     }
   }
+
+  private dataCorrectionsTableEnsured = false;
+
+  private async ensureDataCorrectionsTable(): Promise<void> {
+    if (this.dataCorrectionsTableEnsured || !this.client) return;
+    await this.client.unsafe(`
+      CREATE TABLE IF NOT EXISTS data_corrections (
+        id VARCHAR(64) PRIMARY KEY,
+        topic VARCHAR(32) NOT NULL,
+        jurisdiction VARCHAR(128),
+        description TEXT NOT NULL,
+        source_url TEXT,
+        email VARCHAR(254),
+        status VARCHAR(32) NOT NULL DEFAULT 'RECEIVED',
+        created_at TIMESTAMP NOT NULL DEFAULT NOW()
+      );
+    `);
+    this.dataCorrectionsTableEnsured = true;
+  }
+
+  async submitDataCorrection(entry: {
+    topic: string;
+    jurisdiction?: string | null;
+    description: string;
+    sourceUrl?: string | null;
+    email?: string | null;
+  }): Promise<{ id: string }> {
+    await this.ensureDataCorrectionsTable();
+    const id = `corr_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
+    await this.db.insert(schema.dataCorrections).values({
+      id,
+      topic: entry.topic,
+      jurisdiction: entry.jurisdiction || null,
+      description: entry.description,
+      sourceUrl: entry.sourceUrl || null,
+      email: entry.email || null,
+      status: 'RECEIVED',
+      createdAt: new Date(),
+    });
+    return { id };
+  }
+
+  async getDataCorrections(limit = 1000) {
+    await this.ensureDataCorrectionsTable();
+    return await this.db
+      .select()
+      .from(schema.dataCorrections)
+      .orderBy(desc(schema.dataCorrections.createdAt))
+      .limit(limit);
+  }
 }
 
 class LocalFallbackDatabaseService implements IDatabaseService {
@@ -1548,6 +1535,33 @@ class LocalFallbackDatabaseService implements IDatabaseService {
     return Array.from(this.newsletterSignups.values())
       .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))
       .slice(0, limit);
+  }
+
+  private dataCorrections: any[] = [];
+
+  async submitDataCorrection(entry: {
+    topic: string;
+    jurisdiction?: string | null;
+    description: string;
+    sourceUrl?: string | null;
+    email?: string | null;
+  }): Promise<{ id: string }> {
+    const id = `corr_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
+    this.dataCorrections.unshift({
+      id,
+      topic: entry.topic,
+      jurisdiction: entry.jurisdiction || null,
+      description: entry.description,
+      sourceUrl: entry.sourceUrl || null,
+      email: entry.email || null,
+      status: 'RECEIVED',
+      createdAt: new Date().toISOString(),
+    });
+    return { id };
+  }
+
+  async getDataCorrections(limit = 1000) {
+    return this.dataCorrections.slice(0, limit);
   }
 }
 

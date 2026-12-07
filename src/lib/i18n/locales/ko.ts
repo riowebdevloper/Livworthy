@@ -142,6 +142,7 @@ export const koDictionary: I18nDictionary = {
     publicTransit: '대중교통 및 이동비용',
     totalMonthlyLiving: '월 총 생활비 지출',
     householdTypeSelect: '가구원 구성 선택',
+    benchmarkUnavailable: '이 도시의 생활비 벤치마크를 이용할 수 없습니다.',
   },
   compare: {
     headline: '도시 간 급여 및 실질 구매력 동등성 비교',
@@ -220,7 +221,7 @@ export const koDictionary: I18nDictionary = {
   reports: {
     hubTitle: 'LivWorthy 글로벌 경제 연구소',
     hubSubtitle: '글로벌 구매력 평가, 과세 체계, 국제 인재 이동에 대한 실증적 데이터 보고서입니다.',
-    instituteBadge: 'LivWorthy 공인 데이터',
+    instituteBadge: 'LivWorthy',
     modelBadge: '확정적 산출 모델',
     globalSalaryWorthTitle: '2026 글로벌 실질 연봉 가치 지수',
     purchasingPowerTitle: '국제 구매력 평가(PPP) 비교 리포트',

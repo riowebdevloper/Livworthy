@@ -3,14 +3,14 @@
   "slug": "reports/purchasing-power-comparison",
   "title": "Global Metro Purchasing Power Comparison Report 2026",
   "shortTitle": "Metro Purchasing Power Report",
-  "subtitle": "Bilateral head-to-head empirical purchasing power modeling across premier international relocation corridors.",
+  "subtitle": "Bilateral head-to-head purchasing power illustrations across international relocation corridors. Rents are modeled benchmark baskets; cross-currency pairs are not FX-adjusted.",
   "metaDescription": "Compare net purchasing power, rent burdens, and disposable income differences across NYC, London, Dubai, Toronto, Sydney, and Singapore.",
   "publishedDate": "2026-10-02",
-  "lastUpdated": "2026-10-06",
-  "citationString": "LivWorthy Research Institute. (2026). Global Metro Purchasing Power Comparison Report. https://www.livworthy.com/reports/purchasing-power-comparison",
+  "lastUpdated": "2026-12-07",
+  "citationString": "LivWorthy. (2026). Global Metro Purchasing Power Comparison Report. https://www.livworthy.com/reports/purchasing-power-comparison",
   "methodologyNotes": [
     "Models true net after-tax salary retention against localized basket of housing, transport, groceries, and utilities.",
-    "Housing comparisons reflect median 1-bedroom city center benchmarks from national statistical agencies.",
+    "Housing comparisons use LivWorthy benchmark basket 1-bedroom rents (modeled estimates, Dec 2024), not national median rent series.",
     "FX valuations reflect dated benchmark baseline snapshots (1 USD = 0.79 GBP, 3.67 AED, 1.36 CAD, 1.52 AUD, 0.92 EUR)."
   ],
   "primarySources": [
@@ -40,29 +40,29 @@
     "Representative Salaries",
     "Monthly 1-Bed Rent (A vs B)",
     "Rent Variance",
-    "Empirical Findings & Insights"
+    "Notes (illustrative)"
   ],
   "tableRows": [
     [
       "New York City vs London",
       "USD 100,000 / GBP 75,000",
       "USD 2,655 vs GBP 1,950",
-      "-27%",
+      "n/a (different currencies)",
       "Higher NYC gross offset by lower London nominal rent"
     ],
     [
       "New York City vs Dubai",
       "USD 100,000 / AED 350,000",
-      "USD 2,655 vs AED 6,800",
-      "+156%",
-      "Dubai 0% PIT produces +42% higher annual cash retention"
+      "USD 2,655 vs AED 7,200",
+      "n/a (different currencies)",
+      "Dubai 0% personal income tax vs layered NYC taxes (illustrative; not FX-adjusted)"
     ],
     [
       "London vs Dubai",
       "GBP 75,000 / AED 350,000",
-      "GBP 1,950 vs AED 6,800",
-      "+249%",
-      "Elimination of UK 40% higher-rate tax expands savings by £18,000+"
+      "GBP 1,950 vs AED 7,200",
+      "n/a (different currencies)",
+      "Elimination of UK higher-rate tax vs Dubai 0% (illustrative; not FX-adjusted)"
     ],
     [
       "Toronto vs Vancouver",
@@ -74,9 +74,9 @@
     [
       "Sydney vs Melbourne",
       "AUD 120,000 / AUD 120,000",
-      "AUD 2,700 vs AUD 2,150",
-      "-20%",
-      "Melbourne housing offers 20% savings compared to Sydney inner-ring (-20%)"
+      "AUD 2,950 vs AUD 2,150",
+      "-27%",
+      "Melbourne housing offers 27% savings compared to Sydney inner-ring (-27%)"
     ],
     [
       "Berlin vs Munich",
@@ -88,8 +88,8 @@
     [
       "Singapore vs Dubai",
       "SGD 120,000 / AED 350,000",
-      "SGD 3,600 vs AED 6,800",
-      "+89%",
+      "SGD 3,600 vs AED 7,200",
+      "n/a (different currencies)",
       "Both boast low/zero personal income tax; Dubai rents offer larger unit footprints"
     ]
   ],

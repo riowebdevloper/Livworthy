@@ -24,7 +24,7 @@ export const LOCALIZED_REPORTS: Record<string, Record<string, LocalizedReportCon
       ],
       methodology: 'All calculations utilize official 2026 statutory tax law published by national revenue authorities (IRS, HMRC, BMF, FTA) and empirical median 1-bedroom rental data.',
       explanatoryText: 'Gross headline compensation is increasingly detached from living viability in top knowledge economies due to spatial rent divergence and fiscal bracket creep.',
-      citationInstructions: 'LivWorthy Quantitative Research Institute (2026). Global Salary Worth Index: Empirical Cross-Border Net Income and Rent Burden Analysis.',
+      citationInstructions: 'LivWorthy (2026). Global Salary Worth Index: Cross-Border Net Income and Rent Burden Analysis (modeled baskets).',
       status: 'PUBLISHED',
     },
     es: {

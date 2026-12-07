@@ -14,7 +14,8 @@ export const POPULAR_GUIDE_LINKS: GuideLinkItem[] = [
   { slug: 'la-120k', title: 'Is $120K a Good Salary in Los Angeles?' },
 ];
 
-export const TOTAL_GUIDES_COUNT = 36;
+// Must match SALARY_GUIDES entry count in salary-guides.ts (39 as of 7 Dec 2026).
+export const TOTAL_GUIDES_COUNT = 39;
 
 export const VALID_GUIDE_SLUGS = new Set([
   'nyc-100k',
@@ -53,4 +54,7 @@ export const VALID_GUIDE_SLUGS = new Set([
   'mumbai-15lakh',
   'tokyo-12m',
   'madrid-50k',
+  'riyadh-300k',
+  'helsinki-48k',
+  'seoul-60m',
 ]);

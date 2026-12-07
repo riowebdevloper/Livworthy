@@ -58,11 +58,11 @@ export const CALCULATOR_EDITORIAL_MODULES: Record<string, CalculatorEditorialMod
       grossInput: '$100,000 gross per year ($8,333 a month on paper)',
       location: 'New York City (Five Boroughs, single filer)',
       taxBreakdown:
-        'Here’s where the paycheck shrinks under 2026 statutory rates: Federal tax takes $13,170. New York State takes $4,860. The NYC resident tax adds another $3,441. Then FICA (Social Security & Medicare) takes $7,650. Total statutory withholdings equal $29,121 (a 29.1% effective rate). Your real take-home pay is $70,879 a year—or $5,907 a month in your checking account.',
+        'Here’s where the paycheck shrinks under 2026 statutory rates: Federal tax takes $13,170. New York State takes $4,860. The NYC resident tax adds another $3,441. Then FICA (Social Security & Medicare) takes $7,650. Total statutory withholdings equal $29,266 (a 29.3% effective rate). Your real take-home pay is $70,734 a year—or $5,894 a month in your checking account.',
       rentAndLiving:
         'A typical 1-bedroom fair market apartment across the city runs $2,655/mo (HUD FY2026 FMR). Add $440 for groceries, $260 for dining out, $152 for MTA transit (OMNY $35/wk cap), $320 for ConEd utilities & broadband, $160 for healthcare copays, and $260 for personal care. Basic monthly overhead comes out to $4,247.',
       finalTakeaway:
-        'Subtract $4,247 in living costs from your $5,907 take-home pay. You have $1,660 left each month (28.1% of net pay). That’s your uncommitted cash cushion for 401(k) retirement savings, emergency reserves, and investments. Independent 1-bedroom rent consumes ~45% of net pay—requiring outer-borough renting or roommate sharing to expand discretionary cash flow.',
+        'Subtract $4,247 in living costs from your $5,894 take-home pay. You have $1,647 left each month (28.1% of net pay). That’s your uncommitted cash cushion for 401(k) retirement savings, emergency reserves, and investments. Independent 1-bedroom rent consumes ~45% of net pay—requiring outer-borough renting or roommate sharing to expand discretionary cash flow.',
     },
     howToInterpret:
       'Keep your eyes on your monthly cash cushion, not the gross salary on your offer letter. If your leftover money after rent and groceries is under 15% of your take-home pay, one unexpected bill or rent bump will hurt. If your buffer is 25% or higher, you’re in a solid position to build wealth and handle surprises.',
@@ -83,7 +83,7 @@ export const CALCULATOR_EDITORIAL_MODULES: Record<string, CalculatorEditorialMod
       'Doesn’t value equity grants, stock options, or performance bonuses until they turn into liquid cash',
       'Rents fluctuate by neighborhood and season—what costs $2,300 in Astoria might cost $3,800 in SoHo',
     ],
-    dataFreshness: 'October 2026 (Tax Year 2026 Statutory Schedules & 2026 Q3 Cost of Living Benchmarks)',
+    dataFreshness: 'Tax Year 2026 statutory schedules; cost-of-living baskets are modeled estimates (mostly Dec 2024, labelled per city)',
     primarySources: [
       { name: 'Internal Revenue Service (IRS)', url: 'https://www.irs.gov', jurisdiction: 'United States' },
       { name: 'HM Revenue & Customs (HMRC)', url: 'https://www.gov.uk/government/organisations/hm-revenue-customs', jurisdiction: 'United Kingdom' },
@@ -107,9 +107,9 @@ export const CALCULATOR_EDITORIAL_MODULES: Record<string, CalculatorEditorialMod
     toolSlug: 'salary-after-tax',
     toolName: 'Take Home Pay & Salary After Tax Calculator',
     whatItTellsYou:
-      'Ever opened a paycheck and wondered where all your money went? The Take Home Pay and Salary After Tax calculator cuts through payroll confusion. Whether you earn an hourly wage, a biweekly paycheck, or an annual base salary, this tool calculates your exact net take-home pay. It maps your earnings against official government tax brackets, showing precisely what gets deducted for federal income taxes, state or provincial taxes, municipal payroll taxes, and mandatory social security contributions.',
+      'Ever opened a paycheck and wondered where all your money went? The Take Home Pay and Salary After Tax calculator cuts through payroll confusion. Whether you earn an hourly wage, a biweekly paycheck, or an annual base salary, this tool estimates your net take-home pay from statutory schedules. It maps your earnings against official government tax brackets, showing what gets deducted for federal income taxes, state or provincial taxes, municipal payroll taxes, and mandatory social security contributions.',
     howItWorks:
-      'We run your pay through official statutory tax brackets step by step. First, we deduct standard baseline allowances—such as the standard deduction in the United States or the tax-free Personal Allowance in the UK—to establish your taxable income base. Next, we apply progressive tax rates band by band. You only pay higher rates on the dollars inside each higher bracket, never on your whole income. Then we calculate mandatory payroll withholdings: US FICA (Social Security and Medicare), UK Class 1 National Insurance, Australian Medicare levy, Canadian CPP/EI, or Singapore CPF. Finally, we subtract all statutory withholdings to deliver your exact take-home pay per paycheck, per month, and per year.',
+      'We run your pay through official statutory tax brackets step by step. First, we deduct standard baseline allowances—such as the standard deduction in the United States or the tax-free Personal Allowance in the UK—to establish your taxable income base. Next, we apply progressive tax rates band by band. You only pay higher rates on the dollars inside each higher bracket, never on your whole income. Then we calculate mandatory payroll withholdings: US FICA (Social Security and Medicare), UK Class 1 National Insurance, Australian Medicare levy, Canadian CPP/EI, or Singapore CPF for citizens and permanent residents (use the Citizen/PR toggle; Employment Pass expatriates pay no CPF). Finally, we subtract all statutory withholdings to estimate your take-home pay per paycheck, per month, and per year.',
     inputsAffectingResult: [
       'Gross salary amount (annual compensation, monthly paycheck, or hourly wage rate)',
       'Jurisdiction and physical work location (country, province/state, and municipal district)',
@@ -174,7 +174,7 @@ export const CALCULATOR_EDITORIAL_MODULES: Record<string, CalculatorEditorialMod
     toolSlug: 'salary-needed',
     toolName: 'Salary Needed Calculator',
     whatItTellsYou:
-      'Most salary tools work forwards: you enter your pay, they tell you what’s left. The Salary Needed calculator flips that on its head. It solves backwards. You tell it the city you want to live in, the size of apartment you need, your family setup, and how much you want to save every month. It then calculates the exact gross pre-tax salary you must negotiate to make that life work.',
+      'Most salary tools work forwards: you enter your pay, they tell you what’s left. The Salary Needed calculator flips that on its head. It solves backwards. You tell it the city you want to live in, the size of apartment you need, your family setup, and how much you want to save every month. It then estimates the gross pre-tax salary you would need to negotiate to make that life work.',
     howItWorks:
       'We start with your real-world target budget: rent for your chosen apartment size, local groceries, transit passes, utilities, and your desired monthly savings stash. We add those up to find your target net monthly cash. Then, our engine solves backwards through the destination city’s progressive tax brackets. Because tax rates step up as you earn more, it iteratively figures out exactly how much pre-tax income you need so that what’s left after all taxes and deductions matches your target budget.',
     inputsAffectingResult: [
@@ -185,7 +185,7 @@ export const CALCULATOR_EDITORIAL_MODULES: Record<string, CalculatorEditorialMod
       'Housing Cost Rule Preference (Strict 30% housing burden rule or custom budget)',
     ],
     taxTreatment:
-      'Because tax brackets are progressive and non-linear, earning an extra $1,000 of net cash requires solving through increasing marginal tax rates. The solver handles multi-tiered federal, state, and local taxes iteratively to pinpoint the exact gross salary figure.',
+      'Because tax brackets are progressive and non-linear, earning an extra $1,000 of net cash requires solving through increasing marginal tax rates. The solver handles multi-tiered federal, state, and local taxes iteratively to estimate the gross salary figure.',
     colAdjustments:
       'Living costs and rental benchmarks are localized to official fair market housing surveys and metropolitan consumer expenditure indices.',
     whatItDoesNotMean:
@@ -241,7 +241,7 @@ export const CALCULATOR_EDITORIAL_MODULES: Record<string, CalculatorEditorialMod
     whatItTellsYou:
       'How much does it actually cost to live day-to-day in a different city? The Cost of Living calculator breaks down everyday monthly expenses—apartment rents, groceries, monthly train passes, power and internet bills, and healthcare—benchmarking every city against New York City (NYC = 100) so you can compare prices instantly.',
     howItWorks:
-      'We tally up a representative metropolitan basket of goods: median rents for 1-bedroom and 3-bedroom apartments, a standard nutritional grocery cart, local public transit or car ownership costs, and basic residential utilities (electricity, water, heating, and home internet). We convert everything into your preferred currency using current exchange rates, keeping comparisons apples-to-apples.',
+      'We tally up a representative metropolitan basket of goods: benchmark rents for 1-bedroom and 3-bedroom apartments, groceries and dining, local public transit or car ownership costs, and basic residential utilities (electricity, water, heating, and home internet). Basket figures are LivWorthy modeled estimates unless a category names an official source. We convert everything into your preferred currency using the dated FX snapshot shown with the result.',
     inputsAffectingResult: [
       'Selected Metropolitan City or Region',
       'Housing Location (City Center vs Outside Center / Suburbs)',
@@ -260,7 +260,7 @@ export const CALCULATOR_EDITORIAL_MODULES: Record<string, CalculatorEditorialMod
       location: 'Berlin, Germany (DE-BE)',
       taxBreakdown: 'N/A (Consumer Expenditure Focus)',
       rentAndLiving:
-        '1-Bedroom Apartment (Warm Rent, Mitte/Kreuzberg): ~€1,250/mo. Supermarket Groceries Basket: ~€280/mo. Public Transit (Deutschlandticket): €49/mo. Utilities & Home Internet: ~€210/mo. Leisure & Dining: ~€320/mo. Total Baseline Monthly Expenditure: ~€2,109/month.',
+        '1-Bedroom Apartment (Warm Rent, Mitte/Kreuzberg): ~€1,250/mo. Supermarket Groceries Basket: ~€280/mo. Public Transit (Deutschlandticket): €63/mo. Utilities & Home Internet: ~€210/mo. Leisure & Dining: ~€320/mo. Total Baseline Monthly Expenditure: ~€2,123/month.',
       finalTakeaway:
         'Living in Berlin requires roughly €2,100 net per month for independent living, approximately 36% less than an equivalent standard of living in New York City or London.',
     },
@@ -279,7 +279,7 @@ export const CALCULATOR_EDITORIAL_MODULES: Record<string, CalculatorEditorialMod
       'Extreme short-term inflation spikes or currency volatility may take up to 30 days to reflect in quarterly baselines',
       'Does not account for non-standard expenditures such as international private school tuition or luxury automobile maintenance',
     ],
-    dataFreshness: 'October 2026 (2026 Q3 Metropolitan Price Census)',
+    dataFreshness: 'Benchmark baskets last reviewed Dec 2026; underlying basket figures are modeled estimates, mostly dated Dec 2024',
     primarySources: [
       { name: 'Statistisches Bundesamt (Destatis)', url: 'https://www.destatis.de', jurisdiction: 'Germany' },
       { name: 'Eurostat Harmonised Index of Consumer Prices', url: 'https://ec.europa.eu/eurostat', jurisdiction: 'European Union' },
@@ -302,9 +302,9 @@ export const CALCULATOR_EDITORIAL_MODULES: Record<string, CalculatorEditorialMod
     toolSlug: 'compare',
     toolName: 'City Cost of Living & Salary Comparison Tool',
     whatItTellsYou:
-      'If you move from London to New York, or from Chicago to Dubai, what salary do you actually need to keep the exact same lifestyle? The Compare tool runs a bilateral purchasing power comparison between any two cities. It tells you what pay package in City B gives you the exact same housing quality, disposable cash, and savings power you currently enjoy in City A.',
+      'If you move from London to New York, or from Chicago to Dubai, what salary do you actually need to keep a similar lifestyle? The Compare tool runs a bilateral purchasing power comparison between two benchmarked cities. It estimates what pay package in City B gives you similar housing quality, disposable cash, and savings power to City A.',
     howItWorks:
-      'We don’t just multiply by the exchange rate—that leads to bad financial decisions. Instead, we run a full bilateral calculation. First, we calculate your net take-home pay in City A after City A’s taxes. Second, we subtract City A’s living costs to see your baseline discretionary savings. Third, we measure the cost-of-living gap in City B. Finally, we run an inverse tax calculation through City B’s tax code to pinpoint the exact gross salary in City B that leaves you with equivalent disposable cash.',
+      'We don’t just multiply by the exchange rate—that leads to bad financial decisions. Instead, we run a full bilateral calculation. First, we calculate your net take-home pay in City A after City A’s taxes. Second, we subtract City A’s living costs to see your baseline discretionary savings. Third, we measure the cost-of-living gap in City B. Finally, we run an inverse tax calculation through City B’s tax code to estimate the gross salary in City B that leaves you with equivalent disposable cash.',
     inputsAffectingResult: [
       'Origin City (City A) and Gross Compensation in Origin Currency',
       'Destination City (City B)',
@@ -344,7 +344,7 @@ export const CALCULATOR_EDITORIAL_MODULES: Record<string, CalculatorEditorialMod
       'Foreign exchange currency fluctuations between volatile currency pairs can alter short-term spot parity',
       'Does not model cross-border double taxation treaties for foreign nationals retaining primary tax residency abroad',
     ],
-    dataFreshness: 'October 2026 (Bilateral Parity Calibrated to 2026 Q3 Datasets)',
+    dataFreshness: 'Tax schedules 2026; living-cost baskets are modeled estimates (mostly Dec 2024)',
     primarySources: [
       { name: 'OECD Tax Database & PPP Indicators', url: 'https://www.oecd.org/tax/', jurisdiction: 'Multilateral' },
       { name: 'US Bureau of Labor Statistics', url: 'https://www.bls.gov', jurisdiction: 'United States' },
@@ -558,9 +558,9 @@ export const CALCULATOR_EDITORIAL_MODULES: Record<string, CalculatorEditorialMod
     whatItTellsYou:
       'Retiring internationally changes housing overhead, healthcare structure, currency exposure, and tax rules all at once. The LivWorthy Retire Abroad Calculator places verified monthly cost benchmarks for your origin and destination city side by side, applies live or manual exchange rates transparently, projects portfolio runway and required nest egg abroad, and links verified primary-source tax, pension, visa, and healthcare portals without guessing missing rules.',
     howItWorks:
-      'For any of LivWorthy’s 40 benchmarked cities, household-adjusted costs (housing, groceries/dining, utilities, transport, healthcare, lifestyle) are drawn directly from statistical registries and tagged Dataset Benchmark. Where a city benchmark is not yet published in our registry, we refuse to substitute another city and clearly mark it Unavailable while letting you supply custom category overrides labeled User Override. All costs convert between origin currency, destination currency, and USD via live/cached FX rates or an explicit manual custom rate before running year-by-year portfolio drawdown math.',
+      'For any of LivWorthy’s 42 benchmarked cities, household-adjusted costs (housing, groceries/dining, utilities, transport, healthcare, lifestyle) come from the LivWorthy benchmark basket — modeled estimates, mostly dated Dec 2024, with per-category sources where available. Where a city benchmark is not yet published in our registry, we refuse to substitute another city and clearly mark it Unavailable while letting you supply custom category overrides labeled User Override. All costs convert between origin currency, destination currency, and USD via live/cached FX rates or an explicit manual custom rate before running year-by-year portfolio drawdown math.',
     inputsAffectingResult: [
-      'Origin city baseline vs destination retirement city across 65 global hubs in 39 countries',
+      'Origin city baseline vs destination retirement city across 42 benchmarked cities (65 cities listed; tax engines verified for 15 countries)',
       'Retiree household size, apartment size, neighborhood tier (budget, typical, premium), transport mode, and lifestyle level',
       'Gross monthly pension income, user-estimated abroad tax rate, investable corpus, safe withdrawal rate, relocation setup costs, and contingency buffer',
       'Live FX snapshot toggle or manual custom FX rate plus per-category destination overrides for rent, health insurance, or visa renewals',
@@ -598,7 +598,7 @@ export const CALCULATOR_EDITORIAL_MODULES: Record<string, CalculatorEditorialMod
       'Exchange rate movements over multi-decade retirements can shift local-currency purchasing power relative to today’s FX rate',
       'Official residency quotas and statutory visa fees change periodically; confirm via linked consulate and immigration portals',
     ],
-    dataFreshness: 'Verified 2024–2026 Municipal Benchmarks, Live FX Snapshot, & December 2026 Government Portal Audit',
+    dataFreshness: 'Benchmark baskets (modeled estimates, mostly Dec 2024) and live/cached FX snapshot with source date shown',
     primarySources: [
       { name: 'Agencia Tributaria (AEAT Spain)', url: 'https://sede.agenciatributaria.gob.es/', jurisdiction: 'Spain' },
       { name: 'Ministerio de Asuntos Exteriores', url: 'https://www.exteriores.gob.es/en/ServiciosAlCiudadano/Paginas/Servicios-consulares.aspx', jurisdiction: 'Spain' },

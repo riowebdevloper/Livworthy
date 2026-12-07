@@ -136,7 +136,7 @@ export const enDictionary: I18nDictionary = {
   costOfLiving: {
     headline: 'Household Living Cost Breakdown',
     subheadline:
-      'Government-audited consumer expenditure benchmarks for housing, food, utilities, and transport.',
+      'Consumer expenditure benchmarks for housing, food, utilities, and transport — sourced per city, with modeled estimates labelled as estimates.',
     housingRent: 'Housing & Rent',
     groceriesFood: 'Groceries & Nutrition',
     diningOut: 'Dining & Restaurants',
@@ -144,6 +144,7 @@ export const enDictionary: I18nDictionary = {
     publicTransit: 'Public Transportation',
     totalMonthlyLiving: 'Household Living Costs',
     householdTypeSelect: 'Select Household Profile',
+    benchmarkUnavailable: 'Cost-of-living benchmark unavailable for this city.',
   },
   compare: {
     headline: 'Compare Salary & Living Costs Between Cities',
@@ -225,7 +226,7 @@ export const enDictionary: I18nDictionary = {
     hubTitle: 'Empirical Research & Benchmark Indices',
     hubSubtitle:
       'Transparent, citation-ready research datasets analyzing cross-border compensation, statutory income retention, and urban purchasing power.',
-    instituteBadge: 'Quantitative Research Institute',
+    instituteBadge: 'LivWorthy',
     modelBadge: 'Zero-AI Deterministic Modeling',
     globalSalaryWorthTitle: 'Global Salary Worth Index 2026',
     purchasingPowerTitle: 'Purchasing Power Comparison Report',

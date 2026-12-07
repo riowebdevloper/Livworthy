@@ -963,8 +963,8 @@ export function createLocalizedPages(baseUrl: string, homeStructuredData: any): 
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
                     <div class="p-4 bg-[#F7F8F5] rounded-xl border border-[#DCE3E0]">
                       <span class="text-xs text-[#60706D] font-medium">${escapeHtml(t.monthlyTakeHomeLabel)}</span>
-                      <div class="text-2xl font-extrabold text-[#102A2E] mt-1">$5,907</div>
-                      <span class="text-[11px] text-[#60706D]">${escapeHtml(t.annualTakeHomeLabel)}: $70,879</span>
+                      <div class="text-2xl font-extrabold text-[#102A2E] mt-1">$5,894</div>
+                      <span class="text-[11px] text-[#60706D]">${escapeHtml(t.annualTakeHomeLabel)}: $70,734</span>
                     </div>
                     <div class="p-4 bg-[#F7F8F5] rounded-xl border border-[#DCE3E0]">
                       <span class="text-xs text-[#60706D] font-medium">${escapeHtml(t.monthlyLivingCostsLabel)}</span>
@@ -1062,7 +1062,7 @@ export function createEmpiricalReportsPages(baseUrl: string): {
 
         <header class="mb-10">
           <div class="inline-flex items-center space-x-2 px-3 py-1 bg-[#E8F3F1] border border-[#BCE1DC] rounded-full text-xs font-semibold text-[#167D75] mb-3">
-            <span>Quantitative Research Institute</span>
+            <span>LivWorthy</span>
             <span>•</span>
             <span>Zero-AI Deterministic Modeling</span>
           </div>
@@ -1184,7 +1184,7 @@ export function createEmpiricalReportsPages(baseUrl: string): {
           dateModified: report.lastUpdated,
           author: {
             '@type': 'Organization',
-            name: 'LivWorthy Quantitative Research Institute',
+            name: 'LivWorthy',
           },
         },
       ],
@@ -1284,7 +1284,7 @@ export function createEmpiricalReportsPages(baseUrl: string): {
               <a href="/compare" class="hover:underline">Bilateral City Comparison →</a>
               <a href="/coverage" class="hover:underline">View 39 Supported Markets →</a>
             </div>
-            <span class="text-[#879895]">© 2026 LivWorthy Quantitative Research Institute</span>
+            <span class="text-[#879895]">© 2026 LivWorthy</span>
           </footer>
         </article>
       </div>

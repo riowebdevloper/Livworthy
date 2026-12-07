@@ -16,14 +16,14 @@ export const LOCALIZED_GUIDES: Record<string, Record<string, LocalizedGuideConte
       locale: 'en',
       title: 'Is $100K a Good Salary in New York City? (2026 Reality Check)',
       h1: 'Is $100K a Good Salary in New York City?',
-      directAnswer: 'Yes, $100,000 is a viable, moderate salary for a single adult in NYC. After federal, NY state, and NYC resident income taxes, take-home pay is roughly $5,907/month ($70,879/year, 29.1% effective tax), leaving ~$1,660/month in uncommitted savings after housing (HUD FY2026 Fair Market Rent of $2,655) and standard living costs.',
+      directAnswer: 'Yes, $100,000 is a viable, moderate salary for a single adult in NYC. After federal, NY state, and NYC resident income taxes, take-home pay is roughly $5,894/month ($70,734/year, 29.3% effective tax), leaving ~$1,647/month in uncommitted savings after housing (HUD FY2026 Fair Market Rent of $2,655) and standard living costs.',
       intro: 'In New York City, six-figure earnings are widely considered the benchmark for financial independence. However, the triple-tier tax system and high rental costs require disciplined budget management to build long-term wealth.',
-      breakdownNarrative: 'A gross salary of $100,000 faces an effective combined tax rate of approximately 29.1% ($2,427/month in withholdings across IRS, NYS, and NYC resident taxes, plus FICA). Housing absorbs approximately 45% of net take-home pay for an independent renter at the HUD FY2026 Fair Market Rent benchmark of $2,655/month (standard landlord 40x qualifying income of $106,200). Basic utilities with ConEdison and high-speed broadband cost ~$220/month, while NYC transit via the OMNY 7-day rolling fare cap ($35/week, ~$151.67/month) provides 24/7 access across all five boroughs without the financial burden of auto ownership.',
+      breakdownNarrative: 'A gross salary of $100,000 faces an effective combined tax rate of approximately 29.3% ($2,427/month in withholdings across IRS, NYS, and NYC resident taxes, plus FICA). Housing absorbs approximately 45% of net take-home pay for an independent renter at the HUD FY2026 Fair Market Rent benchmark of $2,655/month (standard landlord 40x qualifying income of $106,200). Basic utilities with ConEdison and high-speed broadband cost ~$220/month, while NYC transit via the OMNY 7-day rolling fare cap ($35/week, ~$151.67/month) provides 24/7 access across all five boroughs without the financial burden of auto ownership.',
       recommendation: 'Target an apartment under $2,655/month in neighborhoods like Astoria, Crown Heights, or Sunnyside, or consider living with a flatmate in prime Manhattan to maximize your annual savings rate above 25%.',
       faq: [
         {
           question: 'What is the net monthly take-home pay for $100k in NYC?',
-          answer: 'Approximately $5,907 per month ($70,879/year) for a single filer claiming standard deductions under 2026 statutory tax law.',
+          answer: 'Approximately $5,894 per month ($70,734/year) for a single filer claiming standard deductions under 2026 statutory tax law.',
         },
         {
           question: 'Can you live alone on $100k in Manhattan?',
@@ -39,14 +39,14 @@ export const LOCALIZED_GUIDES: Record<string, Record<string, LocalizedGuideConte
       locale: 'es',
       title: '¿Es $100.000 un buen salario en Nueva York? (Análisis 2026)',
       h1: '¿Es $100.000 un buen salario en la ciudad de Nueva York?',
-      directAnswer: 'Sí, $100.000 es un salario viable y moderado para una persona soltera en NYC. Tras impuestos federales, estatales y municipales de Nueva York, el ingreso neto mensual es de $5.907 ($70.879 anuales, tasa efectiva del 29,1%), dejando unos $1.660 al mes para ahorro tras cubrir un alquiler de referencia HUD FY2026 de $2.655 y gastos básicos.',
+      directAnswer: 'Sí, $100.000 es un salario viable y moderado para una persona soltera en NYC. Tras impuestos federales, estatales y municipales de Nueva York, el ingreso neto mensual es de $5.894 ($70.734 anuales, tasa efectiva del 29,3%), dejando unos $1.660 al mes para ahorro tras cubrir un alquiler de referencia HUD FY2026 de $2.655 y gastos básicos.',
       intro: 'En Nueva York, superar las seis cifras es la meta tradicional para la independencia financiera. Sin embargo, la triple retención fiscal acumulativa y los altos alquileres exigen un presupuesto riguroso para mantener liquidez.',
-      breakdownNarrative: 'Un sueldo bruto de $100.000 enfrenta una tasa impositiva efectiva combinada del 29,1% ($2.427 al mes en retenciones del IRS, Estado de NY, Ciudad de NYC y FICA). La vivienda absorbe cerca del 45% del salario neto para el alquiler de referencia HUD FY2026 de $2.655/mes (regla del 40x = $106.200 de ingreso bruto). Los suministros con ConEdison e internet suman unos $220 al mes, y el sistema OMNY con tope de $35/semana (~$151,67/mes) resuelve el transporte integral.',
+      breakdownNarrative: 'Un sueldo bruto de $100.000 enfrenta una tasa impositiva efectiva combinada del 29,3% ($2.427 al mes en retenciones del IRS, Estado de NY, Ciudad de NYC y FICA). La vivienda absorbe cerca del 45% del salario neto para el alquiler de referencia HUD FY2026 de $2.655/mes (regla del 40x = $106.200 de ingreso bruto). Los suministros con ConEdison e internet suman unos $220 al mes, y el sistema OMNY con tope de $35/semana (~$151,67/mes) resuelve el transporte integral.',
       recommendation: 'Busque opciones de alquiler por debajo de $2.655 al mes en zonas como Astoria o Crown Heights, o comparta apartamento en Manhattan para mantener una tasa de ahorro superior al 25%.',
       faq: [
         {
           question: '¿Cuánto queda en mano al mes con $100k en Nueva York?',
-          answer: 'Exactamente $5.907 al mes ($70.879 al año) para un contribuyente soltero con deducción estándar en el año fiscal 2026.',
+          answer: 'Exactamente $5.894 al mes ($70.734 al año) para un contribuyente soltero con deducción estándar en el año fiscal 2026.',
         },
         {
           question: '¿Se puede vivir solo en Manhattan con $100k?',
@@ -85,14 +85,14 @@ export const LOCALIZED_GUIDES: Record<string, Record<string, LocalizedGuideConte
       locale: 'ar',
       title: 'هل راتب 100 ألف دولار كافٍ في نيويورك؟ (دليل 2026)',
       h1: 'هل 100,000 دولار راتب جيد للعيش في نيويورك؟',
-      directAnswer: 'نعم، يُعتبر راتب 100,000 دولار سنوياً دخلاً جيداً ومعتدلاً للمهنيين غير المتزوجين في مدينة نيويورك. بعد استقطاع الضرائب الفيدرالية وضريبة ولاية نيويورك وضريبة إقامة المدينة ورسوم الضمان الاجتماعي FICA، يبلغ صافي الراتب الشهري نحو 5,907 دولارات (70,879 دولاراً سنوياً بمعدل ضريبة فعلي 29.1%). يتيح هذا الدخل استئجار شقة بغرفة نوم واحدة بمعيار HUD البالغ 2,655 دولاراً مع ادخار ما يقارب 1,660 دولاراً شهرياً.',
+      directAnswer: 'نعم، يُعتبر راتب 100,000 دولار سنوياً دخلاً جيداً ومعتدلاً للمهنيين غير المتزوجين في مدينة نيويورك. بعد استقطاع الضرائب الفيدرالية وضريبة ولاية نيويورك وضريبة إقامة المدينة ورسوم الضمان الاجتماعي FICA، يبلغ صافي الراتب الشهري نحو 5,894 دولارات (70,734 دولاراً سنوياً بمعدل ضريبة فعلي 29.3%). يتيح هذا الدخل استئجار شقة بغرفة نوم واحدة بمعيار HUD البالغ 2,655 دولاراً مع ادخار ما يقارب 1,647 دولاراً شهرياً.',
       intro: 'يمثل تحقيق دخل سنوي مكون من ست خانات في نيويورك هدفاً تقليدياً لبلوغ الاستقلال المالي. ومع ذلك، تؤدي الضرائب الثلاثية المتراكمة وتكاليف الإيجار المرتفعة إلى تآكل جزء كبير من الراتب، مما يستلزم إدارة دقيقة وميزانية مدروسة للمصاريف الشهرية.',
-      breakdownNarrative: 'يواجه الراتب الإجمالي البالغ 100,000 دولار معدل ضريبة فعلي يبلغ نحو 29.1%، أي ما يعادل استقطاعاً شهرياً قدره 2,427 دولاراً لصالح مصلحة الضرائب والولاية والمدينة. ويستحوذ السكن على نحو 45% من صافي الدخل عند معيار إيجار HUD البالغ 2,655 دولاراً شهرياً (قاعدة الـ 40 ضعفاً تتطلب 106,200 دولار دخلاً سنوياً). وتكلف فواتير الكهرباء والإنترنت نحو 220 دولاراً مع سقف أسبوعي للمواصلات OMNY بقيمة 35 دولاراً (~151.67 دولاراً شهرياً).',
+      breakdownNarrative: 'يواجه الراتب الإجمالي البالغ 100,000 دولار معدل ضريبة فعلي يبلغ نحو 29.3%، أي ما يعادل استقطاعاً شهرياً قدره 2,427 دولاراً لصالح مصلحة الضرائب والولاية والمدينة. ويستحوذ السكن على نحو 45% من صافي الدخل عند معيار إيجار HUD البالغ 2,655 دولاراً شهرياً (قاعدة الـ 40 ضعفاً تتطلب 106,200 دولار دخلاً سنوياً). وتكلف فواتير الكهرباء والإنترنت نحو 220 دولاراً مع سقف أسبوعي للمواصلات OMNY بقيمة 35 دولاراً (~151.67 دولاراً شهرياً).',
       recommendation: 'يُنصح باختيار شقة لا يتجاوز إيجارها 2,655 دولاراً شهرياً في أحياء مثل أستوريا أو كراون هايتس، أو مشاركة سكن في مانهاتن لضمان الحفاظ على معدل ادخار شهري يتجاوز 25% من صافي الراتب.',
       faq: [
         {
           question: 'كم يبلغ صافي الراتب الشهري لمبلغ 100 ألف دولار في نيويورك؟',
-          answer: 'يبلغ صافي الدخل المستلم فعلياً حوالي 5,907 دولارات شهرياً (70,879 دولاراً سنوياً) بعد خصم جميع الضرائب القانونية لموظف أعزب لعام 2026.',
+          answer: 'يبلغ صافي الدخل المستلم فعلياً حوالي 5,894 دولارات شهرياً (70,734 دولاراً سنوياً) بعد خصم جميع الضرائب القانونية لموظف أعزب لعام 2026.',
         },
         {
           question: 'هل تكفي 100 ألف دولار للعيش بمفردك واستئجار شقة في مانهاتن؟',
@@ -108,14 +108,14 @@ export const LOCALIZED_GUIDES: Record<string, Record<string, LocalizedGuideConte
       locale: 'de',
       title: 'Sind 100.000 $ ein gutes Gehalt in New York City? (2026 Analyse)',
       h1: 'Sind 100.000 $ ein gutes Gehalt in New York City?',
-      directAnswer: 'Ja, 100.000 USD brutto im Jahr ist ein solides, überdurchschnittliches Gehalt für Alleinstehende in New York City. Nach Abzug der US-Bundessteuer, der Steuer des Bundesstaates New York, der städtischen NYC-Wohnsitzsteuer und FICA-Sozialabgaben verbleibt ein monatliches Nettoeinkommen von ca. 5.907 USD (70.879 USD jährlich, effektiver Steuersatz 29,1%). Nach Abzug der HUD-Referenzmiete (FY2026 FMR) von 2.655 USD verbleiben rund 1.660 USD monatlich für freie Ersparnisse und Lebenshaltung.',
+      directAnswer: 'Ja, 100.000 USD brutto im Jahr ist ein solides, überdurchschnittliches Gehalt für Alleinstehende in New York City. Nach Abzug der US-Bundessteuer, der Steuer des Bundesstaates New York, der städtischen NYC-Wohnsitzsteuer und FICA-Sozialabgaben verbleibt ein monatliches Nettoeinkommen von ca. 5.894 USD (70.734 USD jährlich, effektiver Steuersatz 29,3%). Nach Abzug der HUD-Referenzmiete (FY2026 FMR) von 2.655 USD verbleiben rund 1.660 USD monatlich für freie Ersparnisse und Lebenshaltung.',
       intro: 'In New York gilt ein sechsstelliges Jahreseinkommen seit langem als Meilenstein für finanzielle Unabhängigkeit. Dennoch sorgt die kumulative dreistufige Steuerprogression in Verbindung mit hohen gewerblichen und privaten Mieten dafür, dass eine disziplinierte Ausgabenplanung zwingend erforderlich ist.',
-      breakdownNarrative: 'Vom Bruttogehalt in Höhe von 100.000 USD gehen monatlich rund 2.427 USD an Steuern und gesetzliche Abgaben ab (effektiver Steuersatz rund 29,1%). Die HUD-Referenzmiete von 2.655 USD absorbiert rund 45% des monatlichen Nettogehalts (40-fache Vermieterregel erfordert 106.200 USD Bruttoeinkommen). Hinzu kommen ca. 151,67 USD für das OMNY-Wochenlimit (35 USD/Woche) sowie ca. 220 USD für Strom und Internet.',
+      breakdownNarrative: 'Vom Bruttogehalt in Höhe von 100.000 USD gehen monatlich rund 2.427 USD an Steuern und gesetzliche Abgaben ab (effektiver Steuersatz rund 29,3%). Die HUD-Referenzmiete von 2.655 USD absorbiert rund 45% des monatlichen Nettogehalts (40-fache Vermieterregel erfordert 106.200 USD Bruttoeinkommen). Hinzu kommen ca. 151,67 USD für das OMNY-Wochenlimit (35 USD/Woche) sowie ca. 220 USD für Strom und Internet.',
       recommendation: 'Achten Sie darauf, dass Ihre Warmmiete 2.655 USD monatlich nicht übersteigt, oder ziehen Sie in Betracht, in Manhattan eine Wohngemeinschaft zu nutzen, um eine langfristige Netto-Sparquote von über 25% zu realisieren.',
       faq: [
         {
           question: 'Wie hoch ist das monatliche Nettogehalt bei 100.000 USD in NYC?',
-          answer: 'Exakt rund 5.907 USD pro Monat (70.879 USD jährlich) für einen alleinstehenden Steuerzahler mit Standardabzug im Steuerjahr 2026.',
+          answer: 'Exakt rund 5.894 USD pro Monat (70.734 USD jährlich) für einen alleinstehenden Steuerzahler mit Standardabzug im Steuerjahr 2026.',
         },
         {
           question: 'Kann man mit 100k USD alleine in Manhattan wohnen?',
@@ -131,14 +131,14 @@ export const LOCALIZED_GUIDES: Record<string, Record<string, LocalizedGuideConte
       locale: 'pt',
       title: 'US$ 100 mil é um bom salário em Nova York? (Realidade 2026)',
       h1: 'US$ 100.000 é um bom salário em Nova York?',
-      directAnswer: 'Sim, US$ 100.000 anuais é um salário sólido e acima da média para um profissional solteiro em Nova York. Após as retenções tributárias do IRS federal, do estado de Nova York, da taxa municipal de NYC e dos encargos previdenciários do FICA, o salário líquido real é de cerca de US$ 5.907 por mês (US$ 70.879 por ano, alíquota efetiva de 29,1%). Esse montante permite alugar um apartamento de referência HUD FY2026 de US$ 2.655 e poupar aproximadamente US$ 1.660 mensais.',
+      directAnswer: 'Sim, US$ 100.000 anuais é um salário sólido e acima da média para um profissional solteiro em Nova York. Após as retenções tributárias do IRS federal, do estado de Nova York, da taxa municipal de NYC e dos encargos previdenciários do FICA, o salário líquido real é de cerca de US$ 5.894 por mês (US$ 70.734 por ano, alíquota efetiva de 29,3%). Esse montante permite alugar um apartamento de referência HUD FY2026 de US$ 2.655 e poupar aproximadamente US$ 1.660 mensais.',
       intro: 'Na cidade de Nova York, atingir remuneração de seis dígitos é amplamente considerado o marco da autonomia financeira. No entanto, o sistema fiscal tripartite e os elevados aluguéis exigem planejamento financeiro disciplinado para manter liquidez positiva.',
-      breakdownNarrative: 'O salário bruto de US$ 100.000 sofre tributação efetiva de 29,1%, totalizando US$ 2.427 ao mês em deduções na fonte. Os custos habitacionais absorvem cerca de 45% da renda líquida para a referência HUD FY2026 de US$ 2.655/mês (regra de 40x requer renda de US$ 106.200). Custos adicionais incluem transporte OMNY com teto semanal de US$ 35 (~US$ 151,67/mês) e energia ConEdison e internet em torno de US$ 220 mensais.',
+      breakdownNarrative: 'O salário bruto de US$ 100.000 sofre tributação efetiva de 29,3%, totalizando US$ 2.427 ao mês em deduções na fonte. Os custos habitacionais absorvem cerca de 45% da renda líquida para a referência HUD FY2026 de US$ 2.655/mês (regra de 40x requer renda de US$ 106.200). Custos adicionais incluem transporte OMNY com teto semanal de US$ 35 (~US$ 151,67/mês) e energia ConEdison e internet em torno de US$ 220 mensais.',
       recommendation: 'Mantenha o valor do aluguel abaixo de US$ 2.655 mensais ou considere dividir um apartamento em Manhattan para assegurar uma taxa de poupança superior a 25% da sua renda líquida.',
       faq: [
         {
           question: 'Qual é o salário líquido mensal com US$ 100k em Nova York?',
-          answer: 'Aproximadamente US$ 5.907 por mês (US$ 70.879 por ano) para declarante individual solteiro com deduções padrão em 2026.',
+          answer: 'Aproximadamente US$ 5.894 por mês (US$ 70.734 por ano) para declarante individual solteiro com deduções padrão em 2026.',
         },
         {
           question: 'É possível morar sozinho em Manhattan ganhando US$ 100k?',
@@ -154,14 +154,14 @@ export const LOCALIZED_GUIDES: Record<string, Record<string, LocalizedGuideConte
       locale: 'hi',
       title: 'क्या न्यूयॉर्क में $100K का वेतन अच्छा है? (2026 विश्लेषण)',
       h1: 'क्या न्यूयॉर्क शहर में $100,000 एक अच्छा वेतन है?',
-      directAnswer: 'हाँ, न्यूयॉर्क शहर में एक अकेले कामकाजी व्यक्ति के लिए $100,000 वार्षिक वेतन एक सम्मानजनक और व्यावहारिक आय है। अमेरिकी संघीय कर, न्यूयॉर्क राज्य कर, शहर के निवासी कर और FICA कटौतियों के बाद शुद्ध मासिक हाथ में आने वाला वेतन लगभग $5,907 (वार्षिक $70,879, प्रभावी कर दर 29.1%) होता है। यह आय HUD FY2026 मानक के $2,655 के एक बेडरूम अपार्टमेंट का किराया चुकाने के बाद लगभग $1,660 प्रति माह की शुद्ध बचत करने में सक्षम बनाती है।',
+      directAnswer: 'हाँ, न्यूयॉर्क शहर में एक अकेले कामकाजी व्यक्ति के लिए $100,000 वार्षिक वेतन एक सम्मानजनक और व्यावहारिक आय है। अमेरिकी संघीय कर, न्यूयॉर्क राज्य कर, शहर के निवासी कर और FICA कटौतियों के बाद शुद्ध मासिक हाथ में आने वाला वेतन लगभग $5,894 (वार्षिक $70,734, प्रभावी कर दर 29.3%) होता है। यह आय HUD FY2026 मानक के $2,655 के एक बेडरूम अपार्टमेंट का किराया चुकाने के बाद लगभग $1,647 प्रति माह की शुद्ध बचत करने में सक्षम बनाती है।',
       intro: 'न्यूयॉर्क शहर में छह अंकों का वार्षिक वेतन वित्तीय स्वतंत्रता का मानक माना जाता है। फिर भी, त्रि-स्तरीय कर प्रणाली और महंगे आवासीय बाजार के कारण अपनी वित्तीय स्थिति मजबूत बनाए रखने के लिए संतुलित मासिक बजट आवश्यक है।',
-      breakdownNarrative: '$100,000 के सकल वेतन पर प्रभावी संयुक्त कर दर लगभग 29.1% ($2,427 प्रति माह) होती है। HUD FY2026 बेंचमार्क ($2,655 प्रति माह) पर किराया शुद्ध वेतन का लगभग 45% हिस्सा लेता है (40 गुना आय नियम के लिए $106,200 आवश्यक)। इसके अलावा OMNY 7-दिवसीय $35/सप्ताह कैप (~$151.67/माह) और लगभग $220 बिजली व इंटरनेट का खर्च होता है।',
+      breakdownNarrative: '$100,000 के सकल वेतन पर प्रभावी संयुक्त कर दर लगभग 29.3% ($2,427 प्रति माह) होती है। HUD FY2026 बेंचमार्क ($2,655 प्रति माह) पर किराया शुद्ध वेतन का लगभग 45% हिस्सा लेता है (40 गुना आय नियम के लिए $106,200 आवश्यक)। इसके अलावा OMNY 7-दिवसीय $35/सप्ताह कैप (~$151.67/माह) और लगभग $220 बिजली व इंटरनेट का खर्च होता है।',
       recommendation: 'अपनी बचत दर को 25% से अधिक रखने के लिए $2,655 प्रति माह से कम किराये का आवास चुनें, या मैनहट्टन में किसी साथी के साथ फ्लैट साझा करने पर विचार करें।',
       faq: [
         {
           question: 'न्यूयॉर्क में $100,000 वार्षिक वेतन पर शुद्ध मासिक वेतन कितना मिलता है?',
-          answer: 'वर्ष 2026 के वैधानिक कर नियमों के अनुसार अकेले करदाता को लगभग $5,907 प्रति माह ($70,879 वार्षिक) शुद्ध प्राप्त होते हैं।',
+          answer: 'वर्ष 2026 के वैधानिक कर नियमों के अनुसार अकेले करदाता को लगभग $5,894 प्रति माह ($70,734 वार्षिक) शुद्ध प्राप्त होते हैं।',
         },
         {
           question: 'क्या $100k वेतन पर मैनहट्टन में अकेले रहना संभव है?',
@@ -177,14 +177,14 @@ export const LOCALIZED_GUIDES: Record<string, Record<string, LocalizedGuideConte
       locale: 'ur',
       title: 'کیا نیویارک میں $100K کی تنخواہ کافی ہے؟ (2026 جائزہ)',
       h1: 'کیا نیویارک سٹی میں $100,000 اچھی تنخواہ ہے؟',
-      directAnswer: 'جی ہاں، نیویارک سٹی میں اکیلے ملازمت پیشہ فرد کے لیے سالانہ 100,000 ڈالر ایک معقول اور مستحکم آمدنی سمجھی جاتی ہے۔ امریکی وفاقی، ریاستی، نیویارک سٹی ریذیڈنٹ ٹیکس اور FICA سوشل سیکیورٹی کٹوتیوں کے بعد خالص ماہانہ آمدنی تقریباً 5,907 ڈالر (سالانہ 70,879 ڈالر، مؤثر ٹیکس شرح 29.1%) حاصل ہوتی ہے۔ اس رقم میں سے HUD FY2026 کے 2,655 ڈالر ماہانہ کرایہ ادا کرنے کے بعد تقریباً 1,660 ڈالر ماہانہ بچت ممکن ہے۔',
+      directAnswer: 'جی ہاں، نیویارک سٹی میں اکیلے ملازمت پیشہ فرد کے لیے سالانہ 100,000 ڈالر ایک معقول اور مستحکم آمدنی سمجھی جاتی ہے۔ امریکی وفاقی، ریاستی، نیویارک سٹی ریذیڈنٹ ٹیکس اور FICA سوشل سیکیورٹی کٹوتیوں کے بعد خالص ماہانہ آمدنی تقریباً 5,894 ڈالر (سالانہ 70,734 ڈالر، مؤثر ٹیکس شرح 29.3%) حاصل ہوتی ہے۔ اس رقم میں سے HUD FY2026 کے 2,655 ڈالر ماہانہ کرایہ ادا کرنے کے بعد تقریباً 1,647 ڈالر ماہانہ بچت ممکن ہے۔',
       intro: 'نیویارک میں ایک لاکھ ڈالر کی سالانہ آمدنی خودمختار طرز زندگی کے لیے اہم سنگ میل سمجھی جاتی ہے۔ تاہم تین سطحی ٹیکسوں اور بھاری کرایوں کی وجہ سے اپنے مالی معاملات کو مستحکم رکھنے کے لیے منظم بجٹ ناگزیر ہے۔',
       breakdownNarrative: 'ایک لاکھ ڈالر تنخواہ پر مؤثر ٹیکس کی شرح تقریباً 29.1 فیصد ہے، جس کے تحت ماہانہ 2,427 ڈالر ٹیکس کٹوتیوں میں جاتے ہیں۔ HUD FY2026 رینٹ بینچ مارک (2,655 ڈالر) خالص آمدنی کا 45 فیصد حصہ لیتا ہے (40 گنا آمدنی اصول کے تحت 106,200 ڈالر درکار)۔ جب کہ OMNY ہفتہ وار حد (35 ڈالر/ہفتہ، ~151.67 ڈالر/ماہ) اور بجلی و انٹرنیٹ کے 220 ڈالر اخراجات میں شامل ہوتے ہیں۔',
       recommendation: 'اپنی ماہانہ بچت کی شرح کو 25 فیصد سے زائد رکھنے کے لیے 2,655 ڈالر سے کم کرائے کا انتخاب کریں یا مین ہیٹن میں رہائش کے لیے فلیٹ شیئرنگ کریں۔',
       faq: [
         {
           question: 'نیویارک میں ایک لاکھ ڈالر کمانے والے کو ماہانہ کتنی خالص رقم ملتی ہے؟',
-          answer: 'سال 2026 کے باقاعدہ ٹیکس شیڈول کے مطابق اکیلے فرد کو تقریباً 5,907 ڈالر ماہانہ (70,879 ڈالر سالانہ) خالص آمدنی حاصل ہوتی ہے۔',
+          answer: 'سال 2026 کے باقاعدہ ٹیکس شیڈول کے مطابق اکیلے فرد کو تقریباً 5,894 ڈالر ماہانہ (70,734 ڈالر سالانہ) خالص آمدنی حاصل ہوتی ہے۔',
         },
         {
           question: 'کیا ایک لاکھ ڈالر تنخواہ پر مین ہیٹن میں اکیلے رہنا ممکن ہے؟',
@@ -200,14 +200,14 @@ export const LOCALIZED_GUIDES: Record<string, Record<string, LocalizedGuideConte
       locale: 'zh',
       title: '在纽约年薪10万美元够用吗？（2026年到手收入与房租测算）',
       h1: '在纽约市年薪10万美元算好薪水吗？',
-      directAnswer: '是的，对于在纽约市生活的单身职场人士而言，10万美元（100k）是一份稳健且处于中上水平的体面年薪。在扣除美国联邦所得税、纽约州个人所得税、纽约市本地居民税以及FICA社保医保后，实际每月净到手收入约为5,907美元（折合年净收入约70,879美元，综合有效税率29.1%）。在支付HUD FY2026官方基准约2,655美元的一居室房租后，每月仍可保留约1,660美元的可支配储蓄与生活结余。',
+      directAnswer: '是的，对于在纽约市生活的单身职场人士而言，10万美元（100k）是一份稳健且处于中上水平的体面年薪。在扣除美国联邦所得税、纽约州个人所得税、纽约市本地居民税以及FICA社保医保后，实际每月净到手收入约为5,894美元（折合年净收入约70,734美元，综合有效税率29.3%）。在支付HUD FY2026官方基准约2,655美元的一居室房租后，每月仍可保留约1,647美元的可支配储蓄与生活结余。',
       intro: '在纽约市，年薪跨入六位数门槛向来被视为实现经济自立与舒适生活的关键指标。然而，纽约市独特的联邦、州、市三级重叠税制以及全美领先的租赁市场成本，意味着高薪群体同样需要保持高度自律的预算规划与现金流管控。',
-      breakdownNarrative: '年薪10万美元的综合有效税率约为29.1%，相当于每月有2,427美元的工资直接在发薪日前被扣缴。按HUD FY2026全区公平市场租金（FMR）2,655美元/月计算，住房支出约占税后净收入的45%（房东40倍月租年薪审核线为106,200美元）。固定通勤方面，每周35美元的OMNY乘车上限（约151.67美元/月）完全满足全城全天候出行需求，加上ConEdison电费与宽带费约220美元。',
+      breakdownNarrative: '年薪10万美元的综合有效税率约为29.3%，相当于每月有2,427美元的工资直接在发薪日前被扣缴。按HUD FY2026全区公平市场租金（FMR）2,655美元/月计算，住房支出约占税后净收入的45%（房东40倍月租年薪审核线为106,200美元）。固定通勤方面，每周35美元的OMNY乘车上限（约151.67美元/月）完全满足全城全天候出行需求，加上ConEdison电费与宽带费约220美元。',
       recommendation: '建议将月租金严格控制在2,655美元以内（例如选择皇后区Astoria或布鲁克林成熟社区），或在曼哈顿核心区域考虑与室友合租，以确保将净收入储蓄率稳定在25%以上。',
       faq: [
         {
           question: '在纽约市年薪10万美元每月税后实际到手多少？',
-          answer: '按照2026年最新法定税率，单身标准扣除申报人每月税后实发到手约5,907美元（折合年到手70,879美元）。',
+          answer: '按照2026年最新法定税率，单身标准扣除申报人每月税后实发到手约5,894美元（折合年到手70,734美元）。',
         },
         {
           question: '年薪10万美元能在曼哈顿独立租房居住吗？',
@@ -223,14 +223,14 @@ export const LOCALIZED_GUIDES: Record<string, Record<string, LocalizedGuideConte
       locale: 'ja',
       title: 'ニューヨークで年収10万ドルは十分か？（2026年手取りと家賃の現実）',
       h1: 'ニューヨーク市で年収10万ドルは良い給与ですか？',
-      directAnswer: 'はい、ニューヨーク市で暮らす単身者にとって、年収10万ドル（100k）は堅実で安定した生活を送るための十分な給与水準です。米国連邦税、ニューヨーク州税、ニューヨーク市居住者税、およびFICA社会保障税を差し引いた後の実質手取り額は月額約5,907ドル（年間約70,879ドル、実効税率29.1%）となります。HUD FY2026基準家賃である月額約2,655ドルの1ベッドルーム家賃を支払った後でも、毎月約1,660ドルの貯蓄余力および自由裁量資金を確保できます。',
+      directAnswer: 'はい、ニューヨーク市で暮らす単身者にとって、年収10万ドル（100k）は堅実で安定した生活を送るための十分な給与水準です。米国連邦税、ニューヨーク州税、ニューヨーク市居住者税、およびFICA社会保障税を差し引いた後の実質手取り額は月額約5,894ドル（年間約70,734ドル、実効税率29.3%）となります。HUD FY2026基準家賃である月額約2,655ドルの1ベッドルーム家賃を支払った後でも、毎月約1,647ドルの貯蓄余力および自由裁量資金を確保できます。',
       intro: 'ニューヨーク市において6桁（10万ドル以上）の年収は、経済的自立と都市生活の安定を象徴する重要なマイルストーンです。しかし、連邦・州・市の3層にわたる重層的な税負担と全米屈指の家賃水準のため、資産形成には綿密な生活設計と支出管理が不可欠です。',
-      breakdownNarrative: '年収10万ドルの実効税率は約29.1%で、毎月約2,427ドルが源泉徴収されます。HUD FY2026基準家賃（2,655ドル/月）を想定した場合、家賃が手取り月収の約45%を占めます（家主の40倍年収審査基準では106,200ドルの年収が必要）。週35ドルのOMNY乗車上限制度（月約151.67ドル）により交通費が抑制され、光熱費・通信費約220ドルを含めても堅実な生活設計が可能です。',
+      breakdownNarrative: '年収10万ドルの実効税率は約29.3%で、毎月約2,427ドルが源泉徴収されます。HUD FY2026基準家賃（2,655ドル/月）を想定した場合、家賃が手取り月収の約45%を占めます（家主の40倍年収審査基準では106,200ドルの年収が必要）。週35ドルのOMNY乗車上限制度（月約151.67ドル）により交通費が抑制され、光熱費・通信費約220ドルを含めても堅実な生活設計が可能です。',
       recommendation: '健全な家計管理のためには家賃を月額2,655ドル以内に抑えるか、マンハッタン中心部ではルームシェアを選択することで、手取り収入の25%以上を貯蓄・投資に回す体制を構築することを推奨します。',
       faq: [
         {
           question: 'ニューヨーク市で年収10万ドルの実質手取り月額はいくらですか？',
-          answer: '2026年の現行税制に基づき、単身・標準控除適用の場合で毎月約5,907ドル（年間約70,879ドル）となります。',
+          answer: '2026年の現行税制に基づき、単身・標準控除適用の場合で毎月約5,894ドル（年間約70,734ドル）となります。',
         },
         {
           question: '年収10万ドルでマンハッタンに一人暮らしすることは可能ですか？',
@@ -671,14 +671,14 @@ export const LOCALIZED_GUIDES: Record<string, Record<string, LocalizedGuideConte
       locale: 'en',
       title: 'Is €75K a Good Salary in Amsterdam? (2026 Reality Check)',
       h1: 'Is €75K a Good Salary in Amsterdam?',
-      directAnswer: 'Yes. €75,000 gross leaves €51,571 net per year — €4,298 per month — after €23,429 of Box 1 wage tax (after the general and labour tax credits), an effective rate of 31.2%. With a valid 30% ruling decision, €22,500 is paid tax-free, only €52,500 remains taxable, and net pay rises to €62,521 per year — €5,210 per month. After €1,850 rent and about €1,125 of other benchmark living costs, roughly €1,323 (without the ruling) to €2,235 (with it) remains each month.',
+      directAnswer: 'Yes. €75,000 gross leaves €51,523 net per year — €4,294 per month — after €23,477 of Box 1 wage tax (after the general and labour tax credits), an effective rate of 31.2%. With a valid 30% ruling decision, €22,500 is paid tax-free, only €52,500 remains taxable, and net pay rises to €62,879 per year — €5,240 per month. After €1,850 rent and about €1,125 of other benchmark living costs, roughly €1,323 (without the ruling) to €2,235 (with it) remains each month.',
       intro: 'Amsterdam pairs the Netherlands’ highest salaries with its highest rents. This guide works the full €75,000 example: every deduction, the 30% ruling scenario expats actually compare, the 8% holiday allowance, and what is left after Amsterdam living costs.',
-      breakdownNarrative: 'Without the ruling, Box 1 wage tax after both tax credits is €23,429, leaving €51,571 net (€4,298 per month). Under the 30% ruling (expatregeling), 30% of salary — €22,500 — is a tax-free allowance, tax is levied on €52,500 only, and net pay rises to €62,521 (€5,210 per month). Eligibility requires recruitment from abroad, a taxable salary above the €48,013 norm (2026), and a Belastingdienst decision; the allowance base is capped at the €262,000 WNT norm.',
+      breakdownNarrative: 'Without the ruling, Box 1 wage tax after both tax credits is €23,477, leaving €51,523 net (€4,294 per month). Under the 30% ruling (expatregeling), 30% of salary — €22,500 — is a tax-free allowance, tax is levied on €52,500 only, and net pay rises to €62,879 (€5,240 per month). Eligibility requires recruitment from abroad, a taxable salary above the €48,013 norm (2026), and a Belastingdienst decision; the allowance base is capped at the €262,000 WNT norm.',
       recommendation: 'Judge any Amsterdam offer by three numbers: net pay with and without the 30% ruling, a realistic rent for your neighbourhood, and your monthly cost basket. Our salary-after-tax calculator runs both scenarios — tick the 30% ruling box for the Netherlands.',
       faq: [
         {
           question: 'How much net is €75,000 gross in Amsterdam?',
-          answer: 'Without the 30% ruling: €51,571 per year, or €4,298 per month. With a valid 30% ruling decision: €62,521 per year, or €5,210 per month, because €22,500 is paid tax-free and only €52,500 is taxed.',
+          answer: 'Without the 30% ruling: €51,523 per year, or €4,294 per month. With a valid 30% ruling decision: €62,879 per year, or €5,240 per month, because €22,500 is paid tax-free and only €52,500 is taxed.',
         },
         {
           question: 'Does €75,000 meet the 30% ruling salary norm?',
@@ -686,7 +686,7 @@ export const LOCALIZED_GUIDES: Record<string, Record<string, LocalizedGuideConte
         },
       ],
       seoTitle: 'Is €75K a Good Salary in Amsterdam? Net Pay & 30% Ruling (2026)',
-      seoDescription: 'See what €75,000 gross really leaves in Amsterdam: €4,298 net per month, or €5,210 with the 30% ruling — minus rent and living costs.',
+      seoDescription: 'See what €75,000 gross really leaves in Amsterdam: €4,294 net per month, or €5,240 with the 30% ruling — minus rent and living costs.',
       status: 'PUBLISHED',
     },
     nl: {

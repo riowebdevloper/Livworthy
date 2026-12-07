@@ -144,6 +144,7 @@ export const frDictionary: I18nDictionary = {
     publicTransit: 'Transports en Commun',
     totalMonthlyLiving: 'Dépenses Mensuelles Globales',
     householdTypeSelect: 'Choisir le Profil du Foyer',
+    benchmarkUnavailable: 'Référence du coût de la vie non disponible pour cette ville.',
   },
   compare: {
     headline: 'Comparer Salaires et Coût de la Vie entre Villes',
@@ -225,7 +226,7 @@ export const frDictionary: I18nDictionary = {
     hubTitle: 'Recherche Empirique & Indices de Référence',
     hubSubtitle:
       'Études transparentes et citables sur le pouvoir d’achat urbain, la fiscalité réelle et la rémunération internationale.',
-    instituteBadge: 'Institut de Recherche Quantitative',
+    instituteBadge: 'LivWorthy',
     modelBadge: 'Modélisation Déterministe Sans IA',
     globalSalaryWorthTitle: 'Indice Mondial de la Valeur des Salaires 2026',
     purchasingPowerTitle: 'Rapport Comparatif du Pouvoir d’Achat',

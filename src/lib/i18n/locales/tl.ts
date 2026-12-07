@@ -131,6 +131,7 @@ export const tlDictionary: I18nDictionary = {
     publicTransit: 'Pampublikong Transportasyon',
     totalMonthlyLiving: 'Kabuuang Buwanang Gastos sa Pamumuhay',
     householdTypeSelect: 'Laki ng Pamilya',
+    benchmarkUnavailable: 'Walang available na benchmark ng cost of living para sa lungsod na ito.',
   },
   compare: {
     headline: 'Paghambingin ang Kapangyarihang Bumili ng mga Lungsod',
@@ -205,7 +206,7 @@ export const tlDictionary: I18nDictionary = {
   reports: {
     hubTitle: 'Pandaigdigang Ulat sa Sahod at Pamumuhay',
     hubSubtitle: 'Pananaliksik tungkol sa kapangyarihang bumili, buwis, at abot-kayang pabahay.',
-    instituteBadge: 'LivWorthy Institute',
+    instituteBadge: 'LivWorthy',
     modelBadge: 'Modelong Deterministiko 2026',
     globalSalaryWorthTitle: 'Ulat sa Halaga ng Sahod sa Daigdig',
     purchasingPowerTitle: 'Index ng Tunay na Kapangyarihang Bumili',

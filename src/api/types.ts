@@ -50,6 +50,8 @@ export interface CalculateSalaryAfterTaxRequest {
   municipalityId?: string;
   /** Finland only: opt-in church tax (members of the national churches only). */
   churchTax?: boolean;
+  /** Singapore only: citizen/PR CPF basis toggle. */
+  singaporeCitizenPr?: boolean;
 }
 
 export interface CalculateCostOfLivingRequest {

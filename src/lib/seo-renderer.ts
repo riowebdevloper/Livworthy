@@ -281,7 +281,7 @@ export class SeoPageRenderer {
                 publisher: { '@id': `${BASE_URL}/#organization` },
                 author: {
                   '@type': 'Organization',
-                  name: 'LivWorthy Financial Research & Intelligence Team',
+                  name: 'LivWorthy',
                   url: `${BASE_URL}/about`,
                 },
                 mainEntityOfPage: canonicalUrl,
@@ -660,6 +660,14 @@ export class SeoPageRenderer {
       }
       const currency = computed.currency;
 
+      if (computed.single.status === 'UNAVAILABLE') {
+        dynamicHtml = `
+        <section aria-label="Cost of Living Breakdown" class="mt-8 p-6 bg-amber-50 border border-amber-200 rounded-2xl shadow-xs">
+          <h2 class="text-base font-bold text-amber-900">Cost-of-living benchmark not yet published for ${escapeHtml(computed.cityName)}</h2>
+          <p class="text-sm text-amber-900 mt-2 leading-relaxed">We don’t publish rent or living-cost estimates for a city until we have a sourced local benchmark, so no figures are shown here rather than substituting another city’s numbers.</p>
+        </section>
+      `;
+      } else {
       dynamicHtml = `
         <!-- Cost of Living Breakdown -->
         <section aria-label="Cost of Living Breakdown" class="mt-8 p-6 bg-white border border-[#DCE3E0] rounded-2xl shadow-xs">
@@ -720,6 +728,7 @@ export class SeoPageRenderer {
           </div>
         </section>
       `;
+      }
     } else if (page.pageType === 'comparison' && page.cityAId && page.cityBId && !page.suppressComputedPanel) {
       const computed = SeoEngineAdapter.computeComparison(page.slug, page.cityAId, page.cityBId);
       for (const id of computed.evidenceSourceIds) {

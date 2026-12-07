@@ -1,3 +1,9 @@
+/**
+ * Relocation corridor overviews. Equivalence and savings ranges in this
+ * file are illustrative orientation figures, not engine-computed outputs
+ * and not FX-adjusted unless stated. Source links are official portals;
+ * they do not by themselves verify each range. (Labelling sweep 7 Dec 2026.)
+ */
 export interface RelocationCorridor {
   slug: string;
   fromCityId: string;
@@ -39,7 +45,7 @@ export const RELOCATION_CORRIDORS: Record<string, RelocationCorridor> = {
     fromTaxSystem: 'US Federal (IRS) + NYS Form IT-201 + NYC Local Resident Surcharge',
     toTaxSystem: 'UK HMRC PAYE Income Tax (20%/40%/45%) + Class 1 National Insurance',
     taxDifferentialOverview:
-      'In NYC, a single filer earning $150K faces combined federal, state, and city marginal rates near 32-35%. In the UK, the 40% higher rate bracket applies starting at £50,270, and personal allowances taper between £100,000 and £125,140, producing an effective marginal tax rate of 60% plus National Insurance.',
+      'In NYC, a single filer earning $150K faces combined federal, state, city and FICA marginal rates around 40%. In the UK, the 40% higher rate bracket applies starting at £50,270, and personal allowances taper between £100,000 and £125,140, producing an effective marginal tax rate of 60% plus National Insurance.',
     housingOverview:
       'While London private rents have expanded rapidly, average Zone 1-2 rents remain approximately 20-25% lower than Manhattan and prime Brooklyn equivalents on a constant currency basis. Tenancy agreements typically require 5 weeks rent deposit plus one month advance rent.',
     transitLifestyleOverview:
@@ -68,10 +74,10 @@ export const RELOCATION_CORRIDORS: Record<string, RelocationCorridor> = {
       },
     ],
     sources: [
-      { name: 'UK HM Revenue & Customs (HMRC)', tier: 'Tier 1 Government', url: 'https://www.gov.uk/government/organisations/hm-revenue-customs' },
-      { name: 'US Internal Revenue Service (IRS)', tier: 'Tier 1 Government', url: 'https://www.irs.gov' },
-      { name: 'Office for National Statistics (ONS)', tier: 'Tier 1 Government', url: 'https://www.ons.gov.uk' },
-      { name: 'US Bureau of Labor Statistics (BLS)', tier: 'Tier 1 Government', url: 'https://www.bls.gov' },
+      { name: 'UK HM Revenue & Customs (HMRC)', tier: 'Official portal', url: 'https://www.gov.uk/government/organisations/hm-revenue-customs' },
+      { name: 'US Internal Revenue Service (IRS)', tier: 'Official portal', url: 'https://www.irs.gov' },
+      { name: 'Office for National Statistics (ONS)', tier: 'Official portal', url: 'https://www.ons.gov.uk' },
+      { name: 'US Bureau of Labor Statistics (BLS)', tier: 'Official portal', url: 'https://www.bls.gov' },
     ],
   },
 
@@ -113,9 +119,9 @@ export const RELOCATION_CORRIDORS: Record<string, RelocationCorridor> = {
       },
     ],
     sources: [
-      { name: 'UAE Federal Tax Authority (FTA)', tier: 'Tier 1 Government', url: 'https://tax.gov.ae' },
-      { name: 'Dubai Statistics Center', tier: 'Tier 1 Government', url: 'https://www.dsc.gov.ae' },
-      { name: 'US Internal Revenue Service (IRS)', tier: 'Tier 1 Government', url: 'https://www.irs.gov' },
+      { name: 'UAE Federal Tax Authority (FTA)', tier: 'Official portal', url: 'https://tax.gov.ae' },
+      { name: 'Dubai Statistics Center', tier: 'Official portal', url: 'https://www.dsc.gov.ae' },
+      { name: 'US Internal Revenue Service (IRS)', tier: 'Official portal', url: 'https://www.irs.gov' },
     ],
   },
 
@@ -133,7 +139,7 @@ export const RELOCATION_CORRIDORS: Record<string, RelocationCorridor> = {
     fromTaxSystem: 'UK HMRC PAYE (20% basic, 40% higher, 45% additional + NIC)',
     toTaxSystem: 'UAE Federal Tax Authority: 0% Personal Income Tax for Expatriates',
     taxDifferentialOverview:
-      'A £100,000 earner in London pays roughly £32,500 in statutory income tax and National Insurance, taking home ~£67,500 net. The equivalent AED package in Dubai yields 100% take-home pay, providing immediate annual tax savings exceeding £30,000.',
+      'A £100,000 earner in London pays roughly £31,443 in statutory income tax and National Insurance, taking home ~£68,557 net. The equivalent AED package in Dubai yields 100% take-home pay before living costs.',
     housingOverview:
       'Dubai rental properties typically offer larger square footage, modern amenities, central cooling, and parking compared to London Victorian conversions. However, utility costs (DEWA + chiller) in summer months must be factored into monthly budgets.',
     transitLifestyleOverview:
@@ -157,9 +163,9 @@ export const RELOCATION_CORRIDORS: Record<string, RelocationCorridor> = {
       },
     ],
     sources: [
-      { name: 'UK HM Revenue & Customs (HMRC)', tier: 'Tier 1 Government', url: 'https://www.gov.uk/government/organisations/hm-revenue-customs' },
-      { name: 'UAE Federal Tax Authority (FTA)', tier: 'Tier 1 Government', url: 'https://tax.gov.ae' },
-      { name: 'Dubai Statistics Center', tier: 'Tier 1 Government', url: 'https://www.dsc.gov.ae' },
+      { name: 'UK HM Revenue & Customs (HMRC)', tier: 'Official portal', url: 'https://www.gov.uk/government/organisations/hm-revenue-customs' },
+      { name: 'UAE Federal Tax Authority (FTA)', tier: 'Official portal', url: 'https://tax.gov.ae' },
+      { name: 'Dubai Statistics Center', tier: 'Official portal', url: 'https://www.dsc.gov.ae' },
     ],
   },
 
@@ -201,9 +207,9 @@ export const RELOCATION_CORRIDORS: Record<string, RelocationCorridor> = {
       },
     ],
     sources: [
-      { name: 'US Internal Revenue Service (IRS)', tier: 'Tier 1 Government', url: 'https://www.irs.gov' },
-      { name: 'NYS Department of Taxation and Finance', tier: 'Tier 1 Government', url: 'https://www.tax.ny.gov' },
-      { name: 'UK HM Revenue & Customs (HMRC)', tier: 'Tier 1 Government', url: 'https://www.gov.uk' },
+      { name: 'US Internal Revenue Service (IRS)', tier: 'Official portal', url: 'https://www.irs.gov' },
+      { name: 'NYS Department of Taxation and Finance', tier: 'Official portal', url: 'https://www.tax.ny.gov' },
+      { name: 'UK HM Revenue & Customs (HMRC)', tier: 'Official portal', url: 'https://www.gov.uk' },
     ],
   },
 
@@ -240,8 +246,8 @@ export const RELOCATION_CORRIDORS: Record<string, RelocationCorridor> = {
       },
     ],
     sources: [
-      { name: 'Canada Revenue Agency (CRA)', tier: 'Tier 1 Government', url: 'https://www.canada.ca/en/revenue-agency.html' },
-      { name: 'US Internal Revenue Service (IRS)', tier: 'Tier 1 Government', url: 'https://www.irs.gov' },
+      { name: 'Canada Revenue Agency (CRA)', tier: 'Official portal', url: 'https://www.canada.ca/en/revenue-agency.html' },
+      { name: 'US Internal Revenue Service (IRS)', tier: 'Official portal', url: 'https://www.irs.gov' },
     ],
   },
 
@@ -277,9 +283,9 @@ export const RELOCATION_CORRIDORS: Record<string, RelocationCorridor> = {
       },
     ],
     sources: [
-      { name: 'CRA & BC Ministry of Finance', tier: 'Tier 1 Government', url: 'https://www.canada.ca' },
-      { name: 'Washington State Department of Revenue', tier: 'Tier 1 Government', url: 'https://dor.wa.gov' },
-      { name: 'US Internal Revenue Service', tier: 'Tier 1 Government', url: 'https://www.irs.gov' },
+      { name: 'CRA & BC Ministry of Finance', tier: 'Official portal', url: 'https://www.canada.ca' },
+      { name: 'Washington State Department of Revenue', tier: 'Official portal', url: 'https://dor.wa.gov' },
+      { name: 'US Internal Revenue Service', tier: 'Official portal', url: 'https://www.irs.gov' },
     ],
   },
 
@@ -315,8 +321,8 @@ export const RELOCATION_CORRIDORS: Record<string, RelocationCorridor> = {
       },
     ],
     sources: [
-      { name: 'Australian Taxation Office (ATO)', tier: 'Tier 1 Government', url: 'https://www.ato.gov.au' },
-      { name: 'Inland Revenue Authority of Singapore (IRAS)', tier: 'Tier 1 Government', url: 'https://www.iras.gov.sg' },
+      { name: 'Australian Taxation Office (ATO)', tier: 'Official portal', url: 'https://www.ato.gov.au' },
+      { name: 'Inland Revenue Authority of Singapore (IRAS)', tier: 'Official portal', url: 'https://www.iras.gov.sg' },
     ],
   },
 
@@ -352,8 +358,8 @@ export const RELOCATION_CORRIDORS: Record<string, RelocationCorridor> = {
       },
     ],
     sources: [
-      { name: 'Australian Taxation Office (ATO)', tier: 'Tier 1 Government', url: 'https://www.ato.gov.au' },
-      { name: 'UAE Federal Tax Authority (FTA)', tier: 'Tier 1 Government', url: 'https://tax.gov.ae' },
+      { name: 'Australian Taxation Office (ATO)', tier: 'Official portal', url: 'https://www.ato.gov.au' },
+      { name: 'UAE Federal Tax Authority (FTA)', tier: 'Official portal', url: 'https://tax.gov.ae' },
     ],
   },
 
@@ -390,8 +396,8 @@ export const RELOCATION_CORRIDORS: Record<string, RelocationCorridor> = {
       },
     ],
     sources: [
-      { name: 'Swiss Federal Tax Administration (ESTV)', tier: 'Tier 1 Government', url: 'https://www.estv.admin.ch' },
-      { name: 'German Federal Ministry of Finance (BMF)', tier: 'Tier 1 Government', url: 'https://www.bundesfinanzministerium.de' },
+      { name: 'Swiss Federal Tax Administration (ESTV)', tier: 'Official portal', url: 'https://www.estv.admin.ch' },
+      { name: 'German Federal Ministry of Finance (BMF)', tier: 'Official portal', url: 'https://www.bundesfinanzministerium.de' },
     ],
   },
 
@@ -427,8 +433,8 @@ export const RELOCATION_CORRIDORS: Record<string, RelocationCorridor> = {
       },
     ],
     sources: [
-      { name: 'UK HM Revenue & Customs (HMRC)', tier: 'Tier 1 Government', url: 'https://www.gov.uk' },
-      { name: 'German Federal Statistical Office (Destatis)', tier: 'Tier 1 Government', url: 'https://www.destatis.de' },
+      { name: 'UK HM Revenue & Customs (HMRC)', tier: 'Official portal', url: 'https://www.gov.uk' },
+      { name: 'German Federal Statistical Office (Destatis)', tier: 'Official portal', url: 'https://www.destatis.de' },
     ],
   },
 
@@ -446,7 +452,7 @@ export const RELOCATION_CORRIDORS: Record<string, RelocationCorridor> = {
     fromTaxSystem: 'Irish Revenue PAYE (20% standard, 40% higher) + USC + PRSI',
     toTaxSystem: 'UK HMRC PAYE (20%/40%/45%) + Class 1 National Insurance',
     taxDifferentialOverview:
-      'Ireland’s 40% higher rate cuts in early (€42,000 for a single person in 2024/2026), alongside the Universal Social Charge (USC). The UK higher rate begins at £50,270. Overall statutory net take-home is moderately higher in the UK on middle incomes.',
+      'Ireland’s 40% higher rate cuts in early (€44,000 standard rate cut-off for a single person in 2026), alongside the Universal Social Charge (USC). The UK higher rate begins at £50,270. Overall statutory net take-home is moderately higher in the UK on middle incomes.',
     housingOverview:
       'Both cities suffer from severe housing constraints. While London rents are nominally higher, Dublin’s acute shortage can make securing a lease equally challenging.',
     transitLifestyleOverview:
@@ -464,8 +470,8 @@ export const RELOCATION_CORRIDORS: Record<string, RelocationCorridor> = {
       },
     ],
     sources: [
-      { name: 'Irish Revenue Commissioners', tier: 'Tier 1 Government', url: 'https://www.revenue.ie' },
-      { name: 'UK HM Revenue & Customs (HMRC)', tier: 'Tier 1 Government', url: 'https://www.gov.uk' },
+      { name: 'Irish Revenue Commissioners', tier: 'Official portal', url: 'https://www.revenue.ie' },
+      { name: 'UK HM Revenue & Customs (HMRC)', tier: 'Official portal', url: 'https://www.gov.uk' },
     ],
   },
 
@@ -501,8 +507,8 @@ export const RELOCATION_CORRIDORS: Record<string, RelocationCorridor> = {
       },
     ],
     sources: [
-      { name: 'Income Tax Department of India', tier: 'Tier 1 Government', url: 'https://www.incometax.gov.in' },
-      { name: 'UAE Federal Tax Authority (FTA)', tier: 'Tier 1 Government', url: 'https://tax.gov.ae' },
+      { name: 'Income Tax Department of India', tier: 'Official portal', url: 'https://www.incometax.gov.in' },
+      { name: 'UAE Federal Tax Authority (FTA)', tier: 'Official portal', url: 'https://tax.gov.ae' },
     ],
   },
 
@@ -538,8 +544,8 @@ export const RELOCATION_CORRIDORS: Record<string, RelocationCorridor> = {
       },
     ],
     sources: [
-      { name: 'Inland Revenue Authority of Singapore (IRAS)', tier: 'Tier 1 Government', url: 'https://www.iras.gov.sg' },
-      { name: 'Income Tax Department of India', tier: 'Tier 1 Government', url: 'https://www.incometax.gov.in' },
+      { name: 'Inland Revenue Authority of Singapore (IRAS)', tier: 'Official portal', url: 'https://www.iras.gov.sg' },
+      { name: 'Income Tax Department of India', tier: 'Official portal', url: 'https://www.incometax.gov.in' },
     ],
   },
 
@@ -575,8 +581,8 @@ export const RELOCATION_CORRIDORS: Record<string, RelocationCorridor> = {
       },
     ],
     sources: [
-      { name: 'IRAS Singapore', tier: 'Tier 1 Government', url: 'https://www.iras.gov.sg' },
-      { name: 'Income Tax Department of India', tier: 'Tier 1 Government', url: 'https://www.incometax.gov.in' },
+      { name: 'IRAS Singapore', tier: 'Official portal', url: 'https://www.iras.gov.sg' },
+      { name: 'Income Tax Department of India', tier: 'Official portal', url: 'https://www.incometax.gov.in' },
     ],
   },
 
@@ -594,7 +600,7 @@ export const RELOCATION_CORRIDORS: Record<string, RelocationCorridor> = {
     fromTaxSystem: 'US Federal (IRS) + California FTB Form 540 (up to 13.3% state income tax)',
     toTaxSystem: 'US Federal (IRS) Only (Texas has 0% Personal State Income Tax)',
     taxDifferentialOverview:
-      'California imposes one of the highest state income tax burdens in the country. Moving to Texas yields an instant 8% to 11% raise in net take-home pay for typical tech earners, with zero state income tax withholdings.',
+      'California imposes one of the highest state income tax burdens in the country. Moving to Texas removes California state income tax and SDI, worth roughly 7% to 9% of gross for typical tech earners (illustrative), with zero state income tax withholdings.',
     housingOverview:
       'Austin rent and purchase prices are significantly lower than San Francisco. A modern apartment in downtown or East Austin averages $1,800-$2,600/month, compared to $3,200-$4,200 in San Francisco.',
     transitLifestyleOverview:
@@ -612,9 +618,9 @@ export const RELOCATION_CORRIDORS: Record<string, RelocationCorridor> = {
       },
     ],
     sources: [
-      { name: 'California Franchise Tax Board (FTB)', tier: 'Tier 1 Government', url: 'https://www.ftb.ca.gov' },
-      { name: 'Texas Comptroller of Public Accounts', tier: 'Tier 1 Government', url: 'https://comptroller.texas.gov' },
-      { name: 'US Internal Revenue Service (IRS)', tier: 'Tier 1 Government', url: 'https://www.irs.gov' },
+      { name: 'California Franchise Tax Board (FTB)', tier: 'Official portal', url: 'https://www.ftb.ca.gov' },
+      { name: 'Texas Comptroller of Public Accounts', tier: 'Official portal', url: 'https://comptroller.texas.gov' },
+      { name: 'US Internal Revenue Service (IRS)', tier: 'Official portal', url: 'https://www.irs.gov' },
     ],
   },
 
@@ -650,9 +656,9 @@ export const RELOCATION_CORRIDORS: Record<string, RelocationCorridor> = {
       },
     ],
     sources: [
-      { name: 'Washington State Department of Revenue', tier: 'Tier 1 Government', url: 'https://dor.wa.gov' },
-      { name: 'California FTB', tier: 'Tier 1 Government', url: 'https://www.ftb.ca.gov' },
-      { name: 'IRS', tier: 'Tier 1 Government', url: 'https://www.irs.gov' },
+      { name: 'Washington State Department of Revenue', tier: 'Official portal', url: 'https://dor.wa.gov' },
+      { name: 'California FTB', tier: 'Official portal', url: 'https://www.ftb.ca.gov' },
+      { name: 'IRS', tier: 'Official portal', url: 'https://www.irs.gov' },
     ],
   },
 
@@ -688,8 +694,8 @@ export const RELOCATION_CORRIDORS: Record<string, RelocationCorridor> = {
       },
     ],
     sources: [
-      { name: 'Direction Générale des Finances Publiques (DGFiP)', tier: 'Tier 1 Government', url: 'https://www.impots.gouv.fr' },
-      { name: 'UK HM Revenue & Customs (HMRC)', tier: 'Tier 1 Government', url: 'https://www.gov.uk' },
+      { name: 'Direction Générale des Finances Publiques (DGFiP)', tier: 'Official portal', url: 'https://www.impots.gouv.fr' },
+      { name: 'UK HM Revenue & Customs (HMRC)', tier: 'Official portal', url: 'https://www.gov.uk' },
     ],
   },
 
@@ -725,8 +731,8 @@ export const RELOCATION_CORRIDORS: Record<string, RelocationCorridor> = {
       },
     ],
     sources: [
-      { name: 'Belastingdienst (Dutch Tax and Customs Administration)', tier: 'Tier 1 Government', url: 'https://www.belastingdienst.nl' },
-      { name: 'UK HM Revenue & Customs (HMRC)', tier: 'Tier 1 Government', url: 'https://www.gov.uk' },
+      { name: 'Belastingdienst (Dutch Tax and Customs Administration)', tier: 'Official portal', url: 'https://www.belastingdienst.nl' },
+      { name: 'UK HM Revenue & Customs (HMRC)', tier: 'Official portal', url: 'https://www.gov.uk' },
     ],
   },
 };
