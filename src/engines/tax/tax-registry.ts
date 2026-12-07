@@ -65,17 +65,17 @@ export class TaxRegistry {
     CA: {
       name: 'Canada',
       status: 'VERIFIED',
-      notes: 'CRA 2024 & 2026 Federal Brackets, BPA, CPP1/CPP2, EI, and provincial tax verified with golden vectors.',
+      notes: 'CRA 2024 & 2026 statutory model verified with golden vectors: federal brackets (14% first rate in 2026 per Bill C-4), basic personal amount with high-income phase-down, Canada employment amount, base CPP/EI non-refundable credits, enhanced CPP deduction, CPP1/CPP2 and EI caps, and Ontario (surtax, tax reduction, LIFT, Health Premium), BC (tax reduction) and Alberta (incl. 2026 8% first bracket) provincial schedules.',
     },
     AU: {
       name: 'Australia',
       status: 'VERIFIED',
-      notes: 'ATO Revised Stage 3 personal tax cuts and Medicare levy verified with golden vectors.',
+      notes: 'ATO resident scale and Medicare levy verified with golden vectors. Tax-year convention: taxYear names the calendar year the Australian financial year starts (2026 = FY2026–27 with the legislated 15% first band; 2024 = FY2024–25 at 16%). LITO and Medicare low-income shade-in modelled; Medicare Levy Surcharge excluded (profile assumes appropriate private hospital cover); employer superannuation guarantee paid on top, never deducted.',
     },
     DE: {
       name: 'Germany',
       status: 'VERIFIED',
-      notes: 'EStG § 32a statutory polynomial formula (2024 & 2026) and social insurance contributions (KV/RV/AV/PV) verified with golden vectors.',
+      notes: 'BMF Programmablaufplan wage-tax model (Steuerklasse I, single childless, no church tax, non-Saxony, statutory health insurance at average Zusatzbeitrag) verified with golden vectors: Arbeitnehmer-/Sonderausgaben-Pauschbetrag and Vorsorgepauschale deducted before the §32a tariff (2024 & 2026), solidarity surcharge with Freigrenze/Milderungszone, and social insurance contributions (KV/RV/AV/PV incl. childless care surcharge) at statutory ceilings.',
     },
     SG: {
       name: 'Singapore',

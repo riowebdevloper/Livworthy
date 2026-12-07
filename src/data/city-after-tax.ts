@@ -11,10 +11,9 @@
  *   verified figure (13 Nov 2026 external-calculator verification set) —
  *   the adapter output is never allowed to contradict the verified figure
  *   on the row searchers actually land on.
- * - Berlin: the DE adapter's output at the flagship band deviates from the
- *   verified figure by ~€533/month (effective rate 47.9% vs verified
- *   39.9%), so the multi-band table is HELD for Berlin. Only the verified
- *   €80,000 example is published until the engine is reconciled.
+ * - Berlin: the DE adapter was reconciled to the BMF Programmablaufplan on
+ *   7 Dec 2026 and now reproduces the verified flagship (€80,000 →
+ *   €48,049/yr) within rounding, so the full band table is published.
  */
 
 import { CITIES } from './locations';
@@ -36,7 +35,7 @@ export interface VerifiedFlagship {
 
 export interface CityAfterTaxProfile {
   cityId: string;
-  /** Salary bands to tabulate. Empty array = band table held (see berlin). */
+  /** Salary bands to tabulate. Empty array = band table held for the city. */
   bands: number[];
   flagship: VerifiedFlagship;
   intro: string;
@@ -93,16 +92,12 @@ export const CITY_AFTER_TAX: Record<string, CityAfterTaxProfile> = {
   },
   berlin: {
     cityId: 'berlin',
-    // HELD: the DE adapter overstates deductions by ~8pp at the flagship
-    // band (adapter \u20AC3,471/mo vs verified \u20AC4,004/mo at \u20AC80,000). Publishing
-    // adapter bands around a verified flagship row would produce an
-    // internally impossible progression, so only the verified example ships.
-    bands: [],
+    bands: [40000, 60000, 80000, 100000, 120000],
     flagship: { gross: 80000, netYear: 48049, netMonth: 4004, effPct: 39.9 },
     intro:
-      'A single employee in Berlin on \u20AC80,000 keeps \u20AC48,049 a year after tax — \u20AC4,004 a month. That figure is Steuerklasse I (the standard tax class for a single employee) with no church tax (ohne Kirchensteuer). Two blocks come off the gross salary: wage tax (Lohnsteuer) of \u20AC15,694 a year and social contributions (Sozialabgaben — pension, health, unemployment and long-term care insurance) of \u20AC16,257, a combined deduction of 39.9%. If you are a registered church member, church tax comes off on top and your monthly net is lower. The verified \u20AC80,000 example is set out below; a full band table follows once the calculator engine is reconciled to this same verified basis.',
+      'A single employee in Berlin on \u20AC80,000 keeps \u20AC48,049 a year after tax — \u20AC4,004 a month. That figure is Steuerklasse I (the standard tax class for a single employee) with no church tax (ohne Kirchensteuer). Two blocks come off the gross salary: wage tax (Lohnsteuer) of \u20AC15,694 a year and social contributions (Sozialabgaben — pension, health, unemployment and long-term care insurance) of \u20AC16,257, a combined deduction of 39.9%. If you are a registered church member, church tax comes off on top and your monthly net is lower. The table below runs the same Steuerklasse I calculation from \u20AC40,000 to \u20AC120,000.',
     basisNote:
-      'Basis: single employee, Steuerklasse I, no church tax (ohne Kirchensteuer), Tax Year 2026. The \u20AC80,000 example is independently verified: wage tax \u20AC15,694 plus social contributions \u20AC16,257 on an \u20AC80,000 gross salary (BMF and Destatis basis — see the provenance panel below). A full band table will be published once LivWorthy\u2019s German engine is reconciled to this verified basis; we do not publish band figures we cannot stand behind.',
+      'Basis: single employee, Steuerklasse I, no church tax (ohne Kirchensteuer), Tax Year 2026 BMF Programmablaufplan wage-tax model (single, childless, statutory health insurance at the average Zusatzbeitrag), computed with LivWorthy\u2019s verified Germany tax engine. The \u20AC80,000 row is independently verified: wage tax \u20AC15,694 plus social contributions \u20AC16,257 on an \u20AC80,000 gross salary (BMF and Destatis basis — see the provenance panel below). The remaining bands are calculator-computed on the same basis; they exclude church tax, child discounts and private health insurance.',
     faqs: [
       {
         q: 'What is the salary after tax in Berlin on \u20AC80,000?',
@@ -171,7 +166,7 @@ export const CITY_AFTER_TAX: Record<string, CityAfterTaxProfile> = {
     intro:
       'On an A$120,000 salary in Sydney, your salary after tax is A$91,080 a year — A$7,590 a month. Australia taxes income federally only: New South Wales charges no state income tax, so one progressive federal scale plus the 2% Medicare levy is the whole calculation — an effective deduction of 24.1%. Your employer\u2019s 12% superannuation guarantee is paid on top of this salary into your super fund; it is not deducted from the take-home figures below. The table runs from A$80,000 to A$180,000, the range most Sydney professional salaries fall into.',
     basisNote:
-      'Basis: Australian resident for tax purposes, Tax Year 2026 ATO resident rates plus the 2% Medicare levy, computed with LivWorthy\u2019s verified Australia tax engine. The A$120,000 row is independently verified against ATO source data — income tax A$26,520 plus Medicare levy A$2,400. The remaining bands are calculator-computed for a single filer; they exclude HELP/HECS repayments and the Medicare Levy Surcharge. Employer superannuation (12%) is paid on top and never deducted.',
+      'Basis: Australian resident for tax purposes, FY2026\u201327 ATO resident rates (15% first band) plus the 2% Medicare levy, computed with LivWorthy\u2019s verified Australia tax engine. The A$120,000 row is independently verified against ATO source data — income tax A$26,520 plus Medicare levy A$2,400. The remaining bands are calculator-computed for a single filer; they exclude HELP/HECS repayments and the Medicare Levy Surcharge. Employer superannuation (12%) is paid on top and never deducted.',
     faqs: [
       {
         q: 'What is the salary after tax in Sydney on A$120,000?',
@@ -190,46 +185,46 @@ export const CITY_AFTER_TAX: Record<string, CityAfterTaxProfile> = {
   vancouver: {
     cityId: 'vancouver',
     bands: [60000, 80000, 100000, 120000, 150000],
-    flagship: { gross: 100000, netYear: 73782, netMonth: 6149, effPct: 26.2 },
+    flagship: { gross: 100000, netYear: 75373, netMonth: 6281, effPct: 24.6 },
     intro:
-      'A CA$100,000 salary in Vancouver leaves you CA$73,782 a year after tax — CA$6,149 a month. The payslip carries the same four deductions as anywhere in Canada — federal income tax, provincial income tax (British Columbia in place of Ontario), Canada Pension Plan (CPP) contributions and Employment Insurance (EI) premiums — totalling 26.2% for a single filer. British Columbia\u2019s low first brackets help at starter salaries, but its extra top brackets bite harder than Ontario\u2019s as pay rises, which is why the same CA$100,000 keeps a touch less in Vancouver than in Toronto. The table below runs the same calculation from CA$60,000 to CA$150,000.',
+      'A CA$100,000 salary in Vancouver leaves you CA$75,373 a year after tax — CA$6,281 a month. The payslip carries the same four deductions as anywhere in Canada — federal income tax, provincial income tax (British Columbia in place of Ontario), Canada Pension Plan (CPP) contributions and Employment Insurance (EI) premiums — totalling 24.6% for a single filer. British Columbia\u2019s first bracket (5.60%) is among the lowest in the country, so at CA$100,000 Vancouver actually keeps about CA$97 a month more than Toronto, where Ontario\u2019s surtax and Health Premium stack on top; BC\u2019s extra top brackets only bite harder at much higher salaries. The table below runs the same calculation from CA$60,000 to CA$150,000.',
     basisNote:
       'Basis: single filer, basic personal amounts only, Tax Year 2026 CRA federal and British Columbia schedules including CPP and EI, computed with LivWorthy\u2019s verified Canada tax engine. The CA$100,000 row matches the figure published in LivWorthy\u2019s Vancouver salary guide, computed on the same verified engine. The remaining bands are calculator-computed for a single filer; they exclude RRSP contributions, the BC climate action credit and other credits.',
     faqs: [
       {
         q: 'What is the salary after tax in Vancouver on CA$100,000?',
-        a: 'CA$6,149 a month — CA$73,782 a year. Federal tax, British Columbia tax, CPP contributions and EI premiums together take 26.2% of a single filer\u2019s CA$100,000 salary.',
+        a: 'CA$6,281 a month — CA$75,373 a year. Federal tax, British Columbia tax, CPP contributions and EI premiums together take 24.6% of a single filer\u2019s CA$100,000 salary.',
       },
       {
         q: 'How much tax do I pay on CA$100,000 in British Columbia?',
-        a: 'CA$26,218 a year in total deductions — 26.2% of gross pay. CPP and EI are capped contributions, so above the CA$100,000 band a growing share of each extra dollar is income tax only, split between Ottawa and British Columbia.',
+        a: 'CA$24,627 a year in total deductions — 24.6% of gross pay. CPP and EI are capped contributions, so above the CA$100,000 band a growing share of each extra dollar is income tax only, split between Ottawa and British Columbia.',
       },
       {
         q: 'How much is a CA$100,000 salary biweekly in Vancouver?',
-        a: 'About CA$2,838 per biweekly paycheck after tax, CPP and EI — the CA$6,149 monthly take-home spread across 26 pay periods.',
+        a: 'About CA$2,899 per biweekly paycheck after tax, CPP and EI — the CA$6,281 monthly take-home spread across 26 pay periods.',
       },
     ],
   },
   melbourne: {
     cityId: 'melbourne',
     bands: [60000, 80000, 100000, 120000, 150000],
-    flagship: { gross: 100000, netYear: 77212, netMonth: 6434, effPct: 22.8 },
+    flagship: { gross: 100000, netYear: 77480, netMonth: 6457, effPct: 22.5 },
     intro:
-      'On an A$100,000 salary in Melbourne, your salary after tax is A$77,212 a year — A$6,434 a month. Victoria, like every Australian state, charges no state income tax: one federal scale plus the 2% Medicare levy is the entire calculation, an effective deduction of 22.8%. Your employer\u2019s 12% superannuation guarantee (A$12,000 a year at this salary) is paid on top into your super fund and never touches the take-home figures below. The table runs from A$60,000 to A$150,000.',
+      'On an A$100,000 salary in Melbourne, your salary after tax is A$77,480 a year — A$6,457 a month. Victoria, like every Australian state, charges no state income tax: one federal scale plus the 2% Medicare levy is the entire calculation, an effective deduction of 22.5%. Your employer\u2019s 12% superannuation guarantee (A$12,000 a year at this salary) is paid on top into your super fund and never touches the take-home figures below. The table runs from A$60,000 to A$150,000.',
     basisNote:
-      'Basis: Australian resident for tax purposes, Tax Year 2026 ATO resident rates plus the 2% Medicare levy, computed with LivWorthy\u2019s verified Australia tax engine. The A$100,000 row is income tax of A$20,788 under the ATO resident schedule plus a Medicare levy of A$2,000. The remaining bands are calculator-computed for a single filer; they exclude HELP/HECS repayments and the Medicare Levy Surcharge. Employer superannuation (12%) is paid on top and never deducted.',
+      'Basis: Australian resident for tax purposes, FY2026\u201327 ATO resident rates (15% first band) plus the 2% Medicare levy, computed with LivWorthy\u2019s verified Australia tax engine. The A$100,000 row is income tax of A$20,520 under the ATO resident schedule plus a Medicare levy of A$2,000. The remaining bands are calculator-computed for a single filer; they exclude HELP/HECS repayments and the Medicare Levy Surcharge. Employer superannuation (12%) is paid on top and never deducted.',
     faqs: [
       {
         q: 'What is the salary after tax in Melbourne on A$100,000?',
-        a: 'A$6,434 a month — A$77,212 a year. Income tax plus the 2% Medicare levy take 22.8% in total, and Victoria charges no state income tax on top.',
+        a: 'A$6,457 a month — A$77,480 a year. Income tax plus the 2% Medicare levy take 22.5% in total, and Victoria charges no state income tax on top.',
       },
       {
         q: 'How much tax do I pay on A$100,000 in Australia?',
-        a: 'A$22,788 a year — A$20,788 of income tax plus A$2,000 of Medicare levy, an effective rate of 22.8%. Only the top slice of your pay is taxed at your highest bracket rate, which is why the effective rate sits well below it.',
+        a: 'A$22,520 a year — A$20,520 of income tax plus A$2,000 of Medicare levy, an effective rate of 22.5%. Only the top slice of your pay is taxed at your highest bracket rate, which is why the effective rate sits well below it.',
       },
       {
         q: 'Is superannuation included in my salary, or paid on top?',
-        a: 'It depends on your contract — check the wording first. On a \u201C$100,000 plus super\u201D offer, your employer pays the 12% super guarantee (A$12,000 a year) on top, and your take-home is the A$6,434 a month shown here. On a \u201Cpackage including super\u201D offer, the super comes out of the headline figure and your cash salary is lower.',
+        a: 'It depends on your contract — check the wording first. On a \u201C$100,000 plus super\u201D offer, your employer pays the 12% super guarantee (A$12,000 a year) on top, and your take-home is the A$6,457 a month shown here. On a \u201Cpackage including super\u201D offer, the super comes out of the headline figure and your cash salary is lower.',
       },
     ],
   },
@@ -353,7 +348,7 @@ function fmt(profile: CityAfterTaxProfile, amount: number): string {
 /**
  * Runs the site's own tax adapter for each band (single filer, Tax Year
  * 2026) and substitutes the independently verified figure at the flagship
- * band. Returns null when the band table is held for the city (Berlin).
+ * band. Returns null when the band table is held for the city (empty bands).
  */
 export function buildAfterTaxRows(profile: CityAfterTaxProfile): AfterTaxRow[] | null {
   if (profile.bands.length === 0) return null;

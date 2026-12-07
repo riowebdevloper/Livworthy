@@ -77,7 +77,7 @@ export const VERIFIED_COUNTRY_EDITORIAL: Record<string, CountryEditorialProfile>
     socialContributions:
       'Mandatory payroll withholdings include the Canada Pension Plan (CPP, with a 5.95% base rate plus an enhanced second-tier ceiling) and Employment Insurance (EI, 1.66% up to maximum insurable earnings).',
     subnationalTaxation:
-      'Provincial taxes vary widely: Alberta has a flat-like 10% to 15% scale with no provincial sales tax. In contrast, Ontario charges 5.05% to 13.16% plus the Ontario Health Premium, pushing top combined marginal rates over 53.5%.',
+      'Provincial taxes vary widely: Alberta has an 8% to 15% scale (new 8% first bracket in 2026) with no provincial sales tax. In contrast, Ontario charges 5.05% to 13.16% plus the Ontario Health Premium, pushing top combined marginal rates over 53.5%.',
     costOfLivingAndRegionalVariation:
       'Vancouver and Toronto are by far the most expensive cities in Canada, driven by sky-high home prices. In contrast, Calgary, Edmonton, Ottawa, and Montreal offer much better housing affordability and allow families to save significantly more.',
     housingAffordability:

@@ -1800,7 +1800,7 @@ var EVIDENCE_SOURCES = {
     effectiveDate: "2024-01-01",
     verifiedAt: "2026-01-10",
     verifiedBy: "Senior Financial Systems Engineer",
-    notes: "Federal 5-bracket schedule (15% to 33%), Basic Personal Amount with net income phase-out, Ontario/provincial graduated schedules, surtaxes, and basic tax credits."
+    notes: "Federal 5-bracket schedule (15% to 33%), Basic Personal Amount $15,705 with net income phase-out, Canada employment amount $1,433, base CPP/EI credits and enhanced CPP deduction, Ontario (surtax, tax reduction, LIFT, Health Premium), BC and Alberta schedules. Mechanics completed 7 Dec 2026."
   },
   "cra-cpp-2024": {
     id: "cra-cpp-2024",
@@ -1885,7 +1885,7 @@ var EVIDENCE_SOURCES = {
     effectiveDate: "2024-07-01",
     verifiedAt: "2026-01-10",
     verifiedBy: "Senior Financial Systems Engineer",
-    notes: "Enacted Stage 3 revised rates: 16% ($18,201\u2013$45k), 30% ($45,001\u2013$135k), 37% ($135,001\u2013$190k), 45% ($190,001+). Low-income thresholds adjusted."
+    notes: "FY2024\u201325 (taxYear 2024) revised Stage 3 rates: 16% ($18,201\u2013$45k), 30% ($45,001\u2013$135k), 37% ($135,001\u2013$190k), 45% ($190,001+); LITO modelled (added 7 Dec 2026 \u2014 previously omitted). Medicare Levy Surcharge excluded (private hospital cover assumed)."
   },
   "ato-medicare-levy-2024": {
     id: "ato-medicare-levy-2024",
@@ -1956,7 +1956,7 @@ var EVIDENCE_SOURCES = {
     effectiveDate: "2024-01-01",
     verifiedAt: "2026-01-10",
     verifiedBy: "Senior Financial Systems Engineer",
-    notes: "Statutory employee contributions: KV 7.3% + 0.85% Zusatzbeitrag, PV 2.2% (childless), RV 9.3%, AV 1.3%. Applicable contribution ceilings (BBG)."
+    notes: "Statutory employee contributions: KV 7.3% + 0.85% Zusatzbeitrag, PV 2.3% (1.7% + 0.6% childless surcharge; corrected 7 Dec 2026 from 2.2%), RV 9.3%, AV 1.3%. BBG KV/PV \u20AC62,100, RV/AV \u20AC90,600."
   },
   "de-destatis-berlin-2024": {
     id: "de-destatis-berlin-2024",
@@ -2504,43 +2504,43 @@ var EVIDENCE_SOURCES = {
     id: "ca-cra-tax-2026",
     organization: "Canada Revenue Agency (CRA)",
     sourceType: "Government / Tax Authority",
-    canonicalReference: "CRA Indexation Adjustments for Personal Income Tax and Benefit Amounts 2026 (2.7% Indexation)",
+    canonicalReference: "CRA T4032 Payroll Deductions Tables 2026 & T4127 Payroll Deductions Formulas (Jan/Jul 2026 editions); Bill C-4 middle-class tax cut (14% first federal rate)",
     url: "https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html",
     jurisdiction: "Canada (Federal & Ontario)",
     reliabilityTier: "Tier 1",
-    retrievedAt: "2024-11-20",
+    retrievedAt: "2026-12-07",
     effectiveDate: "2026-01-01",
-    verifiedAt: "2026-01-15",
+    verifiedAt: "2026-12-07",
     verifiedBy: "Lead Financial Systems Engineer",
-    notes: "2026 Federal Brackets ($57,375, $114,750, $177,882, $253,414), BPA $16,129; CPP Max $4,034.10 + CPP2 $396 = $4,430.10; EI Max $1,077.48."
+    notes: "CORRECTED 7 Dec 2026: this entry previously recorded an invented 2.7%-indexed 2025 parameter set as verified (federal brackets $57,375/$114,750/$177,882/$253,414 at 15%, BPA $16,129, CPP max $4,430.10, EI max $1,077.48) and the engine omitted the Canada employment amount, base CPP/EI credits, the enhanced CPP deduction and the Ontario Health Premium. Statutory 2026 parameters now in force: federal 14% to $58,523, 20.5% to $117,045, 26% to $181,440, 29% to $258,482, 33% above; BPA $16,452 phasing to $14,829; Canada employment amount $1,501; CPP YMPE $74,600/YAMPE $85,000, max $4,646.45; EI 1.63% to $68,900, max $1,123.07; Ontario brackets from $53,891, BPA $12,989, surtax thresholds $5,818/$7,446, tax-reduction basic amount $300, LIFT and Health Premium modelled; BC and Alberta schedules modelled in full."
   },
   "au-ato-tax-2026": {
     id: "au-ato-tax-2026",
     organization: "Australian Taxation Office (ATO)",
     sourceType: "Government / Tax Authority",
-    canonicalReference: "Treasury Laws Amendment (Cost of Living Tax Cuts) Act 2024 (Resident Tax Rates 2024-25 and 2026-26)",
+    canonicalReference: "Treasury Laws Amendment (Personal Income Tax Cuts) Act 2025 \u2014 resident rates FY2026\u201327 (15% first band); ATO resident tax rates & Medicare levy thresholds",
     url: "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
     jurisdiction: "Australia (Commonwealth)",
     reliabilityTier: "Tier 1",
-    retrievedAt: "2024-07-01",
-    effectiveDate: "2024-07-01",
-    verifiedAt: "2026-01-15",
+    retrievedAt: "2026-12-07",
+    effectiveDate: "2026-07-01",
+    verifiedAt: "2026-12-07",
     verifiedBy: "Lead Financial Systems Engineer",
-    notes: "Revised Stage 3 rates: 16% ($18.2k-$45k), 30% ($45k-$135k), 37% ($135k-$190k), 45% (above $190k); Medicare Levy 2.0%."
+    notes: "CORRECTED 7 Dec 2026: this entry previously recorded the FY2024\u201325/2025\u201326 16% first band as the 2026 scale. Tax-year convention: taxYear 2026 = FY2026\u201327 (1 Jul 2026 \u2013 30 Jun 2027). FY2026\u201327 resident scale: 15% ($18,201\u2013$45,000), 30% to $135,000, 37% to $190,000, 45% above; LITO (max $700) modelled; Medicare levy 2.0% with single low-income threshold $28,011 and shade-in to $35,013; Medicare Levy Surcharge excluded (profile assumes appropriate private hospital cover); employer superannuation guarantee 12% paid on top, never deducted."
   },
   "de-bmf-tax-2026": {
     id: "de-bmf-tax-2026",
     organization: "Bundesministerium der Finanzen (BMF)",
     sourceType: "Government / Tax Authority",
-    canonicalReference: "Steuerfortentwicklungsgesetz 2024/2026 (EStG \xA7 32a Grundfreibetrag 2026 & Sozialversicherungs-Rechengr\xF6\xDFenverordnung)",
+    canonicalReference: "BMF Programmablaufplan f\xFCr die maschinelle Berechnung der Lohnsteuer 2026 (Anlage 1); \xA7 32a EStG tariff 2026; Sozialversicherungs-Rechengr\xF6\xDFenverordnung 2026",
     url: "https://www.bundesfinanzministerium.de",
     jurisdiction: "Germany (Federal)",
     reliabilityTier: "Tier 1",
-    retrievedAt: "2024-11-25",
+    retrievedAt: "2026-12-07",
     effectiveDate: "2026-01-01",
-    verifiedAt: "2026-01-15",
+    verifiedAt: "2026-12-07",
     verifiedBy: "Lead Financial Systems Engineer",
-    notes: "Grundfreibetrag \u20AC12,084; polynomial tariff zones; KV 8.25%, RV 9.3%, AV 1.3%, PV 2.2%; BBG RV \u20AC96,600, KV \u20AC66,150."
+    notes: "CORRECTED 7 Dec 2026: this entry previously recorded 2025 social parameters as verified (Grundfreibetrag \u20AC12,084, KV 8.25%, PV 2.2%, BBG RV \u20AC96,600/KV \u20AC66,150) and the engine applied the \xA732a tariff to gross pay with no Arbeitnehmer-/Sonderausgaben-Pauschbetrag or Vorsorgepauschale and a wrong solidarity formula. Statutory 2026 PAP model now in force (Steuerklasse I, single childless, no church tax, non-Saxony, average Zusatzbeitrag 2.9%): Grundfreibetrag \u20AC12,348; Pauschbetr\xE4ge \u20AC1,230 + \u20AC36; Vorsorgepauschale per PAP (\u20AC1,900 cap incl. unemployment part, Mindestvorsorgepauschale abolished); solidarity Freigrenze \u20AC20,350 with 11.9% Milderungszone cap; employee KV 8.75%, PV 2.4% (incl. childless surcharge), RV 9.3%, AV 1.3%; BBG KV/PV \u20AC69,750, RV/AV \u20AC101,400."
   },
   "sg-iras-tax-2026": {
     id: "sg-iras-tax-2026",
@@ -4806,6 +4806,37 @@ var FxEngine = class {
 };
 
 // src/engines/tax/au/au-adapter.ts
+var PARAMS = {
+  // FY2026–27: 15% first band (legislated cut from 16%).
+  2026: {
+    bands: [
+      { floor: 0, base: 0, rate: 0 },
+      { floor: 18200, base: 0, rate: 0.15 },
+      { floor: 45e3, base: 4020, rate: 0.3 },
+      { floor: 135e3, base: 31020, rate: 0.37 },
+      { floor: 19e4, base: 51370, rate: 0.45 }
+    ],
+    medicareThreshold: 28011,
+    medicarePhaseInLimit: 35013
+  },
+  // FY2024–25: revised Stage 3, 16% first band.
+  2024: {
+    bands: [
+      { floor: 0, base: 0, rate: 0 },
+      { floor: 18200, base: 0, rate: 0.16 },
+      { floor: 45e3, base: 4288, rate: 0.3 },
+      { floor: 135e3, base: 31288, rate: 0.37 },
+      { floor: 19e4, base: 51638, rate: 0.45 }
+    ],
+    medicareThreshold: 26e3,
+    medicarePhaseInLimit: 32500
+  }
+};
+function lito(taxable) {
+  if (taxable <= 37500) return 700;
+  if (taxable <= 45e3) return 700 - 0.05 * (taxable - 37500);
+  return Math.max(0, 325 - 0.015 * (taxable - 45e3));
+}
 var AustraliaTaxAdapter = class {
   constructor() {
     this.id = "au";
@@ -4818,35 +4849,30 @@ var AustraliaTaxAdapter = class {
     const grossMinor = grossCompensation.amountMinor;
     const grossMajor = toMajor(grossCompensation);
     const requestedYear = profile.taxYear || context.taxYear || 2026;
-    const taxYear = requestedYear <= 2024 ? 2024 : requestedYear === 2025 ? 2025 : 2026;
-    let incomeTax = 0;
-    if (grossMajor <= 18200) {
-      incomeTax = 0;
-    } else if (grossMajor <= 45e3) {
-      incomeTax = (grossMajor - 18200) * 0.16;
-    } else if (grossMajor <= 135e3) {
-      incomeTax = 4288 + (grossMajor - 45e3) * 0.3;
-    } else if (grossMajor <= 19e4) {
-      incomeTax = 31288 + (grossMajor - 135e3) * 0.37;
-    } else {
-      incomeTax = 51638 + (grossMajor - 19e4) * 0.45;
+    const taxYear = requestedYear <= 2024 ? 2024 : 2026;
+    const p = PARAMS[taxYear];
+    let band = p.bands[0];
+    for (const b of p.bands) {
+      if (grossMajor >= b.floor) band = b;
     }
+    const grossTax = band.base + (grossMajor - band.floor) * band.rate;
+    const incomeTax = Math.max(0, grossTax - lito(grossMajor));
     let medicareLevy = 0;
-    if (grossMajor > 32500) {
+    if (grossMajor > p.medicarePhaseInLimit) {
       medicareLevy = grossMajor * 0.02;
-    } else if (grossMajor > 26e3) {
-      medicareLevy = (grossMajor - 26e3) * 0.1;
+    } else if (grossMajor > p.medicareThreshold) {
+      medicareLevy = Math.min(grossMajor * 0.02, (grossMajor - p.medicareThreshold) * 0.1);
     }
     const federalTaxMinor = Math.round(incomeTax * 100);
     const medicareMinor = Math.round(medicareLevy * 100);
     const totalTaxMinor = federalTaxMinor + medicareMinor;
     const netIncomeMinor = Math.max(0, grossMinor - totalTaxMinor);
-    const evidenceRef = taxYear === 2024 ? "ato-individual-rates-2024" : `au-ato-tax-${taxYear}`;
-    const taxRuleVersion = taxYear === 2024 ? "ATO-2024.2" : `AU-ATO-${taxYear}.1`;
+    const evidenceRef = taxYear === 2024 ? "ato-individual-rates-2024" : "au-ato-tax-2026";
+    const taxRuleVersion = taxYear === 2024 ? "ATO-2024.3" : "AU-ATO-2026.2";
     const components = [
       {
         id: "au-income-tax",
-        name: "Australian Resident Income Tax (Stage 3)",
+        name: "Australian Resident Income Tax (after LITO)",
         authority: "Australian Taxation Office (ATO)",
         category: "federal",
         amount: fromMinor(federalTaxMinor, "AUD"),
@@ -4863,6 +4889,9 @@ var AustraliaTaxAdapter = class {
         evidenceRefId: evidenceRef
       }
     ];
+    const litoTaper = grossMajor > 37500 && grossMajor <= 45e3 ? 0.05 : grossMajor > 45e3 && grossMajor < 66667 ? 0.015 : 0;
+    const medicareMarginal = grossMajor > p.medicarePhaseInLimit ? 0.02 : grossMajor > p.medicareThreshold ? 0.1 : 0;
+    const marginalTaxRate = band.rate + litoTaper + medicareMarginal;
     return {
       status: "CALCULATED",
       grossIncome: grossCompensation,
@@ -4878,7 +4907,7 @@ var AustraliaTaxAdapter = class {
       monthlyNetIncome: fromMinor(Math.round(netIncomeMinor / 12), "AUD"),
       biweeklyNetIncome: fromMinor(Math.round(netIncomeMinor / 26), "AUD"),
       effectiveTaxRate: totalTaxMinor / (grossMinor || 1),
-      marginalTaxRate: grossMajor > 19e4 ? 0.47 : grossMajor > 135e3 ? 0.39 : 0.32,
+      marginalTaxRate,
       components,
       taxRuleVersion,
       evidenceSourceIds: taxYear === 2024 ? ["ato-individual-rates-2024", "ato-medicare-levy-2024"] : [evidenceRef]
@@ -4887,6 +4916,147 @@ var AustraliaTaxAdapter = class {
 };
 
 // src/engines/tax/ca/ca-adapter.ts
+var PARAMS2 = {
+  2026: {
+    cpp: { ympe: 74600, yampe: 85e3 },
+    ei: { mie: 68900, rate: 0.0163 },
+    federal: {
+      brackets: [
+        { cap: 58523, rate: 0.14 },
+        { cap: 117045, rate: 0.205 },
+        { cap: 181440, rate: 0.26 },
+        { cap: 258482, rate: 0.29 },
+        { cap: Infinity, rate: 0.33 }
+      ],
+      bpaMax: 16452,
+      bpaMin: 14829,
+      bpaPhaseStart: 181440,
+      bpaPhaseEnd: 258482,
+      employmentAmount: 1501,
+      creditRate: 0.14
+    },
+    ontario: {
+      brackets: [
+        { cap: 53891, rate: 0.0505 },
+        { cap: 107785, rate: 0.0915 },
+        { cap: 15e4, rate: 0.1116 },
+        { cap: 22e4, rate: 0.1216 },
+        { cap: Infinity, rate: 0.1316 }
+      ],
+      bpa: 12989,
+      surtax1: 5818,
+      surtax2: 7446,
+      taxReductionBasic: 300
+    },
+    bc: {
+      brackets: [
+        { cap: 50363, rate: 0.056 },
+        { cap: 100728, rate: 0.077 },
+        { cap: 115648, rate: 0.105 },
+        { cap: 140430, rate: 0.1229 },
+        { cap: 190405, rate: 0.147 },
+        { cap: 265545, rate: 0.168 },
+        { cap: Infinity, rate: 0.205 }
+      ],
+      bpa: 13216,
+      reductionMax: 690,
+      reductionThreshold: 25570
+    },
+    alberta: {
+      brackets: [
+        { cap: 61200, rate: 0.08 },
+        { cap: 154259, rate: 0.1 },
+        { cap: 185111, rate: 0.12 },
+        { cap: 246813, rate: 0.13 },
+        { cap: 370220, rate: 0.14 },
+        { cap: Infinity, rate: 0.15 }
+      ],
+      bpa: 22769,
+      creditRate: 0.08
+    }
+  },
+  2024: {
+    cpp: { ympe: 68500, yampe: 73200 },
+    ei: { mie: 63200, rate: 0.0166 },
+    federal: {
+      brackets: [
+        { cap: 55867, rate: 0.15 },
+        { cap: 111733, rate: 0.205 },
+        { cap: 173205, rate: 0.26 },
+        { cap: 246752, rate: 0.29 },
+        { cap: Infinity, rate: 0.33 }
+      ],
+      bpaMax: 15705,
+      bpaMin: 14156,
+      bpaPhaseStart: 173205,
+      bpaPhaseEnd: 246752,
+      employmentAmount: 1433,
+      creditRate: 0.15
+    },
+    ontario: {
+      brackets: [
+        { cap: 51446, rate: 0.0505 },
+        { cap: 102894, rate: 0.0915 },
+        { cap: 15e4, rate: 0.1116 },
+        { cap: 22e4, rate: 0.1216 },
+        { cap: Infinity, rate: 0.1316 }
+      ],
+      bpa: 12399,
+      surtax1: 5554,
+      surtax2: 7108,
+      taxReductionBasic: 286
+    },
+    bc: {
+      brackets: [
+        { cap: 47937, rate: 0.0506 },
+        { cap: 95875, rate: 0.077 },
+        { cap: 110076, rate: 0.105 },
+        { cap: 133664, rate: 0.1229 },
+        { cap: 181232, rate: 0.147 },
+        { cap: 252752, rate: 0.168 },
+        { cap: Infinity, rate: 0.205 }
+      ],
+      bpa: 12580,
+      reductionMax: 547,
+      reductionThreshold: 24338
+    },
+    alberta: {
+      brackets: [
+        { cap: 148269, rate: 0.1 },
+        { cap: 177922, rate: 0.12 },
+        { cap: 237230, rate: 0.13 },
+        { cap: 355845, rate: 0.14 },
+        { cap: Infinity, rate: 0.15 }
+      ],
+      bpa: 21885,
+      creditRate: 0.1
+    }
+  }
+};
+function bracketTax(taxable, brackets) {
+  let tax = 0;
+  let prev = 0;
+  for (const b of brackets) {
+    if (taxable <= prev) break;
+    tax += (Math.min(taxable, b.cap) - prev) * b.rate;
+    prev = b.cap;
+  }
+  return tax;
+}
+function marginalBracketRate(taxable, brackets) {
+  for (const b of brackets) {
+    if (taxable < b.cap) return b.rate;
+  }
+  return brackets[brackets.length - 1].rate;
+}
+function ontarioHealthPremium(taxable) {
+  if (taxable <= 2e4) return 0;
+  if (taxable <= 36e3) return Math.min(300, 0.06 * (taxable - 2e4));
+  if (taxable <= 48e3) return Math.min(450, 300 + 0.06 * (taxable - 36e3));
+  if (taxable <= 72e3) return Math.min(600, 450 + 0.25 * (taxable - 48e3));
+  if (taxable <= 2e5) return Math.min(750, 600 + 0.25 * (taxable - 72e3));
+  return Math.min(900, 750 + 0.25 * (taxable - 2e5));
+}
 var CanadaTaxAdapter = class {
   constructor() {
     this.id = "ca";
@@ -4899,130 +5069,66 @@ var CanadaTaxAdapter = class {
     const grossMinor = grossCompensation.amountMinor;
     const grossMajor = toMajor(grossCompensation);
     const requestedYear = profile.taxYear || context.taxYear || 2026;
-    const taxYear = requestedYear <= 2024 ? 2024 : requestedYear === 2025 ? 2025 : 2026;
-    const isHistorical2024 = taxYear === 2024;
-    let cppMinor = 0;
-    if (isHistorical2024) {
-      if (grossMajor > 3500) {
-        const cppEligible = Math.min(grossMajor, 68500) - 3500;
-        cppMinor = Math.round(cppEligible * 0.0595 * 100);
-      }
-      if (grossMajor > 68500) {
-        const cpp2Eligible = Math.min(grossMajor, 73200) - 68500;
-        cppMinor += Math.round(cpp2Eligible * 0.04 * 100);
-      }
+    const taxYear = requestedYear <= 2024 ? 2024 : 2026;
+    const p = PARAMS2[taxYear];
+    const regionCode = (context.regionId?.replace("CA-", "") || "ON").slice(0, 2);
+    const cppPensionable = Math.max(0, Math.min(grossMajor, p.cpp.ympe) - 3500);
+    const baseCpp = cppPensionable * 0.0495;
+    const enhancedCpp = cppPensionable * 0.01 + Math.max(0, Math.min(grossMajor, p.cpp.yampe) - p.cpp.ympe) * 0.04;
+    const cppTotal = baseCpp + enhancedCpp;
+    const ei = Math.min(grossMajor, p.ei.mie) * p.ei.rate;
+    const taxable = Math.max(0, grossMajor - enhancedCpp);
+    const f = p.federal;
+    const bpa = taxable <= f.bpaPhaseStart ? f.bpaMax : taxable >= f.bpaPhaseEnd ? f.bpaMin : f.bpaMax - (f.bpaMax - f.bpaMin) * (taxable - f.bpaPhaseStart) / (f.bpaPhaseEnd - f.bpaPhaseStart);
+    const fedCredits = (bpa + Math.min(f.employmentAmount, grossMajor) + baseCpp + ei) * f.creditRate;
+    const federalTax = Math.max(0, bracketTax(taxable, f.brackets) - fedCredits);
+    let provincialTax = 0;
+    let provincialMarginal = 0;
+    if (regionCode === "BC") {
+      const bc = p.bc;
+      const gross = bracketTax(taxable, bc.brackets);
+      const credits = (bc.bpa + baseCpp + ei) * bc.brackets[0].rate;
+      const afterCredits = Math.max(0, gross - credits);
+      const reduction = Math.min(
+        afterCredits,
+        Math.max(0, bc.reductionMax - 0.0356 * Math.max(0, taxable - bc.reductionThreshold))
+      );
+      provincialTax = afterCredits - reduction;
+      provincialMarginal = marginalBracketRate(taxable, bc.brackets);
+    } else if (regionCode === "AB") {
+      const ab = p.alberta;
+      const gross = bracketTax(taxable, ab.brackets);
+      const credits = (ab.bpa + baseCpp + ei) * ab.creditRate;
+      provincialTax = Math.max(0, gross - credits);
+      provincialMarginal = marginalBracketRate(taxable, ab.brackets);
     } else {
-      if (grossMajor > 3500) {
-        const cppEligible = Math.min(grossMajor, 71300) - 3500;
-        cppMinor = Math.round(cppEligible * 0.0595 * 100);
-      }
-      if (grossMajor > 71300) {
-        const cpp2Eligible = Math.min(grossMajor, 81200) - 71300;
-        cppMinor += Math.round(cpp2Eligible * 0.04 * 100);
-      }
+      const on = p.ontario;
+      const gross = bracketTax(taxable, on.brackets);
+      const credits = (on.bpa + baseCpp + ei) * 0.0505;
+      const base = Math.max(0, gross - credits);
+      const surtax = 0.2 * Math.max(0, base - on.surtax1) + 0.36 * Math.max(0, base - on.surtax2);
+      let tax = base + surtax;
+      const reduction = Math.min(tax, Math.max(0, 2 * on.taxReductionBasic - tax));
+      tax -= reduction;
+      const lift = Math.max(
+        0,
+        Math.min(875, 0.0505 * grossMajor) - 0.05 * Math.max(0, taxable - 32500)
+      );
+      tax = Math.max(0, tax - lift);
+      provincialTax = tax + ontarioHealthPremium(taxable);
+      const surtaxMultiplier = base > on.surtax2 ? 1.56 : base > on.surtax1 ? 1.2 : 1;
+      provincialMarginal = marginalBracketRate(taxable, on.brackets) * surtaxMultiplier;
     }
-    let eiMinor = 0;
-    if (isHistorical2024) {
-      const eiEligible = Math.min(grossMajor, 63200);
-      eiMinor = Math.round(eiEligible * 0.0166 * 100);
-    } else {
-      const eiEligible = Math.min(grossMajor, 65700);
-      eiMinor = Math.round(eiEligible * 0.0164 * 100);
-    }
+    const federalTaxMinor = Math.round(federalTax * 100);
+    const stateTaxMinor = Math.round(provincialTax * 100);
+    const cppMinor = Math.round(cppTotal * 100);
+    const eiMinor = Math.round(ei * 100);
     const socialMinor = cppMinor + eiMinor;
-    let fedGrossTax = 0;
-    let fedBpa = 15705;
-    if (isHistorical2024) {
-      fedBpa = 15705;
-      if (grossMajor <= 55867) {
-        fedGrossTax = grossMajor * 0.15;
-      } else if (grossMajor <= 111733) {
-        fedGrossTax = 55867 * 0.15 + (grossMajor - 55867) * 0.205;
-      } else if (grossMajor <= 173205) {
-        fedGrossTax = 55867 * 0.15 + (111733 - 55867) * 0.205 + (grossMajor - 111733) * 0.26;
-      } else if (grossMajor <= 246752) {
-        fedGrossTax = 55867 * 0.15 + (111733 - 55867) * 0.205 + (173205 - 111733) * 0.26 + (grossMajor - 173205) * 0.29;
-      } else {
-        fedGrossTax = 55867 * 0.15 + (111733 - 55867) * 0.205 + (173205 - 111733) * 0.26 + (246752 - 173205) * 0.29 + (grossMajor - 246752) * 0.33;
-      }
-    } else {
-      fedBpa = 16129;
-      if (grossMajor <= 57375) {
-        fedGrossTax = grossMajor * 0.15;
-      } else if (grossMajor <= 114750) {
-        fedGrossTax = 57375 * 0.15 + (grossMajor - 57375) * 0.205;
-      } else if (grossMajor <= 177882) {
-        fedGrossTax = 57375 * 0.15 + (114750 - 57375) * 0.205 + (grossMajor - 114750) * 0.26;
-      } else if (grossMajor <= 253414) {
-        fedGrossTax = 57375 * 0.15 + (114750 - 57375) * 0.205 + (177882 - 114750) * 0.26 + (grossMajor - 177882) * 0.29;
-      } else {
-        fedGrossTax = 57375 * 0.15 + (114750 - 57375) * 0.205 + (177882 - 114750) * 0.26 + (253414 - 177882) * 0.29 + (grossMajor - 253414) * 0.33;
-      }
-    }
-    const fedBpaCredit = fedBpa * 0.15;
-    const fedTaxTotal = Math.max(0, fedGrossTax - fedBpaCredit);
-    const federalTaxMinor = Math.round(fedTaxTotal * 100);
-    const regionCode = context.regionId?.replace("CA-", "") || "ON";
-    let provGrossTax = 0;
-    let provBpaCredit = 0;
-    let provSurtax = 0;
-    if (regionCode === "ON") {
-      const b1Cap = isHistorical2024 ? 51446 : 52835;
-      const b2Cap = isHistorical2024 ? 102894 : 105672;
-      const onBpa = isHistorical2024 ? 12399 : 12734;
-      if (grossMajor <= b1Cap) {
-        provGrossTax = grossMajor * 0.0505;
-      } else if (grossMajor <= b2Cap) {
-        provGrossTax = b1Cap * 0.0505 + (grossMajor - b1Cap) * 0.0915;
-      } else if (grossMajor <= 15e4) {
-        provGrossTax = b1Cap * 0.0505 + (b2Cap - b1Cap) * 0.0915 + (grossMajor - b2Cap) * 0.1116;
-      } else if (grossMajor <= 22e4) {
-        provGrossTax = b1Cap * 0.0505 + (b2Cap - b1Cap) * 0.0915 + (15e4 - b2Cap) * 0.1116 + (grossMajor - 15e4) * 0.1216;
-      } else {
-        provGrossTax = b1Cap * 0.0505 + (b2Cap - b1Cap) * 0.0915 + (15e4 - b2Cap) * 0.1116 + (22e4 - 15e4) * 0.1216 + (grossMajor - 22e4) * 0.1316;
-      }
-      provBpaCredit = onBpa * 0.0505;
-      const onBaseTax = Math.max(0, provGrossTax - provBpaCredit);
-      const surtax1Threshold = isHistorical2024 ? 5554 : 5704;
-      const surtax2Threshold = isHistorical2024 ? 7108 : 7300;
-      if (onBaseTax > surtax2Threshold) {
-        provSurtax = (onBaseTax - surtax1Threshold) * 0.2 + (onBaseTax - surtax2Threshold) * 0.36;
-      } else if (onBaseTax > surtax1Threshold) {
-        provSurtax = (onBaseTax - surtax1Threshold) * 0.2;
-      }
-    } else if (regionCode === "BC") {
-      const b1 = isHistorical2024 ? 47937 : 49279;
-      const b2 = isHistorical2024 ? 95875 : 98560;
-      const b3 = isHistorical2024 ? 110076 : 113158;
-      const b4 = isHistorical2024 ? 133664 : 137407;
-      const b5 = isHistorical2024 ? 181232 : 186306;
-      if (grossMajor <= b1) {
-        provGrossTax = grossMajor * 0.0506;
-      } else if (grossMajor <= b2) {
-        provGrossTax = b1 * 0.0506 + (grossMajor - b1) * 0.077;
-      } else if (grossMajor <= b3) {
-        provGrossTax = b1 * 0.0506 + (b2 - b1) * 0.077 + (grossMajor - b2) * 0.105;
-      } else if (grossMajor <= b4) {
-        provGrossTax = b1 * 0.0506 + (b2 - b1) * 0.077 + (b3 - b2) * 0.105 + (grossMajor - b3) * 0.1229;
-      } else {
-        provGrossTax = b1 * 0.0506 + (b2 - b1) * 0.077 + (b3 - b2) * 0.105 + (b4 - b3) * 0.1229 + (grossMajor - b4) * 0.147;
-      }
-      provBpaCredit = (isHistorical2024 ? 12580 : 12932) * 0.0506;
-    } else {
-      const abCap = isHistorical2024 ? 148269 : 152272;
-      if (grossMajor <= abCap) {
-        provGrossTax = grossMajor * 0.1;
-      } else {
-        provGrossTax = abCap * 0.1 + (grossMajor - abCap) * 0.12;
-      }
-      provBpaCredit = (isHistorical2024 ? 21885 : 22476) * 0.1;
-    }
-    const provTaxTotal = Math.max(0, provGrossTax - provBpaCredit) + provSurtax;
-    const stateTaxMinor = Math.round(provTaxTotal * 100);
     const totalTaxMinor = federalTaxMinor + stateTaxMinor;
     const totalDeductionsMinor = totalTaxMinor + socialMinor;
     const netIncomeMinor = Math.max(0, grossMinor - totalDeductionsMinor);
-    const evidenceRef = taxYear === 2024 ? "cra-income-tax-2024" : `ca-cra-tax-${taxYear}`;
+    const evidenceRef = taxYear === 2024 ? "cra-income-tax-2024" : "ca-cra-tax-2026";
+    const taxRuleVersion = taxYear === 2024 ? "CRA-2024.2" : "CA-CRA-ON-2026.2";
     const components = [
       {
         id: "ca-fed-tax",
@@ -5053,7 +5159,7 @@ var CanadaTaxAdapter = class {
       },
       {
         id: "ca-prov-tax",
-        name: `${regionCode} Provincial Income Tax`,
+        name: regionCode === "ON" ? "Ontario Provincial Income Tax (incl. Health Premium)" : `${regionCode} Provincial Income Tax`,
         authority: `${regionCode} Ministry of Finance`,
         category: "state",
         amount: fromMinor(stateTaxMinor, "CAD"),
@@ -5061,12 +5167,14 @@ var CanadaTaxAdapter = class {
         evidenceRefId: evidenceRef
       }
     ];
-    const taxRuleVersion = taxYear === 2024 ? "CRA-2024.1" : `CA-CRA-ON-${taxYear}.1`;
+    const cppMarginal = grossMajor < 3500 ? 0 : grossMajor < p.cpp.ympe ? 0.0595 : grossMajor < p.cpp.yampe ? 0.04 : 0;
+    const eiMarginal = grossMajor < p.ei.mie ? p.ei.rate : 0;
+    const marginalTaxRate = marginalBracketRate(taxable, f.brackets) + provincialMarginal + cppMarginal + eiMarginal;
     return {
       status: "CALCULATED",
       grossIncome: grossCompensation,
-      taxableIncome: grossCompensation,
-      deductions: createMoney(0, "CAD"),
+      taxableIncome: fromMinor(Math.round(taxable * 100), "CAD"),
+      deductions: fromMinor(Math.round(enhancedCpp * 100), "CAD"),
       federalTax: fromMinor(federalTaxMinor, "CAD"),
       stateTax: fromMinor(stateTaxMinor, "CAD"),
       localTax: createMoney(0, "CAD"),
@@ -5077,7 +5185,7 @@ var CanadaTaxAdapter = class {
       monthlyNetIncome: fromMinor(Math.round(netIncomeMinor / 12), "CAD"),
       biweeklyNetIncome: fromMinor(Math.round(netIncomeMinor / 26), "CAD"),
       effectiveTaxRate: totalDeductionsMinor / (grossMinor || 1),
-      marginalTaxRate: 0.4341,
+      marginalTaxRate,
       components,
       taxRuleVersion,
       evidenceSourceIds: [evidenceRef]
@@ -5207,10 +5315,54 @@ var SwitzerlandTaxAdapter = class {
 };
 
 // src/engines/tax/de/de-adapter.ts
+var PARAMS3 = {
+  2026: {
+    kvCap: 69750,
+    rvCap: 101400,
+    zusatzbeitrag: 0.029,
+    pvEmployeeRate: 0.024,
+    // 1.8% + 0.6% childless surcharge
+    soliFreigrenze: 20350,
+    tariff: (x) => {
+      if (x <= 12348) return 0;
+      if (x <= 17799) {
+        const y = (x - 12348) / 1e4;
+        return (914.51 * y + 1400) * y;
+      }
+      if (x <= 69878) {
+        const z2 = (x - 17799) / 1e4;
+        return (173.1 * z2 + 2397) * z2 + 1034.87;
+      }
+      if (x <= 277825) return 0.42 * x - 11135.63;
+      return 0.45 * x - 19470.38;
+    }
+  },
+  2024: {
+    kvCap: 62100,
+    rvCap: 90600,
+    zusatzbeitrag: 0.017,
+    pvEmployeeRate: 0.023,
+    // 1.7% + 0.6% childless surcharge
+    soliFreigrenze: 18130,
+    tariff: (x) => {
+      if (x <= 11784) return 0;
+      if (x <= 17005) {
+        const y = (x - 11784) / 1e4;
+        return (995.21 * y + 1400) * y;
+      }
+      if (x <= 66760) {
+        const z2 = (x - 17005) / 1e4;
+        return (208.85 * z2 + 2397) * z2 + 1015.51;
+      }
+      if (x <= 277825) return 0.42 * x - 10636.31;
+      return 0.45 * x - 18971.06;
+    }
+  }
+};
 var GermanyTaxAdapter = class {
   constructor() {
     this.id = "de";
-    this.name = "Germany BZSt & Social Insurance Tax Engine";
+    this.name = "Germany BMF Lohnsteuer & Social Insurance Engine";
   }
   supports(context) {
     return context.countryId === "DE";
@@ -5219,63 +5371,58 @@ var GermanyTaxAdapter = class {
     const grossMinor = grossCompensation.amountMinor;
     const grossMajor = toMajor(grossCompensation);
     const requestedYear = profile.taxYear || context.taxYear || 2026;
-    const taxYear = requestedYear <= 2024 ? 2024 : requestedYear === 2025 ? 2025 : 2026;
-    const isHistorical2024 = taxYear === 2024;
-    const kvCap = isHistorical2024 ? 62100 : 66150;
-    const rvCap = isHistorical2024 ? 90600 : 96600;
-    const kvRate = isHistorical2024 ? 0.0815 : 0.0825;
-    const healthMinor = Math.round(Math.min(grossMajor, kvCap) * kvRate * 100);
-    const pensionMinor = Math.round(Math.min(grossMajor, rvCap) * 0.093 * 100);
-    const unemployMinor = Math.round(Math.min(grossMajor, rvCap) * 0.013 * 100);
-    const nursingMinor = Math.round(Math.min(grossMajor, kvCap) * 0.022 * 100);
-    const socialMinor = healthMinor + pensionMinor + unemployMinor + nursingMinor;
-    let incomeTax = 0;
-    if (isHistorical2024) {
-      if (grossMajor <= 11784) {
-        incomeTax = 0;
-      } else if (grossMajor <= 17005) {
-        const y = (grossMajor - 11784) / 1e4;
-        incomeTax = (995.21 * y + 1400) * y;
-      } else if (grossMajor <= 66760) {
-        const z2 = (grossMajor - 17005) / 1e4;
-        incomeTax = (208.85 * z2 + 2397) * z2 + 1015.51;
-      } else if (grossMajor <= 277825) {
-        incomeTax = 0.42 * grossMajor - 10636.31;
-      } else {
-        incomeTax = 0.45 * grossMajor - 18971.06;
-      }
+    const taxYear = requestedYear <= 2024 ? 2024 : 2026;
+    const p = PARAMS3[taxYear];
+    const kvEmployeeRate = 0.073 + p.zusatzbeitrag / 2;
+    const health = Math.min(grossMajor, p.kvCap) * kvEmployeeRate;
+    const care = Math.min(grossMajor, p.kvCap) * p.pvEmployeeRate;
+    const pension = Math.min(grossMajor, p.rvCap) * 0.093;
+    const unemployment = Math.min(grossMajor, p.rvCap) * 0.013;
+    const social = health + care + pension + unemployment;
+    const vspPension = Math.min(grossMajor, p.rvCap) * 0.093;
+    const vspHealthCare = Math.min(grossMajor, p.kvCap) * (0.07 + p.zusatzbeitrag / 2 + p.pvEmployeeRate);
+    let vorsorgepauschale;
+    if (taxYear === 2026) {
+      const vspUnemployment = Math.min(grossMajor, p.rvCap) * 0.013;
+      vorsorgepauschale = Math.ceil(
+        vspPension + Math.max(vspHealthCare, Math.min(1900, vspHealthCare + vspUnemployment))
+      );
     } else {
-      if (grossMajor <= 12084) {
-        incomeTax = 0;
-      } else if (grossMajor <= 17443) {
-        const y = (grossMajor - 12084) / 1e4;
-        incomeTax = (995.21 * y + 1400) * y;
-      } else if (grossMajor <= 68480) {
-        const z2 = (grossMajor - 17443) / 1e4;
-        incomeTax = (208.85 * z2 + 2397) * z2 + 1015.51;
-      } else if (grossMajor <= 277825) {
-        incomeTax = 0.42 * grossMajor - 10900;
-      } else {
-        incomeTax = 0.45 * grossMajor - 19235;
-      }
+      vorsorgepauschale = Math.ceil(
+        vspPension + Math.max(vspHealthCare, Math.min(0.12 * grossMajor, 1900))
+      );
     }
-    const federalTaxMinor = Math.max(0, Math.round(incomeTax * 100));
-    let soliMinor = 0;
-    if (incomeTax > 18130) {
-      soliMinor = Math.round((incomeTax - 18130) * 0.055 * 100);
-    }
-    const totalTaxMinor = federalTaxMinor + soliMinor;
+    const zvE = Math.max(0, Math.floor(grossMajor - 1230 - 36 - vorsorgepauschale));
+    const wageTax = Math.floor(Math.max(0, p.tariff(zvE)));
+    const soli = Math.min(
+      0.055 * wageTax,
+      0.119 * Math.max(0, wageTax - p.soliFreigrenze)
+    );
+    const wageTaxMinor = Math.round(wageTax * 100);
+    const soliMinor = Math.round(soli * 100);
+    const socialMinor = Math.round(social * 100);
+    const totalTaxMinor = wageTaxMinor + soliMinor;
     const totalDeductionsMinor = totalTaxMinor + socialMinor;
     const netIncomeMinor = Math.max(0, grossMinor - totalDeductionsMinor);
-    const evidenceRef = taxYear === 2024 ? "bzst-lohnsteuer-2024" : `de-bmf-tax-${taxYear}`;
+    const evidenceRef = taxYear === 2024 ? "bzst-lohnsteuer-2024" : "de-bmf-tax-2026";
+    const taxRuleVersion = taxYear === 2024 ? "BZSt-2024.2" : "DE-BMF-2026.2";
     const components = [
       {
         id: "de-einkommensteuer",
-        name: "German Wage Tax (Lohnsteuer / EStG)",
-        authority: "Bundeszentralamt f\xFCr Steuern (BZSt)",
+        name: "German Wage Tax (Lohnsteuer, Steuerklasse I)",
+        authority: "Bundesministerium der Finanzen (BMF)",
         category: "federal",
-        amount: fromMinor(federalTaxMinor, "EUR"),
-        effectiveRate: federalTaxMinor / (grossMinor || 1),
+        amount: fromMinor(wageTaxMinor, "EUR"),
+        effectiveRate: wageTaxMinor / (grossMinor || 1),
+        evidenceRefId: evidenceRef
+      },
+      {
+        id: "de-solidaritaetszuschlag",
+        name: "Solidarity Surcharge (Solidarit\xE4tszuschlag)",
+        authority: "Bundesministerium der Finanzen (BMF)",
+        category: "federal",
+        amount: fromMinor(soliMinor, "EUR"),
+        effectiveRate: soliMinor / (grossMinor || 1),
         evidenceRefId: evidenceRef
       },
       {
@@ -5285,15 +5432,19 @@ var GermanyTaxAdapter = class {
         category: "social_contribution",
         amount: fromMinor(socialMinor, "EUR"),
         effectiveRate: socialMinor / (grossMinor || 1),
-        evidenceRefId: isHistorical2024 ? "gkv-beitragssaetze-2024" : evidenceRef
+        evidenceRefId: taxYear === 2024 ? "gkv-beitragssaetze-2024" : evidenceRef
       }
     ];
-    const taxRuleVersion = isHistorical2024 ? "BZSt-2024.1" : `DE-BMF-${taxYear}.1`;
+    const tariffSlope = (p.tariff(zvE + 100) - p.tariff(zvE)) / 100;
+    const vspSlope = (grossMajor < p.rvCap ? 0.093 : 0) + (grossMajor < p.kvCap ? 0.07 + p.zusatzbeitrag / 2 + p.pvEmployeeRate : 0);
+    const socialSlope = (grossMajor < p.kvCap ? kvEmployeeRate + p.pvEmployeeRate : 0) + (grossMajor < p.rvCap ? 0.093 + 0.013 : 0);
+    const soliFactor = wageTax <= p.soliFreigrenze ? 0 : 0.119 * (wageTax - p.soliFreigrenze) < 0.055 * wageTax ? 0.119 : 0.055;
+    const marginalTaxRate = tariffSlope * Math.max(0, 1 - vspSlope) * (1 + soliFactor) + socialSlope;
     return {
       status: "CALCULATED",
       grossIncome: grossCompensation,
-      taxableIncome: grossCompensation,
-      deductions: createMoney(0, "EUR"),
+      taxableIncome: fromMinor(zvE * 100, "EUR"),
+      deductions: fromMinor(Math.round((grossMajor - zvE) * 100), "EUR"),
       federalTax: fromMinor(totalTaxMinor, "EUR"),
       stateTax: createMoney(0, "EUR"),
       localTax: createMoney(0, "EUR"),
@@ -5304,7 +5455,7 @@ var GermanyTaxAdapter = class {
       monthlyNetIncome: fromMinor(Math.round(netIncomeMinor / 12), "EUR"),
       biweeklyNetIncome: fromMinor(Math.round(netIncomeMinor / 26), "EUR"),
       effectiveTaxRate: totalDeductionsMinor / (grossMinor || 1),
-      marginalTaxRate: grossMajor > (isHistorical2024 ? 66760 : 68480) ? 0.42 : 0.32,
+      marginalTaxRate,
       components,
       taxRuleVersion,
       evidenceSourceIds: [evidenceRef]
@@ -7630,17 +7781,17 @@ var TaxRegistry = class {
       CA: {
         name: "Canada",
         status: "VERIFIED",
-        notes: "CRA 2024 & 2026 Federal Brackets, BPA, CPP1/CPP2, EI, and provincial tax verified with golden vectors."
+        notes: "CRA 2024 & 2026 statutory model verified with golden vectors: federal brackets (14% first rate in 2026 per Bill C-4), basic personal amount with high-income phase-down, Canada employment amount, base CPP/EI non-refundable credits, enhanced CPP deduction, CPP1/CPP2 and EI caps, and Ontario (surtax, tax reduction, LIFT, Health Premium), BC (tax reduction) and Alberta (incl. 2026 8% first bracket) provincial schedules."
       },
       AU: {
         name: "Australia",
         status: "VERIFIED",
-        notes: "ATO Revised Stage 3 personal tax cuts and Medicare levy verified with golden vectors."
+        notes: "ATO resident scale and Medicare levy verified with golden vectors. Tax-year convention: taxYear names the calendar year the Australian financial year starts (2026 = FY2026\u201327 with the legislated 15% first band; 2024 = FY2024\u201325 at 16%). LITO and Medicare low-income shade-in modelled; Medicare Levy Surcharge excluded (profile assumes appropriate private hospital cover); employer superannuation guarantee paid on top, never deducted."
       },
       DE: {
         name: "Germany",
         status: "VERIFIED",
-        notes: "EStG \xA7 32a statutory polynomial formula (2024 & 2026) and social insurance contributions (KV/RV/AV/PV) verified with golden vectors."
+        notes: "BMF Programmablaufplan wage-tax model (Steuerklasse I, single childless, no church tax, non-Saxony, statutory health insurance at average Zusatzbeitrag) verified with golden vectors: Arbeitnehmer-/Sonderausgaben-Pauschbetrag and Vorsorgepauschale deducted before the \xA732a tariff (2024 & 2026), solidarity surcharge with Freigrenze/Milderungszone, and social insurance contributions (KV/RV/AV/PV incl. childless care surcharge) at statutory ceilings."
       },
       SG: {
         name: "Singapore",
@@ -9548,16 +9699,16 @@ var CapabilityResolver = class {
           limitations.push("Statutory 0% employment income tax; corporate and excise taxes excluded from payroll.");
           break;
         case "CA":
-          taxRuleVersion = isHistorical2024 ? "CRA-2024.1" : "CA-CRA-ON-2026.1";
-          limitations.push("Federal + Ontario provincial schedules, CPP1/CPP2, and Employment Insurance.");
+          taxRuleVersion = isHistorical2024 ? "CRA-2024.2" : "CA-CRA-ON-2026.2";
+          limitations.push("Federal + Ontario/BC/Alberta provincial schedules with standard credits only (basic personal amount, Canada employment amount, base CPP/EI credits, enhanced CPP deduction); Ontario Health Premium, surtax, tax reduction and LIFT included.");
           break;
         case "AU":
-          taxRuleVersion = isHistorical2024 ? "ATO-2024.2" : "AU-ATO-2026.1";
-          limitations.push("Revised Stage 3 tax cuts (effective July 2024) and Medicare levy.");
+          taxRuleVersion = isHistorical2024 ? "ATO-2024.3" : "AU-ATO-2026.2";
+          limitations.push("Resident scale for the financial year starting in the selected tax year (2026 = FY2026\u201327, 15% first band) plus LITO and Medicare levy; Medicare Levy Surcharge excluded (assumes appropriate private hospital cover), HELP/HECS excluded, employer super paid on top.");
           break;
         case "DE":
-          taxRuleVersion = isHistorical2024 ? "BZSt-2024.1" : "DE-BMF-2026.1";
-          limitations.push("EStG polynomial formula and standard statutory social contributions (KV, RV, AV, PV).");
+          taxRuleVersion = isHistorical2024 ? "BZSt-2024.2" : "DE-BMF-2026.2";
+          limitations.push("BMF Programmablaufplan wage tax, Steuerklasse I (single, childless, no church tax, non-Saxony, average Zusatzbeitrag), incl. Vorsorgepauschale, solidarity surcharge and statutory social contributions (KV, RV, AV, PV).");
           break;
         case "SG":
           taxRuleVersion = isHistorical2024 ? "IRAS-YA2024" : "SG-IRAS-YA2026.1";

@@ -561,22 +561,22 @@ export const LOCALIZED_GUIDES: Record<string, Record<string, LocalizedGuideConte
       locale: 'en',
       title: 'Is €90K a Good Salary in Munich? (2026 Reality Check)',
       h1: 'Is €90K a Good Salary in Munich?',
-      directAnswer: 'Yes — but Munich rent takes a large share. €90,000 gross leaves about €46,165 net per year, roughly €3,847 per month, for a single person in tax class I with no church tax. Deductions total 48.7%: wage tax of €26,900, a solidarity surcharge of about €482 and social contributions of €16,453. With typical warm rent around €1,600 for a small flat, about €1,060 per month remains after everyday costs.',
+      directAnswer: 'Yes — but Munich rent takes a large share. €90,000 gross leaves about €53,245 net per year, roughly €4,437 per month, for a single, childless person in tax class I with no church tax. Deductions total 40.8%: wage tax of €19,438, no solidarity surcharge at this salary, and social contributions of €17,317. With typical warm rent around €1,600 for a small flat, about €1,650 per month remains after everyday costs.',
       intro: 'Munich combines some of Germany\'s highest salaries with its highest big-city rents. This guide breaks down a €90,000 salary end to end: every deduction, the tax class behind it, and what survives Munich living costs.',
-      breakdownNarrative: 'Wage tax of €26,900 plus a solidarity surcharge of about €482 and social contributions of €16,453 add up to €43,835 in deductions. Church tax is not included: Bavaria charges church members 8% of their wage tax. The decisive cost is housing — around €1,600 warm for a small flat, well above Berlin levels, which is why a higher gross in Munich can leave less at month end than a lower gross in Berlin.',
+      breakdownNarrative: 'Wage tax of €19,438 plus social contributions of €17,317 add up to €36,755 in deductions; the solidarity surcharge is €0 because the wage tax sits below the €20,350 exemption threshold. Church tax is not included: Bavaria charges church members 8% of their wage tax (about €1,555 a year here). The decisive cost is housing — around €1,600 warm for a small flat, well above Berlin levels, which is why €90,000 in Munich leaves about the same monthly savings as €80,000 in Berlin.',
       recommendation: 'In Munich, always compare offers net of rent: €300 less rent is worth more than a noticeably larger gross raise, because it escapes income-tax progression entirely. Run your own tax class and church-tax scenario in our salary-after-tax calculator.',
       faq: [
         {
           question: 'How much net is €90,000 gross in Munich?',
-          answer: 'For a single person in tax class I with no church tax: about €46,165 per year, or €3,847 per month, after €26,900 wage tax, about €482 solidarity surcharge and €16,453 social contributions.',
+          answer: 'For a single, childless person in tax class I with no church tax: about €53,245 per year, or €4,437 per month, after €19,438 wage tax, no solidarity surcharge and €17,317 social contributions.',
         },
         {
-          question: 'Why does Munich leave less than Berlin despite a higher salary?',
-          answer: 'Rent. A small flat costs around €1,600 warm in Munich versus about €1,250 in Berlin, and everyday prices are higher too — the difference more than eats the net advantage of the extra €10,000 gross.',
+          question: 'Why does Munich leave no more than Berlin despite a higher salary?',
+          answer: 'Rent and everyday prices. The extra €10,000 gross is worth about €433 a month net, but a small flat costs around €1,600 warm in Munich versus about €1,250 in Berlin and the everyday basket runs about €100 higher — together they eat essentially the whole net advantage, leaving Munich savings (€1,650) about level with Berlin (€1,670).',
         },
       ],
       seoTitle: 'Is €90K a Good Salary in Munich? Net Pay & Rent Breakdown (2026)',
-      seoDescription: 'See what €90,000 gross leaves in Munich: about €3,847 net per month after tax and social contributions, minus Germany\'s highest big-city rent.',
+      seoDescription: 'See what €90,000 gross leaves in Munich: about €4,437 net per month after tax and social contributions, minus Germany\'s highest big-city rent.',
       status: 'PUBLISHED',
     },
     de: {
@@ -584,15 +584,15 @@ export const LOCALIZED_GUIDES: Record<string, Record<string, LocalizedGuideConte
       locale: 'de',
       title: 'Nettogehalt in München: Was von 90.000 € brutto bleibt',
       h1: 'Nettogehalt in München: Was von 90.000 € brutto bleibt',
-      directAnswer: 'Kurz gesagt: Von 90.000 € Bruttojahresgehalt bleiben einem Single in München 46.165 € netto im Jahr, also 3.847 € im Monat. Gerechnet ist mit Steuerklasse I, ledig und ohne Kirchensteuer. Abgezogen werden 26.900 € Lohnsteuer, rund 482 € Solidaritätszuschlag und 16.453 € Sozialabgaben – zusammen 48,7 % des Bruttos. Das eigentliche Münchner Problem ist aber weniger die Steuer als die Miete: Für eine kleine eigene Wohnung sind rund 1.600 € warm realistisch. Nach etwa 1.187 € Alltagsausgaben bleiben dann noch rund 1.060 € im Monat übrig.',
+      directAnswer: 'Kurz gesagt: Von 90.000 € Bruttojahresgehalt bleiben einem Single in München 53.245 € netto im Jahr, also 4.437 € im Monat. Gerechnet ist mit Steuerklasse I, ledig, kinderlos und ohne Kirchensteuer. Abgezogen werden 19.438 € Lohnsteuer und 17.317 € Sozialabgaben – zusammen 40,8 % des Bruttos; Solidaritätszuschlag fällt bei diesem Gehalt nicht an. Das eigentliche Münchner Problem ist aber weniger die Steuer als die Miete: Für eine kleine eigene Wohnung sind rund 1.600 € warm realistisch. Nach etwa 1.187 € Alltagsausgaben bleiben dann noch rund 1.650 € im Monat übrig.',
       intro: 'München ist die teuerste Großstadt Deutschlands – und gleichzeitig eine der Städte mit den höchsten Gehältern. 90.000 € brutto sind hier ein starkes Senior-Gehalt, etwa in der Industrie, in der IT oder in der Beratung. Doch was am Ende zählt, ist die Kombination aus Netto und Miete: In keiner anderen deutschen Großstadt frisst die Wohnung einen so großen Teil des Einkommens wie hier. Diese Seite rechnet das Beispiel vollständig durch – vom Brutto über jeden einzelnen Abzug bis zu dem Betrag, der nach Miete und Alltag in München wirklich übrig bleibt. Und sie zeigt, warum ein niedrigeres Gehalt in einer günstigeren Stadt am Monatsende mehr wert sein kann.',
-      breakdownNarrative: 'Von 90.000 € brutto gehen 26.900 € Lohnsteuer, rund 482 € Solidaritätszuschlag und 16.453 € Sozialabgaben ab (Steuerklasse I, ohne Kirchensteuer). Es bleiben 46.165 € netto im Jahr, also 3.847 € im Monat. Nach rund 1.600 € Warmmiete und etwa 1.187 € Alltagsausgaben bleiben rund 1.060 € monatlich übrig.',
+      breakdownNarrative: 'Von 90.000 € brutto gehen 19.438 € Lohnsteuer und 17.317 € Sozialabgaben ab (Steuerklasse I, kinderlos, ohne Kirchensteuer); der Solidaritätszuschlag beträgt 0 €, weil die Lohnsteuer unter der Freigrenze von 20.350 € liegt. Es bleiben 53.245 € netto im Jahr, also 4.437 € im Monat. Nach rund 1.600 € Warmmiete und etwa 1.187 € Alltagsausgaben bleiben rund 1.650 € monatlich übrig.',
       sections: [
         {
           heading: 'Die Rechnung Schritt für Schritt: vom Brutto zum Netto',
           paragraphs: [
-            'Dein Monatsbrutto liegt bei 7.500 € (90.000 € geteilt durch zwölf). Die Lohnsteuer wird auf das Jahreseinkommen berechnet: Bei 90.000 € sind das 26.900 € im Jahr, rund 2.242 € im Monat. Weil der Steuersatz mit dem Einkommen steigt, liegt die durchschnittliche Belastung hier schon bei knapp 30 % des Bruttos – und von jedem zusätzlichen Euro Gehalt gehen im Grenzbereich 42 Cent an den Fiskus.',
-            'Dazu kommt der Solidaritätszuschlag: Er fällt nur noch bei höheren Steuerlasten an, bei diesem Gehalt sind es rund 482 € im Jahr, also etwa 40 € im Monat. Der dritte Block sind die Sozialabgaben mit 16.453 € im Jahr (rund 1.371 € im Monat). Zusammen betragen die Abzüge 43.835 € – das sind 48,7 % des Bruttos, also fast die Hälfte. Übrig bleiben 46.165 € Jahresnetto oder 3.847 € im Monat, die auf deinem Konto ankommen.',
+            'Dein Monatsbrutto liegt bei 7.500 € (90.000 € geteilt durch zwölf). Die Lohnsteuer wird nach dem Programmablaufplan des BMF berechnet: Vom Brutto gehen erst der Arbeitnehmer-Pauschbetrag (1.230 €), der Sonderausgaben-Pauschbetrag (36 €) und die Vorsorgepauschale ab; der §-32a-Tarif greift dann auf das zu versteuernde Einkommen, nicht auf das Brutto. Bei 90.000 € sind das 19.438 € Lohnsteuer im Jahr, rund 1.620 € im Monat – im Schnitt knapp 22 % des Bruttos. Der Grenzsteuersatz auf das zu versteuernde Einkommen liegt hier bei 42 %; zusammen mit den Sozialabgaben unterhalb ihrer Beitragsbemessungsgrenzen gehen von jedem zusätzlichen Euro Gehalt rund 49 Cent an Steuer und Sozialversicherung.',
+            'Der Solidaritätszuschlag fällt bei diesem Gehalt gar nicht an: Er greift erst, wenn die Lohnsteuer die Freigrenze von 20.350 € übersteigt – mit 19.438 € liegst du darunter. Der zweite Block sind die Sozialabgaben mit 17.317 € im Jahr (rund 1.443 € im Monat). Zusammen betragen die Abzüge 36.755 € – das sind 40,8 % des Bruttos. Übrig bleiben 53.245 € Jahresnetto oder 4.437 € im Monat, die auf deinem Konto ankommen.',
           ],
         },
         {
@@ -605,21 +605,21 @@ export const LOCALIZED_GUIDES: Record<string, Record<string, LocalizedGuideConte
         {
           heading: 'Sozialabgaben und Solidaritätszuschlag im Detail',
           paragraphs: [
-            'Die 16.453 € Sozialabgaben verteilen sich auf Renten-, Kranken-, Pflege- und Arbeitslosenversicherung. Weil Kranken- und Pflegeversicherung eine Beitragsbemessungsgrenze haben, steigen sie ab einem bestimmten Einkommen nicht weiter – bei 90.000 € ist diese Grenze erreicht. Das ist der Grund, warum der Sozialblock trotz 10.000 € mehr Brutto fast genauso hoch ausfällt wie im Berliner Beispiel mit 80.000 €. Dein Arbeitgeber zahlt zusätzlich ungefähr denselben Betrag als seinen Anteil, ohne dass er dein Netto berührt.',
-            'Der Solidaritätszuschlag ist bei diesem Einkommen noch nicht ganz abgeschmolzen: Rund 482 € im Jahr kommen zur Lohnsteuer dazu. Die meisten Arbeitnehmer in Deutschland zahlen ihn seit der Reform gar nicht mehr – er trifft nur noch höhere Einkommen, und genau in dieser Zone liegt unser Beispiel. Wer knapp unter der Freigrenze liegt, spart sich diesen Posten komplett.',
+            'Die 17.317 € Sozialabgaben verteilen sich auf Rentenversicherung (9,3 %), Krankenversicherung (8,75 % inklusive halbem durchschnittlichem Zusatzbeitrag), Pflegeversicherung (2,4 % inklusive Kinderlosenzuschlag) und Arbeitslosenversicherung (1,3 %). Weil Kranken- und Pflegeversicherung eine Beitragsbemessungsgrenze haben (69.750 € im Jahr 2026), steigen sie ab diesem Einkommen nicht weiter – bei 90.000 € ist diese Grenze erreicht, Renten- und Arbeitslosenversicherung laufen dagegen bis 101.400 € weiter. Dein Arbeitgeber zahlt zusätzlich ungefähr denselben Betrag als seinen Anteil, ohne dass er dein Netto berührt.',
+            'Der Solidaritätszuschlag ist bei diesem Einkommen vollständig abgeschmolzen: Die meisten Arbeitnehmer in Deutschland zahlen ihn seit der Reform gar nicht mehr, und auch unser Beispiel liegt mit 19.438 € Lohnsteuer noch unter der Freigrenze von 20.350 €. Erst oberhalb dieser Grenze setzt er ein – und dann zunächst nur gedeckelt auf 11,9 % des übersteigenden Betrags (Milderungszone), nicht sofort mit vollen 5,5 % der Lohnsteuer.',
           ],
         },
         {
           heading: 'Kirchensteuer in Bayern: 8 % der Lohnsteuer',
           paragraphs: [
-            'Gerechnet ist ohne Kirchensteuer. Bist du Kirchenmitglied, kommen in Bayern 8 % deiner Lohnsteuer obendrauf – Bayern gehört zusammen mit Baden-Württemberg zu den beiden günstigeren Bundesländern; in Berlin und den meisten anderen Ländern sind es 9 %. Bei einer Lohnsteuer von 26.900 € ist auch der bayerische Satz ein deutlicher monatlicher Abzug, der in unserem Netto von 3.847 € nicht enthalten ist.',
+            'Gerechnet ist ohne Kirchensteuer. Bist du Kirchenmitglied, kommen in Bayern 8 % deiner Lohnsteuer obendrauf – Bayern gehört zusammen mit Baden-Württemberg zu den beiden günstigeren Bundesländern; in Berlin und den meisten anderen Ländern sind es 9 %. Bei einer Lohnsteuer von 19.438 € sind das rund 1.555 € im Jahr, also etwa 130 € im Monat – ein deutlicher Abzug, der in unserem Netto von 4.437 € nicht enthalten ist.',
             'Für Gehaltsvergleiche zwischen München und anderen Städten lohnt sich dieser Blick: Ein Angebot in Bayern hat bei gleicher Lohnsteuer einen kleinen Kirchensteuer-Vorteil gegenüber Berlin. Nur fällt er angesichts der Münchner Mieten kaum ins Gewicht – er gleicht nicht einmal einen Monat des Mietunterschieds aus.',
           ],
         },
         {
           heading: 'Lebenshaltungskosten in München: die Miete entscheidet',
           paragraphs: [
-            'Jetzt zur eigentlichen Münchner Frage: Was kostet das Leben hier? Für eine kleine eigene Wohnung – ein bis zwei Zimmer in einer normalen Wohnlage – sind rund 1.600 € Warmmiete im Monat realistisch. Das sind gut 40 % deines Nettos und deutlich mehr als in Berlin, wo dieselbe Rechnung mit 1.250 € auskommt. Wer zentral oder in besonders gefragten Vierteln wie Schwabing oder der Maxvorstadt sucht, zahlt oft noch mehr. WG-Zimmer, kleinere Wohnungen und die Randlagen entlang der S-Bahn sind die üblichen Ventile, wenn das Budget nicht mitspielen will.',
+            'Jetzt zur eigentlichen Münchner Frage: Was kostet das Leben hier? Für eine kleine eigene Wohnung – ein bis zwei Zimmer in einer normalen Wohnlage – sind rund 1.600 € Warmmiete im Monat realistisch. Das sind rund 36 % deines Nettos und deutlich mehr als in Berlin, wo dieselbe Rechnung mit 1.250 € auskommt. Wer zentral oder in besonders gefragten Vierteln wie Schwabing oder der Maxvorstadt sucht, zahlt oft noch mehr. WG-Zimmer, kleinere Wohnungen und die Randlagen entlang der S-Bahn sind die üblichen Ventile, wenn das Budget nicht mitspielen will.',
             'Für den übrigen Alltag – Lebensmittel, Strom und Internet, Mobilität, Freizeit, Kleidung und die Rücklagen für Unvorhergesehenes – setzen wir rund 1.187 € im Monat an. München ist auch abseits der Miete kein billiges Pflaster: Gastronomie, Freizeit und Dienstleistungen liegen spürbar über dem Bundesdurchschnitt. Dafür sind die Wege kurz, der ÖPNV mit U-Bahn, S-Bahn und Tram gut ausgebaut, und mit dem Deutschlandticket bist du im Nahverkehr flexibel unterwegs. Ein eigenes Auto ist auch in München für die meisten Singles entbehrlich – und angesichts der Parkplatzsituation oft eher Last als Freiheit.',
             'Miete und Alltag zusammen ergeben 2.787 € Ausgaben im Monat. Das ist eine ehrliche, keine geschönte Rechnung – und sie erklärt, warum sich 90.000 € in München im Alltag weniger üppig anfühlen, als die Zahl auf dem Arbeitsvertrag verspricht.',
           ],
@@ -627,7 +627,7 @@ export const LOCALIZED_GUIDES: Record<string, Record<string, LocalizedGuideConte
         {
           heading: 'Was am Monatsende übrig bleibt',
           paragraphs: [
-            'Die Endabrechnung: 3.847 € Netto minus 1.600 € Miete minus 1.187 € Alltag ergibt rund 1.060 €, die jeden Monat übrig bleiben – aufs Jahr gerechnet etwa 12.720 €. Das ist trotz Münchner Preise eine ordentliche Sparleistung. Aber es sind rund 600 € weniger im Monat als im Berliner Beispiel, obwohl das Brutto dort 10.000 € niedriger liegt. Der Unterschied hat einen Namen: Miete.',
+            'Die Endabrechnung: 4.437 € Netto minus 1.600 € Miete minus 1.187 € Alltag ergibt rund 1.650 €, die jeden Monat übrig bleiben – aufs Jahr gerechnet etwa 19.800 €. Das ist trotz Münchner Preise eine ordentliche Sparleistung. Aber es ist praktisch derselbe Betrag wie im Berliner Beispiel (rund 1.670 €), obwohl das Brutto dort 10.000 € niedriger liegt: Der Netto-Vorteil des höheren Gehalts – rund 433 € im Monat – wird von der höheren Miete und dem teureren Alltag fast vollständig aufgezehrt. Der Unterschied hat einen Namen: Miete.',
             'Dein größter Hebel ist deshalb die Wohnung: 300 € weniger Miete wirken wie eine deutliche Gehaltserhöhung – nur ohne Steuerprogression, also voll wirksam. Der zweite Hebel ist die Pendelentscheidung: Wer im Umland wohnt und mit der S-Bahn in die Stadt fährt, tauscht Fahrzeit gegen oft mehrere hundert Euro mehr Spielraum im Monat. Und der dritte Hebel bleibt die Gehaltsverhandlung selbst – nur solltest du sie in München immer am Netto nach Miete messen, nicht am Brutto.',
           ],
         },
@@ -637,11 +637,11 @@ export const LOCALIZED_GUIDES: Record<string, Record<string, LocalizedGuideConte
       faq: [
         {
           question: 'Wie viel netto sind 90.000 € brutto in München?',
-          answer: 'Als Single mit Steuerklasse I und ohne Kirchensteuer bleiben 46.165 € im Jahr, also 3.847 € im Monat. Die Abzüge: 26.900 € Lohnsteuer, rund 482 € Solidaritätszuschlag und 16.453 € Sozialabgaben – zusammen 48,7 % des Bruttos.',
+          answer: 'Als Single mit Steuerklasse I, kinderlos und ohne Kirchensteuer bleiben 53.245 € im Jahr, also 4.437 € im Monat. Die Abzüge: 19.438 € Lohnsteuer, 0 € Solidaritätszuschlag und 17.317 € Sozialabgaben – zusammen 40,8 % des Bruttos.',
         },
         {
-          question: 'Warum bleibt in München weniger übrig als in Berlin, obwohl ich mehr verdiene?',
-          answer: 'Wegen der Miete: Eine kleine eigene Wohnung kostet in München rund 1.600 € warm, in Berlin rechnen wir mit 1.250 €. Dazu kommt ein teurerer Alltag. Dieser Unterschied frisst den Netto-Vorteil des höheren Gehalts mehr als auf.',
+          question: 'Warum bleibt in München nicht mehr übrig als in Berlin, obwohl ich mehr verdiene?',
+          answer: 'Wegen der Miete: Eine kleine eigene Wohnung kostet in München rund 1.600 € warm, in Berlin rechnen wir mit 1.250 €. Dazu kommt ein teurerer Alltag. Zusammen zehrt das den Netto-Vorteil des höheren Gehalts (rund 433 € im Monat) fast vollständig auf – übrig bleiben in beiden Städten rund 1.650 bis 1.670 €.',
         },
         {
           question: 'Wie hoch ist die Kirchensteuer in Bayern?',
@@ -660,8 +660,8 @@ export const LOCALIZED_GUIDES: Record<string, Record<string, LocalizedGuideConte
         { href: '/de/guides/berlin-80k', label: 'Vergleich: 80.000 € brutto in Berlin' },
         { href: '/de/gehaltsrechner', label: 'So funktioniert der Brutto-Netto-Rechner' },
       ],
-      seoTitle: 'Nettogehalt München: 90.000 € brutto → 3.847 € netto im Monat',
-      seoDescription: '90.000 € brutto in München ergeben 3.847 € netto im Monat (Steuerklasse I, ohne Kirchensteuer). Alle Abzüge, die Münchner Miete und was am Monatsende übrig bleibt – Schritt für Schritt erklärt.',
+      seoTitle: 'Nettogehalt München: 90.000 € brutto → 4.437 € netto im Monat',
+      seoDescription: '90.000 € brutto in München ergeben 4.437 € netto im Monat (Steuerklasse I, ohne Kirchensteuer). Alle Abzüge, die Münchner Miete und was am Monatsende übrig bleibt – Schritt für Schritt erklärt.',
       status: 'PUBLISHED',
     },
   },

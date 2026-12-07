@@ -25,14 +25,14 @@ export const COMPARISONS_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
     metaDescription:
       'Compare take-home pay, CRA taxes in Ontario vs BC, CMHC rental benchmarks, and purchasing power between Toronto and Vancouver for professionals and families.',
     directAnswer:
-      'Comparing a CA$100,000 gross salary across Canada’s two largest commercial metros reveals comparable purchasing power with distinct trade-offs: A single earner takes home CA$6,092 per month in Toronto (26.9% effective tax) versus CA$6,149 in Vancouver (26.2% effective tax), giving Vancouver a modest CA$57/month provincial tax advantage. However, Vancouver rental housing carries a higher median premium (~CA$2,600/month for a 1-bedroom vs CA$2,450/month in Toronto), meaning Toronto retains a slightly higher monthly discretionary cash flow (~CA$2,366 vs CA$2,244). Toronto provides deeper financial and corporate career density, while Vancouver offers immediate ocean and mountain access.',
+      'Comparing a CA$100,000 gross salary across Canada’s two largest commercial metros reveals comparable purchasing power with distinct trade-offs: A single earner takes home CA$6,184 per month in Toronto (25.8% effective deductions) versus CA$6,281 in Vancouver (24.6%), giving Vancouver a CA$97/month provincial tax advantage. Vancouver rental housing carries a higher median premium (~CA$2,600/month for a 1-bedroom vs CA$2,450/month in Toronto), which almost exactly cancels the tax edge: monthly discretionary cash flow lands within about CA$20 of each other (~CA$2,458 in Toronto vs ~CA$2,476 in Vancouver). Toronto provides deeper financial and corporate career density, while Vancouver offers immediate ocean and mountain access.',
     sections: [
       {
         id: 'verdict',
         h2: 'Executive Verdict: Toronto vs Vancouver',
         paragraphs: [
           'Choosing between Toronto and Vancouver is Canada’s classic relocation dilemma. Toronto functions as Canada’s financial engine, housing the Toronto Stock Exchange, major commercial banks, and corporate consulting powerhouses. Vancouver serves as Canada’s Asia-Pacific gateway and technology outpost, famous for outdoor recreation and mild maritime weather.',
-          'Financially, both cities rank among North America’s most expensive metropolitan areas. At an identical CA$100,000 income, British Columbia’s progressive provincial tax brackets leave slightly more net pay in your pocket. However, Vancouver’s tighter rental vacancy rates and higher grocery transport costs counterbalance this tax advantage, making overall living costs virtually identical.',
+          'Financially, both cities rank among North America’s most expensive metropolitan areas. At an identical CA$100,000 income, British Columbia’s low first provincial bracket leaves about CA$97 a month more net pay in your pocket than Ontario, where the surtax and Health Premium stack on top. Vancouver’s tighter rental vacancy rates and higher rents counterbalance almost all of that tax advantage, making overall living costs virtually identical.',
         ],
       },
       {
@@ -40,7 +40,7 @@ export const COMPARISONS_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         h2: 'Tax comparison: Ontario vs British Columbia on CA$100K',
         paragraphs: [
           'Federal income tax (CRA) and statutory CPP/EI payroll contributions are identical in both provinces. The difference stems entirely from provincial income tax scales.',
-          'In Ontario, provincial income tax on CA$100,000 equals ~CA$6,245 (including the Ontario Health Premium). In British Columbia, provincial income tax equals ~CA$5,528. This results in an annual tax savings of approximately CA$717 in Vancouver, boosting monthly net take-home by ~CA$60.',
+          'In Ontario, provincial income tax on CA$100,000 equals CA$6,723 (including the Ontario Health Premium and surtax). In British Columbia, provincial income tax equals CA$5,556. That is an annual provincial tax saving of about CA$1,167 in Vancouver, boosting monthly net take-home by about CA$97. Federal tax (CA$13,302), CPP (CA$4,646) and EI (CA$1,123) are identical in both cities.',
         ],
       },
       {
@@ -53,14 +53,14 @@ export const COMPARISONS_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
           headers: ['Budget Category', 'Toronto (CAD)', 'Vancouver (CAD)', 'Difference'],
           rows: [
             ['Gross Monthly Salary', 'CA$8,333', 'CA$8,333', 'CA$0'],
-            ['Net Take-Home Pay', 'CA$6,092', 'CA$6,149', '+CA$57 in Vancouver'],
+            ['Net Take-Home Pay', 'CA$6,184', 'CA$6,281', '+CA$97 in Vancouver'],
             ['Rent (CMHC 1-Bed FMR)', 'CA$2,450', 'CA$2,600', '+CA$150 in Vancouver'],
             ['Utilities, Electric & Internet', 'CA$210', 'CA$180', '-CA$30 in Vancouver'],
             ['Groceries & Supermarket Essentials', 'CA$410', 'CA$430', '+CA$20 in Vancouver'],
             ['Dining Out, Social & Recreation', 'CA$390', 'CA$380', '-CA$10 in Vancouver'],
             ['Public Transit Pass (TTC vs TransLink)', 'CA$156', 'CA$105', '-CA$51 in Vancouver'],
             ['Healthcare & Personal Care', 'CA$110', 'CA$110', 'CA$0'],
-            ['Uncommitted Monthly Savings Buffer', 'CA$2,366', 'CA$2,244', '+CA$122 in Toronto'],
+            ['Uncommitted Monthly Savings Buffer', 'CA$2,458', 'CA$2,476', '+CA$18 in Vancouver'],
           ],
         },
       },
@@ -76,7 +76,7 @@ export const COMPARISONS_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'methodology',
         h2: 'Methodology and primary source data',
         paragraphs: [
-          'Calculations are deterministically derived using LivWorthy’s statutory tax engine using CRA 2026 tax schedules and CMHC Rental Market Survey benchmarks for Toronto and Vancouver.',
+          'Calculations are deterministically derived using LivWorthy’s statutory tax engine using CRA 2026 federal, Ontario and British Columbia schedules (including CPP/EI, the Ontario surtax and Health Premium) and CMHC Rental Market Survey benchmarks for Toronto and Vancouver.',
         ],
       },
     ],
@@ -84,12 +84,12 @@ export const COMPARISONS_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
       {
         question: 'Is it cheaper to live in Toronto or Vancouver?',
         answer:
-          'Living costs are very similar. Vancouver has slightly lower provincial income taxes and public transit fares, but median rent and groceries are marginally higher. Overall, net discretionary savings at CA$100K differ by less than CA$130 per month.',
+          'Living costs are very similar. Vancouver has lower provincial income tax (about CA$97/month more take-home at CA$100K) and cheaper transit, but median rent is about CA$150/month higher. Overall, net discretionary savings at CA$100K differ by less than CA$25 per month.',
       },
       {
         question: 'Is tax higher in Ontario or BC?',
         answer:
-          'At a CA$100,000 salary, provincial income tax is slightly higher in Ontario (~CA$6,245) than in British Columbia (~CA$5,528), giving BC residents approximately CA$717 more in annual take-home pay.',
+          'At a CA$100,000 salary, provincial income tax is higher in Ontario (CA$6,723 including the Health Premium) than in British Columbia (CA$5,556), giving BC residents approximately CA$1,167 more in annual take-home pay.',
       },
       {
         question: 'What salary do you need to live comfortably in Toronto vs Vancouver?',
@@ -129,7 +129,7 @@ export const COMPARISONS_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
     metaDescription:
       'Compare disposable income, ATO income tax, rental costs, and purchasing power between Sydney and Melbourne across professional salary tiers.',
     directAnswer:
-      'Comparing an AU$120,000 salary between Australia’s two largest metropolises shows a definitive cost-of-living advantage for Melbourne: While take-home pay is identical under Australia’s federal tax system (AU$7,568 per month / AU$90,812 annually), Sydney rental housing carries a substantial ~25% premium (AU$2,700/month for a 1-bedroom vs AU$2,150/month in Melbourne). Consequently, a professional in Melbourne retains approximately AU$675 more in monthly uncommitted savings (AU$4,023 vs AU$3,348) at an identical gross salary.',
+      'Comparing an AU$120,000 salary between Australia’s two largest metropolises shows a definitive cost-of-living advantage for Melbourne: While take-home pay is identical under Australia’s federal tax system (AU$7,590 per month / AU$91,080 annually), Sydney rental housing carries a substantial ~25% premium (AU$2,700/month for a 1-bedroom vs AU$2,150/month in Melbourne). Consequently, a professional in Melbourne retains approximately AU$675 more in monthly uncommitted savings (AU$4,045 vs AU$3,370) at an identical gross salary.',
     sections: [
       {
         id: 'verdict',
@@ -144,7 +144,7 @@ export const COMPARISONS_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         h2: 'Tax comparison: Identical federal framework',
         paragraphs: [
           'Unlike the US or Canada, Australia imposes zero state or municipal personal income tax. All income tax and the 2% Medicare levy are collected federally by the Australian Taxation Office (ATO).',
-          'On AU$120,000 under 2025/26 Stage 3 revised rates: Total income tax equals AU$26,788 and the 2% Medicare levy equals AU$2,400. Total statutory deductions equal AU$29,188 (24.3% effective rate), leaving exactly AU$90,812 in annual net pay (AU$7,568 monthly) in both Sydney and Melbourne.',
+          'On AU$120,000 under FY2026–27 resident rates (15% first band): Total income tax equals AU$26,520 and the 2% Medicare levy equals AU$2,400. Total statutory deductions equal AU$28,920 (24.1% effective rate), leaving exactly AU$91,080 in annual net pay (AU$7,590 monthly) in both Sydney and Melbourne. The Medicare Levy Surcharge is excluded on the assumption of appropriate private hospital cover, and the employer superannuation guarantee (12%) is paid on top.',
         ],
       },
       {
@@ -157,14 +157,14 @@ export const COMPARISONS_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
           headers: ['Budget Category', 'Sydney (AUD)', 'Melbourne (AUD)', 'Difference'],
           rows: [
             ['Gross Monthly Salary', 'AU$10,000', 'AU$10,000', 'AU$0'],
-            ['Net Take-Home Pay (ATO Tax)', 'AU$7,568', 'AU$7,568', 'AU$0'],
+            ['Net Take-Home Pay (ATO Tax)', 'AU$7,590', 'AU$7,590', 'AU$0'],
             ['Rent (ABS 1-Bed Benchmark)', 'AU$2,700', 'AU$2,150', '-AU$550 in Melbourne'],
             ['Utilities, Gas, Electricity & NBN', 'AU$230', 'AU$210', '-AU$20 in Melbourne'],
             ['Groceries & Supermarket Essentials', 'AU$440', 'AU$410', '-AU$30 in Melbourne'],
             ['Dining Out, Coffee & Entertainment', 'AU$480', 'AU$450', '-AU$30 in Melbourne'],
             ['Public Transit Pass (Opal vs myki)', 'AU$210', 'AU$180', '-AU$30 in Melbourne'],
             ['Private Health Insurance', 'AU$160', 'AU$145', '-AU$15 in Melbourne'],
-            ['Uncommitted Monthly Savings Buffer', 'AU$3,348', 'AU$4,023', '+AU$675 in Melbourne'],
+            ['Uncommitted Monthly Savings Buffer', 'AU$3,370', 'AU$4,045', '+AU$675 in Melbourne'],
           ],
         },
       },
@@ -180,7 +180,7 @@ export const COMPARISONS_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'methodology',
         h2: 'Methodology and primary source data',
         paragraphs: [
-          'Calculations are deterministically derived using LivWorthy’s statutory tax engine using ATO 2025/26 schedules and Australian Bureau of Statistics (ABS) rental and consumer price index data for Greater Sydney and Greater Melbourne.',
+          'Calculations are deterministically derived using LivWorthy’s statutory tax engine using ATO FY2026–27 resident schedules (Medicare Levy Surcharge excluded, assuming appropriate private hospital cover) and Australian Bureau of Statistics (ABS) rental and consumer price index data for Greater Sydney and Greater Melbourne.',
         ],
       },
     ],
@@ -233,7 +233,7 @@ export const COMPARISONS_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
     metaDescription:
       'Compare take-home pay, German statutory deductions, rental housing markets, and purchasing power between Berlin and Munich across professional salary tiers.',
     directAnswer:
-      'Comparing an €85,000 salary between Germany’s political-creative capital and its Bavarian industrial powerhouse reveals an immense disposable savings divergence: While statutory net take-home pay is virtually identical under German federal tax law (~€3,659 per month / €43,912 annually under Steuerklasse 1), Munich residential rents carry a massive ~28% premium (€1,600/month for a 1-bedroom vs €1,250/month in Berlin). Consequently, an earner on €85,000 in Berlin retains approximately €485 more in monthly uncommitted savings (€1,436 vs €951) than in Munich, making Berlin significantly more affordable.',
+      'Comparing an €85,000 salary between Germany’s political-creative capital and its Bavarian industrial powerhouse reveals an immense disposable savings divergence: While statutory net take-home pay is identical under German federal tax law (~€4,223 per month / €50,675 annually under Steuerklasse I), Munich residential rents carry a massive ~28% premium (€1,600/month for a 1-bedroom vs €1,250/month in Berlin). Consequently, an earner on €85,000 in Berlin retains approximately €485 more in monthly uncommitted savings (€2,000 vs €1,515) than in Munich, making Berlin significantly more affordable.',
     sections: [
       {
         id: 'verdict',
@@ -248,7 +248,7 @@ export const COMPARISONS_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         h2: 'Tax comparison: Identical German federal legislation',
         paragraphs: [
           'Germany enforces a uniform federal income tax code (Einkommensteuer) and nationwide statutory contribution ceilings for health, pension, care, and unemployment insurance.',
-          'On €85,000 under Steuerklasse 1 (single, no church tax): Federal income tax and solidarity surcharge equal ~€21,380. Employee social security contributions total ~€19,708. Total statutory deductions equal €41,088 (48.3% effective rate), leaving exactly €43,912 in annual net pay (€3,659 monthly) in both Berlin and Munich.',
+          'On €85,000 under Steuerklasse I (single, childless, no church tax): Wage tax equals €17,538 and the solidarity surcharge is €0 (below the €20,350 Freigrenze). Employee social security contributions total €16,787. Total statutory deductions equal €34,325 (40.4% effective rate), leaving €50,675 in annual net pay (€4,223 monthly) in both Berlin and Munich.',
         ],
       },
       {
@@ -261,14 +261,14 @@ export const COMPARISONS_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
           headers: ['Budget Category', 'Berlin (EUR)', 'Munich (EUR)', 'Difference'],
           rows: [
             ['Gross Monthly Salary', '€7,083', '€7,083', '€0'],
-            ['Net Take-Home Pay (Steuerklasse 1)', '€3,659', '€3,659', '€0'],
+            ['Net Take-Home Pay (Steuerklasse I)', '€4,223', '€4,223', '€0'],
             ['Rent (Mietspiegel 1-Bed Benchmark)', '€1,250', '€1,600', '+€350 in Munich'],
             ['Nebenkosten (Heating, Water, Building)', '€210', '€240', '+€30 in Munich'],
             ['Electricity & High-Speed Internet', '€95', '€110', '+€15 in Munich'],
             ['Groceries & Supermarket Essentials', '€290', '€320', '+€30 in Munich'],
             ['Dining Out, Cafés & Nightlife', '€320', '€380', '+€60 in Munich'],
             ['Deutschlandticket Public Transit', '€58', '€58', '€0'],
-            ['Uncommitted Monthly Savings Buffer', '€1,436', '€951', '+€485 in Berlin'],
+            ['Uncommitted Monthly Savings Buffer', '€2,000', '€1,515', '+€485 in Berlin'],
           ],
         },
       },
@@ -284,7 +284,7 @@ export const COMPARISONS_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'methodology',
         h2: 'Methodology and primary source data',
         paragraphs: [
-          'Calculations are deterministically derived using LivWorthy’s statutory tax engine using BMF 2026 federal brackets and Destatis, Berliner Mietspiegel, and Münchner Mietspiegel rental statistics.',
+          'Calculations are deterministically derived using LivWorthy’s statutory tax engine using the BMF Programmablaufplan 2026 wage-tax model (Steuerklasse I, no church tax) and Destatis, Berliner Mietspiegel, and Münchner Mietspiegel rental statistics.',
         ],
       },
     ],

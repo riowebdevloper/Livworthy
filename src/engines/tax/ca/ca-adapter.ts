@@ -3,6 +3,208 @@ import { Money } from '../../../types/money';
 import { TaxComponentBreakdown, TaxProfile, TaxResult } from '../../../types/tax';
 import { TaxAdapter, TaxContext } from '../tax-adapter';
 
+/**
+ * Canada — CRA federal + Ontario / British Columbia / Alberta provincial tax.
+ *
+ * Profile: single employee, employment income only, standard credits only
+ * (basic personal amount, Canada employment amount, base CPP and EI
+ * non-refundable credits). No RRSP/FHSA deductions, no other credits.
+ *
+ * Mechanics (CRA T4032 / T4127 payroll formulas):
+ *  - CPP: base 4.95% + first additional (enhanced) 1.00% on earnings between
+ *    the $3,500 basic exemption and the YMPE; CPP2 4.00% between YMPE and
+ *    YAMPE. The enhanced portion (first additional + CPP2) is a deduction
+ *    from income; the base portion is a non-refundable credit.
+ *  - EI premiums are a non-refundable credit (federal and provincial).
+ *  - Federal non-refundable credits are valued at the lowest bracket rate
+ *    (14% in 2026 after the Bill C-4 middle-class tax cut; 15% in 2024).
+ *  - Ontario: surtax, Ontario tax reduction, LIFT credit and the Ontario
+ *    Health Premium (OHP, on taxable income) are all modelled.
+ *  - BC: tax reduction modelled. Alberta: full statutory schedule modelled
+ *    (2026 includes the new 8% first bracket).
+ *
+ * Supported tax years: 2024 and 2026 (registry). 2025 is not a supported
+ * year and must not be silently mapped onto another year's parameters.
+ */
+
+interface CanadaParams {
+  cpp: { ympe: number; yampe: number };
+  ei: { mie: number; rate: number };
+  federal: {
+    brackets: { cap: number; rate: number }[];
+    bpaMax: number;
+    bpaMin: number;
+    bpaPhaseStart: number;
+    bpaPhaseEnd: number;
+    employmentAmount: number;
+    creditRate: number;
+  };
+  ontario: {
+    brackets: { cap: number; rate: number }[];
+    bpa: number;
+    surtax1: number;
+    surtax2: number;
+    taxReductionBasic: number;
+  };
+  bc: {
+    brackets: { cap: number; rate: number }[];
+    bpa: number;
+    reductionMax: number;
+    reductionThreshold: number;
+  };
+  alberta: {
+    brackets: { cap: number; rate: number }[];
+    bpa: number;
+    creditRate: number;
+  };
+}
+
+const PARAMS: Record<2024 | 2026, CanadaParams> = {
+  2026: {
+    cpp: { ympe: 74600, yampe: 85000 },
+    ei: { mie: 68900, rate: 0.0163 },
+    federal: {
+      brackets: [
+        { cap: 58523, rate: 0.14 },
+        { cap: 117045, rate: 0.205 },
+        { cap: 181440, rate: 0.26 },
+        { cap: 258482, rate: 0.29 },
+        { cap: Infinity, rate: 0.33 },
+      ],
+      bpaMax: 16452,
+      bpaMin: 14829,
+      bpaPhaseStart: 181440,
+      bpaPhaseEnd: 258482,
+      employmentAmount: 1501,
+      creditRate: 0.14,
+    },
+    ontario: {
+      brackets: [
+        { cap: 53891, rate: 0.0505 },
+        { cap: 107785, rate: 0.0915 },
+        { cap: 150000, rate: 0.1116 },
+        { cap: 220000, rate: 0.1216 },
+        { cap: Infinity, rate: 0.1316 },
+      ],
+      bpa: 12989,
+      surtax1: 5818,
+      surtax2: 7446,
+      taxReductionBasic: 300,
+    },
+    bc: {
+      brackets: [
+        { cap: 50363, rate: 0.056 },
+        { cap: 100728, rate: 0.077 },
+        { cap: 115648, rate: 0.105 },
+        { cap: 140430, rate: 0.1229 },
+        { cap: 190405, rate: 0.147 },
+        { cap: 265545, rate: 0.168 },
+        { cap: Infinity, rate: 0.205 },
+      ],
+      bpa: 13216,
+      reductionMax: 690,
+      reductionThreshold: 25570,
+    },
+    alberta: {
+      brackets: [
+        { cap: 61200, rate: 0.08 },
+        { cap: 154259, rate: 0.1 },
+        { cap: 185111, rate: 0.12 },
+        { cap: 246813, rate: 0.13 },
+        { cap: 370220, rate: 0.14 },
+        { cap: Infinity, rate: 0.15 },
+      ],
+      bpa: 22769,
+      creditRate: 0.08,
+    },
+  },
+  2024: {
+    cpp: { ympe: 68500, yampe: 73200 },
+    ei: { mie: 63200, rate: 0.0166 },
+    federal: {
+      brackets: [
+        { cap: 55867, rate: 0.15 },
+        { cap: 111733, rate: 0.205 },
+        { cap: 173205, rate: 0.26 },
+        { cap: 246752, rate: 0.29 },
+        { cap: Infinity, rate: 0.33 },
+      ],
+      bpaMax: 15705,
+      bpaMin: 14156,
+      bpaPhaseStart: 173205,
+      bpaPhaseEnd: 246752,
+      employmentAmount: 1433,
+      creditRate: 0.15,
+    },
+    ontario: {
+      brackets: [
+        { cap: 51446, rate: 0.0505 },
+        { cap: 102894, rate: 0.0915 },
+        { cap: 150000, rate: 0.1116 },
+        { cap: 220000, rate: 0.1216 },
+        { cap: Infinity, rate: 0.1316 },
+      ],
+      bpa: 12399,
+      surtax1: 5554,
+      surtax2: 7108,
+      taxReductionBasic: 286,
+    },
+    bc: {
+      brackets: [
+        { cap: 47937, rate: 0.0506 },
+        { cap: 95875, rate: 0.077 },
+        { cap: 110076, rate: 0.105 },
+        { cap: 133664, rate: 0.1229 },
+        { cap: 181232, rate: 0.147 },
+        { cap: 252752, rate: 0.168 },
+        { cap: Infinity, rate: 0.205 },
+      ],
+      bpa: 12580,
+      reductionMax: 547,
+      reductionThreshold: 24338,
+    },
+    alberta: {
+      brackets: [
+        { cap: 148269, rate: 0.1 },
+        { cap: 177922, rate: 0.12 },
+        { cap: 237230, rate: 0.13 },
+        { cap: 355845, rate: 0.14 },
+        { cap: Infinity, rate: 0.15 },
+      ],
+      bpa: 21885,
+      creditRate: 0.1,
+    },
+  },
+};
+
+function bracketTax(taxable: number, brackets: { cap: number; rate: number }[]): number {
+  let tax = 0;
+  let prev = 0;
+  for (const b of brackets) {
+    if (taxable <= prev) break;
+    tax += (Math.min(taxable, b.cap) - prev) * b.rate;
+    prev = b.cap;
+  }
+  return tax;
+}
+
+function marginalBracketRate(taxable: number, brackets: { cap: number; rate: number }[]): number {
+  for (const b of brackets) {
+    if (taxable < b.cap) return b.rate;
+  }
+  return brackets[brackets.length - 1].rate;
+}
+
+/** Ontario Health Premium on taxable income (statutory schedule). */
+function ontarioHealthPremium(taxable: number): number {
+  if (taxable <= 20000) return 0;
+  if (taxable <= 36000) return Math.min(300, 0.06 * (taxable - 20000));
+  if (taxable <= 48000) return Math.min(450, 300 + 0.06 * (taxable - 36000));
+  if (taxable <= 72000) return Math.min(600, 450 + 0.25 * (taxable - 48000));
+  if (taxable <= 200000) return Math.min(750, 600 + 0.25 * (taxable - 72000));
+  return Math.min(900, 750 + 0.25 * (taxable - 200000));
+}
+
 export class CanadaTaxAdapter implements TaxAdapter {
   id = 'ca';
   name = 'Canada CRA & Provincial Tax Engine';
@@ -15,207 +217,98 @@ export class CanadaTaxAdapter implements TaxAdapter {
     const grossMinor = grossCompensation.amountMinor;
     const grossMajor = toMajor(grossCompensation);
 
-    // Effective-period rule selection
     const requestedYear = profile.taxYear || context.taxYear || 2026;
-    const taxYear = requestedYear <= 2024 ? 2024 : requestedYear === 2025 ? 2025 : 2026;
-    const isHistorical2024 = taxYear === 2024;
+    const taxYear: 2024 | 2026 = requestedYear <= 2024 ? 2024 : 2026;
+    const p = PARAMS[taxYear];
+    const regionCode = (context.regionId?.replace('CA-', '') || 'ON').slice(0, 2);
 
-    // 1. CPP (Canada Pension Plan)
-    let cppMinor = 0;
-    if (isHistorical2024) {
-      // 2024: Base CPP 5.95% between $3,500 and $68,500 (Max $3,867.50)
-      if (grossMajor > 3500) {
-        const cppEligible = Math.min(grossMajor, 68500) - 3500;
-        cppMinor = Math.round(cppEligible * 0.0595 * 100);
-      }
-      // 2024 CPP2: 4.0% between $68,500 and $73,200 (Max $188)
-      if (grossMajor > 68500) {
-        const cpp2Eligible = Math.min(grossMajor, 73200) - 68500;
-        cppMinor += Math.round(cpp2Eligible * 0.04 * 100);
-      }
+    // 1. CPP: base 4.95% (credit) + first additional 1.00% (deduction)
+    //    between $3,500 and YMPE; CPP2 4.00% (deduction) YMPE→YAMPE.
+    const cppPensionable = Math.max(0, Math.min(grossMajor, p.cpp.ympe) - 3500);
+    const baseCpp = cppPensionable * 0.0495;
+    const enhancedCpp =
+      cppPensionable * 0.01 +
+      Math.max(0, Math.min(grossMajor, p.cpp.yampe) - p.cpp.ympe) * 0.04;
+    const cppTotal = baseCpp + enhancedCpp;
+
+    // 2. EI premiums (non-refundable credit).
+    const ei = Math.min(grossMajor, p.ei.mie) * p.ei.rate;
+
+    // 3. Taxable income: gross less the enhanced CPP deduction.
+    const taxable = Math.max(0, grossMajor - enhancedCpp);
+
+    // 4. Federal tax. BPA phases down between the 4th and 5th bracket
+    //    thresholds (net income; taxable income is the proxy here, as the
+    //    only deduction modelled is enhanced CPP).
+    const f = p.federal;
+    const bpa =
+      taxable <= f.bpaPhaseStart
+        ? f.bpaMax
+        : taxable >= f.bpaPhaseEnd
+          ? f.bpaMin
+          : f.bpaMax -
+            ((f.bpaMax - f.bpaMin) * (taxable - f.bpaPhaseStart)) /
+              (f.bpaPhaseEnd - f.bpaPhaseStart);
+    const fedCredits =
+      (bpa + Math.min(f.employmentAmount, grossMajor) + baseCpp + ei) * f.creditRate;
+    const federalTax = Math.max(0, bracketTax(taxable, f.brackets) - fedCredits);
+
+    // 5. Provincial tax.
+    let provincialTax = 0;
+    let provincialMarginal = 0;
+    if (regionCode === 'BC') {
+      const bc = p.bc;
+      const gross = bracketTax(taxable, bc.brackets);
+      const credits = (bc.bpa + baseCpp + ei) * bc.brackets[0].rate;
+      const afterCredits = Math.max(0, gross - credits);
+      const reduction = Math.min(
+        afterCredits,
+        Math.max(0, bc.reductionMax - 0.0356 * Math.max(0, taxable - bc.reductionThreshold)),
+      );
+      provincialTax = afterCredits - reduction;
+      provincialMarginal = marginalBracketRate(taxable, bc.brackets);
+    } else if (regionCode === 'AB') {
+      const ab = p.alberta;
+      const gross = bracketTax(taxable, ab.brackets);
+      const credits = (ab.bpa + baseCpp + ei) * ab.creditRate;
+      provincialTax = Math.max(0, gross - credits);
+      provincialMarginal = marginalBracketRate(taxable, ab.brackets);
     } else {
-      // 2026 (CRA Statutory Parameters): Base CPP 5.95% between $3,500 and $71,300 (Max $4,034.10)
-      if (grossMajor > 3500) {
-        const cppEligible = Math.min(grossMajor, 71300) - 3500;
-        cppMinor = Math.round(cppEligible * 0.0595 * 100);
-      }
-      // 2026 CPP2: 4.0% between $71,300 and $81,200 (Max $396.00)
-      if (grossMajor > 71300) {
-        const cpp2Eligible = Math.min(grossMajor, 81200) - 71300;
-        cppMinor += Math.round(cpp2Eligible * 0.04 * 100);
-      }
+      // Ontario (default)
+      const on = p.ontario;
+      const gross = bracketTax(taxable, on.brackets);
+      const credits = (on.bpa + baseCpp + ei) * 0.0505;
+      const base = Math.max(0, gross - credits);
+      const surtax =
+        0.2 * Math.max(0, base - on.surtax1) + 0.36 * Math.max(0, base - on.surtax2);
+      let tax = base + surtax;
+      // Ontario tax reduction (does not reduce the Health Premium).
+      const reduction = Math.min(tax, Math.max(0, 2 * on.taxReductionBasic - tax));
+      tax -= reduction;
+      // LIFT: lesser of $875 and 5.05% of employment income, reduced by 5%
+      // of adjusted individual net income over $32,500 (single filer).
+      const lift = Math.max(
+        0,
+        Math.min(875, 0.0505 * grossMajor) - 0.05 * Math.max(0, taxable - 32500),
+      );
+      tax = Math.max(0, tax - lift);
+      provincialTax = tax + ontarioHealthPremium(taxable);
+      const surtaxMultiplier =
+        base > on.surtax2 ? 1.56 : base > on.surtax1 ? 1.2 : 1;
+      provincialMarginal = marginalBracketRate(taxable, on.brackets) * surtaxMultiplier;
     }
 
-    // 2. EI (Employment Insurance)
-    let eiMinor = 0;
-    if (isHistorical2024) {
-      // 2024: 1.66% on gross up to $63,200 (Max $1,049.12)
-      const eiEligible = Math.min(grossMajor, 63200);
-      eiMinor = Math.round(eiEligible * 0.0166 * 100);
-    } else {
-      // 2026: 1.64% on gross up to $65,700 (Max $1,077.48)
-      const eiEligible = Math.min(grossMajor, 65700);
-      eiMinor = Math.round(eiEligible * 0.0164 * 100);
-    }
-
+    const federalTaxMinor = Math.round(federalTax * 100);
+    const stateTaxMinor = Math.round(provincialTax * 100);
+    const cppMinor = Math.round(cppTotal * 100);
+    const eiMinor = Math.round(ei * 100);
     const socialMinor = cppMinor + eiMinor;
-
-    // 3. Federal Income Tax
-    let fedGrossTax = 0;
-    let fedBpa = 15705;
-
-    if (isHistorical2024) {
-      // 2024 Federal Brackets:
-      // 15% on first $55,867
-      // 20.5% on $55,867 to $111,733
-      // 26% on $111,733 to $173,205
-      // 29% on $173,205 to $246,752
-      // 33% on excess over $246,752
-      fedBpa = 15705;
-      if (grossMajor <= 55867) {
-        fedGrossTax = grossMajor * 0.15;
-      } else if (grossMajor <= 111733) {
-        fedGrossTax = 55867 * 0.15 + (grossMajor - 55867) * 0.205;
-      } else if (grossMajor <= 173205) {
-        fedGrossTax = 55867 * 0.15 + (111733 - 55867) * 0.205 + (grossMajor - 111733) * 0.26;
-      } else if (grossMajor <= 246752) {
-        fedGrossTax =
-          55867 * 0.15 +
-          (111733 - 55867) * 0.205 +
-          (173205 - 111733) * 0.26 +
-          (grossMajor - 173205) * 0.29;
-      } else {
-        fedGrossTax =
-          55867 * 0.15 +
-          (111733 - 55867) * 0.205 +
-          (173205 - 111733) * 0.26 +
-          (246752 - 173205) * 0.29 +
-          (grossMajor - 246752) * 0.33;
-      }
-    } else {
-      // 2026 Federal Brackets (2.7% indexation):
-      // 15% on first $57,375
-      // 20.5% on $57,375 to $114,750
-      // 26% on $114,750 to $177,882
-      // 29% on $177,882 to $253,414
-      // 33% on excess over $253,414
-      fedBpa = 16129;
-      if (grossMajor <= 57375) {
-        fedGrossTax = grossMajor * 0.15;
-      } else if (grossMajor <= 114750) {
-        fedGrossTax = 57375 * 0.15 + (grossMajor - 57375) * 0.205;
-      } else if (grossMajor <= 177882) {
-        fedGrossTax = 57375 * 0.15 + (114750 - 57375) * 0.205 + (grossMajor - 114750) * 0.26;
-      } else if (grossMajor <= 253414) {
-        fedGrossTax =
-          57375 * 0.15 +
-          (114750 - 57375) * 0.205 +
-          (177882 - 114750) * 0.26 +
-          (grossMajor - 177882) * 0.29;
-      } else {
-        fedGrossTax =
-          57375 * 0.15 +
-          (114750 - 57375) * 0.205 +
-          (177882 - 114750) * 0.26 +
-          (253414 - 177882) * 0.29 +
-          (grossMajor - 253414) * 0.33;
-      }
-    }
-
-    const fedBpaCredit = fedBpa * 0.15;
-    const fedTaxTotal = Math.max(0, fedGrossTax - fedBpaCredit);
-    const federalTaxMinor = Math.round(fedTaxTotal * 100);
-
-    // 4. Provincial Income Tax
-    const regionCode = context.regionId?.replace('CA-', '') || 'ON';
-    let provGrossTax = 0;
-    let provBpaCredit = 0;
-    let provSurtax = 0;
-
-    if (regionCode === 'ON') {
-      const b1Cap = isHistorical2024 ? 51446 : 52835;
-      const b2Cap = isHistorical2024 ? 102894 : 105672;
-      const onBpa = isHistorical2024 ? 12399 : 12734;
-
-      if (grossMajor <= b1Cap) {
-        provGrossTax = grossMajor * 0.0505;
-      } else if (grossMajor <= b2Cap) {
-        provGrossTax = b1Cap * 0.0505 + (grossMajor - b1Cap) * 0.0915;
-      } else if (grossMajor <= 150000) {
-        provGrossTax = b1Cap * 0.0505 + (b2Cap - b1Cap) * 0.0915 + (grossMajor - b2Cap) * 0.1116;
-      } else if (grossMajor <= 220000) {
-        provGrossTax =
-          b1Cap * 0.0505 +
-          (b2Cap - b1Cap) * 0.0915 +
-          (150000 - b2Cap) * 0.1116 +
-          (grossMajor - 150000) * 0.1216;
-      } else {
-        provGrossTax =
-          b1Cap * 0.0505 +
-          (b2Cap - b1Cap) * 0.0915 +
-          (150000 - b2Cap) * 0.1116 +
-          (220000 - 150000) * 0.1216 +
-          (grossMajor - 220000) * 0.1316;
-      }
-
-      provBpaCredit = onBpa * 0.0505;
-      const onBaseTax = Math.max(0, provGrossTax - provBpaCredit);
-
-      const surtax1Threshold = isHistorical2024 ? 5554 : 5704;
-      const surtax2Threshold = isHistorical2024 ? 7108 : 7300;
-
-      if (onBaseTax > surtax2Threshold) {
-        provSurtax = (onBaseTax - surtax1Threshold) * 0.20 + (onBaseTax - surtax2Threshold) * 0.36;
-      } else if (onBaseTax > surtax1Threshold) {
-        provSurtax = (onBaseTax - surtax1Threshold) * 0.20;
-      }
-    } else if (regionCode === 'BC') {
-      const b1 = isHistorical2024 ? 47937 : 49279;
-      const b2 = isHistorical2024 ? 95875 : 98560;
-      const b3 = isHistorical2024 ? 110076 : 113158;
-      const b4 = isHistorical2024 ? 133664 : 137407;
-      const b5 = isHistorical2024 ? 181232 : 186306;
-
-      if (grossMajor <= b1) {
-        provGrossTax = grossMajor * 0.0506;
-      } else if (grossMajor <= b2) {
-        provGrossTax = b1 * 0.0506 + (grossMajor - b1) * 0.077;
-      } else if (grossMajor <= b3) {
-        provGrossTax = b1 * 0.0506 + (b2 - b1) * 0.077 + (grossMajor - b2) * 0.105;
-      } else if (grossMajor <= b4) {
-        provGrossTax =
-          b1 * 0.0506 +
-          (b2 - b1) * 0.077 +
-          (b3 - b2) * 0.105 +
-          (grossMajor - b3) * 0.1229;
-      } else {
-        provGrossTax =
-          b1 * 0.0506 +
-          (b2 - b1) * 0.077 +
-          (b3 - b2) * 0.105 +
-          (b4 - b3) * 0.1229 +
-          (grossMajor - b4) * 0.147;
-      }
-      provBpaCredit = (isHistorical2024 ? 12580 : 12932) * 0.0506;
-    } else {
-      // Alberta
-      const abCap = isHistorical2024 ? 148269 : 152272;
-      if (grossMajor <= abCap) {
-        provGrossTax = grossMajor * 0.10;
-      } else {
-        provGrossTax = abCap * 0.10 + (grossMajor - abCap) * 0.12;
-      }
-      provBpaCredit = (isHistorical2024 ? 21885 : 22476) * 0.10;
-    }
-
-    const provTaxTotal = Math.max(0, provGrossTax - provBpaCredit) + provSurtax;
-    const stateTaxMinor = Math.round(provTaxTotal * 100);
-
     const totalTaxMinor = federalTaxMinor + stateTaxMinor;
     const totalDeductionsMinor = totalTaxMinor + socialMinor;
     const netIncomeMinor = Math.max(0, grossMinor - totalDeductionsMinor);
 
-    const evidenceRef = taxYear === 2024 ? 'cra-income-tax-2024' : `ca-cra-tax-${taxYear}`;
+    const evidenceRef = taxYear === 2024 ? 'cra-income-tax-2024' : 'ca-cra-tax-2026';
+    const taxRuleVersion = taxYear === 2024 ? 'CRA-2024.2' : 'CA-CRA-ON-2026.2';
 
     const components: TaxComponentBreakdown[] = [
       {
@@ -247,7 +340,10 @@ export class CanadaTaxAdapter implements TaxAdapter {
       },
       {
         id: 'ca-prov-tax',
-        name: `${regionCode} Provincial Income Tax`,
+        name:
+          regionCode === 'ON'
+            ? 'Ontario Provincial Income Tax (incl. Health Premium)'
+            : `${regionCode} Provincial Income Tax`,
         authority: `${regionCode} Ministry of Finance`,
         category: 'state',
         amount: fromMinor(stateTaxMinor, 'CAD'),
@@ -256,13 +352,19 @@ export class CanadaTaxAdapter implements TaxAdapter {
       },
     ];
 
-    const taxRuleVersion = taxYear === 2024 ? 'CRA-2024.1' : `CA-CRA-ON-${taxYear}.1`;
+    // Marginal rate on the next dollar of gross pay: income-tax brackets on
+    // taxable income plus CPP/EI while below their caps.
+    const cppMarginal =
+      grossMajor < 3500 ? 0 : grossMajor < p.cpp.ympe ? 0.0595 : grossMajor < p.cpp.yampe ? 0.04 : 0;
+    const eiMarginal = grossMajor < p.ei.mie ? p.ei.rate : 0;
+    const marginalTaxRate =
+      marginalBracketRate(taxable, f.brackets) + provincialMarginal + cppMarginal + eiMarginal;
 
     return {
       status: 'CALCULATED',
       grossIncome: grossCompensation,
-      taxableIncome: grossCompensation,
-      deductions: createMoney(0, 'CAD'),
+      taxableIncome: fromMinor(Math.round(taxable * 100), 'CAD'),
+      deductions: fromMinor(Math.round(enhancedCpp * 100), 'CAD'),
       federalTax: fromMinor(federalTaxMinor, 'CAD'),
       stateTax: fromMinor(stateTaxMinor, 'CAD'),
       localTax: createMoney(0, 'CAD'),
@@ -273,7 +375,7 @@ export class CanadaTaxAdapter implements TaxAdapter {
       monthlyNetIncome: fromMinor(Math.round(netIncomeMinor / 12), 'CAD'),
       biweeklyNetIncome: fromMinor(Math.round(netIncomeMinor / 26), 'CAD'),
       effectiveTaxRate: totalDeductionsMinor / (grossMinor || 1),
-      marginalTaxRate: 0.4341,
+      marginalTaxRate,
       components,
       taxRuleVersion,
       evidenceSourceIds: [evidenceRef],

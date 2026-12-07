@@ -82,16 +82,16 @@ export class CapabilityResolver {
           limitations.push('Statutory 0% employment income tax; corporate and excise taxes excluded from payroll.');
           break;
         case 'CA':
-          taxRuleVersion = isHistorical2024 ? 'CRA-2024.1' : 'CA-CRA-ON-2026.1';
-          limitations.push('Federal + Ontario provincial schedules, CPP1/CPP2, and Employment Insurance.');
+          taxRuleVersion = isHistorical2024 ? 'CRA-2024.2' : 'CA-CRA-ON-2026.2';
+          limitations.push('Federal + Ontario/BC/Alberta provincial schedules with standard credits only (basic personal amount, Canada employment amount, base CPP/EI credits, enhanced CPP deduction); Ontario Health Premium, surtax, tax reduction and LIFT included.');
           break;
         case 'AU':
-          taxRuleVersion = isHistorical2024 ? 'ATO-2024.2' : 'AU-ATO-2026.1';
-          limitations.push('Revised Stage 3 tax cuts (effective July 2024) and Medicare levy.');
+          taxRuleVersion = isHistorical2024 ? 'ATO-2024.3' : 'AU-ATO-2026.2';
+          limitations.push('Resident scale for the financial year starting in the selected tax year (2026 = FY2026–27, 15% first band) plus LITO and Medicare levy; Medicare Levy Surcharge excluded (assumes appropriate private hospital cover), HELP/HECS excluded, employer super paid on top.');
           break;
         case 'DE':
-          taxRuleVersion = isHistorical2024 ? 'BZSt-2024.1' : 'DE-BMF-2026.1';
-          limitations.push('EStG polynomial formula and standard statutory social contributions (KV, RV, AV, PV).');
+          taxRuleVersion = isHistorical2024 ? 'BZSt-2024.2' : 'DE-BMF-2026.2';
+          limitations.push('BMF Programmablaufplan wage tax, Steuerklasse I (single, childless, no church tax, non-Saxony, average Zusatzbeitrag), incl. Vorsorgepauschale, solidarity surcharge and statutory social contributions (KV, RV, AV, PV).');
           break;
         case 'SG':
           taxRuleVersion = isHistorical2024 ? 'IRAS-YA2024' : 'SG-IRAS-YA2026.1';

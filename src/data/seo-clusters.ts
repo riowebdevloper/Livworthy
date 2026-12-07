@@ -1366,7 +1366,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         id: 'methodology',
         h2: 'Methodology and sources',
         paragraphs: [
-          'Both sides use LivWorthy’s independently verified flagship figures (13 November 2026 verification set): London £75,000 → £4,505 a month against HMRC schedules; Berlin €80,000 → €4,004 a month (wage tax €15,694 plus social contributions €16,257, Steuerklasse I, no church tax) against BMF and Destatis data. Rents and baskets are the site’s city benchmarks for each city. The auto-computed engine panel is not shown for this pair: the German band engine is being reconciled to the verified Berlin basis, and this page publishes only figures we can stand behind.',
+          'Both sides use LivWorthy’s independently verified flagship figures (13 November 2026 verification set): London £75,000 → £4,505 a month against HMRC schedules; Berlin €80,000 → €4,004 a month (wage tax €15,694 plus social contributions €16,257, Steuerklasse I, no church tax) against BMF and Destatis data. Rents and baskets are the site’s city benchmarks for each city. LivWorthy’s German engine was reconciled to the BMF Programmablaufplan on 7 December 2026 and now reproduces the verified Berlin flagship within rounding, so the computed comparison panel below runs on the same verified basis.',
         ],
       },
     ],
@@ -1385,7 +1385,6 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
     ],
     evidenceSourceIds: ['uk-hmrc-tax-2026', 'uk-ons-london-2024', 'de-bmf-tax-2026', 'de-destatis-berlin-2024'],
     capabilityRequirements: { tax: true, col: true, comparison: true },
-    suppressComputedPanel: true,
   },
 
   'compare-new-york-vs-toronto': {
@@ -1462,7 +1461,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         id: 'methodology',
         h2: 'Methodology and sources',
         paragraphs: [
-          'Both sides use LivWorthy’s independently verified flagship figures (13 November 2026 verification set): NYC $100,000 → $5,907 a month (29.1%) against IRS, New York State and HUD data; Toronto CA$100,000 → CA$6,184 a month (federal CA$13,302, Ontario CA$6,723, CPP CA$4,646, EI CA$1,123) against CRA and Statistics Canada data. Rents and baskets are the site’s city benchmarks. The auto-computed engine panel is not shown for this pair, because the Canada engine’s raw output at this band differs from the independently verified Toronto figure — this page publishes the verified figure only.',
+          'Both sides use LivWorthy’s independently verified flagship figures (13 November 2026 verification set): NYC $100,000 → $5,907 a month (29.1%) against IRS, New York State and HUD data; Toronto CA$100,000 → CA$6,184 a month (federal CA$13,302, Ontario CA$6,723, CPP CA$4,646, EI CA$1,123) against CRA and Statistics Canada data. Rents and baskets are the site’s city benchmarks. LivWorthy’s Canada engine was reconciled to the CRA 2026 statutory schedules on 7 December 2026 and now reproduces the verified Toronto flagship within rounding, so the computed comparison panel below runs on the same verified basis.',
         ],
       },
     ],
@@ -1481,7 +1480,6 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
     ],
     evidenceSourceIds: ['us-hud-nyc-fmr-2026', 'us-bls-cex-nyc-2026', 'ca-cra-tax-2026', 'ca-statcan-toronto-2024'],
     capabilityRequirements: { tax: true, col: true, comparison: true },
-    suppressComputedPanel: true,
   },
 
   'compare-dubai-vs-riyadh': {
@@ -2249,7 +2247,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
     metaDescription:
       'See what an A$120,000 salary is worth in Sydney after ATO income tax brackets, Medicare levy, rental housing, living costs and savings.',
     directAnswer:
-      'Yes, A$120,000 is a very good salary in Sydney, placing an individual in the top 20% of Australian income earners and well above the [national full-time median](source:au-abs-sydney-2024) (~A$85,000). Under Australian Taxation Office (ATO) Stage 3 statutory tax brackets and the 2% Medicare levy, an A$120,000 gross salary yields approximately A$7,590 per month in net take-home pay (an effective tax rate of ~24.1%). In addition, Australian employers pay an extra 12% in mandatory superannuation retirement contributions on top of your base salary.',
+      'Yes, A$120,000 is a very good salary in Sydney, placing an individual in the top 20% of Australian income earners and well above the [national full-time median](source:au-abs-sydney-2024) (~A$85,000). Under Australian Taxation Office (ATO) FY2026–27 resident tax brackets (15% first band) and the 2% Medicare levy, an A$120,000 gross salary yields approximately A$7,590 per month in net take-home pay (an effective tax rate of ~24.1%). In addition, Australian employers pay an extra 12% in mandatory superannuation retirement contributions on top of your base salary.',
     sections: [
       {
         id: 'verdict',
@@ -2262,7 +2260,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         id: 'taxes',
         h2: 'Australian tax context: ATO brackets and Medicare levy',
         paragraphs: [
-          'Under current [ATO statutory schedules](source:au-ato-tax-2026) (incorporating Stage 3 tax reforms), Australian tax rates are progressive: 16% on income from A$18,201 to A$45,000; 30% from A$45,001 to A$135,000; plus a 2% Medicare levy across taxable income.',
+          'Under current [ATO statutory schedules](source:au-ato-tax-2026) for FY2026–27, Australian resident tax rates are progressive: 15% on income from A$18,201 to A$45,000; 30% from A$45,001 to A$135,000; plus a 2% Medicare levy across taxable income (Medicare Levy Surcharge excluded here, assuming appropriate private hospital cover).',
           'On A$120,000, total annual tax and Medicare equals A$28,920 (income tax A$26,520 plus Medicare levy A$2,400), leaving A$91,080 in annual take-home pay (~A$7,590/month). Check another salary with the [salary after tax calculator](/salary-after-tax).',
         ],
       },

@@ -282,7 +282,7 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     salaryMajor: 100_000,
     currency: 'CAD',
     headlineSummary: 'CA$100,000 affords a comfortable lifestyle in British Columbia, though high housing costs require careful budgeting.',
-    lifestyleContext: 'Net pay is ~CA$6,149/month (26.2% effective rate) under federal and BC provincial tax. After Downtown or Kitsilano rent (~CA$2,600/mo), monthly savings average ~CA$2,140.',
+    lifestyleContext: 'Net pay is ~CA$6,281/month (24.6% effective deductions) under federal and BC provincial tax. After Downtown or Kitsilano rent (~CA$2,600/mo) and the benchmark basket, monthly savings average ~CA$2,270.',
     benchmarkContext: 'Surpasses the Vancouver full-time median income (~CA$61,000).',
   },
   'calgary-90k': {
@@ -294,7 +294,7 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     salaryMajor: 90_000,
     currency: 'CAD',
     headlineSummary: 'Benefiting from Alberta\'s low provincial tax and reasonable housing, CA$90,000 yields exceptional purchasing power.',
-    lifestyleContext: 'Net monthly pay is ~CA$5,405 (27.9% effective rate). With 1-bedroom apartments renting for ~CA$1,750, single professionals retain over CA$2,340/month in net savings.',
+    lifestyleContext: 'Net monthly pay is ~CA$5,626 (25.0% effective deductions). With 1-bedroom apartments renting for ~CA$1,750, single professionals retain over CA$2,330/month in net savings on the benchmark basket.',
     benchmarkContext: 'Above Calgary median earnings, providing superior disposable income compared to Toronto or Vancouver.',
   },
 
@@ -322,7 +322,7 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     salaryMajor: 100_000,
     currency: 'AUD',
     headlineSummary: 'A$100,000 provides a great balance of cultural lifestyle, dining, and savings in Victoria\'s capital.',
-    lifestyleContext: 'Net take-home is ~A$6,434/month (22.8% effective rate). With rents averaging A$2,150/month, single earners save over A$2,880/month.',
+    lifestyleContext: 'Net take-home is ~A$6,457/month (22.5% effective deductions). With rents averaging A$2,150/month, single earners save over A$2,900/month on the benchmark basket.',
     benchmarkContext: 'Exceeds the Victorian median wage by over 25%.',
   },
 
@@ -350,7 +350,7 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     salaryMajor: 90_000,
     currency: 'EUR',
     headlineSummary: '€90,000 is a competitive senior salary in Germany\'s wealthiest major city and industrial center.',
-    lifestyleContext: 'Yields ~€3,847/month net (48.7% effective rate with statutory social insurance). With Munich rents (~€1,600 for 1-room flat), monthly discretionary savings reach ~€1,060.',
+    lifestyleContext: 'Yields ~€4,437/month net (40.8% effective deductions incl. statutory social insurance, Steuerklasse I). With Munich rents (~€1,600 for a 1-bedroom flat) and everyday costs, monthly discretionary savings reach ~€1,650.',
     benchmarkContext: 'Matches senior engineering and corporate consulting benchmarks in Bavaria.',
   },
 

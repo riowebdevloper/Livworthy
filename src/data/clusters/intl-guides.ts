@@ -246,7 +246,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
     metaDescription:
       'Detailed financial analysis of a CA$100,000 salary in Vancouver. See net take-home pay after CRA federal and BC provincial tax, Kitsilano rents, and monthly savings.',
     directAnswer:
-      'Yes, CA$100,000 is a solid professional salary in Vancouver, placing an individual comfortably above the British Columbia median worker income (~CA$56,000). Under 2026 statutory tax law (CRA Federal, BC provincial tax, and CPP/EI contributions), a single earner takes home approximately CA$6,149 per month (CA$73,782 annually), representing an effective tax rate of 26.2%. With central Vancouver 1-bedroom apartments leasing at the CMHC benchmark of ~CA$2,600/month, single professionals retain over CA$2,100 monthly in uncommitted savings.',
+      'Yes, CA$100,000 is a solid professional salary in Vancouver, placing an individual comfortably above the British Columbia median worker income (~CA$56,000). Under 2026 statutory tax law (CRA Federal, BC provincial tax, and CPP/EI contributions), a single earner takes home approximately CA$6,281 per month (CA$75,373 annually), representing effective deductions of 24.6%. With central Vancouver 1-bedroom apartments leasing at the CMHC benchmark of ~CA$2,600/month, single professionals retain over CA$2,400 monthly in uncommitted savings on the benchmark basket.',
     sections: [
       {
         id: 'verdict',
@@ -261,7 +261,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         h2: 'How much is CA$100K after tax in Vancouver?',
         paragraphs: [
           'Under Canadian statutory tax law, residents pay Federal income tax to the Canada Revenue Agency (CRA) plus British Columbia provincial income tax, alongside mandatory Canada Pension Plan (CPP) and Employment Insurance (EI) contributions.',
-          'For 2026, on CA$100,000: Federal tax totals ~$13,540 (13.5%), BC provincial tax equals ~$5,528 (5.5%), and mandatory CPP/EI contributions equal ~$7,150 (7.15%). Total statutory deductions equal CA$26,218 (26.2% effective tax rate), leaving CA$73,782 in annual net pay (CA$6,149 monthly).',
+          'For 2026, on CA$100,000: Federal tax totals CA$13,302 (13.3%), BC provincial tax equals CA$5,556 (5.6%), and mandatory CPP/EI contributions equal CA$5,770 (CPP CA$4,646 + EI CA$1,123). Total statutory deductions equal CA$24,627 (24.6% effective rate), leaving CA$75,373 in annual net pay (CA$6,281 monthly).',
         ],
       },
       {
@@ -273,14 +273,14 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         table: {
           headers: ['Budget Category', 'Monthly Amount', '% of Net Take-Home'],
           rows: [
-            ['Net Take-Home Pay', 'CA$6,149', '100.0%'],
-            ['Rent (CMHC 1-Bed Vancouver Benchmark)', 'CA$2,600', '42.3%'],
+            ['Net Take-Home Pay', 'CA$6,281', '100.0%'],
+            ['Rent (CMHC 1-Bed Vancouver Benchmark)', 'CA$2,600', '41.4%'],
             ['Utilities, BC Hydro & High-Speed Internet', 'CA$180', '2.9%'],
-            ['Groceries & Supermarket Essentials', 'CA$430', '7.0%'],
-            ['Dining Out, Coffee & Entertainment', 'CA$380', '6.2%'],
+            ['Groceries & Supermarket Essentials', 'CA$430', '6.8%'],
+            ['Dining Out, Coffee & Entertainment', 'CA$380', '6.1%'],
             ['TransLink Compass Card (1-Zone)', 'CA$105', '1.7%'],
             ['Healthcare Premium & Medical Out-of-Pocket', 'CA$110', '1.8%'],
-            ['Discretionary Savings / TFSA / RRSP Buffer', 'CA$2,344', '38.1%'],
+            ['Discretionary Savings / TFSA / RRSP Buffer', 'CA$2,476', '39.4%'],
           ],
         },
       },
@@ -288,7 +288,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'neighborhoods',
         h2: 'Where to live in Vancouver on CA$100K',
         paragraphs: [
-          'With CA$6,149 in monthly net pay, target rental budgets between CA$2,300 and CA$2,700 offer excellent urban living.',
+          'With CA$6,281 in monthly net pay, target rental budgets between CA$2,300 and CA$2,700 offer excellent urban living.',
           'Kitsilano provides beach proximity, cycling paths, and cafés with 1-bedrooms leasing from CA$2,400 to CA$2,750. Mount Pleasant and Main Street offer craft breweries and boutiques between CA$2,350 and CA$2,700. The West End and Downtown offer walkable density and Stanley Park access from CA$2,300 to CA$2,650.',
         ],
       },
@@ -297,7 +297,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         h2: 'Single earner vs couple on CA$100K in Vancouver',
         paragraphs: [
           'For a single person, CA$100,000 provides independent housing and annual savings exceeding CA$25,000.',
-          'For a couple on a single CA$100K income, housing costs (CA$2,600) consume about 42% of take-home pay. While comfortable, higher grocery and recreation costs reduce monthly savings to approximately CA$1,000 to CA$1,300.',
+          'For a couple on a single CA$100K income, housing costs (CA$2,600) consume about 41% of take-home pay. While comfortable, higher grocery and recreation costs reduce monthly savings to approximately CA$1,000 to CA$1,300.',
         ],
       },
       {
@@ -317,12 +317,12 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
       {
         question: 'What is CA$100K a month after tax in BC?',
         answer:
-          'Under 2026 Canadian tax schedules, CA$100,000 yields approximately CA$6,149 per month in net take-home pay for an employee claiming standard personal tax credits.',
+          'Under 2026 Canadian tax schedules, CA$100,000 yields approximately CA$6,281 per month in net take-home pay for an employee claiming standard personal tax credits.',
       },
       {
         question: 'Is tax higher in Vancouver (BC) or Toronto (Ontario)?',
         answer:
-          'At CA$100,000, provincial tax in British Columbia is slightly lower than Ontario, yielding about CA$57 more per month in net take-home pay in Vancouver.',
+          'At CA$100,000, provincial tax in British Columbia (CA$5,556) is lower than Ontario (CA$6,723 including the Health Premium), yielding about CA$97 more per month in net take-home pay in Vancouver.',
       },
     ],
     relatedLinks: [
@@ -358,7 +358,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
     metaDescription:
       'Detailed financial breakdown of a CA$90,000 salary in Calgary. See net take-home pay with Alberta tax brackets and 0% PST, Beltline rents, and monthly savings.',
     directAnswer:
-      'Yes, CA$90,000 is an upper-middle professional salary in Calgary, exceeding the Alberta median full-time wage (~CA$61,000) by nearly 50%. Benefiting from Alberta’s competitive provincial tax brackets and 0% provincial sales tax (0% PST), a single earner takes home approximately CA$5,405 per month (CA$64,865 annually), representing an effective tax rate of 27.9%. With modern 1-bedroom apartments in Calgary leasing for ~CA$1,750/month, single professionals retain over CA$2,300 monthly in uncommitted savings.',
+      'Yes, CA$90,000 is an upper-middle professional salary in Calgary, exceeding the Alberta median full-time wage (~CA$61,000) by nearly 50%. Benefiting from Alberta’s competitive provincial tax brackets and 0% provincial sales tax (0% PST), a single earner takes home approximately CA$5,626 per month (CA$67,509 annually), representing effective deductions of 25.0%. With modern 1-bedroom apartments in Calgary leasing for ~CA$1,750/month, single professionals retain over CA$2,300 monthly in uncommitted savings on the benchmark basket.',
     sections: [
       {
         id: 'verdict',
@@ -372,8 +372,8 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'after-tax',
         h2: 'How much is CA$90K after tax in Calgary?',
         paragraphs: [
-          'Alberta personal income tax begins at a 10% rate with a high basic personal amount, accompanied by federal CRA brackets and CPP/EI contributions.',
-          'Under 2026 statutory rates, a single filer paying federal tax (~CA$11,800), Alberta provincial tax (~CA$6,685), and CPP/EI contributions (~CA$6,650) pays CA$25,135 in total statutory withholdings (27.9% effective rate), leaving CA$64,865 in annual net pay (CA$5,405 monthly).',
+          'Alberta personal income tax begins at an 8% rate in 2026 (the new first bracket) with Canada’s highest basic personal amount (CA$22,769), alongside federal CRA brackets and CPP/EI contributions.',
+          'Under 2026 statutory rates, a single filer paying federal tax (CA$11,252), Alberta provincial tax (CA$5,470), and CPP/EI contributions (CA$5,770) pays CA$22,492 in total statutory withholdings (25.0% effective rate), leaving CA$67,509 in annual net pay (CA$5,626 monthly).',
         ],
       },
       {
@@ -385,14 +385,14 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         table: {
           headers: ['Budget Category', 'Monthly Amount', '% of Net Take-Home'],
           rows: [
-            ['Net Take-Home Pay', 'CA$5,405', '100.0%'],
-            ['Rent (CMHC 1-Bed Calgary Benchmark)', 'CA$1,750', '32.4%'],
-            ['Utilities, Enmax Heating, Electric & Web', 'CA$230', '4.3%'],
-            ['Auto Loan, Insurance & Fuel', 'CA$480', '8.9%'],
-            ['Groceries & Supermarket Essentials', 'CA$380', '7.0%'],
-            ['Dining Out, Social & Mountain Recreation', 'CA$350', '6.5%'],
-            ['Healthcare Premium & Medical Out-of-Pocket', 'CA$100', '1.9%'],
-            ['Discretionary Savings / TFSA / RRSP Buffer', 'CA$2,115', '39.1%'],
+            ['Net Take-Home Pay', 'CA$5,626', '100.0%'],
+            ['Rent (CMHC 1-Bed Calgary Benchmark)', 'CA$1,750', '31.1%'],
+            ['Utilities, Enmax Heating, Electric & Web', 'CA$230', '4.1%'],
+            ['Auto Loan, Insurance & Fuel', 'CA$480', '8.5%'],
+            ['Groceries & Supermarket Essentials', 'CA$380', '6.8%'],
+            ['Dining Out, Social & Mountain Recreation', 'CA$350', '6.2%'],
+            ['Healthcare Premium & Medical Out-of-Pocket', 'CA$100', '1.8%'],
+            ['Discretionary Savings / TFSA / RRSP Buffer', 'CA$2,336', '41.5%'],
           ],
         },
       },
@@ -400,7 +400,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'neighborhoods',
         h2: 'Where to live in Calgary on CA$90K',
         paragraphs: [
-          'With CA$5,405 in monthly take-home pay, target rental budgets between CA$1,600 and CA$1,900 offer access to the city’s top neighborhoods.',
+          'With CA$5,626 in monthly take-home pay, target rental budgets between CA$1,600 and CA$1,900 offer access to the city’s top neighborhoods.',
           'Beltline features modern condo towers, trendy restaurants, and walkable downtown access with 1-bedrooms renting from CA$1,650 to CA$1,950. Kensington and Bridgeland offer pedestrian-friendly village atmospheres across the Bow River between CA$1,600 and CA$1,900. In Mission, vibrant 4th Street dining and riverside paths lease from CA$1,550 to CA$1,850.',
         ],
       },
@@ -434,7 +434,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
       {
         question: 'What is CA$90K a month after tax in Alberta?',
         answer:
-          'A gross salary of CA$90,000 yields approximately CA$5,405 per month in net take-home pay under 2026 Canadian federal and Alberta provincial tax schedules.',
+          'A gross salary of CA$90,000 yields approximately CA$5,626 per month in net take-home pay under 2026 Canadian federal and Alberta provincial tax schedules.',
       },
     ],
     relatedLinks: [
@@ -468,9 +468,9 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
     seoTitle: 'Is AU$100K a Good Salary in Melbourne in 2026? | LivWorthy',
     h1: 'Is AU$100K a Good Salary in Melbourne?',
     metaDescription:
-      'Detailed financial analysis of an AU$100,000 salary in Melbourne. See net take-home pay after ATO Stage 3 tax and Medicare levy, Fitzroy rents, and monthly savings.',
+      'Detailed financial analysis of an AU$100,000 salary in Melbourne. See net take-home pay after ATO FY2026–27 tax and Medicare levy, Fitzroy rents, and monthly savings.',
     directAnswer:
-      'Yes, AU$100,000 is a very good salary in Melbourne, exceeding the Australian individual median worker income (~AU$67,000) by nearly 50%. Under 2025/26 ATO statutory tax brackets (reflecting Stage 3 tax relief and the 2% Medicare levy), a single earner takes home approximately AU$6,434 per month (AU$77,212 annually), representing an effective tax rate of 22.8%. With central Melbourne 1-bedroom apartments leasing at ~AU$2,150/month, single professionals retain over AU$2,800 monthly in uncommitted savings.',
+      'Yes, AU$100,000 is a very good salary in Melbourne, exceeding the Australian individual median worker income (~AU$67,000) by nearly 50%. Under FY2026–27 ATO resident rates (15% first band, plus the 2% Medicare levy), a single earner takes home approximately AU$6,457 per month (AU$77,480 annually), representing effective deductions of 22.5%. With central Melbourne 1-bedroom apartments leasing at ~AU$2,150/month, single professionals retain over AU$2,900 monthly in uncommitted savings on the benchmark basket.',
     sections: [
       {
         id: 'verdict',
@@ -485,7 +485,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         h2: 'How much is AU$100K after tax in Melbourne?',
         paragraphs: [
           'Australia enforces federal individual income taxation administered by the Australian Taxation Office (ATO), with no separate state personal income tax.',
-          'Under 2025/26 ATO Stage 3 revised rates, on AU$100,000: The tax-free threshold covers the first $18,200. Tax on earnings between $18,201 and $45,000 (at 16%) is $4,288; earnings between $45,001 and $100,000 (at 30%) incur $16,500. Adding the 2% Medicare levy ($2,000) gives total statutory deductions of AU$22,788 (22.8% effective tax rate), leaving AU$77,212 in net annual pay (AU$6,434 monthly). Additionally, employers pay mandatory 12% superannuation on top of this wage.',
+          'Under FY2026–27 ATO resident rates, on AU$100,000: The tax-free threshold covers the first $18,200. Tax on earnings between $18,201 and $45,000 (at 15%) is $4,020; earnings between $45,001 and $100,000 (at 30%) incur $16,500. Adding the 2% Medicare levy ($2,000) gives total statutory deductions of AU$22,520 (22.5% effective rate), leaving AU$77,480 in net annual pay (AU$6,457 monthly). The Medicare Levy Surcharge is excluded on the assumption of appropriate private hospital cover. Additionally, employers pay mandatory 12% superannuation on top of this wage.',
         ],
       },
       {
@@ -497,14 +497,14 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         table: {
           headers: ['Budget Category', 'Monthly Amount', '% of Net Take-Home'],
           rows: [
-            ['Net Take-Home Pay', 'AU$6,434', '100.0%'],
-            ['Rent (ABS 1-Bed Melbourne Benchmark)', 'AU$2,150', '33.4%'],
+            ['Net Take-Home Pay', 'AU$6,457', '100.0%'],
+            ['Rent (ABS 1-Bed Melbourne Benchmark)', 'AU$2,150', '33.3%'],
             ['Utilities, Electricity, Gas & High-Speed NBN', 'AU$210', '3.3%'],
-            ['Groceries & Supermarket Essentials', 'AU$410', '6.4%'],
+            ['Groceries & Supermarket Essentials', 'AU$410', '6.3%'],
             ['Dining Out, Coffee & Entertainment', 'AU$450', '7.0%'],
             ['myki Public Transport Pass (Zone 1/2)', 'AU$180', '2.8%'],
-            ['Private Health Insurance (Hospital & Extras)', 'AU$145', '2.3%'],
-            ['Discretionary Savings / Investments / Buffer', 'AU$2,889', '44.9%'],
+            ['Private Health Insurance (Hospital & Extras)', 'AU$145', '2.2%'],
+            ['Discretionary Savings / Investments / Buffer', 'AU$2,912', '45.1%'],
           ],
         },
       },
@@ -512,7 +512,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'neighborhoods',
         h2: 'Where to live in Melbourne on AU$100K',
         paragraphs: [
-          'With AU$6,434 in monthly take-home pay, rental allocations between AU$1,950 and AU$2,300/month provide access to premier inner-city neighborhoods.',
+          'With AU$6,457 in monthly take-home pay, rental allocations between AU$1,950 and AU$2,300/month provide access to premier inner-city neighborhoods.',
           'Fitzroy and Collingwood feature heritage warehouse conversions, craft breweries, and live music with 1-bedrooms renting from AU$2,100 to AU$2,400. South Yarra and Prahran offer sophisticated shopping and botanic garden access between AU$2,050 and AU$2,350. In Brunswick or Northcote, artistic community hubs lease from AU$1,900 to AU$2,200.',
         ],
       },
@@ -528,7 +528,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'methodology',
         h2: 'Methodology and primary source data',
         paragraphs: [
-          'Calculations are deterministically derived using LivWorthy’s statutory engine using ATO 2025/26 individual tax schedules and the 2% Medicare levy. Housing costs benchmarked from Australian Bureau of Statistics (ABS) and Victorian Department of Families, Fairness and Housing rental reports.',
+          'Calculations are deterministically derived using LivWorthy’s statutory engine using ATO FY2026–27 resident tax schedules and the 2% Medicare levy (Medicare Levy Surcharge excluded, assuming appropriate private hospital cover). Housing costs benchmarked from Australian Bureau of Statistics (ABS) and Victorian Department of Families, Fairness and Housing rental reports.',
         ],
       },
     ],
@@ -541,7 +541,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
       {
         question: 'What is AU$100K after tax in Australia?',
         answer:
-          'Under 2025/26 ATO Stage 3 tax rates, AU$100,000 yields approximately AU$6,434 per month (AU$77,212 annually) in net take-home pay after income tax and the 2% Medicare levy.',
+          'Under FY2026–27 ATO resident rates, AU$100,000 yields approximately AU$6,457 per month (AU$77,480 annually) in net take-home pay after income tax and the 2% Medicare levy.',
       },
       {
         question: 'Does AU$100,000 include superannuation?',
@@ -582,14 +582,14 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
     metaDescription:
       'Detailed financial breakdown of a €90,000 salary in Munich. See net take-home pay after German tax and social contributions, Schwabing rents, and monthly savings.',
     directAnswer:
-      'Yes, €90,000 is an upper-tier engineering and corporate management salary in Munich, placing an earner in the top 10% of German wage earners and outperforming the Bavarian median (~€54,000) by over 65%. Under 2026 German statutory tax law (Steuerklasse 1: income tax, solidarity surcharge, and comprehensive health, pension, care, and unemployment social insurances), a single filer takes home approximately €3,847 per month (€46,165 annually), representing an effective total deduction rate of 48.7%. With central Munich 1-bedroom apartments leasing at ~€1,600/month, single earners retain over €1,000 monthly in clean discretionary savings.',
+      'Yes, €90,000 is an upper-tier engineering and corporate management salary in Munich, placing an earner in the top 10% of German wage earners and outperforming the Bavarian median (~€54,000) by over 65%. Under 2026 German statutory tax law (Steuerklasse I: wage tax plus comprehensive health, pension, care, and unemployment social insurances; solidarity surcharge €0 at this salary), a single filer takes home approximately €4,437 per month (€53,245 annually), representing an effective total deduction rate of 40.8%. With central Munich 1-bedroom apartments leasing at ~€1,600/month, single earners retain over €1,700 monthly in clean discretionary savings on the benchmark basket.',
     sections: [
       {
         id: 'verdict',
         h2: 'Is €90K a good salary in Munich?',
         paragraphs: [
           'In Bavaria’s economic powerhouse, €90,000 affords a high living standard with extraordinary public safety, immaculate infrastructure, and close proximity to the Bavarian Alps. Munich is Germany’s most expensive real estate market, home to major DAX headquarters (BMW, Siemens, Allianz) and leading tech campuses.',
-          'While Germany’s comprehensive statutory social contributions reduce gross compensation by nearly half, this covers complete statutory healthcare (Krankenversicherung) with zero deductibles, statutory pension (Rentenversicherung), and unemployment protection. On €90K, you can comfortably rent an independent apartment in prime Munich quarters, dine out frequently, and maintain solid savings.',
+          'While Germany’s wage tax and comprehensive statutory social contributions together take about 41% of gross compensation at this salary, they cover complete statutory healthcare (Krankenversicherung) with zero deductibles, statutory pension (Rentenversicherung), and unemployment protection. On €90K, you can comfortably rent an independent apartment in prime Munich quarters, dine out frequently, and maintain solid savings.',
         ],
       },
       {
@@ -597,7 +597,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         h2: 'How much is €90K after tax in Munich?',
         paragraphs: [
           'Germany enforces progressive federal income tax (Einkommensteuer) alongside mandatory social insurance withholdings capped at statutory contribution ceilings (Beitragsbemessungsgrenzen).',
-          'For 2026 under Steuerklasse 1 (single filer, no church tax): Federal income tax and solidarity surcharge equal ~€23,450. Mandatory statutory social security contributions (health insurance at 14.6% + supplemental, pension insurance at 18.6%, unemployment at 2.6%, and long-term care insurance at 4.0%, all split roughly 50/50 with the employer) total ~€20,385. Total statutory deductions equal €43,835 (48.7% effective rate), leaving €46,165 net annual pay (€3,847 monthly).',
+          'For 2026 under Steuerklasse I (single, childless, no church tax), on the BMF Programmablaufplan basis: Wage tax equals €19,438 and the solidarity surcharge is €0 (wage tax below the €20,350 Freigrenze). Employee social security contributions total €17,317 — health insurance 8.75% (7.3% plus half the 2.9% average Zusatzbeitrag), long-term care 2.4% including the childless surcharge, pension 9.3% and unemployment 1.3%, each capped at its Beitragsbemessungsgrenze. Total statutory deductions equal €36,755 (40.8% effective rate), leaving €53,245 net annual pay (€4,437 monthly).',
         ],
       },
       {
@@ -609,14 +609,14 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         table: {
           headers: ['Budget Category', 'Monthly Amount', '% of Net Take-Home'],
           rows: [
-            ['Net Take-Home Pay', '€3,847', '100.0%'],
-            ['Rent (Mietspiegel 1-Bed Munich Benchmark)', '€1,600', '41.6%'],
-            ['Nebenkosten (Heating, Water, Building Fees)', '€240', '6.2%'],
-            ['Electricity & High-Speed Fiber Internet', '€110', '2.9%'],
-            ['Groceries & Supermarket Essentials', '€320', '8.3%'],
-            ['Dining Out, Biergärten & Cultural Life', '€380', '9.9%'],
-            ['Deutschlandticket / MVV Public Transit', '€58', '1.5%'],
-            ['Discretionary Savings / Investments / Buffer', '€1,139', '29.6%'],
+            ['Net Take-Home Pay', '€4,437', '100.0%'],
+            ['Rent (Mietspiegel 1-Bed Munich Benchmark)', '€1,600', '36.1%'],
+            ['Nebenkosten (Heating, Water, Building Fees)', '€240', '5.4%'],
+            ['Electricity & High-Speed Fiber Internet', '€110', '2.5%'],
+            ['Groceries & Supermarket Essentials', '€320', '7.2%'],
+            ['Dining Out, Biergärten & Cultural Life', '€380', '8.6%'],
+            ['Deutschlandticket / MVV Public Transit', '€58', '1.3%'],
+            ['Discretionary Savings / Investments / Buffer', '€1,729', '39.0%'],
           ],
         },
       },
@@ -624,7 +624,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'neighborhoods',
         h2: 'Where to live in Munich on €90K',
         paragraphs: [
-          'With €3,847 in monthly net pay, target warm-rent allocations between €1,400 and €1,800/month provide access to the city’s most sought-after quarters.',
+          'With €4,437 in monthly net pay, target warm-rent allocations between €1,400 and €1,800/month provide access to the city’s most sought-after quarters.',
           'Schwabing and Maxvorstadt feature classical Altbau apartments, university culture, and English Garden access with 1-bedrooms renting between €1,550 and €1,850. Haidhausen and Glockenbachviertel offer vibrant dining and Isar River access between €1,500 and €1,800. In Neuhausen or Bogenhausen, quiet leafy residential areas lease from €1,350 to €1,650.',
         ],
       },
@@ -632,15 +632,15 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'household-scenarios',
         h2: 'Single earner vs couple on €90K in Munich',
         paragraphs: [
-          'For a single person, €90,000 affords independent living and savings of approximately €12,000 to €15,000 annually.',
-          'For a married couple with one working spouse, switching to Steuerklasse 3 reduces income tax significantly, increasing monthly take-home to roughly €4,520. Even with higher household expenses, a couple can save approximately €1,400 to €1,800 monthly.',
+          'For a single person, €90,000 affords independent living and savings of approximately €20,700 annually on the benchmark basket above.',
+          'For a married couple with one working spouse, the Steuerklasse III/V combination (or IV/IV with factor) reduces the monthly wage-tax withholding compared with Steuerklasse I, though the annual assessed tax is settled through the joint return either way.',
         ],
       },
       {
         id: 'methodology',
         h2: 'Methodology and primary source data',
         paragraphs: [
-          'Calculations are deterministically derived using LivWorthy’s statutory tax engine using German Federal Ministry of Finance (BMF 2026) tax brackets and official GKV/DRV social contribution ceilings. Housing benchmarks reflect the official Münchner Mietspiegel and Destatis housing data.',
+          'Calculations are deterministically derived using LivWorthy’s statutory tax engine using the BMF Programmablaufplan 2026 wage-tax model (Steuerklasse I, no church tax, average Zusatzbeitrag) and official GKV/DRV social contribution ceilings. Housing benchmarks reflect the official Münchner Mietspiegel and Destatis housing data.',
         ],
       },
     ],
@@ -648,12 +648,12 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
       {
         question: 'Is €90,000 a good salary in Munich?',
         answer:
-          'Yes, €90,000 is an upper-tier professional salary in Munich, placing an earner in the top 10% nationwide and enabling independent living in prime neighborhoods while saving over €1,000 monthly.',
+          'Yes, €90,000 is an upper-tier professional salary in Munich, placing an earner in the top 10% nationwide and enabling independent living in prime neighborhoods while saving over €1,700 monthly on the benchmark basket.',
       },
       {
         question: 'What is €90K after tax in Germany?',
         answer:
-          'Under Steuerklasse 1 (single, no church tax), €90,000 gross yields approximately €3,847 per month (€46,165 annually) after German income tax and mandatory health, pension, and unemployment social contributions.',
+          'Under Steuerklasse I (single, childless, no church tax), €90,000 gross yields approximately €4,437 per month (€53,245 annually) after German wage tax (€19,438, solidarity surcharge €0) and mandatory social contributions (€17,317).',
       },
       {
         question: 'Is rent higher in Munich or Berlin?',
