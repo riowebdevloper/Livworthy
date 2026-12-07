@@ -226,6 +226,92 @@ export const BLOG_POSTS: BlogPost[] = [
       { label: '2026 Global Salary-to-Rent Ratio Index', href: '/reports/salary-to-rent-index', kind: 'report' },
     ],
   },
+  {
+    slug: 'is-aed-300k-salary-good-in-dubai',
+    title: 'Is AED 300,000 a Good Salary in Dubai? The Honest Monthly Math',
+    description:
+      'Yes — AED 300,000 in Dubai means AED 25,000 a month, fully tax-free. After AED 7,200 Marina rent and everyday costs, about AED 9,200 a month can reach savings. Here is the full breakdown.',
+    excerpt:
+      'AED 300,000 sounds impressive, but the real story is what survives the month. In Dubai, unusually, the whole salary survives payday — so the only question left is what the city takes back.',
+    date: '2026-12-07',
+    category: 'Cost of Living',
+    readingMinutes: 6,
+    heroStats: [
+      { label: 'Gross salary (Dubai offer)', value: 'AED 300,000 / year', note: 'The number on the offer letter' },
+      { label: 'Personal income tax', value: '0%', note: 'No tax withheld from wages' },
+      { label: 'Net take-home', value: 'AED 25,000 / month', note: 'Gross and net are the same number' },
+      { label: 'Left for savings', value: '~AED 9,200 / month', note: 'After Marina rent of AED 7,200' },
+    ],
+    sections: [
+      {
+        heading: 'The short answer',
+        paragraphs: [
+          'Okay so, let\'s start with the answer, because this one is refreshingly simple. Yes, AED 300,000 is a good salary in Dubai — a strong professional salary, in fact. It pays AED 25,000 a month, and because the UAE charges no personal income tax on wages, that full AED 25,000 is what lands in your account. There is no smaller, sadder number hiding underneath it.',
+          'After a typical one-bedroom rent in Dubai Marina and a comfortable everyday lifestyle, roughly AED 9,200 a month is left over for savings. That is about 37% of everything you earn, saved without living like a monk. Very few cities let a salaried employee do that, and it is exactly why so many people treat a Dubai posting as a few-year wealth-building move rather than just a job change.',
+          'But hold on. If the math is that simple, why do people still get Dubai offers wrong? Because "tax-free" makes the headline number feel like the whole story, and it isn\'t. The salary is only half the equation — the city is the other half. So let\'s walk the month properly, line by line, the way your bank account will.',
+        ],
+      },
+      {
+        heading: 'Step one: what actually lands in your account?',
+        paragraphs: [
+          'In most of the cities we write about, step one is a subtraction. In New York, a $100,000 salary loses 29.1% to deductions before you see a cent, as we showed in [our gross vs net salary breakdown](/blog/gross-vs-net-salary-explained). In London, a £75,000 salary arrives as £4,505 a month. The offer letter and the paycheck are simply different documents.',
+          'Dubai skips that entire step. The UAE has no personal income tax, so there is nothing withheld from an employee\'s wages — the [UAE Federal Tax Authority](https://tax.gov.ae/en/) administers taxes like VAT and corporate tax, but neither of those touches your payslip. AED 300,000 divided by twelve is AED 25,000, and AED 25,000 is your take-home. Gross equals net.',
+          'One clarifying aside, because this confuses people: "tax-free" describes your salary, not your whole life in the UAE. You will still pay VAT on much of what you buy, and businesses pay corporate tax. But those are costs baked into prices and company accounts — they never appear as a deduction between your offer letter and your bank account. And for employment income, there is no personal tax return for you to file, either.',
+        ],
+      },
+      {
+        heading: 'Step two: the rent — where Dubai actually takes its cut',
+        paragraphs: [
+          'So if tax takes nothing, what does? Rent, mostly — the same villain as every other expensive city, just with a smaller appetite here. A typical one-bedroom in Dubai Marina, one of the most popular areas for relocating professionals, runs about AED 7,200 a month. Dubai\'s own [Land Department](https://dubailand.gov.ae/en/) publishes the official rental index for the city, and Marina sits firmly at the premium end of it.',
+          'Now do the share math, because this is where Dubai quietly wins. AED 7,200 out of AED 25,000 is about 29% of take-home pay. Compare that with the cities people usually weigh against Dubai: in New York, a typical rent eats about 45% of take-home, and in London roughly 43%. Our [2026 Salary-to-Rent Index](/reports/salary-to-rent-index) measures this squeeze across the world\'s major metros, and it is the single best predictor of whether a salary feels comfortable or tight. Under 30% is the textbook comfort zone — and on AED 300,000, even a Marina address keeps you inside it.',
+          'After rent, AED 17,800 of the month remains. That is the money your actual life has to fit into: groceries, transport, utilities, eating out, travel, all of it.',
+        ],
+      },
+      {
+        heading: 'Step three: what is left at the end of the month?',
+        paragraphs: [
+          'Here is the honest remainder. On the standard single-person basket we use in our [full guide to living on AED 300K in Dubai](/guides/dubai-300k) — Marina rent plus a comfortable but not extravagant everyday lifestyle — about AED 9,200 a month survives to savings. Work it backwards and you can see the shape of the month: AED 25,000 in, AED 7,200 to rent, roughly AED 8,600 to everything else, AED 9,200 kept.',
+          'Sit with that savings figure for a second, because it is the whole argument. AED 9,200 a month is AED 110,400 over a year — more than a third of the entire salary, banked. Run that for a three-year posting and you have set aside over AED 330,000, before any investment returns, on a salary that also funded a waterfront apartment and a normal social life.',
+          'And notice why it works. It is not that Dubai is cheap — Marina rent is not cheap by any global standard. It works because two things are true at once: the tax line is zero, and the rent share stays under 30%. Remove either one and the savings collapse. That is the real lesson to carry into any offer comparison, in any city.',
+        ],
+      },
+      {
+        heading: 'How does AED 300K compare with London or New York?',
+        paragraphs: [
+          'This is where people usually reach for an exchange rate, and honestly, the exchange rate is the least useful tool here. What matters is not what AED 300,000 converts to — it is what share of your pay you get to keep. On that measure, the comparison is not close: roughly 37% of pay saved in Dubai, against a rent line alone that takes 43–45% of take-home in London and New York before savings even enter the conversation.',
+          'That is also why a smaller-looking Dubai offer can quietly beat a bigger-looking one elsewhere. We decoded exactly this trap in our relocation offer video this week — the bigger headline number is not always the bigger life. If you are weighing two offers right now, run both through the same three steps: what lands in the account, what rent takes, what remains. Our [Dubai salary after tax calculator](/salary-after-tax?city=dubai) does the Dubai side instantly, and the [Salary Needed calculator](/salary-needed) works the question backwards from the lifestyle you want.',
+          'One more comparison worth a look if the Gulf is your shortlist: Riyadh runs the same zero-tax play with even lower rents. We put the two side by side in [Dubai vs Riyadh](/compare/dubai-vs-riyadh), and the savings gap between them surprises almost everyone.',
+        ],
+      },
+      {
+        heading: 'So what could make AED 300K feel tight?',
+        paragraphs: [
+          'Fair question — because for some people, it does. The AED 9,200 savings figure assumes the standard single-person basket. Add a partner who is not working, children in fee-paying schools, a second car, or a taste for the city\'s very expensive weekends, and the remainder shrinks fast. Dubai is exceptionally good at offering you ways to spend the money it just let you keep.',
+          'The other trap is the rent line itself. AED 7,200 is a typical Marina one-bedroom — move up to a larger place, a prime tower or a villa community, and rent can quietly climb past the 30% comfort line and start eating the savings that made the move worthwhile. The salary does not change. The lifestyle attached to it does. Guard the rent share and the math in this article holds; let it drift and it doesn\'t.',
+          'See what I mean? AED 300,000 is a genuinely strong salary — but its strength is not automatic. It comes from the combination of zero tax and a controlled rent line. Protect those two things and Dubai pays you back every single month.',
+        ],
+      },
+      {
+        heading: 'Frequently asked questions',
+        paragraphs: [
+          'Is AED 300,000 a good salary in Dubai? Yes. It is a strong professional salary that pays AED 25,000 a month with no income tax withheld. After AED 7,200 for a Dubai Marina one-bedroom and everyday living costs, saving around AED 9,200 a month — roughly 37% of pay — is realistic for a single person.',
+          'How much tax do you pay on a salary in Dubai? None. The UAE has no personal income tax, so an AED 300,000 salary is paid in full: AED 25,000 a month lands in your account. VAT on spending and corporate tax on businesses exist, but neither is deducted from an employee\'s wages, and there is no personal tax return to file on employment income.',
+          'How much can I save a month in Dubai on AED 300,000? Around AED 9,200 a month on the standard single-person basket — that is what remains of AED 25,000 after AED 7,200 Marina rent and roughly AED 8,600 of everyday living costs. Over a year, that is about AED 110,400 set aside.',
+          'What salary do you need to live comfortably in Dubai? Comfort in Dubai is mostly a rent question. At AED 300,000, Marina rent is only about 29% of take-home pay, comfortably inside the 30% guideline, with strong savings on top. Lower salaries can work too, but the savings shrink quickly as rent takes a bigger share of a smaller, still tax-free, paycheck.',
+        ],
+      },
+    ],
+    callout: {
+      title: 'The one-line version',
+      text: 'AED 300,000 in Dubai is AED 25,000 a month, fully tax-free — keep rent near AED 7,200 and about AED 9,200 a month reaches savings. Zero tax plus a controlled rent line is the whole trick.',
+    },
+    related: [
+      { label: 'Dubai Salary After Tax Calculator', href: '/salary-after-tax?city=dubai', kind: 'calculator' },
+      { label: 'Salary Needed Calculator', href: '/salary-needed', kind: 'calculator' },
+      { label: 'Guide: Living on AED 300K in Dubai', href: '/guides/dubai-300k', kind: 'guide' },
+      { label: 'Dubai vs Riyadh Comparison', href: '/compare/dubai-vs-riyadh', kind: 'report' },
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
