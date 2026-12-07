@@ -312,6 +312,92 @@ export const BLOG_POSTS: BlogPost[] = [
       { label: 'Dubai vs Riyadh Comparison', href: '/compare/dubai-vs-riyadh', kind: 'report' },
     ],
   },
+  {
+    slug: 'is-75000-good-salary-london',
+    title: 'Is £75,000 a Good Salary in London? The Honest Monthly Math',
+    description:
+      'Yes — £75,000 in London is a strong professional salary. It pays £4,505 a month after tax. After £1,950 Zone 2 rent and everyday costs, about £1,285 a month can reach savings. Here is the full breakdown.',
+    excerpt:
+      '£75,000 sounds like serious money, and in London it is — just not in the way the headline suggests. The real question is what survives tax, rent and the Tube, and what is left standing at the end of the month.',
+    date: '2026-12-08',
+    category: 'Cost of Living',
+    readingMinutes: 6,
+    heroStats: [
+      { label: 'Gross salary (London offer)', value: '£75,000 / year', note: 'The number on the offer letter' },
+      { label: 'Total deductions', value: '27.9%', note: 'Income tax + National Insurance' },
+      { label: 'Net take-home', value: '£4,505 / month', note: 'The number you actually live on' },
+      { label: 'Left for savings', value: '~£1,285 / month', note: 'After Zone 2 rent of £1,950' },
+    ],
+    sections: [
+      {
+        heading: 'The short answer',
+        paragraphs: [
+          'Okay so, let\'s start with the answer. Yes, £75,000 is a good salary in London — a genuinely strong professional salary, well above what most people in the city earn. It pays £4,505 a month after tax, and after a typical Zone 2 rent and a comfortable everyday lifestyle, roughly £1,285 a month is left over for savings, before council tax. That is a life with real breathing room in it, not a life spent watching the bank balance.',
+          'But hold on, because there is a catch hiding inside that sentence, and it is the same catch we find in almost every expensive city. The salary is strong. The rent is stronger. On £75,000, a typical one-bedroom rent takes about 43% of your take-home pay — and that one line item, more than tax, more than anything else, decides whether this salary feels comfortable or quietly tight.',
+          'So let\'s do what the offer letter doesn\'t: walk the month properly, line by line, from the £75,000 headline down to the money that is actually yours to keep.',
+        ],
+      },
+      {
+        heading: 'Step one: what actually lands in your account?',
+        paragraphs: [
+          'First, the subtraction. A £75,000 salary in London does not arrive as £6,250 a month. Under the UK\'s PAYE system, your employer deducts [income tax](https://www.gov.uk/income-tax-rates) and [National Insurance contributions](https://www.gov.uk/national-insurance-rates-letters) before the money ever reaches you — and at this salary, the two together take 27.9% of the gross. What lands in your account is £4,505 a month, about £54,057 a year.',
+          'That gap surprises people, especially anyone arriving from a lower-tax city. We broke down exactly why the offer letter and the paycheck are different documents in [our gross vs net salary explainer](/blog/gross-vs-net-salary-explained) — London is a clean example of it. More than a quarter of the headline number is gone before you have paid for a single thing.',
+          'One clarifying aside, because it matters for the comparisons later: that 27.9% is not money thrown away. National Insurance and income tax fund the NHS, the state pension and the public services Londoners use every day. In a zero-tax city you keep the whole salary and then buy those things yourself. The honest comparison is never just the deduction rate — it is what remains after rent, which is where we go next.',
+        ],
+      },
+      {
+        heading: 'Step two: the rent — where London takes its real cut',
+        paragraphs: [
+          'Here is the line that runs the whole budget. A typical one-bedroom flat in Zone 2 — the ring of neighbourhoods most professionals actually live in — rents for about £1,950 a month. Set that against £4,505 of take-home pay and rent alone takes roughly 43% of everything you earn after tax. Before groceries, before transport, before a single night out, nearly half the month is spoken for.',
+          'To feel how steep that is, compare it with the 30% rule of thumb financial advisers like to quote: housing should cost no more than 30% of take-home pay. On £75,000 in London, a typical Zone 2 rent breaks that rule by thirteen points. Our [2026 Salary-to-Rent Index](/reports/salary-to-rent-index) measures this squeeze across the world\'s major metros, and London sits near the top of it, alongside New York. This is not a sign you are doing anything wrong. It is simply what the city charges for a front door of your own.',
+          'After rent, £2,555 of the month remains. That is the money your actual life has to fit into — food, transport, bills, fun, all of it.',
+        ],
+      },
+      {
+        heading: 'Step three: what is left at the end of the month?',
+        paragraphs: [
+          'Now the honest remainder. On the standard single-person basket we use in our [full guide to living on £75K in London](/guides/london-75k) — Zone 2 rent plus about £1,270 a month of everyday living costs, including [Transport for London](https://tfl.gov.uk/fares/) travel — roughly £1,285 a month survives to savings. Work it backwards and the shape of the month is clear: £4,505 in, £1,950 to rent, £1,270 to everything else, £1,285 kept.',
+          'One honest caveat, because it changes the final number: that £1,285 is before [council tax](https://www.gov.uk/council-tax), which varies a lot by borough and is not included in the basket. Depending on where you live, council tax will take a real bite out of that remainder. Even so, saving somewhere around a quarter of your take-home pay in one of the world\'s most expensive cities is a strong position to be in. Over a year, £1,285 a month is more than £15,000 set aside.',
+          'See what I mean? £75,000 in London is not rich, and anyone who tells you it feels rich has not paid Zone 2 rent lately. But it is comfortable, and it saves. Those are two different claims, and both of them are true.',
+        ],
+      },
+      {
+        heading: 'How does £75K in London compare with Berlin or Dubai?',
+        paragraphs: [
+          'This is where people reach for an exchange rate, and honestly, the exchange rate is the least useful tool here. What matters is not what £75,000 converts to — it is what share of your pay survives the month. On that measure, London\'s weakness is not tax. At 27.9%, its deductions are lighter than Berlin\'s, where an €80,000 salary loses 39.9% and arrives as €4,004 a month. London\'s weakness is purely the rent line: 43% of take-home, against roughly 31% in Berlin.',
+          'Dubai is the opposite extreme. As we showed in [our AED 300,000 in Dubai breakdown](/blog/is-aed-300k-salary-good-in-dubai), a tax-free salary with rent at 29% of take-home lets about 37% of pay reach savings. London cannot match that, and no honest article should pretend otherwise. What London offers instead is the career market, the public services your taxes already paid for, and a savings rate that is still respectable by any normal standard.',
+          'If you are weighing London against another city right now, run both offers through the same three steps: what lands in the account, what rent takes, what remains. Our [London salary after tax calculator](/salary-after-tax?city=london) does the London side instantly, the [Salary Needed calculator](/salary-needed) works the question backwards from the lifestyle you want, and [London vs Berlin](/compare/london-vs-berlin) puts the two European capitals side by side.',
+        ],
+      },
+      {
+        heading: 'So what could make £75K feel tight?',
+        paragraphs: [
+          'Fair question — because for some people, it does. The £1,285 savings figure assumes the standard single-person basket and a typical Zone 2 rent. Push the rent up — a prime Zone 1 address, a larger flat, a building with a concierge and a gym — and the remainder shrinks fast, because rent is already the biggest line in the budget. Every extra £200 of rent is £200 straight off the savings.',
+          'The other squeeze is life stage. Supporting a partner on one income, paying for childcare, or running a car in a city built around the Tube will each eat into that remainder in ways the standard basket does not capture. None of that makes £75,000 a bad salary. It just means the comfort it buys depends on the life attached to it — which is true of every salary, in every city we have ever run the numbers for.',
+          'Guard the rent line, and the math in this article holds. Let it drift upward because the salary "should" afford it, and London will happily take the difference.',
+        ],
+      },
+      {
+        heading: 'Frequently asked questions',
+        paragraphs: [
+          'Is £75,000 a good salary in London? Yes. It is a strong professional salary that pays £4,505 a month after income tax and National Insurance. After £1,950 for a typical Zone 2 one-bedroom and everyday living costs, saving around £1,285 a month before council tax is realistic for a single person.',
+          'How much is £75,000 a year after tax in London? About £54,057 a year, or £4,505 a month. Total deductions come to 27.9% of gross under PAYE income tax and National Insurance, so a little over a quarter of the headline salary never reaches your account.',
+          'How much rent can I afford on a £75K salary in London? A typical Zone 2 one-bedroom at £1,950 a month is about 43% of the £4,505 take-home pay — above the 30% rule of thumb, but normal for London. Staying near that level is what leaves roughly £1,285 a month for savings; every £200 more in rent comes straight off that figure.',
+          'Can I save money living in London on £75,000? Yes. On the standard single-person basket, about £1,285 a month — over £15,000 a year — can reach savings before council tax. The rent line is the swing factor: control it, and £75K saves well; let it climb, and the savings are the first thing to go.',
+        ],
+      },
+    ],
+    callout: {
+      title: 'The one-line version',
+      text: '£75,000 in London is £4,505 a month after tax — keep rent near £1,950 and about £1,285 a month reaches savings. The salary is strong; the rent line decides whether it feels that way.',
+    },
+    related: [
+      { label: 'London Salary After Tax Calculator', href: '/salary-after-tax?city=london', kind: 'calculator' },
+      { label: 'Salary Needed Calculator', href: '/salary-needed', kind: 'calculator' },
+      { label: 'Guide: Living on £75K in London', href: '/guides/london-75k', kind: 'guide' },
+      { label: 'London vs Berlin Comparison', href: '/compare/london-vs-berlin', kind: 'report' },
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
