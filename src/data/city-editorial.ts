@@ -238,7 +238,7 @@ export const VERIFIED_CITY_EDITORIAL: Record<string, CityEditorialProfile> = {
     typicalSalaryContext:
       'Berlin was once famous for being “poor but sexy,” but its booming tech and startup scene has changed the landscape. Destatis figures put median full-time wages at roughly €45,800. Senior software developers and product leaders earn €68,000 to €105,000 base pay.',
     takeHomePayAnalysis:
-      'German paystubs are famous for statutory deductions. You pay progressive income tax (Einkommensteuer) plus four mandatory social contributions split between you and your employer: health insurance, long-term care, pension, and unemployment insurance. On a €70,000 gross salary as a single tax-class 1 employee, your net take-home is €37,147 a year—about €3,096 a month, meaning statutory deductions and social insurance take 46.9%.',
+      'German paystubs are famous for statutory deductions. You pay progressive income tax (Einkommensteuer) plus four mandatory social contributions split between you and your employer: health insurance, long-term care, pension, and unemployment insurance. On a €70,000 gross salary as a single tax-class 1 employee with no church tax, your net take-home is €42,583 a year—about €3,549 a month, meaning wage tax and social insurance together take 39.2%.',
     housingMarketContext:
       'Finding a flat in Berlin is tough right now due to tight supply. If you sign a new lease for a 1-bedroom apartment in popular neighborhoods like Mitte, Kreuzberg, or Prenzlauer Berg, expect warm rent (including heat and building fees) of €1,150 to €1,450 a month. Competition for apartments is intense, with dozens of applicants showing up with their SCHUFA credit reports.',
     everydayLivingCosts:
