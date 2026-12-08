@@ -43,6 +43,10 @@ export const FEATURED_IMAGES: Record<string, FeaturedImage> = {
     'blog-gross-vs-net-salary.jpg',
     'Gross vs net salary: what your offer letter is not telling you — a $100K salary in New York City is $5,894 a month take-home'
   ),
+  '/blog/is-100000-good-salary-in-toronto': img(
+    'guide-toronto-100k.jpg',
+    'Toronto skyline and the CN Tower at dusk — is CA$100,000 a good salary in Toronto? CA$6,184 a month take-home pay'
+  ),
   '/blog/is-75000-good-salary-london': img(
     'guide-london-75k.jpg',
     'Tower Bridge and the City of London at dusk — is £75,000 a good salary in London? £4,505 a month take-home pay'

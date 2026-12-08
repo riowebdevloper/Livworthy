@@ -398,6 +398,92 @@ export const BLOG_POSTS: BlogPost[] = [
       { label: 'London vs Berlin Comparison', href: '/compare/london-vs-berlin', kind: 'report' },
     ],
   },
+  {
+    slug: 'is-100000-good-salary-in-toronto',
+    title: 'Is CA$100,000 a Good Salary in Toronto? The Honest Monthly Math',
+    description:
+      'Yes — CA$100,000 in Toronto pays CA$6,184 a month after tax. After CA$2,450 rent and everyday costs, about CA$1,988 a month can reach savings. Here is the full breakdown.',
+    excerpt:
+      'Six figures in Toronto is a real milestone — but the milestone and the monthly reality are two different things. Here is what CA$100,000 actually leaves you after tax, rent and a normal month of living.',
+    date: '2026-12-08',
+    category: 'Cost of Living',
+    readingMinutes: 6,
+    heroStats: [
+      { label: 'Gross salary (Toronto offer)', value: 'CA$100,000 / year', note: 'The number on the offer letter' },
+      { label: 'Total deductions', value: '25.8%', note: 'Federal + Ontario tax, CPP and EI' },
+      { label: 'Net take-home', value: 'CA$6,184 / month', note: 'CA$74,206 a year after deductions' },
+      { label: 'Left for savings', value: '~CA$1,988 / month', note: 'After typical rent of CA$2,450' },
+    ],
+    sections: [
+      {
+        heading: 'The short answer',
+        paragraphs: [
+          'Okay so, let\'s not bury the answer. Yes, CA$100,000 is a good salary in Toronto — a genuinely solid professional salary that puts a single earner in a comfortable position. It pays CA$6,184 a month after tax, and after a typical one-bedroom rent and a normal everyday lifestyle, roughly CA$1,988 a month is left over for savings. That is close to a third of your take-home pay, saved, in one of the most expensive cities in Canada. Not many big-city salaries can say that.',
+          'But hold on, because Toronto has a way of making six figures feel smaller than they sound. The rent line is heavy, groceries are not cheap, and anyone who has apartment-hunted downtown lately knows the sticker shock is real. So the honest question is not whether CA$100,000 sounds good. It is what survives the month.',
+          'Let\'s walk it properly, line by line — the same way your bank account will.',
+        ],
+      },
+      {
+        heading: 'Step one: what actually lands in your account?',
+        paragraphs: [
+          'First, the subtraction — and in Canada it comes in four pieces. On CA$100,000 in Toronto, [federal income tax](https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/canadian-income-tax-rates-individuals-current-previous-years.html) takes about CA$13,302 a year. [Ontario provincial tax](https://www.ontario.ca/document/ontario-taxes-and-charges/personal-income-tax) adds roughly CA$6,723. Then come the two payroll contributions most people forget to budget for: [Canada Pension Plan contributions](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp.html) of about CA$4,646 and [Employment Insurance premiums](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei.html) of about CA$1,123.',
+          'Add those four together and total deductions come to CA$25,794 — 25.8% of the gross. What lands in your account is CA$74,206 a year, or CA$6,184 a month. We explained in [our gross vs net salary breakdown](/blog/gross-vs-net-salary-explained) why the offer letter and the paycheck are different documents; Toronto is a clean example. A quarter of the headline number is gone before you have paid for a single thing.',
+          'One clarifying aside, because it matters later: CPP and EI are not money thrown away. They fund your pension and your income protection if you lose your job, and Ontario tax helps pay for the healthcare you do not get billed for. In a zero-tax city you keep the whole salary and then buy those things yourself. The honest comparison is never just the deduction rate — it is what remains after rent.',
+        ],
+      },
+      {
+        heading: 'Step two: the rent — Toronto\'s real tax',
+        paragraphs: [
+          'Here is the line that runs the whole budget. A typical one-bedroom in Toronto rents for about CA$2,450 a month — [CMHC\'s rental market reports](https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/market-reports/rental-market-reports-major-centres) track exactly this market, and downtown buildings sit at the top of it. Set CA$2,450 against CA$6,184 of take-home pay and rent alone takes about 40% of everything you earn after tax.',
+          'That is above the 30% rule of thumb financial advisers like to quote, and it is worth being honest about that. But here is the part people miss: 40% is actually gentler than the cities Toronto usually gets compared with. In New York, a typical rent eats about 45% of take-home pay on a $100,000 salary. In London, on £75,000, it is roughly 43%. Our [2026 Salary-to-Rent Index](/reports/salary-to-rent-index) measures this squeeze across the world\'s major metros, and Toronto, for all its rent headlines, is not the worst offender on it.',
+          'After rent, CA$3,734 of the month remains. That is the money your actual life has to fit into — groceries, transit, bills, eating out, all of it.',
+        ],
+      },
+      {
+        heading: 'Step three: what is left at the end of the month?',
+        paragraphs: [
+          'Now the honest remainder. On the standard single-person basket we use in our [full guide to living on CA$100K in Toronto](/guides/toronto-100k) — CA$2,450 rent plus about CA$1,746 a month of everyday living costs — roughly CA$1,988 a month survives to savings. Work it backwards and the shape of the month is clear: CA$6,184 in, CA$2,450 to rent, CA$1,746 to everything else, CA$1,988 kept.',
+          'Sit with that savings figure for a second, because it is the strongest part of the Toronto story. CA$1,988 a month is CA$23,856 over a year — about 32% of take-home pay. Save at that rate and a down payment stops being a fantasy and becomes a timeline. It is not Dubai territory, where a tax-free salary can save 37% of pay, as we showed in [our AED 300,000 in Dubai breakdown](/blog/is-aed-300k-salary-good-in-dubai). But for a taxed, high-rent, North American city, it is a genuinely strong position.',
+          'See what I mean? CA$100,000 in Toronto does not make you rich, and it will not buy you a house on one income. But it is comfortable, and it saves. Those are two different claims, and both of them are true.',
+        ],
+      },
+      {
+        heading: 'How does Toronto compare with New York?',
+        paragraphs: [
+          'This is the comparison that actually decides relocations, because so many Toronto professionals weigh a move south. And here the exchange rate is the least useful tool — what matters is what share of your pay survives the month. In New York, $100,000 pays $5,894 a month after a 29.3% deduction stack, and a typical $2,655 rent takes about 45% of it, leaving roughly $1,647 a month for savings. In Toronto, the deduction stack is lighter at 25.8%, rent takes about 40%, and about 32% of take-home pay reaches savings.',
+          'In other words, the Toronto salary keeps more of itself. That surprises people, because the Canadian dollar headline looks smaller once converted — but you do not spend converted money, you spend the money in the city you live in. We put the two side by side in [New York vs Toronto](/compare/new-york-vs-toronto), and the savings-share gap is the whole story.',
+          'If you are weighing Toronto against another city right now, run both offers through the same three steps: what lands in the account, what rent takes, what remains. Our [Toronto salary after tax calculator](/salary-after-tax?city=toronto) does the Toronto side instantly, and the [Salary Needed calculator](/salary-needed) works the question backwards from the lifestyle you want.',
+        ],
+      },
+      {
+        heading: 'So what could make CA$100K feel tight?',
+        paragraphs: [
+          'Fair question — because for some people, it does. The CA$1,988 savings figure assumes the standard single-person basket and a typical rent. Push the rent up — a prime downtown tower, a larger place, a building with a concierge and a gym — and the remainder shrinks fast, because rent is already the biggest line in the budget. Every extra CA$300 of rent is CA$300 straight off the savings.',
+          'The other squeeze is life stage. Supporting a partner on one income, paying for childcare, or running a car in a city where parking alone is a budget line will each eat into that remainder in ways the standard basket does not capture. And the honest caveat about Toronto specifically: this salary rents comfortably and saves well, but homeownership in the city generally still needs two incomes. That is not a failure of the salary. It is a fact about the housing market it has to live in.',
+          'Guard the rent line, and the math in this article holds. Let it drift upward because six figures "should" afford it, and Toronto will happily take the difference.',
+        ],
+      },
+      {
+        heading: 'Frequently asked questions',
+        paragraphs: [
+          'Is CA$100,000 a good salary in Toronto? Yes. It is a solid professional salary that pays CA$6,184 a month after federal and Ontario tax, CPP and EI. After CA$2,450 for a typical one-bedroom and everyday living costs, saving around CA$1,988 a month — about 32% of take-home pay — is realistic for a single person.',
+          'How much is CA$100,000 a year after tax in Toronto? About CA$74,206 a year, or CA$6,184 a month. Total deductions come to 25.8% of gross: roughly CA$13,302 federal tax, CA$6,723 Ontario tax, CA$4,646 in CPP contributions and CA$1,123 in EI premiums.',
+          'How much rent can I afford on a CA$100K salary in Toronto? A typical one-bedroom at CA$2,450 a month is about 40% of the CA$6,184 take-home pay — above the 30% rule of thumb, but normal for Toronto and gentler than New York or London. Staying near that level is what leaves roughly CA$1,988 a month for savings.',
+          'Can I save money living in Toronto on CA$100,000? Yes. On the standard single-person basket, about CA$1,988 a month — CA$23,856 a year — can reach savings. The rent line is the swing factor: control it, and CA$100K saves well; let it climb, and the savings are the first thing to go.',
+        ],
+      },
+    ],
+    callout: {
+      title: 'The one-line version',
+      text: 'CA$100,000 in Toronto is CA$6,184 a month after tax — keep rent near CA$2,450 and about CA$1,988 a month reaches savings. It will not buy a house on one income, but it rents comfortably and saves about a third of take-home pay.',
+    },
+    related: [
+      { label: 'Toronto Salary After Tax Calculator', href: '/salary-after-tax?city=toronto', kind: 'calculator' },
+      { label: 'Salary Needed Calculator', href: '/salary-needed', kind: 'calculator' },
+      { label: 'Guide: Living on CA$100K in Toronto', href: '/guides/toronto-100k', kind: 'guide' },
+      { label: 'New York vs Toronto Comparison', href: '/compare/new-york-vs-toronto', kind: 'report' },
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {

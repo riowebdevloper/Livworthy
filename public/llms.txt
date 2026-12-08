@@ -34,6 +34,7 @@ A global income and living intelligence platform that helps people understand wh
 
 ## Blog
 - [LivWorthy Blog](https://www.livworthy.com/blog)
+- [Is CA$100,000 a Good Salary in Toronto? The Honest Monthly Math](https://www.livworthy.com/blog/is-100000-good-salary-in-toronto)
 - [Is £75,000 a Good Salary in London? The Honest Monthly Math](https://www.livworthy.com/blog/is-75000-good-salary-london)
 - [Is AED 300,000 a Good Salary in Dubai? The Honest Monthly Math](https://www.livworthy.com/blog/is-aed-300k-salary-good-in-dubai)
 - [How Much Salary Do You Actually Need to Live in New York City?](https://www.livworthy.com/blog/salary-needed-to-live-in-nyc)
