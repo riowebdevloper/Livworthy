@@ -484,6 +484,102 @@ export const BLOG_POSTS: BlogPost[] = [
       { label: 'New York vs Toronto Comparison', href: '/compare/new-york-vs-toronto', kind: 'report' },
     ],
   },
+  {
+    slug: 'how-much-of-your-salary-should-go-to-rent',
+    title: 'Rent Eats 57% of Take-Home Pay in New York — and 30% in Austin',
+    description:
+      'How much of your salary should go to rent? Our 2026 Salary-to-Rent Index ranks 10 cities: Austin 30%, Zurich 32%, Dubai 34% — and New York 57%, London 55%. Here is the honest math.',
+    excerpt:
+      'Everyone quotes the 30% rule. Almost nobody in a big city actually lives by it. We measured rent as a share of take-home pay across 10 major cities — and in New York, rent takes well over half.',
+    date: '2026-12-09',
+    category: 'Cost of Living',
+    readingMinutes: 6,
+    heroStats: [
+      { label: 'New York City', value: '57% of take-home', note: 'Highest rent burden in the index' },
+      { label: 'London', value: '55% of take-home', note: 'Second-highest of 10 cities' },
+      { label: 'Austin', value: '30% of take-home', note: 'The only city at the 30% rule' },
+      { label: 'Dubai', value: '34% of take-home', note: 'Zero income tax keeps the share low' },
+    ],
+    sections: [
+      {
+        heading: 'The short answer',
+        paragraphs: [
+          'If rent eats half your salary, you are not bad with money. You probably just live in the wrong city for the rule everyone quotes. The classic advice says housing should take no more than 30% of your income. It is sensible advice. It is also, in most of the world\'s big job markets, close to fiction.',
+          'Our [2026 Salary-to-Rent Index](/reports/salary-to-rent-index) measures the real squeeze: a typical central one-bedroom rent as a share of net take-home pay, city by city, using an illustrative professional salary in each place. The result is not subtle. In New York City, rent takes 57% of take-home pay. In London, 55%. In Austin, the gentlest city we measured, it takes 30% — the only city that actually meets the famous rule.',
+          'So how much of your salary should go to rent? Ideally, around 30% of what lands in your account. Realistically, in a major metro, somewhere between 40% and 57% is what the market currently demands. The gap between those two numbers is where most budgets quietly break.',
+        ],
+      },
+      {
+        heading: 'Where the 30% rule comes from — and why it breaks',
+        paragraphs: [
+          'The 30% figure is not a law of personal finance. It comes from housing policy: for decades, US agencies have treated households paying more than 30% of income on housing as "cost-burdened," a threshold you will see throughout [HUD\'s fair market rent data](https://www.huduser.gov/portal/datasets/fmr.html). As a warning light, it is useful. As a description of big-city life in 2026, it has stopped working.',
+          'It breaks for a simple reason: the rule was built for a world where rents and salaries moved together. In the cities people most want to move to, rents have sprinted ahead while take-home pay — the part left after [income tax and payroll deductions](https://www.irs.gov/filing/federal-income-tax-rates-and-brackets) — has not kept pace. The result is that a perfectly ordinary professional salary, the kind that sounds comfortable in an offer letter, hands over half its monthly value to a landlord before groceries, transport or savings get a look-in.',
+          'That is why we measure rent against take-home pay, not gross salary. Your landlord does not accept a percentage of your offer letter. Rent comes out of the money that actually arrives.',
+        ],
+      },
+      {
+        heading: 'The ranking: 10 cities, one uncomfortable pattern',
+        paragraphs: [
+          'Here is the full index, from gentlest to harshest. Each figure is a typical one-bedroom rent as a share of net monthly pay at an illustrative professional salary for that city — the methodology, and its limits, are spelled out in the [full report](/reports/salary-to-rent-index).',
+        ],
+        bullets: [
+          'Austin — 30%. The only city where the 30% rule still describes reality.',
+          'Zurich — 32%. High salaries absorb high rents better than almost anywhere.',
+          'Dubai — 34%. No income tax means the full salary fights the rent, and mostly wins.',
+          'Sydney — 44%. Comfortably past the cost-burdened line.',
+          'Berlin — 45%. Still cheaper than London or Paris, but no longer the bargain it was.',
+          'Paris — 47%. Nearly half of take-home pay, gone before the month starts.',
+          'Toronto — 51%. The first city on the list where rent takes the majority.',
+          'Munich — 54%. Germany\'s expensive south shows up clearly here.',
+          'London — 55%. Official rent statistics from the [ONS private rents dataset](https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/priceindexofprivaterentsukmonthlypricestatistics) tell the same story from the other side.',
+          'New York City — 57%. The harshest rent burden of the ten.',
+        ],
+      },
+      {
+        heading: 'Why New York and Austin are different planets',
+        paragraphs: [
+          'Look at the two ends of that list, because they explain everything. Austin and New York are both big American job markets, taxed under the same federal system. Yet rent takes 30% of take-home pay in one and 57% in the other — nearly double the share. Nothing about the worker changed. The city did.',
+          'That 27-point gap is not an abstract statistic; it is the entire savings capacity of a household. At 30%, a renter still has 70% of take-home pay for everything else, including a real savings rate. At 57%, only 43% remains for food, transport, bills, debt, family and the future — combined. Two people on similar salaries, doing similar jobs, end the year in completely different financial positions purely because of their postcode.',
+          'This is the part relocation offers never show you. A raise that moves you from a 30% city to a 57% city can leave you poorer every single month, even as the headline salary climbs. We break down exactly that trap in [our guide to living on $100K in New York City](/guides/nyc-100k).',
+        ],
+      },
+      {
+        heading: 'What it looks like on real flagship salaries',
+        paragraphs: [
+          'Index percentages can feel abstract, so here is the same squeeze on the concrete salaries we verify line by line. In New York, $100,000 pays $5,894 a month after 29.3% in deductions. A typical one-bedroom at $2,655 takes about 45% of that, and after everyday costs roughly $1,650 a month is left for savings. Better than the index figure — because $100K is above the illustrative salary we benchmark — but still nowhere near 30%.',
+          'London tells a similar story. On £75,000, take-home pay is £4,505 a month; a typical £1,950 rent takes about 43% of it, leaving around £1,285 a month to save, as we show in [our London £75K guide](/guides/london-75k). Toronto is gentler: CA$100,000 pays CA$6,184 a month, rent of CA$2,450 takes about 40%, and about CA$1,988 survives to savings — the math from [yesterday\'s Toronto breakdown](/blog/is-100000-good-salary-in-toronto), with [CMHC rental market data](https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/market-reports/rental-market-reports-major-centres) behind the rent line.',
+          'And then there is Dubai, the outlier that proves the tax point. AED 300,000 a year is AED 25,000 a month with zero income tax deducted. A typical Marina one-bedroom at AED 7,200 takes only about 29% of it, and roughly AED 9,200 a month reaches savings, as our [Dubai AED 300K guide](/guides/dubai-300k) walks through. Same professional life, completely different rent share — because the salary arrives whole.',
+        ],
+      },
+      {
+        heading: 'So what should you actually do with this?',
+        paragraphs: [
+          'First, judge every offer and every move on the rent share, not the salary. Convert the gross offer to take-home pay for that city — our [Salary After Tax calculator](/salary-after-tax) does it with the real statutory rules — then divide a realistic rent by that monthly figure. Under 35%, you have room to save. Between 40% and 50%, you are in normal big-city territory and the rest of the budget needs discipline. Above 50%, be honest with yourself: savings will be whatever is left over, and usually nothing is.',
+          'Second, if you are already above 50%, the levers are boring but real: a smaller place, a cheaper neighborhood, a flatmate, or a city where the same job pays a similar salary against a 30–35% rent share. The index exists precisely to make that last option visible before you sign a lease, not after.',
+          'Third, work the question backwards. If you know the rent you want to pay, our [Salary Needed calculator](/salary-needed) tells you the gross salary that keeps it near 30% of take-home in your city. That number — not the offer letter — is the honest price of the life you are planning.',
+        ],
+      },
+      {
+        heading: 'Frequently asked questions',
+        paragraphs: [
+          'How much of my salary should go to rent? The long-standing rule of thumb is no more than 30% of income, and we would apply it to take-home pay, not gross. In practice, our 2026 index finds typical one-bedroom rents taking 30% of take-home pay in Austin, 34% in Dubai, 51% in Toronto, 55% in London and 57% in New York City — so in most major metros, 40–50% is the current reality.',
+          'Is it bad if rent is half my salary? It is a warning sign, not a personal failure. Above 50% of take-home pay, very little room remains for savings after essentials. In our index, Toronto (51%), Munich (54%), London (55%) and New York (57%) all sit in that zone at illustrative professional salaries.',
+          'Which city is kindest to renters? Of the ten cities we measured, Austin (30%), Zurich (32%) and Dubai (34%) keep rent closest to the 30% rule. Dubai benefits from zero income tax: on AED 300,000 a year, take-home pay is the full AED 25,000 a month, so a typical AED 7,200 rent is only about 29% of it.',
+          'Should I calculate rent as a share of gross or net salary? Net, always. Rent is paid from money that actually lands in your account. On $100,000 in New York, for example, take-home pay is $5,894 a month after 29.3% deductions, so a $2,655 rent is about 45% of real income — far above what the gross figure suggests.',
+        ],
+      },
+    ],
+    callout: {
+      title: 'The one-line version',
+      text: 'Rent should take about 30% of take-home pay; in 2026 it takes 57% in New York, 55% in London and 30% in Austin. Judge every salary by the rent share it leaves you — that share, not the offer letter, decides whether you can save.',
+    },
+    related: [
+      { label: '2026 Salary-to-Rent Index', href: '/reports/salary-to-rent-index', kind: 'report' },
+      { label: 'Salary After Tax Calculator', href: '/salary-after-tax', kind: 'calculator' },
+      { label: 'Salary Needed Calculator', href: '/salary-needed', kind: 'calculator' },
+      { label: 'Guide: Living on $100K in New York City', href: '/guides/nyc-100k', kind: 'guide' },
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
