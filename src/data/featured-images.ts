@@ -55,6 +55,10 @@ export const FEATURED_IMAGES: Record<string, FeaturedImage> = {
     'guide-london-75k.jpg',
     'Tower Bridge and the City of London at dusk — is £75,000 a good salary in London? £4,505 a month take-home pay'
   ),
+  '/blog/dubai-tax-free-salary-not-cost-free': img(
+    'guide-dubai-300k.jpg',
+    'Dubai skyline and the Burj Khalifa silhouetted at sunset — tax-free in Dubai, not cost-free: AED 300,000 is AED 25,000 a month take-home pay'
+  ),
   '/guides/nyc-100k': img(
     'guide-new-york-100k.jpg',
     'New York City skyline over the Hudson River — $100K salary guide: $5,894 a month take-home pay'
