@@ -373,7 +373,7 @@ export const LOCALIZED_GUIDES: Record<string, Record<string, LocalizedGuideConte
           heading: 'السكن والإيجار: أخفّ عبء في الخليج',
           paragraphs: [
             'الإيجار هو البند الذي تتفوق فيه الرياض على كل مدن الخليج الكبرى. وفق سلة البيانات المعيارية المبنية على أرقام الهيئة العامة للإحصاء، يبلغ إيجار الاستوديو نحو 3,500 ريال شهرياً، والشقة غرفتين وصالة 7,500 ريال، والثلاث غرف 11,500 ريال. أما الشقة غرفة وصالة — وهي بند هذا الدليل الرئيسي — فيبلغ متوسط إيجارها في وسط المدينة وفق بيانات نمبيو (Numbeo) المحدّثة في 25 نوفمبر 2026 نحو 4,366 ريالاً شهرياً، وتتراوح إيجارات الوسط تقريباً بين 3,000 و7,500 ريال. وتُسجَّل العقود عبر منصة «إيجار» الوطنية، ما يمنح المستأجر حماية تعاقدية واضحة. أحياء شمال الرياض مثل الملقا وحطين تدور حول هذه الأرقام، بينما المجمعات السكنية المغلقة (الكمباوند) التي تضم المسابح والنوادي والحراسة تُسعَّر أعلى من السوق المفتوح، لأنك تدفع ثمن المرافق والمجتمع لا ثمن الشقة وحدها. والميزانية هنا أيسر تنبؤاً من المعتاد: فقد دخل تجميد إيجارات الرياض السكنية لخمس سنوات حيّز التنفيذ في سبتمبر 2025، ما يضع سقفاً للإيجارات حتى عام 2030.',
-            'قارن ذلك بدبي: شقة غرفة وصالة في مارينا دبي تكلف 7,200 درهم شهرياً، أي 28.8% من راتب مماثل قيمته 25,000 درهم. في الرياض تأخذ الشقة نفسها 17.5% فقط من صافي الراتب. هذا الفارق وحده — نحو 11 نقطة مئوية من دخلك كل شهر — هو الفرق بين مدينة تعيش فيها براتبك ومدينة تدّخر فيها من راتبك بجدية.',
+            'قارن ذلك بدبي: شقة غرفة وصالة في مارينا دبي تكلف 7,292 درهماً شهرياً (وسيط عقود «إيجاري»)، أي 29.2% من راتب مماثل قيمته 25,000 درهم. في الرياض تأخذ الشقة نفسها 17.5% فقط من صافي الراتب. هذا الفارق وحده — نحو 11 نقطة مئوية من دخلك كل شهر — هو الفرق بين مدينة تعيش فيها براتبك ومدينة تدّخر فيها من راتبك بجدية.',
           ],
         },
         {
@@ -398,7 +398,7 @@ export const LOCALIZED_GUIDES: Record<string, Record<string, LocalizedGuideConte
         {
           heading: 'الرياض أم دبي؟ المقارنة التي يطلبها الجميع',
           paragraphs: [
-            'المقارنة نظيفة بشكل نادر، لأن المنطلق واحد: راتب 300,000 في دبي يدفع أيضاً 25,000 شهرياً دون أي ضريبة، وكلا العملتين مربوطتان بالدولار الأمريكي، فلا توجد ضوضاء أسعار صرف. الفرق كله في المصروف. في دبي يأخذ إيجار مارينا 7,200 درهم (28.8% من الصافي) وتنتهي الميزانية الكاملة بادخار 9,200 درهم شهرياً. في الرياض يأخذ الإيجار المعياري 4,366 ريالاً (17.5%) وتنتهي الميزانية بادخار 15,174 ريالاً. دبي تبيع أسلوب حياة وبنية وافدين أقدم وأعمق؛ والرياض، بهذه الأرقام، تبيع معدل ادخار. من يخطط لإقامة من سنتين إلى أربع سنوات لبناء رأس مال، سيجد أن أرقام الرياض يصعب تجاهلها.',
+            'المقارنة نظيفة بشكل نادر، لأن المنطلق واحد: راتب 300,000 في دبي يدفع أيضاً 25,000 شهرياً دون أي ضريبة، وكلا العملتين مربوطتان بالدولار الأمريكي، فلا توجد ضوضاء أسعار صرف. الفرق كله في المصروف. في دبي يأخذ إيجار مارينا 7,292 درهماً (29.2% من الصافي) وتنتهي الميزانية الكاملة بادخار 9,108 دراهم شهرياً. في الرياض يأخذ الإيجار المعياري 4,366 ريالاً (17.5%) وتنتهي الميزانية بادخار 15,174 ريالاً. دبي تبيع أسلوب حياة وبنية وافدين أقدم وأعمق؛ والرياض، بهذه الأرقام، تبيع معدل ادخار. من يخطط لإقامة من سنتين إلى أربع سنوات لبناء رأس مال، سيجد أن أرقام الرياض يصعب تجاهلها.',
           ],
         },
       ],
@@ -449,7 +449,7 @@ export const LOCALIZED_GUIDES: Record<string, Record<string, LocalizedGuideConte
       locale: 'en',
       title: 'Is €80K a Good Salary in Berlin? (2026 Reality Check)',
       h1: 'Is €80K a Good Salary in Berlin?',
-      directAnswer: 'Yes. €80,000 gross leaves €48,049 net per year — €4,004 per month — for a single person in tax class I with no church tax. Wage tax is €15,694 and social contributions are €16,257, a 39.9% total burden. After typical warm rent of €1,250 and about €1,084 of everyday spending, roughly €1,670 per month remains.',
+      directAnswer: 'Yes. €80,000 gross leaves €48,049 net per year — €4,004 per month — for a single person in tax class I with no church tax. Wage tax is €15,694 and social contributions are €16,257, a 39.9% total burden. After typical warm rent of €854 for a 50 m² flat in the existing housing stock and about €1,084 of everyday spending, roughly €2,066 per month remains.',
       intro: 'Berlin pairs big-city salaries with rents that are still moderate by German big-city standards. This guide walks through the full calculation for €80,000: every deduction, the tax class behind it, and what is left after Berlin living costs.',
       breakdownNarrative: 'The two deduction blocks are wage tax (€15,694 per year) and social contributions (€16,257 per year) covering pension, health, care and unemployment insurance. Church tax is not included: church members in Berlin pay an additional 9% of their wage tax. Net pay of €4,004 per month compares with a Berlin median full-time salary of around €46,000 gross, so €80,000 sits well above the city median.',
       recommendation: 'Judge any Berlin offer by three numbers: net pay in your real tax class, a realistic warm rent in your target district, and your everyday budget. Our salary-after-tax calculator runs your own scenario in seconds.',
@@ -572,7 +572,7 @@ export const LOCALIZED_GUIDES: Record<string, Record<string, LocalizedGuideConte
         },
         {
           question: 'Why does Munich leave no more than Berlin despite a higher salary?',
-          answer: 'Rent and everyday prices. The extra €10,000 gross is worth about €433 a month net, but a small flat costs around €1,600 warm in Munich versus about €1,250 in Berlin and the everyday basket runs about €100 higher — together they eat essentially the whole net advantage, leaving Munich savings (€1,650) about level with Berlin (€1,670).',
+          answer: 'Rent and everyday prices. The extra €10,000 gross is worth about €433 a month net, but a small flat costs around €1,600 warm in Munich versus about €854 for a 50 m² flat in Berlin\'s existing housing stock, and the everyday basket runs about €100 higher — together they more than eat the net advantage, leaving Munich savings (about €1,650) well below Berlin\'s (€2,066).',
         },
       ],
       seoTitle: 'Is €90K a Good Salary in Munich? Net Pay & Rent Breakdown (2026)',

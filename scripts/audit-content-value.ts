@@ -153,6 +153,7 @@ function determinePageType(relativePath: string): string {
   if (relativePath.includes('retirement-tracker')) return 'calculator-retirement-tracker';
   if (relativePath.includes('retire-abroad')) return 'calculator-retire-abroad';
   if (relativePath.includes('cities/')) return 'city-intelligence';
+  if (relativePath.includes('states/')) return 'city-intelligence';
   if (relativePath.includes('countries/')) return 'country-intelligence';
   if (relativePath.includes('guides/')) return 'salary-guide';
   if (relativePath.includes('relocation/')) return 'relocation-corridor';

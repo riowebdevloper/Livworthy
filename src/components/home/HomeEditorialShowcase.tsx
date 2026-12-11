@@ -32,7 +32,7 @@ export const HomeEditorialShowcase: React.FC = () => {
           <article className="bg-white rounded-2xl border border-[#DCE3E0] p-6 shadow-xs flex flex-col justify-between hover:border-[#167D75] transition-all">
             <div>
               <div className="flex items-center justify-between text-xs font-semibold text-[#60706D] mb-3">
-                <span className="bg-[#DDF2EC] text-[#0D625B] px-2.5 py-1 rounded-full uppercase tracking-wider font-bold">
+                <span className="bg-[#DDF2EC] text-[#0D625B] px-2.5 py-1 uppercase tracking-wider font-bold">
                   Empirical Index
                 </span>
                 <time dateTime="2026-10-15">Updated Q4 2026</time>
@@ -62,7 +62,7 @@ export const HomeEditorialShowcase: React.FC = () => {
           <article className="bg-white rounded-2xl border border-[#DCE3E0] p-6 shadow-xs flex flex-col justify-between hover:border-[#167D75] transition-all">
             <div>
               <div className="flex items-center justify-between text-xs font-semibold text-[#60706D] mb-3">
-                <span className="bg-[#DDF2EC] text-[#0D625B] px-2.5 py-1 rounded-full uppercase tracking-wider font-bold">
+                <span className="bg-[#DDF2EC] text-[#0D625B] px-2.5 py-1 uppercase tracking-wider font-bold">
                   Equivalency Study
                 </span>
                 <time dateTime="2026-10-18">Updated Q4 2026</time>
@@ -92,7 +92,7 @@ export const HomeEditorialShowcase: React.FC = () => {
           <article className="bg-white rounded-2xl border border-[#DCE3E0] p-6 shadow-xs flex flex-col justify-between hover:border-[#167D75] transition-all">
             <div>
               <div className="flex items-center justify-between text-xs font-semibold text-[#60706D] mb-3">
-                <span className="bg-[#DDF2EC] text-[#0D625B] px-2.5 py-1 rounded-full uppercase tracking-wider font-bold">
+                <span className="bg-[#DDF2EC] text-[#0D625B] px-2.5 py-1 uppercase tracking-wider font-bold">
                   Housing Benchmark
                 </span>
                 <time dateTime="2026-10-22">Updated Q4 2026</time>

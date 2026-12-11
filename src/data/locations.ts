@@ -57,6 +57,16 @@ export const REGIONS: Record<string, Region> = {
   'US-FL': { id: 'US-FL', countryId: 'US', name: 'Florida', code: 'FL' },
   'US-MA': { id: 'US-MA', countryId: 'US', name: 'Massachusetts', code: 'MA' },
   'US-DC': { id: 'US-DC', countryId: 'US', name: 'District of Columbia', code: 'DC' },
+  'US-NJ': { id: 'US-NJ', countryId: 'US', name: 'New Jersey', code: 'NJ' },
+  'US-PA': { id: 'US-PA', countryId: 'US', name: 'Pennsylvania', code: 'PA' },
+  'US-GA': { id: 'US-GA', countryId: 'US', name: 'Georgia', code: 'GA' },
+  'US-NC': { id: 'US-NC', countryId: 'US', name: 'North Carolina', code: 'NC' },
+  'US-AZ': { id: 'US-AZ', countryId: 'US', name: 'Arizona', code: 'AZ' },
+  'US-CO': { id: 'US-CO', countryId: 'US', name: 'Colorado', code: 'CO' },
+  'US-VA': { id: 'US-VA', countryId: 'US', name: 'Virginia', code: 'VA' },
+  'US-OH': { id: 'US-OH', countryId: 'US', name: 'Ohio', code: 'OH' },
+  'US-MI': { id: 'US-MI', countryId: 'US', name: 'Michigan', code: 'MI' },
+  'US-OR': { id: 'US-OR', countryId: 'US', name: 'Oregon', code: 'OR' },
 
   // UK
   'GB-ENG': { id: 'GB-ENG', countryId: 'GB', name: 'England', code: 'ENG' },
@@ -95,6 +105,7 @@ export const REGIONS: Record<string, Region> = {
 
   // Saudi Arabia
   'SA-RIY': { id: 'SA-RIY', countryId: 'SA', name: 'Riyadh Province', code: 'RIY' },
+  'SA-MAQ': { id: 'SA-MAQ', countryId: 'SA', name: 'Makkah Province', code: 'MAQ' },
   // Priority A Additional Hubs
   'IE-LEI': { id: 'IE-LEI', countryId: 'IE', name: 'Leinster', code: 'LEI' },
   'CH-ZH': { id: 'CH-ZH', countryId: 'CH', name: 'Canton of Zurich', code: 'ZH' },

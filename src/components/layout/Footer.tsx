@@ -343,6 +343,14 @@ export const Footer: React.FC<FooterProps> = ({
                   {dict.nav.blog}
                 </a>
               </li>
+              <li>
+                <a
+                  href="/archive"
+                  className="w-full min-h-[24px] py-1 flex items-center hover:text-[#102A2E] text-left transition-colors"
+                >
+                  Archive — Previous Years
+                </a>
+              </li>
             </ul>
           </div>
 

@@ -65,7 +65,7 @@ export const VERIFIED_CITY_EDITORIAL: Record<string, CityEditorialProfile> = {
     takeHomePayAnalysis:
       'The UK tax system is straightforward under HMRC PAYE, but it bites hard as you earn more. You get a tax-free Personal Allowance of £12,570, then pay 20% Basic Rate up to £50,270, and 40% Higher Rate after that, plus 8% employee National Insurance (dropping to 2% above the higher limit). On a £75,000 salary under 2026 PAYE and Class 1 NI schedules, your net pay is £54,057 a year—roughly £4,505 a month in your account (an effective tax rate of 27.9%).',
     housingMarketContext:
-      'Rent takes the biggest bite out of any Londoner’s paycheck. Expect to pay £1,650 to £1,900 a month for a 1-bedroom flat in Zones 2–3, and upwards of £2,200 in central Zone 1. Don’t forget Council Tax: depending on your borough and valuation band, that’s another £120 to £190 a month you have to budget for on top of rent.',
+      'Rent takes the biggest bite out of any Londoner’s paycheck. The ONS median for a 1-bedroom flat is £1,774 a month (October 2026); Zones 2–3 cluster around that figure, and central Zone 1 runs upwards of £2,200. Don’t forget Council Tax: depending on your borough and valuation band, that’s another £120 to £190 a month you have to budget for on top of rent.',
     everydayLivingCosts:
       'Supermarket food in the UK is surprisingly affordable thanks to fierce grocery competition among Tesco, Sainsbury’s, Aldi, and Lidl—a single person can eat well on £220 to £320 a month. But energy bills (under the Ofgem price cap) and nights out at the pub add up fast.',
     taxConsiderations:
@@ -211,7 +211,7 @@ export const VERIFIED_CITY_EDITORIAL: Record<string, CityEditorialProfile> = {
     takeHomePayAnalysis:
       'All income tax in Australia is federal—states don’t charge income tax. You pay progressive brackets plus a 2.0% Medicare levy. On top of your salary, Australian law forces employers to pay an extra 12% Superannuation guarantee directly into your retirement fund. On an A$120,000 salary, you take home around A$91,080 net (about A$7,590 a month), an effective tax rate of roughly 24.1% under ATO schedules (income tax A$26,520 plus Medicare levy A$2,400).',
     housingMarketContext:
-      'Sydney rent is notoriously expensive, and leases are quoted weekly instead of monthly. A 1-bedroom flat in the Eastern Suburbs or Inner West runs A$680 to A$820 a week (that’s A$2,950 to A$3,550 a month). If you move out to middle-ring suburbs like Parramatta, rents drop to A$520–A$600 a week.',
+      'Sydney rent is notoriously expensive, and leases are quoted weekly instead of monthly. The NSW median for a 1-bedroom is about A$3,033 a month (roughly A$700 a week); the Eastern Suburbs and Inner West sit above that median, while middle-ring suburbs like Parramatta rent for less.',
     everydayLivingCosts:
       'Australia’s remote geographic location makes imported goods and electronics pricey. Eating out and groceries are higher than in the US or UK, but Australia’s high minimum wage means service workers are paid properly, so tipping is completely optional.',
     taxConsiderations:
@@ -547,6 +547,122 @@ export const VERIFIED_CITY_EDITORIAL: Record<string, CityEditorialProfile> = {
       { name: 'US Bureau of Labor Statistics (OEWS)', url: 'https://www.bls.gov/oes/' },
       { name: 'US Department of Housing and Urban Development (HUD FMR)', url: 'https://www.huduser.gov/portal/datasets/fmr.html' },
       { name: 'Internal Revenue Service (Federal Income Tax Brackets)', url: 'https://www.irs.gov/filing/federal-income-tax-rates-and-brackets' },
+    ],
+    lastUpdated: 'December 2026',
+  },
+  munich: {
+    cityId: 'munich',
+    cityName: 'Munich',
+    countryName: 'Germany',
+    currency: 'EUR',
+    typicalSalaryContext:
+      'Munich is Germany’s high-wage outlier: the automotive, engineering, insurance, and tech employers clustered around the city pay noticeably above the national median, and a €90,000 gross salary is a realistic senior-specialist or team-lead package rather than an executive one. That headline number is where most relocation math goes wrong, though — Germany’s payroll deductions are among the heaviest in Europe, so the gap between the offer letter and the bank account is wide and worth tracing before you sign.',
+    takeHomePayAnalysis:
+      'On €90,000 gross as a single employee in Tax Class I with no church tax, LivWorthy’s verified engine puts net pay at €4,437 a month. Wage tax, the solidarity surcharge where it still applies, and the five social-insurance branches — pension, health, unemployment, long-term care, and accident cover — together take roughly two-fifths of gross pay. The exact split moves with your health-insurance fund’s supplementary rate and whether you pay church tax (8% of wage tax in Bavaria), so treat €4,437 as the clean single-filer baseline, not a promise for every payslip.',
+    housingMarketContext:
+      'Rent is Munich’s real tax. Our modeled benchmark for a one-bedroom flat is €1,600 a month, and well-located listings inside the Mittlerer Ring regularly ask more; this figure is a modeled estimate, not an official statistic, and we label it that way. At €1,600, rent alone takes about 36% of the €4,437 net — heavy, but it still leaves roughly €2,837 a month before food, transport, and everything else. The practical lever is geography: S-Bahn suburbs trade a 25-minute commute for several hundred euros a month.',
+    everydayLivingCosts:
+      'Everyday costs in Munich run above the German average but below London or Zurich levels. Groceries benefit from Germany’s fiercely competitive discounters, while eating out, services, and childcare price like a rich city. Public transport is the quiet bargain: the Deutschlandticket model of flat-rate regional travel keeps commuting costs predictable, and most central residents do not need a car. Utilities and heating deserve a line in the budget — older Altbau flats with poor insulation can surprise newcomers in winter.',
+    taxConsiderations:
+      'Three Munich-specific points catch relocators. First, church tax: if you register a Catholic or Protestant affiliation, Bavaria charges 8% of your wage tax on top — deregistering is a formal step, not a payroll checkbox. Second, health insurance: above the statutory income threshold you may switch to private cover, which looks cheaper when young and can become expensive with age and family. Third, the annual tax return (Steuererklärung) is where commuting distance, home-office days, and relocation costs come back to you — employees who file routinely recover money the monthly payslip withheld.',
+    singleVsFamilyContext:
+      'A single earner on €90,000 lives comfortably in Munich and can save seriously if rent is controlled. For families the equation flips: two- and three-bedroom flats are scarce and priced accordingly, and while public childcare is heavily subsidized compared with the US or UK, places for under-threes are rationed by waiting lists. Dual incomes are the norm for family life inside the city; single-income families usually trade space in the suburbs for the same net pay.',
+    transportAndMobility:
+      'The U-Bahn, S-Bahn, tram, and bus network covers the city densely enough that car-free living is normal, and cycling infrastructure is genuinely good by German standards. The S-Bahn lines double as the housing strategy: towns along the lines to Freising, Starnberg, and Holzkirchen put cheaper rents within a half-hour ride. Driving inside the ring means parking scarcity and the low-emission zone rules; most residents keep a car only for weekends in the Alps.',
+    peerCityComparison:
+      'Against Berlin, Munich pays more and charges more: our verified Berlin example (€80,000 gross, €4,004 net, €854 warm rent for a 50 m² existing-stock flat) leaves a larger share of net pay untouched by rent than Munich’s €90,000 does. Munich wins on job density in engineering and automotive and on proximity to the mountains; Berlin wins on rent, space, and the ease of saving. The honest summary is that Munich is where German careers pay best, and Berlin is where German salaries stretch furthest.',
+    dataProvenance: 'DERIVED',
+    primarySources: [
+      { name: 'Bundesministerium der Finanzen (Lohnsteuer)', url: 'https://www.bundesfinanzministerium.de/Web/DE/Themen/Steuern/Steuerarten/Lohnsteuer/lohnsteuer.html' },
+      { name: 'Destatis (Federal Statistical Office)', url: 'https://www.destatis.de/EN/Home/_node.html' },
+      { name: 'Stadt München (City of Munich)', url: 'https://www.muenchen.de/en' },
+    ],
+    lastUpdated: 'December 2026',
+  },
+  madrid: {
+    cityId: 'madrid',
+    cityName: 'Madrid',
+    countryName: 'Spain',
+    currency: 'EUR',
+    typicalSalaryContext:
+      'A €50,000 gross salary in Madrid is a solid professional package — above the Spanish median, typical of experienced roles in tech, consulting, finance, and the headquarters economy the capital concentrates. Spain’s pay structure has one quirk newcomers miss: many contracts split salary into 14 payments (pagas extra in summer and December) instead of 12, so the monthly figure on the payslip depends on which structure you signed. The annual math is identical; the monthly cash flow is not.',
+    takeHomePayAnalysis:
+      'On €50,000 gross, LivWorthy’s verified IRPF engine — state scale plus the Community of Madrid’s regional scale, which is among the lowest in Spain — puts net pay at €3,015.85 a month across 12 payments. Social-security contributions come off first, then IRPF withholding, which your employer adjusts through the year. Madrid’s regional rates are a genuine advantage: the same salary nets measurably more here than in Catalonia, because each autonomous community sets its own half of the income-tax scale.',
+    housingMarketContext:
+      'Our modeled benchmark for a one-bedroom flat in Madrid is €1,100 a month — a modeled estimate, not an official statistic, and central neighborhoods like Malasaña, Chamberí, and Salamanca ask well above it while outer districts and metro-line suburbs ask less. At €1,100, rent takes about 36% of the €3,015.85 net, leaving roughly €1,916 a month for everything else. Madrid’s rental market moves fast and landlords commonly ask for proof of income around three times the rent, so the payslip math matters at signing, not just at budgeting.',
+    everydayLivingCosts:
+      'Madrid is kind to everyday budgets by Western-European capital standards. Groceries, markets, and the menú del día lunch culture keep food costs moderate, and the metro is cheap, frequent, and air-conditioned. Utilities need respect in summer — air conditioning through July and August is close to non-negotiable — and private health insurance is a common top-up even though public healthcare is universal and good. The overall basket is why Madrid salaries, lower than northern-European ones, often leave comparable monthly savings.',
+    taxConsiderations:
+      'Two Madrid-specific points. First, the regional IRPF scale: Madrid has repeatedly cut its half of income tax and abolished wealth tax for most residents, which is a deliberate policy of attracting earners — the Beckham Law special regime for inbound workers can go further for qualifying arrivals, taxing Spanish-source income at a flat rate for six years. Second, the annual Renta return each spring is where withholding and reality are reconciled; employees with one employer and simple finances often have nothing to file, but anyone with rental income, investments, or a mid-year move should expect to.',
+    singleVsFamilyContext:
+      'A single professional on €50,000 lives well in Madrid — central-ish rent, eating out, and still saving. Families feel the step up to three-bedroom flats in school-catchment neighborhoods, and private or concertado schooling is a common budget line even with good public options. Childcare for under-threes is largely private and priced accordingly, though grandparents and the city’s late, family-oriented rhythm soften what the spreadsheet shows.',
+    transportAndMobility:
+      'The Metro de Madrid is one of Europe’s best-value networks: 12 lines, long operating hours, and a monthly travel pass that makes car-free living the default inside the M-30 ring. Cercanías commuter rail extends the housing map to towns like Alcalá, Getafe, and Pozuelo at lower rents. Driving in the center means low-emission-zone restrictions and scarce parking; most residents who own cars keep them for weekend escapes to the Sierra.',
+    peerCityComparison:
+      'Against Paris, Madrid pays less and costs much less: our verified Paris example (€65,000 gross, €3,669.11 net) leaves a higher net but faces Paris rents, while Madrid’s €50,000 leaves €3,015.85 against a modeled €1,100 one-bedroom. The savings gap is narrower than the salary gap, and Madrid adds roughly 300 days of sun. Against Barcelona, Madrid’s regional tax scale and larger corporate job market are the structural advantages; Barcelona counters with the sea.',
+    dataProvenance: 'DERIVED',
+    primarySources: [
+      { name: 'Agencia Tributaria (IRPF)', url: 'https://sede.agenciatributaria.gob.es/Sede/en_gb/irpf.html' },
+      { name: 'Instituto Nacional de Estadística (INE)', url: 'https://www.ine.es/en/' },
+      { name: 'Comunidad de Madrid', url: 'https://www.comunidad.madrid/en' },
+    ],
+    lastUpdated: 'December 2026',
+  },
+  tokyo: {
+    cityId: 'tokyo',
+    cityName: 'Tokyo',
+    countryName: 'Japan',
+    currency: 'JPY',
+    typicalSalaryContext:
+      'A ¥12,000,000 salary in Tokyo is a strong professional package — senior engineer, manager, or specialist level at a multinational or a top domestic firm, well above the national average. Japanese compensation often includes twice-yearly bonuses folded into the annual figure, so the first question on any offer is how much of the ¥12 million is base salary and how much is bonus. The take-home math below treats it as annual employment income either way; the monthly rhythm depends on that split.',
+    takeHomePayAnalysis:
+      'On ¥12,000,000, LivWorthy’s verified engine — National Tax Agency income-tax scale with the reconstruction surtax, roughly 10% resident tax, and social insurance on official grade tables — puts net pay at ¥713,483 a month. Social insurance is the heavy line: health, pension, employment, and long-term-care premiums together rival the income tax itself. Resident tax also arrives with a lag, billed on the previous year’s income, which is why second-year payslips in Japan feel smaller than first-year ones.',
+    housingMarketContext:
+      'Our modeled benchmark for a one-bedroom apartment in Tokyo is ¥150,000 a month — a modeled estimate, not an official statistic; central wards ask far more and the commuter belt far less. At ¥150,000, rent takes about 21% of the ¥713,483 net, leaving roughly ¥563,483 a month — a healthier rent share than most global capitals offer at this salary. The upfront costs are the shock instead: key money, deposit, agency fee, and guarantor fees can total four to six months of rent before you move in.',
+    everydayLivingCosts:
+      'Tokyo’s everyday costs reward local habits. Groceries are reasonable if you cook Japanese; imported food is where budgets leak. Convenience-store and set-meal eating is cheap and good, transit is priced by distance and usually reimbursed by employers, and national health insurance keeps medical costs predictable at a 30% co-pay. Utilities swing with the seasons — summer cooling and winter heating in lightly insulated apartments both show up on the bill.',
+    taxConsiderations:
+      'Three Japan-specific points. First, the year-end adjustment (nenmatsu chosei) run by your employer settles most employees’ income tax without a personal return — but only if you submit the deduction forms for insurance premiums and dependents on time. Second, the furusato nozei hometown-tax donation system lets residents redirect part of their resident tax to municipalities in exchange for gifts; at ¥12 million the eligible amount is large enough to matter. Third, US citizens should note that Japan’s taxes are creditable against US liability, but the filing obligation never goes away.',
+    singleVsFamilyContext:
+      'A single earner on ¥12,000,000 lives very comfortably in Tokyo and can save aggressively. Families face the step up to larger apartments — genuinely spacious family housing inside the Yamanote line is expensive — and international school tuition, if chosen, is the single biggest budget line after rent. Public schools and subsidized childcare are good and inexpensive, so families who go local keep far more of the salary than families who replicate an expat package privately.',
+    transportAndMobility:
+      'Tokyo’s rail network is the city’s financial superpower: it makes a huge radius of cheaper housing practical, employers typically reimburse the commute pass, and owning a car inside the 23 wards is an expensive hobby rather than a need. The housing strategy follows the lines — a station 30 minutes out on a fast line often beats a closer station on a slow one. Bicycles handle the last mile for most residents.',
+    peerCityComparison:
+      'Against Seoul, Tokyo’s ¥12,000,000 leaves ¥713,483 a month with a modeled ¥150,000 one-bedroom — about 21% of net. Seoul’s verified example (₩60,000,000 gross, ₩4,141,245 net) faces a modeled ₩1,200,000 one-bedroom, a heavier rent share. Tokyo wins on rent discipline at the top end and on transit; Seoul counters with lower everyday prices and larger apartments for the money. Both punish newcomers who budget from the gross figure alone.',
+    dataProvenance: 'DERIVED',
+    primarySources: [
+      { name: 'National Tax Agency (NTA)', url: 'https://www.nta.go.jp/english/' },
+      { name: 'Statistics Bureau of Japan', url: 'https://www.stat.go.jp/english/' },
+      { name: 'Tokyo Metropolitan Government', url: 'https://www.metro.tokyo.lg.jp/english/' },
+    ],
+    lastUpdated: 'December 2026',
+  },
+  helsinki: {
+    cityId: 'helsinki',
+    cityName: 'Helsinki',
+    countryName: 'Finland',
+    currency: 'EUR',
+    typicalSalaryContext:
+      'A €48,000 gross salary in Helsinki is a solid mid-career professional package — around the capital region’s typical full-time earnings, common in tech, engineering, healthcare, and the public sector. Finland’s pay transparency and collective agreements compress salary bands compared with the US or UK, so €48,000 is less a negotiating trophy and more a recognizable rung. What matters is what the Finnish system takes, and what it gives back.',
+    takeHomePayAnalysis:
+      'On €48,000, LivWorthy’s verified engine — Vero state scale, Helsinki municipal tax, TyEL pension and unemployment contributions, and no church tax — puts net pay at €3,001.65 a month. Finland’s deductions are heavy by design, and the honest way to read them is as pre-paid services: healthcare, education, childcare subsidies, and pension accrual are inside that number. If you belong to the Evangelical Lutheran Church, church tax comes on top; many residents opt out, and the baseline here assumes you have.',
+    housingMarketContext:
+      'Helsinki rent is the friendliest of any Nordic capital. Our benchmark one-bedroom rent is €1,020 a month, sourced from Statistics Finland rent data — about 34% of the €3,001.65 net, leaving roughly €1,982 a month. The city’s housing mix helps: a large stock of well-built apartment blocks, transparent rental listings, and no key-money culture. Central districts like Kallio and Punavuori price above the benchmark; metro and tram suburbs price below it with short commutes.',
+    everydayLivingCosts:
+      'Everyday Finland is expensive in the supermarket and cheap almost everywhere else. Groceries and eating out carry Nordic prices and 25.5% VAT on most goods, while public transport, libraries, sports facilities, and healthcare are subsidized to the point of feeling free. Heating is district-supplied and bundled into housing costs rather than metered painfully, which removes the winter utility shock newcomers fear. The basket balances: you pay at the checkout and save on services.',
+    taxConsiderations:
+      'Three Finland-specific points. First, municipal tax is set by your home municipality, so moving between Helsinki, Espoo, and Vantaa genuinely changes your payslip — our engine holds rates for 30 municipalities. Second, the tax card (verokortti) withholding percentage is yours to adjust in the MyTax service; a card set too low creates a back-tax bill, too high an interest-free loan to the state. Third, inbound specialists may qualify for the flat-rate source-tax regime for key employees, which can beat the progressive scale at higher salaries.',
+    singleVsFamilyContext:
+      'A single earner on €48,000 lives comfortably in Helsinki and saves steadily. Families are where Finland’s model shows: subsidized early-childhood education with capped fees, child benefits, and parental-leave allowances mean the second and third bedrooms cost more than childcare does. A family on one €48,000 income is viable in a way it simply is not in London or New York; dual incomes reach high savings rates quickly.',
+    transportAndMobility:
+      'HSL’s integrated metro, tram, bus, and commuter-rail network covers the capital region on one ticket, and cycling infrastructure is maintained through winter. Most central residents do not own cars; the benchmark transport line is a monthly HSL pass rather than a car payment. The metro line west and the Ring Rail line north are the housing corridors where rent drops fastest per minute of commute.',
+    peerCityComparison:
+      'Against Berlin, Helsinki’s €48,000 leaves €3,001.65 against a €1,020 benchmark rent, while Berlin’s verified €80,000 example leaves €4,004 against €854 warm rent — Berlin wins on raw surplus, Helsinki on services, safety, and family economics. Against Stockholm and Copenhagen, Helsinki is the affordable Nordic capital: lower rents, similar service quality, and salaries that go further than the gross comparison suggests.',
+    dataProvenance: 'DERIVED',
+    primarySources: [
+      { name: 'Vero (Finnish Tax Administration)', url: 'https://www.vero.fi/en/' },
+      { name: 'Statistics Finland', url: 'https://stat.fi/en' },
+      { name: 'HSL (Helsinki Regional Transport)', url: 'https://www.hsl.fi/en' },
     ],
     lastUpdated: 'December 2026',
   },

@@ -14,6 +14,7 @@ import { SEO_LANDING_PAGES } from '../src/data/seo-clusters';
 import { SeoPageRenderer } from '../src/lib/seo-renderer';
 import { createBlogPages } from './blog-pages';
 import { BLOG_POSTS } from '../src/data/blog-posts';
+import { NEWS_ITEMS } from '../src/data/news-items';
 import { createLocalizedLongFormPages } from './localized-long-form-pages';
 import { createLocalizedToolPages, CORE_TOOL_SLUGS } from './localized-tool-pages';
 import { LONG_FORM_LOCALES } from '../src/lib/i18n/long-form';
@@ -29,6 +30,7 @@ import { FEATURED_IMAGES, type FeaturedImage } from '../src/data/featured-images
 import { VERIFIED_CITY_EDITORIAL, renderCityEditorialHtml } from '../src/data/city-editorial';
 import { cityAfterTaxFaqSchema } from '../src/data/city-after-tax';
 import { VERIFIED_COUNTRY_EDITORIAL, renderCountryEditorialHtml } from '../src/data/country-editorial';
+import { VERIFIED_STATE_EDITORIAL, renderStateEditorialHtml, statePageQualityGate, computeStateWorkedExample } from '../src/data/state-editorial';
 import {
   canBeIndexed,
   extractMeaningfulHtmlText,
@@ -705,6 +707,8 @@ export function runSeoGenerator() {
             </div>
           </section>
 
+          ${renderHomeNewsBlogHtml()}
+
           <section class="mt-8 p-6 bg-slate-50 rounded-2xl border border-slate-200">
             <h2 class="text-xl font-bold text-[#102A2E] mb-2">Algorithmic & Data Integrity Charter</h2>
             <p class="text-sm text-slate-700 leading-relaxed mb-4">${PLATFORM_IDENTITY.zeroAiMathPolicy}</p>
@@ -759,6 +763,8 @@ export function runSeoGenerator() {
                 <li><a href="/countries" class="hover:text-[#102A2E]">Countries Directory</a></li>
                 <li><a href="/cities" class="hover:text-[#102A2E]">Cities Directory</a></li>
                 <li><a href="/guides" class="hover:text-[#102A2E]">Salary Guides Directory</a></li>
+                <li><a href="/states" class="hover:text-[#102A2E]">States &amp; Regions</a></li>
+                <li><a href="/archive" class="hover:text-[#102A2E]">Archive — Previous Years</a></li>
               </ul>
             </div>
 
@@ -977,6 +983,14 @@ export function runSeoGenerator() {
         </section>
         ` : ''}
 
+        ${(() => { const states = Object.values(VERIFIED_STATE_EDITORIAL).filter((st) => st.countryId === country.id && statePageQualityGate(st).pass); return states.length ? `
+        <section class="mt-8">
+          <h2 class="text-xl font-bold text-[#102A2E] mb-3">States &amp; Regions in ${country.name}</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+            ${states.map((st) => `<a href="/states/${st.slug}" class="p-4 bg-white border border-slate-200 rounded-lg hover:border-teal-500 transition-colors shadow-sm block group"><span class="font-bold text-slate-900 group-hover:text-teal-700 block">${st.stateName}</span><span class="text-xs text-slate-500 block mt-1">Salary after tax, rent &amp; what's left</span></a>`).join('')}
+          </div>
+        </section>` : ''; })()}
+
         <section class="mt-8">
           <h2 class="text-xl font-bold text-[#102A2E] mb-3">Calculators &amp; Decision Intelligence for ${country.name}</h2>
           <div class="flex flex-wrap gap-2 text-sm">
@@ -1031,7 +1045,7 @@ export function runSeoGenerator() {
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` },
             { '@type': 'ListItem', position: 2, name: country ? country.name : city.countryId, item: `${BASE_URL}/countries/${city.countryId.toLowerCase()}` },
-            ...(region ? [{ '@type': 'ListItem', position: 3, name: region.name, item: `${BASE_URL}/cities/${city.id}` }] : []),
+            ...(region ? [{ '@type': 'ListItem', position: 3, name: region.name, item: VERIFIED_STATE_EDITORIAL[region.id] ? `${BASE_URL}/states/${VERIFIED_STATE_EDITORIAL[region.id].slug}` : `${BASE_URL}/cities/${city.id}` }] : []),
             { '@type': 'ListItem', position: region ? 4 : 3, name: city.name, item: `${BASE_URL}/cities/${city.id}` },
           ],
         },
@@ -1053,7 +1067,7 @@ export function runSeoGenerator() {
           <a href="/" class="hover:text-teal-700 font-medium">Home</a>
           <span>/</span>
           <a href="/countries/${city.countryId.toLowerCase()}" class="hover:text-teal-700 font-medium">${country ? country.name : city.countryId}</a>
-          ${region ? `<span>/</span><a href="/cities/${city.id}" class="hover:text-teal-700 font-medium">${region.name}</a>` : ''}
+          ${region ? `<span>/</span><a href="${VERIFIED_STATE_EDITORIAL[region.id] ? `/states/${VERIFIED_STATE_EDITORIAL[region.id].slug}` : `/cities/${city.id}`}" class="hover:text-teal-700 font-medium">${region.name}</a>` : ''}
           <span>/</span>
           <span class="text-slate-800 font-bold">${city.name}</span>
         </nav>
@@ -1154,6 +1168,77 @@ export function runSeoGenerator() {
       structuredData: cityStructuredData,
       changefreq: 'weekly',
       priority: city.verificationStatus === 'VERIFIED' ? 0.9 : 0.7,
+    });
+  }
+
+  // 4b. State Hub Pages (/states/<slug>) — Phase 0 foundation (11 Dec 2026).
+  // Only regions with bespoke editorial get a page at all; indexability is
+  // decided by statePageQualityGate (verified tax + sourced rent + traced
+  // worked example + sources-last-checked). Everything else stays absent,
+  // never thin.
+  for (const st of Object.values(VERIFIED_STATE_EDITORIAL)) {
+    const gate = statePageQualityGate(st);
+    const ex = computeStateWorkedExample(st);
+    const stateCities = st.cityIds.map((id) => CITIES[id]).filter(Boolean);
+    const stateStructuredData = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` },
+            { '@type': 'ListItem', position: 2, name: st.countryName, item: `${BASE_URL}/countries/${st.countryId.toLowerCase()}` },
+            { '@type': 'ListItem', position: 3, name: st.stateName, item: `${BASE_URL}/states/${st.slug}` },
+          ],
+        },
+        {
+          '@type': 'WebPage',
+          name: `Salary After Tax in ${st.stateName} (${st.tax.taxYear})`,
+          url: `${BASE_URL}/states/${st.slug}`,
+          description: `What a salary really leaves you in ${st.stateName}: ${st.tax.taxYear} state tax, biweekly take-home pay, ${st.topMetro.name} rent, and what's left each month.`,
+          publisher: { '@id': `${BASE_URL}/#organization` },
+        },
+      ],
+    };
+    const stateBody = `
+      <article class="max-w-5xl mx-auto px-4 py-8">
+        <nav aria-label="Breadcrumb" class="text-sm text-slate-500 mb-6 flex flex-wrap items-center gap-1.5">
+          <a href="/" class="hover:text-teal-700 font-medium">Home</a><span>/</span>
+          <a href="/countries/${st.countryId.toLowerCase()}" class="hover:text-teal-700 font-medium">${st.countryName}</a><span>/</span>
+          <span class="text-slate-800 font-bold">${st.stateName}</span>
+        </nav>
+        <h1 class="text-3xl font-extrabold text-[#102A2E]">Salary After Tax in ${st.stateName} (${st.tax.taxYear})</h1>
+        <p class="mt-2 text-slate-600 leading-relaxed">A $${ex.gross.toLocaleString('en-US')} salary in ${st.stateName} takes home about $${Math.round(ex.netMonthly).toLocaleString('en-US')} a month — $${ex.netBiweekly.toFixed(2)} per biweekly paycheck — and after the ${st.topMetro.name} one-bedroom rent benchmark, about $${Math.round(ex.leftAfterRentMonthly).toLocaleString('en-US')} a month is left. Here is the full trace, with sources.</p>
+        ${renderStateEditorialHtml(st)}
+        ${stateCities.length ? `<section class="mt-8"><h2 class="text-xl font-bold text-[#102A2E] mb-3">Cities in ${st.stateName}</h2><div class="flex flex-wrap gap-2">${stateCities.map((ct) => `<a href="/cities/${ct.id}" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-medium text-sm transition-colors">${ct.name}</a>`).join('')}</div></section>` : ''}
+        <section class="mt-8">
+          <h2 class="text-xl font-bold text-[#102A2E] mb-3">Calculators for ${st.stateName}</h2>
+          <div class="flex flex-wrap gap-2 text-sm">
+            <a href="/salary-after-tax" class="px-4 py-2 bg-teal-700 text-white rounded font-medium hover:bg-teal-800">Salary After Tax</a>
+            <a href="/salary-worth" class="px-4 py-2 bg-slate-100 text-slate-800 rounded font-medium hover:bg-slate-200">Is My Salary Enough?</a>
+            <a href="/salary-needed" class="px-4 py-2 bg-slate-100 text-slate-800 rounded font-medium hover:bg-slate-200">Salary Needed</a>
+            <a href="/cost-of-living" class="px-4 py-2 bg-slate-100 text-slate-800 rounded font-medium hover:bg-slate-200">Cost of Living</a>
+            <a href="/compare" class="px-4 py-2 bg-slate-100 text-slate-800 rounded font-medium hover:bg-slate-200">Compare Cities</a>
+          </div>
+        </section>
+        <section class="mt-8 pt-6 border-t border-slate-200 flex flex-wrap gap-4 text-xs font-semibold text-teal-800">
+          <a href="/states" class="hover:underline">All States &amp; Regions →</a>
+          <a href="/methodology" class="hover:underline">Calculation Methodology →</a>
+          <a href="/sources" class="hover:underline">Evidence Registry &amp; Primary Sources →</a>
+          <a href="/corrections" class="hover:underline">Report a Statutory Discrepancy →</a>
+        </section>
+      </article>
+    `;
+    pages.push({
+      relativePath: `states/${st.slug}/index.html`,
+      canonicalUrl: `${BASE_URL}/states/${st.slug}`,
+      title: `Salary After Tax in ${st.stateName} (${st.tax.taxYear}): Take-Home Pay, Rent & What's Left | LivWorthy`,
+      description: `What $${ex.gross.toLocaleString('en-US')} really leaves you in ${st.stateName}: ${st.tax.taxYear} state tax traced line by line, biweekly take-home of $${ex.netBiweekly.toFixed(2)}, ${st.topMetro.name} rent, and monthly savings potential.`,
+      robots: gate.pass ? 'index, follow' : 'noindex, follow',
+      bodyContent: stateBody,
+      structuredData: stateStructuredData,
+      changefreq: 'weekly',
+      priority: 0.8,
     });
   }
 
@@ -1284,7 +1369,7 @@ export function runSeoGenerator() {
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` },
             { '@type': 'ListItem', position: 2, name: country.name, item: `${BASE_URL}/countries/${country.id.toLowerCase()}` },
-            ...(region ? [{ '@type': 'ListItem', position: 3, name: region.name, item: `${BASE_URL}/cities/${city.id}` }] : []),
+            ...(region ? [{ '@type': 'ListItem', position: 3, name: region.name, item: VERIFIED_STATE_EDITORIAL[region.id] ? `${BASE_URL}/states/${VERIFIED_STATE_EDITORIAL[region.id].slug}` : `${BASE_URL}/cities/${city.id}` }] : []),
             { '@type': 'ListItem', position: region ? 4 : 3, name: city.name, item: `${BASE_URL}/cities/${city.id}` },
             { '@type': 'ListItem', position: region ? 5 : 4, name: g.title, item: `${BASE_URL}/guides/${g.slug}` },
           ],
@@ -1768,6 +1853,113 @@ function createDirectoryPages(): SeoPage[] {
     structuredData: citiesStructuredData,
     changefreq: 'weekly',
     priority: 0.9,
+  });
+
+  // 2b. States Directory (/states) — indexable states only (quality gate).
+  const indexableStates = Object.values(VERIFIED_STATE_EDITORIAL)
+    .filter((st) => statePageQualityGate(st).pass)
+    .sort((a, b) => a.stateName.localeCompare(b.stateName));
+  const statesBody = `
+    <article class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <nav aria-label="Breadcrumb" class="text-sm text-[#60706D] mb-6">
+        <a href="/" class="hover:text-[#167D75]">Home</a> / <span class="text-[#102A2E] font-bold">States &amp; Regions</span>
+      </nav>
+      <div class="max-w-3xl mb-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#167D75]">State Salary Intelligence</span>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] mt-1 tracking-tight">Salary After Tax by State</h1>
+        <p class="text-base text-[#60706D] mt-3 leading-relaxed">
+          State income tax changes what the same salary leaves you — and rent decides what is actually left. Each state page traces a worked example line by line from official tax parameters, shows the biweekly paycheck, and subtracts a sourced rent benchmark. New states are added in verified batches; a state appears here only when its figures pass our quality gate.
+        </p>
+        <p class="text-base text-[#60706D] mt-3 leading-relaxed">
+          The spread is wider than most people expect. Arizona taxes income at a flat 2.5% after a federal-aligned standard deduction, while Virginia's top 5.75% rate starts at just $17,000 of taxable income. Pennsylvania's headline 3.07% looks gentle until Philadelphia's 3.735% resident wage tax lands on top. Colorado replaced its flat tax with graduated brackets in 2027; North Carolina cut its flat rate to 3.49%; Georgia's scheduled cuts depend on revenue tests. None of that is visible in a gross salary offer — which is why every state page here starts from the same $75,000 example, applies 2027 federal parameters, and shows exactly what survives. Compare any two states side by side, then run your own offer through the <a href="/salary-after-tax" class="underline decoration-slate-300 underline-offset-2 hover:text-teal-700">salary-after-tax calculator</a> and check the <a href="/cities" class="underline decoration-slate-300 underline-offset-2 hover:text-teal-700">city pages</a> for the metro you are actually moving to.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        ${indexableStates.map((st) => `
+          <a href="/states/${st.slug}" class="p-5 bg-white border border-[#DCE3E0] hover:border-[#167D75] hover:shadow-sm transition-all block group">
+            <span class="font-extrabold text-base text-[#102A2E] group-hover:text-[#167D75] transition-colors block">${st.stateName}</span>
+            <span class="text-xs text-[#60706D] block mt-1">${st.countryName} • ${st.tax.taxYear} tax parameters</span>
+            <span class="text-xs text-[#60706D] block mt-2">Rent benchmark: ${st.topMetro.name}</span>
+            <span class="text-xs font-bold text-[#167D75] block mt-3">View →</span>
+          </a>`).join('')}
+      </div>
+    </article>
+  `;
+  pages.push({
+    relativePath: 'states/index.html',
+    canonicalUrl: `${BASE_URL}/states`,
+    title: 'Salary After Tax by State: Take-Home Pay & Rent | LivWorthy',
+    description: 'State-by-state salary after tax with traced worked examples, biweekly take-home pay, sourced rent benchmarks, and what is left each month.',
+    robots: 'index, follow',
+    bodyContent: statesBody,
+    structuredData: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        { '@type': 'BreadcrumbList', itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'States & Regions', item: `${BASE_URL}/states` },
+        ]},
+        { '@type': 'CollectionPage', name: 'Salary After Tax by State | LivWorthy', url: `${BASE_URL}/states`, publisher: { '@id': `${BASE_URL}/#organization` } },
+      ],
+    },
+    changefreq: 'weekly',
+    priority: 0.9,
+  });
+
+
+  // 2c. Data Archive (/archive) — previous-year data, clearly labeled by
+  // year. Main site framing is 2027-28; older figures live here, not deleted.
+  const archiveBody = `
+    <article class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <nav aria-label="Breadcrumb" class="text-sm text-[#60706D] mb-6">
+        <a href="/" class="hover:text-[#167D75]">Home</a> / <span class="text-[#102A2E] font-bold">Data Archive</span>
+      </nav>
+      <div class="max-w-3xl mb-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#167D75]">Previous Years</span>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] mt-1 tracking-tight">LivWorthy Data Archive</h1>
+        <p class="text-base text-[#60706D] mt-3 leading-relaxed">
+          LivWorthy now publishes on a 2027-28 basis: current tax rules, current rents, and the salary you would actually keep. This archive keeps the previous years' guides and figures available, clearly labeled by year, so anyone checking an older number can see exactly what it was and when it applied. Nothing here is deleted; it is simply no longer the current figure. For today's numbers start from the <a href="/salary-after-tax" class="underline decoration-slate-300 underline-offset-2 hover:text-teal-700">salary-after-tax calculator</a>, the <a href="/states" class="underline decoration-slate-300 underline-offset-2 hover:text-teal-700">state pages</a>, or the <a href="/cities" class="underline decoration-slate-300 underline-offset-2 hover:text-teal-700">city directory</a>.
+        </p>
+      </div>
+      <section class="mb-10">
+        <h2 class="text-xl font-extrabold text-[#102A2E] mb-3">2026 salary guides</h2>
+        <p class="text-sm text-[#60706D] mb-4 leading-relaxed">These guides were researched and published through 2026. Figures inside carry their own observation dates and sources; where a 2027 figure has since replaced a 2026 one, the current city and state pages show the new number.</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${POPULAR_GUIDES_LIST.map((g) => `
+            <a href="/guides/${g.slug}" class="p-5 bg-white border border-[#DCE3E0] hover:border-[#167D75] hover:shadow-sm transition-all block group">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#167D75] block">2026 guide</span>
+              <span class="font-extrabold text-base text-[#102A2E] group-hover:text-[#167D75] transition-colors block mt-1">${escapeHtml(g.title)}</span>
+              <span class="text-xs font-bold text-[#167D75] block mt-3">Read the 2026 guide →</span>
+            </a>`).join('')}
+        </div>
+      </section>
+      <section>
+        <h2 class="text-xl font-extrabold text-[#102A2E] mb-3">How to read archived figures</h2>
+        <p class="text-sm text-[#60706D] leading-relaxed max-w-3xl">
+          Tax parameters apply to the tax year named on each page. Rents carry an observation period — the month or quarter the source measured. If you are comparing an archived figure with a current one, compare like with like: same salary, same household, same city. Our <a href="/blog/gross-vs-net-salary-explained" class="underline decoration-slate-300 underline-offset-2 hover:text-teal-700">gross vs net explainer</a> and the <a href="/guides" class="underline decoration-slate-300 underline-offset-2 hover:text-teal-700">current guides directory</a> are the fastest way back to 2027-28 numbers.
+        </p>
+      </section>
+    </article>
+  `;
+  pages.push({
+    relativePath: 'archive/index.html',
+    canonicalUrl: `${BASE_URL}/archive`,
+    title: 'Data Archive: Previous Years (2026 and Earlier) | LivWorthy',
+    description: 'Archived LivWorthy salary and cost-of-living data by year. Main site publishes 2027-28 figures; 2026 and earlier guides remain available here, clearly labeled.',
+    robots: 'index, follow',
+    bodyContent: archiveBody,
+    structuredData: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        { '@type': 'BreadcrumbList', itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Data Archive', item: `${BASE_URL}/archive` },
+        ]},
+        { '@type': 'CollectionPage', name: 'LivWorthy Data Archive', url: `${BASE_URL}/archive`, publisher: { '@id': `${BASE_URL}/#organization` } },
+      ],
+    },
+    changefreq: 'monthly',
+    priority: 0.5,
   });
 
   // 3. Guides Directory (/guides)
@@ -2705,6 +2897,59 @@ function escapeHtml(str: string): string {
     .replace(/"/g, '&quot;');
 }
 
+
+function renderHomeNewsBlogHtml(): string {
+  const fmt = (iso: string) =>
+    new Date(iso + 'T00:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+  const news = NEWS_ITEMS.slice(0, 3);
+  const posts = [...BLOG_POSTS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+  return `
+          <section class="mt-12 pt-8 border-t border-[#DCE3E0]" aria-label="Salary and cost-of-living news">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#167D75]">News</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#102A2E] mt-1 tracking-tight">What Changed for Your Paycheck</h2>
+            <p class="text-sm text-[#60706D] mt-2 max-w-2xl leading-relaxed">Tax, minimum-wage, and rent news — verified against official sources, and always answered the same way: what does it mean for the money you actually keep?</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+              ${news.map((n) => `
+              <article class="bg-white border border-[#DCE3E0] p-6 shadow-xs">
+                <time datetime="${n.date}" class="text-xs font-semibold text-[#60706D]">${fmt(n.date)}</time>
+                <h3 class="text-lg font-bold text-[#102A2E] leading-snug mt-2">${escapeHtml(n.headline)}</h3>
+                <p class="text-xs sm:text-sm text-[#60706D] mt-3 leading-relaxed">${escapeHtml(n.summary)}</p>
+                <p class="text-xs sm:text-sm text-[#102A2E] mt-3 leading-relaxed bg-[#F7F8F5] border border-[#DCE3E0] p-3">${escapeHtml(n.salaryAngle)}</p>
+                <div class="mt-4 pt-4 border-t border-[#F7F8F5] flex flex-col gap-2">
+                  <a href="${n.internalLink.url}" class="text-xs font-bold text-[#167D75] hover:underline">${escapeHtml(n.internalLink.label)} →</a>
+                  <a href="${n.sourceUrl}" target="_blank" rel="noopener noreferrer" class="text-xs text-[#60706D] hover:text-[#167D75] hover:underline">Source: ${escapeHtml(n.sourceName)}</a>
+                </div>
+              </article>`).join('')}
+            </div>
+          </section>
+
+          <section class="mt-12 pt-8 border-t border-[#DCE3E0]" aria-label="Latest from the LivWorthy blog">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-[#167D75]">Blog</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-[#102A2E] mt-1 tracking-tight">Latest Salary &amp; Cost-of-Living Guides</h2>
+              </div>
+              <a href="/blog" class="text-xs sm:text-sm font-semibold text-[#167D75] hover:underline">View all articles →</a>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+              ${posts.map((p) => `
+              <article class="bg-white border border-[#DCE3E0] p-6 shadow-xs">
+                <div class="flex items-center justify-between text-xs font-semibold text-[#60706D] mb-3">
+                  <span class="bg-[#DDF2EC] text-[#0D625B] px-2.5 py-1 uppercase tracking-wider font-bold">${escapeHtml(p.category)}</span>
+                  <time datetime="${p.date}">${fmt(p.date)}</time>
+                </div>
+                <h3 class="text-lg font-bold text-[#102A2E] leading-snug"><a href="/blog/${p.slug}" class="hover:text-[#167D75]">${escapeHtml(p.title)}</a></h3>
+                <p class="text-xs sm:text-sm text-[#60706D] mt-3 leading-relaxed">${escapeHtml(p.excerpt)}</p>
+                <div class="mt-4 pt-4 border-t border-[#F7F8F5] flex items-center justify-between">
+                  <span class="text-xs font-medium text-[#102A2E]">${p.readingMinutes} min read</span>
+                  <a href="/blog/${p.slug}" class="text-xs font-bold text-[#167D75] hover:underline">Read guide →</a>
+                </div>
+              </article>`).join('')}
+            </div>
+          </section>
+  `;
+}
+
 function generateSitemaps(distDir: string, publicDir: string, pages: SeoPage[]) {
   // Only indexable pages passing quality gate
   const indexablePages = pages.filter((p) => p.robots === 'index, follow');
@@ -2714,6 +2959,9 @@ function generateSitemaps(distDir: string, publicDir: string, pages: SeoPage[]) 
   );
   const cityPages = indexablePages.filter(
     (p) => p.relativePath.startsWith('cities/') && p.relativePath !== 'cities/index.html'
+  );
+  const statePages = indexablePages.filter(
+    (p) => p.relativePath.startsWith('states/') && p.relativePath !== 'states/index.html'
   );
   const comparisonPages = indexablePages.filter(
     (p) => p.relativePath.startsWith('compare/') && p.relativePath !== 'compare/index.html'
@@ -2764,6 +3012,7 @@ ${items
     { canonicalUrl: `${BASE_URL}/job-offer-comparison`, changefreq: 'weekly', priority: 0.9 },
     { canonicalUrl: `${BASE_URL}/countries`, changefreq: 'weekly', priority: 0.9 },
     { canonicalUrl: `${BASE_URL}/cities`, changefreq: 'weekly', priority: 0.9 },
+    { canonicalUrl: `${BASE_URL}/states`, changefreq: 'weekly', priority: 0.9 },
     { canonicalUrl: `${BASE_URL}/compare`, changefreq: 'weekly', priority: 0.9 },
     { canonicalUrl: `${BASE_URL}/guides`, changefreq: 'weekly', priority: 0.9 },
     ...programmaticHubPages,
@@ -2782,6 +3031,7 @@ ${items
   const mainXml = buildUrlSet(uniqueMainUrls);
   const countriesXml = buildUrlSet(countryPages);
   const citiesXml = buildUrlSet(cityPages);
+  const statesXml = buildUrlSet(statePages);
   const comparisonsXml = buildUrlSet(comparisonPages);
   const guidesXml = buildUrlSet(guidePages);
   const relocationXml = buildUrlSet(relocationPages);
@@ -2812,6 +3062,9 @@ ${items
     <loc>${BASE_URL}/sitemap-cities.xml</loc>
   </sitemap>
   <sitemap>
+    <loc>${BASE_URL}/sitemap-states.xml</loc>
+  </sitemap>
+  <sitemap>
     <loc>${BASE_URL}/sitemap-comparisons.xml</loc>
   </sitemap>
   <sitemap>
@@ -2836,6 +3089,7 @@ ${tier1Locales.map(loc => `  <sitemap>
     { name: 'sitemap-main.xml', content: mainXml },
     { name: 'sitemap-countries.xml', content: countriesXml },
     { name: 'sitemap-cities.xml', content: citiesXml },
+    { name: 'sitemap-states.xml', content: statesXml },
     { name: 'sitemap-comparisons.xml', content: comparisonsXml },
     { name: 'sitemap-guides.xml', content: guidesXml },
     { name: 'sitemap-relocation.xml', content: relocationXml },
@@ -2863,7 +3117,7 @@ ${tier1Locales.map(loc => `  <sitemap>
     fs.writeFileSync(path.join(publicDir, f.name), f.content);
   }
 
-  console.log(`[SEO Generator] Generated sitemap index + ${localeSitemaps.length + 8} segmented sitemaps (${indexablePages.length + mainUrls.length} total URLs).`);
+  console.log(`[SEO Generator] Generated sitemap index + ${localeSitemaps.length + 9} segmented sitemaps (${indexablePages.length + mainUrls.length} total URLs).`);
 }
 
 function writeStaticFiles(distDir: string, publicDir: string) {

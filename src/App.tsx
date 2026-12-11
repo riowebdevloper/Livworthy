@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { SalaryWorthView } from './components/calculator/SalaryWorthView';
 import { HomeEditorialShowcase } from './components/home/HomeEditorialShowcase';
+import { HomeNewsBlog } from './components/home/HomeNewsBlog';
 import { Header, ActiveTab } from './components/layout/Header';
 // Defer below-the-fold Footer to reduce initial JS payload
 const Footer = React.lazy(() =>
@@ -768,6 +769,7 @@ function AppContent() {
               onNavigateToCompare={() => handleSelectTab('compare')}
               onCalculationOutcome={handleSalaryWorthOutcome}
             />
+            <HomeNewsBlog />
             <HomeEditorialShowcase />
           </>
         )}
