@@ -59,6 +59,10 @@ export const FEATURED_IMAGES: Record<string, FeaturedImage> = {
     'guide-dubai-300k.jpg',
     'Dubai skyline and the Burj Khalifa silhouetted at sunset — tax-free in Dubai, not cost-free: AED 300,000 is AED 25,000 a month take-home pay'
   ),
+  '/blog/is-80000-good-salary-in-berlin': img(
+    'guide-berlin-80k.jpg',
+    'Berlin skyline — is \u20ac80,000 a good salary in Berlin? \u20ac4,004 a month take-home pay, about \u20ac2,066 a month left for savings'
+  ),
   '/guides/nyc-100k': img(
     'guide-new-york-100k.jpg',
     'New York City skyline over the Hudson River — $100K salary guide: $5,894 a month take-home pay'

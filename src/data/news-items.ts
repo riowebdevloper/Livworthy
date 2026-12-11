@@ -25,6 +25,31 @@ export interface NewsItem {
 
 export const NEWS_ITEMS: NewsItem[] = [
   {
+    id: 'us-cpi-rent-2026-12-10',
+    headline: 'US inflation is 3.7% \u2014 and rent is still climbing',
+    date: '2026-12-10',
+    summary:
+      'Consumer prices dipped 0.1% in November 2026 but are still up 3.7% on a year ago, the Bureau of Labor Statistics reported on 10 December. Shelter costs rose 3.7% year on year and rent of a primary residence 3.0% \u2014 housing inflation is not cooling even as the headline number softens.',
+    salaryAngle:
+      'What it means for your salary: rent rising 3.0% a year quietly eats a typical pay rise before it reaches savings. The share of take-home pay your rent claims \u2014 not the gross salary \u2014 is the number that decides whether 2027 feels richer.',
+    sourceName: 'US Bureau of Labor Statistics (CPI release)',
+    sourceUrl: 'https://www.bls.gov/news.release/archives/cpi_12102026.htm',
+    internalLink: { label: 'See the Salary-to-Rent Index', url: '/reports/salary-to-rent-index' },
+  },
+  {
+    id: 'fed-rate-hike-2026-12-09',
+    headline: 'The Fed raises rates again \u2014 borrowing gets pricier heading into 2027',
+    date: '2026-12-09',
+    summary:
+      'The Federal Reserve raised its target range by a quarter point to 4\u20134.25% on 9 December 2026, in a unanimous 12\u20130 vote. It is the second hike of 2026, after September, with inflation still running above the Fed\u2019s 2% target.',
+    salaryAngle:
+      'What it means for your salary: higher rates raise the cost of variable-rate debt \u2014 credit cards and some loans \u2014 and keep mortgage costs elevated, which feeds into rents. Savings accounts, at least, finally pay meaningful interest. Watch the share of your paycheck that debt and housing claim in 2027.',
+    sourceName: 'Federal Reserve (FOMC statement)',
+    sourceUrl:
+      'https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm',
+    internalLink: { label: 'Check your take-home pay', url: '/salary-after-tax' },
+  },
+  {
     id: 'us-minimum-wage-bill-25-2026-12-09',
     headline: 'A bill in Congress would take the US federal minimum wage from $7.25 to $25',
     date: '2026-12-09',

@@ -707,6 +707,90 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: 'is-80000-good-salary-in-berlin',
+    title: 'Is €80,000 a Good Salary in Berlin? The Honest Monthly Math',
+    description: '€80,000 in Berlin is €4,004 a month after 39.9% deductions. With typical warm rent of €854, about €2,066 a month can be saved — over half of take-home pay. Here is the full month.',
+    excerpt: '€80,000 in Berlin loses almost 40% before it reaches you — and still ends up one of the strongest savings salaries in Europe. The secret is not the payslip. It is the rent line underneath it.',
+    date: '2026-12-11',
+    category: 'Cost of Living',
+    readingMinutes: 6,
+    heroStats: [
+      { label: 'Gross salary', value: '€80,000 a year', note: 'The offer-letter figure' },
+      { label: 'Total deductions', value: '39.9%', note: 'Wage tax + social contributions' },
+      { label: 'Take-home pay', value: '€4,004 a month', note: 'Steuerklasse I, no church tax' },
+      { label: 'Left for savings', value: '~€2,066 a month', note: 'After €854 warm rent and everyday costs' },
+    ],
+    sections: [
+      {
+        heading: 'The short answer',
+        paragraphs: [
+          '€80,000 in Berlin. Almost 40% of it never reaches your account. So it must be a disappointing salary, right?',
+          'Not quite — and this is the part most salary posts get wrong. They stop at the payslip. Berlin\'s payslip is genuinely heavy, but what happens after the payslip is where this city quietly beats London, New York and even tax-free Dubai on the one measure that decides whether a move builds wealth: the share of your pay you can actually keep.',
+          'So let\'s walk the whole month, the way we do in our [full guide to living on €80K in Berlin](/guides/berlin-80k): what lands, what rent takes, what everyday life costs, and what is still there at the end. If you are weighing a first job or a relocation offer for 2027, this is the arithmetic to sign against — not the gross figure in the offer letter.',
+        ],
+      },
+      {
+        heading: 'Step one: the payslip takes 39.9%',
+        paragraphs: [
+          'Start with the honest bad news. For a single employee in Steuerklasse I — the standard tax class for a single person — with no church tax, €80,000 gross becomes €48,049 a year net. That is €4,004 a month, every month, in twelve equal payments.',
+          'Two blocks come off the top. Wage tax (Lohnsteuer) takes €15,694 a year, calculated under the official tariff published by the [Federal Ministry of Finance](https://www.bundesfinanzministerium.de/Web/DE/Themen/Steuern/Steuerarten/Lohnsteuer/lohnsteuer.html) — you can reproduce the figure in the ministry\'s own [wage-tax calculator](https://www.bmf-steuerrechner.de/). Social contributions take another €16,257: pension, health, unemployment and long-term care insurance, all mandatory, all deducted at source.',
+          'Add them together and 39.9% of the salary is gone before you spend a cent. Next to £75,000 in London, where 27.9% goes and £4,505 a month lands, or $100,000 in New York, where 29.3% goes and $5,894 survives, Berlin\'s first subtraction is the biggest of the three. If the story ended here, Berlin would lose. It does not end here.',
+          'One fairness note before we move on: that €16,257 of social contributions is not money burned. It buys statutory health cover, pension entitlements and unemployment protection — things you would pay for separately, out of take-home pay, in several other countries. The German payslip looks heavy partly because it pre-pays parts of life that other systems bill you for later.',
+        ],
+      },
+      {
+        heading: 'Step two: rent takes only about a fifth',
+        paragraphs: [
+          'Here is where Berlin turns the tables. A typical warm rent — heating and utilities included — for a modest existing-stock flat of around 50 square metres runs about €854 a month. Berlin\'s official rent index, the Mietspiegel, is the reference behind figures like this, and [Destatis, Germany\'s federal statistics office](https://www.destatis.de/EN/Themes/Labour/Earnings/Earnings-Earnings-Differences/Tables/liste-average-gross-monthly-earnings.html), tracks the earnings side of the same equation.',
+          '€854 out of €4,004 take-home pay is about 21% — comfortably inside the old 30% comfort rule that almost no major city manages any more. Our [Salary-to-Rent Index](/reports/salary-to-rent-index) puts New York at 57% of take-home pay and London at 50% at illustrative professional salaries; even on our flagship examples, London\'s £1,774 average rent takes about 39% of take-home and New York\'s $2,655 about 45%. Berlin rent is not cheap in absolute terms, and new-build asking rents run higher. But measured against the salary that actually lands, it is the lightest rent burden of any flagship city we track.',
+          'That single line changes everything downstream. After rent, €3,150 of the month remains — money your actual life, and your savings, get to share.',
+        ],
+      },
+      {
+        heading: 'Step three: everyday costs, and what reaches savings',
+        paragraphs: [
+          'Now the remainder. On the standard single-person basket we use across our city guides — groceries, transport, eating out, the ordinary texture of a comfortable but not extravagant life — everyday costs come to about €1,084 a month. That figure is a modelled basket, not a receipt; your version will differ. The structure is what matters.',
+          '€4,004 in, €854 to rent, €1,084 to everyday life, and €2,066 left for savings. Read that again: on €80,000 in Berlin, a single person can save about 52% of take-home pay — €24,792 over a year. That is not a frugal-living stunt. It is what falls out of the arithmetic when rent takes a fifth of pay instead of a half.',
+          'Compare shares, not converted currencies, because an exchange rate tells you nothing about the life a salary buys. In London on £75,000, about £1,461 a month reaches savings — roughly 32% of take-home. In New York on $100,000, about $1,660, roughly 28%. Even in Dubai, where AED 300,000 arrives tax-free at AED 25,000 a month, Marina rent and everyday costs leave about AED 9,108 — roughly 37%. Berlin\'s 52% beats all three, despite the heaviest payslip of the group. The tax line is not the savings line. Rent is.',
+        ],
+      },
+      {
+        heading: 'The catches, priced in',
+        paragraphs: [
+          'Three catches deserve honesty before you sign anything. First, church tax: the €4,004 figure assumes you are not a registered church member. If you are, church tax comes off on top and monthly net falls. Second, the €854 rent is existing stock; a new-build flat in a fashionable district can cost far more, and every €400 of extra rent comes straight out of that €2,066 savings line. Third, Berlin salaries themselves run below Munich or Frankfurt for many roles — €80,000 is a strong Berlin offer, well above typical full-time earnings, not a starting point to assume.',
+          'None of those catches overturns the verdict; they define its edges. Keep rent near the existing-stock level, know your tax class before you arrive, and the maths holds. Let rent creep toward €1,600 and Berlin becomes merely good instead of exceptional.',
+        ],
+      },
+      {
+        heading: 'So, is €80,000 a good salary in Berlin?',
+        paragraphs: [
+          'Yes — genuinely, measurably good, and better than it looks from the offer letter. The 39.9% deduction rate frightens people off a salary that then saves more of itself than a tax-free one in Dubai. Judge it by the month, not the headline: €4,004 lands, €854 covers warm rent, about €1,084 covers everyday life, and about €2,066 a month is yours to keep.',
+          'If you are comparing offers across cities for 2027, run each one through the same three lines — what lands, what rent takes, what survives. Our [Berlin salary after tax calculator](/salary-after-tax?city=berlin) does the Berlin side instantly, and the [Salary Needed calculator](/salary-needed) works backwards from the life you want to the salary that funds it, in Berlin or anywhere else.',
+          'Berlin will never win the payslip beauty contest. It wins the month. For most people building savings in their first years in a new city, the month is the contest that counts.',
+        ],
+      },
+      {
+        heading: 'Frequently asked questions',
+        paragraphs: [
+          'Is €80,000 a good salary in Berlin? Yes. It pays €4,004 a month after 39.9% deductions for a single employee in Steuerklasse I with no church tax. After about €854 warm rent and roughly €1,084 of everyday costs, saving around €2,066 a month — about 52% of take-home pay — is realistic for a single person.',
+          'What is €80,000 after tax in Berlin? €48,049 a year, or €4,004 a month. Wage tax takes €15,694 and social contributions €16,257, a combined 39.9%. Church tax, if it applies to you, comes off on top.',
+          'How much rent can I afford in Berlin on €80,000? A typical warm rent of about €854 for a modest existing-stock flat is roughly 21% of take-home pay — well inside the 30% rule of thumb. New-build and prime-district flats cost more, and every extra euro of rent reduces the roughly €2,066 a month this salary can otherwise save.',
+          'Is €80,000 in Berlin better than £75,000 in London? Compare savings shares, not converted currencies. Berlin saves about 52% of take-home pay (€2,066 of €4,004); London on £75,000 saves about 32% (£1,461 of £4,505, after £1,774 rent). Berlin\'s deductions are heavier, but its rent burden is far lighter — and rent is what decides the savings line.',
+        ],
+      },
+    ],
+    callout: {
+      title: 'The one-line version',
+      text: '€80,000 in Berlin is €4,004 a month after 39.9% deductions — keep warm rent near €854 and about €2,066 a month, over half your take-home pay, reaches savings.',
+    },
+    related: [
+      { label: 'Berlin Salary After Tax Calculator', href: '/salary-after-tax?city=berlin', kind: 'calculator' },
+      { label: 'Salary Needed Calculator', href: '/salary-needed', kind: 'calculator' },
+      { label: 'Guide: Living on €80K in Berlin', href: '/guides/berlin-80k', kind: 'guide' },
+      { label: 'Salary-to-Rent Index', href: '/reports/salary-to-rent-index', kind: 'report' },
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
