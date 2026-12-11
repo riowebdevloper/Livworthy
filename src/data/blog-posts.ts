@@ -230,7 +230,7 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: 'is-aed-300k-salary-good-in-dubai',
     title: 'Is AED 300,000 a Good Salary in Dubai? The Honest Monthly Math',
     description:
-      'Yes — AED 300,000 in Dubai means AED 25,000 a month, fully tax-free. After AED 7,200 Marina rent and everyday costs, about AED 9,200 a month can reach savings. Here is the full breakdown.',
+      'Yes — AED 300,000 in Dubai means AED 25,000 a month, fully tax-free. After AED 7,292 Marina rent and everyday costs, about AED 9,108 a month can reach savings. Here is the full breakdown.',
     excerpt:
       'AED 300,000 sounds impressive, but the real story is what survives the month. In Dubai, unusually, the whole salary survives payday — so the only question left is what the city takes back.',
     date: '2026-12-07',
@@ -240,14 +240,14 @@ export const BLOG_POSTS: BlogPost[] = [
       { label: 'Gross salary (Dubai offer)', value: 'AED 300,000 / year', note: 'The number on the offer letter' },
       { label: 'Personal income tax', value: '0%', note: 'No tax withheld from wages' },
       { label: 'Net take-home', value: 'AED 25,000 / month', note: 'Gross and net are the same number' },
-      { label: 'Left for savings', value: '~AED 9,200 / month', note: 'After Marina rent of AED 7,200' },
+      { label: 'Left for savings', value: '~AED 9,108 / month', note: 'After Marina rent of AED 7,292' },
     ],
     sections: [
       {
         heading: 'The short answer',
         paragraphs: [
           'Okay so, let\'s start with the answer, because this one is refreshingly simple. Yes, AED 300,000 is a good salary in Dubai — a strong professional salary, in fact. It pays AED 25,000 a month, and because the UAE charges no personal income tax on wages, that full AED 25,000 is what lands in your account. There is no smaller, sadder number hiding underneath it.',
-          'After a typical one-bedroom rent in Dubai Marina and a comfortable everyday lifestyle, roughly AED 9,200 a month is left over for savings. That is about 37% of everything you earn, saved without living like a monk. Very few cities let a salaried employee do that, and it is exactly why so many people treat a Dubai posting as a few-year wealth-building move rather than just a job change.',
+          'After a typical one-bedroom rent in Dubai Marina and a comfortable everyday lifestyle, roughly AED 9,108 a month is left over for savings. That is about 37% of everything you earn, saved without living like a monk. Very few cities let a salaried employee do that, and it is exactly why so many people treat a Dubai posting as a few-year wealth-building move rather than just a job change.',
           'But hold on. If the math is that simple, why do people still get Dubai offers wrong? Because "tax-free" makes the headline number feel like the whole story, and it isn\'t. The salary is only half the equation — the city is the other half. So let\'s walk the month properly, line by line, the way your bank account will.',
         ],
       },
@@ -262,16 +262,16 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'Step two: the rent — where Dubai actually takes its cut',
         paragraphs: [
-          'So if tax takes nothing, what does? Rent, mostly — the same villain as every other expensive city, just with a smaller appetite here. A typical one-bedroom in Dubai Marina, one of the most popular areas for relocating professionals, runs about AED 7,200 a month. Dubai\'s own [Land Department](https://dubailand.gov.ae/en/) publishes the official rental index for the city, and Marina sits firmly at the premium end of it.',
-          'Now do the share math, because this is where Dubai quietly wins. AED 7,200 out of AED 25,000 is about 29% of take-home pay. Compare that with the cities people usually weigh against Dubai: in New York, a typical rent eats about 45% of take-home, and in London roughly 43%. Our [2026 Salary-to-Rent Index](/reports/salary-to-rent-index) measures this squeeze across the world\'s major metros, and it is the single best predictor of whether a salary feels comfortable or tight. Under 30% is the textbook comfort zone — and on AED 300,000, even a Marina address keeps you inside it.',
+          'So if tax takes nothing, what does? Rent, mostly — the same villain as every other expensive city, just with a smaller appetite here. A typical one-bedroom in Dubai Marina, one of the most popular areas for relocating professionals, runs about AED 7,292 a month. Dubai\'s own [Land Department](https://dubailand.gov.ae/en/) publishes the official rental index for the city, and Marina sits firmly at the premium end of it.',
+          'Now do the share math, because this is where Dubai quietly wins. AED 7,292 out of AED 25,000 is about 29% of take-home pay. Compare that with the cities people usually weigh against Dubai: in New York, a typical rent eats about 45% of take-home, and in London roughly 43%. Our [2026 Salary-to-Rent Index](/reports/salary-to-rent-index) measures this squeeze across the world\'s major metros, and it is the single best predictor of whether a salary feels comfortable or tight. Under 30% is the textbook comfort zone — and on AED 300,000, even a Marina address keeps you inside it.',
           'After rent, AED 17,800 of the month remains. That is the money your actual life has to fit into: groceries, transport, utilities, eating out, travel, all of it.',
         ],
       },
       {
         heading: 'Step three: what is left at the end of the month?',
         paragraphs: [
-          'Here is the honest remainder. On the standard single-person basket we use in our [full guide to living on AED 300K in Dubai](/guides/dubai-300k) — Marina rent plus a comfortable but not extravagant everyday lifestyle — about AED 9,200 a month survives to savings. Work it backwards and you can see the shape of the month: AED 25,000 in, AED 7,200 to rent, roughly AED 8,600 to everything else, AED 9,200 kept.',
-          'Sit with that savings figure for a second, because it is the whole argument. AED 9,200 a month is AED 110,400 over a year — more than a third of the entire salary, banked. Run that for a three-year posting and you have set aside over AED 330,000, before any investment returns, on a salary that also funded a waterfront apartment and a normal social life.',
+          'Here is the honest remainder. On the standard single-person basket we use in our [full guide to living on AED 300K in Dubai](/guides/dubai-300k) — Marina rent plus a comfortable but not extravagant everyday lifestyle — about AED 9,108 a month survives to savings. Work it backwards and you can see the shape of the month: AED 25,000 in, AED 7,292 to rent, roughly AED 8,600 to everything else, AED 9,108 kept.',
+          'Sit with that savings figure for a second, because it is the whole argument. AED 9,108 a month is AED 109,296 over a year — more than a third of the entire salary, banked. Run that for a three-year posting and you have set aside over AED 330,000, before any investment returns, on a salary that also funded a waterfront apartment and a normal social life.',
           'And notice why it works. It is not that Dubai is cheap — Marina rent is not cheap by any global standard. It works because two things are true at once: the tax line is zero, and the rent share stays under 30%. Remove either one and the savings collapse. That is the real lesson to carry into any offer comparison, in any city.',
         ],
       },
@@ -286,24 +286,24 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'So what could make AED 300K feel tight?',
         paragraphs: [
-          'Fair question — because for some people, it does. The AED 9,200 savings figure assumes the standard single-person basket. Add a partner who is not working, children in fee-paying schools, a second car, or a taste for the city\'s very expensive weekends, and the remainder shrinks fast. Dubai is exceptionally good at offering you ways to spend the money it just let you keep.',
-          'The other trap is the rent line itself. AED 7,200 is a typical Marina one-bedroom — move up to a larger place, a prime tower or a villa community, and rent can quietly climb past the 30% comfort line and start eating the savings that made the move worthwhile. The salary does not change. The lifestyle attached to it does. Guard the rent share and the math in this article holds; let it drift and it doesn\'t.',
+          'Fair question — because for some people, it does. The AED 9,108 savings figure assumes the standard single-person basket. Add a partner who is not working, children in fee-paying schools, a second car, or a taste for the city\'s very expensive weekends, and the remainder shrinks fast. Dubai is exceptionally good at offering you ways to spend the money it just let you keep.',
+          'The other trap is the rent line itself. AED 7,292 is a typical Marina one-bedroom — move up to a larger place, a prime tower or a villa community, and rent can quietly climb past the 30% comfort line and start eating the savings that made the move worthwhile. The salary does not change. The lifestyle attached to it does. Guard the rent share and the math in this article holds; let it drift and it doesn\'t.',
           'See what I mean? AED 300,000 is a genuinely strong salary — but its strength is not automatic. It comes from the combination of zero tax and a controlled rent line. Protect those two things and Dubai pays you back every single month.',
         ],
       },
       {
         heading: 'Frequently asked questions',
         paragraphs: [
-          'Is AED 300,000 a good salary in Dubai? Yes. It is a strong professional salary that pays AED 25,000 a month with no income tax withheld. After AED 7,200 for a Dubai Marina one-bedroom and everyday living costs, saving around AED 9,200 a month — roughly 37% of pay — is realistic for a single person.',
+          'Is AED 300,000 a good salary in Dubai? Yes. It is a strong professional salary that pays AED 25,000 a month with no income tax withheld. After AED 7,292 for a Dubai Marina one-bedroom and everyday living costs, saving around AED 9,108 a month — roughly 37% of pay — is realistic for a single person.',
           'How much tax do you pay on a salary in Dubai? None. The UAE has no personal income tax, so an AED 300,000 salary is paid in full: AED 25,000 a month lands in your account. VAT on spending and corporate tax on businesses exist, but neither is deducted from an employee\'s wages, and there is no personal tax return to file on employment income.',
-          'How much can I save a month in Dubai on AED 300,000? Around AED 9,200 a month on the standard single-person basket — that is what remains of AED 25,000 after AED 7,200 Marina rent and roughly AED 8,600 of everyday living costs. Over a year, that is about AED 110,400 set aside.',
+          'How much can I save a month in Dubai on AED 300,000? Around AED 9,108 a month on the standard single-person basket — that is what remains of AED 25,000 after AED 7,292 Marina rent and roughly AED 8,600 of everyday living costs. Over a year, that is about AED 109,296 set aside.',
           'What salary do you need to live comfortably in Dubai? Comfort in Dubai is mostly a rent question. At AED 300,000, Marina rent is only about 29% of take-home pay, comfortably inside the 30% guideline, with strong savings on top. Lower salaries can work too, but the savings shrink quickly as rent takes a bigger share of a smaller, still tax-free, paycheck.',
         ],
       },
     ],
     callout: {
       title: 'The one-line version',
-      text: 'AED 300,000 in Dubai is AED 25,000 a month, fully tax-free — keep rent near AED 7,200 and about AED 9,200 a month reaches savings. Zero tax plus a controlled rent line is the whole trick.',
+      text: 'AED 300,000 in Dubai is AED 25,000 a month, fully tax-free — keep rent near AED 7,292 and about AED 9,108 a month reaches savings. Zero tax plus a controlled rent line is the whole trick.',
     },
     related: [
       { label: 'Dubai Salary After Tax Calculator', href: '/salary-after-tax?city=dubai', kind: 'calculator' },
@@ -316,7 +316,7 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: 'is-75000-good-salary-london',
     title: 'Is £75,000 a Good Salary in London? The Honest Monthly Math',
     description:
-      'Yes — £75,000 in London is a strong professional salary. It pays £4,505 a month after tax. After £1,950 Zone 2 rent and everyday costs, about £1,285 a month can reach savings. Here is the full breakdown.',
+      'Yes — £75,000 in London is a strong professional salary. It pays £4,505 a month after tax. After £1,774 average London rent (ONS, Oct 2026) and everyday costs, about £1,461 a month can reach savings. Here is the full breakdown.',
     excerpt:
       '£75,000 sounds like serious money, and in London it is — just not in the way the headline suggests. The real question is what survives tax, rent and the Tube, and what is left standing at the end of the month.',
     date: '2026-12-08',
@@ -326,13 +326,13 @@ export const BLOG_POSTS: BlogPost[] = [
       { label: 'Gross salary (London offer)', value: '£75,000 / year', note: 'The number on the offer letter' },
       { label: 'Total deductions', value: '27.9%', note: 'Income tax + National Insurance' },
       { label: 'Net take-home', value: '£4,505 / month', note: 'The number you actually live on' },
-      { label: 'Left for savings', value: '~£1,285 / month', note: 'After Zone 2 rent of £1,950' },
+      { label: 'Left for savings', value: '~£1,461 / month', note: 'After average rent of £1,774 (ONS Oct 2026)' },
     ],
     sections: [
       {
         heading: 'The short answer',
         paragraphs: [
-          'Okay so, let\'s start with the answer. Yes, £75,000 is a good salary in London — a genuinely strong professional salary, well above what most people in the city earn. It pays £4,505 a month after tax, and after a typical Zone 2 rent and a comfortable everyday lifestyle, roughly £1,285 a month is left over for savings, before council tax. That is a life with real breathing room in it, not a life spent watching the bank balance.',
+          'Okay so, let\'s start with the answer. Yes, £75,000 is a good salary in London — a genuinely strong professional salary, well above what most people in the city earn. It pays £4,505 a month after tax, and after average London rent and a comfortable everyday lifestyle, roughly £1,461 a month is left over for savings. That is a life with real breathing room in it, not a life spent watching the bank balance.',
           'But hold on, because there is a catch hiding inside that sentence, and it is the same catch we find in almost every expensive city. The salary is strong. The rent is stronger. On £75,000, a typical one-bedroom rent takes about 43% of your take-home pay — and that one line item, more than tax, more than anything else, decides whether this salary feels comfortable or quietly tight.',
           'So let\'s do what the offer letter doesn\'t: walk the month properly, line by line, from the £75,000 headline down to the money that is actually yours to keep.',
         ],
@@ -348,7 +348,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'Step two: the rent — where London takes its real cut',
         paragraphs: [
-          'Here is the line that runs the whole budget. A typical one-bedroom flat in Zone 2 — the ring of neighbourhoods most professionals actually live in — rents for about £1,950 a month. Set that against £4,505 of take-home pay and rent alone takes roughly 43% of everything you earn after tax. Before groceries, before transport, before a single night out, nearly half the month is spoken for.',
+          'Here is the line that runs the whole budget. The average one-bedroom flat in London rents for about £1,774 a month (ONS, Oct 2026, all tenancies — new lets typically cost more). Set that against £4,505 of take-home pay and rent alone takes roughly 39% of everything you earn after tax. Before groceries, before transport, before a single night out, nearly half the month is spoken for.',
           'To feel how steep that is, compare it with the 30% rule of thumb financial advisers like to quote: housing should cost no more than 30% of take-home pay. On £75,000 in London, a typical Zone 2 rent breaks that rule by thirteen points. Our [2026 Salary-to-Rent Index](/reports/salary-to-rent-index) measures this squeeze across the world\'s major metros, and London sits near the top of it, alongside New York. This is not a sign you are doing anything wrong. It is simply what the city charges for a front door of your own.',
           'After rent, £2,555 of the month remains. That is the money your actual life has to fit into — food, transport, bills, fun, all of it.',
         ],
@@ -356,8 +356,8 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'Step three: what is left at the end of the month?',
         paragraphs: [
-          'Now the honest remainder. On the standard single-person basket we use in our [full guide to living on £75K in London](/guides/london-75k) — Zone 2 rent plus about £1,270 a month of everyday living costs, including [Transport for London](https://tfl.gov.uk/fares/) travel — roughly £1,285 a month survives to savings. Work it backwards and the shape of the month is clear: £4,505 in, £1,950 to rent, £1,270 to everything else, £1,285 kept.',
-          'One honest caveat, because it changes the final number: that £1,285 is before [council tax](https://www.gov.uk/council-tax), which varies a lot by borough and is not included in the basket. Depending on where you live, council tax will take a real bite out of that remainder. Even so, saving somewhere around a quarter of your take-home pay in one of the world\'s most expensive cities is a strong position to be in. Over a year, £1,285 a month is more than £15,000 set aside.',
+          'Now the honest remainder. On the standard single-person basket we use in our [full guide to living on £75K in London](/guides/london-75k) — average rent plus about £1,270 a month of everyday living costs, including [Transport for London](https://tfl.gov.uk/fares/) travel — roughly £1,461 a month survives to savings. Work it backwards and the shape of the month is clear: £4,505 in, £1,774 to rent, £1,270 to everything else, £1,461 kept.',
+          'One honest caveat, because it changes the final number: that £1,461 is after a typical [council tax](https://www.gov.uk/council-tax) line in the basket, but council tax varies a lot by borough and band. Depending on where you live, it can take a bigger bite out of that remainder. Even so, saving somewhere around a quarter of your take-home pay in one of the world\'s most expensive cities is a strong position to be in. Over a year, £1,461 a month is more than £17,500 set aside.',
           'See what I mean? £75,000 in London is not rich, and anyone who tells you it feels rich has not paid Zone 2 rent lately. But it is comfortable, and it saves. Those are two different claims, and both of them are true.',
         ],
       },
@@ -372,7 +372,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'So what could make £75K feel tight?',
         paragraphs: [
-          'Fair question — because for some people, it does. The £1,285 savings figure assumes the standard single-person basket and a typical Zone 2 rent. Push the rent up — a prime Zone 1 address, a larger flat, a building with a concierge and a gym — and the remainder shrinks fast, because rent is already the biggest line in the budget. Every extra £200 of rent is £200 straight off the savings.',
+          'Fair question — because for some people, it does. The £1,461 savings figure assumes the standard single-person basket and average London rent. Push the rent up — a prime Zone 1 address, a larger flat, a building with a concierge and a gym — and the remainder shrinks fast, because rent is already the biggest line in the budget. Every extra £200 of rent is £200 straight off the savings.',
           'The other squeeze is life stage. Supporting a partner on one income, paying for childcare, or running a car in a city built around the Tube will each eat into that remainder in ways the standard basket does not capture. None of that makes £75,000 a bad salary. It just means the comfort it buys depends on the life attached to it — which is true of every salary, in every city we have ever run the numbers for.',
           'Guard the rent line, and the math in this article holds. Let it drift upward because the salary "should" afford it, and London will happily take the difference.',
         ],
@@ -380,16 +380,16 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'Frequently asked questions',
         paragraphs: [
-          'Is £75,000 a good salary in London? Yes. It is a strong professional salary that pays £4,505 a month after income tax and National Insurance. After £1,950 for a typical Zone 2 one-bedroom and everyday living costs, saving around £1,285 a month before council tax is realistic for a single person.',
+          'Is £75,000 a good salary in London? Yes. It is a strong professional salary that pays £4,505 a month after income tax and National Insurance. After £1,774 for an average London one-bedroom (ONS, Oct 2026) and everyday living costs, saving around £1,461 a month is realistic for a single person.',
           'How much is £75,000 a year after tax in London? About £54,057 a year, or £4,505 a month. Total deductions come to 27.9% of gross under PAYE income tax and National Insurance, so a little over a quarter of the headline salary never reaches your account.',
-          'How much rent can I afford on a £75K salary in London? A typical Zone 2 one-bedroom at £1,950 a month is about 43% of the £4,505 take-home pay — above the 30% rule of thumb, but normal for London. Staying near that level is what leaves roughly £1,285 a month for savings; every £200 more in rent comes straight off that figure.',
-          'Can I save money living in London on £75,000? Yes. On the standard single-person basket, about £1,285 a month — over £15,000 a year — can reach savings before council tax. The rent line is the swing factor: control it, and £75K saves well; let it climb, and the savings are the first thing to go.',
+          'How much rent can I afford on a £75K salary in London? An average London one-bedroom at £1,774 a month (ONS, Oct 2026) is about 39% of the £4,505 take-home pay — above the 30% rule of thumb, but normal for London. Staying near that level is what leaves roughly £1,461 a month for savings; every £200 more in rent comes straight off that figure.',
+          'Can I save money living in London on £75,000? Yes. On the standard single-person basket, about £1,461 a month — over £17,500 a year — can reach savings. The rent line is the swing factor: control it, and £75K saves well; let it climb, and the savings are the first thing to go.',
         ],
       },
     ],
     callout: {
       title: 'The one-line version',
-      text: '£75,000 in London is £4,505 a month after tax — keep rent near £1,950 and about £1,285 a month reaches savings. The salary is strong; the rent line decides whether it feels that way.',
+      text: '£75,000 in London is £4,505 a month after tax — keep rent near £1,774 and about £1,461 a month reaches savings. The salary is strong; the rent line decides whether it feels that way.',
     },
     related: [
       { label: 'London Salary After Tax Calculator', href: '/salary-after-tax?city=london', kind: 'calculator' },
@@ -402,7 +402,7 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: 'is-100000-good-salary-in-toronto',
     title: 'Is CA$100,000 a Good Salary in Toronto? The Honest Monthly Math',
     description:
-      'Yes — CA$100,000 in Toronto pays CA$6,184 a month after tax. After CA$2,450 rent and everyday costs, about CA$1,988 a month can reach savings. Here is the full breakdown.',
+      'Yes — CA$100,000 in Toronto pays CA$6,184 a month after tax. After CA$2,382 rent (new condo lease, TRREB Q3 2026) and everyday costs, about CA$2,056 a month can reach savings. Here is the full breakdown.',
     excerpt:
       'Six figures in Toronto is a real milestone — but the milestone and the monthly reality are two different things. Here is what CA$100,000 actually leaves you after tax, rent and a normal month of living.',
     date: '2026-12-08',
@@ -412,13 +412,13 @@ export const BLOG_POSTS: BlogPost[] = [
       { label: 'Gross salary (Toronto offer)', value: 'CA$100,000 / year', note: 'The number on the offer letter' },
       { label: 'Total deductions', value: '25.8%', note: 'Federal + Ontario tax, CPP and EI' },
       { label: 'Net take-home', value: 'CA$6,184 / month', note: 'CA$74,206 a year after deductions' },
-      { label: 'Left for savings', value: '~CA$1,988 / month', note: 'After typical rent of CA$2,450' },
+      { label: 'Left for savings', value: '~CA$2,056 / month', note: 'After new-lease rent of CA$2,382 (TRREB Q3 2026)' },
     ],
     sections: [
       {
         heading: 'The short answer',
         paragraphs: [
-          'Okay so, let\'s not bury the answer. Yes, CA$100,000 is a good salary in Toronto — a genuinely solid professional salary that puts a single earner in a comfortable position. It pays CA$6,184 a month after tax, and after a typical one-bedroom rent and a normal everyday lifestyle, roughly CA$1,988 a month is left over for savings. That is close to a third of your take-home pay, saved, in one of the most expensive cities in Canada. Not many big-city salaries can say that.',
+          'Okay so, let\'s not bury the answer. Yes, CA$100,000 is a good salary in Toronto — a genuinely solid professional salary that puts a single earner in a comfortable position. It pays CA$6,184 a month after tax, and after a typical one-bedroom rent and a normal everyday lifestyle, roughly CA$2,056 a month is left over for savings. That is close to a third of your take-home pay, saved, in one of the most expensive cities in Canada. Not many big-city salaries can say that.',
           'But hold on, because Toronto has a way of making six figures feel smaller than they sound. The rent line is heavy, groceries are not cheap, and anyone who has apartment-hunted downtown lately knows the sticker shock is real. So the honest question is not whether CA$100,000 sounds good. It is what survives the month.',
           'Let\'s walk it properly, line by line — the same way your bank account will.',
         ],
@@ -434,7 +434,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'Step two: the rent — Toronto\'s real tax',
         paragraphs: [
-          'Here is the line that runs the whole budget. A typical one-bedroom in Toronto rents for about CA$2,450 a month — [CMHC\'s rental market reports](https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/market-reports/rental-market-reports-major-centres) track exactly this market, and downtown buildings sit at the top of it. Set CA$2,450 against CA$6,184 of take-home pay and rent alone takes about 40% of everything you earn after tax.',
+          'Here is the line that runs the whole budget. A new one-bedroom condo lease in Toronto runs about CA$2,382 a month (TRREB, Q3 2026) — existing purpose-built tenants average far less, CA$1,750 per CMHC (Oct 2026), but a newcomer signing today faces the new-lease figure. Set CA$2,382 against CA$6,184 of take-home pay and rent alone takes about 39% of everything you earn after tax.',
           'That is above the 30% rule of thumb financial advisers like to quote, and it is worth being honest about that. But here is the part people miss: 40% is actually gentler than the cities Toronto usually gets compared with. In New York, a typical rent eats about 45% of take-home pay on a $100,000 salary. In London, on £75,000, it is roughly 43%. Our [2026 Salary-to-Rent Index](/reports/salary-to-rent-index) measures this squeeze across the world\'s major metros, and Toronto, for all its rent headlines, is not the worst offender on it.',
           'After rent, CA$3,734 of the month remains. That is the money your actual life has to fit into — groceries, transit, bills, eating out, all of it.',
         ],
@@ -442,8 +442,8 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'Step three: what is left at the end of the month?',
         paragraphs: [
-          'Now the honest remainder. On the standard single-person basket we use in our [full guide to living on CA$100K in Toronto](/guides/toronto-100k) — CA$2,450 rent plus about CA$1,746 a month of everyday living costs — roughly CA$1,988 a month survives to savings. Work it backwards and the shape of the month is clear: CA$6,184 in, CA$2,450 to rent, CA$1,746 to everything else, CA$1,988 kept.',
-          'Sit with that savings figure for a second, because it is the strongest part of the Toronto story. CA$1,988 a month is CA$23,856 over a year — about 32% of take-home pay. Save at that rate and a down payment stops being a fantasy and becomes a timeline. It is not Dubai territory, where a tax-free salary can save 37% of pay, as we showed in [our AED 300,000 in Dubai breakdown](/blog/is-aed-300k-salary-good-in-dubai). But for a taxed, high-rent, North American city, it is a genuinely strong position.',
+          'Now the honest remainder. On the standard single-person basket we use in our [full guide to living on CA$100K in Toronto](/guides/toronto-100k) — CA$2,382 rent plus about CA$1,746 a month of everyday living costs — roughly CA$2,056 a month survives to savings. Work it backwards and the shape of the month is clear: CA$6,184 in, CA$2,382 to rent, CA$1,746 to everything else, CA$2,056 kept.',
+          'Sit with that savings figure for a second, because it is the strongest part of the Toronto story. CA$2,056 a month is CA$24,672 over a year — about 33% of take-home pay. Save at that rate and a down payment stops being a fantasy and becomes a timeline. It is not Dubai territory, where a tax-free salary can save 37% of pay, as we showed in [our AED 300,000 in Dubai breakdown](/blog/is-aed-300k-salary-good-in-dubai). But for a taxed, high-rent, North American city, it is a genuinely strong position.',
           'See what I mean? CA$100,000 in Toronto does not make you rich, and it will not buy you a house on one income. But it is comfortable, and it saves. Those are two different claims, and both of them are true.',
         ],
       },
@@ -458,7 +458,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'So what could make CA$100K feel tight?',
         paragraphs: [
-          'Fair question — because for some people, it does. The CA$1,988 savings figure assumes the standard single-person basket and a typical rent. Push the rent up — a prime downtown tower, a larger place, a building with a concierge and a gym — and the remainder shrinks fast, because rent is already the biggest line in the budget. Every extra CA$300 of rent is CA$300 straight off the savings.',
+          'Fair question — because for some people, it does. The CA$2,056 savings figure assumes the standard single-person basket and a typical rent. Push the rent up — a prime downtown tower, a larger place, a building with a concierge and a gym — and the remainder shrinks fast, because rent is already the biggest line in the budget. Every extra CA$300 of rent is CA$300 straight off the savings.',
           'The other squeeze is life stage. Supporting a partner on one income, paying for childcare, or running a car in a city where parking alone is a budget line will each eat into that remainder in ways the standard basket does not capture. And the honest caveat about Toronto specifically: this salary rents comfortably and saves well, but homeownership in the city generally still needs two incomes. That is not a failure of the salary. It is a fact about the housing market it has to live in.',
           'Guard the rent line, and the math in this article holds. Let it drift upward because six figures "should" afford it, and Toronto will happily take the difference.',
         ],
@@ -466,16 +466,16 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'Frequently asked questions',
         paragraphs: [
-          'Is CA$100,000 a good salary in Toronto? Yes. It is a solid professional salary that pays CA$6,184 a month after federal and Ontario tax, CPP and EI. After CA$2,450 for a typical one-bedroom and everyday living costs, saving around CA$1,988 a month — about 32% of take-home pay — is realistic for a single person.',
+          'Is CA$100,000 a good salary in Toronto? Yes. It is a solid professional salary that pays CA$6,184 a month after federal and Ontario tax, CPP and EI. After CA$2,382 for a new one-bedroom condo lease and everyday living costs, saving around CA$2,056 a month — about 33% of take-home pay — is realistic for a single person.',
           'How much is CA$100,000 a year after tax in Toronto? About CA$74,206 a year, or CA$6,184 a month. Total deductions come to 25.8% of gross: roughly CA$13,302 federal tax, CA$6,723 Ontario tax, CA$4,646 in CPP contributions and CA$1,123 in EI premiums.',
-          'How much rent can I afford on a CA$100K salary in Toronto? A typical one-bedroom at CA$2,450 a month is about 40% of the CA$6,184 take-home pay — above the 30% rule of thumb, but normal for Toronto and gentler than New York or London. Staying near that level is what leaves roughly CA$1,988 a month for savings.',
-          'Can I save money living in Toronto on CA$100,000? Yes. On the standard single-person basket, about CA$1,988 a month — CA$23,856 a year — can reach savings. The rent line is the swing factor: control it, and CA$100K saves well; let it climb, and the savings are the first thing to go.',
+          'How much rent can I afford on a CA$100K salary in Toronto? A new one-bedroom condo lease at CA$2,382 a month (TRREB, Q3 2026) is about 39% of the CA$6,184 take-home pay — above the 30% rule of thumb, but normal for Toronto and gentler than New York or London. Staying near that level is what leaves roughly CA$2,056 a month for savings.',
+          'Can I save money living in Toronto on CA$100,000? Yes. On the standard single-person basket, about CA$2,056 a month — CA$24,672 a year — can reach savings. The rent line is the swing factor: control it, and CA$100K saves well; let it climb, and the savings are the first thing to go.',
         ],
       },
     ],
     callout: {
       title: 'The one-line version',
-      text: 'CA$100,000 in Toronto is CA$6,184 a month after tax — keep rent near CA$2,450 and about CA$1,988 a month reaches savings. It will not buy a house on one income, but it rents comfortably and saves about a third of take-home pay.',
+      text: 'CA$100,000 in Toronto is CA$6,184 a month after tax — keep rent near CA$2,382 and about CA$2,056 a month reaches savings. It will not buy a house on one income, but it rents comfortably and saves about a third of take-home pay.',
     },
     related: [
       { label: 'Toronto Salary After Tax Calculator', href: '/salary-after-tax?city=toronto', kind: 'calculator' },
@@ -547,8 +547,8 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: 'What it looks like on real flagship salaries',
         paragraphs: [
           'Index percentages can feel abstract, so here is the same squeeze on the concrete salaries we verify line by line. In New York, $100,000 pays $5,894 a month after 29.3% in deductions. A typical one-bedroom at $2,655 takes about 45% of that, and after everyday costs roughly $1,650 a month is left for savings. Better than the index figure — because $100K is above the illustrative salary we benchmark — but still nowhere near 30%.',
-          'London tells a similar story. On £75,000, take-home pay is £4,505 a month; a typical £1,950 rent takes about 43% of it, leaving around £1,285 a month to save, as we show in [our London £75K guide](/guides/london-75k). Toronto is gentler: CA$100,000 pays CA$6,184 a month, rent of CA$2,450 takes about 40%, and about CA$1,988 survives to savings — the math from [yesterday\'s Toronto breakdown](/blog/is-100000-good-salary-in-toronto), with [CMHC rental market data](https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/market-reports/rental-market-reports-major-centres) behind the rent line.',
-          'And then there is Dubai, the outlier that proves the tax point. AED 300,000 a year is AED 25,000 a month with zero income tax deducted. A typical Marina one-bedroom at AED 7,200 takes only about 29% of it, and roughly AED 9,200 a month reaches savings, as our [Dubai AED 300K guide](/guides/dubai-300k) walks through. Same professional life, completely different rent share — because the salary arrives whole.',
+          'London tells a similar story. On £75,000, take-home pay is £4,505 a month; a typical £1,774 rent (ONS average, Oct 2026) takes about 39% of it, leaving around £1,461 a month to save, as we show in [our London £75K guide](/guides/london-75k). Toronto is gentler: CA$100,000 pays CA$6,184 a month, rent of CA$2,382 (new condo lease, TRREB Q3 2026) takes about 39%, and about CA$2,056 survives to savings — the math from [yesterday\'s Toronto breakdown](/blog/is-100000-good-salary-in-toronto).',
+          'And then there is Dubai, the outlier that proves the tax point. AED 300,000 a year is AED 25,000 a month with zero income tax deducted. A typical Marina one-bedroom at AED 7,292 takes only about 29% of it, and roughly AED 9,108 a month reaches savings, as our [Dubai AED 300K guide](/guides/dubai-300k) walks through. Same professional life, completely different rent share — because the salary arrives whole.',
         ],
       },
       {
@@ -564,7 +564,7 @@ export const BLOG_POSTS: BlogPost[] = [
         paragraphs: [
           'How much of my salary should go to rent? The long-standing rule of thumb is no more than 30% of income, and we would apply it to take-home pay, not gross. In practice, our 2026 index finds typical one-bedroom rents taking 30% of take-home pay in Austin, 34% in Dubai, 51% in Toronto, 55% in London and 57% in New York City — so in most major metros, 40–50% is the current reality.',
           'Is it bad if rent is half my salary? It is a warning sign, not a personal failure. Above 50% of take-home pay, very little room remains for savings after essentials. In our index, Toronto (51%), Munich (54%), London (55%) and New York (57%) all sit in that zone at illustrative professional salaries.',
-          'Which city is kindest to renters? Of the ten cities we measured, Austin (30%), Zurich (32%) and Dubai (34%) keep rent closest to the 30% rule. Dubai benefits from zero income tax: on AED 300,000 a year, take-home pay is the full AED 25,000 a month, so a typical AED 7,200 rent is only about 29% of it.',
+          'Which city is kindest to renters? Of the ten cities we measured, Austin (30%), Zurich (32%) and Dubai (34%) keep rent closest to the 30% rule. Dubai benefits from zero income tax: on AED 300,000 a year, take-home pay is the full AED 25,000 a month, so a typical AED 7,292 rent is only about 29% of it.',
           'Should I calculate rent as a share of gross or net salary? Net, always. Rent is paid from money that actually lands in your account. On $100,000 in New York, for example, take-home pay is $5,894 a month after 29.3% deductions, so a $2,655 rent is about 45% of real income — far above what the gross figure suggests.',
         ],
       },
@@ -583,7 +583,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'dubai-tax-free-salary-not-cost-free',
     title: 'Tax-Free in Dubai, But Not Cost-Free: What AED 300,000 Really Leaves You',
-    description: 'AED 300,000 in Dubai is AED 25,000 a month with 0% income tax. After AED 7,200 Marina rent and everyday costs, about AED 9,200 can be saved. Here is where the rest goes.',
+    description: 'AED 300,000 in Dubai is AED 25,000 a month with 0% income tax. After AED 7,292 Marina rent and everyday costs, about AED 9,108 can be saved. Here is where the rest goes.',
     excerpt: 'AED 300,000 in Dubai, with zero income tax, sounds like the whole salary is yours. The payslip really does arrive whole — but tax-free describes your payslip, not your life. Here is what is still there at the end of the month.',
     date: '2026-12-10',
     category: 'Cost of Living',
@@ -606,8 +606,8 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         label: 'Left for savings',
-        value: '~AED 9,200 a month',
-        note: 'After AED 7,200 Marina rent and everyday costs',
+        value: '~AED 9,108 a month',
+        note: 'After AED 7,292 Marina rent and everyday costs',
       },
     ],
     sections: [
@@ -631,8 +631,8 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'Step two: rent takes the first real bite',
         paragraphs: [
-          'Rent is the biggest line, same as everywhere. A typical one-bedroom in Dubai Marina — where a lot of relocating professionals land first — runs about AED 7,200 a month. Dubai\'s [Land Department](https://dubailand.gov.ae/en/) publishes the official rental index behind numbers like this, and Marina sits at the premium end of it.',
-          'AED 7,200 out of AED 25,000 is about 29% of take-home pay — inside the old 30% comfort rule almost no big city manages any more. Our [2026 Salary-to-Rent Index](/reports/salary-to-rent-index) puts London at 55% and New York at 57% at illustrative salaries; even on the flagship example, London\'s £1,950 rent takes about 43% of take-home. Dubai rent is not cheap. It is just fighting a salary that arrived whole.',
+          'Rent is the biggest line, same as everywhere. A typical one-bedroom in Dubai Marina — where a lot of relocating professionals land first — runs about AED 7,292 a month. Dubai\'s [Land Department](https://dubailand.gov.ae/en/) publishes the official rental index behind numbers like this, and Marina sits at the premium end of it.',
+          'AED 7,292 out of AED 25,000 is about 29% of take-home pay — inside the old 30% comfort rule almost no big city manages any more. Our [2026 Salary-to-Rent Index](/reports/salary-to-rent-index) puts London at 55% and New York at 57% at illustrative salaries; even on the flagship example, London\'s £1,774 average rent takes about 39% of take-home. Dubai rent is not cheap. It is just fighting a salary that arrived whole.',
           'One Dubai catch: how rent is paid. Leases are commonly quoted by the year and paid in a small number of post-dated cheques, not twelve neat monthly payments. The monthly maths still holds, but month one\'s cash flow can look very different from month seven. Budget for the cheque schedule, not just the average.',
           'After rent, AED 17,800 of the month remains. That is the money your actual life has to fit into.',
         ],
@@ -640,8 +640,8 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'Step three: the everyday costs nobody itemises for you',
         paragraphs: [
-          'Now the honest remainder. On the standard single-person basket we use in our [full guide to living on AED 300K in Dubai](/guides/dubai-300k), about AED 9,200 a month reaches savings. Work backwards and the shape of the month appears: AED 25,000 in, AED 7,200 to rent, roughly AED 8,600 to everything else, AED 9,200 kept.',
-          'That AED 8,600 is a derived, modelled figure — what is left between rent and savings in our basket, covering groceries, transport, utilities, eating out and a comfortable, not extravagant, life. Your version will differ. The structure is what matters: roughly 37% of the salary can be saved, AED 110,400 over a year.',
+          'Now the honest remainder. On the standard single-person basket we use in our [full guide to living on AED 300K in Dubai](/guides/dubai-300k), about AED 9,108 a month reaches savings. Work backwards and the shape of the month appears: AED 25,000 in, AED 7,292 to rent, roughly AED 8,600 to everything else, AED 9,108 kept.',
+          'That AED 8,600 is a derived, modelled figure — what is left between rent and savings in our basket, covering groceries, transport, utilities, eating out and a comfortable, not extravagant, life. Your version will differ. The structure is what matters: roughly 37% of the salary can be saved, AED 109,296 over a year.',
           'Inside that spending sits the second catch: tax-free salary does not mean a tax-free country. The UAE charges [5% VAT on most goods and services](https://government.ae/en/information-and-services/finance-and-investment/taxation), plus municipality and service fees on things like housing and utilities. None of it touches your payslip — the [UAE Federal Tax Authority](https://tax.gov.ae/en/) administers VAT and corporate tax, not wage deductions — but it is baked into prices. Dubai funds itself at the till instead of through your salary: nothing from what you earn, a little from what you spend.',
         ],
       },
@@ -650,7 +650,7 @@ export const BLOG_POSTS: BlogPost[] = [
         paragraphs: [
           'People reach for an exchange rate here, but it is the least useful tool on the table: converting AED 300,000 into pounds tells you almost nothing about the life either salary buys. Compare shares instead — what fraction of pay survives each stage.',
           'Dubai, AED 300,000: AED 25,000 lands, about 29% goes to Marina rent, about 37% can reach savings.',
-          'London, £75,000: £4,505 lands after 27.9% deductions, £1,950 rent takes about 43% of it, and about £1,285 a month — roughly 29% of take-home — reaches savings.',
+          'London, £75,000: £4,505 lands after 27.9% deductions, £1,774 rent takes about 39% of it, and about £1,461 a month — roughly 32% of take-home — reaches savings.',
           'That is the relocation argument in miniature: a strong London salary saves a smaller share of a smaller take-home, while Dubai saves more than a third of everything it pays. Repeated over a few years, that gap is why a Dubai posting is treated as a wealth-building move. To run your own offers through the same steps, our [Dubai salary after tax calculator](/salary-after-tax?city=dubai) does the Dubai side instantly, and the [Salary Needed calculator](/salary-needed) works backwards from the life you want to the salary that funds it.',
         ],
       },
@@ -665,7 +665,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'So, is AED 300,000 a good salary in Dubai?',
         paragraphs: [
-          'Yes — with the catches priced in, it is still a strong salary. The maths works because two things are true at once: the tax line is zero, and even a Marina rent stays under 30% of take-home. That combination leaves room for a good life and about AED 9,200 a month of savings.',
+          'Yes — with the catches priced in, it is still a strong salary. The maths works because two things are true at once: the tax line is zero, and even a Marina rent stays under 30% of take-home. That combination leaves room for a good life and about AED 9,108 a month of savings.',
           'What makes it feel tight, when it does, is never the tax. It is rent creeping past that 30% line, cheque schedules ambushing month one, everyday spending quietly expanding to fill a tax-free salary, or a home-country residency surprise. Guard those four things and the headline number tells the truth for once.',
           'Tax-free is real. It is just not the same as cost-free — and now you know exactly where the costs sit.',
         ],
@@ -673,16 +673,16 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'Frequently asked questions',
         paragraphs: [
-          'Is AED 300,000 a good salary in Dubai? Yes. It pays AED 25,000 a month with no income tax withheld. After AED 7,200 for a typical Dubai Marina one-bedroom and everyday living costs, saving around AED 9,200 a month — roughly 37% of pay — is realistic for a single person on a comfortable but not extravagant budget.',
+          'Is AED 300,000 a good salary in Dubai? Yes. It pays AED 25,000 a month with no income tax withheld. After AED 7,292 for a typical Dubai Marina one-bedroom and everyday living costs, saving around AED 9,108 a month — roughly 37% of pay — is realistic for a single person on a comfortable but not extravagant budget.',
           'Do you really pay no tax on a salary in Dubai? Correct — the UAE does not levy income tax on individuals, so an AED 300,000 salary is paid in full at AED 25,000 a month. You do still pay 5% VAT on most spending, plus various municipality and service fees, but none of that is deducted from your wages.',
-          'How much can I save a month in Dubai on AED 300,000? Around AED 9,200 a month on our standard single-person basket: AED 25,000 take-home, minus AED 7,200 Marina rent, minus roughly AED 8,600 of modelled everyday costs. Over a year that is about AED 110,400 set aside.',
-          'Is AED 300,000 in Dubai better than £75,000 in London? Compare shares, not converted currencies. In Dubai about 37% of pay can reach savings; on £75,000 in London, £4,505 a month lands after 27.9% deductions, £1,950 rent takes about 43% of it, and about £1,285 a month is saved. On savings share, Dubai is well ahead — provided your home-country tax residency is properly closed out.',
+          'How much can I save a month in Dubai on AED 300,000? Around AED 9,108 a month on our standard single-person basket: AED 25,000 take-home, minus AED 7,292 Marina rent, minus roughly AED 8,600 of modelled everyday costs. Over a year that is about AED 109,296 set aside.',
+          'Is AED 300,000 in Dubai better than £75,000 in London? Compare shares, not converted currencies. In Dubai about 37% of pay can reach savings; on £75,000 in London, £4,505 a month lands after 27.9% deductions, £1,774 rent takes about 39% of it, and about £1,461 a month is saved. On savings share, Dubai is well ahead — provided your home-country tax residency is properly closed out.',
         ],
       },
     ],
     callout: {
       title: 'The one-line version',
-      text: 'AED 300,000 in Dubai is AED 25,000 a month, tax-free — keep rent near AED 7,200, watch the cheque schedule, VAT and home-country residency, and about AED 9,200 a month reaches savings.',
+      text: 'AED 300,000 in Dubai is AED 25,000 a month, tax-free — keep rent near AED 7,292, watch the cheque schedule, VAT and home-country residency, and about AED 9,108 a month reaches savings.',
     },
     related: [
       {

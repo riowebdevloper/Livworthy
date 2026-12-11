@@ -877,7 +877,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         id: 'transport',
         h2: 'Transport and commuting costs',
         paragraphs: [
-          'A TfL Zone 1–2 monthly travelcard costs approximately £165/month, or roughly £110–£140 with Pay As You Go contactless fare caps. Commuting is fast and car-free.',
+          'A TfL Zone 1–2 monthly travelcard costs £171.70/month (frozen until 2027), or roughly £110–£140 with Pay As You Go contactless fare caps. Commuting is fast and car-free.',
         ],
       },
       {
@@ -887,13 +887,13 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
           headers: ['Budget Item', 'Monthly Cost', '% of Net Income'],
           rows: [
             ['Net Take-Home Pay', '£4,505', '100.0%'],
-            ['Rent (Zone 2 Modern 1-Bed)', '£1,950', '43.3%'],
+            ['Rent (London 1-Bed Average, ONS Oct 2026)', '£1,774', '39.4%'],
             ['Council Tax (Band C/D Single Discount)', '£140', '3.1%'],
             ['Utilities, Gas & Broadband', '£180', '4.0%'],
             ['Groceries & Supermarket Essentials', '£350', '7.8%'],
             ['TfL Transit (Zones 1-2)', '£150', '3.3%'],
             ['Dining Out, Pubs & Socializing', '£450', '10.0%'],
-            ['Discretionary Savings / ISA / Pension Buffer', '£1,285', '28.5%'],
+            ['Discretionary Savings / ISA / Pension Buffer', '£1,461', '32.4%'],
           ],
         },
       },
@@ -932,9 +932,9 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
       { question: 'Is £75K enough for a couple in London?', answer: 'Yes. A couple can live comfortably on a single £75K income if renting in Zones 2–3 and maintaining moderate leisure spending.' },
       { question: 'What percentile is £75K in the UK?', answer: '£75,000 places an earner in the top 10% of all UK income earners and top 15% in London.' },
       { question: 'How much council tax do you pay in London?', answer: 'Council tax ranges from £1,100 to £2,400 annually depending on borough and property valuation band. Single occupants receive a 25% discount.' },
-      { question: 'Is £75K a good salary in London?', answer: 'Yes — it\'s a strong London salary. £4,505 a month net covers a Zone 2 one-bedroom (£1,950) with room to spare, and still leaves roughly £1,285 a month going into savings. It won\'t make London feel cheap, but you\'re comfortably ahead of the typical London earner. Our £75K in London guide breaks the whole month down.' },
+      { question: 'Is £75K a good salary in London?', answer: 'Yes — it\'s a strong London salary. £4,505 a month net covers the average London one-bedroom (£1,774, ONS Oct 2026) with room to spare, and still leaves roughly £1,461 a month going into savings. It won\'t make London feel cheap, but you\'re comfortably ahead of the typical London earner. Our £75K in London guide breaks the whole month down.' },
       { question: 'How much tax do I pay on £75,000?', answer: 'In total, about **£20,940 a year — 27.9% of your salary** — comes off in Income Tax and employee National Insurance, leaving £54,060. At £75,000 you\'re a higher-rate taxpayer: the slice of pay above £50,270 is taxed at 40%, which is why the percentage feels steep. LivWorthy\'s UK tax calculator shows the year-by-year picture for your exact salary.' },
-      { question: 'How much rent can I afford on a £75K salary in London?', answer: 'Letting agents will typically approve you up to **£2,500 a month** (they check that your salary is at least 30× the monthly rent). A more comfortable target is around 30% of your take-home — roughly £1,350 — but real Zone 2 one-bedrooms sit at about **£1,950**, which is the figure most single renters on £75K actually pay. LivWorthy\'s rent affordability calculator tests any rent against your real net pay.' },
+      { question: 'How much rent can I afford on a £75K salary in London?', answer: 'Letting agents will typically approve you up to **£2,500 a month** (they check that your salary is at least 30× the monthly rent). A more comfortable target is around 30% of your take-home — roughly £1,350 — but the ONS London-wide average one-bedroom rent is **£1,774** (Oct 2026, all tenancies; new lets typically cost more). LivWorthy\'s rent affordability calculator tests any rent against your real net pay.' },
     ],
     relatedLinks: [
       { title: 'Is £100K a Good Salary in London?', url: '/guides/london-100k', description: 'Analyze the six-figure £100K milestone in London.', category: 'guide' },
@@ -1309,7 +1309,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
     metaDescription:
       'Compare London and Berlin on verified flagship salaries: £75K in London keeps £4,505/mo, €80K in Berlin keeps €4,004/mo — then rent decides the winner.',
     directAnswer:
-      'On the verified flagship salaries, London pays more and Berlin keeps more. A £75,000 London salary nets £4,505 a month after [PAYE Income Tax and National Insurance](source:uk-hmrc-tax-2026) (27.9% deducted), while an €80,000 Berlin salary nets €4,004 a month after [wage tax and social contributions](source:de-bmf-tax-2026) (39.9% deducted). Rent reverses the story: the benchmark 1-bedroom costs £1,950 in London (43% of net) against €1,250 in Berlin (31% of net), so after rent and the full living basket, Berlin leaves roughly €1,656 a month against London’s £1,285.',
+      'On the verified flagship salaries, London pays more and Berlin keeps more. A £75,000 London salary nets £4,505 a month after [PAYE Income Tax and National Insurance](source:uk-hmrc-tax-2026) (27.9% deducted), while an €80,000 Berlin salary nets €4,004 a month after [wage tax and social contributions](source:de-bmf-tax-2026) (39.9% deducted). Rent reverses the story: the benchmark 1-bedroom costs £1,774 in London (39% of net, ONS Oct 2026 average) against €854 in Berlin (21% of net, 50 m² existing-stock warm rent), so after rent and the full living basket, Berlin leaves roughly €2,066 a month against London’s £1,461.',
     sections: [
       {
         id: 'at-a-glance',
@@ -1324,10 +1324,10 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
             ['Net pay per year', '£54,060', '€48,049'],
             ['Net pay per month', '£4,505', '€4,004'],
             ['Effective deductions', '27.9%', '39.9%'],
-            ['Benchmark 1-bedroom rent', '£1,950', '€1,250'],
+            ['Benchmark 1-bedroom rent', '£1,774', '€854'],
             ['Rent as a share of net pay', '43%', '31%'],
             ['Living basket (excluding rent)', '£1,270 / month', '€1,098 / month'],
-            ['Left after rent and basket', '£1,285 / month', '€1,656 / month'],
+            ['Left after rent and basket', '£1,461 / month', '€2,066 / month'],
           ],
         },
       },
@@ -1343,7 +1343,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         id: 'rent-burden',
         h2: 'Rent burden: where Berlin wins it back',
         paragraphs: [
-          'The benchmark 1-bedroom rent is £1,950 a month in London (Zone 2 basis) — 43% of the flagship net pay, deep into rent-burden territory. In Berlin the equivalent benchmark is €1,250, which is 31% of net: still not cheap, but on the right side of the 30–35% band housing economists treat as sustainable.',
+          'The benchmark 1-bedroom rent is £1,774 a month in London (ONS London-wide average, Oct 2026) — 39% of the flagship net pay, deep into rent-burden territory. In Berlin the equivalent benchmark is €854 (50 m² existing-stock warm rent at Q3 2026 asking rents), which is 21% of net: still not cheap, but on the right side of the 30–35% band housing economists treat as sustainable.',
           'The everyday basket widens the gap slightly rather than closing it: £1,270 a month in London excluding rent, against €1,098 in Berlin, where the Deutschlandticket flattens transport costs and food and utilities price lower. Add the two together and London’s flagship earner spends £3,220 of £4,505 on living costs; Berlin’s spends €2,348 of €4,004.',
         ],
       },
@@ -1351,7 +1351,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         id: 'what-remains',
         h2: 'What remains at the end of the month',
         paragraphs: [
-          'London leaves £1,285 a month; Berlin leaves €1,670. Converted at this site’s benchmark exchange snapshot (1 January 2026, £1 ≈ €1.165), London’s remainder is worth roughly €1,497 — so Berlin’s flagship earner banks about €170 a month more despite the smaller economy and the heavier tax wedge. The mechanism is entirely the rent: Berlin’s tax system takes €533-equivalent more of the headline, and its housing market hands back more than that.',
+          'London leaves £1,461 a month; Berlin leaves €2,066. Converted at this site’s benchmark exchange snapshot (1 January 2026, £1 ≈ €1.165), London’s remainder is worth roughly €1,702 — so Berlin’s flagship earner banks about €364 a month more despite the smaller economy and the heavier tax wedge. The mechanism is entirely the rent: Berlin’s tax system takes €533-equivalent more of the headline, and its housing market hands back more than that.',
           'The caveat is salary trajectory. London’s ceiling is far higher — senior finance and tech roles at £120,000+ are common in a way Berlin does not match — and at those levels the surplus flips decisively to London. At the flagship professional tier compared here, though, Berlin is the better savings machine.',
         ],
       },
@@ -1371,10 +1371,10 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
       },
     ],
     faq: [
-      { question: 'Is it cheaper to live in Berlin or London?', answer: 'Berlin, decisively at the flagship tier: the benchmark 1-bedroom is €1,250 against London’s £1,950, and the everyday basket is €1,084 against £1,270. Berlin’s higher tax wedge (39.9% vs 27.9%) claws back part of that advantage, but not all of it.' },
+      { question: 'Is it cheaper to live in Berlin or London?', answer: 'Berlin, decisively at the flagship tier: the benchmark 1-bedroom is €854 against London’s £1,774, and the everyday basket is €1,084 against £1,270. Berlin’s higher tax wedge (39.9% vs 27.9%) claws back part of that advantage, but not all of it.' },
       { question: 'How much is £75,000 after tax in London?', answer: '£4,505 a month — £54,060 a year — after Income Tax and employee National Insurance, an effective deduction of 27.9% for a single filer with the standard Personal Allowance.' },
       { question: 'How much is €80,000 after tax in Berlin?', answer: '€4,004 a month — €48,049 a year — for a single employee in Steuerklasse I with no church tax. Wage tax of €15,694 and social contributions of €16,257 take 39.9% in total.' },
-      { question: 'Which city lets you save more, London or Berlin?', answer: 'At the flagship salaries compared here, Berlin: roughly €1,670 a month remains after rent and the living basket, against £1,285 (about €1,497 at the benchmark snapshot) in London. At senior salaries well above £100,000, London’s higher ceiling reverses the result.' },
+      { question: 'Which city lets you save more, London or Berlin?', answer: 'At the flagship salaries compared here, Berlin: roughly €2,066 a month remains after rent and the living basket, against £1,461 (about €1,702 at the benchmark snapshot) in London. At senior salaries well above £100,000, London’s higher ceiling reverses the result.' },
     ],
     relatedLinks: [
       { title: 'Is £75K a Good Salary in London?', url: '/guides/london-75k', description: 'The full London flagship budget.', category: 'guide' },
@@ -1404,7 +1404,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
     metaDescription:
       'Compare NYC and Toronto on verified $100K salaries: NYC keeps $5,894/mo, Toronto keeps CA$6,184/mo — rent and the exchange rate decide the rest.',
     directAnswer:
-      'At the same headline salary, Toronto keeps more of its own pay and New York pays more in absolute terms. A $100,000 NYC salary nets $5,894 a month after federal, state, city and FICA taxes (29.3% deducted, against [IRS schedules](source:us-hud-nyc-fmr-2026)), while a CA$100,000 Toronto salary nets CA$6,184 a month after federal tax, Ontario tax, CPP and EI (25.8% deducted, [CRA basis](source:ca-cra-tax-2026)). Rent takes 45% of net in New York ($2,655 HUD benchmark) against 40% in Toronto (CA$2,450), leaving $1,647 a month in NYC and CA$1,988 in Toronto after the full living basket.',
+      'At the same headline salary, Toronto keeps more of its own pay and New York pays more in absolute terms. A $100,000 NYC salary nets $5,894 a month after federal, state, city and FICA taxes (29.3% deducted, against [IRS schedules](source:us-hud-nyc-fmr-2026)), while a CA$100,000 Toronto salary nets CA$6,184 a month after federal tax, Ontario tax, CPP and EI (25.8% deducted, [CRA basis](source:ca-cra-tax-2026)). Rent takes 45% of net in New York ($2,655 HUD benchmark) against 39% in Toronto (CA$2,382 new condo lease, TRREB Q3 2026), leaving $1,647 a month in NYC and CA$2,056 in Toronto after the full living basket.',
     sections: [
       {
         id: 'at-a-glance',
@@ -1419,10 +1419,10 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
             ['Net pay per year', '$70,734', 'CA$74,206'],
             ['Net pay per month', '$5,894', 'CA$6,184'],
             ['Effective deductions', '29.3%', '25.8%'],
-            ['Benchmark 1-bedroom rent', '$2,655', 'CA$2,450'],
+            ['Benchmark 1-bedroom rent', '$2,655', 'CA$2,382'],
             ['Rent as a share of net pay', '45%', '40%'],
             ['Living basket (excluding rent)', '$1,592 / month', 'CA$1,746 / month'],
-            ['Left after rent and basket', '$1,647 / month', 'CA$1,988 / month'],
+            ['Left after rent and basket', '$1,647 / month', 'CA$2,056 / month'],
           ],
         },
       },
@@ -1438,7 +1438,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         id: 'rent-burden',
         h2: 'Rent burden: both expensive, New York more so',
         paragraphs: [
-          'The HUD Fair Market Rent benchmark puts a New York 1-bedroom at $2,655 — 45% of the flagship net pay. Toronto’s benchmark 1-bedroom is CA$2,450, which is 40% of its net pay. Both cities fail the 30% affordability rule at the $100,000 tier; New York fails it harder, and its landlord 40× rule means the benchmark apartment technically requires a $106,200 salary to qualify without a guarantor.',
+          'The HUD Fair Market Rent benchmark puts a New York 1-bedroom at $2,655 — 45% of the flagship net pay. Toronto’s benchmark 1-bedroom is CA$2,382 (new condo lease, TRREB Q3 2026; existing purpose-built tenants average CA$1,750 per CMHC Oct 2026), which is 39% of its net pay. Both cities fail the 30% affordability rule at the $100,000 tier; New York fails it harder, and its landlord 40× rule means the benchmark apartment technically requires a $106,200 salary to qualify without a guarantor.',
           'The rest of the basket is closer than the rents: $1,592 a month in New York excluding rent against CA$1,746 in Toronto, where the transit pass is pricier but healthcare out-of-pocket costs are far lower under provincial coverage.',
         ],
       },
@@ -1446,7 +1446,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         id: 'what-remains',
         h2: 'What remains at the end of the month',
         paragraphs: [
-          'New York leaves $1,647 a month; Toronto leaves CA$1,988. At this site’s benchmark exchange snapshot (1 January 2026, CA$1 = US$0.735), Toronto’s remainder is worth roughly $1,462 — so at exactly $100,000 on both sides, New York still banks slightly more in dollar terms, because its gross converts at par while Toronto’s net is discounted by the exchange rate. Toronto’s win is structural, not absolute: a lighter tax wedge, a smaller rent share, and publicly funded healthcare that removes the US insurance line from the basket entirely.',
+          'New York leaves $1,647 a month; Toronto leaves CA$2,056. At this site’s benchmark exchange snapshot (1 January 2026, CA$1 = US$0.735), Toronto’s remainder is worth roughly $1,511 — so at exactly $100,000 on both sides, New York still banks slightly more in dollar terms, because its gross converts at par while Toronto’s net is discounted by the exchange rate. Toronto’s win is structural, not absolute: a lighter tax wedge, a smaller rent share, and publicly funded healthcare that removes the US insurance line from the basket entirely.',
           'The practical reading: a Toronto-to-New-York move needs a raise well beyond the exchange rate to be a financial upgrade, and a New York-to-Toronto move at the same nominal salary is usually a lifestyle upgrade and a small dollar-savings downgrade — unless the Toronto offer is above CA$120,000, where the arithmetic flips.',
         ],
       },
@@ -1454,7 +1454,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         id: 'who-suits',
         h2: 'Who each city suits',
         paragraphs: [
-          'Choose New York if your ceiling matters — global finance, senior tech, media — and you expect to climb well past $100,000, where US pay scales outrun Canada’s even after the heavier tax stack. Choose Toronto if you are at the flagship tier and staying there a while, value the 40%-instead-of-45% rent burden and a surplus that is larger in its own currency (CA$1,988 against $1,647), or want the Canadian immigration and healthcare framework underneath your budget. For remote workers paid in USD, Toronto is the arbitrage: a US-dollar income against Canadian-dollar costs.',
+          'Choose New York if your ceiling matters — global finance, senior tech, media — and you expect to climb well past $100,000, where US pay scales outrun Canada’s even after the heavier tax stack. Choose Toronto if you are at the flagship tier and staying there a while, value the 39%-instead-of-45% rent burden and a surplus that is larger in its own currency (CA$2,056 against $1,647), or want the Canadian immigration and healthcare framework underneath your budget. For remote workers paid in USD, Toronto is the arbitrage: a US-dollar income against Canadian-dollar costs.',
         ],
       },
       {
@@ -1466,10 +1466,10 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
       },
     ],
     faq: [
-      { question: 'Is Toronto cheaper than New York?', answer: 'Yes on the two lines that dominate: rent (CA$2,450 benchmark vs $2,655) and total deductions (25.8% vs 29.3%). After rent and the full basket, Toronto leaves CA$1,988 a month against New York’s $1,647 — though in US-dollar terms at the benchmark snapshot, New York’s remainder is slightly larger.' },
+      { question: 'Is Toronto cheaper than New York?', answer: 'Yes on the two lines that dominate: rent (CA$2,382 benchmark vs $2,655) and total deductions (25.8% vs 29.3%). After rent and the full basket, Toronto leaves CA$2,056 a month against New York’s $1,647 — though in US-dollar terms at the benchmark snapshot, New York’s remainder is slightly larger.' },
       { question: 'How much is $100,000 after tax in NYC?', answer: '$5,894 a month — $70,734 a year — after federal income tax, FICA, New York State tax and the NYC resident income tax, an effective deduction of 29.3%.' },
       { question: 'How much is CA$100,000 after tax in Toronto?', answer: 'CA$6,184 a month — CA$74,206 a year. Federal tax (CA$13,302), Ontario tax (CA$6,723), CPP (CA$4,646) and EI (CA$1,123) take 25.8% in total.' },
-      { question: 'Is $100,000 a good salary in both cities?', answer: 'Yes, but it works harder in Toronto. In New York it is the classic flagship professional salary — comfortable for a single earner, with $1,647 a month left after the full basket. In Toronto the same headline keeps a larger share of itself (74.2% vs 70.9%) and leaves CA$1,988 a month in local currency, though that is worth slightly less than New York’s remainder once converted to US dollars.' },
+      { question: 'Is $100,000 a good salary in both cities?', answer: 'Yes, but it works harder in Toronto. In New York it is the classic flagship professional salary — comfortable for a single earner, with $1,647 a month left after the full basket. In Toronto the same headline keeps a larger share of itself (74.2% vs 70.9%) and leaves CA$2,056 a month in local currency, though that is worth slightly less than New York’s remainder once converted to US dollars.' },
     ],
     relatedLinks: [
       { title: 'Is $100K a Good Salary in NYC?', url: '/guides/nyc-100k', description: 'The full NYC flagship budget.', category: 'guide' },
@@ -1499,7 +1499,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
     metaDescription:
       'Compare Dubai and Riyadh on verified 300K packages: both pay 25,000 a month tax-free — but Riyadh’s benchmark rent takes 17.5% of it against Dubai’s 28.8%.',
     directAnswer:
-      `Both cities pay the flagship package in full: a 300,000 salary nets exactly 25,000 a month in Dubai (AED) and in Riyadh (SAR), because the UAE charges 0% personal income tax and Saudi Arabia charges 0% income tax with no employee payroll deductions ([ZATCA basis](source:sa-zatca-tax-2026)). The difference is what the money meets: the benchmark 1-bedroom rent is AED 7,200 in Dubai (28.8% of net) against SAR ${RIYADH_RENT_1BR.toLocaleString('en-US')} in Riyadh (${RIYADH_RENT_SHARE}% of net, [Numbeo city-centre average](source:sa-numbeo-riyadh-2026)), so after the full living basket Riyadh leaves roughly SAR 15,174 a month against Dubai’s AED 9,200.`,
+      `Both cities pay the flagship package in full: a 300,000 salary nets exactly 25,000 a month in Dubai (AED) and in Riyadh (SAR), because the UAE charges 0% personal income tax and Saudi Arabia charges 0% income tax with no employee payroll deductions ([ZATCA basis](source:sa-zatca-tax-2026)). The difference is what the money meets: the benchmark 1-bedroom rent is AED 7,292 in Dubai (Marina Ejari median, 29.2% of net) against SAR ${RIYADH_RENT_1BR.toLocaleString('en-US')} in Riyadh (${RIYADH_RENT_SHARE}% of net, [Numbeo city-centre average](source:sa-numbeo-riyadh-2026)), so after the full living basket Riyadh leaves roughly SAR 15,174 a month against Dubai’s AED 9,108.`,
     sections: [
       {
         id: 'at-a-glance',
@@ -1513,10 +1513,10 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
           rows: [
             ['Personal income tax', '0%', '0%'],
             ['Net pay per month', 'AED 25,000', 'SAR 25,000'],
-            ['Benchmark 1-bedroom rent', 'AED 7,200', `SAR ${RIYADH_RENT_1BR.toLocaleString('en-US')}`],
+            ['Benchmark 1-bedroom rent', 'AED 7,292', `SAR ${RIYADH_RENT_1BR.toLocaleString('en-US')}`],
             ['Rent as a share of net pay', '28.8%', `${RIYADH_RENT_SHARE}%`],
             ['Full monthly living basket (incl. rent)', 'AED 15,800', 'SAR ~9,826'],
-            ['Left after the full basket', 'AED 9,200 / month', 'SAR ~15,174 / month'],
+            ['Left after the full basket', 'AED 9,108 / month', 'SAR ~15,174 / month'],
           ],
         },
       },
@@ -1532,7 +1532,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         id: 'rent-burden',
         h2: 'Rent burden: the whole comparison in one line',
         paragraphs: [
-          `Dubai’s benchmark 1-bedroom (Marina basis, per the flagship guide) is AED 7,200 a month — 28.8% of the flagship net. Riyadh’s benchmark 1-bedroom (Numbeo city-centre average) is SAR ${RIYADH_RENT_1BR.toLocaleString('en-US')} — ${RIYADH_RENT_SHARE}% of the same-sized net. That eleven-point gap is the single largest structural difference between the two packages, and it widens for families: Riyadh’s benchmark 2-bedroom is SAR 7,500, while Dubai family districts price well beyond the flagship areas.`,
+          `Dubai’s benchmark 1-bedroom (Marina Ejari median, Dec 2025-Nov 2026) is AED 7,292 a month — 29.2% of the flagship net. Riyadh’s benchmark 1-bedroom (Numbeo city-centre average) is SAR ${RIYADH_RENT_1BR.toLocaleString('en-US')} — ${RIYADH_RENT_SHARE}% of the same-sized net. That eleven-point gap is the single largest structural difference between the two packages, and it widens for families: Riyadh’s benchmark 2-bedroom is SAR 7,500, while Dubai family districts price well beyond the flagship areas.`,
           'The rest of the basket follows the same direction. Riyadh’s full monthly basket — rent, utilities, groceries, dining, a car, and everyday spending — totals roughly SAR 9,826. Dubai’s equivalent basket totals AED 15,800, driven by utilities (air conditioning is not optional), schooling-adjacent costs for families, and a services economy priced for the salaries it serves.',
         ],
       },
@@ -1540,7 +1540,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         id: 'what-remains',
         h2: 'What remains at the end of the month',
         paragraphs: [
-          'Dubai leaves AED 9,200 a month — about $2,505 at the peg. Riyadh leaves roughly SAR 15,174 — about $4,046 at the peg. The Riyadh flagship earner therefore banks on the order of $1,500 a month more, roughly $18,500 a year, from a package that looks identical on the offer letter. That is the entire financial case for Riyadh at this tier, and it is a strong one for anyone whose goal is a fixed savings target on a fixed-term contract.',
+          'Dubai leaves AED 9,108 a month — about $2,480 at the peg. Riyadh leaves roughly SAR 15,174 — about $4,046 at the peg. The Riyadh flagship earner therefore banks on the order of $1,550 a month more, roughly $18,800 a year, from a package that looks identical on the offer letter. That is the entire financial case for Riyadh at this tier, and it is a strong one for anyone whose goal is a fixed savings target on a fixed-term contract.',
           'Dubai’s counterweight is not on this page’s table: depth of employers, schools, flights, and an expat social infrastructure built over decades, plus a property market open to foreign buyers in designated areas. The numbers say Riyadh; the lifestyle ledger is where Dubai argues back.',
         ],
       },
@@ -1560,7 +1560,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
       },
     ],
     faq: [
-      { question: 'Is Riyadh cheaper than Dubai?', answer: `Yes — on the flagship numbers, substantially. The benchmark 1-bedroom rent is SAR ${RIYADH_RENT_1BR.toLocaleString('en-US')} (${RIYADH_RENT_SHARE}% of net pay) against AED 7,200 in Dubai (28.8%), and the full monthly basket is roughly SAR 9,826 against AED 15,800.` },
+      { question: 'Is Riyadh cheaper than Dubai?', answer: `Yes — on the flagship numbers, substantially. The benchmark 1-bedroom rent is SAR ${RIYADH_RENT_1BR.toLocaleString('en-US')} (${RIYADH_RENT_SHARE}% of net pay) against AED 7,292 in Dubai (29.2%), and the full monthly basket is roughly SAR 9,826 against AED 15,892.` },
       { question: 'Do you pay income tax in Saudi Arabia or Dubai?', answer: 'Neither. Both the UAE and Saudi Arabia charge 0% personal income tax, and for expatriate employees there are no employee payroll deductions in Riyadh either — gross salary equals net salary in both cities.' },
       { question: 'How much can you save on SAR 300,000 in Riyadh?', answer: 'Roughly SAR 15,174 a month after the full benchmark basket (rent SAR ' + RIYADH_RENT_1BR.toLocaleString('en-US') + ', utilities, groceries, dining, a car and everyday spending of about SAR 9,826 in total) — about $4,046 a month at the riyal’s dollar peg.' },
       { question: 'Is a Dubai salary of AED 300,000 the same as SAR 300,000 in Riyadh?', answer: 'Almost: both currencies are US-dollar pegged, so AED 25,000 a month is about $6,807 and SAR 25,000 is about $6,667 — within roughly 2%. The real difference is costs, not pay: Riyadh leaves about $1,500 a month more after the full basket.' },
@@ -1636,13 +1636,13 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
           headers: ['Budget Item', 'Monthly Cost (AED)', '% of Net Salary'],
           rows: [
             ['Net Take-Home Pay (0% Tax)', '25,000 AED', '100.0%'],
-            ['Rent (Modern 1-Bed Marina/Downtown)', '7,200 AED', '28.8%'],
+            ['Rent (Marina 1-Bed Ejari Median)', '7,292 AED', '29.2%'],
             ['DEWA Utilities, Housing Fee & Wi-Fi', '1,100 AED', '4.4%'],
             ['Car Lease, Fuel & Salik Tolls', '2,200 AED', '8.8%'],
             ['Groceries & Supermarket Provisions', '2,000 AED', '8.0%'],
             ['Dining Out, Social & Beach Clubs', '2,500 AED', '10.0%'],
             ['Healthcare & Personal Discretionary', '800 AED', '3.2%'],
-            ['Monthly Discretionary Savings', '9,200 AED', '36.8%'],
+            ['Monthly Discretionary Savings', '9,108 AED', '36.4%'],
           ],
         },
       },
@@ -1681,8 +1681,8 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
       { question: 'How much does rent cost in Dubai for a 1-bedroom?', answer: 'A 1-bedroom apartment in popular expat areas (Dubai Marina, Downtown, JLT) costs between 70,000 and 95,000 AED annually (roughly 5,800 to 7,900 AED/month).' },
       { question: 'What is the 5% Dubai housing fee?', answer: 'The Dubai Municipality charges a 5% housing fee on annual rent, broken down into 12 equal installments and added to your monthly DEWA electricity and water bill.' },
       { question: 'Does Dubai have income tax for foreigners?', answer: 'No. Foreign nationals working in Dubai pay 0% UAE personal income tax on employment salaries.' },
-      { question: 'Is AED 300,000 a good salary in Dubai?', answer: 'Yes — it\'s a strong professional salary, and the 0% income tax makes it go further than the same headline almost anywhere else. You keep the full **AED 25,000 a month**, and even after AED 7,200 for a one-bedroom in Dubai Marina, saving around AED 9,200 a month is realistic. Our AED 300K in Dubai guide lays out the full monthly budget.' },
-      { question: 'How much can I save a month in Dubai on AED 300,000?', answer: 'Around **AED 9,200 a month** is realistic — that\'s what\'s left of your AED 25,000 after Marina rent (AED 7,200) and a comfortable day-to-day lifestyle. Saving over a third of a tax-free salary is why Dubai relocations are often treated as a few-year wealth-building move. Run your own rent and lifestyle through LivWorthy\'s Dubai salary calculator.' },
+      { question: 'Is AED 300,000 a good salary in Dubai?', answer: 'Yes — it\'s a strong professional salary, and the 0% income tax makes it go further than the same headline almost anywhere else. You keep the full **AED 25,000 a month**, and even after AED 7,292 for a one-bedroom in Dubai Marina (Ejari median), saving around AED 9,108 a month is realistic. Our AED 300K in Dubai guide lays out the full monthly budget.' },
+      { question: 'How much can I save a month in Dubai on AED 300,000?', answer: 'Around **AED 9,108 a month** is realistic — that\'s what\'s left of your AED 25,000 after Marina rent (AED 7,292 Ejari median) and a comfortable day-to-day lifestyle. Saving over a third of a tax-free salary is why Dubai relocations are often treated as a few-year wealth-building move. Run your own rent and lifestyle through LivWorthy\'s Dubai salary calculator.' },
       { question: 'Do I need to file a tax return in Dubai?', answer: 'No — for employment income there\'s no personal income tax in the UAE, so there\'s no individual tax return to file on your salary. (Your home country may still have its own rules if you remain tax-resident there, which is worth checking before you move.) Our Dubai guide covers the admin side of relocating on an AED 300K package.' },
     ],
     relatedLinks: [
@@ -1786,7 +1786,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         id: 'comparisons',
         h2: 'Riyadh SAR 300K vs Dubai AED 300K',
         paragraphs: [
-          'The two Gulf flagships start from the same headline: [300K in Dubai](/guides/dubai-300k) also pays 25,000 a month with 0% tax, and both currencies are pegged to the US dollar, so the comparison is unusually clean. A Marina 1-bedroom in Dubai runs AED 7,200 — 28.8% of net — and the full Dubai budget saves AED 9,200 a month. In Riyadh the 1-bedroom is SAR 4,366 (17.5%) and the budget saves SAR 15,174. Dubai sells lifestyle; Riyadh sells savings rate.',
+          'The two Gulf flagships start from the same headline: [300K in Dubai](/guides/dubai-300k) also pays 25,000 a month with 0% tax, and both currencies are pegged to the US dollar, so the comparison is unusually clean. A Marina 1-bedroom in Dubai runs AED 7,292 (Ejari median) — 29.2% of net — and the full Dubai budget saves AED 9,108 a month. In Riyadh the 1-bedroom is SAR 4,366 (17.5%) and the budget saves SAR 15,174. Dubai sells lifestyle; Riyadh sells savings rate.',
         ],
       },
       {
@@ -1931,7 +1931,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
     metaDescription:
       'See what a CA$100,000 salary is worth in Toronto after Canadian federal tax, Ontario provincial tax, CPP, EI, rent and living expenses.',
     directAnswer:
-      'Yes, CA$100,000 is a solid, respectable salary in Toronto, placing an individual comfortably above the [citywide individual median worker income](source:ca-statcan-toronto-2024) (~CA$58,000). After Canadian federal income tax, Ontario provincial tax, and statutory Canada Pension Plan (CPP) and Employment Insurance (EI) contributions, net take-home pay is roughly CA$6,184 per month (an effective tax rate of ~25.8%). While high rental costs consume a substantial portion of net pay, a single earner living in a 1-bedroom flat retains CA$1,988 monthly in savings.',
+      'Yes, CA$100,000 is a solid, respectable salary in Toronto, placing an individual comfortably above the [citywide individual median worker income](source:ca-statcan-toronto-2024) (~CA$58,000). After Canadian federal income tax, Ontario provincial tax, and statutory Canada Pension Plan (CPP) and Employment Insurance (EI) contributions, net take-home pay is roughly CA$6,184 per month (an effective tax rate of ~25.8%). While high rental costs consume a substantial portion of net pay, a single earner living in a 1-bedroom flat retains CA$2,056 monthly in savings.',
     sections: [
       {
         id: 'verdict',
@@ -1975,13 +1975,13 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
           headers: ['Budget Category', 'Monthly Amount (CAD)', '% of Net Take-Home'],
           rows: [
             ['Net Take-Home Pay', 'CA$6,184', '100.0%'],
-            ['Rent (Modern 1-Bedroom Condo)', 'CA$2,450', '39.6%'],
+            ['Rent (New 1-Bedroom Condo Lease, TRREB Q3 2026)', 'CA$2,382', '38.5%'],
             ['Utilities, Hydro & Home Internet', 'CA$210', '3.4%'],
             ['Groceries & Supermarket Items', 'CA$550', '8.9%'],
-            ['TTC Monthly Transit Pass', 'CA$156', '2.5%'],
+            ['TTC Transit (Fare-Capping Max)', 'CA$156', '2.5%'],
             ['Dining Out, Social & Entertainment', 'CA$650', '10.5%'],
             ['Mobile Phone & Personal Care', 'CA$180', '2.9%'],
-            ['Discretionary Savings / TFSA / RRSP', 'CA$1,988', '32.1%'],
+            ['Discretionary Savings / TFSA / RRSP', 'CA$2,056', '33.2%'],
           ],
         },
       },
@@ -2006,7 +2006,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
       { question: 'How much rent can you afford on CA$100K in Toronto?', answer: 'Under the standard 30% to 40% housing guideline, you can comfortably spend up to CA$2,400–CA$2,500 per month on rent.' },
       { question: 'What is the median individual income in Toronto?', answer: 'The median individual full-time employment income in the Toronto census metropolitan area is approximately CA$58,000.' },
       { question: 'What are CPP and EI deductions in Ontario?', answer: 'In 2026, employees contribute 5.95% to the Canada Pension Plan (up to the YMPE cap) plus CPP2 enhancement, and 1.63% to Employment Insurance (up to the annual cap).' },
-      { question: 'Is a $100,000 salary good in Toronto?', answer: 'Yes — it\'s a solid, above-median Toronto income for one person. You take home CA$6,184 a month, and even with a typical one-bedroom at CA$2,450, you can still put aside roughly CA$1,988 a month. It doesn\'t stretch to a house purchase on one income easily, but for renting and saving it\'s genuinely comfortable. Our CA$100K in Toronto guide shows the full breakdown.' },
+      { question: 'Is a $100,000 salary good in Toronto?', answer: 'Yes — it\'s a solid, above-median Toronto income for one person. You take home CA$6,184 a month, and even with a new one-bedroom condo lease at CA$2,382 (TRREB Q3 2026), you can still put aside roughly CA$2,056 a month. It doesn\'t stretch to a house purchase on one income easily, but for renting and saving it\'s genuinely comfortable. Our CA$100K in Toronto guide shows the full breakdown.' },
       { question: 'How much tax do I pay on $100,000 in Ontario?', answer: 'All deductions together take **25.8% of your salary** — about CA$25,800 a year across federal income tax, Ontario income tax, Canada Pension Plan (CPP) contributions and Employment Insurance (EI) premiums. That leaves CA$74,200 a year, or CA$6,184 a month. LivWorthy\'s Ontario tax calculator shows how the total changes at other incomes.' },
       { question: 'How much is $100,000 biweekly in Toronto?', answer: 'On the standard 26 biweekly pay periods, CA$100,000 in Toronto works out to roughly **CA$2,854 per paycheck** after tax, CPP and EI. Monthly, that\'s CA$6,184 in your account. LivWorthy\'s paycheck calculator can break any Canadian salary down by pay period and province.' },
     ],
@@ -2285,13 +2285,13 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
           headers: ['Budget Item', 'Monthly Cost (AUD)', '% of Net Pay'],
           rows: [
             ['Net Take-Home Pay', 'A$7,590', '100.0%'],
-            ['Rent (1-Bed in Inner West / Surry Hills)', 'A$2,950', '38.9%'],
+            ['Rent (1-Bed Median New Lease, NSW DCJ Jun 2026 qtr)', 'A$3,033', '40.0%'],
             ['Energy, Water & NBN Home Internet', 'A$220', '2.9%'],
             ['Groceries (Woolworths & Coles)', 'A$650', '8.6%'],
             ['Opal Card Public Transit', 'A$200', '2.6%'],
             ['Dining Out, Cafes & Beach Culture', 'A$750', '9.9%'],
             ['Gym, Healthcare & Discretionary', 'A$280', '3.7%'],
-            ['Monthly Discretionary Savings', 'A$2,540', '33.5%'],
+            ['Monthly Discretionary Savings', 'A$2,457', '32.4%'],
           ],
         },
       },
@@ -2309,7 +2309,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
       { question: 'What is the median salary in Sydney?', answer: 'The median full-time wage in Sydney is approximately A$90,000 per year.' },
       { question: 'How much is average rent in Sydney per week?', answer: 'Median rent for a 1-bedroom apartment in Sydney is roughly A$650 to A$750 per week (~A$2,800–A$3,250/month).' },
       { question: 'Do Australian states have separate income taxes?', answer: 'No. Australia levies personal income tax exclusively at the federal level through the ATO. There are no state or city income taxes.' },
-      { question: 'Is $120,000 a good salary in Sydney?', answer: 'Yes — it\'s above the typical full-time wage and supports a comfortable single lifestyle, even in Australia\'s most expensive city. From A$7,590 a month, a typical rental at A$2,950 still leaves around A$2,540 a month to save. The catch is property: renting is fine on $120K, buying solo in Sydney is the hard part. Our A$120K in Sydney guide works through the month in full.' },
+      { question: 'Is $120,000 a good salary in Sydney?', answer: 'Yes — it\'s above the typical full-time wage and supports a comfortable single lifestyle, even in Australia\'s most expensive city. From A$7,590 a month, a median new 1-bedroom lease at A$3,033 (NSW DCJ, Apr-Jun 2026) still leaves around A$2,457 a month to save. The catch is property: renting is fine on $120K, buying solo in Sydney is the hard part. Our A$120K in Sydney guide works through the month in full.' },
       { question: 'How much tax do I pay on $120,000 in Australia?', answer: 'Total deductions are **24.1% of your salary** — roughly A$28,920 a year across income tax and the 2% Medicare levy, leaving A$91,080. Only part of your pay is taxed at your top bracket rate; the lower slices are taxed at lower rates, which is why the overall percentage is well below the headline bracket. LivWorthy\'s Australian tax calculator shows the bracket-by-bracket maths for any salary.' },
       { question: 'How much super does my employer pay on a $120,000 salary?', answer: 'At the 12% superannuation guarantee rate, your employer contributes **A$14,400 a year** into your super fund — on top of your salary when your package is quoted as salary plus super. It doesn\'t reduce your A$7,590 monthly take-home at all; it\'s extra money building your retirement balance. LivWorthy\'s superannuation calculator projects what that adds up to over time.' },
     ],
@@ -2344,7 +2344,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
     metaDescription:
       'See what an €80,000 salary is worth in Berlin after German income tax, solidarity surcharge, statutory social insurance, rent and living costs.',
     directAnswer:
-      'Yes, €80,000 is an excellent, upper-tier salary in Berlin, placing an individual in the top 12% of German income earners and well above the [Berlin median worker income](source:de-destatis-berlin-2024) (~€46,000). While German payroll deductions (income tax and mandatory social insurance: health, pension, nursing care, unemployment) total approximately 39.9% for a single person in Tax Class 1 (Steuerklasse 1), €80,000 yields roughly €4,004 in monthly net take-home pay (€48,049 annually). With Berlin\'s moderate cost of living, you retain €1,670 monthly in savings after rent (€1,250) and essentials (€1,084).',
+      'Yes, €80,000 is an excellent, upper-tier salary in Berlin, placing an individual in the top 12% of German income earners and well above the [Berlin median worker income](source:de-destatis-berlin-2024) (~€46,000). While German payroll deductions (income tax and mandatory social insurance: health, pension, nursing care, unemployment) total approximately 39.9% for a single person in Tax Class 1 (Steuerklasse 1), €80,000 yields roughly €4,004 in monthly net take-home pay (€48,049 annually). With Berlin\'s moderate cost of living, you retain €2,066 monthly in savings after warm rent (€854 for 50 m² existing stock) and essentials (€1,084).',
     sections: [
       {
         id: 'verdict',
@@ -2387,17 +2387,17 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
           headers: ['Budget Item', 'Monthly Cost (EUR)', '% of Net Pay'],
           rows: [
             ['Net Take-Home Pay (Steuerklasse 1)', '€4,004', '100.0%'],
-            ['Rent (Warmmiete in Mitte / Prenzlauer Berg)', '€1,250', '31.2%'],
+            ['Rent (Warmmiete, 50 m² Existing Stock)', '€854', '21.3%'],
             ['Essentials (utilities, groceries, transit, dining & personal care)', '€1,084', '27.1%'],
-            ['Monthly Discretionary Savings', '€1,670', '41.7%'],
+            ['Monthly Discretionary Savings', '€2,066', '51.6%'],
           ],
         },
       },
       {
         id: 'transit-benefit',
-        h2: 'The €63 Deutschland-Ticket advantage',
+        h2: 'The €66.80 Deutschland-Ticket advantage (2027)',
         paragraphs: [
-          'Public transit in Berlin is world-class. With the €63/month Deutschlandticket, residents get unlimited regional train, S-Bahn, U-Bahn, tram, and bus travel across the entire country of Germany without needing a car.',
+          'Public transit in Berlin is world-class. With the €66.80/month Deutschlandticket (from 1 Jan 2027; €63 in 2026), residents get unlimited regional train, S-Bahn, U-Bahn, tram, and bus travel across the entire country of Germany without needing a car.',
         ],
       },
       {
@@ -2414,9 +2414,9 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
       { question: 'What is Church Tax in Germany?', answer: 'Registered members of Catholic or Protestant churches pay an additional 8% to 9% of their income tax as church tax (Kirchensteuer). Non-members pay €0.' },
       { question: 'Is health insurance included in German tax deductions?', answer: 'Yes. Statutory health insurance is deducted directly from payroll, providing complete medical and hospital coverage without private deductibles.' },
       { question: 'What is the median salary in Berlin?', answer: 'The median full-time salary in Berlin is approximately €46,000 per year.' },
-      { question: 'Is €80,000 a good salary in Berlin?', answer: 'Yes — it\'s an upper-tier Berlin salary, the kind associated with senior tech and managerial roles. The headline shrinks to €4,004 a month after deductions, but Berlin\'s costs are moderate for a Western European capital: a typical one-bed at €1,250 still leaves you saving around €1,670 a month. Our €80K in Berlin guide works through the full monthly picture.' },
+      { question: 'Is €80,000 a good salary in Berlin?', answer: 'Yes — it\'s an upper-tier Berlin salary, the kind associated with senior tech and managerial roles. The headline shrinks to €4,004 a month after deductions, but Berlin\'s costs are moderate for a Western European capital: a typical 50 m² one-bed at €854 warm (existing stock, Q3 2026 asking rents) still leaves you saving around €2,066 a month. Our €80K in Berlin guide works through the full monthly picture.' },
       { question: 'How much tax do I pay on €80,000 in Germany?', answer: 'Total deductions are **39.9% of your gross**. They come in two blocks: income tax (Lohnsteuer) of €15,694 a year, and social contributions (Sozialabgaben — pension, health, unemployment and long-term care insurance) of €16,257 a year. Together that\'s €31,951, leaving €48,049 net. LivWorthy\'s Germany calculator breaks down each block for any salary.' },
-      { question: 'How much rent can I afford in Berlin on €80,000?', answer: 'A typical modern one-bedroom (Warmmiete, heating included) runs about **€1,250 a month** — roughly 31% of your €4,004 take-home, which sits right at the classic affordability line. That\'s far more comfortable than London or NYC at a similar salary level. LivWorthy\'s Berlin cost-of-living guide shows rents alongside the rest of the monthly budget.' },
+      { question: 'How much rent can I afford in Berlin on €80,000?', answer: 'A typical 50 m² one-bedroom in existing stock (Warmmiete, heating included) runs about **€854 a month** at Q3 2026 asking rents — roughly 21% of your €4,004 take-home, well inside the classic affordability line. New-build or prime central flats run ~€1,220 warm. That\'s far more comfortable than London or NYC at a similar salary level. LivWorthy\'s Berlin cost-of-living guide shows rents alongside the rest of the monthly budget.' },
     ],
     relatedLinks: [
       { title: 'Berlin City Intelligence', url: '/cities/berlin', description: 'Explore Berlin cost of living and tax tables.', category: 'city' },

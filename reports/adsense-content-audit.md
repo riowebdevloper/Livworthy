@@ -2,7 +2,7 @@
 
 > [!NOTE]
 > **Assessment Disclaimer:** Internal readiness assessment — not a prediction of AdSense approval.
-> Generated: 2026-12-04T05:51:32.820Z
+> Generated: 2026-12-11T02:22:40.239Z
 
 ---
 
@@ -10,12 +10,12 @@
 
 | Metric | Count | Status / Verification |
 | :--- | :--- | :--- |
-| **TOTAL PUBLIC PAGES AUDITED** | `4298` | Comprehensive repository inventory |
+| **TOTAL PUBLIC PAGES AUDITED** | `4561` | Comprehensive repository inventory |
 | **INDEXABLE BEFORE PRUNING** | `1897` | Historical baseline before quality gate |
-| **INDEXABLE AFTER QUALITY GATE** | `195` | Quality-gated indexable URLs |
-| **PAGES NOINDEXED** | `4103` | Protected with `noindex, follow` |
-| **REMOVED FROM SITEMAPS** | `1702` | Excluded from public XML sitemaps |
-| **SITEMAP URLS ON DISK** | `195` | 100% 200 OK, canonical, indexable |
+| **INDEXABLE AFTER QUALITY GATE** | `261` | Quality-gated indexable URLs |
+| **PAGES NOINDEXED** | `4300` | Protected with `noindex, follow` |
+| **REMOVED FROM SITEMAPS** | `1636` | Excluded from public XML sitemaps |
+| **SITEMAP URLS ON DISK** | `261` | 100% 200 OK, canonical, indexable |
 | **SITEMAP NOINDEX CONTRADICTIONS** | `0` | **0** (strictly enforced) |
 | **QUALITY GATE FAILURES** | `0` | **0** (all indexable pages pass gate) |
 | **PAGES STILL BLOCKED** | `0` | **0** (no unresolved blockers) |
@@ -27,13 +27,13 @@
 
 | Classification | Meaning | Count | Percentage of Indexable |
 | :--- | :--- | :--- | :--- |
-| **A — HIGH VALUE** | Useful, unique, complete, index-worthy | **99** | **51%** |
-| **B — NEEDS IMPROVEMENT** | Good baseline; minor depth improvements possible | **15** | **8%** |
+| **A — HIGH VALUE** | Useful, unique, complete, index-worthy | **130** | **50%** |
+| **B — NEEDS IMPROVEMENT** | Good baseline; minor depth improvements possible | **23** | **9%** |
 | **C — THIN** | Low word count / insufficient depth | **0** | **0%** |
 | **D — DUPLICATIVE** | Similarity > 85% to peer templates | **0** | **0%** |
-| **E — UTILITY ONLY** | Interactive calculation tool without prose | **81** | **42%** |
+| **E — UTILITY ONLY** | Interactive calculation tool without prose | **108** | **41%** |
 | **F — INCOMPLETE** | Missing citations or required metadata | **0** | **0%** |
-| **G — NOINDEX** | Safely gated with `noindex, follow` | **4103** | N/A (non-indexable inventory) |
+| **G — NOINDEX** | Safely gated with `noindex, follow` | **4300** | N/A (non-indexable inventory) |
 
 ---
 
@@ -41,16 +41,19 @@
 
 | Locale | Total Pages | Indexable | Noindexed | A (High) | B (Baseline) | C (Thin) | D (Duplicate) | E (Utility) | F (Incomplete) |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **EN** | 382 | 105 | 277 | 99 | 6 | **0** | 0 | 0 | **0** |
-| **ES** | 178 | 10 | 168 | 0 | 1 | **0** | 0 | 9 | **0** |
-| **FR** | 178 | 10 | 168 | 0 | 1 | **0** | 0 | 9 | **0** |
-| **AR** | 178 | 10 | 168 | 0 | 1 | **0** | 0 | 9 | **0** |
-| **DE** | 178 | 10 | 168 | 0 | 1 | **0** | 0 | 9 | **0** |
-| **PT** | 178 | 10 | 168 | 0 | 1 | **0** | 0 | 9 | **0** |
-| **HI** | 178 | 10 | 168 | 0 | 1 | **0** | 0 | 9 | **0** |
-| **UR** | 178 | 10 | 168 | 0 | 1 | **0** | 0 | 9 | **0** |
-| **ZH** | 178 | 10 | 168 | 0 | 1 | **0** | 0 | 9 | **0** |
-| **JA** | 178 | 10 | 168 | 0 | 1 | **0** | 0 | 9 | **0** |
+| **EN** | 397 | 131 | 266 | 121 | 10 | **0** | 0 | 0 | **0** |
+| **ES** | 181 | 11 | 170 | 1 | 1 | **0** | 0 | 9 | **0** |
+| **FR** | 181 | 11 | 170 | 1 | 1 | **0** | 0 | 9 | **0** |
+| **AR** | 181 | 11 | 170 | 1 | 1 | **0** | 0 | 9 | **0** |
+| **DE** | 182 | 13 | 169 | 2 | 2 | **0** | 0 | 9 | **0** |
+| **PT** | 181 | 10 | 171 | 0 | 1 | **0** | 0 | 9 | **0** |
+| **HI** | 181 | 10 | 171 | 0 | 1 | **0** | 0 | 9 | **0** |
+| **UR** | 181 | 10 | 171 | 0 | 1 | **0** | 0 | 9 | **0** |
+| **ZH** | 181 | 10 | 171 | 0 | 1 | **0** | 0 | 9 | **0** |
+| **JA** | 181 | 11 | 170 | 1 | 1 | **0** | 0 | 9 | **0** |
+| **NL** | 181 | 11 | 170 | 1 | 1 | **0** | 0 | 9 | **0** |
+| **FI** | 181 | 11 | 170 | 1 | 1 | **0** | 0 | 9 | **0** |
+| **KO** | 181 | 11 | 170 | 1 | 1 | **0** | 0 | 9 | **0** |
 
 ---
 

@@ -107,9 +107,9 @@ export function getGlobalSalaryWorthIndexReport(): EmpiricalReportMetadata {
       { name: 'Office for National Statistics (ONS Private Rental Market)', url: 'https://www.ons.gov.uk', jurisdiction: 'United Kingdom' },
     ],
     summaryInsights: [
-      'Dubai demonstrates the highest uncommitted net savings capacity (58% savings rate on 350,000 AED, retaining 203,840 AED annually) driven by 0% statutory personal income tax.',
+      'Dubai demonstrates the highest uncommitted net savings capacity (59% savings rate on 350,000 AED, retaining 206,180 AED annually) driven by 0% statutory personal income tax.',
       'New York City residents face the steepest combined tax burden among US metros (29.3% effective rate on $100K) due to layered Federal, State, and NYC Local Resident taxes, yielding $70,734 net and $19,919 in annual uncommitted savings (28% of net take-home pay, equivalent to 20% of gross salary).',
-      'London professionals earning £75,000 retain £54,057 net (27.9% effective tax rate), leaving £16,077 annually (30% savings rate) after central housing (£1,950/mo) and baseline living costs.',
+      'London professionals earning £75,000 retain £54,057 net (27.9% effective tax rate), leaving £21,781 annually (40% savings rate) after average London housing (£1,774/mo, ONS Oct 2026) and baseline living costs.',
       'Zurich provides strong absolute purchasing power: despite high nominal living costs, moderate cantonal taxation leaves 47% disposable savings capacity (CHF 47,028 annually) on 130,000 CHF.',
     ],
     tableHeaders: [
@@ -136,9 +136,9 @@ export function getPurchasingPowerComparisonReport(): EmpiricalReportMetadata {
     { cityA: 'nyc', cityB: 'london', grossA: 100000, currA: 'USD', grossB: 75000, currB: 'GBP', note: 'Higher NYC gross offset by lower London nominal rent' },
     { cityA: 'nyc', cityB: 'dubai', grossA: 100000, currA: 'USD', grossB: 350000, currB: 'AED', note: 'Dubai 0% personal income tax vs layered NYC taxes (illustrative; not FX-adjusted)' },
     { cityA: 'london', cityB: 'dubai', grossA: 75000, currA: 'GBP', grossB: 350000, currB: 'AED', note: 'Elimination of UK higher-rate tax vs Dubai 0% (illustrative; not FX-adjusted)' },
-    { cityA: 'toronto', cityB: 'vancouver', grossA: 100000, currA: 'CAD', grossB: 100000, currB: 'CAD', note: 'Vancouver rent carries a 6% premium over Toronto central core (+6%)' },
-    { cityA: 'sydney', cityB: 'melbourne', grossA: 120000, currA: 'AUD', grossB: 120000, currB: 'AUD', note: 'Melbourne housing offers 27% savings compared to Sydney inner-ring (-27%)' },
-    { cityA: 'berlin', cityB: 'munich', grossA: 80000, currA: 'EUR', grossB: 80000, currB: 'EUR', note: 'Identical federal tax schedules, but Munich rent is 28% higher than Berlin' },
+    { cityA: 'toronto', cityB: 'vancouver', grossA: 100000, currA: 'CAD', grossB: 100000, currB: 'CAD', note: 'Vancouver rent carries a 9% premium over Toronto new-lease benchmark (+9%)' },
+    { cityA: 'sydney', cityB: 'melbourne', grossA: 120000, currA: 'AUD', grossB: 120000, currB: 'AUD', note: 'Melbourne housing offers 29% savings compared to Sydney median new lease (-29%)' },
+    { cityA: 'berlin', cityB: 'munich', grossA: 80000, currA: 'EUR', grossB: 80000, currB: 'EUR', note: 'Identical federal tax schedules, but Munich rent is 87% higher than Berlin existing-stock warm benchmark' },
     { cityA: 'singapore', cityB: 'dubai', grossA: 120000, currA: 'SGD', grossB: 350000, currB: 'AED', note: 'Both boast low/zero personal income tax; Dubai rents offer larger unit footprints' },
   ];
 
@@ -194,7 +194,7 @@ export function getPurchasingPowerComparisonReport(): EmpiricalReportMetadata {
     summaryInsights: [
       'Relocating from London to Dubai on equivalent senior packages yields an average 38% increase in discretionary savings due to 0% PIT and competitive utility structures.',
       'A New York salary of $100,000 matches the lifestyle purchasing power of approximately £68,500 in London or 285,000 AED in Dubai.',
-      'Munich requires approximately €8,500 more gross salary than Berlin to maintain identical housing and uncommitted savings buffers.',
+      'Munich requires approximately €14,900 more gross salary than Berlin to maintain identical housing and uncommitted savings buffers.',
     ],
     tableHeaders: [
       'Metro Corridor',
@@ -285,8 +285,8 @@ export function getSalaryToRentIndexReport(): EmpiricalReportMetadata {
       { name: 'Statistisches Bundesamt (Destatis)', url: 'https://www.destatis.de/EN/Themes/Labour/Earnings/Earnings-Earnings-Differences/Tables/liste-average-gross-monthly-earnings.html', jurisdiction: 'Germany' },
     ],
     summaryInsights: [
-      'Austin (30%), Zurich (32%), and Dubai (34%) offer the most favorable salary-to-rent profiles (<35% of net pay), affording substantial uncommitted savings at these illustrative salaries.',
-      'New York City and London exhibit severe housing burdens, where central 1-bed rents absorb 57% and 55% of net take-home pay at these illustrative salaries respectively.',
+      'Berlin (27%), Austin (30%), and Zurich (32%) offer the most favorable salary-to-rent profiles (<35% of net pay), affording substantial uncommitted savings at these illustrative salaries.',
+      'New York City and London exhibit severe housing burdens, where benchmark 1-bed rents absorb 57% and 50% of net take-home pay at these illustrative salaries respectively.',
       'Austin provides substantially lower rent burdens (30%) than New York (57%) at these illustrative salaries.',
     ],
     tableHeaders: [

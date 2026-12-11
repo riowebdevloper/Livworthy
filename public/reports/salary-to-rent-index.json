@@ -31,8 +31,8 @@
     }
   ],
   "summaryInsights": [
-    "Austin (30%), Zurich (32%), and Dubai (34%) offer the most favorable salary-to-rent profiles (<35% of net pay), affording substantial uncommitted savings at these illustrative salaries.",
-    "New York City and London exhibit severe housing burdens, where central 1-bed rents absorb 57% and 55% of net take-home pay at these illustrative salaries respectively.",
+    "Berlin (27%), Austin (30%), and Zurich (32%) offer the most favorable salary-to-rent profiles (<35% of net pay), affording substantial uncommitted savings at these illustrative salaries.",
+    "New York City and London exhibit severe housing burdens, where benchmark 1-bed rents absorb 57% and 50% of net take-home pay at these illustrative salaries respectively.",
     "Austin provides substantially lower rent burdens (30%) than New York (57%) at these illustrative salaries."
   ],
   "tableHeaders": [
@@ -44,6 +44,14 @@
     "Housing Burden Tier"
   ],
   "tableRows": [
+    [
+      "Berlin, Germany",
+      "EUR 62,000",
+      "EUR 3,215",
+      "EUR 854",
+      "27%",
+      "FAVORABLE (<30%)"
+    ],
     [
       "Austin, United States",
       "USD 82,000",
@@ -64,16 +72,8 @@
       "Dubai, United Arab Emirates",
       "AED 240,000",
       "AED 20,000",
-      "AED 7,200",
+      "AED 7,292",
       "36%",
-      "MODERATE (30–40%)"
-    ],
-    [
-      "Berlin, Germany",
-      "EUR 62,000",
-      "EUR 3,215",
-      "EUR 1,250",
-      "39%",
       "MODERATE (30–40%)"
     ],
     [
@@ -85,11 +85,19 @@
       "BURDENSOME (>40%)"
     ],
     [
+      "Toronto, Canada",
+      "CAD 78,000",
+      "CAD 4,913",
+      "CAD 2,382",
+      "48%",
+      "BURDENSOME (>40%)"
+    ],
+    [
       "Sydney, Australia",
       "AUD 95,000",
       "AUD 6,173",
-      "AUD 2,950",
-      "48%",
+      "AUD 3,033",
+      "49%",
       "BURDENSOME (>40%)"
     ],
     [
@@ -101,19 +109,11 @@
       "BURDENSOME (>40%)"
     ],
     [
-      "Toronto, Canada",
-      "CAD 78,000",
-      "CAD 4,913",
-      "CAD 2,450",
-      "50%",
-      "BURDENSOME (>40%)"
-    ],
-    [
       "London, United Kingdom",
       "GBP 55,000",
       "GBP 3,538",
-      "GBP 1,950",
-      "55%",
+      "GBP 1,774",
+      "50%",
       "BURDENSOME (>40%)"
     ],
     [

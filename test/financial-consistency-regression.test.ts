@@ -375,10 +375,10 @@ console.log('=== RUNNING FINANCIAL CONSISTENCY & ADSENSE QA REGRESSION SUITE ===
   // Dubai row
   const dubaiRow = rows.find((r) => String(r[0]).includes('Dubai'));
   assert.ok(dubaiRow, 'Dubai row must exist');
-  assert.strictEqual(dubaiRow[7], '58%');
-  assert.strictEqual(dubaiRow[6], 'AED 203,840');
-  assert.ok(repA.summaryInsights[0].includes('58% savings rate on 350,000 AED'));
-  assert.ok(repA.summaryInsights[0].includes('203,840 AED'));
+  assert.strictEqual(dubaiRow[7], '59%'); // 11 Dec 2026 flagship COL real-data pass
+  assert.strictEqual(dubaiRow[6], 'AED 206,180');
+  assert.ok(repA.summaryInsights[0].includes('59% savings rate on 350,000 AED'));
+  assert.ok(repA.summaryInsights[0].includes('206,180 AED'));
 
   // NYC row
   const nycRow = rows.find((r) => String(r[0]).includes('New York'));
@@ -394,9 +394,9 @@ console.log('=== RUNNING FINANCIAL CONSISTENCY & ADSENSE QA REGRESSION SUITE ===
   assert.ok(londonRow, 'London row must exist');
   assert.strictEqual(londonRow[2], '27.9%');
   assert.strictEqual(londonRow[3], 'GBP 54,057');
-  assert.strictEqual(londonRow[7], '30%');
+  assert.strictEqual(londonRow[7], '40%'); // ONS Oct 2026 rent + sourced basket, 11 Dec 2026
   assert.ok(repA.summaryInsights[2].includes('£54,057 net'));
-  assert.ok(repA.summaryInsights[2].includes('30% savings rate'));
+  assert.ok(repA.summaryInsights[2].includes('40% savings rate'));
 
   // Zurich row
   const zurichRow = rows.find((r) => String(r[0]).includes('Zurich'));
@@ -412,12 +412,12 @@ console.log('=== RUNNING FINANCIAL CONSISTENCY & ADSENSE QA REGRESSION SUITE ===
   const repB = getPurchasingPowerComparisonReport();
   const rowsB = repB.tableRows;
   const torontoRow = rowsB.find((r) => String(r[0]).includes('Toronto vs Vancouver'));
-  assert.strictEqual(torontoRow![3], '+6%');
-  assert.ok(String(torontoRow![4]).includes('+6%'));
+  assert.strictEqual(torontoRow![3], '+9%'); // TRREB Q3 2026 Toronto rent
+  assert.ok(String(torontoRow![4]).includes('+9%'));
 
   const sydneyRow = rowsB.find((r) => String(r[0]).includes('Sydney vs Melbourne'));
-  assert.strictEqual(sydneyRow![3], '-27%');
-  assert.ok(String(sydneyRow![4]).includes('-27%'));
+  assert.strictEqual(sydneyRow![3], '-29%'); // NSW DCJ Jun 2026 qtr Sydney rent
+  assert.ok(String(sydneyRow![4]).includes('-29%'));
 
   const repC = getSalaryToRentIndexReport();
   const rowsC = repC.tableRows;
@@ -427,10 +427,10 @@ console.log('=== RUNNING FINANCIAL CONSISTENCY & ADSENSE QA REGRESSION SUITE ===
 
   assert.strictEqual(austinRow![4], '30%');
   assert.strictEqual(nycRow![4], '57%');
-  assert.strictEqual(londonRow![4], '55%');
+  assert.strictEqual(londonRow![4], '50%'); // ONS Oct 2026 London rent
 
   assert.ok(repC.summaryInsights[0].includes('Austin (30%)'));
-  assert.ok(repC.summaryInsights[1].includes('57% and 55%'));
+  assert.ok(repC.summaryInsights[1].includes('57% and 50%'));
   assert.ok(repC.summaryInsights[2].includes('Austin provides substantially lower rent burdens (30%)'));
   console.log('  ✓ Report B and Report C findings verified');
 }

@@ -25,7 +25,7 @@ export const COMPARISONS_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
     metaDescription:
       'Compare take-home pay, CRA taxes in Ontario vs BC, CMHC rental benchmarks, and purchasing power between Toronto and Vancouver for professionals and families.',
     directAnswer:
-      'Comparing a CA$100,000 gross salary across Canada’s two largest commercial metros reveals comparable purchasing power with distinct trade-offs: A single earner takes home CA$6,184 per month in Toronto (25.8% effective deductions) versus CA$6,281 in Vancouver (24.6%), giving Vancouver a CA$97/month provincial tax advantage. Vancouver rental housing carries a higher median premium (~CA$2,600/month for a 1-bedroom vs CA$2,450/month in Toronto), which almost exactly cancels the tax edge: monthly discretionary cash flow lands within about CA$20 of each other (~CA$2,458 in Toronto vs ~CA$2,476 in Vancouver). Toronto provides deeper financial and corporate career density, while Vancouver offers immediate ocean and mountain access.',
+      'Comparing a CA$100,000 gross salary across Canada’s two largest commercial metros reveals comparable purchasing power with distinct trade-offs: A single earner takes home CA$6,184 per month in Toronto (25.8% effective deductions) versus CA$6,281 in Vancouver (24.6%), giving Vancouver a CA$97/month provincial tax advantage. Vancouver rental housing carries a higher median premium (~CA$2,600/month for a 1-bedroom vs CA$2,382/month new condo lease in Toronto, TRREB Q3 2026), which more than cancels the tax edge: monthly discretionary cash flow lands about CA$50 apart (~CA$2,526 in Toronto vs ~CA$2,476 in Vancouver). Toronto provides deeper financial and corporate career density, while Vancouver offers immediate ocean and mountain access.',
     sections: [
       {
         id: 'verdict',
@@ -54,7 +54,7 @@ export const COMPARISONS_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
           rows: [
             ['Gross Monthly Salary', 'CA$8,333', 'CA$8,333', 'CA$0'],
             ['Net Take-Home Pay', 'CA$6,184', 'CA$6,281', '+CA$97 in Vancouver'],
-            ['Rent (CMHC 1-Bed FMR)', 'CA$2,450', 'CA$2,600', '+CA$150 in Vancouver'],
+            ['Rent (1-Bed Benchmark)', 'CA$2,382', 'CA$2,600', '+CA$218 in Vancouver'],
             ['Utilities, Electric & Internet', 'CA$210', 'CA$180', '-CA$30 in Vancouver'],
             ['Groceries & Supermarket Essentials', 'CA$410', 'CA$430', '+CA$20 in Vancouver'],
             ['Dining Out, Social & Recreation', 'CA$390', 'CA$380', '-CA$10 in Vancouver'],
@@ -129,7 +129,7 @@ export const COMPARISONS_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
     metaDescription:
       'Compare disposable income, ATO income tax, rental costs, and purchasing power between Sydney and Melbourne across professional salary tiers.',
     directAnswer:
-      'Comparing an AU$120,000 salary between Australia’s two largest metropolises shows a definitive cost-of-living advantage for Melbourne: While take-home pay is identical under Australia’s federal tax system (AU$7,590 per month / AU$91,080 annually), Sydney rental housing carries a substantial ~37% premium (AU$2,950/month for a 1-bedroom vs AU$2,150/month in Melbourne). Consequently, a professional in Melbourne retains approximately AU$925 more in monthly uncommitted savings (AU$4,045 vs AU$3,120) at an identical gross salary.',
+      'Comparing an AU$120,000 salary between Australia’s two largest metropolises shows a definitive cost-of-living advantage for Melbourne: While take-home pay is identical under Australia’s federal tax system (AU$7,590 per month / AU$91,080 annually), Sydney rental housing carries a substantial ~41% premium (AU$3,033/month median new 1-bedroom lease, NSW DCJ Apr-Jun 2026, vs AU$2,150/month in Melbourne). Consequently, a professional in Melbourne retains approximately AU$1,008 more in monthly uncommitted savings (AU$4,045 vs AU$3,037) at an identical gross salary.',
     sections: [
       {
         id: 'verdict',
@@ -158,7 +158,7 @@ export const COMPARISONS_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
           rows: [
             ['Gross Monthly Salary', 'AU$10,000', 'AU$10,000', 'AU$0'],
             ['Net Take-Home Pay (ATO Tax)', 'AU$7,590', 'AU$7,590', 'AU$0'],
-            ['Rent (1-Bed Benchmark)', 'AU$2,950', 'AU$2,150', '-AU$800 in Melbourne'],
+            ['Rent (1-Bed Benchmark)', 'AU$3,033', 'AU$2,150', '-AU$883 in Melbourne'],
             ['Utilities, Gas, Electricity & NBN', 'AU$230', 'AU$210', '-AU$20 in Melbourne'],
             ['Groceries & Supermarket Essentials', 'AU$440', 'AU$410', '-AU$30 in Melbourne'],
             ['Dining Out, Coffee & Entertainment', 'AU$480', 'AU$450', '-AU$30 in Melbourne'],
@@ -233,7 +233,7 @@ export const COMPARISONS_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
     metaDescription:
       'Compare take-home pay, German statutory deductions, rental housing markets, and purchasing power between Berlin and Munich across professional salary tiers.',
     directAnswer:
-      'Comparing an €85,000 salary between Germany’s political-creative capital and its Bavarian industrial powerhouse reveals an immense disposable savings divergence: While statutory net take-home pay is identical under German federal tax law (~€4,223 per month / €50,675 annually under Steuerklasse I), Munich residential rents carry a massive ~28% premium (€1,600/month for a 1-bedroom vs €1,250/month in Berlin). Consequently, an earner on €85,000 in Berlin retains approximately €485 more in monthly uncommitted savings (€2,000 vs €1,515) than in Munich, making Berlin significantly more affordable.',
+      'Comparing an €85,000 salary between Germany’s political-creative capital and its Bavarian industrial powerhouse reveals an immense disposable savings divergence: While statutory net take-home pay is identical under German federal tax law (~€4,223 per month / €50,675 annually under Steuerklasse I), Munich residential rents carry a massive ~87% premium (€1,600/month for a 1-bedroom vs €854/month warm for 50 m² existing stock in Berlin). Consequently, an earner on €85,000 in Berlin retains approximately €881 more in monthly uncommitted savings (€2,396 vs €1,515) than in Munich, making Berlin significantly more affordable.',
     sections: [
       {
         id: 'verdict',
@@ -262,7 +262,7 @@ export const COMPARISONS_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
           rows: [
             ['Gross Monthly Salary', '€7,083', '€7,083', '€0'],
             ['Net Take-Home Pay (Steuerklasse I)', '€4,223', '€4,223', '€0'],
-            ['Rent (Mietspiegel 1-Bed Benchmark)', '€1,250', '€1,600', '+€350 in Munich'],
+            ['Rent (1-Bed Warm Benchmark)', '€854', '€1,600', '+€746 in Munich'],
             ['Nebenkosten (Heating, Water, Building)', '€210', '€240', '+€30 in Munich'],
             ['Electricity & High-Speed Internet', '€95', '€110', '+€15 in Munich'],
             ['Groceries & Supermarket Essentials', '€290', '€320', '+€30 in Munich'],

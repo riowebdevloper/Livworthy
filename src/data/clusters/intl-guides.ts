@@ -24,7 +24,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
     metaDescription:
       'Detailed financial breakdown of a 500,000 AED executive salary in Dubai. See monthly cash flow under 0% personal tax, villa rents in Arabian Ranches, and family tuition costs.',
     directAnswer:
-      'Yes, 500,000 AED per year (~41,667 AED per month) is an executive-tier salary in Dubai, placing an earner in the top 5% of international corporate professionals. Under UAE law (0% statutory personal income tax), 100% of your gross compensation is retained as net take-home pay. After renting a 1-bedroom apartment in Dubai Marina (7,200 AED/month benchmark) and baseline living costs, single professionals retain approximately 29,487 AED monthly (~353,800 AED annually) in uncommitted savings.',
+      'Yes, 500,000 AED per year (~41,667 AED per month) is an executive-tier salary in Dubai, placing an earner in the top 5% of international corporate professionals. Under UAE law (0% statutory personal income tax), 100% of your gross compensation is retained as net take-home pay. After renting a 1-bedroom apartment in Dubai Marina (7,292 AED/month Ejari median) and baseline living costs, single professionals retain approximately 29,395 AED monthly (~352,700 AED annually) in uncommitted savings.',
     sections: [
       {
         id: 'verdict',
@@ -52,7 +52,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
           headers: ['Budget Category', 'Monthly Amount', '% of Net Take-Home'],
           rows: [
             ['Net Take-Home Pay (0% Tax)', '41,667 AED', '100.0%'],
-            ['Rent (Marina 1-Bed Benchmark)', '7,200 AED', '17.3%'],
+            ['Rent (Marina 1-Bed Ejari Median)', '7,292 AED', '17.5%'],
             ['DEWA Utilities, A/C District Cooling & Web', '1,450 AED', '3.5%'],
             ['Auto Lease / Premium SUV & Fuel', '2,100 AED', '5.0%'],
             ['Groceries & Imported Gourmet Essentials', '1,800 AED', '4.3%'],
@@ -658,7 +658,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
       {
         question: 'Is rent higher in Munich or Berlin?',
         answer:
-          'Munich is significantly more expensive than Berlin. Median 1-bedroom rents in Munich (~€1,600) carry a 25% to 30% premium over equivalent housing in Berlin (~€1,250).',
+          'Munich is significantly more expensive than Berlin. Median 1-bedroom rents in Munich (~€1,600) carry a large premium over equivalent existing-stock housing in Berlin (~€854 warm for 50 m²).',
       },
     ],
     relatedLinks: [

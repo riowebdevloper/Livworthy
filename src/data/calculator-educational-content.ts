@@ -260,7 +260,7 @@ export const CALCULATOR_EDITORIAL_MODULES: Record<string, CalculatorEditorialMod
       location: 'Berlin, Germany (DE-BE)',
       taxBreakdown: 'N/A (Consumer Expenditure Focus)',
       rentAndLiving:
-        '1-Bedroom Apartment (Warm Rent, Mitte/Kreuzberg): ~€1,250/mo. Supermarket Groceries Basket: ~€280/mo. Public Transit (Deutschlandticket): €63/mo. Utilities & Home Internet: ~€210/mo. Leisure & Dining: ~€320/mo. Total Baseline Monthly Expenditure: ~€2,123/month.',
+        '1-Bedroom Apartment (Warm Rent, 50 m² existing stock): ~€854/mo (new-build/Mitte ~€1,220). Supermarket Groceries Basket: ~€274/mo. Public Transit (Deutschlandticket): €66.80/mo from Jan 2027. Utilities & Home Internet: ~€210/mo. Leisure & Dining: ~€320/mo. Total Baseline Monthly Expenditure: ~€2,123/month.',
       finalTakeaway:
         'Living in Berlin requires roughly €2,100 net per month for independent living, approximately 36% less than an equivalent standard of living in New York City or London.',
     },

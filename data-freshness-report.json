@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T05:09:00.079Z",
+  "generatedAt": "2026-12-11T02:22:26.276Z",
   "auditPolicy": {
     "currentThresholdMonths": 18,
     "agingThresholdMonths": 30,
@@ -7,13 +7,13 @@
     "taxPolicy": "Statutory 2026 verified; 2027 structurally supported with fail-safe TAX_CALCULATION_UNAVAILABLE"
   },
   "summary": {
-    "totalCityBenchmarks": 40,
-    "currentCount": 1,
-    "agingCount": 39,
+    "totalCityBenchmarks": 41,
+    "currentCount": 7,
+    "agingCount": 34,
     "staleCount": 0,
     "unknownCount": 0,
-    "currentPercent": 3,
-    "totalEvidenceSources": 94,
+    "currentPercent": 17,
+    "totalEvidenceSources": 144,
     "activeTaxYears": [
       2026,
       2027
@@ -95,9 +95,9 @@
     {
       "cityId": "london",
       "currency": "GBP",
-      "sourceDate": "2024-11",
-      "freshnessStatus": "AGING",
-      "evidenceSourceId": "uk-ons-london-2024"
+      "sourceDate": "2026-10",
+      "freshnessStatus": "CURRENT",
+      "evidenceSourceId": "uk-ons-pipr-london-2026-10"
     },
     {
       "cityId": "manchester",
@@ -130,9 +130,9 @@
     {
       "cityId": "dubai",
       "currency": "AED",
-      "sourceDate": "2024-12",
-      "freshnessStatus": "AGING",
-      "evidenceSourceId": "ae-dsc-col-2024"
+      "sourceDate": "2026-11",
+      "freshnessStatus": "CURRENT",
+      "evidenceSourceId": "ae-ejari-marina-rents-2026"
     },
     {
       "cityId": "abudhabi",
@@ -151,9 +151,9 @@
     {
       "cityId": "toronto",
       "currency": "CAD",
-      "sourceDate": "2024-12",
-      "freshnessStatus": "AGING",
-      "evidenceSourceId": "ca-statcan-toronto-2024"
+      "sourceDate": "2026-09",
+      "freshnessStatus": "CURRENT",
+      "evidenceSourceId": "ca-trreb-rental-2026q3"
     },
     {
       "cityId": "vancouver",
@@ -172,9 +172,9 @@
     {
       "cityId": "sydney",
       "currency": "AUD",
-      "sourceDate": "2024-12",
-      "freshnessStatus": "AGING",
-      "evidenceSourceId": "au-abs-sydney-2024"
+      "sourceDate": "2026-06",
+      "freshnessStatus": "CURRENT",
+      "evidenceSourceId": "au-nsw-dcj-rents-2026q2"
     },
     {
       "cityId": "melbourne",
@@ -186,9 +186,9 @@
     {
       "cityId": "berlin",
       "currency": "EUR",
-      "sourceDate": "2024-12",
-      "freshnessStatus": "AGING",
-      "evidenceSourceId": "de-destatis-berlin-2024"
+      "sourceDate": "2026-09",
+      "freshnessStatus": "CURRENT",
+      "evidenceSourceId": "de-immoscout24-wohnbarometer-2026q3"
     },
     {
       "cityId": "munich",
@@ -196,6 +196,13 @@
       "sourceDate": "2024-12",
       "freshnessStatus": "AGING",
       "evidenceSourceId": "de-destatis-munich-2024"
+    },
+    {
+      "cityId": "helsinki",
+      "currency": "EUR",
+      "sourceDate": "2026-11",
+      "freshnessStatus": "CURRENT",
+      "evidenceSourceId": "fi-statfin-helsinki-rents-2026"
     },
     {
       "cityId": "paris",
@@ -393,7 +400,7 @@
     {
       "id": "us-hud-sf-fmr-2024",
       "organization": "U.S. Department of Housing and Urban Development (HUD)",
-      "reliabilityTier": "Tier 1",
+      "reliabilityTier": "Tier 2",
       "effectiveDate": "2024-10-01",
       "verifiedAt": "2026-01-15",
       "jurisdiction": "San Francisco Metro Area"
@@ -401,7 +408,7 @@
     {
       "id": "us-hud-la-fmr-2024",
       "organization": "U.S. Department of Housing and Urban Development (HUD)",
-      "reliabilityTier": "Tier 1",
+      "reliabilityTier": "Tier 2",
       "effectiveDate": "2024-10-01",
       "verifiedAt": "2026-01-15",
       "jurisdiction": "Los Angeles Metro Area"
@@ -409,7 +416,7 @@
     {
       "id": "us-hud-seattle-fmr-2024",
       "organization": "U.S. Department of Housing and Urban Development (HUD)",
-      "reliabilityTier": "Tier 1",
+      "reliabilityTier": "Tier 2",
       "effectiveDate": "2024-10-01",
       "verifiedAt": "2026-01-15",
       "jurisdiction": "Seattle Metro Area"
@@ -417,7 +424,7 @@
     {
       "id": "us-hud-austin-fmr-2024",
       "organization": "U.S. Department of Housing and Urban Development (HUD)",
-      "reliabilityTier": "Tier 1",
+      "reliabilityTier": "Tier 2",
       "effectiveDate": "2024-10-01",
       "verifiedAt": "2026-01-15",
       "jurisdiction": "Austin Metro Area"
@@ -425,7 +432,7 @@
     {
       "id": "us-hud-chicago-fmr-2024",
       "organization": "U.S. Department of Housing and Urban Development (HUD)",
-      "reliabilityTier": "Tier 1",
+      "reliabilityTier": "Tier 2",
       "effectiveDate": "2024-10-01",
       "verifiedAt": "2026-01-15",
       "jurisdiction": "Chicago Metro Area"
@@ -433,7 +440,7 @@
     {
       "id": "us-hud-miami-fmr-2024",
       "organization": "U.S. Department of Housing and Urban Development (HUD)",
-      "reliabilityTier": "Tier 1",
+      "reliabilityTier": "Tier 2",
       "effectiveDate": "2024-10-01",
       "verifiedAt": "2026-01-15",
       "jurisdiction": "Miami Metro Area"
@@ -441,7 +448,7 @@
     {
       "id": "us-hud-boston-fmr-2024",
       "organization": "U.S. Department of Housing and Urban Development (HUD)",
-      "reliabilityTier": "Tier 1",
+      "reliabilityTier": "Tier 2",
       "effectiveDate": "2024-10-01",
       "verifiedAt": "2026-01-15",
       "jurisdiction": "Boston Metro Area"
@@ -449,7 +456,7 @@
     {
       "id": "us-hud-dc-fmr-2024",
       "organization": "U.S. Department of Housing and Urban Development (HUD)",
-      "reliabilityTier": "Tier 1",
+      "reliabilityTier": "Tier 2",
       "effectiveDate": "2024-10-01",
       "verifiedAt": "2026-01-15",
       "jurisdiction": "Washington DC Metro Area"
@@ -500,7 +507,7 @@
     {
       "id": "uk-ons-london-2024",
       "organization": "Office for National Statistics (ONS)",
-      "reliabilityTier": "Tier 1",
+      "reliabilityTier": "Tier 2",
       "effectiveDate": "2024-10-01",
       "verifiedAt": "2026-01-12",
       "jurisdiction": "London, United Kingdom"
@@ -508,7 +515,7 @@
     {
       "id": "uk-ons-col-2024",
       "organization": "Office for National Statistics (ONS)",
-      "reliabilityTier": "Tier 1",
+      "reliabilityTier": "Tier 2",
       "effectiveDate": "2024-10-01",
       "verifiedAt": "2026-01-12",
       "jurisdiction": "United Kingdom Regional Metros"
@@ -524,7 +531,7 @@
     {
       "id": "ae-dsc-col-2024",
       "organization": "Dubai Statistics Center (DSC) & RERA",
-      "reliabilityTier": "Tier 1",
+      "reliabilityTier": "Tier 2",
       "effectiveDate": "2024-10-01",
       "verifiedAt": "2026-01-15",
       "jurisdiction": "Dubai, UAE"
@@ -532,7 +539,7 @@
     {
       "id": "ae-scad-col-2024",
       "organization": "Statistics Centre Abu Dhabi (SCAD)",
-      "reliabilityTier": "Tier 1",
+      "reliabilityTier": "Tier 2",
       "effectiveDate": "2024-10-01",
       "verifiedAt": "2026-01-15",
       "jurisdiction": "Abu Dhabi, UAE"
@@ -564,7 +571,7 @@
     {
       "id": "ca-statcan-toronto-2024",
       "organization": "Statistics Canada & CMHC",
-      "reliabilityTier": "Tier 1",
+      "reliabilityTier": "Tier 2",
       "effectiveDate": "2024-10-01",
       "verifiedAt": "2026-01-15",
       "jurisdiction": "Toronto, Ontario, Canada"
@@ -572,7 +579,7 @@
     {
       "id": "ca-statcan-vancouver-2024",
       "organization": "Statistics Canada & CMHC",
-      "reliabilityTier": "Tier 1",
+      "reliabilityTier": "Tier 2",
       "effectiveDate": "2024-10-01",
       "verifiedAt": "2026-01-15",
       "jurisdiction": "Vancouver, BC, Canada"
@@ -580,7 +587,7 @@
     {
       "id": "ca-statcan-calgary-2024",
       "organization": "Statistics Canada & CMHC",
-      "reliabilityTier": "Tier 1",
+      "reliabilityTier": "Tier 2",
       "effectiveDate": "2024-10-01",
       "verifiedAt": "2026-01-15",
       "jurisdiction": "Calgary, Alberta, Canada"
@@ -604,7 +611,7 @@
     {
       "id": "au-abs-sydney-2024",
       "organization": "Australian Bureau of Statistics (ABS)",
-      "reliabilityTier": "Tier 1",
+      "reliabilityTier": "Tier 2",
       "effectiveDate": "2024-09-30",
       "verifiedAt": "2026-01-15",
       "jurisdiction": "Sydney, NSW, Australia"
@@ -612,7 +619,7 @@
     {
       "id": "au-abs-melbourne-2024",
       "organization": "Australian Bureau of Statistics (ABS)",
-      "reliabilityTier": "Tier 1",
+      "reliabilityTier": "Tier 2",
       "effectiveDate": "2024-09-30",
       "verifiedAt": "2026-01-15",
       "jurisdiction": "Melbourne, Victoria, Australia"
@@ -636,7 +643,7 @@
     {
       "id": "de-destatis-berlin-2024",
       "organization": "Statistisches Bundesamt (Destatis) & Berlin Mietspiegel",
-      "reliabilityTier": "Tier 1",
+      "reliabilityTier": "Tier 2",
       "effectiveDate": "2024-11-01",
       "verifiedAt": "2026-01-15",
       "jurisdiction": "Berlin, Germany"
@@ -644,7 +651,7 @@
     {
       "id": "de-destatis-munich-2024",
       "organization": "Statistisches Bundesamt (Destatis) & München Mietspiegel",
-      "reliabilityTier": "Tier 1",
+      "reliabilityTier": "Tier 2",
       "effectiveDate": "2024-11-01",
       "verifiedAt": "2026-01-15",
       "jurisdiction": "Munich, Bavaria, Germany"
@@ -660,7 +667,7 @@
     {
       "id": "sg-singstat-2024",
       "organization": "Singapore Department of Statistics (SingStat) & URA",
-      "reliabilityTier": "Tier 1",
+      "reliabilityTier": "Tier 2",
       "effectiveDate": "2024-10-01",
       "verifiedAt": "2026-01-15",
       "jurisdiction": "Singapore"
@@ -692,7 +699,7 @@
     {
       "id": "ie-cso-dublin-2024",
       "organization": "Central Statistics Office (CSO) & RTB",
-      "reliabilityTier": "Tier 1",
+      "reliabilityTier": "Tier 2",
       "effectiveDate": "2024-10-01",
       "verifiedAt": "2026-01-15",
       "jurisdiction": "Dublin, Ireland"
@@ -716,7 +723,7 @@
     {
       "id": "nz-stats-auckland-2024",
       "organization": "Stats NZ (Tatauranga Aotearoa) & Tenancy Services",
-      "reliabilityTier": "Tier 1",
+      "reliabilityTier": "Tier 2",
       "effectiveDate": "2024-10-01",
       "verifiedAt": "2026-01-15",
       "jurisdiction": "Auckland, New Zealand"
@@ -724,7 +731,7 @@
     {
       "id": "ch-bfs-zurich-2024",
       "organization": "Bundesamt für Statistik (BFS) & Statistisches Amt Zürich",
-      "reliabilityTier": "Tier 1",
+      "reliabilityTier": "Tier 2",
       "effectiveDate": "2024-10-01",
       "verifiedAt": "2026-01-15",
       "jurisdiction": "Zurich, Switzerland"
@@ -740,7 +747,7 @@
     {
       "id": "qa-psa-doha-2024",
       "organization": "Planning and Statistics Authority (PSA)",
-      "reliabilityTier": "Tier 1",
+      "reliabilityTier": "Tier 2",
       "effectiveDate": "2024-10-01",
       "verifiedAt": "2026-01-15",
       "jurisdiction": "Doha, Qatar"
@@ -756,15 +763,23 @@
     {
       "id": "sa-gastat-riyadh-2024",
       "organization": "General Authority for Statistics (GASTAT)",
-      "reliabilityTier": "Tier 1",
+      "reliabilityTier": "Tier 2",
       "effectiveDate": "2024-10-01",
       "verifiedAt": "2026-01-15",
       "jurisdiction": "Riyadh, Saudi Arabia"
     },
     {
+      "id": "sa-numbeo-riyadh-2026",
+      "organization": "Numbeo",
+      "reliabilityTier": "Tier 2",
+      "effectiveDate": "2026-11-25",
+      "verifiedAt": "2026-12-05",
+      "jurisdiction": "Riyadh, Saudi Arabia"
+    },
+    {
       "id": "sa-gastat-jeddah-2024",
       "organization": "General Authority for Statistics (GASTAT)",
-      "reliabilityTier": "Tier 1",
+      "reliabilityTier": "Tier 2",
       "effectiveDate": "2024-10-01",
       "verifiedAt": "2026-01-15",
       "jurisdiction": "Jeddah, Saudi Arabia"
@@ -786,9 +801,17 @@
       "jurisdiction": "Netherlands"
     },
     {
+      "id": "belastingdienst-expatregeling-30pct",
+      "organization": "Belastingdienst (Dutch Tax and Customs Administration)",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2026-01-01",
+      "verifiedAt": "2026-12-05",
+      "jurisdiction": "Netherlands"
+    },
+    {
       "id": "nl-cbs-amsterdam-2024",
       "organization": "Centraal Bureau voor de Statistiek (CBS)",
-      "reliabilityTier": "Tier 1",
+      "reliabilityTier": "Tier 2",
       "effectiveDate": "2024-10-01",
       "verifiedAt": "2026-01-15",
       "jurisdiction": "Amsterdam, Netherlands"
@@ -796,7 +819,7 @@
     {
       "id": "nl-cbs-rotterdam-2024",
       "organization": "Centraal Bureau voor de Statistiek (CBS)",
-      "reliabilityTier": "Tier 1",
+      "reliabilityTier": "Tier 2",
       "effectiveDate": "2024-10-01",
       "verifiedAt": "2026-01-15",
       "jurisdiction": "Rotterdam, Netherlands"
@@ -820,7 +843,7 @@
     {
       "id": "fr-insee-paris-2024",
       "organization": "Institut National de la Statistique et des Études Économiques (INSEE) & OLAP",
-      "reliabilityTier": "Tier 1",
+      "reliabilityTier": "Tier 2",
       "effectiveDate": "2024-10-01",
       "verifiedAt": "2026-01-15",
       "jurisdiction": "Paris, France"
@@ -828,7 +851,7 @@
     {
       "id": "fr-insee-lyon-2024",
       "organization": "INSEE & Observatoire Local des Loyers Lyon",
-      "reliabilityTier": "Tier 1",
+      "reliabilityTier": "Tier 2",
       "effectiveDate": "2024-10-01",
       "verifiedAt": "2026-01-15",
       "jurisdiction": "Lyon, France"
@@ -852,7 +875,7 @@
     {
       "id": "es-ine-madrid-2024",
       "organization": "Instituto Nacional de Estadística (INE) & MITMA",
-      "reliabilityTier": "Tier 1",
+      "reliabilityTier": "Tier 2",
       "effectiveDate": "2024-10-01",
       "verifiedAt": "2026-01-15",
       "jurisdiction": "Madrid, Spain"
@@ -860,7 +883,7 @@
     {
       "id": "es-ine-barcelona-2024",
       "organization": "INE & Generalitat de Catalunya (Incasòl)",
-      "reliabilityTier": "Tier 1",
+      "reliabilityTier": "Tier 2",
       "effectiveDate": "2024-10-01",
       "verifiedAt": "2026-01-15",
       "jurisdiction": "Barcelona, Catalonia, Spain"
@@ -868,7 +891,7 @@
     {
       "id": "es-ine-valencia-2024",
       "organization": "INE & Observatori de l’Habitatge Comunitat Valenciana",
-      "reliabilityTier": "Tier 1",
+      "reliabilityTier": "Tier 2",
       "effectiveDate": "2024-10-01",
       "verifiedAt": "2026-01-15",
       "jurisdiction": "Valencia, Spain"
@@ -878,7 +901,7 @@
       "organization": "Internal Revenue Service (IRS)",
       "reliabilityTier": "Tier 1",
       "effectiveDate": "2026-01-01",
-      "verifiedAt": "2026-01-10",
+      "verifiedAt": "2026-12-07",
       "jurisdiction": "United States (Federal)"
     },
     {
@@ -910,7 +933,7 @@
       "organization": "HM Revenue & Customs (HMRC)",
       "reliabilityTier": "Tier 1",
       "effectiveDate": "2026-04-06",
-      "verifiedAt": "2026-01-15",
+      "verifiedAt": "2026-12-07",
       "jurisdiction": "United Kingdom (HMRC)"
     },
     {
@@ -926,15 +949,15 @@
       "organization": "Canada Revenue Agency (CRA)",
       "reliabilityTier": "Tier 1",
       "effectiveDate": "2026-01-01",
-      "verifiedAt": "2026-01-15",
+      "verifiedAt": "2026-12-07",
       "jurisdiction": "Canada (Federal & Ontario)"
     },
     {
       "id": "au-ato-tax-2026",
       "organization": "Australian Taxation Office (ATO)",
       "reliabilityTier": "Tier 1",
-      "effectiveDate": "2024-07-01",
-      "verifiedAt": "2026-01-15",
+      "effectiveDate": "2026-07-01",
+      "verifiedAt": "2026-12-07",
       "jurisdiction": "Australia (Commonwealth)"
     },
     {
@@ -942,7 +965,7 @@
       "organization": "Bundesministerium der Finanzen (BMF)",
       "reliabilityTier": "Tier 1",
       "effectiveDate": "2026-01-01",
-      "verifiedAt": "2026-01-15",
+      "verifiedAt": "2026-12-07",
       "jurisdiction": "Germany (Federal)"
     },
     {
@@ -950,7 +973,7 @@
       "organization": "Inland Revenue Authority of Singapore (IRAS)",
       "reliabilityTier": "Tier 1",
       "effectiveDate": "2026-01-01",
-      "verifiedAt": "2026-01-15",
+      "verifiedAt": "2026-12-07",
       "jurisdiction": "Singapore"
     },
     {
@@ -966,7 +989,7 @@
       "organization": "Zakat, Tax and Customs Authority (ZATCA)",
       "reliabilityTier": "Tier 1",
       "effectiveDate": "2026-01-01",
-      "verifiedAt": "2026-01-15",
+      "verifiedAt": "2026-12-07",
       "jurisdiction": "Kingdom of Saudi Arabia"
     },
     {
@@ -974,7 +997,7 @@
       "organization": "Inland Revenue Department (Te Tari Taake)",
       "reliabilityTier": "Tier 1",
       "effectiveDate": "2024-07-31",
-      "verifiedAt": "2026-01-15",
+      "verifiedAt": "2026-12-07",
       "jurisdiction": "New Zealand"
     },
     {
@@ -986,6 +1009,14 @@
       "jurisdiction": "France"
     },
     {
+      "id": "fr-dgfip-tax-2025",
+      "organization": "Direction Générale des Finances Publiques (DGFiP)",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2025-01-01",
+      "verifiedAt": "2025-12-05",
+      "jurisdiction": "France"
+    },
+    {
       "id": "es-aeat-tax-2026",
       "organization": "Agencia Estatal de Administración Tributaria (AEAT)",
       "reliabilityTier": "Tier 1",
@@ -994,11 +1025,19 @@
       "jurisdiction": "Spain"
     },
     {
+      "id": "es-aeat-tax-2025",
+      "organization": "Agencia Estatal de Administración Tributaria (AEAT)",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2025-01-01",
+      "verifiedAt": "2025-12-05",
+      "jurisdiction": "Spain"
+    },
+    {
       "id": "nl-belasting-tax-2026",
       "organization": "Belastingdienst",
       "reliabilityTier": "Tier 1",
       "effectiveDate": "2026-01-01",
-      "verifiedAt": "2026-01-15",
+      "verifiedAt": "2026-12-07",
       "jurisdiction": "Netherlands"
     },
     {
@@ -1006,7 +1045,7 @@
       "organization": "Office of the Revenue Commissioners",
       "reliabilityTier": "Tier 1",
       "effectiveDate": "2026-01-01",
-      "verifiedAt": "2026-01-15",
+      "verifiedAt": "2026-12-07",
       "jurisdiction": "Ireland"
     },
     {
@@ -1014,7 +1053,7 @@
       "organization": "Eidgenössische Steuerverwaltung (ESTV)",
       "reliabilityTier": "Tier 1",
       "effectiveDate": "2026-01-01",
-      "verifiedAt": "2026-01-15",
+      "verifiedAt": "2026-12-07",
       "jurisdiction": "Switzerland"
     },
     {
@@ -1056,6 +1095,374 @@
       "effectiveDate": "2026-01-01",
       "verifiedAt": "2026-01-10",
       "jurisdiction": "State of Florida"
+    },
+    {
+      "id": "fi-vero-tax-2026",
+      "organization": "Finnish Tax Administration (Verohallinto / Vero)",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2026-01-01",
+      "verifiedAt": "2026-12-05",
+      "jurisdiction": "Finland"
+    },
+    {
+      "id": "fi-vero-municipal-rates-2026",
+      "organization": "Finnish Tax Administration (Verohallinto / Vero)",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2026-01-01",
+      "verifiedAt": "2026-12-05",
+      "jurisdiction": "Finland"
+    },
+    {
+      "id": "fi-etk-tyel-2026",
+      "organization": "Finnish Centre for Pensions (Eläketurvakeskus, ETK) / Ministry of Social Affairs and Health",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2026-01-01",
+      "verifiedAt": "2026-12-05",
+      "jurisdiction": "Finland"
+    },
+    {
+      "id": "fi-employment-fund-2026",
+      "organization": "Employment Fund (Työllisyysrahasto) / Ministry of Social Affairs and Health",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2026-01-01",
+      "verifiedAt": "2026-12-05",
+      "jurisdiction": "Finland"
+    },
+    {
+      "id": "fi-statfin-helsinki-rents-2026",
+      "organization": "Statistics Finland (Tilastokeskus)",
+      "reliabilityTier": "Tier 2",
+      "effectiveDate": "2026-07-01",
+      "verifiedAt": "2026-12-05",
+      "jurisdiction": "Finland / Helsinki"
+    },
+    {
+      "id": "fi-hsl-fares-2026",
+      "organization": "Helsinki Regional Transport Authority (HSL)",
+      "reliabilityTier": "Tier 2",
+      "effectiveDate": "2026-01-01",
+      "verifiedAt": "2026-12-05",
+      "jurisdiction": "Finland / Helsinki region"
+    },
+    {
+      "id": "fi-helsinki-ecec-fees-2026",
+      "organization": "City of Helsinki / Ministry of Education and Culture (OKM)",
+      "reliabilityTier": "Tier 2",
+      "effectiveDate": "2026-08-01",
+      "verifiedAt": "2026-12-05",
+      "jurisdiction": "Finland / Helsinki"
+    },
+    {
+      "id": "fi-numbeo-helsinki-2026",
+      "organization": "Numbeo",
+      "reliabilityTier": "Tier 2",
+      "effectiveDate": "2026-11-25",
+      "verifiedAt": "2026-12-05",
+      "jurisdiction": "Finland / Helsinki"
+    },
+    {
+      "id": "jp-nta-tax-2026",
+      "organization": "National Tax Agency (国税庁)",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2026-01-01",
+      "verifiedAt": "2026-12-05",
+      "jurisdiction": "Japan"
+    },
+    {
+      "id": "jp-resident-tax-2026",
+      "organization": "Ministry of Internal Affairs and Communications (総務省) / Tokyo Metropolitan Bureau of Taxation (東京都主税局)",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2026-01-01",
+      "verifiedAt": "2026-12-05",
+      "jurisdiction": "Japan"
+    },
+    {
+      "id": "jp-kyokai-kenpo-2026",
+      "organization": "Japan Health Insurance Association (全国健康保険協会, Kyokai Kenpo)",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2026-03-01",
+      "verifiedAt": "2026-12-05",
+      "jurisdiction": "Japan / Tokyo"
+    },
+    {
+      "id": "jp-nenkin-2026",
+      "organization": "Japan Pension Service (日本年金機構)",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2026-01-01",
+      "verifiedAt": "2026-12-05",
+      "jurisdiction": "Japan"
+    },
+    {
+      "id": "jp-mhlw-employment-2026",
+      "organization": "Ministry of Health, Labour and Welfare (厚生労働省)",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2026-04-01",
+      "verifiedAt": "2026-12-05",
+      "jurisdiction": "Japan"
+    },
+    {
+      "id": "kr-nts-tax-2026",
+      "organization": "National Tax Service (국세청)",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2026-01-01",
+      "verifiedAt": "2026-12-05",
+      "jurisdiction": "South Korea"
+    },
+    {
+      "id": "kr-social-insurance-2026",
+      "organization": "National Assembly Budget Office (국회예산정책처) / NPS / NHIS / Ministry of Employment and Labor",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2026-01-01",
+      "verifiedAt": "2026-12-05",
+      "jurisdiction": "South Korea"
+    },
+    {
+      "id": "jp-stat-tokyo-2024",
+      "organization": "Statistics Bureau of Japan (総務省統計局)",
+      "reliabilityTier": "Tier 2",
+      "effectiveDate": "2024-12-01",
+      "verifiedAt": "2026-12-07",
+      "jurisdiction": "Japan / Tokyo"
+    },
+    {
+      "id": "kr-kostat-seoul-2024",
+      "organization": "Statistics Korea (KOSTAT, 통계청)",
+      "reliabilityTier": "Tier 2",
+      "effectiveDate": "2024-12-01",
+      "verifiedAt": "2026-12-07",
+      "jurisdiction": "South Korea / Seoul"
+    },
+    {
+      "id": "uk-ons-pipr-london-2026-10",
+      "organization": "Office for National Statistics (ONS)",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2026-10-01",
+      "verifiedAt": "2026-12-11",
+      "jurisdiction": "United Kingdom / London"
+    },
+    {
+      "id": "uk-tfl-fares-2026-frozen-2027",
+      "organization": "Transport for London (TfL)",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2026-01-01",
+      "verifiedAt": "2026-12-11",
+      "jurisdiction": "United Kingdom / London"
+    },
+    {
+      "id": "uk-defra-family-food-fye2025",
+      "organization": "Defra",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2025-03-31",
+      "verifiedAt": "2026-12-11",
+      "jurisdiction": "United Kingdom"
+    },
+    {
+      "id": "uk-ofgem-price-cap-2027q1",
+      "organization": "Ofgem",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2027-01-01",
+      "verifiedAt": "2026-12-11",
+      "jurisdiction": "Great Britain"
+    },
+    {
+      "id": "uk-nhs-charges-2026-27",
+      "organization": "NHS Business Services Authority",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2026-04-01",
+      "verifiedAt": "2026-12-11",
+      "jurisdiction": "England"
+    },
+    {
+      "id": "uk-coram-childcare-survey-2026",
+      "organization": "Coram Family and Childcare",
+      "reliabilityTier": "Tier 2",
+      "effectiveDate": "2026-03-01",
+      "verifiedAt": "2026-12-11",
+      "jurisdiction": "United Kingdom / London"
+    },
+    {
+      "id": "ae-ejari-marina-rents-2026",
+      "organization": "Dubai Land Department Ejari register (third-party counts)",
+      "reliabilityTier": "Tier 2",
+      "effectiveDate": "2026-11-30",
+      "verifiedAt": "2026-12-11",
+      "jurisdiction": "UAE / Dubai"
+    },
+    {
+      "id": "ae-rta-nol-fares-2026",
+      "organization": "Roads and Transport Authority (RTA)",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2026-01-01",
+      "verifiedAt": "2026-12-11",
+      "jurisdiction": "UAE / Dubai"
+    },
+    {
+      "id": "ae-numbeo-dubai-2026",
+      "organization": "Numbeo (crowd-sourced) via Expatica",
+      "reliabilityTier": "Tier 3",
+      "effectiveDate": "2026-06-01",
+      "verifiedAt": "2026-12-11",
+      "jurisdiction": "UAE / Dubai"
+    },
+    {
+      "id": "ae-dewa-tariffs-2026",
+      "organization": "Dubai Electricity and Water Authority (DEWA) / Dubai Municipality",
+      "reliabilityTier": "Tier 2",
+      "effectiveDate": "2027-01-01",
+      "verifiedAt": "2026-12-11",
+      "jurisdiction": "UAE / Dubai"
+    },
+    {
+      "id": "ae-dha-ebp-2026",
+      "organization": "Dubai Health Authority (DHA)",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2025-01-01",
+      "verifiedAt": "2026-12-11",
+      "jurisdiction": "UAE / Dubai"
+    },
+    {
+      "id": "ae-dubai-nursery-fees-2026-27",
+      "organization": "Dubai nursery operators (published fee schedules)",
+      "reliabilityTier": "Tier 3",
+      "effectiveDate": "2026-09-01",
+      "verifiedAt": "2026-12-11",
+      "jurisdiction": "UAE / Dubai"
+    },
+    {
+      "id": "ca-trreb-rental-2026q3",
+      "organization": "Toronto Regional Real Estate Board (TRREB)",
+      "reliabilityTier": "Tier 2",
+      "effectiveDate": "2026-09-30",
+      "verifiedAt": "2026-12-11",
+      "jurisdiction": "Canada / Toronto"
+    },
+    {
+      "id": "ca-ttc-fares-2026-2027",
+      "organization": "Toronto Transit Commission (TTC)",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2026-09-01",
+      "verifiedAt": "2026-12-11",
+      "jurisdiction": "Canada / Toronto"
+    },
+    {
+      "id": "ca-food-price-report-2027",
+      "organization": "Dalhousie Agri-Food Analytics Lab et al.",
+      "reliabilityTier": "Tier 2",
+      "effectiveDate": "2027-01-01",
+      "verifiedAt": "2026-12-11",
+      "jurisdiction": "Canada"
+    },
+    {
+      "id": "ca-toronto-utilities-2027",
+      "organization": "City of Toronto / Ontario Energy Board",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2027-01-01",
+      "verifiedAt": "2026-12-11",
+      "jurisdiction": "Canada / Toronto"
+    },
+    {
+      "id": "ca-statcan-shs-2023",
+      "organization": "Statistics Canada",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2023-12-31",
+      "verifiedAt": "2026-12-11",
+      "jurisdiction": "Canada"
+    },
+    {
+      "id": "ca-ontario-cwelcc-2026-27",
+      "organization": "Government of Ontario",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2026-01-01",
+      "verifiedAt": "2026-12-11",
+      "jurisdiction": "Canada / Ontario"
+    },
+    {
+      "id": "au-nsw-dcj-rents-2026q2",
+      "organization": "NSW Department of Communities and Justice",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2026-06-30",
+      "verifiedAt": "2026-12-11",
+      "jurisdiction": "Australia / Sydney"
+    },
+    {
+      "id": "au-opal-caps-2026-27",
+      "organization": "Transport for NSW",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2026-07-01",
+      "verifiedAt": "2026-12-11",
+      "jurisdiction": "Australia / Sydney"
+    },
+    {
+      "id": "au-finder-groceries-2026",
+      "organization": "Finder Consumer Sentiment Tracker",
+      "reliabilityTier": "Tier 3",
+      "effectiveDate": "2026-03-01",
+      "verifiedAt": "2026-12-11",
+      "jurisdiction": "Australia"
+    },
+    {
+      "id": "au-aer-dmo-2026-27",
+      "organization": "Australian Energy Regulator (AER) / Sydney Water",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2026-07-01",
+      "verifiedAt": "2026-12-11",
+      "jurisdiction": "Australia / Sydney"
+    },
+    {
+      "id": "au-privatehealth-premiums-2026",
+      "organization": "PrivateHealth.gov.au dataset",
+      "reliabilityTier": "Tier 2",
+      "effectiveDate": "2026-04-01",
+      "verifiedAt": "2026-12-11",
+      "jurisdiction": "Australia"
+    },
+    {
+      "id": "au-ccs-childcare-2026-27",
+      "organization": "Australian Government Department of Education",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2026-07-06",
+      "verifiedAt": "2026-12-11",
+      "jurisdiction": "Australia / NSW"
+    },
+    {
+      "id": "de-immoscout24-wohnbarometer-2026q3",
+      "organization": "ImmoScout24 / Scout24",
+      "reliabilityTier": "Tier 2",
+      "effectiveDate": "2026-09-30",
+      "verifiedAt": "2026-12-11",
+      "jurisdiction": "Germany / Berlin"
+    },
+    {
+      "id": "de-deutschlandticket-2027",
+      "organization": "Deutsche Bahn / federal-state transport ministers",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2027-01-01",
+      "verifiedAt": "2026-12-11",
+      "jurisdiction": "Germany"
+    },
+    {
+      "id": "de-destatis-lwr-2025",
+      "organization": "Destatis",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2025-12-31",
+      "verifiedAt": "2026-12-11",
+      "jurisdiction": "Germany"
+    },
+    {
+      "id": "de-bdew-electricity-2026",
+      "organization": "BDEW",
+      "reliabilityTier": "Tier 2",
+      "effectiveDate": "2026-10-01",
+      "verifiedAt": "2026-12-11",
+      "jurisdiction": "Germany"
+    },
+    {
+      "id": "de-berlin-kita-fees-2026",
+      "organization": "Senatsverwaltung fuer Bildung, Jugend und Familie, Berlin",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2025-01-01",
+      "verifiedAt": "2026-12-11",
+      "jurisdiction": "Germany / Berlin"
     }
   ]
 }

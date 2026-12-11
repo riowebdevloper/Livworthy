@@ -42,9 +42,9 @@
     }
   ],
   "summaryInsights": [
-    "Dubai demonstrates the highest uncommitted net savings capacity (58% savings rate on 350,000 AED, retaining 203,840 AED annually) driven by 0% statutory personal income tax.",
+    "Dubai demonstrates the highest uncommitted net savings capacity (59% savings rate on 350,000 AED, retaining 206,180 AED annually) driven by 0% statutory personal income tax.",
     "New York City residents face the steepest combined tax burden among US metros (29.3% effective rate on $100K) due to layered Federal, State, and NYC Local Resident taxes, yielding $70,734 net and $19,919 in annual uncommitted savings (28% of net take-home pay, equivalent to 20% of gross salary).",
-    "London professionals earning £75,000 retain £54,057 net (27.9% effective tax rate), leaving £16,077 annually (30% savings rate) after central housing (£1,950/mo) and baseline living costs.",
+    "London professionals earning £75,000 retain £54,057 net (27.9% effective tax rate), leaving £21,781 annually (40% savings rate) after average London housing (£1,774/mo, ONS Oct 2026) and baseline living costs.",
     "Zurich provides strong absolute purchasing power: despite high nominal living costs, moderate cantonal taxation leaves 47% disposable savings capacity (CHF 47,028 annually) on 130,000 CHF."
   ],
   "tableHeaders": [
@@ -73,50 +73,50 @@
       "GBP 75,000",
       "27.9%",
       "GBP 54,057",
-      "GBP 23,400",
-      "GBP 14,580",
-      "GBP 16,077",
-      "30%"
+      "GBP 21,288",
+      "GBP 10,988",
+      "GBP 21,781",
+      "40%"
     ],
     [
       "Dubai, United Arab Emirates",
       "AED 350,000",
       "0.0%",
       "AED 350,000",
-      "AED 86,400",
-      "AED 59,760",
-      "AED 203,840",
-      "58%"
+      "AED 87,504",
+      "AED 56,316",
+      "AED 206,180",
+      "59%"
     ],
     [
       "Toronto, Canada",
       "CAD 100,000",
       "25.8%",
       "CAD 74,206",
-      "CAD 29,400",
-      "CAD 17,052",
-      "CAD 27,754",
-      "37%"
+      "CAD 28,584",
+      "CAD 16,512",
+      "CAD 29,110",
+      "39%"
     ],
     [
       "Sydney, Australia",
       "AUD 120,000",
       "24.1%",
       "AUD 91,080",
-      "AUD 35,400",
-      "AUD 17,820",
-      "AUD 37,860",
-      "42%"
+      "AUD 36,396",
+      "AUD 24,876",
+      "AUD 29,808",
+      "33%"
     ],
     [
       "Berlin, Germany",
       "EUR 80,000",
       "39.9%",
       "EUR 48,049",
-      "EUR 15,000",
-      "EUR 13,176",
-      "EUR 19,873",
-      "41%"
+      "EUR 10,248",
+      "EUR 10,006",
+      "EUR 27,795",
+      "58%"
     ],
     [
       "Singapore, Singapore",

@@ -150,7 +150,7 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     salaryMajor: 75_000,
     currency: 'GBP',
     headlineSummary: 'A £75,000 annual salary puts you in the top 10% of individual income earners in London.',
-    lifestyleContext: 'Results in approximately £4,505/month (£54,057/year) net pay under HMRC PAYE and NI Class 1 (27.9% effective tax rate). After typical Zone 2 rent (£1,950) and the benchmark living basket (£1,270, incl. TfL transit; council tax varies by borough and is not included), discretionary savings average ~£1,285/month before council tax.',
+    lifestyleContext: 'Results in approximately £4,505/month (£54,057/year) net pay under HMRC PAYE and NI Class 1 (27.9% effective tax rate). After the ONS London-wide average 1-bedroom rent (£1,774/month, Oct 2026; new lets typically cost more) and the benchmark living basket (£1,270, incl. TfL transit and typical council tax), discretionary savings average ~£1,461/month.',
     benchmarkContext: 'More than 70% higher than the London median full-time wage (~£44,000), affording good financial flexibility.',
   },
   'london-100k': {
@@ -214,7 +214,7 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     salaryMajor: 300_000,
     currency: 'AED',
     headlineSummary: 'With 0% statutory personal income tax on employment income, 300,000 AED/year (25,000 AED/month) offers an exceptional quality of life in Dubai.',
-    lifestyleContext: 'Monthly gross of 25,000 AED is fully received with 0% payroll tax deductions. After Marina 1-bedroom rent (AED 7,200 benchmark) and the full benchmark living basket, monthly uncommitted savings average about AED 9,200.',
+    lifestyleContext: 'Monthly gross of 25,000 AED is fully received with 0% payroll tax deductions. After Marina 1-bedroom rent (AED 7,292 Ejari median, Dec 2025-Nov 2026) and the full benchmark living basket, monthly uncommitted savings average about AED 9,108.',
     benchmarkContext: 'Represents a senior managerial or professional tier package in the UAE corporate landscape.',
   },
   'dubai-500k': {
@@ -270,7 +270,7 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     salaryMajor: 100_000,
     currency: 'CAD',
     headlineSummary: 'CA$100,000 is a solid above-average milestone in the Greater Toronto Area.',
-    lifestyleContext: 'Delivers approximately CA$6,184/month take-home (CA$74,206/year, 25.8% effective rate) under CRA federal and Ontario tax tables plus CPP/EI. After 1-bedroom downtown rent (~CA$2,450) and living costs, single earners retain ~CA$1,988/month in savings.',
+    lifestyleContext: 'Delivers approximately CA$6,184/month take-home (CA$74,206/year, 25.8% effective rate) under CRA federal and Ontario tax tables plus CPP/EI. After a new 1-bedroom condo lease (~CA$2,382, TRREB Q3 2026) and living costs, single earners retain ~CA$2,056/month in savings.',
     benchmarkContext: 'Sits substantially above Ontario median individual income (~CA$58,000), though homeownership requires dual income.',
   },
   'vancouver-100k': {
@@ -310,7 +310,7 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     salaryMajor: 120_000,
     currency: 'AUD',
     headlineSummary: 'A$120,000 is an upper-middle income in Australia, offering solid financial comfort in Sydney.',
-    lifestyleContext: 'Generates A$7,590/month (A$91,080/year, 24.1% effective rate) net after ATO income tax (A$26,520/year) and Medicare levy (A$2,400/year), plus 12% mandatory superannuation (A$14,400/year) paid by employers. After typical rent (~A$2,950/mo) and living costs, monthly surplus is ~A$2,540.',
+    lifestyleContext: 'Generates A$7,590/month (A$91,080/year, 24.1% effective rate) net after ATO income tax (A$26,520/year) and Medicare levy (A$2,400/year), plus 12% mandatory superannuation (A$14,400/year) paid by employers. After median new-lease rent (~A$3,033/mo, NSW DCJ Apr-Jun 2026) and living costs, monthly surplus is ~A$2,457.',
     benchmarkContext: 'Significantly higher than national full-time average wage (~A$85,000).',
   },
   'melbourne-100k': {
@@ -338,7 +338,7 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     salaryMajor: 80_000,
     currency: 'EUR',
     headlineSummary: '€80,000 per year is an excellent upper-tier professional salary in Berlin.',
-    lifestyleContext: 'Produces €4,004/month (€48,049/year) net under Tax Class 1 after German wage tax (€15,694/year) and social contributions (€16,257/year) (39.9% effective rate). With Berlin rent (~€1,250 Warmmiete) and essentials (€1,098/month), savings reach ~€1,656/month.',
+    lifestyleContext: 'Produces €4,004/month (€48,049/year) net under Tax Class 1 after German wage tax (€15,694/year) and social contributions (€16,257/year) (39.9% effective rate). With Berlin warm rent (~€854/month for 50 m² existing stock at Q3 2026 asking rents; new-build runs ~€1,220) and essentials (€1,084/month), savings reach ~€2,066/month.',
     benchmarkContext: 'Far above the Berlin median wage (~€46,000), offering high purchasing power and cultural lifestyle flexibility.',
   },
   'munich-90k': {
