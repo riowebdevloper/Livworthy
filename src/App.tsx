@@ -753,7 +753,7 @@ function AppContent() {
         onSelectLocale={handleSelectLocale}
       />
 
-      {/* Floating SHARE / DOWNLOAD side buttons — every React app page */}
+      {/* Floating SHARE side button (mobile only) — every React app page */}
       <ShareDownloadSideButtons />
 
       {/* Privacy-Safe Recently Viewed Scenarios Drawer / Bar */}

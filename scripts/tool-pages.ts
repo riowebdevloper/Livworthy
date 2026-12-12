@@ -378,7 +378,7 @@ function createToolPage(baseUrl: string, tool: ToolDef): SeoPage {
             <div class="text-[11px] font-bold tracking-wide uppercase text-[#BCE1DC] mb-2">Your result</div>
             <div id="lw-tool-result" data-lw-result class="text-base font-semibold leading-relaxed whitespace-pre-line">Calculating…</div>
           </div>
-          <p class="mt-3 text-xs text-[#60706D]">Use the SHARE and DOWNLOAD buttons on the side to send or save this result as a card.</p>
+          <p class="mt-3 text-xs text-[#60706D]">On mobile, use the SHARE button on the side to send this page.</p>
         </section>
 
         <section class="mb-10">

@@ -2918,7 +2918,7 @@ function renderPageHtml(
     html = html.replace('</body>', () => `${staticConsentBanner}\n  </body>`);
   }
 
-  // Mobile side share/download pop-up on static pages (12 Dec 2026).
+  // Mobile-only side share pop-up on static pages (12 Dec 2026; share-only, hidden >=768px).
   // Interactive React calculator pages keep their existing share panels;
   // section/tool/adopt pages already embed it in bodyContent.
   if (!isInteractivePage && !html.includes('id="lw-share-ui"')) {

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { createToolPages, TOOL_CURRENCIES } from '../scripts/tool-pages';
 import { TOOLS } from '../src/data/tools';
+import { shareDownloadUi } from '../scripts/share-ui';
 
 /**
  * Currency selection on /tools calculators (Nick, 12 Dec 2026): every money
@@ -90,3 +91,12 @@ function simulate(slug: string) {
 }
 
 console.log('tools-currency: all 18 calculators currency coverage + conversion simulation passed');
+
+// Floating button: SHARE only, mobile only (Nick, 12 Dec 2026 night).
+{
+  const ui = shareDownloadUi('en');
+  assert.ok(ui.includes('id="lw-share-btn"'), 'share button present');
+  assert.ok(!ui.includes('lw-download'), 'download button removed');
+  assert.ok(ui.includes('@media (min-width:768px){#lw-share-ui{display:none}}'), 'hidden on desktop widths');
+  console.log('share-ui: share-only + mobile-only verified');
+}

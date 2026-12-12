@@ -2,9 +2,10 @@ import { useState } from 'react';
 import { useI18n } from '../../context/I18nContext';
 
 /**
- * Floating straight-edged SHARE / DOWNLOAD side buttons for React app pages
- * (homepage + calculators). Static pages get the same UI injected by
- * scripts/share-ui.ts. No circle/round elements (user rule, 12 Dec 2026).
+ * Floating straight-edged SHARE side button for React app pages
+ * (homepage + calculators), PHONE/MOBILE ONLY (md:hidden) and share-only —
+ * DOWNLOAD removed 12 Dec 2026 per Nick. Static pages get the same UI
+ * injected by scripts/share-ui.ts. No circle/round elements.
  */
 const SOCIALS = [
   { label: 'Instagram', url: 'https://www.instagram.com/livworthyglobal' },
@@ -26,42 +27,6 @@ export function ShareDownloadSideButtons() {
   const title = typeof document !== 'undefined' ? document.title.replace(/\s*\|.*$/, '') : 'LivWorthy';
   const enc = encodeURIComponent;
 
-  const resultText = () => document.querySelector('[data-lw-result]')?.textContent?.trim() ?? '';
-
-  const download = () => {
-    const result = resultText();
-    const text = [title, '', result || 'Verified salary, rent and cost-of-living numbers.', '', url, 'LivWorthy — Live Better. Learn Smarter.'].join('\n');
-    try {
-      const c = document.createElement('canvas');
-      c.width = 1200; c.height = 630;
-      const x = c.getContext('2d');
-      if (x) {
-        x.fillStyle = '#102A2E'; x.fillRect(0, 0, 1200, 630);
-        x.fillStyle = '#167D75'; x.fillRect(0, 0, 24, 630); x.fillRect(0, 606, 1200, 24);
-        x.fillStyle = '#FFFFFF'; x.font = '800 54px Arial, sans-serif';
-        let line = ''; let yy = 120;
-        title.split(' ').forEach((w) => {
-          if ((line + ' ' + w).length > 34) { x.fillText(line, 72, yy); yy += 66; line = w; }
-          else line = line ? line + ' ' + w : w;
-        });
-        if (line) { x.fillText(line, 72, yy); yy += 86; }
-        x.font = '400 34px Arial, sans-serif'; x.fillStyle = '#BCE1DC';
-        (result || 'Verified salary, rent and cost-of-living numbers, sourced at every claim.')
-          .split('\n').slice(0, 5).forEach((l) => { x.fillText(l.slice(0, 58), 72, yy); yy += 48; });
-        x.font = '700 30px Arial, sans-serif'; x.fillStyle = '#FFFFFF';
-        x.fillText('livworthy.com', 72, 560);
-        const a = document.createElement('a');
-        a.download = 'livworthy-result-card.png'; a.href = c.toDataURL('image/png'); a.click();
-      }
-    } catch { /* canvas unavailable — text summary below still downloads */ }
-    const blob = new Blob([text], { type: 'text/plain' });
-    const b = document.createElement('a');
-    b.download = 'livworthy-summary.txt'; b.href = URL.createObjectURL(blob); b.click();
-    setTimeout(() => URL.revokeObjectURL(b.href), 4000);
-    setOpen(true);
-    setStatus(g.downloadedSummary);
-  };
-
   const sideBtn: React.CSSProperties = {
     position: 'fixed', right: 0, zIndex: 9998, background: '#102A2E', color: '#fff',
     border: 'none', borderLeft: '3px solid #167D75', padding: '9px 6px', fontSize: 10,
@@ -74,9 +39,8 @@ export function ShareDownloadSideButtons() {
   };
 
   return (
-    <div id="lw-share-ui-react">
+    <div id="lw-share-ui-react" className="md:hidden">
       <button type="button" aria-haspopup="true" aria-expanded={open} onClick={() => setOpen(!open)} style={{ ...sideBtn, top: '38%' }}>{g.shareButton}</button>
-      <button type="button" onClick={download} style={{ ...sideBtn, top: 'calc(38% + 64px)' }}>{g.downloadButton}</button>
       {open && (
         <div role="dialog" aria-label={g.shareThisPage} style={{ position: 'fixed', right: 32, top: '34%', zIndex: 9999, width: 'min(300px,calc(100vw - 64px))', background: '#fff', border: '1px solid #BCE1DC', boxShadow: '0 8px 28px rgba(16,42,46,.22)', padding: 16 }}>
           <button type="button" aria-label={g.closeSharePanel} onClick={() => setOpen(false)} style={{ position: 'absolute', top: 6, right: 8, background: 'none', border: 'none', fontSize: 18, lineHeight: 1, color: '#60706D', cursor: 'pointer', padding: 4 }}>&times;</button>
