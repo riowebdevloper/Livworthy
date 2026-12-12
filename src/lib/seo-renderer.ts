@@ -441,7 +441,7 @@ export class SeoPageRenderer {
             <div aria-label="Interactive NYC Salary Calculator" class="p-5 sm:p-7 bg-white border border-[#DCE3E0] rounded-2xl shadow-xs">
               <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#DCE3E0] pb-3 mb-5">
                 <div class="flex items-center gap-2">
-                  <span class="w-2.5 h-2.5 rounded-full bg-[#167D75]"></span>
+                  <span class="w-2.5 h-2.5 rounded-none bg-[#167D75]"></span>
                   <span class="text-xs font-bold uppercase tracking-wider text-[#167D75]">
                     Interactive Scenario Calculator • 2026 Tax Year • Single Filer • NYC Resident
                   </span>
@@ -789,7 +789,7 @@ export class SeoPageRenderer {
         </nav>
 
         <!-- Topic Badge -->
-        <div class="inline-flex items-center gap-2 px-3 py-1 bg-teal-50 border border-teal-200 text-teal-800 text-xs font-semibold rounded-full mb-3">
+        <div class="inline-flex items-center gap-2 px-3 py-1 bg-teal-50 border border-teal-200 text-teal-800 text-xs font-semibold rounded-none mb-3">
           <span>${escapeHtml(page.primaryKeyword)}</span> • <span>2026 estimate</span>
         </div>
 
@@ -845,7 +845,7 @@ export class SeoPageRenderer {
           <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-slate-700">
             <div>
               <div class="flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span class="w-2 h-2 rounded-none bg-emerald-400"></span>
                 <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Interactive Scenario Calculator</span>
               </div>
               <h3 class="text-lg font-bold text-white mt-1">Test Your Own Numbers for ${escapeHtml(cityName)}</h3>

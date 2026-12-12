@@ -206,7 +206,7 @@ export const SystemDiagnosticsModal: React.FC<SystemDiagnosticsModalProps> = ({
                     </div>
                   </div>
                   <span
-                    className={`text-xs font-semibold px-2.5 py-1 rounded-full flex items-center space-x-1 ${
+                    className={`text-xs font-semibold px-2.5 py-1 rounded-none flex items-center space-x-1 ${
                       diagnostics?.database?.isProductionPostgres
                         ? 'bg-emerald-100 text-emerald-800'
                         : 'bg-amber-100 text-amber-800'
@@ -266,7 +266,7 @@ export const SystemDiagnosticsModal: React.FC<SystemDiagnosticsModalProps> = ({
                       </p>
                     </div>
                   </div>
-                  <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 flex items-center space-x-1">
+                  <span className="text-xs font-semibold px-2.5 py-1 rounded-none bg-emerald-100 text-emerald-800 flex items-center space-x-1">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>Status: {diagnostics?.fx?.status}</span>
                   </span>

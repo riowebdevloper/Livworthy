@@ -187,6 +187,16 @@ export const deDictionary: I18nDictionary = {
     invalidEmail: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
     subscribeFailed: 'Das Abonnement ist fehlgeschlagen. Bitte versuchen Sie es erneut.',
     followLivworthy: 'Folgen Sie LivWorthy',
+    shareThisPage: "Diese Seite teilen",
+    closeSharePanel: "Teilen-Panel schließen",
+    sharePageBlurb: "Schick diese Zahlen jemandem, der über Gehalt, Stadt oder Umzug entscheidet.",
+    copyLink: "Link kopieren",
+    followTagline: "tägliche Gehalts-, Miet- und Geldzahlen",
+    linkCopied: "Link kopiert.",
+    nativeShareUnavailable: "Natives Teilen ist hier nicht verfügbar — nutze eine Schaltfläche unten oder kopiere den Link.",
+    downloadedSummary: "Ergebniskarte (PNG) und Zusammenfassung heruntergeladen.",
+    shareButton: "Teilen",
+    downloadButton: "Herunterladen",
   },
   footer: {
     aboutDesc:

@@ -245,7 +245,7 @@ export const RetirementTrackerView: React.FC = () => {
       <div className="bg-white rounded-2xl border border-[#DCE3E0] p-5 sm:p-6 shadow-xs space-y-5">
         <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
           <div className="space-y-2 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DDF2EC] text-[#102A2E] text-xs font-semibold">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-none bg-[#DDF2EC] text-[#102A2E] text-xs font-semibold">
               <TrendingUp className="w-3.5 h-3.5 text-[#167D75]" />
               <span>{t.common.privacyLocalNoticeTitle}</span>
             </div>
@@ -672,16 +672,16 @@ export const RetirementTrackerView: React.FC = () => {
           <div className="bg-white rounded-2xl border border-[#DCE3E0] p-5 shadow-xs space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap gap-2">
-                <span className="px-2.5 py-1 rounded-full bg-[#DDF2EC] text-[#102A2E] text-xs font-semibold">
+                <span className="px-2.5 py-1 rounded-none bg-[#DDF2EC] text-[#102A2E] text-xs font-semibold">
                   {t.retirement.yearsToRetirementBadge}: {projection.yearsToRetirement}
                 </span>
-                <span className="px-2.5 py-1 rounded-full bg-[#F7F8F5] border border-[#DCE3E0] text-[#4A6368] text-xs font-semibold tabular-nums">
+                <span className="px-2.5 py-1 rounded-none bg-[#F7F8F5] border border-[#DCE3E0] text-[#4A6368] text-xs font-semibold tabular-nums">
                   {t.retirement.realReturnBadge}:{' '}
                   {formatNumber(projection.realAnnualReturnPct, { maximumFractionDigits: 2 })}%
                 </span>
               </div>
               <span
-                className={`px-3 py-1 rounded-full text-xs font-bold ${
+                className={`px-3 py-1 rounded-none text-xs font-bold ${
                   isSurplus ? 'bg-[#DDF2EC] text-[#0D524D]' : 'bg-rose-100 text-rose-800'
                 }`}
               >
@@ -762,9 +762,9 @@ export const RetirementTrackerView: React.FC = () => {
                 <span>{t.retirement.kpiGoalProgress}</span>
                 <span>{formatNumber(projection.goalAchievedPct, { maximumFractionDigits: 1 })}%</span>
               </div>
-              <div className="w-full h-3 rounded-full bg-[#F0F4F2] overflow-hidden">
+              <div className="w-full h-3 rounded-none bg-[#F0F4F2] overflow-hidden">
                 <div
-                  className={`h-full rounded-full transition-all ${
+                  className={`h-full rounded-none transition-all ${
                     isSurplus ? 'bg-[#167D75]' : 'bg-amber-500'
                   }`}
                   style={{ width: `${Math.min(100, Math.max(2, projection.goalAchievedPct))}%` }}
@@ -863,7 +863,7 @@ export const RetirementTrackerView: React.FC = () => {
                   {t.retirement.contributionsFvLabel}: {contribSharePct}%
                 </span>
               </div>
-              <div className="w-full h-3 rounded-full overflow-hidden flex border border-[#DCE3E0]">
+              <div className="w-full h-3 rounded-none overflow-hidden flex border border-[#DCE3E0]">
                 <div
                   className="bg-[#102A2E] h-full"
                   style={{ width: `${existingSharePct}%` }}

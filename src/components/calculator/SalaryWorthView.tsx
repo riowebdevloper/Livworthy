@@ -208,7 +208,7 @@ export const SalaryWorthView: React.FC<SalaryWorthViewProps> = ({
       {/* Hero Section: Calculator is the Hero */}
       <div className="bg-[#FFFFFF] rounded-2xl border border-[#DCE3E0] p-4 sm:p-8 shadow-xs relative">
         {isCalculating && (
-          <div className="absolute top-4 right-4 flex items-center space-x-1.5 text-xs font-semibold text-[#0D524D] bg-[#DDF2EC] px-2.5 py-1 rounded-full">
+          <div className="absolute top-4 right-4 flex items-center space-x-1.5 text-xs font-semibold text-[#0D524D] bg-[#DDF2EC] px-2.5 py-1 rounded-none">
             <Loader2 className="w-3 h-3 animate-spin" />
             <span>{dict.common.calculating}</span>
           </div>
@@ -251,7 +251,7 @@ export const SalaryWorthView: React.FC<SalaryWorthViewProps> = ({
                     setRentInputDraft('');
                     onUpdateScenario(p.scenario);
                   }}
-                  className={`text-xs px-2.5 py-1 rounded-full whitespace-nowrap transition-colors border cursor-pointer ${
+                  className={`text-xs px-2.5 py-1 rounded-none whitespace-nowrap transition-colors border cursor-pointer ${
                     isSelected
                       ? 'bg-[#102A2E] text-white border-[#102A2E] font-semibold'
                       : 'bg-white text-[#102A2E] border-[#B8C8C3] hover:border-[#167D75] hover:bg-[#F7F8F5] font-medium'

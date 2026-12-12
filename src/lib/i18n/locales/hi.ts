@@ -186,6 +186,16 @@ export const hiDictionary: I18nDictionary = {
     invalidEmail: 'कृपया एक मान्य ईमेल पता दर्ज करें।',
     subscribeFailed: 'सदस्यता विफल रही। कृपया पुनः प्रयास करें।',
     followLivworthy: 'LivWorthy को फ़ॉलो करें',
+    shareThisPage: "यह पेज साझा करें",
+    closeSharePanel: "साझा पैनल बंद करें",
+    sharePageBlurb: "ये आंकड़े किसी ऐसे व्यक्ति को भेजें जो वेतन, शहर या स्थानांतरण का फैसला कर रहा है।",
+    copyLink: "लिंक कॉपी करें",
+    followTagline: "रोज़ के वेतन, किराए और पैसे के आंकड़े",
+    linkCopied: "लिंक कॉपी हो गया।",
+    nativeShareUnavailable: "यहाँ नेटिव शेयर उपलब्ध नहीं है — नीचे का बटन इस्तेमाल करें या लिंक कॉपी करें।",
+    downloadedSummary: "रिज़ल्ट कार्ड (PNG) और सारांश डाउनलोड हो गया।",
+    shareButton: "साझा करें",
+    downloadButton: "डाउनलोड",
   },
   footer: {
     aboutDesc:

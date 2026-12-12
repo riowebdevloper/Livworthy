@@ -106,7 +106,7 @@ export function CookieConsentBanner() {
         <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
           <div className="flex-1 space-y-2">
             <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span className="w-2.5 h-2.5 rounded-none bg-emerald-400 animate-pulse"></span>
               <h2 className="text-sm font-bold text-white tracking-wide">
                 Privacy & Cookie Choices
               </h2>

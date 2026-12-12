@@ -106,7 +106,7 @@ export const DataCorrectionModal: React.FC<DataCorrectionModalProps> = ({
         <div className="p-6 text-xs text-[#60706D]">
           {submitted ? (
             <div className="text-center py-6 space-y-4">
-              <div className="w-12 h-12 rounded-full bg-[#DDF2EC] text-[#0D625B] flex items-center justify-center mx-auto">
+              <div className="w-12 h-12 rounded-none bg-[#DDF2EC] text-[#0D625B] flex items-center justify-center mx-auto">
                 <CheckCircle2 className="w-6 h-6" />
               </div>
               <div className="space-y-1">

@@ -186,6 +186,16 @@ export const jaDictionary: I18nDictionary = {
     invalidEmail: '有効なメールアドレスを入力してください。',
     subscribeFailed: '登録に失敗しました。もう一度お試しください。',
     followLivworthy: 'LivWorthyをフォロー',
+    shareThisPage: "このページを共有",
+    closeSharePanel: "共有パネルを閉じる",
+    sharePageBlurb: "給料や都市、引っ越しを検討している人にこの数字を送りましょう。",
+    copyLink: "リンクをコピー",
+    followTagline: "給料・家賃・お金の数字を毎日",
+    linkCopied: "リンクをコピーしました。",
+    nativeShareUnavailable: "ここではネイティブ共有が使えません。下のボタンを使うか、リンクをコピーしてください。",
+    downloadedSummary: "結果カード（PNG）と要約をダウンロードしました。",
+    shareButton: "共有",
+    downloadButton: "ダウンロード",
   },
   footer: {
     aboutDesc:

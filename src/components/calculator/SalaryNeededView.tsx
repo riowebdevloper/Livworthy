@@ -87,7 +87,7 @@ export const SalaryNeededView: React.FC<SalaryNeededViewProps> = ({
       {/* Question Hero */}
       <div className="bg-[#FFFFFF] rounded-2xl border border-[#DCE3E0] p-4 sm:p-8 shadow-xs relative">
         {isCalculating && (
-          <div className="absolute top-4 right-4 flex items-center space-x-1.5 text-xs font-semibold text-[#0D524D] bg-[#DDF2EC] px-2.5 py-1 rounded-full">
+          <div className="absolute top-4 right-4 flex items-center space-x-1.5 text-xs font-semibold text-[#0D524D] bg-[#DDF2EC] px-2.5 py-1 rounded-none">
             <Loader2 className="w-3 h-3 animate-spin" />
             <span>{dict.common.calculating}</span>
           </div>
@@ -282,7 +282,7 @@ export const SalaryNeededView: React.FC<SalaryNeededViewProps> = ({
 
             {/* Tier 3: Custom Target Goal */}
             <div className="bg-[#FFFFFF] rounded-2xl border-2 border-[#167D75] p-4 sm:p-6 shadow-md flex flex-col justify-between relative">
-              <div className="absolute -top-3 right-4 bg-[#167D75] text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-xs">
+              <div className="absolute -top-3 right-4 bg-[#167D75] text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-none shadow-xs">
                 Your Exact Target
               </div>
 

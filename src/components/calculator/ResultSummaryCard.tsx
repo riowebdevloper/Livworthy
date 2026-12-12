@@ -123,7 +123,7 @@ Methodology: Deterministic statutory schedules (https://www.livworthy.com)`;
               <h2 className="font-bold text-base text-[#102A2E]">
                 {outcome.scenario.location.name} {dict.results.summaryTitle}
               </h2>
-              <span className="text-xs font-semibold bg-[#DDF2EC] text-[#0D625B] px-2 py-0.5 rounded-full">
+              <span className="text-xs font-semibold bg-[#DDF2EC] text-[#0D625B] px-2 py-0.5 rounded-none">
                 {outcome.scenario.taxProfile.filingStatus.replace(/_/g, ' ')}
               </span>
             </div>
@@ -182,7 +182,7 @@ Methodology: Deterministic statutory schedules (https://www.livworthy.com)`;
 
         {/* Flow indicator */}
         <div className="flex justify-center -my-2">
-          <div className="w-6 h-6 rounded-full bg-[#F7F8F5] border border-[#DCE3E0] flex items-center justify-center text-[#60706D]">
+          <div className="w-6 h-6 rounded-none bg-[#F7F8F5] border border-[#DCE3E0] flex items-center justify-center text-[#60706D]">
             <ArrowDown className="w-3.5 h-3.5" />
           </div>
         </div>
@@ -214,7 +214,7 @@ Methodology: Deterministic statutory schedules (https://www.livworthy.com)`;
 
         {/* Flow indicator */}
         <div className="flex justify-center -my-2">
-          <div className="w-6 h-6 rounded-full bg-[#F7F8F5] border border-[#DCE3E0] flex items-center justify-center text-[#60706D]">
+          <div className="w-6 h-6 rounded-none bg-[#F7F8F5] border border-[#DCE3E0] flex items-center justify-center text-[#60706D]">
             <ArrowDown className="w-3.5 h-3.5" />
           </div>
         </div>
@@ -236,7 +236,7 @@ Methodology: Deterministic statutory schedules (https://www.livworthy.com)`;
 
         {/* Flow indicator */}
         <div className="flex justify-center -my-2">
-          <div className="w-6 h-6 rounded-full bg-[#F7F8F5] border border-[#DCE3E0] flex items-center justify-center text-[#60706D]">
+          <div className="w-6 h-6 rounded-none bg-[#F7F8F5] border border-[#DCE3E0] flex items-center justify-center text-[#60706D]">
             <ArrowDown className="w-3.5 h-3.5" />
           </div>
         </div>
@@ -312,7 +312,7 @@ Methodology: Deterministic statutory schedules (https://www.livworthy.com)`;
               </div>
             ) : (
               <>
-                <div className="h-4 w-full rounded-full bg-[#DCE3E0]/50 overflow-hidden flex shadow-inner">
+                <div className="h-4 w-full rounded-none bg-[#DCE3E0]/50 overflow-hidden flex shadow-inner">
                   <div
                     style={{ width: `${taxPct}%` }}
                     className="bg-[#D9534F] h-full transition-all duration-300 relative group cursor-pointer"
@@ -343,23 +343,23 @@ Methodology: Deterministic statutory schedules (https://www.livworthy.com)`;
                 {/* Legend */}
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 mt-2.5 text-xs text-[#60706D]">
                   <div className="flex items-center space-x-1">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#D9534F] shrink-0" />
+                    <span className="w-2.5 h-2.5 rounded-none bg-[#D9534F] shrink-0" />
                     <span>{dict.results.taxesAndDeductions} ({taxPct}%)</span>
                   </div>
                   <div className="flex items-center space-x-1">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#2B6CB0] shrink-0" />
+                    <span className="w-2.5 h-2.5 rounded-none bg-[#2B6CB0] shrink-0" />
                     <span>{dict.costOfLiving.housingRent} ({housingPct}%)</span>
                   </div>
                   <div className="flex items-center space-x-1">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#167D75] shrink-0" />
+                    <span className="w-2.5 h-2.5 rounded-none bg-[#167D75] shrink-0" />
                     <span>{dict.results.essentialLiving} ({essentialPct}%)</span>
                   </div>
                   <div className="flex items-center space-x-1">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#D97706] shrink-0" />
+                    <span className="w-2.5 h-2.5 rounded-none bg-[#D97706] shrink-0" />
                     <span>{dict.results.discretionaryLiving} ({discretionaryPct}%)</span>
                   </div>
                   <div className="flex items-center space-x-1">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#10B981] shrink-0" />
+                    <span className="w-2.5 h-2.5 rounded-none bg-[#10B981] shrink-0" />
                     <span className="font-semibold text-[#102A2E]">{dict.results.savingsCapacity} ({outcome.savingsRatePercentage}%)</span>
                   </div>
                 </div>

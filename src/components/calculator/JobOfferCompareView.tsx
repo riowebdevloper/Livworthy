@@ -159,7 +159,7 @@ export const JobOfferCompareView: React.FC<JobOfferCompareViewProps> = ({
       {/* Header */}
       <div className="bg-[#FFFFFF] rounded-2xl border border-[#DCE3E0] p-4 sm:p-8 shadow-xs relative">
         {isComparing && (
-          <div className="absolute top-4 right-4 flex items-center space-x-1.5 text-xs font-semibold text-[#0D524D] bg-[#DDF2EC] px-2.5 py-1 rounded-full">
+          <div className="absolute top-4 right-4 flex items-center space-x-1.5 text-xs font-semibold text-[#0D524D] bg-[#DDF2EC] px-2.5 py-1 rounded-none">
             <Loader2 className="w-3 h-3 animate-spin" />
             <span>{dict.common.calculating}</span>
           </div>

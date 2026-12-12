@@ -13,6 +13,8 @@
  * do not already carry it (guarded by the lw-share-ui id).
  */
 
+import { getDictionary } from '../src/lib/i18n';
+
 const SOCIALS: { label: string; url: string }[] = [
   { label: 'Instagram', url: 'https://www.instagram.com/livworthyglobal' },
   { label: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61595236532430' },
@@ -24,7 +26,8 @@ const SOCIALS: { label: string; url: string }[] = [
   { label: 'Quora', url: 'https://www.quora.com/profile/Livworthyglobal' },
 ];
 
-export function shareDownloadUi(): string {
+export function shareDownloadUi(locale: string = 'en'): string {
+  const g = getDictionary(locale).growth;
   const socialLinks = SOCIALS.map(
     (s) =>
       `<a href="${s.url}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:6px 10px;background:#F1F5F4;color:#102A2E;font-size:12px;font-weight:600;text-decoration:none;border:1px solid #DCE3E0">${s.label}</a>`,
@@ -32,11 +35,11 @@ export function shareDownloadUi(): string {
   return `
 <div id="lw-share-ui">
   <style>
-    #lw-share-ui .lw-side-btn{position:fixed;right:0;z-index:9998;background:#102A2E;color:#fff;border:none;border-left:3px solid #167D75;padding:12px 8px;font-size:11px;font-weight:800;letter-spacing:.08em;writing-mode:vertical-rl;cursor:pointer;box-shadow:-2px 2px 8px rgba(16,42,46,.25)}
+    #lw-share-ui .lw-side-btn{position:fixed;right:0;z-index:9998;background:#102A2E;color:#fff;border:none;border-left:3px solid #167D75;padding:9px 6px;font-size:10px;font-weight:800;letter-spacing:.08em;writing-mode:vertical-rl;cursor:pointer;box-shadow:-2px 2px 8px rgba(16,42,46,.25)}
     #lw-share-ui .lw-side-btn:hover,#lw-share-ui .lw-side-btn:focus-visible{background:#167D75;outline:2px solid #102A2E;outline-offset:1px}
     #lw-share-btn{top:38%}
-    #lw-download-btn{top:calc(38% + 92px)}
-    #lw-share-panel{position:fixed;right:44px;top:34%;z-index:9999;width:min(300px,calc(100vw - 64px));background:#fff;border:1px solid #BCE1DC;box-shadow:0 8px 28px rgba(16,42,46,.22);padding:16px;display:none}
+    #lw-download-btn{top:calc(38% + 64px)}
+    #lw-share-panel{position:fixed;right:32px;top:34%;z-index:9999;width:min(300px,calc(100vw - 64px));background:#fff;border:1px solid #BCE1DC;box-shadow:0 8px 28px rgba(16,42,46,.22);padding:16px;display:none}
     #lw-share-panel h2{font-size:15px;font-weight:800;color:#102A2E;margin:0 0 4px}
     #lw-share-panel p{font-size:12px;color:#60706D;margin:0 0 10px;line-height:1.5}
     #lw-share-panel .lw-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
@@ -45,21 +48,21 @@ export function shareDownloadUi(): string {
     #lw-share-close{position:absolute;top:6px;right:8px;background:none;border:none;font-size:18px;line-height:1;color:#60706D;cursor:pointer;padding:4px}
     #lw-share-status{font-size:12px;color:#167D75;font-weight:600;min-height:16px}
   </style>
-  <button id="lw-share-btn" class="lw-side-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lw-share-panel">SHARE</button>
-  <button id="lw-download-btn" class="lw-side-btn" type="button">DOWNLOAD</button>
-  <div id="lw-share-panel" role="dialog" aria-label="Share this page">
-    <button id="lw-share-close" type="button" aria-label="Close share panel">&times;</button>
-    <h2>Share this page</h2>
-    <p>Send these numbers to someone deciding on a salary, city or move.</p>
+  <button id="lw-share-btn" class="lw-side-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lw-share-panel">${g.shareButton}</button>
+  <button id="lw-download-btn" class="lw-side-btn" type="button">${g.downloadButton}</button>
+  <div id="lw-share-panel" role="dialog" aria-label="${g.shareThisPage}">
+    <button id="lw-share-close" type="button" aria-label="${g.closeSharePanel}">&times;</button>
+    <h2>${g.shareThisPage}</h2>
+    <p>${g.sharePageBlurb}</p>
     <div class="lw-row">
       <button type="button" class="lw-share-link" data-lw-share="native">Share…</button>
       <a class="lw-share-link" data-lw-share="whatsapp" target="_blank" rel="noopener noreferrer" href="#">WhatsApp</a>
       <a class="lw-share-link" data-lw-share="facebook" target="_blank" rel="noopener noreferrer" href="#">Facebook</a>
       <a class="lw-share-link" data-lw-share="x" target="_blank" rel="noopener noreferrer" href="#">X</a>
       <a class="lw-share-link" data-lw-share="pinterest" target="_blank" rel="noopener noreferrer" href="#">Pinterest</a>
-      <button type="button" class="lw-share-link" data-lw-share="copy">Copy link</button>
+      <button type="button" class="lw-share-link" data-lw-share="copy">${g.copyLink}</button>
     </div>
-    <p style="margin-bottom:6px"><strong style="color:#102A2E">Follow LivWorthy</strong> — daily salary, rent and money numbers:</p>
+    <p style="margin-bottom:6px"><strong style="color:#102A2E">${g.followLivworthy}</strong> — ${g.followTagline}:</p>
     <div class="lw-row">${socialLinks}</div>
     <div id="lw-share-status" aria-live="polite"></div>
   </div>
@@ -81,10 +84,10 @@ export function shareDownloadUi(): string {
     panel.querySelector('[data-lw-share="pinterest"]').href='https://pinterest.com/pin/create/button/?url='+enc(url)+'&description='+enc(title);
     panel.querySelector('[data-lw-share="native"]').addEventListener('click',function(){
       if(navigator.share){navigator.share({title:title,url:url}).catch(function(){});}
-      else setStatus('Native share is not available here — use a button below or copy the link.');
+      else setStatus(${JSON.stringify(g.nativeShareUnavailable)});
     });
     panel.querySelector('[data-lw-share="copy"]').addEventListener('click',function(){
-      function done(){setStatus('Link copied.');}
+      function done(){setStatus(${JSON.stringify(g.linkCopied)});}
       if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,function(){fallback();});}
       else fallback();
       function fallback(){var t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();try{document.execCommand('copy');done();}catch(e){setStatus(url);}document.body.removeChild(t);}
@@ -119,7 +122,7 @@ export function shareDownloadUi(): string {
       var b=document.createElement('a');
       b.download='livworthy-summary.txt';b.href=URL.createObjectURL(blob);b.click();
       setTimeout(function(){URL.revokeObjectURL(b.href);},4000);
-      toggle(true);setStatus('Result card (PNG) and summary downloaded.');
+      toggle(true);setStatus(${JSON.stringify(g.downloadedSummary)});
     });
   })();
   </script>

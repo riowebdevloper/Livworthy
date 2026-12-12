@@ -12,7 +12,7 @@ import { newsletterBlock } from './adopt-pages';
  * sitemap-sections.xml by generateSitemaps in scripts/generate-seo.ts.
  *
  * Design rule (user, 11 Dec 2026): clean straight layout — NO circle or
- * round elements anywhere in these pages (no rounded-full / rounded-2xl
+ * round elements anywhere in these pages (no rounded-none / rounded-2xl
  * pills or cards; straight edges only).
  */
 

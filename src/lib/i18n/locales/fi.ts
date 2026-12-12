@@ -187,6 +187,16 @@ export const fiDictionary: I18nDictionary = {
     invalidEmail: 'Syötä kelvollinen sähköpostiosoite.',
     subscribeFailed: 'Tilaus epäonnistui. Yritä uudelleen.',
     followLivworthy: 'Seuraa LivWorthyä',
+    shareThisPage: "Jaa tämä sivu",
+    closeSharePanel: "Sulje jakopaneeli",
+    sharePageBlurb: "Lähetä nämä luvut jollekin, joka päättää palkasta, kaupungista tai muutosta.",
+    copyLink: "Kopioi linkki",
+    followTagline: "päivittäiset palkka-, vuokra- ja rahaluvut",
+    linkCopied: "Linkki kopioitu.",
+    nativeShareUnavailable: "Natiivi jakaminen ei ole käytettävissä täällä — käytä alla olevaa painiketta tai kopioi linkki.",
+    downloadedSummary: "Tuloskortti (PNG) ja yhteenveto ladattu.",
+    shareButton: "Jaa",
+    downloadButton: "Lataa",
   },
   footer: {
     aboutDesc:

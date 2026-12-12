@@ -187,6 +187,16 @@ export const ptDictionary: I18nDictionary = {
     invalidEmail: 'Insira um endereço de e-mail válido.',
     subscribeFailed: 'A assinatura falhou. Tente novamente.',
     followLivworthy: 'Siga a LivWorthy',
+    shareThisPage: "Partilhar esta página",
+    closeSharePanel: "Fechar o painel de partilha",
+    sharePageBlurb: "Envie estes números a alguém que decide sobre salário, cidade ou mudança.",
+    copyLink: "Copiar link",
+    followTagline: "números diários de salário, renda e dinheiro",
+    linkCopied: "Link copiado.",
+    nativeShareUnavailable: "A partilha nativa não está disponível aqui — use um botão abaixo ou copie o link.",
+    downloadedSummary: "Cartão de resultados (PNG) e resumo descarregados.",
+    shareButton: "Partilhar",
+    downloadButton: "Descarregar",
   },
   footer: {
     aboutDesc:

@@ -523,7 +523,7 @@ export const BudgetTrackerView: React.FC = () => {
       <div className="bg-white rounded-2xl border border-[#DCE3E0] p-5 sm:p-6 shadow-xs space-y-5">
         <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
           <div className="space-y-2 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DDF2EC] text-[#102A2E] text-xs font-semibold">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-none bg-[#DDF2EC] text-[#102A2E] text-xs font-semibold">
               <Wallet className="w-3.5 h-3.5 text-[#167D75]" />
               <span>{t.common.privacyLocalNoticeTitle}</span>
             </div>
@@ -910,9 +910,9 @@ export const BudgetTrackerView: React.FC = () => {
                             {fmt(item.actualSpent)} ({share}%)
                           </span>
                         </div>
-                        <div className="w-full h-2.5 rounded-full bg-[#F0F4F2] overflow-hidden">
+                        <div className="w-full h-2.5 rounded-none bg-[#F0F4F2] overflow-hidden">
                           <div
-                            className="h-full rounded-full transition-all"
+                            className="h-full rounded-none transition-all"
                             style={{
                               width: `${Math.min(100, Math.max(2, share))}%`,
                               backgroundColor: CHART_PALETTE[idx % CHART_PALETTE.length],
@@ -964,9 +964,9 @@ export const BudgetTrackerView: React.FC = () => {
                             {fmt(item.actualSpent)} / {fmt(item.budgetAmount)}
                           </span>
                         </div>
-                        <div className="w-full h-2.5 rounded-full bg-white border border-[#DCE3E0] overflow-hidden">
+                        <div className="w-full h-2.5 rounded-none bg-white border border-[#DCE3E0] overflow-hidden">
                           <div
-                            className={`h-full rounded-full ${barColor}`}
+                            className={`h-full rounded-none ${barColor}`}
                             style={{ width: `${Math.min(100, item.utilizationPct)}%` }}
                           />
                         </div>
@@ -1225,7 +1225,7 @@ export const BudgetTrackerView: React.FC = () => {
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <span
-                          className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${
+                          className={`px-2 py-0.5 rounded-none text-[11px] font-semibold ${
                             tx.type === 'income'
                               ? 'bg-[#DDF2EC] text-[#0D524D]'
                               : 'bg-[#F7F8F5] text-[#102A2E] border border-[#DCE3E0]'
@@ -1311,7 +1311,7 @@ export const BudgetTrackerView: React.FC = () => {
                       {t.budget.expenseCategories[category] || category}
                     </span>
                     <span
-                      className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${
+                      className={`px-2 py-0.5 rounded-none text-[11px] font-semibold ${
                         status === 'over'
                           ? 'bg-rose-100 text-rose-800'
                           : status === 'approaching'
@@ -1340,9 +1340,9 @@ export const BudgetTrackerView: React.FC = () => {
                     />
                   </label>
 
-                  <div className="w-full h-2 rounded-full bg-white border border-[#DCE3E0] overflow-hidden">
+                  <div className="w-full h-2 rounded-none bg-white border border-[#DCE3E0] overflow-hidden">
                     <div
-                      className={`h-full rounded-full ${
+                      className={`h-full rounded-none ${
                         status === 'over'
                           ? 'bg-rose-600'
                           : status === 'approaching'

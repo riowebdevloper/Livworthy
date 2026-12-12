@@ -144,7 +144,7 @@ export const SalaryAfterTaxView: React.FC<SalaryAfterTaxViewProps> = ({
       {/* Input Header */}
       <div className="bg-[#FFFFFF] rounded-2xl border border-[#DCE3E0] p-4 sm:p-8 shadow-xs relative">
         {isCalculating && (
-          <div className="absolute top-4 right-4 flex items-center space-x-1.5 text-xs font-semibold text-[#0D524D] bg-[#DDF2EC] px-2.5 py-1 rounded-full">
+          <div className="absolute top-4 right-4 flex items-center space-x-1.5 text-xs font-semibold text-[#0D524D] bg-[#DDF2EC] px-2.5 py-1 rounded-none">
             <Loader2 className="w-3 h-3 animate-spin" />
             <span>{dict.common.calculating}</span>
           </div>
@@ -156,7 +156,7 @@ export const SalaryAfterTaxView: React.FC<SalaryAfterTaxViewProps> = ({
               {dict.common.livingIntelligence}
             </span>
             <span
-              className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider ${
+              className={`text-[10px] font-bold px-2 py-0.5 rounded-none uppercase tracking-wider ${
                 isUnavailable
                   ? 'bg-amber-100 text-amber-900 border border-amber-300'
                   : verificationStatus === 'VERIFIED'

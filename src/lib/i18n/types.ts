@@ -423,6 +423,16 @@ export interface I18nGrowthTranslations {
   invalidEmail: string;
   subscribeFailed: string;
   followLivworthy: string;
+  shareThisPage: string;
+  closeSharePanel: string;
+  sharePageBlurb: string;
+  copyLink: string;
+  followTagline: string;
+  linkCopied: string;
+  nativeShareUnavailable: string;
+  downloadedSummary: string;
+  shareButton: string;
+  downloadButton: string;
 }
 
 export interface I18nDictionary {

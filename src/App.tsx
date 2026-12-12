@@ -3,6 +3,7 @@ import { SalaryWorthView } from './components/calculator/SalaryWorthView';
 import { HomeEditorialShowcase } from './components/home/HomeEditorialShowcase';
 import { HomeNewsBlog } from './components/home/HomeNewsBlog';
 import { Header, ActiveTab } from './components/layout/Header';
+import { ShareDownloadSideButtons } from './components/system/ShareDownloadSideButtons';
 // Defer below-the-fold Footer to reduce initial JS payload
 const Footer = React.lazy(() =>
   import('./components/layout/Footer').then((m) => ({ default: m.Footer }))
@@ -752,6 +753,9 @@ function AppContent() {
         onSelectLocale={handleSelectLocale}
       />
 
+      {/* Floating SHARE / DOWNLOAD side buttons — every React app page */}
+      <ShareDownloadSideButtons />
+
       {/* Privacy-Safe Recently Viewed Scenarios Drawer / Bar */}
       <RecentScenariosBar onSelectScenario={handleSelectScenarioUrl} />
 
@@ -775,7 +779,7 @@ function AppContent() {
         )}
 
         {activeTab === 'salary-needed' && (
-          <React.Suspense fallback={<div className="min-h-[400px] flex items-center justify-center"><div className="w-6 h-6 border-2 border-teal-700 border-t-transparent rounded-full animate-spin"></div></div>}>
+          <React.Suspense fallback={<div className="min-h-[400px] flex items-center justify-center"><div className="w-6 h-6 border-2 border-teal-700 border-t-transparent rounded-none animate-spin"></div></div>}>
             <SalaryNeededView
               initialScenario={scenario}
               onOpenCustomizer={() => setIsCustomizerOpen(true)}
@@ -787,7 +791,7 @@ function AppContent() {
         )}
 
         {activeTab === 'salary-after-tax' && (
-          <React.Suspense fallback={<div className="min-h-[400px] flex items-center justify-center"><div className="w-6 h-6 border-2 border-teal-700 border-t-transparent rounded-full animate-spin"></div></div>}>
+          <React.Suspense fallback={<div className="min-h-[400px] flex items-center justify-center"><div className="w-6 h-6 border-2 border-teal-700 border-t-transparent rounded-none animate-spin"></div></div>}>
             <SalaryAfterTaxView
               initialCityId={scenario.location.id}
               onSwitchToSalaryWorthWithSalary={handleSwitchToSalaryWorthWithSalary}
@@ -798,7 +802,7 @@ function AppContent() {
         )}
 
         {activeTab === 'cost-of-living' && (
-          <React.Suspense fallback={<div className="min-h-[400px] flex items-center justify-center"><div className="w-6 h-6 border-2 border-teal-700 border-t-transparent rounded-full animate-spin"></div></div>}>
+          <React.Suspense fallback={<div className="min-h-[400px] flex items-center justify-center"><div className="w-6 h-6 border-2 border-teal-700 border-t-transparent rounded-none animate-spin"></div></div>}>
             <CostOfLivingView
               initialCityId={scenario.location.id}
               household={scenario.household}
@@ -812,7 +816,7 @@ function AppContent() {
         )}
 
         {activeTab === 'compare' && (
-          <React.Suspense fallback={<div className="min-h-[400px] flex items-center justify-center"><div className="w-6 h-6 border-2 border-teal-700 border-t-transparent rounded-full animate-spin"></div></div>}>
+          <React.Suspense fallback={<div className="min-h-[400px] flex items-center justify-center"><div className="w-6 h-6 border-2 border-teal-700 border-t-transparent rounded-none animate-spin"></div></div>}>
             <CompareView
               initialScenarioA={scenario}
               onOpenEvidence={() => setIsEvidenceOpen(true)}
@@ -822,7 +826,7 @@ function AppContent() {
         )}
 
         {activeTab === 'job-offers' && (
-          <React.Suspense fallback={<div className="min-h-[400px] flex items-center justify-center"><div className="w-6 h-6 border-2 border-teal-700 border-t-transparent rounded-full animate-spin"></div></div>}>
+          <React.Suspense fallback={<div className="min-h-[400px] flex items-center justify-center"><div className="w-6 h-6 border-2 border-teal-700 border-t-transparent rounded-none animate-spin"></div></div>}>
             <JobOfferCompareView
               initialScenario={scenario}
               onOpenEvidence={() => setIsEvidenceOpen(true)}
@@ -832,25 +836,25 @@ function AppContent() {
         )}
 
         {activeTab === 'budget-tracker' && (
-          <React.Suspense fallback={<div className="min-h-[400px] flex items-center justify-center"><div className="w-6 h-6 border-2 border-teal-700 border-t-transparent rounded-full animate-spin"></div></div>}>
+          <React.Suspense fallback={<div className="min-h-[400px] flex items-center justify-center"><div className="w-6 h-6 border-2 border-teal-700 border-t-transparent rounded-none animate-spin"></div></div>}>
             <BudgetTrackerView />
           </React.Suspense>
         )}
 
         {activeTab === 'retirement-tracker' && (
-          <React.Suspense fallback={<div className="min-h-[400px] flex items-center justify-center"><div className="w-6 h-6 border-2 border-teal-700 border-t-transparent rounded-full animate-spin"></div></div>}>
+          <React.Suspense fallback={<div className="min-h-[400px] flex items-center justify-center"><div className="w-6 h-6 border-2 border-teal-700 border-t-transparent rounded-none animate-spin"></div></div>}>
             <RetirementTrackerView />
           </React.Suspense>
         )}
 
         {activeTab === 'retire-abroad' && (
-          <React.Suspense fallback={<div className="min-h-[400px] flex items-center justify-center"><div className="w-6 h-6 border-2 border-teal-700 border-t-transparent rounded-full animate-spin"></div></div>}>
+          <React.Suspense fallback={<div className="min-h-[400px] flex items-center justify-center"><div className="w-6 h-6 border-2 border-teal-700 border-t-transparent rounded-none animate-spin"></div></div>}>
             <RetireAbroadView />
           </React.Suspense>
         )}
 
         {activeTab === 'nyc-100k-guide' && (
-          <React.Suspense fallback={<div className="min-h-[400px] flex items-center justify-center"><div className="w-6 h-6 border-2 border-teal-700 border-t-transparent rounded-full animate-spin"></div></div>}>
+          <React.Suspense fallback={<div className="min-h-[400px] flex items-center justify-center"><div className="w-6 h-6 border-2 border-teal-700 border-t-transparent rounded-none animate-spin"></div></div>}>
             <SeoArticlePage
               initialGuideSlug={selectedGuideSlug}
               onOpenCustomizer={() => setIsCustomizerOpen(true)}

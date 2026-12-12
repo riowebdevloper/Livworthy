@@ -1,6 +1,7 @@
 import { COUNTRIES, CITIES } from '../src/data/locations';
 import { RELOCATION_CORRIDORS } from '../src/data/relocation-corridors';
 import { TRANSLATIONS, SUPPORTED_LOCALES, SupportedLocale, Tier1Locale, getDictionary } from '../src/lib/i18n';
+import { getLocalizedCityDisplayName } from '../src/lib/i18n/locations';
 import { LATEST_STATUTORY_TAX_YEAR, TaxRegistry } from '../src/engines/tax/tax-registry';
 import { PLATFORM_IDENTITY } from '../src/data/transparency';
 import { ALL_EMPIRICAL_REPORTS } from '../src/data/reports-data';
@@ -66,7 +67,7 @@ export function createRelocationPages(baseUrl: string): SeoPage[] {
       </nav>
 
       <div class="mb-10">
-        <div class="inline-flex items-center gap-2 px-3 py-1 bg-[#DDF2EC] border border-[#167D75]/30 text-[#167D75] text-xs font-bold rounded-full mb-3 uppercase tracking-wider">
+        <div class="inline-flex items-center gap-2 px-3 py-1 bg-[#DDF2EC] border border-[#167D75]/30 text-[#167D75] text-xs font-bold rounded-none mb-3 uppercase tracking-wider">
           Decision Support System
         </div>
         <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight">
@@ -232,7 +233,7 @@ export function createRelocationPages(baseUrl: string): SeoPage[] {
         </nav>
 
         <header class="mb-8">
-          <div class="inline-flex items-center gap-2 px-3 py-1 bg-[#DDF2EC] border border-[#167D75]/30 text-[#167D75] text-xs font-bold rounded-full mb-3 uppercase tracking-wider">
+          <div class="inline-flex items-center gap-2 px-3 py-1 bg-[#DDF2EC] border border-[#167D75]/30 text-[#167D75] text-xs font-bold rounded-none mb-3 uppercase tracking-wider">
             Corridor Analysis: ${corridor.primaryCurrencies[0]} → ${corridor.primaryCurrencies[1]}
           </div>
           <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight">
@@ -408,7 +409,7 @@ export function createJobOfferAuthorityPage(baseUrl: string): SeoPage {
       </nav>
 
       <header class="mb-10">
-        <div class="inline-flex items-center gap-2 px-3 py-1 bg-[#DDF2EC] border border-[#167D75]/30 text-[#167D75] text-xs font-bold rounded-full mb-3 uppercase tracking-wider">
+        <div class="inline-flex items-center gap-2 px-3 py-1 bg-[#DDF2EC] border border-[#167D75]/30 text-[#167D75] text-xs font-bold rounded-none mb-3 uppercase tracking-wider">
           Total Compensation Intelligence
         </div>
         <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight">
@@ -573,7 +574,7 @@ export function createCoveragePage(baseUrl: string): SeoPage {
       </nav>
 
       <header class="mb-10">
-        <div class="inline-flex items-center gap-2 px-3 py-1 bg-[#DDF2EC] border border-[#167D75]/30 text-[#167D75] text-xs font-bold rounded-full mb-3 uppercase tracking-wider">
+        <div class="inline-flex items-center gap-2 px-3 py-1 bg-[#DDF2EC] border border-[#167D75]/30 text-[#167D75] text-xs font-bold rounded-none mb-3 uppercase tracking-wider">
           Platform Governance
         </div>
         <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight">
@@ -618,7 +619,7 @@ export function createCoveragePage(baseUrl: string): SeoPage {
       <section class="mb-10">
         <div class="flex items-center justify-between mb-4">
           <h2 class="text-xl font-bold text-[#102A2E]">Verified Tax Adapters (${verifiedCountries.length})</h2>
-          <span class="text-xs px-2.5 py-0.5 rounded-full bg-[#DDF2EC] text-[#167D75] font-bold">Tier 1 Statutory Verified</span>
+          <span class="text-xs px-2.5 py-0.5 rounded-none bg-[#DDF2EC] text-[#167D75] font-bold">Tier 1 Statutory Verified</span>
         </div>
         <p class="text-xs text-[#60706D] mb-4 leading-relaxed">
           These jurisdictions execute full deterministic statutory calculation models based on published tax code rules, national tax tables, and mandatory social security schedules.
@@ -645,7 +646,7 @@ export function createCoveragePage(baseUrl: string): SeoPage {
       <section class="mb-10">
         <div class="flex items-center justify-between mb-4">
           <h2 class="text-xl font-bold text-[#102A2E]">Limited Tax Markets (${limitedCountries.length})</h2>
-          <span class="text-xs px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 font-bold border border-amber-200">Statutory Schedule Available</span>
+          <span class="text-xs px-2.5 py-0.5 rounded-none bg-amber-50 text-amber-800 font-bold border border-amber-200">Statutory Schedule Available</span>
         </div>
         <p class="text-xs text-[#60706D] mb-4 leading-relaxed">
           National statutory tax brackets and allowances are implemented; localized regional surcharges (such as Swiss cantonal/municipal variations or Spanish autonomous community nuances) remain under verification.
@@ -672,7 +673,7 @@ export function createCoveragePage(baseUrl: string): SeoPage {
       <section class="mb-10">
         <div class="flex items-center justify-between mb-4">
           <h2 class="text-xl font-bold text-[#102A2E]">Research &amp; Cost of Living Markets (${unsupportedCountries.length})</h2>
-          <span class="text-xs px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 font-medium border border-slate-200">COL Active / Tax Pending</span>
+          <span class="text-xs px-2.5 py-0.5 rounded-none bg-slate-100 text-slate-700 font-medium border border-slate-200">COL Active / Tax Pending</span>
         </div>
         <p class="text-xs text-[#60706D] mb-4 leading-relaxed">
           These international commercial markets are monitored for fair-market rent, grocery prices, and metropolitan living costs. Dedicated statutory tax calculation engines are undergoing rigorous verification before release.
@@ -950,10 +951,10 @@ export function createLocalizedPages(baseUrl: string, homeStructuredData: any): 
                   ${escapeHtml(t.popularScenarios)}
                 </span>
                 <div class="flex items-center space-x-1.5">
-                  <span class="text-xs px-2.5 py-1 rounded-full border bg-[#102A2E] text-white border-[#102A2E]">NYC $100k Single</span>
-                  <span class="text-xs px-2.5 py-1 rounded-full border bg-[#F7F8F5] text-[#102A2E] border-[#DCE3E0]">London £60k Single</span>
-                  <span class="text-xs px-2.5 py-1 rounded-full border bg-[#F7F8F5] text-[#102A2E] border-[#DCE3E0]">Dubai 300k AED</span>
-                  <span class="text-xs px-2.5 py-1 rounded-full border bg-[#F7F8F5] text-[#102A2E] border-[#DCE3E0]">Toronto $90k Single</span>
+                  <span class="text-xs px-2.5 py-1 rounded-none border bg-[#102A2E] text-white border-[#102A2E]">${escapeHtml(getLocalizedCityDisplayName('nyc', loc))} $100k ${escapeHtml(dict.common.singleAdult)}</span>
+                  <span class="text-xs px-2.5 py-1 rounded-none border bg-[#F7F8F5] text-[#102A2E] border-[#DCE3E0]">${escapeHtml(getLocalizedCityDisplayName('london', loc))} £60k ${escapeHtml(dict.common.singleAdult)}</span>
+                  <span class="text-xs px-2.5 py-1 rounded-none border bg-[#F7F8F5] text-[#102A2E] border-[#DCE3E0]">${escapeHtml(getLocalizedCityDisplayName('dubai', loc))} 300k AED</span>
+                  <span class="text-xs px-2.5 py-1 rounded-none border bg-[#F7F8F5] text-[#102A2E] border-[#DCE3E0]">${escapeHtml(getLocalizedCityDisplayName('toronto', loc))} $90k ${escapeHtml(dict.common.singleAdult)}</span>
                 </div>
               </div>
             </div>
@@ -1068,7 +1069,7 @@ export function createEmpiricalReportsPages(baseUrl: string): {
         </nav>
 
         <header class="mb-10">
-          <div class="inline-flex items-center space-x-2 px-3 py-1 bg-[#E8F3F1] border border-[#BCE1DC] rounded-full text-xs font-semibold text-[#167D75] mb-3">
+          <div class="inline-flex items-center space-x-2 px-3 py-1 bg-[#E8F3F1] border border-[#BCE1DC] rounded-none text-xs font-semibold text-[#167D75] mb-3">
             <span>LivWorthy</span>
             <span>•</span>
             <span>Zero-AI Deterministic Modeling</span>

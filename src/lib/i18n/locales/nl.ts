@@ -183,6 +183,16 @@ export const nlDictionary: I18nDictionary = {
     invalidEmail: 'Voer een geldig e-mailadres in.',
     subscribeFailed: 'Abonneren mislukt. Probeer het opnieuw.',
     followLivworthy: 'Volg LivWorthy',
+    shareThisPage: "Deel deze pagina",
+    closeSharePanel: "Deelpaneel sluiten",
+    sharePageBlurb: "Stuur deze cijfers naar iemand die beslist over salaris, stad of verhuizing.",
+    copyLink: "Link kopiëren",
+    followTagline: "dagelijkse salaris-, huur- en geldcijfers",
+    linkCopied: "Link gekopieerd.",
+    nativeShareUnavailable: "Native delen is hier niet beschikbaar — gebruik een knop hieronder of kopieer de link.",
+    downloadedSummary: "Resultaatkaart (PNG) en samenvatting gedownload.",
+    shareButton: "Delen",
+    downloadButton: "Downloaden",
   },
   footer: {
     aboutDesc:

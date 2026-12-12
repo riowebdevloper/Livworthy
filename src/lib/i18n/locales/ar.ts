@@ -186,6 +186,16 @@ export const arDictionary: I18nDictionary = {
     invalidEmail: 'يرجى إدخال عنوان بريد إلكتروني صالح.',
     subscribeFailed: 'فشل الاشتراك. يرجى المحاولة مرة أخرى.',
     followLivworthy: 'تابع LivWorthy',
+    shareThisPage: "مشاركة هذه الصفحة",
+    closeSharePanel: "إغلاق لوحة المشاركة",
+    sharePageBlurb: "أرسل هذه الأرقام إلى شخص يقرر بشأن راتب أو مدينة أو انتقال.",
+    copyLink: "نسخ الرابط",
+    followTagline: "أرقام يومية عن الراتب والإيجار والمال",
+    linkCopied: "تم نسخ الرابط.",
+    nativeShareUnavailable: "المشاركة الأصلية غير متاحة هنا — استخدم زرًا بالأسفل أو انسخ الرابط.",
+    downloadedSummary: "تم تنزيل بطاقة النتيجة (PNG) والملخص.",
+    shareButton: "مشاركة",
+    downloadButton: "تنزيل",
   },
   footer: {
     aboutDesc:

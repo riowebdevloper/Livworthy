@@ -72,7 +72,7 @@ export const AssumptionPills: React.FC<AssumptionPillsProps> = ({
 
       {/* Housing Chip */}
       <span
-        className="inline-flex items-center space-x-1.5 text-xs font-medium px-2.5 py-1 rounded-full bg-[#FFFFFF] border border-[#DCE3E0] text-[#102A2E] cursor-pointer hover:border-[#167D75]"
+        className="inline-flex items-center space-x-1.5 text-xs font-medium px-2.5 py-1 rounded-none bg-[#FFFFFF] border border-[#DCE3E0] text-[#102A2E] cursor-pointer hover:border-[#167D75]"
         onClick={onOpenCustomizer}
       >
         <Home className="w-3 h-3 text-[#167D75]" />
@@ -86,7 +86,7 @@ export const AssumptionPills: React.FC<AssumptionPillsProps> = ({
 
       {/* Area Chip */}
       <span
-        className="inline-flex items-center space-x-1.5 text-xs font-medium px-2.5 py-1 rounded-full bg-[#FFFFFF] border border-[#DCE3E0] text-[#102A2E] cursor-pointer hover:border-[#167D75]"
+        className="inline-flex items-center space-x-1.5 text-xs font-medium px-2.5 py-1 rounded-none bg-[#FFFFFF] border border-[#DCE3E0] text-[#102A2E] cursor-pointer hover:border-[#167D75]"
         onClick={onOpenCustomizer}
       >
         <MapPin className="w-3 h-3 text-[#60706D]" />
@@ -95,7 +95,7 @@ export const AssumptionPills: React.FC<AssumptionPillsProps> = ({
 
       {/* Transit Chip */}
       <span
-        className="inline-flex items-center space-x-1.5 text-xs font-medium px-2.5 py-1 rounded-full bg-[#FFFFFF] border border-[#DCE3E0] text-[#102A2E] cursor-pointer hover:border-[#167D75]"
+        className="inline-flex items-center space-x-1.5 text-xs font-medium px-2.5 py-1 rounded-none bg-[#FFFFFF] border border-[#DCE3E0] text-[#102A2E] cursor-pointer hover:border-[#167D75]"
         onClick={onOpenCustomizer}
       >
         <Bus className="w-3 h-3 text-[#60706D]" />
@@ -104,7 +104,7 @@ export const AssumptionPills: React.FC<AssumptionPillsProps> = ({
 
       {/* Lifestyle Chip */}
       <span
-        className="inline-flex items-center space-x-1.5 text-xs font-medium px-2.5 py-1 rounded-full bg-[#FFFFFF] border border-[#DCE3E0] text-[#102A2E] cursor-pointer hover:border-[#167D75]"
+        className="inline-flex items-center space-x-1.5 text-xs font-medium px-2.5 py-1 rounded-none bg-[#FFFFFF] border border-[#DCE3E0] text-[#102A2E] cursor-pointer hover:border-[#167D75]"
         onClick={onOpenCustomizer}
       >
         <Sparkles className="w-3 h-3 text-[#60706D]" />
@@ -116,7 +116,7 @@ export const AssumptionPills: React.FC<AssumptionPillsProps> = ({
         id="btn-customize-assumptions"
         type="button"
         onClick={onOpenCustomizer}
-        className="inline-flex items-center space-x-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-[#DDF2EC] text-[#0D625B] hover:bg-[#167D75] hover:text-white transition-colors ml-auto"
+        className="inline-flex items-center space-x-1.5 text-xs font-semibold px-3 py-1 rounded-none bg-[#DDF2EC] text-[#0D625B] hover:bg-[#167D75] hover:text-white transition-colors ml-auto"
       >
         <SlidersHorizontal className="w-3 h-3" />
         <span>Customize</span>

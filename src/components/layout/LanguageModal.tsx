@@ -153,7 +153,7 @@ export const LanguageModal: React.FC<LanguageModalProps> = ({ isOpen, onClose })
                       </div>
                     </div>
                     {isCurrent && (
-                      <span className="w-5 h-5 rounded-full bg-[#167D75] text-white flex items-center justify-center shrink-0">
+                      <span className="w-5 h-5 rounded-none bg-[#167D75] text-white flex items-center justify-center shrink-0">
                         <Check className="w-3 h-3 stroke-[3]" />
                       </span>
                     )}

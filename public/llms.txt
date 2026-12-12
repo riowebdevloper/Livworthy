@@ -9,6 +9,7 @@ A global income and living intelligence platform that helps people understand wh
 - **Salary Needed:** Deterministic inverse solver computing gross compensation needed to sustain defined living standards and savings goals.
 - **Cost of Living:** Metro-level benchmarks for housing, food, transit, healthcare, and utilities across 39 commercial markets.
 - **City Comparison:** Cross-border purchasing-power and lifestyle equivalence modeling with real-time FX snapshot tracking.
+- **Schema Coverage:** Organization/WebSite structured data lists 2027 coverage entries (100 alternateName brand variants, 1927 knowsAbout topics across cities, countries, states, tools and finance sections).
 - **Job Offer Evaluator:** Multi-currency total compensation evaluator separating cash earnings from non-cash benefits.
 
 ## Algorithmic & Data Governance
@@ -34,6 +35,7 @@ A global income and living intelligence platform that helps people understand wh
 
 ## Blog
 - [LivWorthy Blog](https://www.livworthy.com/blog)
+- [$25 an Hour Is How Much a Year? The 2027 Math, Checked](https://www.livworthy.com/blog/25-dollars-an-hour-how-much-a-year-2027)
 - [Is €80,000 a Good Salary in Berlin? The Honest Monthly Math](https://www.livworthy.com/blog/is-80000-good-salary-in-berlin)
 - [Tax-Free in Dubai, But Not Cost-Free: What AED 300,000 Really Leaves You](https://www.livworthy.com/blog/dubai-tax-free-salary-not-cost-free)
 - [Rent Eats 57% of Take-Home Pay in New York — and 30% in Austin](https://www.livworthy.com/blog/how-much-of-your-salary-should-go-to-rent)

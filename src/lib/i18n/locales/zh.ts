@@ -186,6 +186,16 @@ export const zhDictionary: I18nDictionary = {
     invalidEmail: '请输入有效的电子邮件地址。',
     subscribeFailed: '订阅失败。请重试。',
     followLivworthy: '关注 LivWorthy',
+    shareThisPage: "分享此页面",
+    closeSharePanel: "关闭分享面板",
+    sharePageBlurb: "把这些数字发给正在决定工资、城市或搬家的人。",
+    copyLink: "复制链接",
+    followTagline: "每日工资、租金和金钱数字",
+    linkCopied: "链接已复制。",
+    nativeShareUnavailable: "此处无法使用系统分享——请使用下方按钮或复制链接。",
+    downloadedSummary: "结果卡（PNG）和摘要已下载。",
+    shareButton: "分享",
+    downloadButton: "下载",
   },
   footer: {
     aboutDesc:

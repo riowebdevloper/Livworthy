@@ -187,6 +187,16 @@ export const frDictionary: I18nDictionary = {
     invalidEmail: 'Veuillez saisir une adresse e-mail valide.',
     subscribeFailed: 'L\'inscription a échoué. Veuillez réessayer.',
     followLivworthy: 'Suivez LivWorthy',
+    shareThisPage: "Partager cette page",
+    closeSharePanel: "Fermer le panneau de partage",
+    sharePageBlurb: "Envoyez ces chiffres à quelqu'un qui décide d'un salaire, d'une ville ou d'un déménagement.",
+    copyLink: "Copier le lien",
+    followTagline: "chiffres quotidiens de salaire, de loyer et d'argent",
+    linkCopied: "Lien copié.",
+    nativeShareUnavailable: "Le partage natif n'est pas disponible ici — utilisez un bouton ci-dessous ou copiez le lien.",
+    downloadedSummary: "Carte de résultats (PNG) et résumé téléchargés.",
+    shareButton: "Partager",
+    downloadButton: "Télécharger",
   },
   footer: {
     aboutDesc:

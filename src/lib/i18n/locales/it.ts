@@ -175,6 +175,16 @@ export const itDictionary: I18nDictionary = {
     invalidEmail: 'Inserisci un indirizzo e-mail valido.',
     subscribeFailed: 'Iscrizione non riuscita. Riprova.',
     followLivworthy: 'Segui LivWorthy',
+    shareThisPage: "Condividi questa pagina",
+    closeSharePanel: "Chiudi il pannello di condivisione",
+    sharePageBlurb: "Invia questi numeri a chi sta decidendo su stipendio, città o trasferimento.",
+    copyLink: "Copia link",
+    followTagline: "numeri quotidiani su stipendio, affitto e denaro",
+    linkCopied: "Link copiato.",
+    nativeShareUnavailable: "La condivisione nativa non è disponibile qui: usa un pulsante qui sotto o copia il link.",
+    downloadedSummary: "Scheda risultato (PNG) e riepilogo scaricati.",
+    shareButton: "Condividi",
+    downloadButton: "Scarica",
   },
   footer: {
     aboutDesc:

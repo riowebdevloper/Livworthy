@@ -186,6 +186,16 @@ export const urDictionary: I18nDictionary = {
     invalidEmail: 'براہ کرم ایک درست ای میل ایڈریس درج کریں۔',
     subscribeFailed: 'سبسکرپشن ناکام رہی۔ براہ کرم دوبارہ کوشش کریں۔',
     followLivworthy: 'LivWorthy کو فالو کریں',
+    shareThisPage: "یہ صفحہ شیئر کریں",
+    closeSharePanel: "شیئر پینل بند کریں",
+    sharePageBlurb: "یہ اعداد کسی ایسے شخص کو بھیجیں جو تنخواہ، شہر یا منتقلی کا فیصلہ کر رہا ہے۔",
+    copyLink: "لنک کاپی کریں",
+    followTagline: "روزانہ تنخواہ، کرایہ اور پیسے کے اعداد",
+    linkCopied: "لنک کاپی ہو گیا۔",
+    nativeShareUnavailable: "یہاں نیٹو شیئر دستیاب نہیں — نیچے والا بٹن استعمال کریں یا لنک کاپی کریں۔",
+    downloadedSummary: "نتیجہ کارڈ (PNG) اور خلاصہ ڈاؤن لوڈ ہو گیا۔",
+    shareButton: "شیئر کریں",
+    downloadButton: "ڈاؤن لوڈ",
   },
   footer: {
     aboutDesc:

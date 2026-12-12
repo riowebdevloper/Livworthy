@@ -79,7 +79,7 @@ export const NycSalaryCalculator: React.FC<NycSalaryCalculatorProps> = ({
       {/* Scope and Authority Header */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DCE3E0] pb-3 mb-5">
         <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#167D75]"></span>
+          <span className="w-2.5 h-2.5 rounded-none bg-[#167D75]"></span>
           <span className="text-xs font-bold uppercase tracking-wider text-[#167D75]">
             2026 Tax Year • Single Filer • NYC Resident
           </span>

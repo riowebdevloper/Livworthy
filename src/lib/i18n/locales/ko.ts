@@ -183,6 +183,16 @@ export const koDictionary: I18nDictionary = {
     invalidEmail: '유효한 이메일 주소를 입력하세요.',
     subscribeFailed: '구독에 실패했습니다. 다시 시도해 주세요.',
     followLivworthy: 'LivWorthy 팔로우하기',
+    shareThisPage: "이 페이지 공유하기",
+    closeSharePanel: "공유 패널 닫기",
+    sharePageBlurb: "급여, 도시, 이사를 결정하는 사람에게 이 숫자를 보내세요.",
+    copyLink: "링크 복사",
+    followTagline: "매일 급여, 임대료, 돈 관련 숫자",
+    linkCopied: "링크가 복사되었습니다.",
+    nativeShareUnavailable: "여기서는 기본 공유를 사용할 수 없습니다. 아래 버튼을 사용하거나 링크를 복사하세요.",
+    downloadedSummary: "결과 카드(PNG)와 요약을 다운로드했습니다.",
+    shareButton: "공유",
+    downloadButton: "다운로드",
   },
   footer: {
     aboutDesc:

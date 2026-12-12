@@ -309,20 +309,20 @@ export const RetireAbroadView: React.FC = () => {
   const renderOriginBadge = (origin: CategoryDataOrigin) => {
     if (origin === 'dataset_benchmark') {
       return (
-        <span className="inline-block px-2 py-0.5 rounded-full bg-[#DDF2EC] text-[#0D524D] text-[10px] font-semibold">
+        <span className="inline-block px-2 py-0.5 rounded-none bg-[#DDF2EC] text-[#0D524D] text-[10px] font-semibold">
           {t.retireAbroad.originBenchmarkBadge}
         </span>
       );
     }
     if (origin === 'user_override') {
       return (
-        <span className="inline-block px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[10px] font-semibold">
+        <span className="inline-block px-2 py-0.5 rounded-none bg-indigo-100 text-indigo-800 text-[10px] font-semibold">
           {t.retireAbroad.originOverrideBadge}
         </span>
       );
     }
     return (
-      <span className="inline-block px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-semibold">
+      <span className="inline-block px-2 py-0.5 rounded-none bg-slate-100 text-slate-600 text-[10px] font-semibold">
         {t.retireAbroad.originUnavailableBadge}
       </span>
     );
@@ -334,7 +334,7 @@ export const RetireAbroadView: React.FC = () => {
         <div className="flex items-center justify-between gap-2">
           <h3 className="text-sm font-bold text-[#102A2E]">{title}</h3>
           <span
-            className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${
+            className={`px-2 py-0.5 rounded-none text-[10px] font-semibold ${
               dim.status === 'verified'
                 ? 'bg-[#DDF2EC] text-[#0D524D]'
                 : 'bg-slate-200 text-slate-700'
@@ -399,7 +399,7 @@ export const RetireAbroadView: React.FC = () => {
       <div className="bg-white rounded-2xl border border-[#DCE3E0] p-5 sm:p-6 shadow-xs space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
           <div className="space-y-2 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DDF2EC] text-[#102A2E] text-xs font-semibold">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-none bg-[#DDF2EC] text-[#102A2E] text-xs font-semibold">
               <Globe2 className="w-3.5 h-3.5 text-[#167D75]" />
               <span>{t.common.privacyLocalNoticeTitle}</span>
             </div>
@@ -1078,9 +1078,9 @@ export const RetireAbroadView: React.FC = () => {
                   <span>{result.originCityName}</span>
                   <span className="tabular-nums">{fmt(result.originMonthlyTotalDisplay)}</span>
                 </div>
-                <div className="w-full h-2.5 rounded-full bg-[#F0F4F2] overflow-hidden">
+                <div className="w-full h-2.5 rounded-none bg-[#F0F4F2] overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-[#102A2E]"
+                    className="h-full rounded-none bg-[#102A2E]"
                     style={{
                       width: `${Math.min(
                         100,
@@ -1098,9 +1098,9 @@ export const RetireAbroadView: React.FC = () => {
                     {fmt(result.destinationMonthlyWithBufferDisplay)}
                   </span>
                 </div>
-                <div className="w-full h-2.5 rounded-full bg-[#F0F4F2] overflow-hidden">
+                <div className="w-full h-2.5 rounded-none bg-[#F0F4F2] overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-[#167D75]"
+                    className="h-full rounded-none bg-[#167D75]"
                     style={{
                       width: `${Math.min(
                         100,

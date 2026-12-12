@@ -274,7 +274,7 @@ export const SeoArticlePage: React.FC<SeoArticlePageProps> = ({
           <button
             type="button"
             onClick={() => setSelectedCountryFilter('ALL')}
-            className={`px-2.5 py-1 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+            className={`px-2.5 py-1 rounded-none text-xs font-semibold transition-colors cursor-pointer ${
               selectedCountryFilter === 'ALL'
                 ? 'bg-[#102A2E] text-white shadow-2xs'
                 : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
@@ -291,7 +291,7 @@ export const SeoArticlePage: React.FC<SeoArticlePageProps> = ({
                 key={cCode}
                 type="button"
                 onClick={() => handleCountryFilterSelect(cCode)}
-                className={`px-2.5 py-1 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+                className={`px-2.5 py-1 rounded-none text-xs font-medium transition-colors cursor-pointer ${
                   isSelected
                     ? 'bg-[#167D75] text-white shadow-2xs'
                     : 'bg-slate-100 hover:bg-[#DDF2EC] hover:text-[#0D524D] text-slate-700'
@@ -331,7 +331,7 @@ export const SeoArticlePage: React.FC<SeoArticlePageProps> = ({
 
       {/* 3. H1 Headline & Badges */}
       <div>
-        <div className="inline-flex flex-wrap items-center gap-2 px-3 py-1 bg-[#DDF2EC] text-[#0D524D] text-xs font-bold rounded-full mb-3">
+        <div className="inline-flex flex-wrap items-center gap-2 px-3 py-1 bg-[#DDF2EC] text-[#0D524D] text-xs font-bold rounded-none mb-3">
           <span>{country.name}</span>
           <span>•</span>
           {region && <span>{region.name} •</span>}

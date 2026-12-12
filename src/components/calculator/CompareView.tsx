@@ -106,7 +106,7 @@ export const CompareView: React.FC<CompareViewProps> = ({
       {/* Header */}
       <div className="bg-[#FFFFFF] rounded-2xl border border-[#DCE3E0] p-4 sm:p-8 shadow-xs relative">
         {isComparing && (
-          <div className="absolute top-4 right-4 flex items-center space-x-1.5 text-xs font-semibold text-[#0D524D] bg-[#DDF2EC] px-2.5 py-1 rounded-full">
+          <div className="absolute top-4 right-4 flex items-center space-x-1.5 text-xs font-semibold text-[#0D524D] bg-[#DDF2EC] px-2.5 py-1 rounded-none">
             <Loader2 className="w-3 h-3 animate-spin" />
             <span>{dict.common.calculating}</span>
           </div>
@@ -164,7 +164,7 @@ export const CompareView: React.FC<CompareViewProps> = ({
                 setCityBId(pair.b);
                 setSalaryBMajor(pair.bSal);
               }}
-              className="text-xs px-2.5 py-1 rounded-full whitespace-nowrap bg-[#F7F8F5] text-[#102A2E] border border-[#DCE3E0] hover:border-[#167D75] transition-colors"
+              className="text-xs px-2.5 py-1 rounded-none whitespace-nowrap bg-[#F7F8F5] text-[#102A2E] border border-[#DCE3E0] hover:border-[#167D75] transition-colors"
             >
               {pair.label}
             </button>
@@ -279,7 +279,7 @@ export const CompareView: React.FC<CompareViewProps> = ({
             </div>
 
             <div className="flex flex-wrap items-center gap-2 text-xs text-[#60706D]">
-              <span className="bg-[#F7F8F5] px-2.5 py-1 rounded-full border border-[#DCE3E0]">
+              <span className="bg-[#F7F8F5] px-2.5 py-1 rounded-none border border-[#DCE3E0]">
                 All metrics converted to <strong className="text-[#102A2E]">{displayCurrency}</strong>
               </span>
               <button onClick={onOpenEvidence} className="text-[#167D75] font-semibold hover:underline flex items-center">

@@ -187,6 +187,16 @@ export const enDictionary: I18nDictionary = {
     invalidEmail: 'Please enter a valid email address.',
     subscribeFailed: 'Subscription failed. Please try again.',
     followLivworthy: 'Follow LivWorthy',
+    shareThisPage: "Share this page",
+    closeSharePanel: "Close share panel",
+    sharePageBlurb: "Send these numbers to someone deciding on a salary, city or move.",
+    copyLink: "Copy link",
+    followTagline: "daily salary, rent and money numbers",
+    linkCopied: "Link copied.",
+    nativeShareUnavailable: "Native share is not available here — use a button below or copy the link.",
+    downloadedSummary: "Result card (PNG) and summary downloaded.",
+    shareButton: "Share",
+    downloadButton: "Download",
   },
   footer: {
     aboutDesc:

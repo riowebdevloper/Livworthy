@@ -345,3 +345,22 @@ console.log('Running LivWorthy New Financial Tools Unit & Integration Suite...')
 }
 
 console.log('🎉 All new financial tools tests passed.');
+
+// Regression (12 Dec 2026): every /tools calculator stuck on "Calculating…"
+// because renderPageHtml inserted bodyContent via String.replace with a
+// template-string replacement, so "$'" sequences in the calculator script
+// (e.g. cur:'$') were interpreted as replace patterns and corrupted the JS.
+// Dynamic insertions must use replacer functions.
+{
+  const fs = await import('node:fs');
+  const gen = fs.readFileSync('scripts/generate-seo.ts', 'utf8');
+  assert.ok(
+    gen.includes("() => `<div id=\"root\">${page.bodyContent}</div>`"),
+    'bodyContent must be inserted with a replacer function, not a template string',
+  );
+  assert.ok(
+    !gen.includes("html.replace('</body>', `${"),
+    'body-end injections must use replacer functions',
+  );
+  console.log('✅ Calculator script replace-corruption regression assertions passed.');
+}
