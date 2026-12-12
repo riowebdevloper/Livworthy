@@ -226,6 +226,15 @@ async function runMultilingualSeoSuite() {
       assert(JSON.stringify(arGuideUrls) === JSON.stringify([
         'https://www.livworthy.com/ar/guides/riyadh-300k',
       ]), `${sitemapName} includes exactly the one promoted Arabic flagship guide (Gap 3)`);
+    } else if (loc === 'tr') {
+      // Turkish promotion (12 Dec 2026): tr promoted to Tier-1 and exactly
+      // one deep, natively written Turkish flagship guide is promoted to
+      // indexable — the Berlin guide. Every other /tr/guides/ route stays
+      // noindex and out of the sitemap.
+      const trGuideUrls = [...new Set([...locSitemapContent.matchAll(/https:\/\/www\.livworthy\.com\/tr\/guides\/[a-z0-9-]+/g)].map((m) => m[0]))].sort();
+      assert(JSON.stringify(trGuideUrls) === JSON.stringify([
+        'https://www.livworthy.com/tr/guides/berlin-80k',
+      ]), `${sitemapName} includes exactly the one promoted Turkish flagship guide`);
     } else {
       assert(!locSitemapContent.includes(`https://www.livworthy.com/${loc}/guides/`), `${sitemapName} excludes localized guide routes (Stage 4 noindex)`);
     }
@@ -278,7 +287,7 @@ async function runMultilingualSeoSuite() {
   }
 
   const dashboardMetrics = TopicalAuthorityScorecard.generateAllDashboardMetrics();
-  assert(dashboardMetrics.length === 13, 'Dashboard metrics generated for all 13 Tier-1 languages');
+  assert(dashboardMetrics.length === 14, 'Dashboard metrics generated for all 14 Tier-1 languages');
   for (const m of dashboardMetrics) {
     assert(m.referringDomains === 0, `Referring domains strictly computed from verified backlinks (${m.referringDomains})`);
     assert(m.indexedPages === null, `Indexed pages honest null until Search Console confirms`);

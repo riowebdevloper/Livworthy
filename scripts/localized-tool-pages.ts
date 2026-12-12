@@ -700,6 +700,71 @@ const TIER1_TOOL_METADATA: Record<string, Record<CoreToolSlug, ToolMetadataEntry
       passage: '公的統計ベンチマークとユーザー入力値を明確に区別し、各国の検証済み政府情報リンクを提示します。',
     },
   },
+  tr: {
+    'salary-worth': {
+      title: 'Maaşım Yeterli mi? Maaş Değeri Hesaplayıcı | LivWorthy',
+      description: "Maaşınızın vergi, kira ve temel giderler sonrası 65 şehirde gerçekte ne kadar değerli olduğunu hesaplayın — Berlin, Dubai ve Londra teklifleri dahil.",
+      h1: 'Maaşınız Gerçekte Ne Kadar Değerli?',
+      lead: 'Doğrudan Cevap',
+      passage: "Bir maaşın gerçek değeri brüt rakam değil, vergi ve kiradan sonra elinizde kalan ve tasarrufa dönüşebilen tutardır. Berlin'de €80.000 brüt aylık €4.004 net eder; €854 kira (2026–27) sonrası yaklaşık €2.066 tasarruf kalır.",
+    },
+    'salary-needed': {
+      title: 'Ne Kadar Maaş Gerekli? Gerekli Gelir Hesaplayıcı | LivWorthy',
+      description: 'Bir şehirde kira, yaşam giderleri ve tasarruf hedefiniz için gereken brüt maaşı hesaplayın; yurt dışı teklifinizi hedefinize göre değerlendirin.',
+      h1: 'Yaşamak İçin Ne Kadar Maaş Gerekli?',
+      lead: 'Gerekli Gelir Hesabı',
+      passage: 'Kira, temel giderler ve sağlıklı bir tasarruf oranını karşılamak için gereken brüt geliri tersinden hesaplar; teklifinizin yeterli olup olmadığını gösterir.',
+    },
+    'salary-after-tax': {
+      title: "Net Maaş Hesaplama: Yurt Dışında Brütten Nete Maaş | LivWorthy",
+      description: "Brütten nete maaş hesaplama: Berlin, Dubai, Londra gibi şehirlerde vergi ve primler sonrası aylık netinizi görün. Örnek: Berlin'de €80.000 brüt = €4.004 net.",
+      h1: 'Net Maaş Hesaplama: Brütten Nete',
+      lead: 'Vergi Sonrası Net Hesabı',
+      passage: "Şehrinizi ve brüt maaşınızı girin; gelir vergisi ve sosyal güvenlik primleri sonrası ele geçen neti ve kira sonrası kalanınızı görün. Bu araç Türkiye bordrosu (SGK) değil, yurt dışı şehir maaşlarını hesaplar.",
+    },
+    'cost-of-living': {
+      title: 'Yaşam Maliyeti Hesaplayıcı ve Şehir Karşılaştırması | LivWorthy',
+      description: "65 şehirde kira, market, ulaşım ve temel giderleri karşılaştırın. Berlin'de tipik sıcak kira €854, Dubai Marina'da 7.292 AED (2026–27 sepeti).",
+      h1: 'Yaşam Maliyeti Hesaplayıcı',
+      lead: 'Yaşam Maliyeti Verileri',
+      passage: 'Kira, gıda, ulaşım ve faturalar dahil aylık yaşam maliyetini şehir şehir gösterir; maaş teklifinizi giderlerle yan yana koymanızı sağlar.',
+    },
+    compare: {
+      title: 'Şehir Karşılaştırma: Yaşam Maliyeti ve Maaş Dengi | LivWorthy',
+      description: 'İki şehri vergi, kira ve alım gücü açısından yan yana karşılaştırın — örneğin Berlin teklifi ile Dubai teklifi arasında karar verirken.',
+      h1: 'Şehirleri Karşılaştırın: Maliyet ve Maaş',
+      lead: 'İki Şehir Karşılaştırması',
+      passage: 'İki şehirde aynı maaşın vergi sonrası netini, kira yükünü ve tasarruf oranını doğrudan karşılaştırır.',
+    },
+    'job-offers': {
+      title: 'İş Teklifi Karşılaştırma Hesaplayıcı | LivWorthy',
+      description: 'Farklı şehirlerdeki iş tekliflerini brüt maaş, vergi, kira ve yaşam maliyetiyle birlikte karşılaştırın; hangi teklifin daha çok tasarruf bıraktığını görün.',
+      h1: 'İş Tekliflerini Karşılaştırın',
+      lead: 'Toplam Paket Değerlendirmesi',
+      passage: 'Teklifleri yalnızca brüt rakamla değil, vergi sonrası net ve kira sonrası kalan tasarrufla değerlendirir.',
+    },
+    'budget-tracker': {
+      title: 'Kişisel Bütçe Takibi — Aylık Gelir ve Gider Planı | LivWorthy',
+      description: 'Aylık gelir ve giderlerinizi kategorilere göre takip edin, tasarruf oranınızı görün; verileriniz tarayıcınızda kalır, CSV ve JSON dışa aktarımı desteklenir.',
+      h1: 'Kişisel Bütçe Takibi ve Nakit Akışı',
+      lead: 'Yerel Bütçe Aracı',
+      passage: 'Gelir, gider kategorileri ve tasarruf hedeflerinizi yerel olarak izleyin; aylık nakit akışınızı ve tasarruf oranınızı net görün.',
+    },
+    'retirement-tracker': {
+      title: 'Emeklilik Planlayıcı ve Birikim Takibi | LivWorthy',
+      description: 'Emeklilik birikiminizin büyümesini katkı artışları ve enflasyon düzeltmesiyle projeksiyonlayın; reel alım gücü cinsinden sonuçları görün.',
+      h1: 'Emeklilik Planlayıcı ve Birikim Takibi',
+      lead: 'Reel Alım Gücü Modeli',
+      passage: "Birikiminizi bugünkü alım gücü ve gelecekteki nominal değerlerle hesaplar; emeklilik hedefinizin gerçekçi olup olmadığını gösterir.",
+    },
+    'retire-abroad': {
+      title: 'Yurt Dışında Emeklilik Hesaplayıcı — Maliyet ve Bütçe | LivWorthy',
+      description: 'Farklı ülkelerde emeklilik yaşam maliyetini, döviz etkisini ve birikiminizin kaç yıl yeteceğini resmi kaynak bağlantılarıyla karşılaştırın.',
+      h1: 'Yurt Dışında Emeklilik Hesaplayıcı',
+      lead: 'Ülkeler Arası Emeklilik Karşılaştırması',
+      passage: 'Doğrulanmış şehir yaşam maliyetleri ve kur senaryolarıyla emeklilik bütçenizin her ülkede ne kadar dayanacağını karşılaştırır.',
+    },
+  },
 };
 
 function escapeHtml(str: string): string {

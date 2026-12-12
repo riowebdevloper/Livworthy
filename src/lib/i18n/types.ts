@@ -24,12 +24,12 @@ export type Tier1Locale =
   | 'ja'
   | 'nl'
   | 'fi'
-  | 'ko';
+  | 'ko'
+  | 'tr';
 
 export type Tier2Locale =
   | 'it'
   | 'ru'
-  | 'tr'
   | 'pl'
   | 'id'
   | 'vi'

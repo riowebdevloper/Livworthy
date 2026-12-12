@@ -554,6 +554,92 @@ export const LOCALIZED_GUIDES: Record<string, Record<string, LocalizedGuideConte
       seoDescription: '80.000 € brutto in Berlin ergeben 4.004 € netto im Monat (Steuerklasse I, ohne Kirchensteuer). Lohnsteuer, Sozialabgaben, Kirchensteuer, Miete und Sparbetrag – Schritt für Schritt erklärt.',
       status: 'PUBLISHED',
     },
+    tr: {
+      guideSlug: 'berlin-80k',
+      locale: 'tr',
+      title: "Berlin'de €80.000 Maaş: Brütten Nete, Kiradan Tasarrufa (2026)",
+      h1: "Berlin'de €80.000 Maaş: Brütten Nete, Kiradan Tasarrufa",
+      directAnswer: "Berlin'de yıllık €80.000 brüt maaş, bekâr ve çocuksuz bir çalışan için (vergi sınıfı I, kilise vergisi yok) aylık yaklaşık €4.004 net eder. Şehir genelinde tipik bir dairenin sıcak kirası (Nebenkosten dahil) 2026–27 sepetine göre aylık €854 seviyesinde olduğundan, temel yaşam giderleri sonrası ayda yaklaşık €2.066 tasarruf etmek mümkündür. Yani teklif mektubundaki brüt rakamın yaklaşık %60'ı hesabınıza yatar; asıl soru, o netin Berlin'de ne kadarının size kaldığıdır.",
+      intro: "Türkiye'den Berlin'e iş teklifi alan neredeyse herkesin ilk yaptığı şey aynı: brüt maaşı nete çevirmek. Haklı bir refleks, çünkü Almanya'da brüt ile net arasındaki makas geniştir; gelir vergisi, dayanışma katkı payı ve sosyal güvenlik primleri (emeklilik, sağlık, işsizlik, bakım sigortası) maaştan kesilir. Fakat net maaş hesaplama tek başına yetmez. Aynı net, kirası €854 olan Berlin'de bambaşka, kirası çok daha yüksek bir şehirde bambaşka bir hayat demektir. Bu rehber €80.000'lik Berlin teklifini üç adımda inceliyor: brütten nete, netten kiraya, kiradan tasarrufa. Sonunda aynı hesabı Dubai teklifiyle yan yana koyuyoruz, çünkü Türk profesyonellerin masasında çoğu zaman bu iki şehir aynı anda duruyor.",
+      breakdownNarrative: "Yıllık €80.000 brüt, vergi sınıfı I ve kilise vergisi olmadan aylık yaklaşık €4.004 nete dönüşür. 2026–27 sepetine göre €854 sıcak kira ve temel giderler sonrası ayda yaklaşık €2.066, yani netin yarısından fazlası tasarrufa kalır. Dubai'de 300.000 AED vergisiz aylık 25.000 AED net eder; 7.292 AED kira sonrası tasarruf yaklaşık 9.108 AED'dir — mutlak tutarda Dubai, tasarruf oranında Berlin öndedir.",
+      sections: [
+        {
+          heading: "Brütten nete: €80.000 Berlin'de kaç net eder?",
+          paragraphs: [
+            "Yıllık €80.000 brüt, aylık €6.667 brüt demektir. Berlin'de bekâr, çocuksuz ve kilise vergisi ödemeyen bir çalışan için (vergi sınıfı I) bu maaş aylık yaklaşık €4.004 nete dönüşür. Başka bir deyişle her €100 brütün yaklaşık €60'ı hesabınıza geçer, €40'ı vergi ve primlere gider. Bu oran ilk bakışta yüksek görünebilir; ancak Almanya'da sağlık sigortası ve emeklilik primleri bu kesintinin içindedir, yani ayrıca özel sağlık sigortası satın almanız gerekmez. Türkiye'deki bordro mantığından farklı olarak burada \"net\", gerçekten elinize geçen ve başka zorunlu kesintiye uğramayan tutardır.",
+            "Kendi teklifiniz farklıysa rakamı tahminle değil hesapla bulun: net maaş hesaplama aracımız şehir ve brüt maaşınıza göre netinizi gösterir. Teklifiniz Berlin değil de başka bir şehir içinse maaş değeri aracı aynı brütün farklı şehirlerde neye karşılık geldiğini karşılaştırır.",
+          ],
+        },
+        {
+          heading: 'Kira: netin ne kadarı eve gidiyor?',
+          paragraphs: [
+            "Berlin'de mevcut konut stokunda tipik bir dairenin sıcak kirası 2026–27 sepetine göre aylık yaklaşık €854'tür (2026 üçüncü çeyrek ilan verileri ve yan gider ortalamalarından türetilmiştir; yeni binalarda ve merkezi semtlerde kira belirgin şekilde yüksektir). €4.004 netin içinde €854 kira, netin yaklaşık %21'idir. Bu oran, Avrupa başkentleri arasında Berlin'i hâlâ yaşanabilir kılan şeydir: karşılaştırma için, Londra'da £75.000 brüt aylık £4.505 net ederken tipik bir yatak odalı dairenin kirası £1.774, yani netin yaklaşık %39'udur. Berlin'de kira sonrası elinizde €3.150 kalır; Londra'da bu sayı £2.731'dir ve iki şehirde de market, ulaşım ve faturalar bu kalanın içinden ödenir.",
+            "Kira ararken iki Berlin gerçeğini unutmayın. Birincisi, ilanlardaki \"Kaltmiete\" (soğuk kira) yan giderleri içermez; bütçenizi her zaman sıcak kiraya göre yapın. İkincisi, €854 şehir geneli tipik değerdir; Kreuzberg veya Prenzlauer Berg gibi semtlerde aynı daire çok daha pahalı, şehrin dış halkasında daha ucuzdur. Berlin şehir sayfası ve yaşam maliyeti aracı semt ve şehir karşılaştırması için başlangıç noktasıdır.",
+          ],
+        },
+        {
+          heading: 'Tasarruf: ayda €2.066 gerçekten kalır mı?',
+          paragraphs: [
+            "Doğrulanmış 2026–27 sepetine göre Berlin'de kira, market, ulaşım, faturalar ve temel giderler sonrası €80.000 maaşla ayda yaklaşık €2.066 tasarruf edilebilir. Bu, net maaşın yarısından fazlasıdır ve Berlin teklifini güçlü kılan asıl sayı budur. Tasarruf oranını belirleyen şey maaşın büyüklüğünden çok kiranın düşüklüğüdür: aynı neti kazanan birinin kirası €1.400 olsaydı tasarrufu aylık €500'den fazla azalırdı. Bu yüzden Berlin'de ev bulma süreci, maaş pazarlığı kadar önemlidir; ilk aylarda geçici konaklamaya yüksek kira ödeyenler tasarruf hedefini genellikle yılın ikinci yarısında yakalar.",
+          ],
+        },
+        {
+          heading: 'Dubai alternatifi: vergisiz maaş her zaman kazandırır mı?',
+          paragraphs: [
+            "Aynı profesyonelin masasındaki ikinci teklif genellikle Dubai'dendir: yıllık 300.000 AED. Birleşik Arap Emirlikleri'nde kişisel gelir vergisi olmadığı için bu maaş aylık 25.000 AED net olarak, kesintisiz hesabınıza yatar. Kulağa Berlin'in çok üzerinde gibi gelir; ancak Marina bölgesinde tipik bir yatak odalı dairenin kayıtlı kira medyanı 2026–27 sepetine göre aylık 7.292 AED'dir ve temel giderler sonrası aylık tasarruf yaklaşık 9.108 AED'dir. Yani Dubai'de netin yaklaşık %29'u kiraya, %36'sı tasarrufa gider; Berlin'de bu oranlar %21 ve %52'dir. Dubai mutlak tasarruf tutarında öndedir, Berlin tasarruf oranında. Hangisinin \"daha iyi\" olduğu; sağlık sigortasının işveren tarafından karşılanıp karşılanmadığına, oturum güvencesine ve kaç yıl kalmayı planladığınıza bağlıdır. İki teklifi kendi rakamlarınızla yan yana koymak için şehir karşılaştırma aracını kullanın.",
+          ],
+        },
+        {
+          heading: "New York ölçeği: €80.000 dünyada nereye oturuyor?",
+          paragraphs: [
+            "Ölçek duygusu için: New York'ta $100.000 brüt maaş, federal, eyalet ve şehir vergileri sonrası aylık yaklaşık $5.894 net eder. Berlin'in €4.004 neti nominal olarak daha düşüktür, fakat Berlin kirası New York'un çok altında olduğu için ay sonunda elde kalan tasarruf Berlin'de şaşırtıcı derecede rekabetçidir. Maaşları karşılaştırırken brütü değil, kira sonrası kalanı karşılaştırmak bu yüzden önemlidir.",
+          ],
+        },
+      ],
+      recommendation: "Birincisi net: €80.000 brüt Berlin'de €4.004 nettir; teklifiniz farklıysa hesaplayıcıyla kendi netinizi bulun. İkincisi kira: €854 (2026–27 sepeti) tipik değerdir ama semt seçimi tasarrufunuzu aylık yüzlerce euro oynatır. Üçüncüsü tasarruf oranı: Berlin'de netin yaklaşık yarısı, Dubai'de yaklaşık üçte biri birikime dönüşür. Teklif mektubundaki en büyük sayı brüttür; hayatınızı belirleyen sayı ise ay sonunda hesabınızda kalandır. Almanya ülke sayfası vergi ve yaşam maliyeti çerçevesinin tamamını özetler.",
+      recommendationHeading: 'Karar Verirken Bakılacak Üç Sayı',
+      faq: [
+        {
+          question: "Berlin'de €80.000 brüt aylık kaç net eder?",
+          answer: 'Bekâr, çocuksuz ve kilise vergisi ödemeyen bir çalışan için (vergi sınıfı I) aylık yaklaşık €4.004 net. Medeni durum, çocuk ve kilise üyeliği bu tutarı değiştirir.',
+        },
+        {
+          question: "€80.000 maaş Berlin'de iyi bir maaş mı?",
+          answer: "Evet. Tipik €854 kira (2026–27 sepeti) ve temel giderler sonrası ayda yaklaşık €2.066 tasarruf bırakır; bu, net maaşın yarısından fazlasıdır.",
+        },
+        {
+          question: 'Berlin mi Dubai mi daha çok tasarruf ettirir?',
+          answer: "Mutlak tutarda Dubai (ayda yaklaşık 9.108 AED), tasarruf oranında Berlin (netin yaklaşık %52'si; Dubai'de yaklaşık %36). Karar; sigorta, oturum ve kalış süresine göre verilmelidir.",
+        },
+        {
+          question: 'Net maaşımı nasıl hesaplarım?',
+          answer: 'Net maaş hesaplama aracına şehrinizi ve brüt maaşınızı girin; vergi sonrası netinizi ve kira sonrası kalanınızı görün.',
+        },
+      ],
+      faqHeading: 'Sık Sorulan Sorular',
+      sources: [
+        { name: 'Bundesministerium der Finanzen, Lohn- und Einkommensteuerrechner', url: 'https://www.bmf-steuerrechner.de/' },
+        { name: "ImmoScout24 WohnBarometer Q3 2026 (Berlin kira €13,23/m² soğuk + yan giderler; €854 sıcak kira türetimi)", url: 'https://www.scout24.com/fileadmin/user_upload/WohnBarometer_Q3_2026_-_Miete.pdf' },
+        { name: 'Dubai Ejari kayıtlı kira medyanları (Marina 1 yatak odalı 7.292 AED)', url: 'https://dubaimmo.com/en/dubai-rent-prices-by-area/' },
+        { name: 'ONS Price Index of Private Rents, Londra 1 yatak odalı £1.774 (Ekim 2026)', url: 'https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/privaterentandhousepricesuk/latest' },
+      ],
+      sourcesHeading: 'Kaynaklar',
+      relatedLinks: [
+        { href: '/tr/salary-after-tax', label: 'Net maaş hesaplama aracı' },
+        { href: '/tr/salary-worth', label: 'Maaş değeri aracı' },
+        { href: '/tr/cost-of-living', label: 'Yaşam maliyeti aracı' },
+        { href: '/tr/compare', label: 'Şehir karşılaştırma aracı' },
+        { href: '/tr/guides/dubai-300k', label: "Dubai'de 300.000 AED maaş rehberi" },
+        { href: '/tr/guides/london-75k', label: "Londra'da £75.000 maaş rehberi" },
+        { href: '/tr/cities/berlin', label: 'Berlin şehir sayfası' },
+        { href: '/tr/cities/dubai', label: 'Dubai şehir sayfası' },
+        { href: '/tr/countries/de', label: 'Almanya ülke sayfası' },
+        { href: '/tr/relocation/london-to-dubai', label: 'Londra → Dubai taşınma karşılaştırması' },
+      ],
+      seoTitle: "Net Maaş Hesaplama: Berlin'de €80.000 Brüt Kaç Net Eder? (2026)",
+      seoDescription: "Berlin'de yıllık €80.000 brüt maaş aylık €4.004 net eder. €854 kira (2026–27) sonrası ayda €2.066 tasarruf mümkün. Dubai teklifiyle karşılaştırın.",
+      status: 'PUBLISHED',
+    },
   },
   'munich-90k': {
     en: {

@@ -434,7 +434,7 @@ export function runContentValueAudit() {
   }
 
   // Tier 1 locales breakdown
-  const tier1Locales = ['en', 'es', 'fr', 'ar', 'de', 'pt', 'hi', 'ur', 'zh', 'ja', 'nl', 'fi', 'ko'];
+  const tier1Locales = ['en', 'es', 'fr', 'ar', 'de', 'pt', 'hi', 'ur', 'zh', 'ja', 'nl', 'fi', 'ko', 'tr'];
   const tier1Breakdown: Record<string, Tier1LocaleSummary> = {};
   for (const loc of tier1Locales) {
     const locRecords = records.filter((r) => r.locale === loc || (loc === 'en' && r.locale === 'root'));

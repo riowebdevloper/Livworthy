@@ -17,9 +17,9 @@
  *    sets the `lw-locale` cookie so it happens at most once.
  *
  * Only locales that exist as generated homepages are targets:
- *  - Tier 1 (indexable):     en es fr ar de pt hi ur zh ja nl ko fi
- *  - Tier 2 (published UI, currently noindex): it ru tr pl id vi bn pa ms th tl
- * Redirecting a human visitor to a noindex tier-2 homepage (e.g. /tr) is a
+ *  - Tier 1 (indexable):     en es fr ar de pt hi ur zh ja nl ko fi tr
+ *  - Tier 2 (published UI, currently noindex): it ru pl id vi bn pa ms th tl
+ * Redirecting a human visitor to a noindex tier-2 homepage (e.g. /it) is a
  * deliberate UX choice; crawlers are unaffected because they are never
  * redirected and the sitemap/hreflang set is unchanged.
  *
@@ -38,9 +38,9 @@ export const LOCALE_COOKIE = 'lw-locale';
 /** Locales with a generated homepage that middleware may redirect to. */
 export const REDIRECTABLE_LOCALES = [
   // Tier 1 — indexable
-  'es', 'fr', 'ar', 'de', 'pt', 'hi', 'ur', 'zh', 'ja', 'nl', 'ko', 'fi',
-  // Tier 2 — published UI, noindex for now (tr required by user decision)
-  'it', 'ru', 'tr', 'pl', 'id', 'vi', 'bn', 'pa', 'ms', 'th', 'tl',
+  'es', 'fr', 'ar', 'de', 'pt', 'hi', 'ur', 'zh', 'ja', 'nl', 'ko', 'fi', 'tr',
+  // Tier 2 — published UI, noindex for now
+  'it', 'ru', 'pl', 'id', 'vi', 'bn', 'pa', 'ms', 'th', 'tl',
 ] as const;
 
 export type RedirectableLocale = (typeof REDIRECTABLE_LOCALES)[number];

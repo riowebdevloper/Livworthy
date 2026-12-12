@@ -69,4 +69,7 @@
   <sitemap>
     <loc>https://www.livworthy.com/sitemap-ko.xml</loc>
   </sitemap>
+  <sitemap>
+    <loc>https://www.livworthy.com/sitemap-tr.xml</loc>
+  </sitemap>
 </sitemapindex>

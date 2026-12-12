@@ -823,12 +823,19 @@ const LOCALE_SEO_METADATA: Record<Tier1Locale, {
     directLead: "바로 답하면",
     directPassage: "연봉의 진짜 가치는 세금과 월세를 빼고 남는 돈입니다. 서울에서 연봉 6,000만원인 1인 가구는 월세 120만원을 내고도 매달 약 414만원의 실수령액 중 약 159만원을 남길 수 있습니다.",
   },
+  tr: {
+    title: "Net Maaş Hesaplama ve Yaşam Maliyeti: Yurt Dışı Maaş Rehberi | LivWorthy",
+    description: "Berlin, Dubai ve Londra gibi 65 şehirde brütten nete maaşınızı, kira ve yaşam giderleri sonrası tasarrufunuzu hesaplayın. Berlin'de €80.000 brüt = aylık €4.004 net.",
+    h1: "Maaşınız Yurt Dışında Gerçekte Ne Kadar Değerli?",
+    directLead: "Doğrudan Cevap",
+    directPassage: "Bir maaşın gerçek değeri, vergi ve kiradan sonra kalan tutardır. Berlin'de yıllık €80.000 brüt, bekâr bir çalışan için aylık yaklaşık €4.004 net eder; €854 sıcak kira (2026–27 sepeti) ve temel giderler sonrası ayda yaklaşık €2.066 tasarruf kalır. Dubai'de 300.000 AED vergisiz aylık 25.000 AED net eder, 7.292 AED kira sonrası tasarruf yaklaşık 9.108 AED'dir.",
+  },
 };
 
 export function createLocalizedPages(baseUrl: string, homeStructuredData: any): SeoPage[] {
   const pages: SeoPage[] = [];
 
-  const locales: Tier1Locale[] = ['en', 'es', 'fr', 'ar', 'de', 'pt', 'hi', 'ur', 'zh', 'ja', 'nl', 'fi', 'ko'];
+  const locales: Tier1Locale[] = ['en', 'es', 'fr', 'ar', 'de', 'pt', 'hi', 'ur', 'zh', 'ja', 'nl', 'fi', 'ko', 'tr'];
 
   for (const loc of locales) {
     const t = TRANSLATIONS[loc];

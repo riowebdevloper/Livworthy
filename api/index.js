@@ -10871,7 +10871,8 @@ var TIER_1_LOCALES = [
   "ja",
   "nl",
   "fi",
-  "ko"
+  "ko",
+  "tr"
 ];
 var SUPPORTED_LOCALES = {
   // Tier 1 Production Locales (Full UI + SEO + Sitemaps)
@@ -11051,10 +11052,10 @@ var SUPPORTED_LOCALES = {
     dir: "ltr",
     flag: "\u{1F1F9}\u{1F1F7}",
     script: "Latn",
-    tier: 2,
+    tier: 1,
     intlLocale: "tr-TR",
-    lifecycleStatus: "PUBLISHED_UI",
-    isIndexable: false
+    lifecycleStatus: "INDEXABLE",
+    isIndexable: true
   },
   pl: {
     code: "pl",
@@ -15926,6 +15927,14 @@ var trDictionary = {
     taxYearLabel: "Vergi Y\u0131l\u0131",
     filingStatusLabel: "Vergi Beyan Durumu",
     dependentsLabel: "Bakmakla Y\xFCk\xFCml\xFC Olunanlar",
+    thirtyPercentRulingLabel: "%30 kural\u0131 (expat rejimi)",
+    thirtyPercentRulingHelp: "Hollanda Belastingdienst'ten ge\xE7erli bir %30 kural\u0131 karar\u0131m (beschikking) var",
+    municipalityLabel: "Belediye (kunta)",
+    churchTaxLabel: "Kilise vergisi (kirkollisvero)",
+    churchTaxHelp: "Finlandiya'da Evanjelik L\xFCteriyen veya Ortodoks kilisesi \xFCyesiyim (kilise vergisi yaln\u0131zca \xFCyelerden al\u0131n\u0131r)",
+    pagasLabel: "Y\u0131ll\u0131k \xF6deme say\u0131s\u0131 (pagas)",
+    pagasHelp: "14 pagas ile ayn\u0131 y\u0131ll\u0131k net 14 \xF6demeye b\xF6l\xFCn\xFCr (genellikle haziran/temmuz ve aral\u0131kta iki ek \xF6deme).",
+    pagasNetLabel: "\xD6deme ba\u015F\u0131na ele ge\xE7en",
     btnCalculate: "Al\u0131m G\xFCc\xFCn\xFC Hesapla",
     quickScenarios: {
       nyc100k: "New York $100k",
@@ -18508,7 +18517,8 @@ var TRANSLATIONS = {
   ja: createLegacyBridge(DICTIONARIES.ja),
   nl: createLegacyBridge(DICTIONARIES.nl),
   fi: createLegacyBridge(DICTIONARIES.fi),
-  ko: createLegacyBridge(DICTIONARIES.ko)
+  ko: createLegacyBridge(DICTIONARIES.ko),
+  tr: createLegacyBridge(DICTIONARIES.tr)
 };
 
 // src/lib/seo/multilingual-keywords.ts
@@ -20426,6 +20436,93 @@ var MULTILINGUAL_KEYWORD_DATABASE = [
     "cannibalizationStatus": "clean",
     "lastResearchedDate": "2026-12-05",
     "recommendedAction": "Tilastokeskuksen vuokratilasto ja HSL:n kausilippu budjettitaulukossa."
+  },
+  {
+    "id": "tr_net_maas_hesaplama_yurt_disi",
+    "locale": "tr",
+    "language": "Turkish",
+    "country": "TR",
+    "market": "TR",
+    "query": "net maa\u015F hesaplama",
+    "normalizedIntent": "Yurt d\u0131\u015F\u0131nda br\xFCt maa\u015F\u0131n vergi sonras\u0131 ayl\u0131k netini hesaplama (Berlin/Dubai/Londra)",
+    "topic": "after-tax",
+    "intentType": "Tax",
+    "funnelStage": "bottom",
+    "searchVolume": null,
+    "keywordDifficulty": null,
+    "cpc": null,
+    "dataProvider": "PENDING_PROVIDER_VERIFICATION",
+    "dataSourceType": "MANUAL_INTENT_MAP",
+    "fetchedAt": null,
+    "device": "all",
+    "confidence": "UNVERIFIED",
+    "isVerified": false,
+    "serpType": "Maa\u015F hesaplay\u0131c\u0131lar + yurt d\u0131\u015F\u0131 rehberler",
+    "targetUrl": "https://www.livworthy.com/tr/salary-after-tax",
+    "currentRank": null,
+    "targetRank": "Top 3",
+    "contentStatus": "published",
+    "cannibalizationStatus": "clean",
+    "lastResearchedDate": "2026-12-12",
+    "recommendedAction": "\u015Eehir bazl\u0131 br\xFCtten nete hesap; T\xFCrkiye bordrosu (SGK) vaadi yok, yurt d\u0131\u015F\u0131 niteli\u011Fi ba\u015Fl\u0131kta a\xE7\u0131k."
+  },
+  {
+    "id": "tr_berlin_80000_brut_net",
+    "locale": "tr",
+    "language": "Turkish",
+    "country": "TR",
+    "market": "TR",
+    "query": "berlin 80.000 euro maa\u015F net",
+    "normalizedIntent": "Berlin'de \u20AC80.000 br\xFCt maa\u015F\u0131n ayl\u0131k neti, kiras\u0131 ve tasarrufu",
+    "topic": "after-tax",
+    "intentType": "Informational",
+    "funnelStage": "middle",
+    "searchVolume": null,
+    "keywordDifficulty": null,
+    "cpc": null,
+    "dataProvider": "PENDING_PROVIDER_VERIFICATION",
+    "dataSourceType": "MANUAL_INTENT_MAP",
+    "fetchedAt": null,
+    "device": "all",
+    "confidence": "UNVERIFIED",
+    "isVerified": false,
+    "serpType": "Maa\u015F rehberleri + BMF vergi hesaplay\u0131c\u0131",
+    "targetUrl": "https://www.livworthy.com/tr/guides/berlin-80k",
+    "currentRank": null,
+    "targetRank": "Top 3",
+    "contentStatus": "published",
+    "cannibalizationStatus": "clean",
+    "lastResearchedDate": "2026-12-12",
+    "recommendedAction": "Do\u011Frulanm\u0131\u015F \xF6rnek: \u20AC80.000 br\xFCt = \u20AC4.004 net/ay (vergi s\u0131n\u0131f\u0131 I), \u20AC854 kira (2026\u201327), \u20AC2.066 tasarruf."
+  },
+  {
+    "id": "tr_berlin_yasam_maliyeti",
+    "locale": "tr",
+    "language": "Turkish",
+    "country": "TR",
+    "market": "TR",
+    "query": "berlin ya\u015Fam maliyeti",
+    "normalizedIntent": "Berlin'de kira ve ayl\u0131k ya\u015Fam giderlerinin d\xF6k\xFCm\xFC",
+    "topic": "cost-of-living",
+    "intentType": "Informational",
+    "funnelStage": "middle",
+    "searchVolume": null,
+    "keywordDifficulty": null,
+    "cpc": null,
+    "dataProvider": "PENDING_PROVIDER_VERIFICATION",
+    "dataSourceType": "MANUAL_INTENT_MAP",
+    "fetchedAt": null,
+    "device": "all",
+    "confidence": "UNVERIFIED",
+    "isVerified": false,
+    "serpType": "\u015Eehir istatistikleri + ya\u015Fam maliyeti rehberleri",
+    "targetUrl": "https://www.livworthy.com/tr/cost-of-living",
+    "currentRank": null,
+    "targetRank": "Top 3",
+    "contentStatus": "published",
+    "cannibalizationStatus": "clean",
+    "lastResearchedDate": "2026-12-12",
+    "recommendedAction": "2026\u201327 sepeti: tipik s\u0131cak kira \u20AC854; Dubai kar\u015F\u0131la\u015Ft\u0131rmas\u0131 7.292 AED kira / 9.108 AED tasarruf."
   }
 ];
 
