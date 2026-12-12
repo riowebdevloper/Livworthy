@@ -1,6 +1,7 @@
 import { CONTENT_SECTIONS } from '../src/data/sections';
 import { TOOLS } from '../src/data/tools';
 import { BLOG_POSTS } from '../src/data/blog-posts';
+import { PROFESSIONS } from '../src/data/professions';
 import type { SeoPage } from './seo-generators-content';
 import { shareDownloadUi } from './share-ui';
 
@@ -123,6 +124,22 @@ const GLOSSARY: { term: string; def: string; href: string; label: string }[] = [
   { term: 'Salary-vs-city fit', def: 'Whether a salary actually works in a city: net pay minus rent and essentials, judged as a share of take-home.', href: '/tools/salary-vs-city-fit', label: 'Salary-vs-City Fit Tool' },
   { term: 'Side income', def: 'Earnings beyond a main job — freelancing, selling skills or products. Tax and time costs decide what it is really worth.', href: '/business-ideas', label: 'Business Ideas guides' },
   { term: 'Emergency vs goal saving', def: 'The cushion comes first so surprises do not raid long-term goals; then the same monthly amount redirects to the goal.', href: '/saving/emergency-fund-how-much-do-you-need-2027', label: 'Emergency fund guide' },
+  { term: 'Median wage', def: 'The middle wage in an occupation: half earn more, half earn less. BLS OEWS medians are the honest typical figure — the mean is pulled by top earners.', href: '/professions', label: 'Profession Salaries' },
+  { term: 'Percentile pay (25th / 75th)', def: 'The wage below which 25% or 75% of workers fall. The gap between them shows how wide pay spreads inside one job title.', href: '/professions/software-developer', label: 'Software Developer Salary' },
+  { term: 'OEWS', def: 'Occupational Employment and Wage Statistics — the Bureau of Labor Statistics survey behind official US wage medians by occupation and state.', href: '/professions/registered-nurse', label: 'Registered Nurse Salary' },
+  { term: 'Standard deduction', def: 'The fixed amount subtracted from income before tax for most filers. LivWorthy worked examples assume it unless stated otherwise.', href: '/salary-after-tax', label: 'Salary After Tax Calculator' },
+  { term: 'FICA', def: 'US payroll taxes for Social Security and Medicare, taken from wages before income tax is settled. Part of every US take-home calculation.', href: '/states', label: 'US States After Tax' },
+  { term: 'Take-home share kept', def: 'Net pay as a share of gross. Comparing it across states or countries shows where a salary survives tax best.', href: '/tax/lowest-income-tax-countries-2027-what-you-keep', label: 'Lowest income tax, ranked by what you keep' },
+  { term: 'Rent share of net pay', def: 'Rent divided by take-home pay — the truer affordability test, because rent is paid from net, not gross.', href: '/rent/how-much-rent-can-you-afford-2027', label: 'How much rent can you afford?' },
+  { term: 'Left after rent', def: 'Monthly take-home minus rent: the money a job and city combination actually leaves for life. The ranking number on LivWorthy profession pages.', href: '/professions', label: 'Profession Salaries' },
+  { term: 'Salary band', def: 'The pay range an employer sets for a role, often by location tier. Where you sit in the band matters as much as the title.', href: '/jobs', label: 'Jobs & Career guides' },
+  { term: 'Total compensation', def: 'Salary plus bonus, equity, pension and benefits. Compare offers on total value, but budget rent on cash salary alone.', href: '/job-offers', label: 'Job Offer Evaluator' },
+  { term: 'Vesting', def: 'The schedule on which equity or employer retirement contributions become yours. Unvested money is not yet pay.', href: '/retirement', label: 'Retirement & Pension guides' },
+  { term: 'Licensure compact', def: 'Agreements letting licensed professionals — nurses are the classic case — practise across member states on one licence.', href: '/professions/registered-nurse', label: 'Registered Nurse Salary' },
+  { term: 'Fair Market Rent (FMR)', def: 'HUD rent benchmarks by area and unit size, used as sourced rent references in LivWorthy state pages.', href: '/states', label: 'US States After Tax' },
+  { term: 'Geo-language', def: 'Opening a site in the visitor country language with fresh local content — not machine translation — so local searches find local answers.', href: '/coverage', label: 'Global Coverage' },
+  { term: 'AEO / GEO', def: 'Answer-engine and generative-engine optimisation: structuring verified facts so AI answers can cite them correctly.', href: '/methodology', label: 'Calculation Methodology' },
+  { term: 'Entity schema', def: 'Structured data telling search engines who a brand is — names, variants and topics — kept full on the homepage and light elsewhere on LivWorthy.', href: '/about', label: 'About LivWorthy' },
 ];
 
 function glossaryPage(baseUrl: string): SeoPage {
@@ -195,6 +212,8 @@ function searchPage(baseUrl: string): SeoPage {
     { title: 'Cost of Living Calculator', href: '/cost-of-living', kind: 'Calculator', text: 'City cost baskets compared' },
     { title: 'Money by Life Stage', href: '/life-stages', kind: 'Section', text: 'Student, first job, family, retiree money' },
     { title: 'Finance Glossary', href: '/glossary', kind: 'Guide', text: 'Money terms in plain English' },
+    { title: 'Profession Salaries After Tax', href: '/professions', kind: 'Section', text: 'BLS median pay by profession, take-home and rent by state' },
+    ...PROFESSIONS.map((p) => ({ title: `${p.name} Salary After Tax`, href: `/professions/${p.slug}`, kind: 'Profession', text: p.hook })),
     { title: 'Best Cities to Save in 2027', href: '/rankings/best-cities-to-save-2027', kind: 'Ranking', text: 'Flagship cities ranked by savings share' },
   ];
   const inner = `

@@ -92,6 +92,7 @@ function relatedToolsBlock(section: ContentSection): string {
             <a href="/tools" class="text-[#167D75] font-semibold hover:underline">All calculators →</a>
             <a href="/glossary" class="text-[#167D75] font-semibold hover:underline">Finance glossary →</a>
             <a href="/search" class="text-[#167D75] font-semibold hover:underline">Search LivWorthy →</a>
+            <a href="/professions" class="text-[#167D75] font-semibold hover:underline">Profession Salaries →</a>
           </p>
         </section>`;
 }

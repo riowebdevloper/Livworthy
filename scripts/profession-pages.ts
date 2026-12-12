@@ -76,6 +76,8 @@ const extLink = (url: string, label: string) =>
 function computedFaqs(p: ProfessionProfile, cuts: StateCut[]): { q: string; a: string }[] {
   const best = cuts[0];
   const worst = cuts[cuts.length - 1];
+  const netMin = Math.min(...cuts.map((c) => c.netMonthly));
+  const netMax = Math.max(...cuts.map((c) => c.netMonthly));
   const faqs = [
     {
       q: `What is the median salary for ${p.people} in the US?`,
@@ -83,7 +85,7 @@ function computedFaqs(p: ProfessionProfile, cuts: StateCut[]): { q: string; a: s
     },
     {
       q: `How much do ${p.people} take home after tax?`,
-      a: `On the median ${usd(p.medianAnnual)}, a single filer keeps roughly ${usd(worst.netMonthly)}–${usd(best.netMonthly)} a month across the 10 states LivWorthy has verified line by line (${US_FEDERAL_EXAMPLE.taxYear} federal parameters, standard deduction, no pre-tax benefits). ${best.stateName} keeps the most of the ten; the full state-by-state table is on this page.`,
+      a: `On the median ${usd(p.medianAnnual)}, a single filer keeps roughly ${usd(netMin)}–${usd(netMax)} a month across the 10 states LivWorthy has verified line by line (${US_FEDERAL_EXAMPLE.taxYear} federal parameters, standard deduction, no pre-tax benefits). ${best.stateName} leaves the most after rent of the ten; the full state-by-state table is on this page.`,
     },
     {
       q: `Where does a ${p.name.toLowerCase()} salary stretch furthest?`,
@@ -108,6 +110,8 @@ function createProfessionHubPage(baseUrl: string, p: ProfessionProfile): SeoPage
   const cuts = stateCuts(p.medianAnnual);
   const best = cuts[0];
   const worst = cuts[cuts.length - 1];
+  const netMin = Math.min(...cuts.map((c) => c.netMonthly));
+  const netMax = Math.max(...cuts.map((c) => c.netMonthly));
   const faqs = computedFaqs(p, cuts);
   const related = PROFESSIONS.filter((r) => p.related.includes(r.slug));
 
@@ -172,7 +176,7 @@ function createProfessionHubPage(baseUrl: string, p: ProfessionProfile): SeoPage
           <p class="mt-4 text-base text-[#334D4A] leading-relaxed">
             The median ${escapeHtml(p.name.toLowerCase())} in the United States earns <strong>${usd(p.medianAnnual)} a year</strong>
             (${extLink(p.wageSourceUrl, `BLS OEWS, ${p.wageVintage}`)}). After tax, a single filer keeps about
-            <strong>${usd(worst.netMonthly)}–${usd(best.netMonthly)} a month</strong> across the 10 states LivWorthy has verified
+            <strong>${usd(netMin)}–${usd(netMax)} a month</strong> across the 10 states LivWorthy has verified
             line by line — and after the sourced 1-bedroom rent benchmark, between <strong>${usd(worst.left)} and ${usd(best.left)} a month</strong>
             is left before groceries, transport and everything else. ${escapeHtml(best.stateName)} stretches the median furthest of the ten;
             ${escapeHtml(worst.stateName)} squeezes it hardest. Here is the full math, state by state.
@@ -193,7 +197,7 @@ function createProfessionHubPage(baseUrl: string, p: ProfessionProfile): SeoPage
           </div>
           <div class="bg-[#FFFFFF] border border-[#DCE3E0] p-5">
             <div class="text-[11px] font-bold text-[#60706D] tracking-wide uppercase">Take-home on the median</div>
-            <div class="text-xl font-extrabold text-[#102A2E] mt-1">${usd(worst.netMonthly)}–${usd(best.netMonthly)} / mo</div>
+            <div class="text-xl font-extrabold text-[#102A2E] mt-1">${usd(netMin)}–${usd(netMax)} / mo</div>
             <div class="text-xs text-[#879895] mt-1">Single filer, ${US_FEDERAL_EXAMPLE.taxYear} federal + state tax, 10 verified states</div>
           </div>
           <div class="bg-[#FFFFFF] border border-[#DCE3E0] p-5">
