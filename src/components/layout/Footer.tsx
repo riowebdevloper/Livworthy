@@ -528,11 +528,11 @@ export const Footer: React.FC<FooterProps> = ({
 
         {/* Follow LivWorthy — Social Profiles */}
         <div className="border-t border-[#F7F8F5] pt-6 pb-6">
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-4">
-            <h3 className="font-bold text-xs uppercase tracking-wider text-[#102A2E] shrink-0">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
+            <h3 className="font-bold text-xs uppercase tracking-wider leading-none text-[#102A2E] shrink-0">
               {dict.growth.followLivworthy}
             </h3>
-            <nav aria-label={dict.growth.followLivworthy} className="flex flex-wrap gap-2 text-xs">
+            <nav aria-label={dict.growth.followLivworthy} className="flex flex-wrap items-center gap-2">
               {SOCIAL_LINKS.map((link) => (
                 <a
                   key={link.name}
@@ -541,9 +541,9 @@ export const Footer: React.FC<FooterProps> = ({
                   rel="noopener noreferrer"
                   aria-label={link.ariaLabel}
                   title={link.name}
-                  className="p-2 min-h-[36px] min-w-[36px] bg-slate-50 hover:bg-[#DDF2EC] rounded border border-slate-200 transition-colors flex items-center justify-center"
+                  className="h-10 w-10 shrink-0 bg-white hover:bg-[#DDF2EC] border border-[#DCE3E0] transition-colors flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]"
                 >
-                  <BrandIcon brand={link.brand} className="w-[18px] h-[18px] shrink-0" />
+                  <BrandIcon brand={link.brand} className="w-5 h-5 shrink-0" />
                   <span className="sr-only">{link.name}</span>
                 </a>
               ))}

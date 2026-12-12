@@ -77,11 +77,11 @@ function relatedToolsBlock(section: ContentSection): string {
         <section class="mt-12 bg-[#FFFFFF] border border-[#DCE3E0] p-6">
           <h2 class="text-lg font-bold text-[#102A2E] mb-1">Also see — calculators for this topic</h2>
           <p class="text-sm text-[#60706D] mb-4">Ye bhi dekh lo: run your own numbers, formula shown on every tool page.</p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
             ${tools
               .map(
                 (t) => `
-            <a href="/tools/${t.slug}" class="block border border-[#DCE3E0] p-4 hover:border-[#167D75]">
+            <a href="/tools/${t.slug}" class="block border border-[#DCE3E0] p-5 hover:border-[#167D75]">
               <span class="block text-sm font-bold text-[#102A2E]">${escapeHtml(t.name)}</span>
               <span class="block text-xs text-[#60706D] mt-1 leading-relaxed">${escapeHtml(t.description)}</span>
             </a>`,
@@ -173,7 +173,7 @@ function createLifeStagesPage(baseUrl: string): SeoPage {
 
   const body = `
     <div class="min-h-screen bg-[#F7F8F5]">
-      <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
         <nav aria-label="Breadcrumb" class="text-xs text-[#60706D] mb-6">
           <a href="/" class="hover:text-[#167D75]">Home</a> /
           <span class="text-[#102A2E] font-semibold">Life Stages</span>
@@ -199,7 +199,7 @@ function createLifeStagesPage(baseUrl: string): SeoPage {
             (stage) => `
           <section id="${stage.id}" class="bg-[#FFFFFF] border border-[#DCE3E0] p-6 shadow-xs">
             <span class="text-[11px] font-bold text-[#167D75] tracking-wide uppercase">${escapeHtml(stage.label)}</span>
-            <h2 class="text-xl font-bold text-[#102A2E] mt-1 mb-2">${escapeHtml(stage.heading)}</h2>
+            <h2 class="text-xl font-bold text-[#102A2E] mt-1 mb-3">${escapeHtml(stage.heading)}</h2>
             <p class="text-sm text-[#60706D] leading-relaxed mb-4">${escapeHtml(stage.text)}</p>
             <div class="flex flex-wrap gap-2 text-sm">
               ${stage.links
@@ -290,7 +290,7 @@ function createSectionHubPage(baseUrl: string, section: ContentSection): SeoPage
 
   const body = `
     <div class="min-h-screen bg-[#F7F8F5]">
-      <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
         <nav aria-label="Breadcrumb" class="text-xs text-[#60706D] mb-6">
           <a href="/" class="hover:text-[#167D75]">Home</a> /
           <span class="text-[#102A2E] font-semibold">${escapeHtml(section.navLabel)}</span>
@@ -313,7 +313,7 @@ function createSectionHubPage(baseUrl: string, section: ContentSection): SeoPage
             .join('')}
         </header>
 
-        <section class="mb-10 bg-[#FFFFFF] border border-[#DCE3E0] p-6">
+        <section class="mb-12 bg-[#FFFFFF] border border-[#DCE3E0] p-6">
           <h2 class="text-lg font-bold text-[#102A2E] mb-3">What this section covers</h2>
           <ul class="list-disc pl-6 space-y-2 text-[15px] text-[#334D4A] leading-relaxed">
             ${section.covers.map((c) => `<li>${escapeHtml(c)}</li>`).join('')}
@@ -333,7 +333,7 @@ function createSectionHubPage(baseUrl: string, section: ContentSection): SeoPage
             <article class="bg-[#FFFFFF] border border-[#DCE3E0] p-6 shadow-xs hover:border-[#167D75] transition-colors flex flex-col justify-between">
               <div>
                 <span class="text-[11px] font-bold text-[#167D75] tracking-wide uppercase">${escapeHtml(a.category)}</span>
-                <h2 class="text-xl font-bold text-[#102A2E] mt-1 mb-2 hover:text-[#167D75]">
+                <h2 class="text-xl font-bold text-[#102A2E] mt-1 mb-3 hover:text-[#167D75]">
                   <a href="/${section.slug}/${a.slug}">${escapeHtml(a.title)}</a>
                 </h2>
                 <p class="text-sm text-[#60706D] leading-relaxed mb-4">${escapeHtml(a.excerpt)}</p>
@@ -352,7 +352,7 @@ function createSectionHubPage(baseUrl: string, section: ContentSection): SeoPage
         </div>
 
         <section class="mt-12 bg-[#FFFFFF] border border-[#DCE3E0] p-6">
-          <h2 class="text-lg font-bold text-[#102A2E] mb-2">Prefer to run your own numbers?</h2>
+          <h2 class="text-lg font-bold text-[#102A2E] mb-3">Prefer to run your own numbers?</h2>
           <p class="text-sm text-[#60706D] leading-relaxed mb-4">
             The guides explain the ideas; the calculators apply them to your salary and your city. Start
             with your take-home pay, then see what that salary needs to cover where you live.
@@ -431,14 +431,14 @@ function createSectionArticlePage(
 
   const body = `
     <div class="min-h-screen bg-[#F7F8F5]">
-      <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
         <nav aria-label="Breadcrumb" class="text-xs text-[#60706D] mb-6">
           <a href="/" class="hover:text-[#167D75]">Home</a> /
           <a href="/${section.slug}" class="hover:text-[#167D75]">${escapeHtml(section.navLabel)}</a> /
           <span class="text-[#102A2E] font-semibold">${escapeHtml(article.category)}</span>
         </nav>
 
-        <header class="mb-8">
+        <header class="mb-10">
           <div class="flex flex-wrap items-center gap-2 mb-3">
             <span class="inline-flex items-center px-3 py-1 bg-[#E8F3F1] border border-[#BCE1DC] text-xs font-semibold text-[#167D75]">${escapeHtml(article.category)}</span>
             <span class="text-xs text-[#879895]">By LivWorthy • Published ${formatDate(article.date)} • Last updated ${formatDate(article.date)} • ${article.readingMinutes} min read</span>
@@ -450,11 +450,11 @@ function createSectionArticlePage(
         ${
           article.heroStats.length > 0
             ? `
-        <section aria-label="Key figures" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-10">
+        <section aria-label="Key figures" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
           ${article.heroStats
             .map(
               (s) => `
-          <div class="bg-[#FFFFFF] border border-[#DCE3E0] p-4">
+          <div class="bg-[#FFFFFF] border border-[#DCE3E0] p-5">
             <div class="text-[11px] font-bold text-[#60706D] tracking-wide uppercase">${escapeHtml(s.label)}</div>
             <div class="text-xl font-extrabold text-[#102A2E] mt-1">${escapeHtml(s.value)}</div>
             ${s.note ? `<div class="text-xs text-[#879895] mt-1">${escapeHtml(s.note)}</div>` : ''}
@@ -465,8 +465,8 @@ function createSectionArticlePage(
             : ''
         }
 
-        <nav aria-label="Table of contents" class="bg-[#FFFFFF] border border-[#DCE3E0] p-5 mb-10">
-          <h2 class="text-sm font-bold text-[#102A2E] mb-2">In this guide</h2>
+        <nav aria-label="Table of contents" class="bg-[#FFFFFF] border border-[#DCE3E0] p-6 mb-12">
+          <h2 class="text-sm font-bold text-[#102A2E] mb-3">In this guide</h2>
           <ol class="list-decimal pl-5 space-y-1 text-sm">
             ${article.sections
               .map(
@@ -497,7 +497,7 @@ function createSectionArticlePage(
         ${
           article.callout
             ? `
-        <aside class="bg-[#E8F3F1] border border-[#BCE1DC] p-6 mb-10">
+        <aside class="bg-[#E8F3F1] border border-[#BCE1DC] p-6">
           <h2 class="text-base font-bold text-[#102A2E] mb-1">${escapeHtml(article.callout.title)}</h2>
           <p class="text-sm text-[#334D4A] leading-relaxed">${renderInline(article.callout.text)}</p>
         </aside>`
@@ -507,7 +507,7 @@ function createSectionArticlePage(
         ${
           article.related.length > 0
             ? `
-        <section class="bg-[#FFFFFF] border border-[#DCE3E0] p-6 mb-10">
+        <section class="bg-[#FFFFFF] border border-[#DCE3E0] p-6 mt-12">
           <h2 class="text-lg font-bold text-[#102A2E] mb-3">Check your own numbers</h2>
           <div class="flex flex-wrap gap-2 text-sm">
             ${article.related
@@ -529,7 +529,7 @@ function createSectionArticlePage(
         ${otherSectionsNav(section)}
         <div class="mt-12">${newsletterBlock()}</div>
 
-        <footer class="mt-10 pt-6 border-t border-slate-200 flex flex-wrap gap-4 text-xs font-semibold text-teal-800">
+        <footer class="mt-12 pt-6 border-t border-slate-200 flex flex-wrap gap-4 text-xs font-semibold text-teal-800">
           <a href="/${section.slug}" class="hover:underline">← All ${escapeHtml(section.navLabel)} guides</a>
           <a href="/methodology" class="hover:underline">Calculation Methodology →</a>
           <a href="/sources" class="hover:underline">Evidence Registry &amp; Primary Sources →</a>

@@ -75,6 +75,8 @@ export const I18nProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (!isSupportedLocale(newLocale)) return;
     setLocaleState(newLocale);
     setStoredLocale(newLocale);
+    // Remember manual choice for geo-language middleware (never auto-redirect after this).
+    try { document.cookie = `lw-locale=${newLocale}; Path=/; Max-Age=31536000; SameSite=Lax; Secure`; } catch {}
     setSuggestedLocale(null);
 
     // Update URL route while preserving current pathname and search params

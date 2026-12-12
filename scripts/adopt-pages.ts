@@ -27,7 +27,7 @@ const linkBtn = (href: string, label: string, primary = false) =>
 
 export function newsletterBlock(): string {
   return `
-        <section class="bg-[#102A2E] text-white p-6 mb-8" aria-label="LivWorthy newsletter">
+        <section class="bg-[#102A2E] text-white p-6" aria-label="LivWorthy newsletter">
           <h2 class="text-lg font-bold mb-1">One email a week: salary, rent and money numbers that changed</h2>
           <p class="text-sm text-[#BCE1DC] leading-relaxed mb-4">Verified figures with sources — new city data, tax changes and the guides people are actually searching for. No spam, unsubscribe anytime.</p>
           <form id="lw-newsletter-form" class="flex flex-col sm:flex-row gap-2">
@@ -55,12 +55,12 @@ export function newsletterBlock(): string {
 function shell(title: string, crumb: string, inner: string): string {
   return `
     <div class="min-h-screen bg-[#F7F8F5]">
-      <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
         <nav aria-label="Breadcrumb" class="text-xs text-[#60706D] mb-6">
           <a href="/" class="hover:text-[#167D75]">Home</a> /
           <span class="text-[#102A2E] font-semibold">${escapeHtml(crumb)}</span>
         </nav>
-        <header class="mb-8">
+        <header class="mb-10">
           <div class="flex flex-wrap items-center gap-2 mb-3">
             <span class="inline-flex items-center px-3 py-1 bg-[#E8F3F1] border border-[#BCE1DC] text-xs font-semibold text-[#167D75]">LivWorthy</span>
             <span class="text-xs text-[#879895]">By LivWorthy • Last updated ${UPDATED}</span>
@@ -68,7 +68,7 @@ function shell(title: string, crumb: string, inner: string): string {
           <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight">${escapeHtml(title)}</h1>
         </header>
         ${inner}
-        <section class="bg-[#FFFFFF] border border-[#DCE3E0] p-6 mb-8">
+        <section class="bg-[#FFFFFF] border border-[#DCE3E0] p-6 mb-12">
           <h2 class="text-lg font-bold text-[#102A2E] mb-3">Also see</h2>
           <div class="flex flex-wrap gap-2 text-sm">
             ${linkBtn('/tools', 'All Calculators', true)}
@@ -128,15 +128,15 @@ const GLOSSARY: { term: string; def: string; href: string; label: string }[] = [
 function glossaryPage(baseUrl: string): SeoPage {
   const url = `${baseUrl}/glossary`;
   const inner = `
-        <p class="text-base text-[#60706D] leading-relaxed mb-8">
+        <p class="text-base text-[#60706D] leading-relaxed mb-10">
           Plain-English definitions of the money terms LivWorthy uses, each linked to the guide or
           calculator that puts it to work. Finance is in everything — knowing the words is the first
           step to keeping more of your salary in any city.
         </p>
-        <dl class="space-y-4 mb-10">
+        <dl class="space-y-4 mb-12">
           ${GLOSSARY.map(
             (g) => `
-          <div class="bg-[#FFFFFF] border border-[#DCE3E0] p-5">
+          <div class="bg-[#FFFFFF] border border-[#DCE3E0] p-6">
             <dt class="text-base font-bold text-[#102A2E]">${escapeHtml(g.term)}</dt>
             <dd class="text-sm text-[#334D4A] leading-relaxed mt-1">${escapeHtml(g.def)}
               <a href="${g.href}" class="text-[#167D75] font-semibold hover:underline">${escapeHtml(g.label)} →</a>
@@ -207,7 +207,7 @@ function searchPage(baseUrl: string): SeoPage {
           <input id="lw-search-input" type="search" placeholder="Search guides, calculators, cities…"
             class="w-full border border-[#B9C6C2] px-4 py-3 text-base text-[#102A2E] bg-white focus:outline-none focus:border-[#167D75]" />
         </label>
-        <div id="lw-search-results" class="space-y-3 mb-10" aria-live="polite"></div>
+        <div id="lw-search-results" class="space-y-4 mb-12" aria-live="polite"></div>
         <script>
         (function(){
           var INDEX=${JSON.stringify(index)};
@@ -216,7 +216,7 @@ function searchPage(baseUrl: string): SeoPage {
             q=(q||'').toLowerCase().trim();
             var hits=q?INDEX.filter(function(i){return (i.title+' '+i.kind+' '+i.text).toLowerCase().indexOf(q)>-1;}):INDEX;
             box.innerHTML=hits.slice(0,40).map(function(i){
-              return '<a href="'+i.href+'" class="block bg-white border border-[#DCE3E0] p-4 hover:border-[#167D75]">'
+              return '<a href="'+i.href+'" class="block bg-white border border-[#DCE3E0] p-5 hover:border-[#167D75]">'
                 +'<span class="text-[11px] font-bold text-[#167D75] tracking-wide uppercase">'+i.kind+'</span>'
                 +'<span class="block text-base font-bold text-[#102A2E] mt-1">'+i.title+'</span>'
                 +'<span class="block text-sm text-[#60706D] mt-1">'+i.text+'</span></a>';
@@ -249,19 +249,19 @@ function searchPage(baseUrl: string): SeoPage {
 function howWeMakeMoneyPage(baseUrl: string): SeoPage {
   const url = `${baseUrl}/how-we-make-money`;
   const inner = `
-        <div class="space-y-5 text-[15px] text-[#334D4A] leading-relaxed mb-10">
+        <div class="space-y-5 text-[15px] text-[#334D4A] leading-relaxed mb-12">
           <p>LivWorthy is free to read and free to calculate with. This page explains, plainly, how the site earns money and — more importantly — what money can never buy here.</p>
-          <h2 class="text-2xl font-bold text-[#102A2E]">Advertising</h2>
+          <h2 class="text-2xl font-bold text-[#102A2E] pt-4">Advertising</h2>
           <p>We run, or plan to run, display advertising through networks such as Google AdSense. Adverts are labelled by the network, chosen by the network, and never written by us. An advertiser cannot change a tax figure, a rent, a ranking or a calculator result on this site.</p>
-          <h2 class="text-2xl font-bold text-[#102A2E]">Affiliate links</h2>
+          <h2 class="text-2xl font-bold text-[#102A2E] pt-4">Affiliate links</h2>
           <p>Some outbound links may be affiliate links: if you sign up for a product through one, we may earn a commission at no extra cost to you. Where that applies, the link is disclosed near the recommendation. Commission never decides whether something is recommended — verified numbers do, and the <a href="/editorial-policy" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2">editorial policy</a> binds us to that.</p>
-          <h2 class="text-2xl font-bold text-[#102A2E]">What we do not sell</h2>
+          <h2 class="text-2xl font-bold text-[#102A2E] pt-4">What we do not sell</h2>
           <ul class="list-disc pl-6 space-y-2">
             <li>We do not sell rankings, calculator results or guide conclusions. City rankings come from verified salary, tax and rent data with sources at every claim — see <a href="/methodology" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2">how we calculate</a> and the <a href="/sources" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2">evidence registry</a>.</li>
             <li>We do not sell your personal data. Calculator scenarios run in your browser; the newsletter stores only the email you give us, for the newsletter.</li>
             <li>We do not take payment to hide corrections. Errors are fixed publicly in the <a href="/corrections" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2">corrections log</a>.</li>
           </ul>
-          <h2 class="text-2xl font-bold text-[#102A2E]">Why this page exists</h2>
+          <h2 class="text-2xl font-bold text-[#102A2E] pt-4">Why this page exists</h2>
           <p>Trust is the product. A salary site that quietly bends numbers for advertisers is worthless, so the rules are written down where anyone can hold us to them: verified figures, year labels, a source at the exact claim, and a clear line between money and editorial.</p>
         </div>`;
   return {
@@ -303,7 +303,7 @@ function rankingsPage(baseUrl: string): SeoPage {
           framed for 2027 planning; every number links to its guide. Berlin deducts the most and still
           keeps the biggest share, because rent decides the ranking.
         </p>
-        <div class="overflow-x-auto mb-8">
+        <div class="overflow-x-auto mb-10">
           <table class="w-full text-sm border border-[#DCE3E0] bg-white">
             <thead>
               <tr class="bg-[#102A2E] text-white text-left">
@@ -329,7 +329,7 @@ function rankingsPage(baseUrl: string): SeoPage {
             </tbody>
           </table>
         </div>
-        <div class="space-y-4 text-[15px] text-[#334D4A] leading-relaxed mb-10">
+        <div class="space-y-4 text-[15px] text-[#334D4A] leading-relaxed mb-12">
           <p>How to use this ranking: find your city, then test your own salary in the <a href="/tools/salary-vs-city-fit" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2">salary-vs-city fit tool</a> and the <a href="/salary-after-tax" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2">salary after tax calculator</a>. Shares move with your rent more than with small tax changes — a cheaper neighbourhood can outrank a pay rise.</p>
           <p>The full method, sources and caveats live in the <a href="/salary-vs-city/same-salary-6-cities-ranked-by-savings-2027" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2">same-salary ranking guide</a> and the <a href="/tax/lowest-income-tax-countries-2027-what-you-keep" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2">tax comparison guide</a>. More city and state rankings are added as verified data lands — never from estimates dressed as facts.</p>
         </div>`;

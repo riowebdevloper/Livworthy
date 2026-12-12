@@ -155,7 +155,7 @@ function createToolsHubPage(baseUrl: string): SeoPage {
 
   const body = `
     <div class="min-h-screen bg-[#F7F8F5]">
-      <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
         <nav aria-label="Breadcrumb" class="text-xs text-[#60706D] mb-6">
           <a href="/" class="hover:text-[#167D75]">Home</a> /
           <span class="text-[#102A2E] font-semibold">Tools &amp; Calculators</span>
@@ -178,14 +178,14 @@ function createToolsHubPage(baseUrl: string): SeoPage {
         ${bySection
           .map(
             (g) => `
-        <section class="mb-10">
+        <section class="mb-12">
           <h2 class="text-xl font-bold text-[#102A2E] mb-1"><a href="/${g.section.slug}" class="hover:text-[#167D75]">${escapeHtml(g.section.navLabel)}</a></h2>
           <p class="text-sm text-[#60706D] mb-4">${escapeHtml(g.section.description)}</p>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             ${g.tools
               .map(
                 (t) => `
-            <article class="bg-[#FFFFFF] border border-[#DCE3E0] p-5 hover:border-[#167D75] transition-colors">
+            <article class="bg-[#FFFFFF] border border-[#DCE3E0] p-6 hover:border-[#167D75] transition-colors">
               <h3 class="text-base font-bold text-[#102A2E]"><a href="/tools/${t.slug}" class="hover:text-[#167D75]">${escapeHtml(t.name)}</a></h3>
               <p class="text-sm text-[#60706D] leading-relaxed mt-1">${escapeHtml(t.description)}</p>
             </article>`,
@@ -195,7 +195,7 @@ function createToolsHubPage(baseUrl: string): SeoPage {
         </section>`,
           )
           .join('')}
-        <section class="mt-12 bg-[#FFFFFF] border border-[#DCE3E0] p-6">
+        <section class="bg-[#FFFFFF] border border-[#DCE3E0] p-6">
           <h2 class="text-lg font-bold text-[#102A2E] mb-3">Also see</h2>
           <div class="flex flex-wrap gap-2 text-sm">
             ${linkBtn('/life-stages', 'Money by Life Stage')}
@@ -254,14 +254,14 @@ function createToolPage(baseUrl: string, tool: ToolDef): SeoPage {
 
   const body = `
     <div class="min-h-screen bg-[#F7F8F5]">
-      <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
         <nav aria-label="Breadcrumb" class="text-xs text-[#60706D] mb-6">
           <a href="/" class="hover:text-[#167D75]">Home</a> /
           <a href="/tools" class="hover:text-[#167D75]">Tools</a> /
           <a href="/${tool.section}" class="hover:text-[#167D75]">${escapeHtml(tool.sectionLabel)}</a> /
           <span class="text-[#102A2E] font-semibold">${escapeHtml(tool.name)}</span>
         </nav>
-        <header class="mb-8">
+        <header class="mb-10">
           <div class="flex flex-wrap items-center gap-2 mb-3">
             <span class="inline-flex items-center px-3 py-1 bg-[#E8F3F1] border border-[#BCE1DC] text-xs font-semibold text-[#167D75]">${escapeHtml(tool.sectionLabel)}</span>
             <span class="text-xs text-[#879895]">By LivWorthy • Last updated ${UPDATED} • Formula shown below</span>
@@ -270,9 +270,9 @@ function createToolPage(baseUrl: string, tool: ToolDef): SeoPage {
           <p class="mt-3 text-base text-[#60706D] leading-relaxed">${escapeHtml(tool.description)}</p>
         </header>
 
-        <section aria-label="Calculator" class="bg-[#FFFFFF] border border-[#DCE3E0] p-6 mb-8">
+        <section aria-label="Calculator" class="bg-[#FFFFFF] border border-[#DCE3E0] p-6 mb-12">
           <form id="lw-tool-form" data-formula="${tool.formula}">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
               ${tool.fields
                 .map(
                   (fld) => `
@@ -285,21 +285,21 @@ function createToolPage(baseUrl: string, tool: ToolDef): SeoPage {
                 .join('')}
             </div>
           </form>
-          <div class="mt-6 bg-[#102A2E] text-white p-5">
+          <div class="mt-6 bg-[#102A2E] text-white p-6">
             <div class="text-[11px] font-bold tracking-wide uppercase text-[#BCE1DC] mb-2">Your result</div>
             <div id="lw-tool-result" data-lw-result class="text-base font-semibold leading-relaxed whitespace-pre-line">Calculating…</div>
           </div>
           <p class="mt-3 text-xs text-[#60706D]">Use the SHARE and DOWNLOAD buttons on the side to send or save this result as a card.</p>
         </section>
 
-        <section class="mb-8">
+        <section class="mb-12">
           <h2 class="text-2xl font-bold text-[#102A2E] mb-3">How this calculator works</h2>
           <p class="text-[15px] text-[#334D4A] leading-relaxed mb-3">${renderInline(tool.method)}</p>
           <p class="text-[15px] text-[#334D4A] leading-relaxed mb-3">${renderInline(tool.example)}</p>
           ${tool.explain.map((para) => `<p class="text-[15px] text-[#334D4A] leading-relaxed mb-3">${renderInline(para)}</p>`).join('')}
         </section>
 
-        <section class="bg-[#FFFFFF] border border-[#DCE3E0] p-6 mb-8">
+        <section class="bg-[#FFFFFF] border border-[#DCE3E0] p-6 mb-12">
           <h2 class="text-lg font-bold text-[#102A2E] mb-1">Also see — guides behind these numbers</h2>
           <p class="text-sm text-[#60706D] mb-4">Ye bhi dekh lo: the ${escapeHtml(tool.sectionLabel)} guides and related pages that explain the inputs.</p>
           <div class="flex flex-wrap gap-2 text-sm">
@@ -308,13 +308,13 @@ function createToolPage(baseUrl: string, tool: ToolDef): SeoPage {
           </div>
         </section>
 
-        <section class="bg-[#FFFFFF] border border-[#DCE3E0] p-6 mb-8">
+        <section class="bg-[#FFFFFF] border border-[#DCE3E0] p-6 mb-12">
           <h2 class="text-lg font-bold text-[#102A2E] mb-3">Related calculators</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
             ${relatedTools(tool)
               .map(
                 (t) => `
-            <a href="/tools/${t.slug}" class="block border border-[#DCE3E0] p-4 hover:border-[#167D75]">
+            <a href="/tools/${t.slug}" class="block border border-[#DCE3E0] p-5 hover:border-[#167D75]">
               <span class="block text-sm font-bold text-[#102A2E]">${escapeHtml(t.name)}</span>
               <span class="block text-xs text-[#60706D] mt-1 leading-relaxed">${escapeHtml(t.description)}</span>
             </a>`,
@@ -324,7 +324,7 @@ function createToolPage(baseUrl: string, tool: ToolDef): SeoPage {
           <p class="mt-4 text-sm"><a href="/tools" class="text-[#167D75] font-semibold hover:underline">All LivWorthy calculators →</a></p>
         </section>
 
-        <footer class="mt-10 pt-6 border-t border-slate-200 flex flex-wrap gap-4 text-xs font-semibold text-teal-800">
+        <footer class="pt-6 border-t border-slate-200 flex flex-wrap gap-4 text-xs font-semibold text-teal-800">
           <a href="/methodology" class="hover:underline">Calculation Methodology →</a>
           <a href="/sources" class="hover:underline">Evidence Registry &amp; Primary Sources →</a>
           <a href="/editorial-policy" class="hover:underline">Editorial &amp; Verification Policy →</a>

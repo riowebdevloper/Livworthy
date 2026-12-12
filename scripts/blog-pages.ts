@@ -74,7 +74,7 @@ export function createBlogPages(baseUrl: string): SeoPage[] {
 
   const hubBody = `
     <div class="min-h-screen bg-[#F7F8F5]">
-      <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
         <nav aria-label="Breadcrumb" class="text-xs text-[#60706D] mb-6">
           <a href="/" class="hover:text-[#167D75]">Home</a> /
           <span class="text-[#102A2E] font-semibold">Blog</span>
@@ -102,14 +102,14 @@ export function createBlogPages(baseUrl: string): SeoPage[] {
           </p>
         </header>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           ${sorted
             .map(
               (p) => `
             <article class="bg-[#FFFFFF] border border-[#DCE3E0] p-6 shadow-xs hover:border-[#167D75] transition-colors flex flex-col justify-between">
               <div>
                 <span class="text-[11px] font-bold text-[#167D75] tracking-wide uppercase">${escapeHtml(p.category)}</span>
-                <h2 class="text-xl font-bold text-[#102A2E] mt-1 mb-2 hover:text-[#167D75]">
+                <h2 class="text-xl font-bold text-[#102A2E] mt-1 mb-3 hover:text-[#167D75]">
                   <a href="/blog/${p.slug}">${escapeHtml(p.title)}</a>
                 </h2>
                 <p class="text-sm text-[#60706D] leading-relaxed mb-4">${escapeHtml(p.excerpt)}</p>
@@ -128,15 +128,15 @@ export function createBlogPages(baseUrl: string): SeoPage[] {
         </div>
 
         <section class="mt-12 bg-[#FFFFFF] border border-[#DCE3E0] p-6">
-          <h2 class="text-lg font-bold text-[#102A2E] mb-2">Prefer to run your own numbers?</h2>
+          <h2 class="text-lg font-bold text-[#102A2E] mb-3">Prefer to run your own numbers?</h2>
           <p class="text-sm text-[#60706D] leading-relaxed mb-4">
             The blog explains the ideas; the calculators apply them to your salary and your city. Start with
             your take-home pay, then see what that salary needs to cover where you live.
           </p>
           <div class="flex flex-wrap gap-2 text-sm">
-            <a href="/salary-after-tax" class="px-4 py-2 bg-teal-700 text-white rounded font-medium hover:bg-teal-800">Salary After Tax Calculator</a>
-            <a href="/guides" class="px-4 py-2 bg-slate-100 text-slate-800 rounded font-medium hover:bg-slate-200">City Salary Guides</a>
-            <a href="/reports" class="px-4 py-2 bg-slate-100 text-slate-800 rounded font-medium hover:bg-slate-200">Research Reports</a>
+            <a href="/salary-after-tax" class="px-4 py-2 bg-teal-700 text-white font-medium hover:bg-teal-800">Salary After Tax Calculator</a>
+            <a href="/guides" class="px-4 py-2 bg-slate-100 text-slate-800 font-medium hover:bg-slate-200">City Salary Guides</a>
+            <a href="/reports" class="px-4 py-2 bg-slate-100 text-slate-800 font-medium hover:bg-slate-200">Research Reports</a>
           </div>
         </section>
       </main>
@@ -205,14 +205,14 @@ function createBlogPostPage(baseUrl: string, post: BlogPost): SeoPage {
 
   const body = `
     <div class="min-h-screen bg-[#F7F8F5]">
-      <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
         <nav aria-label="Breadcrumb" class="text-xs text-[#60706D] mb-6">
           <a href="/" class="hover:text-[#167D75]">Home</a> /
           <a href="/blog" class="hover:text-[#167D75]">Blog</a> /
           <span class="text-[#102A2E] font-semibold">${escapeHtml(post.category)}</span>
         </nav>
 
-        <header class="mb-8">
+        <header class="mb-10">
           <div class="flex flex-wrap items-center gap-2 mb-3">
             <span class="inline-flex items-center px-3 py-1 bg-[#E8F3F1] border border-[#BCE1DC] text-xs font-semibold text-[#167D75]">${escapeHtml(post.category)}</span>
             <span class="text-xs text-[#879895]">${formatDate(post.date)} • ${post.readingMinutes} min read • LivWorthy</span>
@@ -224,11 +224,11 @@ function createBlogPostPage(baseUrl: string, post: BlogPost): SeoPage {
         ${
           post.heroStats.length > 0
             ? `
-        <section aria-label="Key figures" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-10">
+        <section aria-label="Key figures" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
           ${post.heroStats
             .map(
               (s) => `
-          <div class="bg-[#FFFFFF] border border-[#DCE3E0] rounded-xl p-4">
+          <div class="bg-[#FFFFFF] border border-[#DCE3E0] p-5">
             <div class="text-[11px] font-bold text-[#60706D] tracking-wide uppercase">${escapeHtml(s.label)}</div>
             <div class="text-xl font-extrabold text-[#102A2E] mt-1">${escapeHtml(s.value)}</div>
             ${s.note ? `<div class="text-xs text-[#879895] mt-1">${escapeHtml(s.note)}</div>` : ''}
@@ -259,7 +259,7 @@ function createBlogPostPage(baseUrl: string, post: BlogPost): SeoPage {
         ${
           post.callout
             ? `
-        <aside class="bg-[#E8F3F1] border border-[#BCE1DC] p-6 mb-10">
+        <aside class="bg-[#E8F3F1] border border-[#BCE1DC] p-6 mb-12">
           <h2 class="text-base font-bold text-[#102A2E] mb-1">${escapeHtml(post.callout.title)}</h2>
           <p class="text-sm text-[#334D4A] leading-relaxed">${escapeHtml(post.callout.text)}</p>
         </aside>`
@@ -269,7 +269,7 @@ function createBlogPostPage(baseUrl: string, post: BlogPost): SeoPage {
         ${
           post.related.length > 0
             ? `
-        <section class="bg-[#FFFFFF] border border-[#DCE3E0] p-6 mb-10">
+        <section class="bg-[#FFFFFF] border border-[#DCE3E0] p-6 mb-12">
           <h2 class="text-lg font-bold text-[#102A2E] mb-3">Check your own numbers</h2>
           <div class="flex flex-wrap gap-2 text-sm">
             ${post.related
@@ -279,7 +279,7 @@ function createBlogPostPage(baseUrl: string, post: BlogPost): SeoPage {
                     i === 0
                       ? 'bg-teal-700 text-white hover:bg-teal-800'
                       : 'bg-slate-100 text-slate-800 hover:bg-slate-200'
-                  } rounded font-medium">${escapeHtml(r.label)}</a>`
+                  } font-medium">${escapeHtml(r.label)}</a>`
               )
               .join('')}
           </div>

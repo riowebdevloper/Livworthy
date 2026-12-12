@@ -1,5 +1,7 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { BookOpen, ShieldCheck, Scale, ArrowLeftRight, Calculator, DollarSign, Home, Globe, Compass, CheckCircle2, Wallet, TrendingUp, Globe2 } from 'lucide-react';
+import type { SimpleIcon } from 'simple-icons';
+import { siYoutube, siInstagram, siFacebook, siPinterest, siTiktok, siReddit, siQuora, siX } from 'simple-icons';
 import { LivWorthLogo } from '../ui/LivWorthBrand';
 import { SupportedLocale, SUPPORTED_LOCALES, TIER_1_LOCALES, TRANSLATIONS, getDictionary } from '../../lib/i18n';
 import { LanguageModal } from './LanguageModal';
@@ -42,6 +44,35 @@ const SECTION_NAV = {
     { href: '/banking', label: 'Banking & Money Tools' },
   ],
 };
+
+interface HeaderSocialLink {
+  name: string;
+  url: string;
+  ariaLabel: string;
+  brand: SimpleIcon;
+  /** Responsive visibility: core four always show; the rest join as width allows. */
+  visibilityClass: string;
+}
+
+/** Official brand glyph (simple-icons path) in the brand's own colour. */
+const BrandIcon: React.FC<{ brand: SimpleIcon; className?: string }> = ({ brand, className }) => (
+  <svg viewBox="0 0 24 24" fill={`#${brand.hex}`} className={className} aria-hidden="true" focusable="false">
+    <path d={brand.path} />
+  </svg>
+);
+
+// Same 8 LivWorthy profiles as the Footer Follow block. X is the founder's
+// worker-persona account for LivWorthy (@JamesRio7y), confirmed 4 Dec 2026.
+const HEADER_SOCIAL_LINKS: HeaderSocialLink[] = [
+  { name: 'YouTube', url: 'https://www.youtube.com/@livworthyglobal', ariaLabel: 'LivWorthy on YouTube (opens in a new tab)', brand: siYoutube, visibilityClass: 'flex' },
+  { name: 'Instagram', url: 'https://www.instagram.com/livworthyglobal', ariaLabel: 'LivWorthy on Instagram (opens in a new tab)', brand: siInstagram, visibilityClass: 'flex' },
+  { name: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61595236532430', ariaLabel: 'LivWorthy on Facebook (opens in a new tab)', brand: siFacebook, visibilityClass: 'flex' },
+  { name: 'Pinterest', url: 'https://www.pinterest.com/livworthyglobal/', ariaLabel: 'LivWorthy on Pinterest (opens in a new tab)', brand: siPinterest, visibilityClass: 'flex' },
+  { name: 'TikTok', url: 'https://www.tiktok.com/@livworthyglobal', ariaLabel: 'LivWorthy on TikTok (opens in a new tab)', brand: siTiktok, visibilityClass: 'hidden min-[480px]:flex' },
+  { name: 'Reddit', url: 'https://www.reddit.com/user/livworthyglobal/', ariaLabel: 'LivWorthy on Reddit (opens in a new tab)', brand: siReddit, visibilityClass: 'hidden sm:flex' },
+  { name: 'Quora', url: 'https://www.quora.com/profile/Livworthyglobal', ariaLabel: 'LivWorthy on Quora (opens in a new tab)', brand: siQuora, visibilityClass: 'hidden sm:flex' },
+  { name: 'X', url: 'https://x.com/JamesRio7y', ariaLabel: 'LivWorthy on X (opens in a new tab)', brand: siX, visibilityClass: 'hidden sm:flex' },
+];
 
 interface HeaderProps {
   activeTab: ActiveTab;
@@ -113,131 +144,59 @@ export const Header: React.FC<HeaderProps> = ({
     return () => clearTimeout(timer);
   }, [activeTab, checkScroll]);
 
+  const siteNavLinkClass =
+    'inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 px-2.5 py-1.5 text-xs sm:text-sm font-medium text-[#334D4A] hover:text-[#102A2E] border border-[#DCE3E0] hover:bg-[#F7F8F5] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]';
+
   return (
     <header id="livworthy-header" data-testid="livworth-header" className="bg-[#FFFFFF] border-b border-[#DCE3E0] sticky top-0 z-40 w-full overflow-x-clip">
-      <div className="max-w-7xl mx-auto px-1.5 min-[360px]:px-2 sm:px-6 lg:px-8 w-full">
-        <div className="flex items-center justify-between h-14 sm:h-16 gap-1 sm:gap-2">
+      <div className="max-w-7xl mx-auto px-2 min-[400px]:px-3 sm:px-6 lg:px-8 w-full">
+        {/* Brand row: big logo left; Follow (social) + language selector right */}
+        <div className="flex items-center justify-between gap-2 sm:gap-4 py-2.5 sm:py-3">
           {/* Brand Logo — keyboard-accessible anchor to homepage */}
           <a
             href="/"
             id="header-logo-link"
-            className="flex items-center space-x-1 sm:space-x-3 group py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75] focus-visible:ring-offset-2 rounded shrink-0"
+            className="flex items-center group shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75] focus-visible:ring-offset-2"
             aria-label={dict.accessibility.logoHomeAriaLabel}
             title={dict.accessibility.logoHomeTitle}
           >
-            <LivWorthLogo size="sm" className="[&_img]:h-6 [&_img]:sm:h-8" />
+            <LivWorthLogo size="lg" className="[&_img]:h-9 [&_img]:min-[400px]:h-10 [&_img]:sm:h-14" />
           </a>
 
-          {/* Public navigation: How It Works, Sources, Coverage, Relocation, Language Selector */}
-          <nav aria-label={dict.accessibility.siteNavigationAriaLabel} className="flex items-center space-x-1 sm:space-x-2 shrink-0">
-            <a
-              id="nav-how-it-works"
-              href="/methodology"
-              className="inline-flex items-center space-x-0.5 min-[360px]:space-x-1 sm:space-x-1.5 text-[11px] min-[360px]:text-xs sm:text-sm font-medium text-[#334D4A] hover:text-[#102A2E] px-1.5 min-[360px]:px-2 sm:px-2.5 py-1 min-[360px]:py-1.5 rounded border border-[#DCE3E0] hover:bg-[#F7F8F5] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75] shrink-0"
-              aria-label={dict.accessibility.navHowItWorksAriaLabel}
-            >
-              <BookOpen className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" aria-hidden="true" />
-              <span>{t.navHowItWorks}</span>
-            </a>
-            <a
-              id="nav-sources"
-              href="/sources"
-              className="inline-flex items-center space-x-0.5 min-[360px]:space-x-1 sm:space-x-1.5 text-[11px] min-[360px]:text-xs sm:text-sm font-medium text-[#334D4A] hover:text-[#102A2E] px-1.5 min-[360px]:px-2 sm:px-2.5 py-1 min-[360px]:py-1.5 rounded border border-[#DCE3E0] hover:bg-[#F7F8F5] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75] shrink-0"
-              aria-label={dict.accessibility.navSourcesAriaLabel}
-            >
-              <ShieldCheck className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#167D75] shrink-0" aria-hidden="true" />
-              <span>{t.navSources}</span>
-            </a>
-            <a
-              id="nav-coverage"
-              href="/coverage"
-              className="hidden md:inline-flex items-center space-x-1 sm:space-x-1.5 text-xs sm:text-sm font-medium text-[#334D4A] hover:text-[#102A2E] px-2 sm:px-2.5 py-1.5 rounded border border-[#DCE3E0] hover:bg-[#F7F8F5] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]"
-              aria-label={dict.accessibility.navCoverageAriaLabel}
-            >
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#167D75] shrink-0" aria-hidden="true" />
-              <span>{t.navCoverage}</span>
-            </a>
-            <a
-              id="nav-relocation"
-              href="/relocation"
-              className="hidden lg:inline-flex items-center space-x-1 sm:space-x-1.5 text-xs sm:text-sm font-medium text-[#334D4A] hover:text-[#102A2E] px-2 sm:px-2.5 py-1.5 rounded border border-[#DCE3E0] hover:bg-[#F7F8F5] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]"
-              aria-label={dict.accessibility.navRelocationAriaLabel}
-            >
-              <Compass className="w-3.5 h-3.5 text-[#167D75] shrink-0" aria-hidden="true" />
-              <span>{t.navRelocation}</span>
-            </a>
-            <a
-              id="nav-reports"
-              href="/reports"
-              className="hidden xl:inline-flex items-center space-x-1 sm:space-x-1.5 text-xs sm:text-sm font-medium text-[#334D4A] hover:text-[#102A2E] px-2 sm:px-2.5 py-1.5 rounded border border-[#DCE3E0] hover:bg-[#F7F8F5] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]"
-              aria-label={dict.nav.reports}
-            >
-              <span>{dict.nav.reports}</span>
-            </a>
-            <a
-              id="nav-guides"
-              href="/guides"
-              className="hidden xl:inline-flex items-center space-x-1 sm:space-x-1.5 text-xs sm:text-sm font-medium text-[#334D4A] hover:text-[#102A2E] px-2 sm:px-2.5 py-1.5 rounded border border-[#DCE3E0] hover:bg-[#F7F8F5] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]"
-              aria-label={dict.nav.guides}
-            >
-              <span>{dict.nav.guides}</span>
-            </a>
-            <a
-              id="nav-blog"
-              href="/blog"
-              className="hidden xl:inline-flex items-center space-x-1 sm:space-x-1.5 text-xs sm:text-sm font-medium text-[#334D4A] hover:text-[#102A2E] px-2 sm:px-2.5 py-1.5 rounded border border-[#DCE3E0] hover:bg-[#F7F8F5] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]"
-              aria-label={dict.nav.blog}
-            >
-              <span>{dict.nav.blog}</span>
-            </a>
-
-            {/* Content sections dropdown: Business / Jobs / Rent / Tax */}
-            <div className="relative" ref={sectionsMenuRef}>
-              <button
-                type="button"
-                id="nav-sections-btn"
-                onClick={() => setIsSectionsMenuOpen(!isSectionsMenuOpen)}
-                className="hidden md:inline-flex items-center space-x-1 sm:space-x-1.5 text-xs sm:text-sm font-medium text-[#334D4A] hover:text-[#102A2E] px-2 sm:px-2.5 py-1.5 rounded border border-[#DCE3E0] hover:bg-[#F7F8F5] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]"
-                aria-label={SECTION_NAV.aria}
-                aria-haspopup="true"
-                aria-expanded={isSectionsMenuOpen}
-              >
-                <span>{SECTION_NAV.button}</span>
-                <span className="text-[10px] text-[#60706D]">▾</span>
-              </button>
-
-              {isSectionsMenuOpen && (
-                <div
-                  id="sections-dropdown"
-                  role="menu"
-                  className="absolute right-0 mt-1.5 w-52 bg-white border border-[#DCE3E0] shadow-xl py-1 z-50"
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0 ml-auto">
+            {/* Follow LivWorthy — compact social row (full block stays in Footer) */}
+            <nav aria-label={dict.growth.followLivworthy} className="flex items-center gap-1 sm:gap-1.5">
+              <span className="hidden lg:block text-[11px] font-bold uppercase tracking-wider text-[#60706D] mr-1">
+                {dict.growth.followLivworthy}
+              </span>
+              {HEADER_SOCIAL_LINKS.map((link) => (
+                <a
+                  key={link.name}
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={link.ariaLabel}
+                  title={link.name}
+                  className={`${link.visibilityClass} items-center justify-center h-8 w-8 sm:h-9 sm:w-9 shrink-0 border border-[#DCE3E0] bg-white hover:bg-[#DDF2EC] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]`}
                 >
-                  {SECTION_NAV.items.map((item) => (
-                    <a
-                      key={item.href}
-                      role="menuitem"
-                      href={item.href}
-                      className="block px-3 py-1.5 text-xs sm:text-sm text-[#334D4A] hover:bg-[#F7F8F5] hover:text-[#102A2E] transition-colors"
-                    >
-                      {item.label}
-                    </a>
-                  ))}
-                </div>
-              )}
-            </div>
+                  <BrandIcon brand={link.brand} className="w-4 h-4 sm:w-[18px] sm:h-[18px] shrink-0" />
+                  <span className="sr-only">{link.name}</span>
+                </a>
+              ))}
+            </nav>
 
-            {/* Language Selector Dropdown */}
-            <div className="relative" ref={langMenuRef}>
+            {/* Language Selector Dropdown — stays in the header brand row */}
+            <div className="relative shrink-0" ref={langMenuRef}>
               <button
                 type="button"
                 id="lang-selector-btn"
                 onClick={() => setIsLangMenuOpen(!isLangMenuOpen)}
-                className="inline-flex items-center space-x-0.5 min-[360px]:space-x-1 px-1.5 min-[360px]:px-2 py-1 min-[360px]:py-1.5 text-[11px] min-[360px]:text-xs font-semibold rounded border border-[#DCE3E0] bg-[#FFFFFF] hover:bg-[#F7F8F5] text-[#102A2E] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75] shrink-0"
+                className="inline-flex items-center gap-1 px-2.5 py-2 text-xs font-semibold border border-[#DCE3E0] bg-[#FFFFFF] hover:bg-[#F7F8F5] text-[#102A2E] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]"
                 aria-label={dict.accessibility.languageSuggestionAriaLabel}
                 aria-haspopup="true"
                 aria-expanded={isLangMenuOpen}
               >
-                <Globe className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#167D75] shrink-0" aria-hidden="true" />
+                <Globe className="w-4 h-4 text-[#167D75] shrink-0" aria-hidden="true" />
                 <span className="uppercase">{locale}</span>
                 <span className="text-[10px] text-[#60706D]">▾</span>
               </button>
@@ -246,7 +205,7 @@ export const Header: React.FC<HeaderProps> = ({
                 <div
                   id="lang-dropdown"
                   role="menu"
-                  className="absolute right-0 mt-1.5 w-44 bg-white border border-[#DCE3E0] rounded-xl shadow-xl py-1 z-50 animate-in fade-in zoom-in-95 duration-100 max-h-72 overflow-y-auto"
+                  className="absolute right-0 mt-1.5 w-44 bg-white border border-[#DCE3E0] shadow-xl py-1 z-50 animate-in fade-in zoom-in-95 duration-100 max-h-72 overflow-y-auto"
                 >
                   {TIER_1_LOCALES.map((loc) => {
                     const cfg = SUPPORTED_LOCALES[loc];
@@ -292,18 +251,86 @@ export const Header: React.FC<HeaderProps> = ({
               isOpen={isLanguageModalOpen}
               onClose={() => setIsLanguageModalOpen(false)}
             />
+          </div>
+        </div>
+
+        {/* Site navigation row below the brand row — horizontally scrollable on mobile.
+            The Guides-by-Topic panel is a sibling of the scroll container so it is
+            never clipped by overflow-x-auto; sectionsMenuRef wraps both for outside-click. */}
+        <div className="relative border-t border-[#EEF2F0]" ref={sectionsMenuRef}>
+          <nav
+            aria-label={dict.accessibility.siteNavigationAriaLabel}
+            className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto py-2 overscroll-x-contain touch-pan-x [scrollbar-width:thin] [scrollbar-color:#DCE3E0_transparent] [&::-webkit-scrollbar]:h-1 [&::-webkit-scrollbar-thumb]:bg-[#DCE3E0] hover:[&::-webkit-scrollbar-thumb]:bg-[#167D75]"
+          >
+            <a id="nav-how-it-works" href="/methodology" className={siteNavLinkClass} aria-label={dict.accessibility.navHowItWorksAriaLabel}>
+              <BookOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>{t.navHowItWorks}</span>
+            </a>
+            <a id="nav-sources" href="/sources" className={siteNavLinkClass} aria-label={dict.accessibility.navSourcesAriaLabel}>
+              <ShieldCheck className="w-3.5 h-3.5 text-[#167D75] shrink-0" aria-hidden="true" />
+              <span>{t.navSources}</span>
+            </a>
+            <a id="nav-coverage" href="/coverage" className={siteNavLinkClass} aria-label={dict.accessibility.navCoverageAriaLabel}>
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#167D75] shrink-0" aria-hidden="true" />
+              <span>{t.navCoverage}</span>
+            </a>
+            <a id="nav-relocation" href="/relocation" className={siteNavLinkClass} aria-label={dict.accessibility.navRelocationAriaLabel}>
+              <Compass className="w-3.5 h-3.5 text-[#167D75] shrink-0" aria-hidden="true" />
+              <span>{t.navRelocation}</span>
+            </a>
+            <a id="nav-reports" href="/reports" className={siteNavLinkClass} aria-label={dict.nav.reports}>
+              <span>{dict.nav.reports}</span>
+            </a>
+            <a id="nav-guides" href="/guides" className={siteNavLinkClass} aria-label={dict.nav.guides}>
+              <span>{dict.nav.guides}</span>
+            </a>
+            <a id="nav-blog" href="/blog" className={siteNavLinkClass} aria-label={dict.nav.blog}>
+              <span>{dict.nav.blog}</span>
+            </a>
+            {/* Content sections dropdown: Business / Jobs / Rent / Tax ... */}
+            <button
+              type="button"
+              id="nav-sections-btn"
+              onClick={() => setIsSectionsMenuOpen(!isSectionsMenuOpen)}
+              className={siteNavLinkClass}
+              aria-label={SECTION_NAV.aria}
+              aria-haspopup="true"
+              aria-expanded={isSectionsMenuOpen}
+            >
+              <span>{SECTION_NAV.button}</span>
+              <span className="text-[10px] text-[#60706D]">▾</span>
+            </button>
           </nav>
+
+          {isSectionsMenuOpen && (
+            <div
+              id="sections-dropdown"
+              role="menu"
+              className="absolute right-0 top-full w-56 max-w-[calc(100vw-1rem)] max-h-[70vh] overflow-y-auto bg-white border border-[#DCE3E0] shadow-xl py-1 z-50"
+            >
+              {SECTION_NAV.items.map((item) => (
+                <a
+                  key={item.href}
+                  role="menuitem"
+                  href={item.href}
+                  className="block px-3 py-2 text-xs sm:text-sm text-[#334D4A] hover:bg-[#F7F8F5] hover:text-[#102A2E] transition-colors"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Calculator Navigation Tabs Bar with visual horizontal scroll affordances */}
-        <div className="relative border-t border-[#F7F8F5] bg-white group w-full overflow-hidden">
+        <div className="relative border-t border-[#EEF2F0] bg-white group w-full overflow-hidden">
           {/* Left scroll affordance gradient */}
           {canScrollLeft && (
             <div
               className="pointer-events-none select-none absolute left-0 top-0 bottom-0 w-8 bg-gradient-to-r from-white via-white/80 to-transparent z-10 flex items-center pl-1 text-[#60706D]"
               aria-hidden="true"
             >
-              <span className="pointer-events-none select-none text-[10px] bg-white/90 rounded-full px-1 shadow-xs border border-[#DCE3E0]">‹</span>
+              <span className="pointer-events-none select-none text-[10px] bg-white/90 px-1 shadow-xs border border-[#DCE3E0]">‹</span>
             </div>
           )}
 
@@ -313,7 +340,7 @@ export const Header: React.FC<HeaderProps> = ({
               className="pointer-events-none select-none absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-white via-white/80 to-transparent z-10 flex items-center justify-end pr-1 text-[#60706D]"
               aria-hidden="true"
             >
-              <span className="pointer-events-none select-none text-[10px] bg-white/90 rounded-full px-1 shadow-xs border border-[#DCE3E0]">›</span>
+              <span className="pointer-events-none select-none text-[10px] bg-white/90 px-1 shadow-xs border border-[#DCE3E0]">›</span>
             </div>
           )}
 
@@ -321,12 +348,12 @@ export const Header: React.FC<HeaderProps> = ({
             ref={navRef}
             onScroll={checkScroll}
             aria-label={dict.accessibility.calculatorTabsAriaLabel}
-            className="flex space-x-1 sm:space-x-2 overflow-x-auto py-2 overscroll-x-contain touch-pan-x [scrollbar-width:thin] [scrollbar-color:#DCE3E0_transparent] [&::-webkit-scrollbar]:h-1 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#DCE3E0] hover:[&::-webkit-scrollbar-thumb]:bg-[#167D75]"
+            className="flex space-x-1 sm:space-x-2 overflow-x-auto py-2 overscroll-x-contain touch-pan-x [scrollbar-width:thin] [scrollbar-color:#DCE3E0_transparent] [&::-webkit-scrollbar]:h-1 [&::-webkit-scrollbar-thumb]:bg-[#DCE3E0] hover:[&::-webkit-scrollbar-thumb]:bg-[#167D75]"
           >
             <button
               id="tab-salary-worth"
               onClick={() => onSelectTab('salary-worth')}
-              className={`px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md whitespace-nowrap transition-colors flex items-center space-x-1.5 shrink-0 ${
+              className={`px-3 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors flex items-center space-x-1.5 shrink-0 ${
                 activeTab === 'salary-worth'
                   ? 'bg-[#102A2E] text-white shadow-sm'
                   : 'bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]'
@@ -339,7 +366,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               id="tab-salary-needed"
               onClick={() => onSelectTab('salary-needed')}
-              className={`px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md whitespace-nowrap transition-colors flex items-center space-x-1.5 shrink-0 ${
+              className={`px-3 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors flex items-center space-x-1.5 shrink-0 ${
                 activeTab === 'salary-needed'
                   ? 'bg-[#102A2E] text-white shadow-sm'
                   : 'bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]'
@@ -352,7 +379,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               id="tab-salary-after-tax"
               onClick={() => onSelectTab('salary-after-tax')}
-              className={`px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md whitespace-nowrap transition-colors flex items-center space-x-1.5 shrink-0 ${
+              className={`px-3 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors flex items-center space-x-1.5 shrink-0 ${
                 activeTab === 'salary-after-tax'
                   ? 'bg-[#102A2E] text-white shadow-sm'
                   : 'bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]'
@@ -364,7 +391,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               id="tab-cost-of-living"
               onClick={() => onSelectTab('cost-of-living')}
-              className={`px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md whitespace-nowrap transition-colors flex items-center space-x-1.5 shrink-0 ${
+              className={`px-3 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors flex items-center space-x-1.5 shrink-0 ${
                 activeTab === 'cost-of-living'
                   ? 'bg-[#102A2E] text-white shadow-sm'
                   : 'bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]'
@@ -377,7 +404,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               id="tab-compare"
               onClick={() => onSelectTab('compare')}
-              className={`px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md whitespace-nowrap transition-colors flex items-center space-x-1.5 shrink-0 ${
+              className={`px-3 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors flex items-center space-x-1.5 shrink-0 ${
                 activeTab === 'compare'
                   ? 'bg-[#102A2E] text-white shadow-sm'
                   : 'bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]'
@@ -390,7 +417,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               id="tab-job-offers"
               onClick={() => onSelectTab('job-offers')}
-              className={`px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md whitespace-nowrap transition-colors flex items-center space-x-1.5 shrink-0 ${
+              className={`px-3 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors flex items-center space-x-1.5 shrink-0 ${
                 activeTab === 'job-offers'
                   ? 'bg-[#102A2E] text-white shadow-sm'
                   : 'bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]'
@@ -403,7 +430,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               id="tab-budget-tracker"
               onClick={() => onSelectTab('budget-tracker')}
-              className={`px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md whitespace-nowrap transition-colors flex items-center space-x-1.5 shrink-0 ${
+              className={`px-3 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors flex items-center space-x-1.5 shrink-0 ${
                 activeTab === 'budget-tracker'
                   ? 'bg-[#102A2E] text-white shadow-sm'
                   : 'bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]'
@@ -416,7 +443,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               id="tab-retirement-tracker"
               onClick={() => onSelectTab('retirement-tracker')}
-              className={`px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md whitespace-nowrap transition-colors flex items-center space-x-1.5 shrink-0 ${
+              className={`px-3 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors flex items-center space-x-1.5 shrink-0 ${
                 activeTab === 'retirement-tracker'
                   ? 'bg-[#102A2E] text-white shadow-sm'
                   : 'bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]'
@@ -429,7 +456,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               id="tab-retire-abroad"
               onClick={() => onSelectTab('retire-abroad')}
-              className={`px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md whitespace-nowrap transition-colors flex items-center space-x-1.5 shrink-0 ${
+              className={`px-3 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors flex items-center space-x-1.5 shrink-0 ${
                 activeTab === 'retire-abroad'
                   ? 'bg-[#102A2E] text-white shadow-sm'
                   : 'bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]'
@@ -442,7 +469,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               id="tab-nyc-100k-guide"
               onClick={() => onSelectTab('nyc-100k-guide')}
-              className={`px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md whitespace-nowrap transition-colors border shrink-0 ${
+              className={`px-3 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors border shrink-0 ${
                 activeTab === 'nyc-100k-guide'
                   ? 'border-[#167D75] bg-[#DDF2EC] text-[#102A2E] font-semibold'
                   : 'border-dashed border-[#DCE3E0] bg-white text-[#167D75] hover:bg-[#F7F8F5]'
