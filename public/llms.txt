@@ -125,6 +125,21 @@ A global income and living intelligence platform that helps people understand wh
   - [Banking Basics in 2027: Account Fees, Currency Conversion and Sending Money Home](https://www.livworthy.com/banking/banking-and-currency-conversion-basics-2027)
   - [Hidden Bank and Card Fees Abroad in 2027: ATM Charges, Foreign Transaction Fees and Conversion Markups](https://www.livworthy.com/banking/hidden-bank-card-fees-abroad-2027)
 
+## Profession Salaries After Tax
+- [All Profession Salaries](https://www.livworthy.com/professions) — BLS median pay by profession, converted to take-home, rent share and what is left across 10 verified US states.
+- [Registered Nurse Salary After Tax](https://www.livworthy.com/professions/registered-nurse) — median $97,550 a year (BLS OEWS May 2025), take-home and rent math by state.
+- [Software Developer Salary After Tax](https://www.livworthy.com/professions/software-developer) — median $135,980 a year (BLS OEWS May 2025), take-home and rent math by state.
+- [Teacher Salary After Tax](https://www.livworthy.com/professions/teacher) — median $72,040 a year (BLS OEWS May 2025), take-home and rent math by state.
+- [Truck Driver Salary After Tax](https://www.livworthy.com/professions/truck-driver) — median $58,640 a year (BLS OEWS May 2025), take-home and rent math by state.
+- [Electrician Salary After Tax](https://www.livworthy.com/professions/electrician) — median $63,190 a year (BLS OEWS May 2025), take-home and rent math by state.
+- [Data Scientist Salary After Tax](https://www.livworthy.com/professions/data-scientist) — median $120,230 a year (BLS OEWS May 2025), take-home and rent math by state.
+- [Accountant Salary After Tax](https://www.livworthy.com/professions/accountant) — median $83,680 a year (BLS OEWS May 2025), take-home and rent math by state.
+- [Pharmacist Salary After Tax](https://www.livworthy.com/professions/pharmacist) — median $140,910 a year (BLS OEWS May 2025), take-home and rent math by state.
+- [Police Officer Salary After Tax](https://www.livworthy.com/professions/police-officer) — median $76,210 a year (BLS OEWS May 2025), take-home and rent math by state.
+- [Civil Engineer Salary After Tax](https://www.livworthy.com/professions/civil-engineer) — median $100,840 a year (BLS OEWS May 2025), take-home and rent math by state.
+- [Marketing Manager Salary After Tax](https://www.livworthy.com/professions/marketing-manager) — median $166,790 a year (BLS OEWS May 2025), take-home and rent math by state.
+- [HR Specialist Salary After Tax](https://www.livworthy.com/professions/hr-specialist) — median $75,940 a year (BLS OEWS May 2025), take-home and rent math by state.
+
 ## Topics People Research With LivWorthy
 People combine these topics with the LivWorthy name when they search — each topic is covered in depth at the linked page:
 - **Finance research on salaries and take-home pay** — what a salary is really worth after tax, rent and living costs: [Salary Worth Calculator](https://www.livworthy.com/salary-worth)

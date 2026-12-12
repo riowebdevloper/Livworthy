@@ -335,6 +335,7 @@ export const Footer: React.FC<FooterProps> = ({
                 { href: '/business', label: 'Business Guides' },
                 { href: '/business-ideas', label: 'Business Ideas' },
                 { href: '/jobs', label: 'Jobs & Career' },
+                { href: '/professions', label: 'Profession Salaries' },
                 { href: '/rent', label: 'Rent & Housing' },
                 { href: '/tax', label: 'Tax Comparisons' },
                 { href: '/salary-vs-city', label: 'Salary vs City' },

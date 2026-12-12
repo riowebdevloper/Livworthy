@@ -16,6 +16,8 @@ import { createBlogPages } from './blog-pages';
 import { BLOG_POSTS } from '../src/data/blog-posts';
 import { createSectionPages } from './section-pages';
 import { createToolPages } from './tool-pages';
+import { createProfessionPages } from './profession-pages';
+import { PROFESSIONS } from '../src/data/professions';
 import { createAdoptPages } from './adopt-pages';
 import { TOOLS } from '../src/data/tools';
 import { shareDownloadUi } from './share-ui';
@@ -914,6 +916,10 @@ export function runSeoGenerator() {
   // rankings and how-we-make-money (12 Dec 2026 expansion).
   pages.push(...createToolPages(BASE_URL));
   pages.push(...createAdoptPages(BASE_URL));
+
+  // 2k. Profession salary hubs (/professions + /professions/<slug>) —
+  // batch 1, 12 Dec 2026: BLS OEWS wages, verified state tax/rent cuts.
+  pages.push(...createProfessionPages(BASE_URL));
 
   // Full localized long-form authority routes.
   pages.push(...createLocalizedLongFormPages(BASE_URL));
@@ -3086,6 +3092,8 @@ ${items
   const sectionsXml = buildUrlSet(sectionPages);
   const toolPages = indexablePages.filter((p) => p.relativePath.startsWith('tools/'));
   const toolsXml = buildUrlSet(toolPages);
+  const professionPages = indexablePages.filter((p) => p.relativePath.startsWith('professions/'));
+  const professionsXml = buildUrlSet(professionPages);
 
   // Segmented multilingual sitemaps contain only real canonical localized routes for verified Tier-1 locales.
   // Stage 4 cleanup: no sitemap-en.xml — /en/* pages are duplicates of the root
@@ -3134,6 +3142,9 @@ ${items
   <sitemap>
     <loc>${BASE_URL}/sitemap-tools.xml</loc>
   </sitemap>
+  <sitemap>
+    <loc>${BASE_URL}/sitemap-professions.xml</loc>
+  </sitemap>
 ${tier1Locales.map(loc => `  <sitemap>
     <loc>${BASE_URL}/sitemap-${loc}.xml</loc>
   </sitemap>`).join('\n')}
@@ -3152,6 +3163,7 @@ ${tier1Locales.map(loc => `  <sitemap>
     { name: 'sitemap-blog.xml', content: blogXml },
     { name: 'sitemap-sections.xml', content: sectionsXml },
     { name: 'sitemap-tools.xml', content: toolsXml },
+    { name: 'sitemap-professions.xml', content: professionsXml },
     ...localeSitemaps,
   ];
 
@@ -3174,7 +3186,7 @@ ${tier1Locales.map(loc => `  <sitemap>
     fs.writeFileSync(path.join(publicDir, f.name), f.content);
   }
 
-  console.log(`[SEO Generator] Generated sitemap index + ${localeSitemaps.length + 11} segmented sitemaps (${indexablePages.length + mainUrls.length} total URLs).`);
+  console.log(`[SEO Generator] Generated sitemap index + ${localeSitemaps.length + 12} segmented sitemaps (${indexablePages.length + mainUrls.length} total URLs).`);
 }
 
 function writeStaticFiles(distDir: string, publicDir: string) {
@@ -3253,6 +3265,10 @@ ${CONTENT_SECTIONS.map(
       .map((a) => `  - [${a.title}](${BASE_URL}/${s.slug}/${a.slug})`)
       .join('\n')}`,
 ).join('\n')}
+
+## Profession Salaries After Tax
+- [All Profession Salaries](${BASE_URL}/professions) — BLS median pay by profession, converted to take-home, rent share and what is left across 10 verified US states.
+${PROFESSIONS.map((p) => `- [${p.name} Salary After Tax](${BASE_URL}/professions/${p.slug}) — median $${p.medianAnnual.toLocaleString('en-US')} a year (BLS OEWS ${p.wageVintage}), take-home and rent math by state.`).join('\n')}
 
 ## Topics People Research With LivWorthy
 People combine these topics with the LivWorthy name when they search — each topic is covered in depth at the linked page:
