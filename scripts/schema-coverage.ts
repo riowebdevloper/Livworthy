@@ -11,7 +11,7 @@ import { VERIFIED_STATE_EDITORIAL } from '../src/data/state-editorial';
  * relevant to LivWorthy's salary / cost-of-living / finance coverage.
  *
  * Page-weight policy (user decision 12 Dec 2026, "sirf schema
- * homepage-only karo"): the FULL 2,027-entry list ships ONLY on the
+ * homepage-only karo"): the FULL list ships ONLY on the
  * homepage Organization schema. Every other page — including the
  * index.html shell template that all prerendered pages are built from,
  * localised homepages, guides, tools, sections and blog — ships the
@@ -44,6 +44,16 @@ export const ALTERNATE_NAMES: string[] = [
   'लिववर्दी', 'লিভওয়ার্দি', 'ਲਿਵਵਰਦੀ', 'لیو وردی', 'ليف وورثي', 'リヴワージー',
   '리브워디', '利沃西', 'ЛивВорди', 'ลิฟเวิร์ธี',
   'LivWorthy Salary Calculator', 'LivWorthy Cost of Living', 'Liv Worthy Finance',
+  // Brand descriptor variants mined 12 Dec 2026 from Nick's keyword file
+  // (LivWorthy_Trend_Brand_Master.txt, 40,655 generated permutations).
+  // Only canonical, name-like forms kept — case/spacing/word-order
+  // permutations and generic fragments ('Liv', 'Global', 'LW') skipped.
+  'LivWorthy Worldwide', 'LivWorthy International', 'LivWorthy Official',
+  'LivWorthy Online', 'LivWorthy Platform', 'LivWorthy Tools',
+  'LivWorthy Calculators', 'LivWorthy Finance', 'LivWorthy Financial Tools',
+  'LivWorthy Personal Finance', 'LivWorthy Money Tools',
+  'LivWorthy Financial Planning', 'LivWorthy Research', 'LivWorthy Data',
+  'LivWorthy Index',
 ];
 
 const CORE_TOPICS = [
@@ -110,8 +120,75 @@ const stateNames = dedupe(
   Object.values(VERIFIED_STATE_EDITORIAL).map((s: any) => s.name).filter(Boolean),
 );
 
+
+/**
+ * Trend/seasonal topics mined 12 Dec 2026 from Nick's keyword file
+ * (LivWorthy_Trend_Brand_Master.txt). The file's 40,655 entries are
+ * generated permutations of ~155 seed topics; each seed was deduplicated
+ * against the existing list (case/spacing/word-order normalised) and only
+ * genuinely new topics LivWorthy actually covers were kept, in canonical
+ * phrasing. Skipped: permutations, generic fragments, live-rate claims
+ * the site does not publish ('gold rate today', 'CD rates', 'mortgage
+ * rates'), uncovered niches ('CRNA salary'), and calculator phrasing for
+ * tools the site does not have (kept as the plain topic instead).
+ */
+const TREND_TOPICS = [
+  // Tax
+  'Tax Brackets', 'Single Filer Tax Brackets', 'Married Filing Jointly Tax Brackets',
+  'Federal Income Tax Rates', 'Marginal Tax Rate', 'Effective Tax Rate',
+  'Standard Deduction', 'Tax Credits', 'Tax Changes',
+  'Tax Season', 'Tax Loss Harvesting', 'Tax Withholding',
+  'Tax Refund', 'Tax Return', 'India Income Tax Brackets',
+  'FY27 Income Tax Calculator', 'AY28 Income Tax Calculator', 'CTC to In-Hand Salary Calculator',
+  'Old vs New Tax Regime', 'New Tax Regime', '1099 Threshold',
+  // Salary / pay
+  'Salary After Tax', 'Take Home Pay', 'Gross to Net Salary',
+  'Net Salary', 'Gross Salary', 'Real Salary',
+  'Salary Benchmark', 'Salary Comparison', 'International Salary Comparison',
+  'Global Salary Ranking', 'Salary Ranking', 'Salary Negotiation',
+  'Salary Raise', 'Bonus Tax', 'Hourly to Salary Conversion',
+  'Salary to Hourly Conversion', 'Payroll Deductions', 'In-Hand Salary Calculator',
+  'Expat Salary', 'Dubai Salary Calculator', 'Germany Net Salary Calculator',
+  'Singapore Income Tax Calculator', 'Canada Paycheck Calculator', 'Remote Job Salary Comparison',
+  'Salary Needed to Live Comfortably', 'Income Calculator', 'Income Comparison',
+  'Global Cost of Living Index',
+  // Cost of living / rent / housing
+  'Cost of Living Index', 'Digital Nomad Cost of Living', 'Cheapest Countries to Live In',
+  'Best Cities for Remote Workers', 'UK Cost of Living Crisis', 'UK Monthly Living Expenses',
+  'UK Household Bills', 'UK Grocery Prices', 'UK Energy Bills',
+  'UK Housing Affordability', 'UK Rent Affordability', 'Housing Affordability',
+  'Housing Affordability Index', 'Living Costs', 'Living Expenses',
+  'Cost of Living in Bangalore', 'Electricity Bills', 'Household Expenses',
+  'Grocery Budget', 'Down Payment', 'Mortgage Loan',
+  'Mortgage Affordability', 'City Comparison', 'Country Comparison',
+  'Budget Planner',
+  // Budgeting / saving
+  'Monthly Budget', '50/30/20 Budget Calculator', 'Zero-Based Budgeting',
+  'Paycheck Budgeting', 'Budget Tracker', 'Savings Goals',
+  'Savings Calculator', 'Savings Interest', 'Savings Account',
+  'Financial Goals', 'Christmas Budget Planner', 'Holiday Spending',
+  'New Year Savings Challenge', 'Spending Limits', 'Overdraft Fees',
+  'Personal Finance', 'Financial Planning', 'Money Tools',
+  'Salary Index', 'Best Countries to Retire In',
+  // Retirement / investing
+  'Retire Abroad', 'Early Retirement', 'Retirement Income',
+  'Retirement Withdrawal', 'Retirement Savings', 'State Pension',
+  '401(k) Calculator', '401(k) Contribution Limits', '401(k) Catch-Up Contributions',
+  'IRA Contribution Limits', 'Roth IRA Income Limits', '403(b) Contribution Limits',
+  'Retirement Contribution Limits', 'Required Minimum Distribution', 'Social Security Benefits',
+  'Social Security COLA', 'Social Security Earnings Limit', 'Social Security Taxable Maximum',
+  'Social Security Payments', 'SSI Payment Increase', 'Cost-of-Living Adjustment (COLA)',
+  'Coast FIRE', 'Financial Independence Retire Early', 'Net Worth',
+  'Inflation', 'Real Wage',
+  // Health / education / debt
+  'HSA vs FSA', 'Student Loans', 'Student Loan Repayment',
+  'Auto Loans', 'Disability Insurance', 'Living Wage',
+  'Purchasing Power', 'Purchasing Power Parity Salary',
+];
+
 export const KNOWS_ABOUT_FULL: string[] = dedupe([
   ...CORE_TOPICS,
+  ...TREND_TOPICS,
   ...LOCAL_TOPICS,
   ...TOOLS.map((t) => t.name),
   ...CONTENT_SECTIONS.map((s) => `${s.navLabel} Finance`),
@@ -143,7 +220,7 @@ export const KNOWS_ABOUT_FULL: string[] = dedupe([
 /**
  * LIGHT schema for every non-homepage page: core brand variants and the
  * original core topics only (~46 entries, ~1.3KB) instead of the former
- * 289-entry subset (~10KB) or the full 2,027-entry list (~110KB in the
+ * 289-entry subset (~10KB) or the full list (~110KB in the
  * shared template). The full list lives on the homepage only.
  */
 export const ALTERNATE_NAMES_LIGHT: string[] = [
