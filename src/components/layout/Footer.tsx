@@ -343,6 +343,21 @@ export const Footer: React.FC<FooterProps> = ({
                   {dict.nav.blog}
                 </a>
               </li>
+              {[
+                { href: '/business', label: 'Business Guides & Ideas' },
+                { href: '/jobs', label: 'Jobs & Career' },
+                { href: '/rent', label: 'Rent & Housing' },
+                { href: '/tax', label: 'Tax Comparisons' },
+              ].map((item) => (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    className="w-full min-h-[24px] py-1 flex items-center hover:text-[#102A2E] text-left transition-colors"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
               <li>
                 <a
                   href="/archive"

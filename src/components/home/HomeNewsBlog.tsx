@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight, ExternalLink, Newspaper, BookOpen } from 'lucide-react';
 import { NEWS_ITEMS } from '../../data/news-items';
 import { BLOG_POSTS } from '../../data/blog-posts';
+import { CONTENT_SECTIONS } from '../../data/sections';
 
 const fmtDate = (iso: string) =>
   new Date(iso + 'T00:00:00Z').toLocaleDateString('en-US', {
@@ -125,6 +126,51 @@ export const HomeNewsBlog: React.FC = () => {
                   className="text-xs font-bold text-[#167D75] hover:underline flex items-center space-x-1"
                 >
                   <span>Read guide</span>
+                  <ArrowRight className="w-3 h-3" />
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Content sections: Business, Jobs & Career, Rent & Housing, Tax */}
+      <section aria-label="LivWorthy guides by topic">
+        <div className="mb-6">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#167D75] flex items-center gap-1.5">
+            <BookOpen className="w-3.5 h-3.5" /> Guides by Topic
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#102A2E] mt-1 tracking-tight">
+            Business, Jobs, Rent &amp; Tax — With Real Numbers
+          </h2>
+          <p className="text-sm text-[#60706D] mt-2 max-w-2xl leading-relaxed">
+            Which business works where, which jobs AI cannot cover, how much rent your salary can
+            carry, and where tax leaves you the most — verified figures, sourced at every claim.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {CONTENT_SECTIONS.map((section) => (
+            <article
+              key={section.slug}
+              className="bg-white border border-[#DCE3E0] p-6 shadow-xs flex flex-col justify-between hover:border-[#167D75] transition-all"
+            >
+              <div>
+                <h3 className="text-lg font-bold text-[#102A2E] leading-snug">
+                  <a href={`/${section.slug}`} className="hover:text-[#167D75]">
+                    {section.navLabel}
+                  </a>
+                </h3>
+                <p className="text-xs sm:text-sm text-[#60706D] mt-3 leading-relaxed">
+                  {section.description}
+                </p>
+              </div>
+              <div className="mt-6 pt-4 border-t border-[#F7F8F5]">
+                <a
+                  href={`/${section.slug}`}
+                  className="text-xs font-bold text-[#167D75] hover:underline flex items-center space-x-1"
+                >
+                  <span>Explore {section.navLabel} guides</span>
                   <ArrowRight className="w-3 h-3" />
                 </a>
               </div>

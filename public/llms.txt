@@ -34,6 +34,7 @@ A global income and living intelligence platform that helps people understand wh
 
 ## Blog
 - [LivWorthy Blog](https://www.livworthy.com/blog)
+- [Is €80,000 a Good Salary in Berlin? The Honest Monthly Math](https://www.livworthy.com/blog/is-80000-good-salary-in-berlin)
 - [Tax-Free in Dubai, But Not Cost-Free: What AED 300,000 Really Leaves You](https://www.livworthy.com/blog/dubai-tax-free-salary-not-cost-free)
 - [Rent Eats 57% of Take-Home Pay in New York — and 30% in Austin](https://www.livworthy.com/blog/how-much-of-your-salary-should-go-to-rent)
 - [Is £75,000 a Good Salary in London? The Honest Monthly Math](https://www.livworthy.com/blog/is-75000-good-salary-london)
@@ -41,6 +42,20 @@ A global income and living intelligence platform that helps people understand wh
 - [Is AED 300,000 a Good Salary in Dubai? The Honest Monthly Math](https://www.livworthy.com/blog/is-aed-300k-salary-good-in-dubai)
 - [How Much Salary Do You Actually Need to Live in New York City?](https://www.livworthy.com/blog/salary-needed-to-live-in-nyc)
 - [Gross vs Net Salary: What Your Offer Letter Isn't Telling You](https://www.livworthy.com/blog/gross-vs-net-salary-explained)
+
+## Business, Jobs, Rent & Tax Sections
+- [Business](https://www.livworthy.com/business) — Which business is best in which city or country in 2027 — setup, tax and rent compared with verified figures, so you can see what a business actually leaves you.
+  - [Best Business to Start in Dubai vs London in 2027: Tax, Setup and What You Keep](https://www.livworthy.com/business/best-business-to-start-dubai-vs-london-2027)
+  - [Low-Cost Business Ideas for 2027 You Can Start With a Laptop](https://www.livworthy.com/business/low-cost-business-ideas-2027-laptop)
+- [Jobs & Career](https://www.livworthy.com/jobs) — Trending jobs, AI-safe careers AI cannot cover, and the cities where each role actually pays — BLS-sourced pay and growth, checked against tax and rent.
+  - [AI-Safe Jobs AI Can't Cover in 2027: Hands-On Roles Ranked by Pay After Rent](https://www.livworthy.com/jobs/ai-safe-jobs-ai-cannot-cover-2027)
+  - [Fastest-Growing Jobs for 2027: Pay, Openings and Where Rent Leaves You Ahead](https://www.livworthy.com/jobs/fastest-growing-jobs-2027-pay-and-rent)
+- [Rent & Housing](https://www.livworthy.com/rent) — How much rent you can afford in 2027, tested city by city with sourced rents — London, Dubai, Toronto, Sydney, Berlin and New York, against verified take-home pay.
+  - [How Much Rent Can You Afford in 2027? The 30% Rule Tested in 6 Cities](https://www.livworthy.com/rent/how-much-rent-can-you-afford-2027)
+  - [Cheapest Big Cities to Rent in 2027 Where Salaries Still Go Far](https://www.livworthy.com/rent/cheapest-big-cities-to-rent-2027)
+- [Tax Comparisons](https://www.livworthy.com/tax) — Income tax and total deductions compared across New York, London, Dubai, Toronto, Sydney and Berlin — ranked by what you actually keep after tax and rent.
+  - [Lowest Income Tax Countries in 2027, Ranked by What You Actually Keep](https://www.livworthy.com/tax/lowest-income-tax-countries-2027-what-you-keep)
+  - [Expat Tax Breaks in 2027: The Netherlands 30% Ruling and Zero-Tax Salaries Compared](https://www.livworthy.com/tax/expat-tax-breaks-2027-30-percent-ruling)
 
 ## Topics People Research With LivWorthy
 People combine these topics with the LivWorthy name when they search — each topic is covered in depth at the linked page:

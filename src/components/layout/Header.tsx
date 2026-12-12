@@ -16,6 +16,17 @@ export type ActiveTab =
   | 'retire-abroad'
   | 'nyc-100k-guide';
 
+const SECTION_NAV = {
+  button: 'Guides by Topic',
+  aria: 'Guides by topic: Business, Jobs and Career, Rent and Housing, Tax Comparisons',
+  items: [
+    { href: '/business', label: 'Business Guides & Ideas' },
+    { href: '/jobs', label: 'Jobs & Career' },
+    { href: '/rent', label: 'Rent & Housing' },
+    { href: '/tax', label: 'Tax Comparisons' },
+  ],
+};
+
 interface HeaderProps {
   activeTab: ActiveTab;
   onSelectTab: (tab: ActiveTab) => void;
@@ -36,8 +47,10 @@ export const Header: React.FC<HeaderProps> = ({
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
   const [isLangMenuOpen, setIsLangMenuOpen] = useState(false);
+  const [isSectionsMenuOpen, setIsSectionsMenuOpen] = useState(false);
   const [isLanguageModalOpen, setIsLanguageModalOpen] = useState(false);
   const langMenuRef = useRef<HTMLDivElement | null>(null);
+  const sectionsMenuRef = useRef<HTMLDivElement | null>(null);
 
   const t = TRANSLATIONS[locale] || TRANSLATIONS.en;
   const dict = getDictionary(locale);
@@ -60,6 +73,9 @@ export const Header: React.FC<HeaderProps> = ({
     const handleOutsideClick = (e: MouseEvent) => {
       if (langMenuRef.current && !langMenuRef.current.contains(e.target as Node)) {
         setIsLangMenuOpen(false);
+      }
+      if (sectionsMenuRef.current && !sectionsMenuRef.current.contains(e.target as Node)) {
+        setIsSectionsMenuOpen(false);
       }
     };
     document.addEventListener('mousedown', handleOutsideClick);
@@ -158,6 +174,41 @@ export const Header: React.FC<HeaderProps> = ({
             >
               <span>{dict.nav.blog}</span>
             </a>
+
+            {/* Content sections dropdown: Business / Jobs / Rent / Tax */}
+            <div className="relative" ref={sectionsMenuRef}>
+              <button
+                type="button"
+                id="nav-sections-btn"
+                onClick={() => setIsSectionsMenuOpen(!isSectionsMenuOpen)}
+                className="hidden md:inline-flex items-center space-x-1 sm:space-x-1.5 text-xs sm:text-sm font-medium text-[#334D4A] hover:text-[#102A2E] px-2 sm:px-2.5 py-1.5 rounded border border-[#DCE3E0] hover:bg-[#F7F8F5] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]"
+                aria-label={SECTION_NAV.aria}
+                aria-haspopup="true"
+                aria-expanded={isSectionsMenuOpen}
+              >
+                <span>{SECTION_NAV.button}</span>
+                <span className="text-[10px] text-[#60706D]">▾</span>
+              </button>
+
+              {isSectionsMenuOpen && (
+                <div
+                  id="sections-dropdown"
+                  role="menu"
+                  className="absolute right-0 mt-1.5 w-52 bg-white border border-[#DCE3E0] shadow-xl py-1 z-50"
+                >
+                  {SECTION_NAV.items.map((item) => (
+                    <a
+                      key={item.href}
+                      role="menuitem"
+                      href={item.href}
+                      className="block px-3 py-1.5 text-xs sm:text-sm text-[#334D4A] hover:bg-[#F7F8F5] hover:text-[#102A2E] transition-colors"
+                    >
+                      {item.label}
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
 
             {/* Language Selector Dropdown */}
             <div className="relative" ref={langMenuRef}>

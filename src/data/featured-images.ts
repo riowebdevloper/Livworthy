@@ -103,4 +103,20 @@ export const FEATURED_IMAGES: Record<string, FeaturedImage> = {
     'compare-dubai-vs-riyadh.jpg',
     'Dubai Burj Khalifa and Riyadh Kingdom Centre side by side — Dubai AED 25,000 a month take-home, Riyadh saves SAR 15,174 a month'
   ),
+  '/business': img(
+    'guide-dubai-300k.jpg',
+    'Dubai skyline and the Burj Khalifa silhouetted at sunset — LivWorthy business guides: which business works best, and where'
+  ),
+  '/jobs': img(
+    'guide-new-york-100k.jpg',
+    'New York City skyline — LivWorthy jobs and career guides: trending and AI-safe jobs ranked by pay after rent'
+  ),
+  '/rent': img(
+    'report-salary-to-rent-index.jpg',
+    'The LivWorthy Salary-to-Rent Ratio Index — rent and housing guides: how much rent your salary can really carry'
+  ),
+  '/tax': img(
+    'blog-gross-vs-net-salary.jpg',
+    'Gross vs net salary — LivWorthy tax comparisons: where you keep the most of what you earn'
+  ),
 };

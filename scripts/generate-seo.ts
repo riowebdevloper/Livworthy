@@ -14,6 +14,8 @@ import { SEO_LANDING_PAGES } from '../src/data/seo-clusters';
 import { SeoPageRenderer } from '../src/lib/seo-renderer';
 import { createBlogPages } from './blog-pages';
 import { BLOG_POSTS } from '../src/data/blog-posts';
+import { createSectionPages } from './section-pages';
+import { CONTENT_SECTIONS } from '../src/data/sections';
 import { NEWS_ITEMS } from '../src/data/news-items';
 import { createLocalizedLongFormPages } from './localized-long-form-pages';
 import { createLocalizedToolPages, CORE_TOOL_SLUGS } from './localized-tool-pages';
@@ -890,6 +892,10 @@ export function runSeoGenerator() {
   // 2h. Blog (/blog, /blog/[slug]) — English root only, data-driven from
   // src/data/blog-posts.ts; no localized blog routes (Stage 4 pattern).
   pages.push(...createBlogPages(BASE_URL));
+
+  // 2i. Content sections (/business, /jobs, /rent, /tax + guides) —
+  // English root only, data-driven from src/data/sections.ts (12 Dec 2026).
+  pages.push(...createSectionPages(BASE_URL));
 
   // Full localized long-form authority routes.
   pages.push(...createLocalizedLongFormPages(BASE_URL));
@@ -2974,6 +2980,11 @@ function generateSitemaps(distDir: string, publicDir: string, pages: SeoPage[]) 
   );
   const reportsPages = indexablePages.filter((p) => p.relativePath.startsWith('reports/'));
   const blogPages = indexablePages.filter((p) => p.relativePath.startsWith('blog/'));
+  const sectionPages = indexablePages.filter((p) =>
+    CONTENT_SECTIONS.some(
+      (s) => p.relativePath === `${s.slug}/index.html` || p.relativePath.startsWith(`${s.slug}/`),
+    ),
+  );
   const programmaticHubPages = indexablePages.filter(
     (p) =>
       p.relativePath.startsWith('salary-after-tax/') ||
@@ -3015,6 +3026,9 @@ ${items
     { canonicalUrl: `${BASE_URL}/states`, changefreq: 'weekly', priority: 0.9 },
     { canonicalUrl: `${BASE_URL}/compare`, changefreq: 'weekly', priority: 0.9 },
     { canonicalUrl: `${BASE_URL}/guides`, changefreq: 'weekly', priority: 0.9 },
+    // Section hubs (/business, /jobs, /rent, /tax) live in
+    // sitemap-sections.xml only — duplicating them here fails the
+    // duplicate-sitemap-URL regression test.
     ...programmaticHubPages,
     { canonicalUrl: `${BASE_URL}/about`, changefreq: 'monthly', priority: 0.8 },
     { canonicalUrl: `${BASE_URL}/methodology`, changefreq: 'monthly', priority: 0.8 },
@@ -3037,6 +3051,7 @@ ${items
   const relocationXml = buildUrlSet(relocationPages);
   const reportsXml = buildUrlSet(reportsPages);
   const blogXml = buildUrlSet(blogPages);
+  const sectionsXml = buildUrlSet(sectionPages);
 
   // Segmented multilingual sitemaps contain only real canonical localized routes for verified Tier-1 locales.
   // Stage 4 cleanup: no sitemap-en.xml — /en/* pages are duplicates of the root
@@ -3079,6 +3094,9 @@ ${items
   <sitemap>
     <loc>${BASE_URL}/sitemap-blog.xml</loc>
   </sitemap>
+  <sitemap>
+    <loc>${BASE_URL}/sitemap-sections.xml</loc>
+  </sitemap>
 ${tier1Locales.map(loc => `  <sitemap>
     <loc>${BASE_URL}/sitemap-${loc}.xml</loc>
   </sitemap>`).join('\n')}
@@ -3095,6 +3113,7 @@ ${tier1Locales.map(loc => `  <sitemap>
     { name: 'sitemap-relocation.xml', content: relocationXml },
     { name: 'sitemap-reports.xml', content: reportsXml },
     { name: 'sitemap-blog.xml', content: blogXml },
+    { name: 'sitemap-sections.xml', content: sectionsXml },
     ...localeSitemaps,
   ];
 
@@ -3117,7 +3136,7 @@ ${tier1Locales.map(loc => `  <sitemap>
     fs.writeFileSync(path.join(publicDir, f.name), f.content);
   }
 
-  console.log(`[SEO Generator] Generated sitemap index + ${localeSitemaps.length + 9} segmented sitemaps (${indexablePages.length + mainUrls.length} total URLs).`);
+  console.log(`[SEO Generator] Generated sitemap index + ${localeSitemaps.length + 10} segmented sitemaps (${indexablePages.length + mainUrls.length} total URLs).`);
 }
 
 function writeStaticFiles(distDir: string, publicDir: string) {
@@ -3173,6 +3192,15 @@ ${[...BLOG_POSTS]
   .sort((a, b) => b.date.localeCompare(a.date))
   .map((post) => `- [${post.title}](${BASE_URL}/blog/${post.slug})`)
   .join('\n')}
+
+## Business, Jobs, Rent & Tax Sections
+${CONTENT_SECTIONS.map(
+  (s) =>
+    `- [${s.navLabel}](${BASE_URL}/${s.slug}) — ${s.description}\n${[...s.articles]
+      .sort((a, b) => b.date.localeCompare(a.date))
+      .map((a) => `  - [${a.title}](${BASE_URL}/${s.slug}/${a.slug})`)
+      .join('\n')}`,
+).join('\n')}
 
 ## Topics People Research With LivWorthy
 People combine these topics with the LivWorthy name when they search — each topic is covered in depth at the linked page:
