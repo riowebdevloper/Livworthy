@@ -46,10 +46,10 @@ const CALC_JS = `
   function pmt(principal,annualRatePct,months){var r=annualRatePct/100/12;if(r===0)return principal/months;return principal*r*Math.pow(1+r,months)/(Math.pow(1+r,months)-1);}
   function amortize(balance,aprPct,payment,minPct){
     var bal=balance,interest=0,months=0;
-    while(bal>0.005&&months<1200){
+    while(bal>0.005&&1200>months){
       var i=bal*aprPct/100/12; interest+=i; bal+=i;
       var pay=payment; if(minPct) pay=Math.max(bal*minPct/100,25);
-      if(pay<=i&&months>0) return null;
+      if(i>=pay&&months>0) return null;
       pay=Math.min(pay,bal); bal-=pay; months++;
     }
     return {months:months,interest:interest};
@@ -67,8 +67,8 @@ const CALC_JS = `
     budget:function(){var inc=v('income'),n=inc*v('needsPct')/100,w=inc*v('wantsPct')/100,s=inc-n-w;
       return 'Needs: '+money(n)+'\\nWants: '+money(w)+'\\nSavings: '+money(s)+' ('+(inc?Math.round(s/inc*100):0)+'% of take-home)';},
     savingsGoal:function(){var goal=v('goal'),bal=v('saved'),m=v('monthly'),r=v('annualReturn')/100/12,months=0;
-      if(m<=0&&bal<goal)return 'Add a monthly saving amount to reach the goal.';
-      while(bal<goal&&months<1200){bal=bal*(1+r)+m;months++;}
+      if(0>=m&&goal>bal)return 'Add a monthly saving amount to reach the goal.';
+      while(goal>bal&&1200>months){bal=bal*(1+r)+m;months++;}
       return 'Goal reached in '+months+' months ('+(months/12).toFixed(1)+' years)\\nYou contribute: '+money(v('saved')+m*months)+'\\nFinal balance: '+money(bal);},
     emergencyFund:function(){var target=v('expenses')*v('months'),gap=Math.max(0,target-v('current'));
       var months=v('monthly')>0?Math.ceil(gap/v('monthly')):0;
@@ -92,10 +92,10 @@ const CALC_JS = `
     rentVsBuy:function(){var months=v('yearsStay')*12,rentTotal=v('rent')*months;
       var loan=v('price')*(1-v('depositPct')/100),n=360,pi=pmt(loan,v('annualRate'),n);
       var bal=loan,interest=0,r=v('annualRate')/100/12;
-      for(var i=0;i<months;i++){var it=bal*r;interest+=it;bal-=(pi-it);}
+      for(var i=0;months>i;i++){var it=bal*r;interest+=it;bal-=(pi-it);}
       var equity=loan-bal,costs=v('price')*v('annualCostsPct')/100*v('yearsStay'),trans=v('price')*0.06;
       var buyNet=interest+costs+trans-equity;
-      return 'Renting for '+v('yearsStay')+' years: '+money(rentTotal)+'\\nBuying net cost (interest '+money(interest)+' + running costs '+money(costs)+' + transaction ~'+money(trans)+' − equity built '+money(equity)+'): '+money(buyNet)+'\\n'+(buyNet<rentTotal?'Buying is cheaper on these flat-price assumptions.':'Renting is cheaper on these flat-price assumptions.');},
+      return 'Renting for '+v('yearsStay')+' years: '+money(rentTotal)+'\\nBuying net cost (interest '+money(interest)+' + running costs '+money(costs)+' + transaction ~'+money(trans)+' − equity built '+money(equity)+'): '+money(buyNet)+'\\n'+(rentTotal>buyNet?'Buying is cheaper on these flat-price assumptions.':'Renting is cheaper on these flat-price assumptions.');},
     debtPayoff:function(){var res=amortize(v('balance'),v('apr'),v('payment'),0);
       if(!res)return 'That payment does not cover monthly interest — the debt would never clear. Increase the payment.';
       return 'Debt-free in '+res.months+' months ('+(res.months/12).toFixed(1)+' years)\\nTotal interest: '+money(res.interest)+'\\nTotal paid: '+money(v('balance')+res.interest);},
