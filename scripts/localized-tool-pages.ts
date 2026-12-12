@@ -1,4 +1,4 @@
-import { ALTERNATE_NAMES_SUBSET, KNOWS_ABOUT_SUBSET } from './schema-coverage';
+import { ALTERNATE_NAMES_LIGHT, KNOWS_ABOUT_LIGHT } from './schema-coverage';
 import { getDictionary, SupportedLocale, TIER_1_LOCALES } from '../src/lib/i18n';
 import { SUPPORTED_LOCALES } from '../src/lib/i18n/config';
 import { LONG_FORM_LOCALES } from '../src/lib/i18n/long-form';
@@ -819,8 +819,8 @@ export function createLocalizedToolPages(baseUrl: string): ToolSeoPage[] {
               '@type': 'WebSite',
               '@id': `${baseUrl}/#website`,
               name: 'LivWorthy',
-              alternateName: ALTERNATE_NAMES_SUBSET,
-        knowsAbout: KNOWS_ABOUT_SUBSET,
+              alternateName: ALTERNATE_NAMES_LIGHT,
+        knowsAbout: KNOWS_ABOUT_LIGHT,
               url: baseUrl,
             },
           },

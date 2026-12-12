@@ -10,9 +10,13 @@ import { VERIFIED_STATE_EDITORIAL } from '../src/data/state-editorial';
  * tools and sections that actually exist — so every entry is truthful and
  * relevant to LivWorthy's salary / cost-of-living / finance coverage.
  *
- * Page-weight policy: the FULL list ships on the homepage Organization/
- * WebSite schema (and index.html shell); other pages ship the subset
- * (SCHEMA_*_SUBSET) so every page does not carry 2,000+ entries.
+ * Page-weight policy (user decision 12 Dec 2026, "sirf schema
+ * homepage-only karo"): the FULL 2,027-entry list ships ONLY on the
+ * homepage Organization schema. Every other page — including the
+ * index.html shell template that all prerendered pages are built from,
+ * localised homepages, guides, tools, sections and blog — ships the
+ * LIGHT lists below (core brand variants + core topics, ~46 entries)
+ * so inner pages stay light.
  */
 
 export const ALTERNATE_NAMES: string[] = [
@@ -136,20 +140,24 @@ export const KNOWS_ABOUT_FULL: string[] = dedupe([
   ),
 ]);
 
-/** Sensible subset for non-homepage schema (page-weight guard). */
-export const ALTERNATE_NAMES_SUBSET = ALTERNATE_NAMES.slice(0, 87);
-export const KNOWS_ABOUT_SUBSET: string[] = dedupe([
-  ...CORE_TOPICS,
-  ...LOCAL_TOPICS,
-  ...TOOLS.map((t) => t.name),
-  ...['New York City', 'London', 'Dubai', 'Toronto', 'Sydney', 'Berlin'].flatMap((city) =>
-    CITY_TOPICS.map((t) => `${t} ${city}`),
-  ),
-]);
+/**
+ * LIGHT schema for every non-homepage page: core brand variants and the
+ * original core topics only (~46 entries, ~1.3KB) instead of the former
+ * 289-entry subset (~10KB) or the full 2,027-entry list (~110KB in the
+ * shared template). The full list lives on the homepage only.
+ */
+export const ALTERNATE_NAMES_LIGHT: string[] = [
+  'Liv Worthy', 'LivWorthy Global', 'Liv Worthy Global', 'livworthyglobal',
+  '@livworthyglobal', 'LivWorthy.com', 'livworthy.com', 'Live Worthy',
+  'Liv-Worthy', 'LIVWORTHY',
+];
+export const KNOWS_ABOUT_LIGHT: string[] = CORE_TOPICS.slice(0, 36);
 
 export const SCHEMA_COUNTS = {
   alternateName: ALTERNATE_NAMES.length,
   knowsAbout: KNOWS_ABOUT_FULL.length,
   total: ALTERNATE_NAMES.length + KNOWS_ABOUT_FULL.length,
-  subsetTotal: ALTERNATE_NAMES_SUBSET.length + KNOWS_ABOUT_SUBSET.length,
+  lightAlternateName: ALTERNATE_NAMES_LIGHT.length,
+  lightKnowsAbout: KNOWS_ABOUT_LIGHT.length,
+  lightTotal: ALTERNATE_NAMES_LIGHT.length + KNOWS_ABOUT_LIGHT.length,
 };

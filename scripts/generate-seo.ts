@@ -19,7 +19,7 @@ import { createToolPages } from './tool-pages';
 import { createAdoptPages } from './adopt-pages';
 import { TOOLS } from '../src/data/tools';
 import { shareDownloadUi } from './share-ui';
-import { ALTERNATE_NAMES, KNOWS_ABOUT_FULL, ALTERNATE_NAMES_SUBSET, KNOWS_ABOUT_SUBSET, SCHEMA_COUNTS } from './schema-coverage';
+import { ALTERNATE_NAMES, KNOWS_ABOUT_FULL, ALTERNATE_NAMES_LIGHT, KNOWS_ABOUT_LIGHT, SCHEMA_COUNTS } from './schema-coverage';
 import { CONTENT_SECTIONS } from '../src/data/sections';
 import { NEWS_ITEMS } from '../src/data/news-items';
 import { createLocalizedLongFormPages } from './localized-long-form-pages';
@@ -225,8 +225,8 @@ export function runSeoGenerator() {
         '@id': `${BASE_URL}/#website`,
         url: `${BASE_URL}/`,
         name: 'LivWorthy',
-        alternateName: ALTERNATE_NAMES,
-        knowsAbout: KNOWS_ABOUT_FULL,
+        alternateName: ALTERNATE_NAMES_LIGHT,
+        knowsAbout: KNOWS_ABOUT_LIGHT,
         description: PLATFORM_IDENTITY.coreDefinition,
         publisher: { '@id': `${BASE_URL}/#organization` },
       },
@@ -887,7 +887,15 @@ export function runSeoGenerator() {
   pages.push(createCoveragePage(BASE_URL));
 
   // 2f. Localized Entry Pages (/en, /es, /fr, /ar)
-  const localizedPages = createLocalizedPages(BASE_URL, homeStructuredData);
+  const lightStructuredData = {
+    ...homeStructuredData,
+    '@graph': homeStructuredData['@graph'].map((item: any) =>
+      item.alternateName
+        ? { ...item, alternateName: ALTERNATE_NAMES_LIGHT, knowsAbout: KNOWS_ABOUT_LIGHT }
+        : item
+    ),
+  };
+  const localizedPages = createLocalizedPages(BASE_URL, lightStructuredData);
   pages.push(...localizedPages);
 
   // 2g. Empirical Benchmark Reports (/reports, /reports/[slug])
@@ -2547,8 +2555,8 @@ function createTransparencyPages(): SeoPage[] {
       mainEntity: {
         '@type': 'Organization',
         name: 'LivWorthy',
-        alternateName: ALTERNATE_NAMES_SUBSET,
-        knowsAbout: KNOWS_ABOUT_SUBSET,
+        alternateName: ALTERNATE_NAMES_LIGHT,
+        knowsAbout: KNOWS_ABOUT_LIGHT,
         url: BASE_URL,
         contactPoint: [
           {
@@ -3193,7 +3201,7 @@ ${PLATFORM_IDENTITY.coreDefinition}
 - **Salary Needed:** Deterministic inverse solver computing gross compensation needed to sustain defined living standards and savings goals.
 - **Cost of Living:** Metro-level benchmarks for housing, food, transit, healthcare, and utilities across 39 commercial markets.
 - **City Comparison:** Cross-border purchasing-power and lifestyle equivalence modeling with real-time FX snapshot tracking.
-- **Schema Coverage:** Organization/WebSite structured data lists ${SCHEMA_COUNTS.total} coverage entries (${SCHEMA_COUNTS.alternateName} alternateName brand variants, ${SCHEMA_COUNTS.knowsAbout} knowsAbout topics across cities, countries, states, tools and finance sections).
+- **Schema Coverage:** The homepage Organization structured data lists the full ${SCHEMA_COUNTS.total} coverage entries (${SCHEMA_COUNTS.alternateName} alternateName brand variants, ${SCHEMA_COUNTS.knowsAbout} knowsAbout topics across cities, countries, states, tools and finance sections); all other pages carry a light ${SCHEMA_COUNTS.lightTotal}-entry schema (core brand variants and core topics) to keep pages fast.
 - **Job Offer Evaluator:** Multi-currency total compensation evaluator separating cash earnings from non-cash benefits.
 
 ## Algorithmic & Data Governance
