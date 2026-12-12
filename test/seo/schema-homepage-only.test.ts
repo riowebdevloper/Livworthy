@@ -3,7 +3,7 @@
  * "sirf schema homepage-only karo").
  *
  * - Homepage Organization schema carries the FULL coverage list
- *   (115 alternateName + 2,055 knowsAbout = 2,170 entries).
+ *   (529 alternateName + 42,229 knowsAbout = 42,758 entries, incl. all distinct entries from the 40,655-entry keyword file per Nick's 12 Dec 2026 decision).
  * - Every other prerendered page carries only the LIGHT schema
  *   (<= 46 alternateName+knowsAbout entries in any single JSON-LD node),
  *   so inner pages stay light.
@@ -44,8 +44,8 @@ const homeNodes = jsonLdNodes(homeHtml);
 const fullNodes = homeNodes.filter((n) => entryCount(n) >= 2000);
 assert.equal(fullNodes.length, 1, `homepage must have exactly one full-schema node, got ${fullNodes.length}`);
 assert.equal(fullNodes[0]['@type'], 'Organization');
-assert.equal(fullNodes[0].alternateName.length, 115);
-assert.equal(fullNodes[0].knowsAbout.length, 2055);
+assert.equal(fullNodes[0].alternateName.length, 529);
+assert.equal(fullNodes[0].knowsAbout.length, 42229);
 for (const n of homeNodes) {
   if (n !== fullNodes[0]) assert.ok(entryCount(n) <= 46, `homepage non-Organization node too heavy: ${entryCount(n)}`);
 }
@@ -69,4 +69,4 @@ for (const rel of samples) {
   }
 }
 
-console.log('✅ Schema homepage-only: homepage Organization 2,170 entries; sampled inner pages light (<=46).');
+console.log('✅ Schema homepage-only: homepage Organization 42,758 entries; sampled inner pages light (<=46).');

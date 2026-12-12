@@ -9,7 +9,7 @@ A global income and living intelligence platform that helps people understand wh
 - **Salary Needed:** Deterministic inverse solver computing gross compensation needed to sustain defined living standards and savings goals.
 - **Cost of Living:** Metro-level benchmarks for housing, food, transit, healthcare, and utilities across 39 commercial markets.
 - **City Comparison:** Cross-border purchasing-power and lifestyle equivalence modeling with real-time FX snapshot tracking.
-- **Schema Coverage:** The homepage Organization structured data lists the full 2170 coverage entries (115 alternateName brand variants, 2055 knowsAbout topics across cities, countries, states, tools and finance sections); all other pages carry a light 46-entry schema (core brand variants and core topics) to keep pages fast.
+- **Schema Coverage:** The homepage Organization structured data lists the full 42758 coverage entries (529 alternateName brand variants, 42229 knowsAbout topics across cities, countries, states, tools and finance sections); all other pages carry a light 46-entry schema (core brand variants and core topics) to keep pages fast.
 - **Job Offer Evaluator:** Multi-currency total compensation evaluator separating cash earnings from non-cash benefits.
 
 ## Algorithmic & Data Governance

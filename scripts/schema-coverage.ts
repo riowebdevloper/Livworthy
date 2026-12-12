@@ -2,6 +2,7 @@ import { CITIES, COUNTRIES } from '../src/data/locations';
 import { TOOLS } from '../src/data/tools';
 import { CONTENT_SECTIONS } from '../src/data/sections';
 import { VERIFIED_STATE_EDITORIAL } from '../src/data/state-editorial';
+import { KEYWORD_ALTERNATE_NAMES, KEYWORD_KNOWS_ABOUT } from './schema-keywords';
 
 /**
  * Schema coverage lists (alternateName + knowsAbout), expanded 12 Dec 2026
@@ -19,7 +20,7 @@ import { VERIFIED_STATE_EDITORIAL } from '../src/data/state-editorial';
  * so inner pages stay light.
  */
 
-export const ALTERNATE_NAMES: string[] = [
+const ALTERNATE_NAMES_CURATED: string[] = [
   '@livworthyglobal', 'Global Liv Worth', 'Global liv worth', 'Global LIV WORTHY',
   'Global Liv Worthy', 'Global Liv worthy', 'Global liv worthy', 'Global Liv-Worthy',
   'Global liv-worthy', 'Global LIVE WORTHY', 'Global Live Worthy', 'Global live worthy',
@@ -55,6 +56,13 @@ export const ALTERNATE_NAMES: string[] = [
   'LivWorthy Financial Planning', 'LivWorthy Research', 'LivWorthy Data',
   'LivWorthy Index',
 ];
+
+// Full alternateName = curated variants + every distinct brand variant from
+// Nick's 40,655-entry keyword file (his 12 Dec 2026 "yeh sab daalo" call).
+export const ALTERNATE_NAMES: string[] = dedupe([
+  ...ALTERNATE_NAMES_CURATED,
+  ...KEYWORD_ALTERNATE_NAMES,
+]);
 
 const CORE_TOPICS = [
   'Salary After Tax Calculator', 'Salary Calculator', 'Take Home Pay Calculator',
@@ -189,6 +197,8 @@ const TREND_TOPICS = [
 export const KNOWS_ABOUT_FULL: string[] = dedupe([
   ...CORE_TOPICS,
   ...TREND_TOPICS,
+  // Every distinct topic phrase from the keyword file (see schema-keywords.ts).
+  ...KEYWORD_KNOWS_ABOUT,
   ...LOCAL_TOPICS,
   ...TOOLS.map((t) => t.name),
   ...CONTENT_SECTIONS.map((s) => `${s.navLabel} Finance`),
