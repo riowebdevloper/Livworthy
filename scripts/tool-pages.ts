@@ -41,8 +41,11 @@ const CALC_JS = `
   var form=document.getElementById('lw-tool-form'); if(!form) return;
   var out=document.getElementById('lw-tool-result');
   function v(id){var el=document.getElementById('f-'+id);return el?parseFloat(el.value)||0:0;}
-  function money(n){return n.toLocaleString('en-US',{maximumFractionDigits:0});}
-  function money2(n){return n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+  function fmt(n){return n.toLocaleString('en-US',{maximumFractionDigits:0});}
+  function fmt2(n){return n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+  var cur=null;
+  function money(n){return (cur?cur[2]:'')+fmt(n);}
+  function money2(n){return (cur?cur[2]:'')+fmt2(n);}
   function pmt(principal,annualRatePct,months){var r=annualRatePct/100/12;if(r===0)return principal/months;return principal*r*Math.pow(1+r,months)/(Math.pow(1+r,months)-1);}
   function amortize(balance,aprPct,payment,minPct){
     var bal=balance,interest=0,months=0;
@@ -62,7 +65,8 @@ const CALC_JS = `
     {name:'Sydney',cur:'A$',gross:120000,ded:24.1,net:7590,rent:3033,save:2457},
     {name:'Berlin',cur:'\\u20AC',gross:80000,ded:39.9,net:4004,rent:854,save:2066}
   ];
-  var FX=[['USD',1],['GBP',0.79],['EUR',0.92],['AED',3.6725],['CAD',1.36],['AUD',1.52],['SAR',3.75]];
+  // Dated benchmark snapshot (December 2026 reference rates, rounded; AED/SAR pegged) — not a live feed.
+  var FX=[['USD',1,'$'],['GBP',0.79,'\u00A3'],['EUR',0.92,'\u20AC'],['AED',3.6725,'AED '],['CAD',1.36,'CA$'],['AUD',1.52,'A$'],['SAR',3.75,'SAR '],['INR',92.4,'\u20B9'],['JPY',161,'\u00A5'],['KRW',1325,'\u20A9'],['CHF',0.86,'CHF '],['SGD',1.3,'S$'],['NZD',1.85,'NZ$'],['ZAR',17.5,'R'],['BRL',5.74,'R$'],['MXN',19.9,'MX$']];
   var F={
     budget:function(){var inc=v('income'),n=inc*v('needsPct')/100,w=inc*v('wantsPct')/100,s=inc-n-w;
       return 'Needs: '+money(n)+'\\nWants: '+money(w)+'\\nSavings: '+money(s)+' ('+(inc?Math.round(s/inc*100):0)+'% of take-home)';},
@@ -107,19 +111,19 @@ const CALC_JS = `
       return s;},
     taxComparison:function(){var c=CITIES[Math.min(5,Math.max(0,Math.round(v('cityIndex'))))];
       var share=Math.round(c.save/c.net*100);
-      var s=c.name+' — gross '+c.cur+money(c.gross)+' (verified 2026 computation)\\nTotal deductions: '+c.ded+'%\\nTake-home: '+c.cur+money(c.net)+'/month\\nRent: '+c.cur+money(c.rent)+'/month\\nMonthly savings: '+c.cur+money(c.save)+' ('+share+'% of net)';
+      var s=c.name+' — gross '+c.cur+fmt(c.gross)+' (verified 2026 computation)\\nTotal deductions: '+c.ded+'%\\nTake-home: '+c.cur+fmt(c.net)+'/month\\nRent: '+c.cur+fmt(c.rent)+'/month\\nMonthly savings: '+c.cur+fmt(c.save)+' ('+share+'% of net)';
       s+='\\n\\nAll flagship cities (deductions / net / savings share):';
-      CITIES.forEach(function(x){s+='\\n'+x.name+': '+x.ded+'% / '+x.cur+money(x.net)+' / '+Math.round(x.save/x.net*100)+'% saved';});
+      CITIES.forEach(function(x){s+='\\n'+x.name+': '+x.ded+'% / '+x.cur+fmt(x.net)+' / '+Math.round(x.save/x.net*100)+'% saved';});
       return s;},
     salaryCityFit:function(){var c=CITIES[Math.min(5,Math.max(0,Math.round(v('cityIndex'))))];
       var net=v('gross')*(1-c.ded/100)/12,rent=v('rentOverride')>0?v('rentOverride'):c.rent,left=net-rent;
-      return c.name+' estimate at '+c.cur+money(v('gross'))+' gross\\nEstimated take-home: '+c.cur+money(net)+'/month ('+c.ded+'% verified effective deductions)\\nRent: '+c.cur+money(rent)+' ('+(net?Math.round(rent/net*100):0)+'% of net)\\nLeft after rent: '+c.cur+money(left)+'/month before everyday costs';},
+      return c.name+' estimate at '+c.cur+fmt(v('gross'))+' gross\\nEstimated take-home: '+c.cur+fmt(net)+'/month ('+c.ded+'% verified effective deductions)\\nRent: '+c.cur+fmt(rent)+' ('+(net?Math.round(rent/net*100):0)+'% of net)\\nLeft after rent: '+c.cur+fmt(left)+'/month before everyday costs';},
     relocation:function(){var deposit=v('rent')*v('depositMonths');
       var total=deposit+v('rent')+v('flights')+v('shipping')+v('tempHousing')+v('setup');
       return 'Deposit: '+money(deposit)+'\\nFirst month rent: '+money(v('rent'))+'\\nFlights + shipping + temporary housing + setup: '+money(v('flights')+v('shipping')+v('tempHousing')+v('setup'))+'\\nTotal upfront move cost: '+money(total)+'\\nKeep an emergency cushion on top of this.';},
-    currency:function(){var from=FX[Math.min(6,Math.max(0,Math.round(v('fromIndex'))))],to=FX[Math.min(6,Math.max(0,Math.round(v('toIndex'))))];
+    currency:function(){var from=FX[Math.min(FX.length-1,Math.max(0,Math.round(v('fromIndex'))))],to=FX[Math.min(FX.length-1,Math.max(0,Math.round(v('toIndex'))))];
       var converted=v('amount')/from[1]*to[1],after=converted*(1-v('markupPct')/100);
-      return money2(v('amount'))+' '+from[0]+' = '+money2(converted)+' '+to[0]+' at dated benchmark rates\\nBenchmark rate: 1 '+from[0]+' = '+(to[1]/from[1]).toFixed(4)+' '+to[0]+'\\nAfter a '+v('markupPct')+'% bank markup: '+money2(after)+' '+to[0]+' (markup keeps '+money2(converted-after)+' '+to[0]+')\\nBenchmark snapshot, not a live feed.';},
+      return fmt2(v('amount'))+' '+from[0]+' = '+fmt2(converted)+' '+to[0]+' at dated benchmark rates\\nBenchmark rate: 1 '+from[0]+' = '+(to[1]/from[1]).toFixed(4)+' '+to[0]+'\\nAfter a '+v('markupPct')+'% bank markup: '+fmt2(after)+' '+to[0]+' (markup keeps '+fmt2(converted-after)+' '+to[0]+')\\nBenchmark snapshot, not a live feed.';},
     education:function(){var total=v('tuition')*v('years')+v('monthlyLiving')*12*v('years')+v('oneTime');
       return 'Total degree cost: '+money(total)+'\\nTuition: '+money(v('tuition')*v('years'))+'\\nLiving: '+money(v('monthlyLiving')*12*v('years'))+'\\nOne-time: '+money(v('oneTime'))+'\\nSave '+money(total/Math.max(1,v('saveMonths')))+'/month for '+v('saveMonths')+' months to fund it.';},
     wedding:function(){var sub=v('guests')*v('perGuest')+v('venue')+v('other');
@@ -132,9 +136,56 @@ const CALC_JS = `
       return 'Tip: '+money2(tip)+'\\nTotal: '+money2(total)+'\\nPer person ('+v('people')+' people): '+money2(total/Math.max(1,v('people')));}
   };
   function run(){var fn=F[form.getAttribute('data-formula')];if(fn)out.textContent=fn();}
-  form.addEventListener('input',run);run();
+  var curSel=document.getElementById('lw-currency');
+  if(curSel){cur=FX[parseInt(curSel.value,10)||0];
+    curSel.addEventListener('change',function(){
+      var next=FX[parseInt(curSel.value,10)||0],ratio=next[1]/cur[1];cur=next;
+      var inputs=form.querySelectorAll('[data-money]');
+      for(var i=0;i<inputs.length;i++){var val=parseFloat(inputs[i].value)||0;
+        inputs[i].value=next[1]>=50?Math.round(val*ratio):Math.round(val*ratio*100)/100;}
+      var labels=form.querySelectorAll('[data-cur-label]');
+      for(var j=0;j<labels.length;j++)labels[j].textContent=cur[0];
+      run();
+    });}
+  var citySel=document.getElementById('f-cityIndex');
+  if(citySel&&citySel.tagName==='SELECT'){citySel.addEventListener('change',function(){
+    var c=CITIES[parseInt(citySel.value,10)||0],gross=document.getElementById('f-gross');
+    if(gross)gross.value=c.gross;
+    var spans=form.querySelectorAll('[data-city-cur]');
+    for(var k=0;k<spans.length;k++)spans[k].textContent=c.cur.trim();
+    run();
+  });}
+  form.addEventListener('input',run);form.addEventListener('change',run);run();
 })();
 `;
+
+/** Currencies offered by every money calculator (dated Dec 2026 benchmark snapshot in CALC_JS). */
+export const TOOL_CURRENCIES = [
+  'USD', 'GBP', 'EUR', 'AED', 'CAD', 'AUD', 'SAR', 'INR',
+  'JPY', 'KRW', 'CHF', 'SGD', 'NZD', 'ZAR', 'BRL', 'MXN',
+] as const;
+
+const CITY_OPTIONS = ['New York (USD $)', 'London (GBP £)', 'Dubai (AED)', 'Toronto (CAD CA$)', 'Sydney (AUD A$)', 'Berlin (EUR €)'];
+
+/** Fields that hold money amounts — converted when the currency selector changes. */
+const MONEY_FIELDS: Record<string, string[]> = {
+  budget: ['income'],
+  savingsGoal: ['goal', 'saved', 'monthly'],
+  emergencyFund: ['expenses', 'current', 'monthly'],
+  compound: ['principal', 'monthly'],
+  retirement: ['currentSavings', 'monthly', 'desiredMonthly'],
+  loanEmi: ['principal'],
+  mortgage: ['price', 'annualTaxInsurance'],
+  rentVsBuy: ['rent', 'price'],
+  debtPayoff: ['balance', 'payment'],
+  creditCard: ['balance', 'fixedPayment'],
+  salaryCityFit: ['gross', 'rentOverride'],
+  relocation: ['rent', 'flights', 'shipping', 'tempHousing', 'setup'],
+  education: ['tuition', 'monthlyLiving', 'oneTime'],
+  wedding: ['perGuest', 'venue', 'other'],
+  freelance: ['targetIncome'],
+  tip: ['bill'],
+};
 
 function relatedTools(tool: ToolDef): ToolDef[] {
   const same = TOOLS.filter((t) => t.slug !== tool.slug && t.section === tool.section);
@@ -160,7 +211,7 @@ function createToolsHubPage(baseUrl: string): SeoPage {
           <a href="/" class="hover:text-[#167D75]">Home</a> /
           <span class="text-[#102A2E] font-semibold">Tools &amp; Calculators</span>
         </nav>
-        <header class="mb-10">
+        <header class="mb-8">
           <div class="inline-flex items-center space-x-2 px-3 py-1 bg-[#E8F3F1] border border-[#BCE1DC] text-xs font-semibold text-[#167D75] mb-3">
             <span>LivWorthy Tools</span><span>•</span><span>Every calculator on its own page, method shown</span>
           </div>
@@ -178,14 +229,14 @@ function createToolsHubPage(baseUrl: string): SeoPage {
         ${bySection
           .map(
             (g) => `
-        <section class="mb-12">
+        <section class="mb-10">
           <h2 class="text-xl font-bold text-[#102A2E] mb-1"><a href="/${g.section.slug}" class="hover:text-[#167D75]">${escapeHtml(g.section.navLabel)}</a></h2>
           <p class="text-sm text-[#60706D] mb-4">${escapeHtml(g.section.description)}</p>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             ${g.tools
               .map(
                 (t) => `
-            <article class="bg-[#FFFFFF] border border-[#DCE3E0] p-6 hover:border-[#167D75] transition-colors">
+            <article class="bg-[#FFFFFF] border border-[#DCE3E0] p-5 hover:border-[#167D75] transition-colors">
               <h3 class="text-base font-bold text-[#102A2E]"><a href="/tools/${t.slug}" class="hover:text-[#167D75]">${escapeHtml(t.name)}</a></h3>
               <p class="text-sm text-[#60706D] leading-relaxed mt-1">${escapeHtml(t.description)}</p>
             </article>`,
@@ -248,9 +299,54 @@ function createToolsHubPage(baseUrl: string): SeoPage {
   };
 }
 
+const inputCls =
+  'w-full border border-[#B9C6C2] px-3 py-2 text-base text-[#102A2E] bg-white focus:outline-none focus:border-[#167D75]';
+
+function renderField(tool: ToolDef, fld: ToolDef['fields'][number]): string {
+  const isMoney = (MONEY_FIELDS[tool.formula] ?? []).includes(fld.id);
+  const cityCurrency = tool.formula === 'salaryCityFit' && isMoney;
+  const suffix = cityCurrency
+    ? ` <span class="text-[#879895] font-medium">(<span data-city-cur>$</span>)</span>`
+    : isMoney && tool.formula !== 'salaryCityFit'
+      ? ` <span class="text-[#879895] font-medium">(<span data-cur-label>USD</span>)</span>`
+      : fld.suffix
+        ? ` <span class="text-[#879895] font-medium">(${escapeHtml(fld.suffix)})</span>`
+        : '';
+  const label = `<span class="block text-sm font-semibold text-[#102A2E] mb-1">${escapeHtml(fld.label)}${suffix}</span>`;
+  if (fld.id === 'cityIndex' || fld.id === 'fromIndex' || fld.id === 'toIndex') {
+    const options = fld.id === 'cityIndex' ? CITY_OPTIONS : [...TOOL_CURRENCIES];
+    return `
+              <label class="block">${label}
+                <select id="f-${fld.id}" class="${inputCls}">
+                  ${options.map((o, i) => `<option value="${i}"${i === fld.defaultValue ? ' selected' : ''}>${escapeHtml(o)}</option>`).join('')}
+                </select>
+              </label>`;
+  }
+  return `
+              <label class="block">${label}
+                <input id="f-${fld.id}" type="number" inputmode="decimal" value="${fld.defaultValue}" step="${fld.step ?? 1}" min="${fld.min ?? 0}"${isMoney && !cityCurrency ? ' data-money="1"' : ''}
+                  class="${inputCls}" />
+              </label>`;
+}
+
 function createToolPage(baseUrl: string, tool: ToolDef): SeoPage {
   const url = `${baseUrl}/tools/${tool.slug}`;
   const section = CONTENT_SECTIONS.find((s) => s.slug === tool.section);
+  const hasMoney = (MONEY_FIELDS[tool.formula] ?? []).length > 0;
+  const currencyBar =
+    hasMoney && tool.formula !== 'salaryCityFit'
+      ? `<div class="flex flex-wrap items-center gap-3 mb-5 pb-5 border-b border-[#DCE3E0]">
+              <label for="lw-currency" class="text-sm font-semibold text-[#102A2E]">Currency</label>
+              <select id="lw-currency" class="border border-[#B9C6C2] px-3 py-2 text-base text-[#102A2E] bg-white focus:outline-none focus:border-[#167D75]">
+                ${TOOL_CURRENCIES.map((c, i) => `<option value="${i}"${i === 0 ? ' selected' : ''}>${c}</option>`).join('')}
+              </select>
+              <span class="text-xs text-[#60706D]">Amounts convert at LivWorthy's dated benchmark rates (Dec 2026 snapshot, not live).</span>
+            </div>`
+      : '';
+  const currencyNote =
+    tool.formula === 'taxComparison' || tool.formula === 'salaryCityFit'
+      ? `<p class="mt-4 text-xs text-[#60706D]">Currency follows the city you pick — verified tax and rent figures are in that city's own currency.</p>`
+      : '';
 
   const body = `
     <div class="min-h-screen bg-[#F7F8F5]">
@@ -261,7 +357,7 @@ function createToolPage(baseUrl: string, tool: ToolDef): SeoPage {
           <a href="/${tool.section}" class="hover:text-[#167D75]">${escapeHtml(tool.sectionLabel)}</a> /
           <span class="text-[#102A2E] font-semibold">${escapeHtml(tool.name)}</span>
         </nav>
-        <header class="mb-10">
+        <header class="mb-8">
           <div class="flex flex-wrap items-center gap-2 mb-3">
             <span class="inline-flex items-center px-3 py-1 bg-[#E8F3F1] border border-[#BCE1DC] text-xs font-semibold text-[#167D75]">${escapeHtml(tool.sectionLabel)}</span>
             <span class="text-xs text-[#879895]">By LivWorthy • Last updated ${UPDATED} • Formula shown below</span>
@@ -270,20 +366,13 @@ function createToolPage(baseUrl: string, tool: ToolDef): SeoPage {
           <p class="mt-3 text-base text-[#60706D] leading-relaxed">${escapeHtml(tool.description)}</p>
         </header>
 
-        <section aria-label="Calculator" class="bg-[#FFFFFF] border border-[#DCE3E0] p-6 mb-12">
+        <section aria-label="Calculator" class="bg-[#FFFFFF] border border-[#DCE3E0] p-6 mb-10">
           <form id="lw-tool-form" data-formula="${tool.formula}">
+            ${currencyBar}
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              ${tool.fields
-                .map(
-                  (fld) => `
-              <label class="block">
-                <span class="block text-sm font-semibold text-[#102A2E] mb-1">${escapeHtml(fld.label)}${fld.suffix ? ` <span class="text-[#879895] font-medium">(${escapeHtml(fld.suffix)})</span>` : ''}</span>
-                <input id="f-${fld.id}" type="number" inputmode="decimal" value="${fld.defaultValue}" step="${fld.step ?? 1}" min="${fld.min ?? 0}"
-                  class="w-full border border-[#B9C6C2] px-3 py-2 text-base text-[#102A2E] bg-white focus:outline-none focus:border-[#167D75]" />
-              </label>`,
-                )
-                .join('')}
+              ${tool.fields.map((fld) => renderField(tool, fld)).join('')}
             </div>
+            ${currencyNote}
           </form>
           <div class="mt-6 bg-[#102A2E] text-white p-6">
             <div class="text-[11px] font-bold tracking-wide uppercase text-[#BCE1DC] mb-2">Your result</div>
@@ -292,14 +381,14 @@ function createToolPage(baseUrl: string, tool: ToolDef): SeoPage {
           <p class="mt-3 text-xs text-[#60706D]">Use the SHARE and DOWNLOAD buttons on the side to send or save this result as a card.</p>
         </section>
 
-        <section class="mb-12">
+        <section class="mb-10">
           <h2 class="text-2xl font-bold text-[#102A2E] mb-3">How this calculator works</h2>
           <p class="text-[15px] text-[#334D4A] leading-relaxed mb-3">${renderInline(tool.method)}</p>
           <p class="text-[15px] text-[#334D4A] leading-relaxed mb-3">${renderInline(tool.example)}</p>
           ${tool.explain.map((para) => `<p class="text-[15px] text-[#334D4A] leading-relaxed mb-3">${renderInline(para)}</p>`).join('')}
         </section>
 
-        <section class="bg-[#FFFFFF] border border-[#DCE3E0] p-6 mb-12">
+        <section class="bg-[#FFFFFF] border border-[#DCE3E0] p-6 mb-10">
           <h2 class="text-lg font-bold text-[#102A2E] mb-1">Also see — guides behind these numbers</h2>
           <p class="text-sm text-[#60706D] mb-4">Ye bhi dekh lo: the ${escapeHtml(tool.sectionLabel)} guides and related pages that explain the inputs.</p>
           <div class="flex flex-wrap gap-2 text-sm">
@@ -308,7 +397,7 @@ function createToolPage(baseUrl: string, tool: ToolDef): SeoPage {
           </div>
         </section>
 
-        <section class="bg-[#FFFFFF] border border-[#DCE3E0] p-6 mb-12">
+        <section class="bg-[#FFFFFF] border border-[#DCE3E0] p-6 mb-10">
           <h2 class="text-lg font-bold text-[#102A2E] mb-3">Related calculators</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
             ${relatedTools(tool)

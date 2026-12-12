@@ -22,7 +22,7 @@ export const HomeNewsBlog: React.FC = () => {
   const posts = [...BLOG_POSTS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
 
   return (
-    <div className="space-y-12 mt-12 pt-8 border-t border-[#DCE3E0]">
+    <div className="space-y-14 mt-14 pt-10 border-t border-[#DCE3E0]">
       {/* News: finance news through the salary / cost-of-living angle */}
       <section aria-label="Salary and cost-of-living news">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
@@ -30,7 +30,7 @@ export const HomeNewsBlog: React.FC = () => {
             <span className="text-xs font-bold uppercase tracking-wider text-[#167D75] flex items-center gap-1.5">
               <Newspaper className="w-3.5 h-3.5" /> News
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#102A2E] mt-1 tracking-tight">
+            <h2 className="text-xl sm:text-2xl font-extrabold text-[#102A2E] mt-1 tracking-tight">
               What Changed for Your Paycheck
             </h2>
             <p className="text-sm text-[#60706D] mt-2 max-w-2xl leading-relaxed">
@@ -40,11 +40,11 @@ export const HomeNewsBlog: React.FC = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {news.map((item) => (
             <article
               key={item.id}
-              className="bg-white border border-[#DCE3E0] p-6 shadow-xs flex flex-col justify-between hover:border-[#167D75] transition-all"
+              className="bg-white border border-[#DCE3E0] p-5 flex flex-col justify-between hover:border-[#167D75] transition-all"
             >
               <div>
                 <time dateTime={item.date} className="text-xs font-semibold text-[#60706D]">
@@ -86,7 +86,7 @@ export const HomeNewsBlog: React.FC = () => {
             <span className="text-xs font-bold uppercase tracking-wider text-[#167D75] flex items-center gap-1.5">
               <BookOpen className="w-3.5 h-3.5" /> Blog
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#102A2E] mt-1 tracking-tight">
+            <h2 className="text-xl sm:text-2xl font-extrabold text-[#102A2E] mt-1 tracking-tight">
               Latest Salary &amp; Cost-of-Living Guides
             </h2>
           </div>
@@ -99,11 +99,11 @@ export const HomeNewsBlog: React.FC = () => {
           </a>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {posts.map((post) => (
             <article
               key={post.slug}
-              className="bg-white border border-[#DCE3E0] p-6 shadow-xs flex flex-col justify-between hover:border-[#167D75] transition-all"
+              className="bg-white border border-[#DCE3E0] p-5 flex flex-col justify-between hover:border-[#167D75] transition-all"
             >
               <div>
                 <div className="flex items-center justify-between text-xs font-semibold text-[#60706D] mb-3">
@@ -140,7 +140,7 @@ export const HomeNewsBlog: React.FC = () => {
           <span className="text-xs font-bold uppercase tracking-wider text-[#167D75] flex items-center gap-1.5">
             <BookOpen className="w-3.5 h-3.5" /> Guides by Topic
           </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#102A2E] mt-1 tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-extrabold text-[#102A2E] mt-1 tracking-tight">
             Finance Is in Everything — Every Section, Real Numbers
           </h2>
           <p className="text-sm text-[#60706D] mt-2 max-w-2xl leading-relaxed">
@@ -169,11 +169,11 @@ export const HomeNewsBlog: React.FC = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {CONTENT_SECTIONS.map((section) => (
             <article
               key={section.slug}
-              className="bg-white border border-[#DCE3E0] p-6 shadow-xs flex flex-col justify-between hover:border-[#167D75] transition-all"
+              className="bg-white border border-[#DCE3E0] p-5 flex flex-col justify-between hover:border-[#167D75] transition-all"
             >
               <div>
                 <h3 className="text-lg font-bold text-[#102A2E] leading-snug">

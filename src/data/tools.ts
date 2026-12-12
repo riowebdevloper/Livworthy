@@ -341,7 +341,7 @@ export const TOOLS: ToolDef[] = [
     description:
       'Compare total deductions, take-home pay, rent and savings across New York, London, Dubai, Toronto, Sydney and Berlin on verified flagship salaries.',
     formula: 'taxComparison',
-    fields: [f('cityIndex', 'City (0 NYC, 1 London, 2 Dubai, 3 Toronto, 4 Sydney, 5 Berlin)', 0, '', 1)],
+    fields: [f('cityIndex', 'City', 0, '', 1)],
     method:
       'Method: verified 2026 statutory computations for flagship salaries (NYC $100,000: 29.3% deductions, $5,894/mo net; London £75,000: 27.9%, £4,505; Dubai AED 300,000: 0%, AED 25,000; Toronto CA$100,000: 25.8%, CA$6,184; Sydney A$120,000: 24.1%, A$7,590; Berlin €80,000: 39.9%, €4,004), with sourced 2026 rents. Framed for 2027 planning; rates can change. For your exact salary use the [salary after tax calculator](/salary-after-tax).',
     example:
@@ -365,8 +365,8 @@ export const TOOLS: ToolDef[] = [
       'Enter a gross salary in a flagship city and see estimated take-home, rent and what is left — using verified effective deduction rates.',
     formula: 'salaryCityFit',
     fields: [
-      f('cityIndex', 'City (0 NYC, 1 London, 2 Dubai, 3 Toronto, 4 Sydney, 5 Berlin)', 0, '', 1),
-      f('gross', 'Gross annual salary (local currency)', 100000),
+      f('cityIndex', 'City', 0, '', 1),
+      f('gross', 'Gross annual salary', 100000),
       f('rentOverride', 'Monthly rent override (0 = verified city rent)', 0),
     ],
     method:
@@ -419,16 +419,16 @@ export const TOOLS: ToolDef[] = [
     section: 'banking',
     sectionLabel: 'Banking & Tools',
     description:
-      'Convert between USD, GBP, EUR, AED, CAD, AUD and SAR using LivWorthy’s dated benchmark rates, and see what a bank markup really costs.',
+      'Convert between 16 major currencies (USD, GBP, EUR, AED, CAD, AUD, SAR, INR, JPY, KRW, CHF, SGD, NZD, ZAR, BRL, MXN) using LivWorthy’s dated benchmark rates, and see what a bank markup really costs.',
     formula: 'currency',
     fields: [
       f('amount', 'Amount', 5894),
-      f('fromIndex', 'From (0 USD, 1 GBP, 2 EUR, 3 AED, 4 CAD, 5 AUD, 6 SAR)', 0, '', 1),
-      f('toIndex', 'To (0 USD, 1 GBP, 2 EUR, 3 AED, 4 CAD, 5 AUD, 6 SAR)', 1, '', 1),
+      f('fromIndex', 'From currency', 0, '', 1),
+      f('toIndex', 'To currency', 1, '', 1),
       f('markupPct', 'Bank markup to model', 2, '%', 0.1),
     ],
     method:
-      'Method: converted = amount ÷ rate[from] × rate[to] using LivWorthy’s dated benchmark snapshot (1 USD = 0.79 GBP, 0.92 EUR, 3.6725 AED pegged, 1.36 CAD, 1.52 AUD, 3.75 SAR pegged) — clearly dated benchmark rates, not a live feed. The markup line shows what a bank or transfer service keeps when it shades the rate by your chosen percentage.',
+      'Method: converted = amount ÷ rate[from] × rate[to] using LivWorthy’s dated benchmark snapshot (December 2026 reference rates, rounded: 1 USD = 0.79 GBP, 0.92 EUR, 3.6725 AED pegged, 1.36 CAD, 1.52 AUD, 3.75 SAR pegged, 92.4 INR, 161 JPY, 1,325 KRW, 0.86 CHF, 1.30 SGD, 1.85 NZD, 17.5 ZAR, 5.74 BRL, 19.9 MXN) — clearly dated benchmark rates, not a live feed. The markup line shows what a bank or transfer service keeps when it shades the rate by your chosen percentage.',
     example:
       'Worked example: $5,894 at the benchmark 0.79 GBP per USD converts to about £4,656. A 2% markup quietly keeps about £93 of that — often more than the advertised transfer fee.',
     explain: [

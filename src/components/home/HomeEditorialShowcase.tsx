@@ -6,7 +6,7 @@ export const HomeEditorialShowcase: React.FC = () => {
   const { dict } = useI18n();
 
   return (
-    <div className="space-y-12 mt-12 pt-8 border-t border-[#DCE3E0]">
+    <div className="space-y-14 mt-14 pt-10 border-t border-[#DCE3E0]">
       {/* Featured Empirical Research & Benchmark Studies (AdSense E-E-A-T Quality Centerpiece) */}
       <section>
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
@@ -14,7 +14,7 @@ export const HomeEditorialShowcase: React.FC = () => {
             <span className="text-xs font-bold uppercase tracking-wider text-[#167D75]">
               Original Research & Economics
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#102A2E] mt-1 tracking-tight">
+            <h2 className="text-xl sm:text-2xl font-extrabold text-[#102A2E] mt-1 tracking-tight">
               Featured Empirical Benchmark Reports
             </h2>
           </div>
@@ -27,9 +27,9 @@ export const HomeEditorialShowcase: React.FC = () => {
           </a>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {/* Report A */}
-          <article className="bg-white rounded-2xl border border-[#DCE3E0] p-6 shadow-xs flex flex-col justify-between hover:border-[#167D75] transition-all">
+          <article className="bg-white rounded-xl border border-[#DCE3E0] p-5 flex flex-col justify-between hover:border-[#167D75] transition-all">
             <div>
               <div className="flex items-center justify-between text-xs font-semibold text-[#60706D] mb-3">
                 <span className="bg-[#DDF2EC] text-[#0D625B] px-2.5 py-1 uppercase tracking-wider font-bold">
@@ -59,7 +59,7 @@ export const HomeEditorialShowcase: React.FC = () => {
           </article>
 
           {/* Report B */}
-          <article className="bg-white rounded-2xl border border-[#DCE3E0] p-6 shadow-xs flex flex-col justify-between hover:border-[#167D75] transition-all">
+          <article className="bg-white rounded-xl border border-[#DCE3E0] p-5 flex flex-col justify-between hover:border-[#167D75] transition-all">
             <div>
               <div className="flex items-center justify-between text-xs font-semibold text-[#60706D] mb-3">
                 <span className="bg-[#DDF2EC] text-[#0D625B] px-2.5 py-1 uppercase tracking-wider font-bold">
@@ -89,7 +89,7 @@ export const HomeEditorialShowcase: React.FC = () => {
           </article>
 
           {/* Report C */}
-          <article className="bg-white rounded-2xl border border-[#DCE3E0] p-6 shadow-xs flex flex-col justify-between hover:border-[#167D75] transition-all">
+          <article className="bg-white rounded-xl border border-[#DCE3E0] p-5 flex flex-col justify-between hover:border-[#167D75] transition-all">
             <div>
               <div className="flex items-center justify-between text-xs font-semibold text-[#60706D] mb-3">
                 <span className="bg-[#DDF2EC] text-[#0D625B] px-2.5 py-1 uppercase tracking-wider font-bold">
@@ -127,7 +127,7 @@ export const HomeEditorialShowcase: React.FC = () => {
             <span className="text-xs font-bold uppercase tracking-wider text-[#167D75]">
               Editorial Guides & City Benchmarks
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#102A2E] mt-1 tracking-tight">
+            <h2 className="text-xl sm:text-2xl font-extrabold text-[#102A2E] mt-1 tracking-tight">
               Flagship Metropolitan Salary Guides
             </h2>
           </div>
@@ -140,8 +140,8 @@ export const HomeEditorialShowcase: React.FC = () => {
           </a>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <article className="bg-white rounded-xl border border-[#DCE3E0] p-5 shadow-xs hover:border-[#167D75] transition-all">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <article className="bg-white rounded-xl border border-[#DCE3E0] p-5 hover:border-[#167D75] transition-all">
             <span className="text-[11px] font-bold text-[#167D75] uppercase tracking-wider">New York City · US</span>
             <h3 className="text-base font-bold text-[#102A2E] mt-1">
               <a href="/guides/nyc-100k" className="hover:text-[#167D75]">Is $100,000 a Good Salary in New York City?</a>
@@ -155,7 +155,7 @@ export const HomeEditorialShowcase: React.FC = () => {
             </div>
           </article>
 
-          <article className="bg-white rounded-xl border border-[#DCE3E0] p-5 shadow-xs hover:border-[#167D75] transition-all">
+          <article className="bg-white rounded-xl border border-[#DCE3E0] p-5 hover:border-[#167D75] transition-all">
             <span className="text-[11px] font-bold text-[#167D75] uppercase tracking-wider">London · United Kingdom</span>
             <h3 className="text-base font-bold text-[#102A2E] mt-1">
               <a href="/guides/london-75k" className="hover:text-[#167D75]">Is £75,000 a Good Salary in London?</a>
@@ -169,7 +169,7 @@ export const HomeEditorialShowcase: React.FC = () => {
             </div>
           </article>
 
-          <article className="bg-white rounded-xl border border-[#DCE3E0] p-5 shadow-xs hover:border-[#167D75] transition-all">
+          <article className="bg-white rounded-xl border border-[#DCE3E0] p-5 hover:border-[#167D75] transition-all">
             <span className="text-[11px] font-bold text-[#167D75] uppercase tracking-wider">Berlin · Germany</span>
             <h3 className="text-base font-bold text-[#102A2E] mt-1">
               <a href="/guides/berlin-80k" className="hover:text-[#167D75]">Is €80,000 a Good Salary in Berlin?</a>
@@ -183,7 +183,7 @@ export const HomeEditorialShowcase: React.FC = () => {
             </div>
           </article>
 
-          <article className="bg-white rounded-xl border border-[#DCE3E0] p-5 shadow-xs hover:border-[#167D75] transition-all">
+          <article className="bg-white rounded-xl border border-[#DCE3E0] p-5 hover:border-[#167D75] transition-all">
             <span className="text-[11px] font-bold text-[#167D75] uppercase tracking-wider">Dubai · United Arab Emirates</span>
             <h3 className="text-base font-bold text-[#102A2E] mt-1">
               <a href="/guides/dubai-300k" className="hover:text-[#167D75]">Is 300,000 AED a Good Salary in Dubai?</a>
@@ -197,7 +197,7 @@ export const HomeEditorialShowcase: React.FC = () => {
             </div>
           </article>
 
-          <article className="bg-white rounded-xl border border-[#DCE3E0] p-5 shadow-xs hover:border-[#167D75] transition-all">
+          <article className="bg-white rounded-xl border border-[#DCE3E0] p-5 hover:border-[#167D75] transition-all">
             <span className="text-[11px] font-bold text-[#167D75] uppercase tracking-wider">Toronto · Canada</span>
             <h3 className="text-base font-bold text-[#102A2E] mt-1">
               <a href="/guides/toronto-100k" className="hover:text-[#167D75]">Is CA$100,000 a Good Salary in Toronto?</a>
@@ -211,7 +211,7 @@ export const HomeEditorialShowcase: React.FC = () => {
             </div>
           </article>
 
-          <article className="bg-white rounded-xl border border-[#DCE3E0] p-5 shadow-xs hover:border-[#167D75] transition-all">
+          <article className="bg-white rounded-xl border border-[#DCE3E0] p-5 hover:border-[#167D75] transition-all">
             <span className="text-[11px] font-bold text-[#167D75] uppercase tracking-wider">Sydney · Australia</span>
             <h3 className="text-base font-bold text-[#102A2E] mt-1">
               <a href="/guides/sydney-120k" className="hover:text-[#167D75]">Is A$120,000 a Good Salary in Sydney?</a>
@@ -228,7 +228,7 @@ export const HomeEditorialShowcase: React.FC = () => {
       </section>
 
       {/* Algorithmic & Data Integrity Charter */}
-      <section className="p-6 bg-slate-50 rounded-2xl border border-slate-200">
+      <section className="p-5 bg-slate-50 rounded-xl border border-slate-200">
         <h2 className="text-xl font-bold text-[#102A2E] mb-2">Algorithmic & Data Integrity Charter</h2>
         <p className="text-sm text-slate-700 leading-relaxed mb-4">
           All financial outputs across LivWorthy are computed deterministically from verified statutory schedules (IRS, HMRC, CRA, ATO, Destatis) and official consumer price indices. We maintain a strict Zero-AI Math Policy: machine learning is never used to guess, estimate, or hallucinate tax liabilities or cost calculations.
