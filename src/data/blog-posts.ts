@@ -791,6 +791,82 @@ export const BLOG_POSTS: BlogPost[] = [
       { label: 'Salary-to-Rent Index', href: '/reports/salary-to-rent-index', kind: 'report' },
     ],
   },
+  {
+    slug: '25-dollars-an-hour-how-much-a-year-2027',
+    title: '$25 an Hour Is How Much a Year? The 2027 Math, Checked',
+    description: '$25 an hour is $52,000 a year full-time before tax. A bill introduced in Congress on 9 December 2026 would phase the federal minimum wage to $25 — here is what that salary really allows in rent, and what it does not.',
+    excerpt: 'A bill in Congress would take the US federal minimum wage from $7.25 to $25 an hour. That is $52,000 a year full-time — a life-changing jump on paper. But would it actually cover rent in an expensive city? We ran the month.',
+    date: '2026-12-12',
+    category: 'Salary Basics',
+    readingMinutes: 6,
+    heroStats: [
+      { label: '$25 an hour, full-time', value: '$52,000 a year', note: '2,080 hours, before tax' },
+      { label: 'Federal floor today', value: '$7.25 an hour', note: 'Unchanged since 2009 · $15,080 a year' },
+      { label: 'The gap', value: '+$36,920 a year', note: 'Gross, before deductions' },
+      { label: 'Rent budget at 30%', value: '$1,300 a month', note: 'Typical NYC 1-bed rent: $2,655' },
+    ],
+    sections: [
+      {
+        heading: 'The short answer',
+        paragraphs: [
+          '$25 an hour is $52,000 a year if you work full-time — forty hours a week, fifty-two weeks a year, which is 2,080 hours. That is the gross figure, before tax and payroll deductions take their share, and it assumes no unpaid time off. Work fewer hours and the annual number falls in direct proportion: at thirty hours a week, the same rate pays $39,000 a year.',
+          'Why does this number suddenly matter? Because on 9 December 2026, Representatives James Clyburn, Troy Carter and Bennie Thompson introduced the [Working Families Living Wage Act](https://clyburn.house.gov/congressmen-clyburn-carter-thompson-introduce-the-working-families-living-wage-act-to-provide-workers-with-long-overdue-raise/), a bill that would raise the US federal minimum wage from $7.25 to $25 an hour in steps. To be clear up front: it is a proposal, not law. Nothing about your next paycheck changes because this bill exists. But the question it raises is worth answering properly, because $52,000 is exactly the kind of salary where rent decides everything.',
+          'So this guide does two things. First, the honest conversion: what $25 an hour means a week, a month and a year. Second, the part most headlines skip: what that salary can actually carry in rent in 2027, using the same take-home-first method we apply to every city on LivWorthy. Start with the paycheck, not the press release.',
+        ],
+      },
+      {
+        heading: 'What the bill would actually do',
+        paragraphs: [
+          'The federal minimum wage has sat at $7.25 an hour since 2009, a fact the bill sponsors lead with in their [announcement of the Working Families Living Wage Act](https://clyburn.house.gov/congressmen-clyburn-carter-thompson-introduce-the-working-families-living-wage-act-to-provide-workers-with-long-overdue-raise/). At full-time hours, $7.25 pays $15,080 a year before tax — a figure that has not moved in well over a decade while rents have climbed every year. The [US Department of Labor](https://www.dol.gov/agencies/whd/minimum-wage) maintains the current federal and state minimum wage tables, and many states already set floors well above $7.25; your state rate, if higher, is the one that governs your paycheck today.',
+          'Under the proposal, the federal floor would phase upward after enactment: $15 an hour within six months, then $18.33 at twelve months, $21.67 at eighteen months, and the full $25 at twenty-four months. Tipped wages would rise to $7.34 and the youth wage to $14.66 under the same proposal. Those steps matter for planning: even in the fastest scenario, $25 an hour would not arrive in 2027 paychecks — it would land roughly two years after the bill became law, and the bill has only just been introduced.',
+          'That timeline is exactly why we frame this as 2027 math rather than 2027 news. If you are budgeting for next year, budget on the wage you actually earn and the minimum your state actually sets. Then, separately, it is worth understanding what a $52,000 salary would and would not fix — because that tells you how much of the affordability problem is wages, and how much of it is rent.',
+        ],
+      },
+      {
+        heading: 'The conversion, without the tricks',
+        paragraphs: [
+          'Here is $25 an hour at every horizon people actually budget in. Per week at forty hours: $1,000 gross. Per two-week paycheck: $2,000 gross. Per month, averaged across the year: about $4,333 gross. Per year: $52,000. Compare that with the current federal floor: $7.25 an hour is $290 a week, about $1,257 a month, and $15,080 a year. The difference between the two floors, full-time, is $36,920 a year before tax.',
+          'Now the part that decides your life: none of those figures is what lands in your account. Federal income tax, Social Security and Medicare come off first, and most states add their own income tax. The exact take-home depends on your state, filing status and deductions, which is why we built the [salary after tax calculator](/salary-after-tax) — run $52,000 through your own state and look at the monthly figure that survives. That surviving figure, not $4,333, is the one your rent has to fit inside.',
+          'This gross-versus-net gap is the single most common budgeting mistake we see, at every salary level. A $100,000 offer in New York City, for example, lands at $5,894 a month after 29.3% in deductions. The same discipline applies at $52,000: judge the salary by the receipt. If you remember one line from this guide, make it that one.',
+        ],
+      },
+      {
+        heading: 'What rent can $52,000 carry?',
+        paragraphs: [
+          'The oldest rule in personal finance says keep rent at or below 30% of gross income. On $52,000, 30% is $15,600 a year — a rent budget of $1,300 a month. We explain where that rule helps and where it misleads in our guide to [how much of your salary should go to rent](/blog/how-much-of-your-salary-should-go-to-rent), but as a first screen it is useful: $1,300 a month is a real apartment in many American cities, and a fantasy in a few famous ones.',
+          'New York is the honest stress test. A typical one-bedroom there rents for about $2,655 a month — more than double the $1,300 budget, and about 61% of the gross monthly pay at $25 an hour, before tax has even been deducted. Even a $100,000 salary in New York, landing at $5,894 a month, sees that same rent take 45.0% of take-home pay. Our [Salary-to-Rent Index](/reports/salary-to-rent-index) shows the same pattern city by city: in the most expensive markets, rent share, not the wage alone, is what breaks the month.',
+          'Flip it around and the picture brightens. In a city where a decent one-bedroom rents near $1,300, a $52,000 salary starts to look like a genuinely workable life: rent inside the rule, room for groceries, transport and bills, and something left to save. That is the real story of this bill. It would not make Manhattan affordable on minimum wage. It would make a large part of the country affordable on it — which, for a wage floor, is rather the point.',
+        ],
+      },
+      {
+        heading: 'What to do with this in 2027',
+        paragraphs: [
+          'First, do not budget on a bill. Until something passes, your state minimum wage and your actual hourly rate are the numbers that govern 2027. If your state raises its floor on 1 January, that change is real money; a proposal in Congress is not, however welcome it would be. We track verified wage and rent news on the LivWorthy homepage precisely so you can tell the two apart.',
+          'Second, run your own conversion the take-home way. Take your hourly rate, multiply by your real weekly hours and fifty-two weeks, then put the annual figure through the [salary after tax calculator](/salary-after-tax) for your state. Divide the monthly take-home by three: that is a rent ceiling you can actually breathe inside. If your current rent sits above it, the gap between the two numbers is the size of the problem — and it is usually a rent problem and a wage problem at once.',
+          'Third, if you are choosing where to live in 2027, compare cities by rent share of take-home pay, not by headline salary. The [Salary Needed calculator](/salary-needed) works backwards from the life you want to the salary that funds it, city by city. A $52,000 salary with $1,300 rent beats a bigger salary with rent eating half the paycheck, every single month, and the arithmetic in this guide is how you prove it before you sign a lease.',
+        ],
+      },
+      {
+        heading: 'Frequently asked questions',
+        paragraphs: [
+          'How much is $25 an hour a year? Full-time at forty hours a week for fifty-two weeks, $25 an hour is $52,000 a year before tax — about $4,333 a month gross, $2,000 per two-week paycheck. Fewer hours means proportionally less: thirty hours a week pays $39,000 a year.',
+          'Is the $25 minimum wage law in 2027? No. The Working Families Living Wage Act was introduced in Congress on 9 December 2026 and is a proposal, not law. It would phase the federal minimum from $7.25 — unchanged since 2009 — to $15 within six months of enactment and $25 within twenty-four months, with tipped wages at $7.34 and youth wages at $14.66. Your state minimum wage is what applies until anything passes.',
+          'How much rent can I afford on $52,000? Using the 30% rule on gross pay, about $1,300 a month. Judge it against take-home pay for a stricter test: run $52,000 through the salary after tax calculator for your state, and keep rent near a third of what actually lands. A typical New York one-bedroom at $2,655 a month sits far above that budget.',
+          'How does $25 an hour compare with the current federal minimum? The current floor, $7.25 an hour, pays $15,080 a year full-time. The proposed $25 pays $52,000 — a gross difference of $36,920 a year. That gap is the whole debate: whether a full-time wage floor should cover a normal life in a normal city.',
+        ],
+      },
+    ],
+    callout: {
+      title: 'The one-line version',
+      text: '$25 an hour is $52,000 a year full-time before tax — a proposed federal floor, not law yet — and at the 30% rule it carries about $1,300 a month in rent.',
+    },
+    related: [
+      { label: 'Salary After Tax Calculator', href: '/salary-after-tax', kind: 'calculator' },
+      { label: 'Salary Needed Calculator', href: '/salary-needed', kind: 'calculator' },
+      { label: 'How Much of Your Salary Should Go to Rent?', href: '/blog/how-much-of-your-salary-should-go-to-rent', kind: 'guide' },
+      { label: 'Salary-to-Rent Index', href: '/reports/salary-to-rent-index', kind: 'report' },
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {

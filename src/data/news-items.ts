@@ -25,6 +25,18 @@ export interface NewsItem {
 
 export const NEWS_ITEMS: NewsItem[] = [
   {
+    id: 'h1b-prevailing-wage-final-rule-2026-12-11',
+    headline: 'H-1B prevailing wages jump from 9 February 2027 — every level rises sharply',
+    date: '2026-12-11',
+    summary:
+      'The US Department of Labor published a final rule on 11 December 2026 raising H-1B prevailing wage levels, effective for filings on or after 9 February 2027. Level 1 moves from the 17th to the 34th percentile (+33.39%), Level 2 from the 34th to the 52nd (+24.47%), Level 3 from the 50th to the 70th (+20.79%) and Level 4 from the 67th to the 88th (+21.68%).',
+    salaryAngle:
+      'What it means for your salary: an H-1B offer priced at the old wage levels may no longer clear the bar in 2027 — the same job, in the same city, will need a materially higher salary to file. If you are negotiating a 2027 start, check which wage level your role falls under and what the new percentile pays before you judge the offer.',
+    sourceName: 'SHRM (DOL final rule report)',
+    sourceUrl: 'https://www.shrm.org/topics-tools/news/talent-acquisition/dol-final-rule-to-raise-h-1b-wage-requirements',
+    internalLink: { label: 'Check your take-home pay', url: '/salary-after-tax' },
+  },
+  {
     id: 'us-cpi-rent-2026-12-10',
     headline: 'US inflation is 3.7% \u2014 and rent is still climbing',
     date: '2026-12-10',
