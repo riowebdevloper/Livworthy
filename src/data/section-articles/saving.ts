@@ -113,5 +113,123 @@ export const SAVING_ARTICLES: SectionArticle[] = [
         "kind": "guide"
       }
     ]
+  },
+  {
+    "callout": {
+      "text": "Every sinking fund needs three things: a name, a due date, and an annual cost divided by the months left. If a pot has no date, it is probably emergency money or investing money — label it as what it is, and it will stop being spent on the wrong thing.",
+      "title": "Name it, date it, divide it"
+    },
+    "category": "Saving & Emergency Funds",
+    "date": "2026-12-12",
+    "description": "How sinking funds turn irregular expenses into calm monthly amounts in 2027, where to keep them, and what high-yield savings really adds versus an average account.",
+    "excerpt": "Insurance, gifts, repairs, holidays: the expenses that wreck a month are rarely surprises. A sinking fund makes them boring, monthly, and already paid for.",
+    "heroStats": [
+      {
+        "label": "Average US savings rate",
+        "note": "FDIC national rate, November 2026",
+        "value": "0.39% APY"
+      },
+      {
+        "label": "Berlin monthly saving",
+        "note": "51.6% of €4,004 net on €80K, 2026-27",
+        "value": "€2,066/mo"
+      },
+      {
+        "label": "Dubai monthly saving",
+        "note": "36.4% of AED 25,000 net on AED 300K, 2026-27",
+        "value": "AED 9,108/mo"
+      }
+    ],
+    "readingMinutes": 7,
+    "related": [
+      {
+        "href": "/tools/savings-goal-calculator",
+        "kind": "calculator",
+        "label": "Savings goal tool"
+      },
+      {
+        "href": "/tools/emergency-fund-calculator",
+        "kind": "calculator",
+        "label": "Emergency fund tool"
+      },
+      {
+        "href": "/guides/berlin-80k",
+        "kind": "guide",
+        "label": "Berlin on €80K guide"
+      },
+      {
+        "href": "/guides/dubai-300k",
+        "kind": "guide",
+        "label": "Dubai on AED 300K guide"
+      },
+      {
+        "href": "/budgeting",
+        "kind": "guide",
+        "label": "Budgeting section"
+      },
+      {
+        "href": "/investing",
+        "kind": "guide",
+        "label": "Investing section"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Irregular is not the same as unexpected",
+        "paragraphs": [
+          "Most budgets cover the regular month beautifully: rent, bills, groceries, transport. Then December arrives with gifts and travel, the car insurance renews, a phone dies, and the whole plan lands on a credit card. People call these surprises, but over a year they are some of the most predictable spending there is. They are irregular expenses — known costs on an uneven schedule. In 2027, the simplest upgrade to a salary-based budget is a sinking fund: money set aside monthly, in advance, for a named future expense, so the bill is already paid for when it arrives.",
+          "A sinking fund is different from an emergency fund, and you need both. The emergency fund is for true unknowns — job loss, a major repair, a medical bill. A sinking fund is for knowns with a date or a season attached. Mixing them is how emergency funds keep getting raided for holidays. Keep them as separate pots, even if they sit in the same account, and each one can do its job. The [saving section](/saving) covers emergency fund sizing; this guide is about the predictable stuff that quietly breaks otherwise good months."
+        ]
+      },
+      {
+        "bullets": [
+          "Illustrative: $1,200/yr gifts and holidays ÷ 12 = $100/mo.",
+          "Illustrative: $900 insurance every 6 months ÷ 6 = $150/mo.",
+          "Illustrative: $600/yr repairs and annual bills ÷ 12 = $50/mo.",
+          "Total: $300/mo converts three ambushes into one calm payday transfer."
+        ],
+        "heading": "The maths: annual cost divided by twelve",
+        "paragraphs": [
+          "Building a sinking fund is deliberately boring arithmetic. List the irregular expenses you can already name, write what each costs over a year, and divide by twelve. Say, as an illustration, gifts and holidays cost $1,200 a year: that is $100 a month. Car insurance at $900 every six months is $150 a month. Repairs, replacements and annual subscriptions at $600 a year are $50 a month. Together that is $300 a month of spending that was always going to happen — now it leaves on payday in small pieces instead of arriving as one ambush. The [savings goal tool](/tools/savings-goal-calculator) does this division for each goal and tracks the date you will be ready.",
+          "Start with last year's actual spending rather than guesses. Scroll a year of bank and card statements and mark anything that was large, non-monthly, and likely to repeat. Most people find four to eight categories: insurance, holidays and gifts, travel, car costs, home repairs, school or family costs, annual subscriptions, and professional fees. If a bill is due in fewer than twelve months, divide by the months remaining instead — a $900 bill due in six months needs $150 a month starting now, not $75. That one adjustment is the difference between a fund that works and a fund that is always half-ready."
+        ]
+      },
+      {
+        "heading": "Funding it from salary without breaking the month",
+        "paragraphs": [
+          "Where does the money come from? From the same place every other line comes from: take-home pay, allocated on payday before flexible spending starts. How much room you have depends heavily on your city and rent. In our 2026-27 examples, Berlin on €80,000 nets about €4,004 a month with rent of €854 and saves about €2,066 — 51.6% of net — so sinking funds are easy to absorb. Dubai on AED 300,000 nets AED 25,000, pays AED 7,292 in rent and saves AED 9,108, or 36.4% of net. London on £75,000 nets £4,505, pays £1,774 in rent and saves £1,461, about 32.4% of net. Sydney on A$120,000 nets A$7,590, pays A$3,033 and saves A$2,457. Toronto on CA$100,000 nets CA$6,184, pays CA$2,382 and saves CA$2,056.",
+          "If your saving margin is thinner — New York on $100,000 nets $5,894 with $2,655 rent, a 45.0% rent share, is the tight example — start with the single most painful irregular bill and fund only that. One funded category changes the feel of the year, and the habit matters more than covering everything at once. Automate the transfer for payday, label each pot by name, and raise the amount when pay rises. The [budget tool](/tools/budget-calculator) shows whether the transfer fits alongside rent and bills, and the [budgeting section](/budgeting) covers bending the overall split around a high rent share."
+        ]
+      },
+      {
+        "heading": "Where to keep sinking funds in 2027",
+        "paragraphs": [
+          "Sinking funds need two things: separation from everyday spending, and instant access when the bill lands. That rules out investing the money — a fund due in eight months should not depend on markets behaving — and it rules out leaving it mixed into a current account where it looks spendable. A separate savings account, ideally with named sub-pots or buckets, is the standard answer. Keep the emergency fund separate again, or clearly labelled, so a holiday never quietly spends the job-loss cushion.",
+          "This is where high-yield savings accounts earn their place. The [FDIC's national rate for savings accounts was 0.39% APY in November 2026](https://www.fdic.gov/resources/bankers/national-rates/index.html), a deposit-weighted average dragged down by large banks paying almost nothing. Competitive high-yield accounts pay materially more, though rates are variable and change over time, so check the current APY, any minimums, and withdrawal terms before opening one. As labelled illustrative maths: $10,000 held for a year at 4.00% APY earns about $400, while the same $10,000 at 0.39% earns about $39. The account choice will not make you rich, but leaving a growing sinking-fund balance at near-zero interest is a quiet, avoidable leak."
+        ]
+      },
+      {
+        "heading": "Sinking funds versus debt and investing",
+        "paragraphs": [
+          "A fair question: should you build sinking funds while carrying expensive card debt? Mostly, sequence matters. A small starter buffer and the nearest known bill come first, because an unfunded insurance renewal going onto a card restarts the debt you are trying to clear. After that, high-interest debt usually beats extra saving, since paying off a card at a high APR is a guaranteed return equal to that rate. The [debt section](/debt) and the [debt payoff tool](/tools/debt-payoff-calculator) set out the order, and the [credit card payoff tool](/tools/credit-card-payoff-calculator) shows what a fixed payment does to a balance.",
+          "Investing sits after both. Money needed within a year or two — next holiday, next insurance renewal, a planned move — belongs in savings, not in markets that can be down on the exact week you need it. Money with no date attached and a horizon of years is investing money, and the [investing section](/investing) covers that side. The dividing line is the date. If you can name the month you will spend it, it is a sinking fund. If you cannot, and emergencies are covered, it can be invested."
+        ]
+      },
+      {
+        "bullets": [
+          "List last year's irregular bills; annualise each one honestly.",
+          "Divide by 12, or by months remaining if the bill is nearer.",
+          "Automate one payday transfer into a labelled savings account.",
+          "Review twice a year and adjust for price rises and new costs."
+        ],
+        "heading": "A one-hour setup for 2027",
+        "paragraphs": [
+          "You can set this up in one sitting. First, list irregular expenses from the last twelve months and annualise each one. Second, divide by twelve — or by months remaining for nearer bills — to get the monthly amount per pot. Third, open or label a separate savings account, check its APY against the 0.39% national average from November 2026, and automate one payday transfer covering all pots. Fourth, keep the emergency fund labelled separately; the [emergency fund tool](/tools/emergency-fund-calculator) sizes it. Then review twice a year, because insurance, travel and family costs drift.",
+          "Worked city examples help you judge what is realistic from your salary: [New York on $100K](/guides/nyc-100k), [London on £75K](/guides/london-75k), [Berlin on €80K](/guides/berlin-80k) and [Dubai on AED 300K](/guides/dubai-300k) each start from take-home pay and real rent. Whatever your margin in 2027, converting irregular expenses into monthly amounts is one of the highest-return habits in personal finance — not because it earns much, but because it stops predictable bills from becoming credit-card debt. Boring, monthly, already paid for: that is the goal."
+        ]
+      }
+    ],
+    "slug": "sinking-funds-and-high-yield-savings-2027",
+    "title": "Sinking Funds and High-Yield Savings in 2027: Saving for Irregular Expenses From Your Salary"
   }
 ];

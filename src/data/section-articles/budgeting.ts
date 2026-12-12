@@ -119,5 +119,124 @@ export const BUDGETING_ARTICLES: SectionArticle[] = [
         "kind": "guide"
       }
     ]
+  },
+  {
+    "callout": {
+      "text": "If rent is above about 40% of take-home, small cuts will not save the month — price a cheaper place, a housemate, or a higher salary. If rent is under 30% and money still runs out, the problem is timing and irregular expenses, and both are fixable within one pay cycle.",
+      "title": "The month-end test"
+    },
+    "category": "Budgeting & Everyday Money",
+    "date": "2026-12-12",
+    "description": "Why a decent salary still runs out before month-end in 2027: rent-share math for New York, London, Berlin, Toronto, Sydney and Dubai, plus the timing fixes that break the cycle.",
+    "excerpt": "If your salary disappears by week three, it is probably not a coffee problem. It is rent share, bill timing, and irregular expenses pretending to be surprises.",
+    "heroStats": [
+      {
+        "label": "NYC rent share",
+        "note": "$2,655 rent on $5,894/mo take-home from $100K, 2026-27",
+        "value": "45.0% of net"
+      },
+      {
+        "label": "Berlin rent share",
+        "note": "€854 rent on €4,004/mo take-home from €80K, 2026-27",
+        "value": "21.3% of net"
+      },
+      {
+        "label": "Could cover $400 in cash",
+        "note": "Federal Reserve household survey, 2024",
+        "value": "63% of US adults"
+      }
+    ],
+    "readingMinutes": 7,
+    "related": [
+      {
+        "href": "/tools/budget-calculator",
+        "kind": "calculator",
+        "label": "Budget tool"
+      },
+      {
+        "href": "/salary-needed",
+        "kind": "calculator",
+        "label": "Salary needed calculator"
+      },
+      {
+        "href": "/guides/nyc-100k",
+        "kind": "guide",
+        "label": "New York on $100K guide"
+      },
+      {
+        "href": "/guides/berlin-80k",
+        "kind": "guide",
+        "label": "Berlin on €80K guide"
+      },
+      {
+        "href": "/saving",
+        "kind": "guide",
+        "label": "Saving and sinking funds"
+      },
+      {
+        "href": "/debt",
+        "kind": "guide",
+        "label": "Debt payoff order"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "It is usually not one big mistake. It is the shape of the month",
+        "paragraphs": [
+          "Living paycheck to paycheck does not always mean earning too little. Plenty of people on solid salaries reach the last week of the month with almost nothing left, then borrow from a credit card, then start the next month already behind. In 2027, the pattern is worth naming honestly, because the fix depends on the cause. Sometimes the salary really is too low for the city. Sometimes the rent share is so high that every other line has to be perfect. And sometimes the money is technically enough, but it arrives and leaves in the wrong order, so the account hits zero before the month does.",
+          "You are not unusual if a small shock would break the month. In the Federal Reserve's 2024 household survey, [63% of US adults said they would cover a $400 emergency expense with cash or its equivalent](https://www.federalreserve.gov/publications/2025-economic-well-being-of-us-households-in-2024-savings-and-investments.htm) — which means 37% would borrow, sell something, or could not cover it at all. That is the paycheck-to-paycheck trap in one number: not necessarily no income, but no slack. Slack is what this guide is about building, starting with the biggest line in most budgets."
+        ]
+      },
+      {
+        "bullets": [
+          "New York 2026-27: $2,655 rent on $5,894 net = 45.0% — $3,239 left for everything else.",
+          "London 2026-27: £1,774 rent on £4,505 net = 39.4% — £2,731 left.",
+          "Berlin 2026-27: €854 rent on €4,004 net = 21.3% — €3,150 left, despite lower net pay.",
+          "Dubai 2026-27: AED 7,292 rent on AED 25,000 net = 29.2% — room to save AED 9,108/mo."
+        ],
+        "heading": "Rent share: the number that decides whether month-end is tight",
+        "paragraphs": [
+          "Divide your rent by your monthly take-home pay. That one percentage explains more about your month than any spending app. In our 2026-27 flagship examples, a $100,000 salary in New York City nets about $5,894 a month, and rent of $2,655 takes 45.0% of it, leaving $3,239 for everything else. A £75,000 salary in London nets about £4,505 a month, and rent of £1,774 takes 39.4%, leaving £2,731. An €80,000 salary in Berlin nets about €4,004, and rent of €854 takes only 21.3%, leaving €3,150 — more left over than London, on lower take-home pay. Same discipline, completely different month.",
+          "The other flagships tell the same story in 2026-27 terms. Toronto on CA$100,000 nets about CA$6,184 a month with rent of CA$2,382, a 38.5% share. Sydney on A$120,000 nets about A$7,590 with rent of A$3,033, almost exactly 40.0%. Dubai on AED 300,000 nets AED 25,000 a month with rent of AED 7,292, a 29.2% share, which is a big reason that example still saves AED 9,108 a month. Once rent passes roughly 40% of net, food, transport, bills, debt payments and any saving all have to fit into what remains, and one irregular bill is enough to empty the account early.",
+          "So before you blame small spending, run your own number through the [salary after tax calculator](/salary-after-tax), then compare rent against net, not gross. If the share is the problem, the honest options are the big ones: a cheaper place, a housemate, a different neighbourhood, a higher salary, or a different city. The [salary needed calculator](/salary-needed) works backwards from the rent you are facing, and the [cost of living calculator](/cost-of-living) shows what the same pay does elsewhere. Squeezing groceries cannot fix a 45% rent share on its own."
+        ]
+      },
+      {
+        "heading": "Timing: when bills land before the money does",
+        "paragraphs": [
+          "The second cause is timing, and it catches people whose monthly totals actually add up. Rent leaves on the first, card payments and subscriptions cluster in week one, groceries and transport run all month, and payday sits at the end. For three weeks the account is draining with nothing coming in. By week three it feels like the salary ran out, even if the full-month maths was fine. The cure is to smooth the month: list every fixed bill with its date, then move the moveable ones — many providers let you shift a due date — so outflows spread across the month instead of stacking after rent.",
+          "If you are paid every two weeks, there is a cleaner trick. Budget as if you get two paychecks a month, because most months you do, and treat the two extra paychecks a year as planned money for debt, savings or annual bills — not as a bonus that evaporates. If you are paid monthly, give yourself a weekly spending amount for food and everyday costs, transferred or tracked separately, so week one cannot quietly spend week four's grocery money. Our [budget tool](/tools/budget-calculator) helps you lay the month out by date, and the [budgeting section](/budgeting) covers building the underlying split."
+        ]
+      },
+      {
+        "heading": "The 'surprises' that happen every year",
+        "paragraphs": [
+          "Ask anyone why the month broke and you will hear about a surprise: car insurance, a phone replacement, school costs, gifts, a flight home, annual subscriptions renewing together. Look closer and most of these are not surprises at all. They are irregular expenses — predictable over a year, invisible in a monthly budget. A budget that only covers regular monthly lines will be ambushed by them again and again, and each ambush usually lands on a credit card, which then adds a new monthly payment to the following months. That is how a tight month becomes a permanent state.",
+          "The fix is to convert irregular costs into monthly ones. Add up what the irregulars cost over a year, divide by twelve, and move that amount aside every payday into a separate pot. Say, purely as an illustration, gifts and holidays cost $1,200 a year, insurance $900 every six months, and repairs and replacements $600 a year. That is $100 plus $150 plus $50 — $300 a month that was always going to be spent, just never budgeted. The [saving section](/saving) covers sinking funds in detail, and the [savings goal tool](/tools/savings-goal-calculator) turns each pot into a monthly amount."
+        ]
+      },
+      {
+        "heading": "Debt payments and subscriptions: the quiet second rent",
+        "paragraphs": [
+          "For many households in 2027, minimum card payments, buy-now-pay-later instalments and subscriptions together act like a second, smaller rent — fixed, monthly, and easy to ignore because each piece looks small. Add them up honestly. If that total is a meaningful share of take-home, it belongs in the same conversation as rent, not in the same conversation as coffee. Subscriptions you no longer use can be cancelled today. Card balances need a payoff order and a fixed payment above the minimum, which the [debt section](/debt) and the [credit card payoff tool](/tools/credit-card-payoff-calculator) work through with real numbers.",
+          "There is also a sequencing point people miss. If every month ends at zero, the first goal is not aggressive investing or even a large emergency fund. It is a small buffer — say one week of essential spending — sitting in the everyday account so timing mismatches stop triggering fees and card use. Then a starter emergency fund, then extra debt payments. The [emergency fund tool](/tools/emergency-fund-calculator) sizes that buffer against your actual essential costs, and the [investing section](/investing) is where money goes once the month itself is stable."
+        ]
+      },
+      {
+        "bullets": [
+          "Week 1: calculate rent as a share of take-home, not gross salary.",
+          "Week 2: move bill due dates so outflows spread across the month.",
+          "Week 3: list a year of irregular expenses and divide by twelve.",
+          "Week 4: total debt payments plus subscriptions as one 'second rent' line."
+        ],
+        "heading": "Breaking the cycle in 2027, in order",
+        "paragraphs": [
+          "Here is the order that works. First, know your real take-home and your rent share; if rent is above about 40% of net, treat that as the main problem and price the alternatives with the [compare tool](/compare) and our flagship guides — [New York on $100K](/guides/nyc-100k), [London on £75K](/guides/london-75k), [Berlin on €80K](/guides/berlin-80k) and [Dubai on AED 300K](/guides/dubai-300k). Second, spread bill dates and set a weekly cap for everyday spending so week one cannot spend week four. Third, list last year's irregular expenses and fund them monthly. Fourth, total your debt payments and subscriptions as one line and attack it deliberately.",
+          "None of this requires earning more, though earning more obviously helps, and the [rent section](/rent) and [tax section](/tax) show how much of a raise or a move actually reaches your account. What it requires is seeing the month as it really is: net pay in, rent share first, timing second, irregulars converted to monthly, and a buffer so one bad week does not restart the borrowing. Do that for three months in 2027 and month-end stops being a cliff edge. It becomes just another week, which is exactly what a salary is supposed to feel like."
+        ]
+      }
+    ],
+    "slug": "why-your-salary-runs-out-before-month-end-2027",
+    "title": "Living Paycheck to Paycheck in 2027: Why Your Salary Runs Out Before Month-End"
   }
 ];

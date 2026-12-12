@@ -124,5 +124,123 @@ export const TRAVEL_ARTICLES: SectionArticle[] = [
         "kind": "guide"
       }
     ]
+  },
+  {
+    "callout": {
+      "text": "Price holidays in weeks of take-home pay: an illustrative $3,000 trip is about 51% of a month's New York net pay in 2027. Booking on Tuesday saves about 1.3% on average, while flying Monday to Wednesday saves about 13%, so flex your dates, not your booking day.",
+      "title": "The one-line takeaway"
+    },
+    "category": "Travel & Relocation",
+    "date": "2026-12-12",
+    "description": "A $3,000 holiday is about half a month of New York take-home pay in 2027, and cheap-flight timing tricks save far less than flying midweek. Here is the honest travel math.",
+    "excerpt": "Holidays feel like a reward, so we rarely price them in salary. Do it once, in weeks of take-home pay, and every booking decision gets clearer.",
+    "heroStats": [
+      {
+        "label": "Illustrative $3,000 holiday vs NYC net pay (2027)",
+        "note": "$3,000 divided by $5,894 monthly net pay on a $100K salary",
+        "value": "51% of a month"
+      },
+      {
+        "label": "Cheapest booking day saving (Google, 2025 data)",
+        "note": "Tuesday vs Sunday booking, on average; about $6.50 on a $500 fare",
+        "value": "1.3%"
+      },
+      {
+        "label": "Flying Mon-Wed vs weekend (Google, 2025 data)",
+        "note": "About $65 on a $500 fare; the day you fly beats the day you book",
+        "value": "About 13% cheaper"
+      }
+    ],
+    "readingMinutes": 7,
+    "related": [
+      {
+        "href": "/salary-after-tax",
+        "kind": "calculator",
+        "label": "Salary after tax calculator"
+      },
+      {
+        "href": "/tools/savings-goal-calculator",
+        "kind": "calculator",
+        "label": "Savings goal tool"
+      },
+      {
+        "href": "/tools/budget-calculator",
+        "kind": "calculator",
+        "label": "Budget tool"
+      },
+      {
+        "href": "/cost-of-living",
+        "kind": "report",
+        "label": "Cost of living by city"
+      },
+      {
+        "href": "/guides/nyc-100k",
+        "kind": "guide",
+        "label": "New York $100K salary guide"
+      },
+      {
+        "href": "/travel",
+        "kind": "guide",
+        "label": "Travel and relocation section"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Price your holiday in paychecks, not pounds or dollars",
+        "paragraphs": [
+          "Here is a small exercise that changes how travel feels. Take your next holiday budget and divide it by your monthly take-home pay. Not your gross salary, your net pay, the money that actually lands in your account. The answer tells you how much of your working life the trip costs.",
+          "Use our verified 2027 flagship salaries. In New York, $100K gross is $5,894 net a month, with rent at $2,655. An illustrative $3,000 holiday, flights, hotel, food and all, is about 51% of one month's net pay, roughly 2.2 weeks of take-home earnings. That does not make it a bad holiday. It makes it a real one, priced honestly. If you would happily trade two weeks of pay for those memories, book it with a clear conscience. If that trade makes you wince, the trip is too big for the salary, whatever the brochure says.",
+          "The same lens works everywhere. London flagship net pay is £4,505 a month in 2027 on £75K, rent £1,774, saving £1,461. Berlin is €4,004 net on €80K, rent €854, saving €2,066. Dubai is AED 25,000 net on AED 300K, rent AED 7,292, saving AED 9,108. Toronto is CA$6,184 net on CA$100K, rent CA$2,382, saving CA$2,056. Sydney is A$7,590 net on A$120K, rent A$3,033, saving A$2,457. Start from your own figure with [salary after tax](/salary-after-tax), because gross pay flatters every travel budget."
+        ]
+      },
+      {
+        "heading": "A simple 2027 travel budget rule that actually holds",
+        "paragraphs": [
+          "Most travel advice gives you a percentage of income and stops there. The problem is that rent eats wildly different shares of pay in different cities, so the same percentage means comfort in Berlin and stress in New York. A better anchor is your monthly saving, the money left after the real basket of costs. A holiday you can pay for from two or three months of normal saving, without touching rent money or an emergency fund, is a holiday your salary genuinely supports.",
+          "Illustrative math, clearly labeled: saving 5% of annual net pay for travel gives a yearly holiday pot of about $3,536 in New York, £2,703 in London, €2,402 in Berlin, AED 15,000 in Dubai, CA$3,710 in Toronto, and A$4,554 in Sydney, using the 2027 flagship net figures above. At 10% of annual net pay, double each of those. Whether 5% or 10% is right depends on your saving rate and debts, but notice how the Dubai and Sydney pots stretch further, not because holidays there are cheaper, but because more of the salary survives rent.",
+          "The monthly habit matters more than the percentage. A $3,000 trip saved over ten months is $300 a month, a line item you barely notice. The same trip on a credit card, repaid over ten months with interest, quietly becomes a more expensive trip you have already taken. Set the target in our [savings goal tool](/tools/savings-goal-calculator), give it a date, and let the monthly amount tell you whether the trip fits before you book anything. Our [budget tool](/tools/budget-calculator) keeps travel visible next to rent instead of letting it ambush the month you fly."
+        ]
+      },
+      {
+        "heading": "The cheap-flight timing myths, checked against data",
+        "paragraphs": [
+          "Now to the folklore. Book on Tuesday. Clear your cookies. Buy exactly six months out. Some of this was never true, and the rest has faded as airline pricing became dynamic. Google's analysis of four years of aggregated Google Flights data, published in its [2025 holiday travel insights](https://blog.google/products-and-platforms/products/search/holiday-travel-trends-2025/), found Tuesday was historically the cheapest day to book, but only 1.3% cheaper than Sunday, the most expensive day. On an illustrative $500 fare, that is about $6.50. Worth having, not worth reorganizing your life around, and certainly not worth waiting a week while fares move.",
+          "The day you fly is a different story. The same Google analysis found Monday to Wednesday departures about 13% cheaper than weekend flying, which is about $65 on that same illustrative $500 fare, ten times the booking-day effect. Google's [2026 holiday travel update](https://blog.google/products-and-platforms/products/search/holiday-travel-trends-2026/), based on five years of data, tells a similar story: the cheapest booking weekday saves only about 1.4% versus Sunday, while shifting departure and return away from the weekend saves far more, and nonstop tickets run about 20% more expensive than connecting ones on average.",
+          "Advance purchase has a real pattern, but it is a window, not a magic day. In Google's 2026 update, US domestic fares hit their lowest about 39 days before departure, with a low range of roughly 22 to 57 days, while international fares bottomed about 89 days out with a wide, fairly flat low range. Booking very early can mean paying early prices before airlines start competing for your route, and booking in the final days usually means paying for scarcity. Peak dates break all of this: school holidays, Christmas, and major events reward booking early because the cheap seats genuinely sell out."
+        ]
+      },
+      {
+        "heading": "Where the real travel savings hide",
+        "paragraphs": [
+          "If timing tricks save single digits, where does serious money come from? Flexibility, mostly. Shifting a trip by two days, flying midweek, accepting one sensible layover, or choosing the second-nearest airport routinely beats every booking-day hack combined. The layover math above is the clearest example: if nonstop fares average about 20% more, then on an illustrative $600 nonstop ticket the connecting version might be near $500, a $100 saving for a couple of hours in an airport. Sometimes the nonstop is worth it, especially with kids or a short trip. Just buy it knowing the price of the convenience.",
+          "The second hiding place is the total trip cost, not the fare. A cheap flight to an expensive city, at peak hotel prices, with airport transfers and eating out three times a day, can cost more than a pricier flight somewhere your money stretches. Price the whole basket: fare, bags, transfers, lodging, food, and the activities you will actually do. That is the same discipline as [cost of living](/cost-of-living) for a city you live in, applied to a city you are visiting. If you are choosing between destinations, run both through [compare](/compare) thinking: what does a normal week cost there, not just the flight?",
+          "Third, protect the downside. The cheapest non-refundable fare is only cheap if nothing changes. If there is a real chance of a date change, a slightly higher flexible fare, or travel insurance you actually understand, can be the economical choice. A forfeited $500 ticket wipes out years of Tuesday-booking savings in one go."
+        ]
+      },
+      {
+        "bullets": [
+          "Anchor travel to net pay and monthly saving, not gross salary.",
+          "Start near 5% of annual net pay for the yearly travel pot; adjust honestly.",
+          "Save monthly first, then book; never let interest join the trip.",
+          "Fly midweek and consider a layover before chasing booking-day tricks.",
+          "Price the whole basket, then convert it into weeks of take-home pay."
+        ],
+        "heading": "Budgeting travel from take-home pay, step by step",
+        "paragraphs": [
+          "Here is a routine that works on any of the flagship salaries. First, write down monthly net pay and monthly saving from your real budget, not your intentions. Second, pick an annual travel pot as a share of net pay, 5% as a starting point, 10% only if saving and debt payments are already healthy. Third, split the pot by the trips you truly want: one big trip, or two smaller ones, rather than discovering in October that the year's money went on weekends you barely remember.",
+          "Fourth, save monthly toward the pot before booking, and book inside the sensible window for your trip type, watching prices rather than obeying folklore. Fifth, when you book, price the full basket and convert it into weeks of net pay one last time. If the number still feels like a fair trade, enjoy the trip without the low-level guilt that ruins more holidays than rain does.",
+          "City context helps too. A Londoner on £4,505 net with £1,461 monthly saving can fund a £2,703 annual travel pot from under two months of saving. A New Yorker on $5,894 net with $2,655 rent has less slack after housing, so the same style of trip needs a longer runway. Neither is doing travel wrong; their rent lines are simply different. The [travel section](/travel) and [saving section](/saving) go deeper, and the [London £75K guide](/guides/london-75k) and [New York $100K guide](/guides/nyc-100k) show the full monthly baskets behind these figures."
+        ]
+      },
+      {
+        "heading": "The 2027 verdict",
+        "paragraphs": [
+          "A holiday is not a financial mistake to be minimized. It is one of the things salary is for. The mistake is pricing it in gross pay, funding it with debt, and chasing timing myths that save $6.50 while ignoring date flexibility worth $65 or more.",
+          "So for 2027, keep it simple. Know your net pay, set a travel pot you can save toward monthly, book in a sensible window, fly on cheaper days when you can, and judge every trip by the weeks of take-home pay it costs. Do that, and the holiday stays what it should be: a reward you have already paid for, in every sense."
+        ]
+      }
+    ],
+    "slug": "holiday-cost-vs-salary-2027",
+    "title": "How Much of Your Salary Does a Holiday Really Cost in 2027?"
   }
 ];

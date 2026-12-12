@@ -107,5 +107,129 @@ export const EDUCATION_ARTICLES: SectionArticle[] = [
         "kind": "calculator"
       }
     ]
+  },
+  {
+    "callout": {
+      "text": "An illustrative $30,000 loan at the 2026-27 federal undergraduate rate of 6.52% costs about $341 a month over 10 years and about $40,914 in total. Against New York take-home pay of $5,894 a month that is 5.8%, but against the $3,239 left after $2,655 rent it is 10.5%. Always divide by what is left after rent.",
+      "title": "The payment is bigger than it looks"
+    },
+    "category": "Education",
+    "date": "2026-12-12",
+    "description": "A $30,000 loan at the 2026-27 federal undergraduate rate costs about $341 a month over 10 years. Here is what that means against real take-home pay and rent in 2027, and how extra payments change the payoff math.",
+    "excerpt": "The loan payment looks small next to a $100,000 salary. Put it next to take-home pay after rent, and it is a different story. That second number is the one your budget actually feels.",
+    "heroStats": [
+      {
+        "label": "Illustrative $30,000 loan, 10 years",
+        "note": "At 6.52%, the 2026-27 federal undergraduate rate; total about $40,914",
+        "value": "About $341 a month"
+      },
+      {
+        "label": "Share of NYC take-home pay",
+        "note": "$100,000 salary, verified 2026 net; 10.5% of what is left after $2,655 rent",
+        "value": "5.8% of $5,894 a month net"
+      },
+      {
+        "label": "Federal undergraduate rate, 2026-27",
+        "note": "Graduate 8.07%, PLUS 9.07%, Federal Student Aid",
+        "value": "6.52% fixed"
+      }
+    ],
+    "readingMinutes": 11,
+    "related": [
+      {
+        "href": "/tools/education-cost-calculator",
+        "kind": "calculator",
+        "label": "Education cost calculator"
+      },
+      {
+        "href": "/tools/loan-emi-calculator",
+        "kind": "calculator",
+        "label": "Loan EMI calculator"
+      },
+      {
+        "href": "/tools/debt-payoff-calculator",
+        "kind": "calculator",
+        "label": "Debt payoff calculator"
+      },
+      {
+        "href": "/salary-after-tax",
+        "kind": "calculator",
+        "label": "Salary after tax calculator"
+      },
+      {
+        "href": "/guides/nyc-100k",
+        "kind": "guide",
+        "label": "NYC $100K guide"
+      },
+      {
+        "href": "/education",
+        "kind": "guide",
+        "label": "Education section"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Start with take-home pay, not the salary headline",
+        "paragraphs": [
+          "Here is the mistake almost everyone makes with student loans. They compare the monthly payment with their gross salary, feel reassured, and move on. But you do not spend your gross salary. You spend what lands in your account, and then rent takes the first big bite out of that. The loan payment has to fit into what remains, alongside food, transport, insurance and everything else. So for 2027 planning, judge the loan against take-home pay after rent. That is the honest denominator.",
+          "Take our verified New York example. A $100,000 salary in New York City means about $5,894 a month net in our 2026 verified figures, and rent of $2,655 a month in the same basket. That leaves $3,239 a month before bills, food and transport. A loan payment of about $341 a month, which we will build below, is 5.8% of net pay. That sounds manageable. Against the $3,239 left after rent, it is 10.5%. Same payment, very different feeling. See the full breakdown in our [NYC $100K guide](/guides/nyc-100k), and run your own salary through the [salary after tax calculator](/salary-after-tax) before you judge any payment.",
+          "This guide uses US federal loans for the worked examples because their rates and plans are published and checkable. If you borrowed privately, or in another country, the method is identical: payment divided by net pay, then payment divided by net pay minus rent. Only the rate and the rules change. Our wider [education section](/education) covers the cost of studying itself; this guide is about the years after, when the degree has to share a paycheck with rent."
+        ]
+      },
+      {
+        "heading": "The rate you actually pay in 2027",
+        "paragraphs": [
+          "Federal loan rates are set each year and fixed for the life of each loan, so the year you borrowed matters as much as how much you borrowed. [Federal Student Aid lists](https://studentaid.gov/understand-aid/types/loans/interest-rates) loans first disbursed on or after July 1, 2026 and before July 1, 2027 at 6.52% fixed for undergraduate Direct Subsidized and Unsubsidized Loans, 8.07% for graduate or professional Direct Unsubsidized Loans, and 9.07% for Direct PLUS Loans. Those are the rates to use if you are borrowing for the 2026-27 year and planning repayment from 2027. If you borrowed earlier, check your own rate in your Federal Student Aid account, because your loans may carry several different rates at once.",
+          "The gap between those rates is not decoration. On the same balance over the same term, a graduate loan at 8.07% costs noticeably more each month than an undergraduate loan at 6.52%, and a PLUS loan at 9.07% costs more again. That is why two people who both owe $40,000 can face different payments and very different total interest. When you compare a job offer or a city move, compare it against your actual payment, not an average you read somewhere.",
+          "Also remember the upfront loan fee. Federal Direct Loans carry an origination fee taken out of each disbursement, so the amount that reaches your school is slightly less than the amount you owe. The fee is small next to years of interest, but it is one more reason the balance on your statement can look higher than the money you remember receiving. Price the loan you owe, not the loan you remember."
+        ]
+      },
+      {
+        "bullets": [
+          "Illustrative, 6.52% undergraduate rate: $30,000 over 10 years is about $341 a month, about $40,914 total, roughly $10,914 interest.",
+          "Illustrative, same rate: $40,000 over 10 years is about $455 a month, about $54,552 total.",
+          "Illustrative, 8.07% graduate rate: $60,000 over 10 years is about $730 a month, about $87,622 total, roughly $27,622 interest.",
+          "Illustrative, $30,000 at 6.52%: 15 years is about $262 a month and $47,099 total; 25 years is about $203 a month and $60,881 total."
+        ],
+        "heading": "Payoff math: what $30,000 really costs",
+        "paragraphs": [
+          "Now the worked example. This is illustrative math, labelled as such, using the verified 6.52% undergraduate rate above. Borrow $30,000, repay it in fixed monthly payments over 10 years, and the payment works out to about $341 a month. Over 120 payments you hand back about $40,914 in total, which means roughly $10,914 of that is interest. You borrowed $30,000 and paid back nearly $41,000. That gap is the real price of spreading the cost over a decade.",
+          "Scale it up and the picture sharpens. At the same 6.52% rate, $40,000 over 10 years is about $455 a month, about $54,552 in total, with roughly $14,552 of interest. Against the New York example, $455 is 7.7% of $5,894 net pay, but 14.0% of the $3,239 left after $2,655 rent. A graduate balance bites harder still: $60,000 at the 8.07% graduate rate over 10 years is about $730 a month and about $87,622 in total, so roughly $27,622 is interest. That $730 is 12.4% of the same net pay and 22.5% of what is left after rent. At that point the loan is effectively a second rent payment, smaller but just as non-negotiable.",
+          "Stretching the term lowers the monthly payment and raises the total, every time. The same illustrative $30,000 at 6.52% over 15 years drops to about $262 a month, but the total rises to about $47,099. Over 25 years it falls to about $203 a month, while the total climbs to about $60,881, more than double what you borrowed. A longer term can be the right call in a tight year, because cash flow matters. Just make that call knowingly: you are buying a smaller monthly payment with thousands of extra dollars of interest. Our [loan EMI calculator](/tools/loan-emi-calculator) lets you run your own balance, rate and term the same way."
+        ]
+      },
+      {
+        "heading": "The 2027 plan landscape: standard, tiered and income-driven",
+        "paragraphs": [
+          "How you repay matters almost as much as the rate. For borrowers whose federal loans were all first disbursed before July 1, 2026, the classic Standard Plan spreads equal payments over 10 years. [Federal Student Aid describes it](https://cri.StudentAid.gov/content/repaymentoptions) as generally the most economical plan because you pay the loan off faster and pay less interest over time. That matches the math above: the 10-year schedule is the cheapest of the terms we priced, even though its monthly payment is the highest.",
+          "From July 1, 2026, two newer options shape repayment in 2027. The Tiered Standard Plan offers fixed monthly payments with a term based on your total balance, from 10 to 25 years, with no forgiveness at the end. The Repayment Assistance Plan, or RAP, is an income-driven option: payments are based on your adjusted gross income, in a 1% to 10% range, and on the number of dependents you claim, with an interest subsidy, a principal match, and possible forgiveness of any remaining balance after 30 years. Eligibility depends on when your loans were disbursed, and Parent PLUS borrowers are excluded from RAP, so read the official page before assuming a plan is open to you.",
+          "Income-driven repayment changes the question from what do I owe to what do I earn. As an illustration only, 10% of a $100,000 adjusted gross income is $10,000 a year, or about $833 a month before any dependent adjustment, while 5% of a $60,000 income is $3,000 a year, or $250 a month. Your actual RAP percentage depends on your income under the official formula, so treat those as arithmetic examples, not quotes. The trade-off is familiar: a payment tied to income can protect you in a low-earning year, but paying less each month usually means paying interest for longer. If a balance is eventually forgiven, that can still win. If it is not, the longer road often costs more. Our [debt section](/debt) puts student loans next to other debts so you can see which one deserves extra money first."
+        ]
+      },
+      {
+        "heading": "Extra payments: the cheapest raise you can give yourself",
+        "paragraphs": [
+          "If your budget has any slack, extra principal payments are where the math turns in your favor. Stay with the illustrative $30,000 loan at 6.52% on the 10-year schedule, about $341 a month. Add $100 a month, so you pay about $441, and the loan clears in about 86 months instead of 120. The total falls to about $37,555, saving roughly $3,359 of interest and nearly three years of payments. Add $200 a month instead, about $541 in total, and it clears in about 67 months, with a total of about $35,796. That saves roughly $5,118 against the standard schedule and ends the loan more than four years early.",
+          "Notice what that does to your salary story. Ending the loan early is the same as a permanent pay rise of $341 a month, because a fixed cost disappears from every future budget. It also frees that money for rent in a more expensive city, a deposit, or investing, whichever your next goal is. The [debt payoff calculator](/tools/debt-payoff-calculator) shows the same effect across several debts at once, which matters if a credit card balance is charging far more than 6.52%.",
+          "Two cautions before you throw spare cash at the loan. First, keep a basic emergency buffer; a loan you paid early does not help if a car repair lands on a high-interest card. Second, if you are genuinely on track for forgiveness, through public service or an income-driven plan you expect to complete, extra payments can simply reduce the amount that would have been forgiven. In that case the smart move may be to pay the required amount and save the difference. The right answer depends on your plan, which is why the plan decision comes before the extra-payment decision."
+        ]
+      },
+      {
+        "bullets": [
+          "Judge the payment twice: as a share of net pay, and as a share of net pay after rent. The second share is the one you feel.",
+          "New York verified example: $5,894 net, $2,655 rent, $3,239 left; a $341 payment is 10.5% of that remainder.",
+          "Berlin verified example: €4,004 net, €854 rent, about €2,066 savings room, so a loan payment crowds the budget far less.",
+          "Check your plan before paying extra: extra principal helps most when no forgiveness is coming."
+        ],
+        "heading": "Putting the loan next to rent, city by city",
+        "paragraphs": [
+          "Finally, place the payment where you will actually live. In New York, the $341 illustrative payment sits on top of $2,655 rent against $5,894 net pay, so rent plus loan alone take $2,996, just over half of take-home pay. In London, our verified example is a £75,000 salary worth £4,505 a month net with rent of £1,774 and about £1,461 a month left to save in the full basket. A loan payment converted into pounds has to come out of that £1,461, not out of the £75,000 headline. In Berlin, an €80,000 salary means €4,004 a month net, rent of €854 and about €2,066 a month of savings room, so the same payment hurts far less. Lower rent is, in effect, a loan-repayment strategy. Compare the cities side by side with our [compare tool](/compare) and the [London £75K guide](/guides/london-75k) and [Berlin €80K guide](/guides/berlin-80k).",
+          "Dubai shows the other extreme. A salary of AED 300,000 a year is AED 25,000 a month net in our verified figures, with rent of AED 7,292 and about AED 9,108 a month of savings room. A borrower who can work there for a few years, keep spending steady and aim the surplus at the loan can clear a balance that would take a decade elsewhere. That is not a reason to move on its own, and tax, visa and loan-servicing rules from abroad all need checking. It is a reminder that where you earn can matter as much as how much you earn. Our [Dubai AED 300K guide](/guides/dubai-300k) and [cost of living comparison](/cost-of-living) lay out that math, and the [education cost calculator](/tools/education-cost-calculator) helps if you are still deciding how much to borrow in the first place.",
+          "So here is the 2027 checklist. Know your exact balance and rate for each loan. Price the standard payment, then divide it by net pay and by net pay minus rent. Choose a plan deliberately, standard for lowest total cost, income-driven for protection when earnings are low. Then decide whether extra payments beat your other debts and goals. Do that once, properly, and the loan stops being a vague worry and becomes a line in a budget you control. Terms like adjusted gross income and discretionary income are explained in our [glossary](/glossary) if any of the plan language is new."
+        ]
+      }
+    ],
+    "slug": "student-loan-repayment-vs-salary-2027",
+    "title": "Student Loan Repayment vs Salary in 2027: How Much of Your Take-Home Pay the Loan Really Takes"
   }
 ];

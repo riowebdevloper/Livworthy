@@ -121,5 +121,126 @@ export const FAMILY_ARTICLES: SectionArticle[] = [
         "kind": "guide"
       }
     ]
+  },
+  {
+    "callout": {
+      "text": "In 2027 planning figures, childcare ranges from about €23 a month in Berlin to about $1,703 a month for New York infant care. Subtract care, commuting, and work costs from the second income alone; that leftover, not the gross salary, is what the second job really adds.",
+      "title": "The one-line takeaway"
+    },
+    "category": "Family & Household",
+    "date": "2026-12-12",
+    "description": "In 2027, New York infant care can take about $1,703 a month while Berlin Kita costs about €23. Here is when childcare wipes out a second salary, city by city, and when it does not.",
+    "excerpt": "Two salaries look great on paper. Then the nursery invoice arrives. Whether the second income survives depends less on how hard you work and more on which city you live in.",
+    "heroStats": [
+      {
+        "label": "New York infant center care (2024)",
+        "note": "$20,439 a year in Child Care Aware state data, divided by 12",
+        "value": "$1,703/mo"
+      },
+      {
+        "label": "Berlin Kita cost (2027)",
+        "note": "Lunch contribution; childcare itself is largely covered",
+        "value": "€23/mo"
+      },
+      {
+        "label": "Dubai nursery (2026/27)",
+        "note": "14-20% of AED 25,000 monthly net pay on our flagship salary",
+        "value": "AED 3,500-4,890/mo"
+      }
+    ],
+    "readingMinutes": 7,
+    "related": [
+      {
+        "href": "/salary-after-tax",
+        "kind": "calculator",
+        "label": "Salary after tax calculator"
+      },
+      {
+        "href": "/cost-of-living",
+        "kind": "report",
+        "label": "Cost of living by city"
+      },
+      {
+        "href": "/compare",
+        "kind": "calculator",
+        "label": "Compare two cities"
+      },
+      {
+        "href": "/guides/nyc-100k",
+        "kind": "guide",
+        "label": "New York $100K salary guide"
+      },
+      {
+        "href": "/guides/berlin-80k",
+        "kind": "guide",
+        "label": "Berlin €80K salary guide"
+      },
+      {
+        "href": "/family",
+        "kind": "guide",
+        "label": "Family and household section"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "The question every two-income family asks",
+        "paragraphs": [
+          "At some point, usually late at night with a spreadsheet open, almost every new parent asks the same question: is the second job actually paying? Not in a career sense. In a cash sense. After childcare, commuting, work clothes, takeout on exhausted evenings, and the tax on that second salary, how much is really left?",
+          "It is a fair question, and in 2027 the answer splits sharply by city. In some places childcare is a rounding error and the second income is almost pure gain. In others, one baby in full-time care can consume half a take-home salary, and two children can consume nearly all of it. The difference is rarely about parenting choices. It is about policy: who pays for early-years care, you or the state.",
+          "So let us do the math honestly, using our verified 2027 flagship salaries and the latest sourced childcare figures we have, each labeled with its year. Where we run an example second income, we will say so plainly, because that part is illustrative math, not a statistic."
+        ]
+      },
+      {
+        "bullets": [
+          "New York (2024 price, 2027 pay): about $1,703 a month infant center care, roughly 29% of $5,894 net pay.",
+          "London (2026 price, 2027 pay): about £802 a month, roughly 18% of £4,505 net pay.",
+          "Dubai (2026/27 fees, 2027 pay): AED 3,500-4,890 a month, roughly 14-20% of AED 25,000 net pay.",
+          "Toronto (to 30 Jun 2027): about CA$412 a month, roughly 7% of CA$6,184 net pay.",
+          "Sydney (2027 example): about A$708 a month, roughly 9% of A$7,590 net pay.",
+          "Berlin (2027): about €23 a month, under 1% of €4,004 net pay."
+        ],
+        "heading": "What childcare actually costs in 2027 planning figures",
+        "paragraphs": [
+          "Start with the United States, where parents largely pay market price. [Child Care Aware of America's 2024 affordability analysis](https://info.childcareaware.org/hubfs/Affordability_Analysis_Updated_2024.pdf) put the national average price of full-time child care at $13,128 a year in 2024, about $1,094 a month, with infant center care higher still. New York state averaged $20,439 a year for an infant in a center in that 2024 data, which is about $1,703 a month. Against our flagship New York net pay of $5,894 a month in 2027 on a $100K salary, with rent at $2,655, that one childcare place equals roughly 29% of one parent's entire take-home pay.",
+          "London sits in the expensive middle. Inner London full-time nursery care, 50 hours a week after funded hours, runs about £802 a month in 2026 on a term-time basis. Against flagship London net pay of £4,505 a month in 2027 on £75K, rent £1,774 and typical saving £1,461, childcare alone is about 18% of net pay, and more than half of what the household would otherwise save. Funded hours help, but they follow term time, so holiday weeks still need covering.",
+          "Dubai is market-priced like the US, with nursery fees of AED 3,500 to AED 4,890 a month on 2026/27 schedules. That sounds steep, and it is, but the flagship Dubai salary is tax-free: AED 300K gross is AED 25,000 net a month in 2027, rent AED 7,292, saving AED 9,108. Nursery care takes 14% to 20% of net pay, and even at the top of the range the household saving falls from AED 9,108 to about AED 4,218 rather than disappearing. Expensive, yes. Income-eating, not quite, at that salary level.",
+          "Then come the subsidized cities, where the story flips. Toronto childcare is about CA$412 a month under the CWELCC program until 30 June 2027, roughly 7% of flagship Toronto net pay of CA$6,184 a month in 2027 on CA$100K, with rent CA$2,382 and saving CA$2,056. Sydney is about A$708 a month in 2027 for an example family receiving the Child Care Subsidy, about 9% of flagship Sydney net pay of A$7,590 a month on A$120K, rent A$3,033, saving A$2,457. And Berlin is in a league of its own: about €23 a month in 2027, essentially the Kita lunch contribution, against flagship Berlin net pay of €4,004 a month on €80K, rent €854, saving €2,066. That is under 1% of net pay."
+        ]
+      },
+      {
+        "heading": "The second-income test, worked through",
+        "paragraphs": [
+          "Here is the illustrative math, clearly labeled. Imagine the second parent brings home $3,000 a month after tax in New York in 2027. That figure is an example, not a statistic. Subtract infant care at about $1,703 a month and $1,297 remains, before commuting, lunches, and the extra spending tired households do. The job still pays, but childcare has taken 57% of the second income. Add a second child in care at a similar price and the arithmetic turns brutal: two places would exceed the whole $3,000, which is exactly when families start talking about one parent stepping back, at least until school starts.",
+          "Run the same shape of example in Berlin and nothing dramatic happens. A second income there is barely dented by a €23 Kita bill, so the decision to work is about career, preference, and pension contributions, not survival math. The [OECD's net childcare cost indicator](https://www.oecd.org/en/data/indicators/net-childcare-costs.html?oecdcontrol-5b4fd7684b-var6=MINW&) exists precisely because this gap is structural: it measures what full-time center care for two young children does to a family's disposable income after subsidies and tax effects, and Germany consistently lands near the bottom of that ranking while the United States lands near the top.",
+          "London and Dubai sit between those poles. In London, £802 a month does not erase a second salary, but it can erase the saving: flagship saving of £1,461 minus £802 leaves £659, and that is before the move to a two-bedroom home. In Dubai, the tax-free salary absorbs the nursery bill more easily, which is why the real Dubai family squeeze is usually rent plus nursery plus school fees together, not nursery alone. Our [London £75K guide](/guides/london-75k), [Berlin €80K guide](/guides/berlin-80k) and [Dubai AED 300K guide](/guides/dubai-300k) show each flagship basket in full."
+        ]
+      },
+      {
+        "heading": "Why the sticker price is not the whole story",
+        "paragraphs": [
+          "Three traps catch families who only compare the nursery invoice. First, hours. A cheaper place that closes at 5 p.m. is not cheaper if it forces one parent into part-time work or a paid pickup arrangement. London's funded-hours figure is term-time; Toronto's CA$412 runs to 30 June 2027 and what replaces it matters; Sydney's A$708 example moves with income and activity hours. Always price the hours you actually need, in the weeks you actually need them.",
+          "Second, the second child. Childcare is one of the few household costs that roughly doubles with a second child under school age, while rent and food do not. A budget that works with one baby can break with two, then recover sharply once the older child starts school. That hump shape, expensive for three or four years and then much cheaper, is why some families treat the childcare years as a bridge to get across rather than a permanent verdict on working.",
+          "Third, what stopping work costs later. A parent who leaves the workforce for several years may lose promotions, pension contributions, and bargaining power that never show up in this month's spreadsheet. That does not mean everyone should keep working; for many families, time at home is worth more than the money. It means the honest comparison is not just this year's nursery bill versus this year's salary. It is the whole path, including how easy it is to step back in. Check your real take-home figures first with [salary after tax](/salary-after-tax), then test the household budget in [cost of living](/cost-of-living)."
+        ]
+      },
+      {
+        "heading": "When stepping back, part-time, or moving actually wins",
+        "paragraphs": [
+          "Stepping back tends to win on pure cash when three things line up: childcare is market-priced, there are two children under school age, and the second income is modest relative to local care prices. That combination is common in high-cost US metros and parts of London. Part-time work often wins in the middle ground, especially if childcare can genuinely drop to part-time days rather than a full-time place you barely use, and if the employer keeps pension and health benefits intact.",
+          "Moving wins more often than people expect, because childcare policy is a location feature just like rent. A family that moves from a market-priced city to Berlin or Toronto does not just save on nursery fees; it changes whether two full-time jobs are even necessary. Use [compare](/compare) to run the same family in two cities, and read the [family section](/family) alongside this guide before treating any one city's math as universal. Our [New York $100K guide](/guides/nyc-100k) is a useful stress test at the expensive end.",
+          "One more lever: timing. If parental leave, grandparent help, or a staggered return can delay full-time infant care by even a few months, the most expensive care year gets shorter, because infant places cost the most and prices step down as children age. In the US data above, that age gradient is exactly why the national average of $1,094 a month sits below the New York infant figure of about $1,703."
+        ]
+      },
+      {
+        "heading": "How to run your own 2027 numbers",
+        "paragraphs": [
+          "Do it in this order. First, get both parents' real net pay from [salary after tax](/salary-after-tax), not gross salaries, because childcare is paid from take-home money. Second, get an actual quote for your child's age and your real hours, and write down what happens in school holidays and when any subsidy or funded-hours arrangement renews. Third, subtract childcare, commuting, and work costs from the second income only. That leftover is the true monthly gain from the second job this year.",
+          "Then zoom out. Ask what the picture looks like in three years, when the oldest child is in school, and what a career break would do to the returning salary. Put the plan into a monthly budget with our [budget tool](/tools/budget-calculator) so the childcare years have their own line, and protect at least a small automatic saving amount if you can, because restarting saving later is harder than keeping a small habit alive. The [saving section](/saving) covers how families keep that going on one income.",
+          "Bottom line for 2027: in Berlin, Toronto, and subsidized Sydney, childcare rarely eats the second income. In London and Dubai it takes a serious bite, especially combined with rent. In New York and other market-priced US cities, one infant place can take over half a modest second salary, and two can take all of it. None of that makes the decision for you, but it does mean the city you live in has already made part of it."
+        ]
+      }
+    ],
+    "slug": "childcare-vs-second-income-2027",
+    "title": "When Childcare Eats the Second Income in 2027: The Real Math by City"
   }
 ];

@@ -60,3 +60,23 @@ for (const profile of Object.values(VERIFIED_STATE_EDITORIAL)) {
   assert.ok(profile.minimumWage.sourceUrl.startsWith('https://'), `${profile.slug}: minimum-wage source link required`);
 }
 console.log('sources-and-linking gate: OK');
+
+// Batch 2 (12 Dec 2026) traced state tax at the $75,000 example salary.
+// Guards the Ohio $332 base amount and Oregon federal-tax subtraction +
+// exemption credit model extensions against silent regression.
+const expectedStateTax: Record<string, number> = {
+  'US-NJ': 2596,
+  'US-OH': 1619,
+  'US-MI': 2936.75,
+  'US-OR': 5079.29,
+};
+for (const [regionId, expected] of Object.entries(expectedStateTax)) {
+  const profile = VERIFIED_STATE_EDITORIAL[regionId];
+  assert.ok(profile, `${regionId} profile expected`);
+  const ex = computeStateWorkedExample(profile);
+  assert.ok(
+    Math.abs(ex.stateTax - expected) < 0.01,
+    `${regionId} state tax at $75,000 must be $${expected}, got $${ex.stateTax.toFixed(2)}`
+  );
+}
+console.log('batch-2 state-tax regression: OK');

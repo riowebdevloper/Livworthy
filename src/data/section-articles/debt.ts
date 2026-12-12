@@ -101,5 +101,123 @@ export const DEBT_ARTICLES: SectionArticle[] = [
         "kind": "guide"
       }
     ]
+  },
+  {
+    "callout": {
+      "text": "On an illustrative $3,000 balance at 24% APR, minimum-only payments take about 183 months and $4,887 in interest. A fixed $150 a month clears it in about 26 months for $870. Avalanche then saves the most interest; snowball clears accounts fastest. Either beats the minimum.",
+      "title": "Fix the payment, pick the order"
+    },
+    "category": "Debt",
+    "date": "2026-12-12",
+    "description": "What minimum payments really cost in 2027, why a fixed payment changes everything, and avalanche vs snowball payoff order worked through with honest illustrative numbers.",
+    "excerpt": "The minimum payment is designed to keep you current, not to get you out. Here is what it costs, and how payoff order changes the bill.",
+    "heroStats": [
+      {
+        "label": "Average general-purpose APR",
+        "note": "CFPB credit card market report, 2024 data",
+        "value": "25.2%"
+      },
+      {
+        "label": "Minimum-only payoff",
+        "note": "Illustrative $3,000 at 24% APR, interest plus 1% minimum",
+        "value": "183 months"
+      },
+      {
+        "label": "Fixed $150/mo payoff",
+        "note": "Same illustrative balance, $870 total interest",
+        "value": "26 months"
+      }
+    ],
+    "readingMinutes": 7,
+    "related": [
+      {
+        "href": "/tools/credit-card-payoff-calculator",
+        "kind": "calculator",
+        "label": "Credit card payoff tool"
+      },
+      {
+        "href": "/tools/debt-payoff-calculator",
+        "kind": "calculator",
+        "label": "Debt payoff tool"
+      },
+      {
+        "href": "/guides/london-75k",
+        "kind": "guide",
+        "label": "London on £75K guide"
+      },
+      {
+        "href": "/guides/nyc-100k",
+        "kind": "guide",
+        "label": "New York on $100K guide"
+      },
+      {
+        "href": "/budgeting",
+        "kind": "guide",
+        "label": "Budgeting section"
+      },
+      {
+        "href": "/saving",
+        "kind": "guide",
+        "label": "Saving section"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "The minimum payment is not a payoff plan",
+        "paragraphs": [
+          "A credit card minimum payment feels official, so it is easy to treat it as the amount you are supposed to pay. It is not. The minimum is the smallest amount that keeps the account current, and it is usually calculated as interest plus a small slice of the balance — often around 1% of what you owe. That design means the payment shrinks as the balance shrinks, stretching the debt over years. In 2027, with card rates where they are, that stretch is expensive: the [Consumer Financial Protection Bureau reported an average APR of 25.2% for general-purpose cards in 2024](https://files.consumerfinance.gov/f/documents/cfpb_consumer-credit-card-market-report_2025.pdf), the highest in its series since at least 2015, and 31.3% for private-label store cards.",
+          "None of this makes minimum payments useless. Paying at least the minimum, on time, protects your credit record and avoids late fees while you organise a real plan. The trap is stopping there. Every month at the minimum, most of your payment is interest, the balance barely moves, and the card quietly becomes a permanent monthly bill — a second rent that buys nothing. The way out starts with seeing the true cost in months and interest, not in the small monthly figure the statement emphasises."
+        ]
+      },
+      {
+        "bullets": [
+          "Illustrative $3,000 at 24% APR, minimum only (interest + 1%): about 183 months, about $4,887 interest.",
+          "Same balance, fixed $100/mo: about 47 months, about $1,627 interest.",
+          "Same balance, fixed $150/mo: about 26 months, about $870 interest.",
+          "The payment staying fixed — not shrinking — is what breaks the trap."
+        ],
+        "heading": "What minimum-only really costs: one worked example",
+        "paragraphs": [
+          "Take labelled illustrative maths, with no new spending on the card. Say a $3,000 balance at 24% APR, with a minimum payment of interest plus 1% of the balance, and a $25 floor. Month one, interest is about $60 and the minimum is about $90, so only about $30 actually reduces the balance. Paying only that shrinking minimum takes about 183 months — over fifteen years — and about $4,887 in interest, more than the original balance. That is the trap in full: a $3,000 problem becomes roughly $7,887 of payments, spread so thin it never feels urgent.",
+          "Now fix the payment instead of letting it shrink. The same illustrative $3,000 at 24% APR, paid at a fixed $100 a month, clears in about 47 months with about $1,627 in interest. At a fixed $150 a month, it clears in about 26 months with about $870 in interest. Nothing about the debt changed — same balance, same rate. Only the payment stopped shrinking. The [credit card payoff tool](/tools/credit-card-payoff-calculator) runs this exact comparison on your own balance and APR, and the [debt payoff tool](/tools/debt-payoff-calculator) extends it across several debts at once."
+        ]
+      },
+      {
+        "heading": "Avalanche vs snowball: the payoff order question",
+        "paragraphs": [
+          "With more than one debt, the question becomes order. The avalanche method pays extra money to the highest APR first, while paying minimums on everything else. It is mathematically optimal: every extra dollar kills the most expensive interest, so total interest is lowest. The snowball method pays extra to the smallest balance first, regardless of rate. It costs slightly more interest, but it clears whole accounts sooner, which many people find motivating enough to actually finish. In 2027 the honest answer is that the best method is the one you will still be following in month nine — but you should know what the motivation costs.",
+          "Here is the comparison on labelled illustrative numbers. Say you owe $800 at 19% APR on one card and $2,500 at 29% APR on another, and you can pay $300 a month in total, minimums included, with no new spending. Snowball — smallest balance first — clears the $800 card in about month 4 and finishes everything in about 13 months, paying about $561 in interest. Avalanche — highest APR first — clears its first card later, around month 11, also finishes in about 13 months, and pays about $496 in interest. The avalanche saves roughly $65 here. Real money, but not life-changing money — which is why behaviour, not just maths, belongs in the decision."
+        ]
+      },
+      {
+        "heading": "Choosing your order, and the hybrid most people use",
+        "paragraphs": [
+          "Choose avalanche if the rate gap is large — a store card near the CFPB's 31.3% private-label average from 2024 alongside a cheaper loan, for example — or if you are motivated by total cost. Choose snowball if you have several small balances, if past plans have died from discouragement, or if clearing accounts quickly would free up minimum payments you need for cash flow. Many people run a hybrid: clear one small balance first for momentum, then switch to highest-APR order for the rest. That is a reasonable compromise, as long as the switch actually happens and the freed payment rolls into the next debt instead of into spending.",
+          "Whichever order you pick, three rules do most of the work. Pay every minimum on time, always, to protect your record. Fix the total monthly amount and never let it shrink as balances fall — when a debt clears, roll its whole payment into the next one. And stop adding new spending to cards being paid off, or the maths in this guide stops applying. The [debt section](/debt) covers the wider picture, and the [glossary](/glossary) defines APR, minimum payment and related terms in plain language."
+        ]
+      },
+      {
+        "heading": "Finding the payment inside a real salary",
+        "paragraphs": [
+          "A payoff plan still has to fit a real month. In our 2026-27 examples, London on £75,000 nets about £4,505 a month, pays £1,774 in rent and saves about £1,461; Berlin on €80,000 nets €4,004, pays €854 and saves €2,066; Dubai on AED 300,000 nets AED 25,000, pays AED 7,292 and saves AED 9,108. Toronto on CA$100,000 nets CA$6,184 with CA$2,382 rent and CA$2,056 saved, and Sydney on A$120,000 nets A$7,590 with A$3,033 rent and A$2,457 saved. In months like those, redirecting part of saving to a card at 25% APR is usually the highest guaranteed return available — far above any savings account.",
+          "New York on $100,000 is the tighter case in 2026-27: $5,894 net, $2,655 rent, a 45.0% rent share. There, the fixed payment may need to start smaller and grow — but fixed and growing still beats a shrinking minimum. Keep a small starter buffer so one surprise does not go straight back on the card, then direct every spare dollar by your chosen order. The [budget tool](/tools/budget-calculator) shows where the payment fits, the [budgeting section](/budgeting) covers freeing it up, and the [saving section](/saving) covers the buffer and sinking funds that stop new card debt forming."
+        ]
+      },
+      {
+        "bullets": [
+          "List balance, APR and minimum for every debt in one place.",
+          "Pick avalanche, snowball, or one quick win then avalanche.",
+          "Fix the total monthly payment; roll cleared payments forward.",
+          "Automate minimums, stop new card spending, track the debt-free date."
+        ],
+        "heading": "Your 2027 payoff plan, in one sitting",
+        "paragraphs": [
+          "List every debt with its balance, APR and minimum payment. Pick your order — avalanche for lowest cost, snowball for fastest wins, or one small win then avalanche. Set one fixed total monthly amount you can sustain, automate every minimum, and send the extra to the target debt. Write the projected debt-free date somewhere visible; the [debt payoff tool](/tools/debt-payoff-calculator) calculates it, and watching it move closer is genuinely motivating. If a balance transfer or consolidation loan is on the table, compare its full cost including fees and the rate after any promotional period, and only use it with a fixed payment that clears the balance in time.",
+          "For the salary side of the equation, see [New York on $100K](/guides/nyc-100k), [London on £75K](/guides/london-75k), [Berlin on €80K](/guides/berlin-80k) and [Dubai on AED 300K](/guides/dubai-300k), and check what a raise or move does to take-home with the [salary after tax calculator](/salary-after-tax). The minimum payment trap works because it feels manageable month to month while costing a fortune year to year. A fixed payment, a deliberate order, and no new spending reverse all three — and in 2027, at APRs around the CFPB's 25.2% average for 2024, that reversal is worth thousands."
+        ]
+      }
+    ],
+    "slug": "credit-card-minimum-payment-trap-avalanche-vs-snowball-2027",
+    "title": "The Credit Card Minimum Payment Trap in 2027: Avalanche vs Snowball With Real Math"
   }
 ];

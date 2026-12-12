@@ -127,5 +127,117 @@ export const RETIREMENT_ARTICLES: SectionArticle[] = [
         "kind": "report"
       }
     ]
+  },
+  {
+    "callout": {
+      "text": "Contribute at least enough to get the full employer match — the median Vanguard plan needed 6.0% of pay for a median 4.0% match — and check your vesting schedule before changing jobs. In our $100,000 illustration, contributing 3% instead of 6% left $1,500 a year of match unclaimed.",
+      "title": "Claim it, then keep it"
+    },
+    "category": "Retirement & Pension",
+    "date": "2026-12-12",
+    "description": "How the 401(k) employer match and vesting schedules work in 2027, what a typical match is worth on a $100,000 salary, and how leaving a job early can hand the money back.",
+    "excerpt": "Your employer may be offering you thousands of dollars a year on top of your salary. The catch is in two words most people never read: match formula and vesting. Here is both, worked through on a real salary.",
+    "heroStats": [
+      {
+        "label": "Median promised employer match",
+        "note": "Vanguard How America Saves 2025, 2024 plan data",
+        "value": "4.0% of pay"
+      },
+      {
+        "label": "401(k) employee limit, 2027",
+        "note": "IRS, up from $24,500 in 2026",
+        "value": "$25,500"
+      },
+      {
+        "label": "Match left behind in our example",
+        "note": "Contributing 3% instead of 6% on $100,000, illustrative formula",
+        "value": "$1,500 a year"
+      }
+    ],
+    "readingMinutes": 7,
+    "related": [
+      {
+        "href": "/tools/retirement-calculator",
+        "kind": "calculator",
+        "label": "Retirement calculator"
+      },
+      {
+        "href": "/retirement",
+        "kind": "guide",
+        "label": "Retirement section"
+      },
+      {
+        "href": "/salary-after-tax",
+        "kind": "calculator",
+        "label": "Salary after tax calculator"
+      },
+      {
+        "href": "/guides/nyc-100k",
+        "kind": "guide",
+        "label": "New York City $100K guide"
+      },
+      {
+        "href": "/investing",
+        "kind": "guide",
+        "label": "Investing section"
+      },
+      {
+        "href": "/rankings/best-cities-to-save-2027",
+        "kind": "report",
+        "label": "Best cities to save in 2027"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "The offer hiding inside your paycheck",
+        "paragraphs": [
+          "Okay so, here is a strange thing about American paychecks. Two people can earn the exact same salary at two different companies, and one of them quietly gets thousands of dollars a year more — not as salary, but as an employer contribution to a 401(k) retirement plan. The mechanism is the employer match: you contribute a percentage of your pay from each paycheck, and your employer adds money alongside it, up to a limit set by the plan's formula.",
+          "People call it free money, and you will see why in a moment. But hold on — it is only free if you claim it, and only yours if you stay long enough to keep it. Those two conditions, the match formula and the vesting schedule, are where real money gets left behind every year. This guide works through both on a $100,000 salary, using LivWorthy's verified New York City flagship case as the anchor: $100,000 gross leaves $5,894 a month net with rent at $2,655 a month, as shown in our [New York City $100K guide](/guides/nyc-100k). Run your own offer through the [salary after tax calculator](/salary-after-tax) to see your version of that starting point."
+        ]
+      },
+      {
+        "heading": "What a typical match looks like",
+        "paragraphs": [
+          "Match formulas vary by employer, so treat any average as a benchmark, not a promise about your job. Vanguard's How America Saves 2025 report, covering its recordkept plans with 2024 data, found the average promised employer match was 4.6% of pay and the median was 4.0% of pay, and that the median employee contribution needed to receive the full match was 6.0% of pay — see [Vanguard, How America Saves 2025](https://corporate.vanguard.com/content/dam/corp/research/pdf/how_america_saves_report_2025.pdf). Promised is the key word: that is what the formula offers if you contribute enough, not what every employee actually collected.",
+          "Translate that median into salary terms. On $100,000, a 4.0% match is $4,000 a year from your employer. The 4.6% average would be $4,600 a year. That is real compensation sitting outside your salary headline, which is why comparing two job offers on salary alone can mislead you — our [compare tool](/compare) and [cost of living pages](/cost-of-living) help you price the city side, but you have to read the benefits booklet for the match side. And the ceiling on your own contributions is set by the IRS: for 2027, employees can contribute up to $25,500 to a 401(k), up from $24,500 in 2026, per the [IRS announcement of 2027 limits](https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500). Most people are nowhere near that ceiling. The match threshold, usually a single-digit percentage of pay, is the number that matters first."
+        ]
+      },
+      {
+        "bullets": [
+          "Illustrative formula: 50% match on the first 6% of pay, on a $100,000 salary.",
+          "Contribute 6% ($6,000 a year): employer adds $3,000 a year. Total going in: $9,000 a year.",
+          "Contribute 3% ($3,000 a year): employer adds $1,500 a year. Match left behind: $1,500 a year.",
+          "Illustrative growth at an assumed 6% annual net return over 30 years: about $251,129 for the full match versus about $125,564 for half — assumed, not guaranteed."
+        ],
+        "heading": "Worked example: the $1,500-a-year leak",
+        "paragraphs": [
+          "Let us make it concrete with a clearly illustrative formula — your plan's formula may differ, so check your own documents. Suppose your employer matches 50 cents for every dollar you contribute on the first 6% of pay. On a $100,000 salary, contributing the full 6% means $6,000 a year from you, which is $500 a month of gross pay. Your employer adds 50% of that: $3,000 a year, or $250 a month. Together, $9,000 a year goes into your retirement account, and a third of it was never your money to begin with.",
+          "Now suppose you contribute only 3% because nobody explained the formula, or because the default rate was set low and you never changed it. You put in $3,000 a year, your employer matches 50% of that slice, $1,500, and the other $1,500 a year of match simply never happens. It is not saved for later. It is gone, every year you stay below the threshold. Over a career that leak compounds: purely as an illustration with an assumed 6% annual net return — an assumption, never a guarantee — investing that left-behind $1,500 a year as $125 a month for 30 years would grow to about $125,564, on $45,000 of match contributions. The full $3,000-a-year match, invested the same illustrative way, would be about $251,129 on $90,000 of employer contributions. Same job, same salary, same assumed return. The only difference is whether you contributed enough to claim what was offered. Model your own salary and an assumed return you choose in our [retirement calculator](/tools/retirement-calculator), and keep the assumption label firmly attached to whatever it shows you."
+        ]
+      },
+      {
+        "heading": "Vesting: when the employer's money becomes yours",
+        "paragraphs": [
+          "Here is the second condition, and it catches people at exactly the wrong moment — when they change jobs. Your own contributions are always yours: the IRS states that employees are always 100% vested in their salary deferrals, in its [401(k) plan overview](https://www.irs.gov/retirement-plans/choosing-a-retirement-plan-401k-plan). Employer contributions are different. Many plans apply a vesting schedule, meaning you earn ownership of the employer's money gradually, or all at once after a set period. Leave before you are vested, and the unvested part stays behind.",
+          "Federal rules cap how slow that schedule can be. The IRS explains that matching contributions must be 100% vested after no more than three years of service under a cliff schedule, or vest gradually over six years under a graded schedule — 20% after two years, 40% after three, 60% after four, 80% after five, and 100% after six — and that plans may vest faster, including immediately, in its [vesting schedules guidance](https://www.irs.gov/retirement-plans/issue-snapshot-vesting-schedules-for-matching-contributions). The same IRS guidance notes that matching contributions to a traditional safe harbor 401(k) plan must be 100% vested at all times. So some workers own every match dollar from day one, and others are on a multi-year clock. You cannot guess which one you are. Read the plan document."
+        ]
+      },
+      {
+        "heading": "Worked example: what leaving early actually costs",
+        "paragraphs": [
+          "Keep the same illustrative $3,000-a-year match and ignore investment growth for a moment, just to see the vesting arithmetic cleanly. Under a three-year cliff schedule, leaving after two years means the employer has contributed about $6,000 and you are 0% vested in it — you keep none of the match, though every dollar you contributed yourself is still yours. Stay to the three-year mark and roughly $9,000 of employer contributions becomes 100% yours at once. A few months of timing, in this illustration, is the difference between keeping about $9,000 and keeping zero of the employer's money.",
+          "Under the six-year graded schedule the loss is partial rather than total. Leave after four years and the employer has contributed about $12,000; at 60% vested you keep $7.2 thousand and forfeit $4,800. Leave after two years and about $6,000 has gone in; at 20% vested you keep $1,200 and forfeit $4,800. Notice what that means for job decisions: an unvested balance is part of your real compensation, and a new offer that looks better on salary may not be better once you price in the match you would hand back. This is also where city math and benefits math meet — a move to a cheaper city can raise your monthly surplus a lot, as our [best cities to save in 2027 ranking](/rankings/best-cities-to-save-2027) shows, but the vesting clock at your current employer belongs in the same calculation. For contrast, Sydney's system works differently: employer superannuation there is 12% of salary, which on A$120,000 is A$14,400 a year paid by the employer, alongside A$7,590 a month net, A$3,033 rent, and A$2,457 a month saved after costs. Different country, different rules, same lesson — the employer layer is worth reading before you sign."
+        ]
+      },
+      {
+        "heading": "Your 2027 checklist before you touch anything else",
+        "paragraphs": [
+          "So here is the practical order of operations for 2027. First, find your plan's match formula and the contribution percentage needed for the full match — remember, Vanguard's median plan needed 6.0% of pay, per [How America Saves 2025](https://corporate.vanguard.com/content/dam/corp/research/pdf/how_america_saves_report_2025.pdf). Second, check your current contribution rate against that threshold; if you are below it, raising your rate to the threshold is usually the single highest-value change available to you, because the match is an immediate addition no market return can be relied on to match. Third, find your vesting schedule and your current vested percentage, especially before resigning. Fourth, only after the match is claimed, decide what else your leftover can do — an emergency cushion first if you do not have one, which our [saving section](/saving) covers, then additional retirement contributions within the IRS 2027 limit of $25,500 if your budget genuinely allows it.",
+          "One honest caution to finish. Claiming the full match still has to fit your real life. On the New York City flagship numbers — $5,894 a month net, $2,655 rent — a 6% contribution is $500 a month of gross pay, and the effect on your take-home depends on whether contributions are pre-tax or Roth and on your tax situation; our [tax section](/tax) explains the moving parts. If contributing the full match threshold would push you onto a credit card, build the cushion and step the rate up as pay rises rather than borrowing to invest. The goal is a system you keep for decades: claim the match, respect the vesting clock, and let regular contributions do the slow work. This guide is general education, not financial or tax advice. Check your own plan documents, and consider a qualified adviser for decisions about your money. More background lives in our [retirement section](/retirement) and [glossary](/glossary)."
+        ]
+      }
+    ],
+    "slug": "401k-employer-match-and-vesting-2027",
+    "title": "401(k) Employer Match and Vesting in 2027: The Free Money People Leave Behind"
   }
 ];

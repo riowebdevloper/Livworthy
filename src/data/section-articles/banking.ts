@@ -108,5 +108,129 @@ export const BANKING_ARTICLES: SectionArticle[] = [
         "kind": "calculator"
       }
     ]
+  },
+  {
+    "callout": {
+      "text": "The CFPB's own example builds a foreign transaction fee from a 1% network charge plus a 2% issuer charge, totaling 3%. At 3%, spending $3,000 abroad costs $90 in fees, and $2,000 a month for a year costs $720. Pay in local currency on a no-fee card and that money stays in your salary.",
+      "title": "Three percent is not small"
+    },
+    "category": "Banking",
+    "date": "2026-12-12",
+    "description": "A 3% foreign transaction fee takes $90 from every $3,000 you spend abroad, and a marked-up conversion can take more. Here is where the money leaks in 2027 and how to keep more of your salary.",
+    "excerpt": "Nobody abroad sends you a bill called hidden fees. The money just leaves, a few percent at a time, inside exchange rates and small charges you barely notice.",
+    "heroStats": [
+      {
+        "label": "Foreign transaction fee example",
+        "note": "CFPB example: 1% network charge plus 2% issuer charge",
+        "value": "3% = $90 on $3,000 spent"
+      },
+      {
+        "label": "Living abroad on a foreign card",
+        "note": "Illustrative: 3% on $2,000 a month of card spending for 12 months",
+        "value": "$720 a year in fees"
+      },
+      {
+        "label": "Berlin rent, dated benchmark",
+        "note": "Site snapshot 1 USD = 0.92 EUR, dated benchmark, not a live rate",
+        "value": "€854 is about $928"
+      }
+    ],
+    "readingMinutes": 11,
+    "related": [
+      {
+        "href": "/tools/currency-converter",
+        "kind": "calculator",
+        "label": "Currency converter"
+      },
+      {
+        "href": "/salary-after-tax",
+        "kind": "calculator",
+        "label": "Salary after tax calculator"
+      },
+      {
+        "href": "/cost-of-living",
+        "kind": "calculator",
+        "label": "Cost of living comparison"
+      },
+      {
+        "href": "/guides/dubai-300k",
+        "kind": "guide",
+        "label": "Dubai AED 300K guide"
+      },
+      {
+        "href": "/guides/london-75k",
+        "kind": "guide",
+        "label": "London £75K guide"
+      },
+      {
+        "href": "/banking",
+        "kind": "guide",
+        "label": "Banking section"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "The leak is a percentage, so it grows with your salary",
+        "paragraphs": [
+          "Most people budget for the visible costs of living or traveling abroad: rent, flights, food, insurance. The invisible cost is the percentage skimmed off every payment you make in another currency. It never arrives as one big bill. It hides inside a slightly worse exchange rate here, a small ATM charge there, a percentage added to card purchases everywhere. Because it is a percentage, it scales with your spending. The better your salary and the more comfortably you live, the more it takes.",
+          "Put a number on it. A foreign transaction fee of 3% sounds trivial until you run it against real spending. On $1,000 of purchases abroad it is $30. On $3,000 it is $90. If you live abroad and put the equivalent of $2,000 a month on a card that charges 3%, that is $60 a month and $720 a year, paid for nothing except using the wrong card in the wrong currency. That $720 is real money: in our verified Berlin example, rent is €854 a month, so a year of card fees comes close to a month of rent. Start from our [banking section](/banking), and keep your net pay in view with the [salary after tax calculator](/salary-after-tax), because fees are best judged as a share of what you actually take home.",
+          "This guide walks through the four places the money leaks in 2027: foreign transaction fees on cards, conversion markups when a terminal offers your home currency, ATM charges that stack two or three deep, and the quieter account and transfer fees around them. None of this requires switching to a specific brand. It requires reading your own card terms and doing simple percentage math before you travel or move."
+        ]
+      },
+      {
+        "bullets": [
+          "CFPB example structure: 1% network charge plus 2% issuer charge equals a 3% foreign transaction fee.",
+          "Illustrative math at 3%: $30 on $1,000 spent, $90 on $3,000, $720 on $2,000 a month for a year.",
+          "The fee can trigger on foreign-currency purchases, spending abroad in your home currency, and foreign online merchants.",
+          "Check credit and debit cards separately in their own fee tables; no-fee cards exist."
+        ],
+        "heading": "Foreign transaction fees: the 3% you can simply avoid",
+        "paragraphs": [
+          "A foreign transaction fee is charged when you buy in a foreign currency, buy from a foreign merchant, or spend outside your home country, and it can apply even to online purchases from home. The [Consumer Financial Protection Bureau's Regulation Z commentary](https://www.consumerfinance.gov/rules-policy/regulations/1026/4/) explains how the total is built, with a clear example: a card network may impose a 1% charge and the card-issuing bank may add 2%, for a total foreign transaction fee of 3%. The same commentary confirms the fee can apply to purchases in US dollars made outside the US and to purchases from a foreign merchant's website, so the trigger is broader than most people expect.",
+          "That 3% figure is an example in the regulation, not a universal rate, and your card may charge less, more, or nothing. Cards with no foreign transaction fee exist, and issuers sometimes absorb the network charge themselves. The only way to know is to read the fee table in your own card agreement, the same document the CFPB collects in its credit card agreement database. Check debit cards separately, because a debit card used abroad can carry its own foreign transaction percentage on top of ATM charges, which we will get to next.",
+          "Here is the salary angle. Suppose you earn the equivalent of $5,894 a month net, our verified New York figure on a $100,000 salary, and you spend a month working from London or Berlin on your home card. If $3,000 of that month goes through the card at a 3% fee, you lose $90, about 1.5% of a month's take-home pay, for one month of convenience. Do that every month of a year abroad and the fee alone eats roughly a fifth of one month's net pay. Avoiding it is not clever finance. It is just refusing a charge for nothing. Our [currency converter](/tools/currency-converter) helps you sanity-check what a purchase should cost before the fee is added."
+        ]
+      },
+      {
+        "heading": "Conversion markups and the pay in your home currency trap",
+        "paragraphs": [
+          "The second leak is bigger because it wears a friendly face. At a shop till, hotel desk or ATM abroad, the terminal offers to charge you in your home currency so you can see exactly what you will pay. That service is called dynamic currency conversion. The comfort is real, and so is the markup: the merchant's or ATM operator's provider sets the exchange rate, and that rate is typically worse than the rate your own card network would give you. You are paying for certainty with a percentage you are rarely shown in plain language.",
+          "Europe at least forces the number into the open. Under [Regulation (EU) 2019/518](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R0518), currency conversion charges for card payments in the EU must be expressed as a percentage markup over the latest euro foreign exchange reference rates issued by the European Central Bank, and that markup must be disclosed before the payment starts. The regulation does not cap the markup, so a high one is allowed if it is disclosed. But it gives you a yardstick: if a terminal in Berlin or elsewhere in the EU shows a markup of several percent, you can compare it directly with your card's foreign transaction fee, including zero, and choose the cheaper route, which is usually paying in the local currency.",
+          "Run the illustrative math on a real bill. Berlin rent in our verified basket is €854 a month. Using our site's dated currency snapshot of 1 US dollar to 0.92 euros, a benchmark for planning and not a live rate, that rent is about $928. A 3% conversion markup on $928 adds about $28. A 5% markup adds about $46. Those percentages are illustrative examples, not measured averages, but they show the scale: one marked-up rent payment can cost more than a month of careful fee avoidance elsewhere. The same logic applies to a London rent of £1,774 a month, which at our dated snapshot of 1 dollar to 0.79 pounds is about $2,246, where a 3% markup is roughly $67. Pay in local currency, let a no-fee card convert, and keep the difference. The [Berlin €80K guide](/guides/berlin-80k) and [London £75K guide](/guides/london-75k) show what those rents look like inside a full monthly budget."
+        ]
+      },
+      {
+        "heading": "ATM fees abroad: small charges, stacked three deep",
+        "paragraphs": [
+          "Cash abroad has its own stack of charges. Your bank may charge a fee for using an out-of-network or foreign ATM. The ATM owner may add its own surcharge. And if your debit card carries a foreign transaction percentage, that applies to the withdrawal as well. Each charge looks small alone. Together, on a small withdrawal, they can be brutal in percentage terms.",
+          "Here is an illustrative example with round numbers, labelled as such because actual fees vary by bank and country. Suppose a withdrawal costs you $5 from your own bank and $5 from the ATM owner, $10 in flat fees. Take out the equivalent of $200 and those fees alone are 5% of your cash, before any percentage charge or conversion markup. Take out $500 instead and the same $10 is 2%. Withdraw eight times in a month at $10 a time and you have paid $80 for access to your own money. The lesson is mechanical: flat fees punish small, frequent withdrawals, so fewer, larger withdrawals from bank ATMs usually cost less, balanced against the safety of not carrying too much cash.",
+          "One more warning that matters. Withdrawing cash on a credit card is normally a cash advance, not a purchase. That usually means a cash advance fee, a possible foreign transaction fee on top, and interest from day one with no grace period. It is one of the most expensive ways to get cash abroad and should be a last resort. Use a debit card for cash, a no-foreign-transaction-fee credit card for purchases, and decline the ATM's offer to convert into your home currency, for the markup reasons above. If you are comparing where to live while you do all this, our [cost of living comparison](/cost-of-living) and [compare tool](/compare) keep rent and everyday costs in the same frame as these banking leaks."
+        ]
+      },
+      {
+        "heading": "The quieter fees: accounts, transfers and keeping salary whole",
+        "paragraphs": [
+          "Beyond cards and ATMs, everyday banking abroad has its own small print. An account advertised as free may charge a monthly fee if your balance drops below a threshold or your salary is not paid into it. Receiving money from abroad can trigger an incoming transfer fee, and an intermediary bank can deduct a charge in the middle, so the amount that arrives is less than the amount sent. Multi-currency accounts can help you hold and convert deliberately, but they may carry plan fees, weekend conversion markups or withdrawal limits, so the comparison is always total cost, not the headline.",
+          "The salary version of this problem is the one that costs the most over a year. Imagine you are paid in one currency and your rent is in another, so every month you convert a large sum to cover housing. A conversion markup of even 2% on a rent-sized transfer repeats twelve times a year. In Dubai, our verified example is AED 25,000 a month net on an AED 300,000 salary, with rent of AED 7,292 and about AED 9,108 a month of savings room. If a chunk of that savings room is converted and sent home each month at a marked-up rate, the markup quietly taxes the very surplus that made the move worthwhile. See the [Dubai AED 300K guide](/guides/dubai-300k) for the full basket, and judge any transfer by the amount that arrives, not the fee that is advertised.",
+          "A few habits cover most of it. Get paid into an account in the currency you mostly spend, where that is practical. Convert deliberately, comparing the amount received across providers, and avoid converting on weekends if your provider widens its rates then. Keep a small buffer in the spending account so a delayed transfer does not trigger overdraft fees. And re-read your card and account terms once a year, because fee tables change and a card that was free to use abroad may not stay that way. Terms like markup, mid-market rate and dynamic currency conversion are explained in plain language in our [glossary](/glossary)."
+        ]
+      },
+      {
+        "bullets": [
+          "Carry a no-foreign-transaction-fee credit card for purchases; verify it in the fee table.",
+          "Use a debit card for cash, withdraw larger amounts less often, and never treat a credit card cash advance as normal cash.",
+          "Always pay and withdraw in the local currency; decline dynamic currency conversion.",
+          "Compare every conversion and transfer by the amount received, not the advertised fee."
+        ],
+        "heading": "A simple 2027 setup that keeps more of your salary",
+        "paragraphs": [
+          "You do not need a complicated system. You need four decisions made before you travel or move, while you are calm and the terms are in front of you. First, carry at least one credit card with no foreign transaction fee for purchases, and confirm that in the fee table, not the marketing. Second, carry a debit card whose foreign ATM terms you have actually read, and withdraw larger amounts less often from bank ATMs. Third, always choose to pay and withdraw in the local currency, declining dynamic currency conversion, and in the EU use the disclosed percentage markup over the ECB reference rate to check how bad the offer is. Fourth, if you live abroad or send money home regularly, compare conversions by the amount received and convert on your schedule, not the terminal's.",
+          "Then measure it against your salary, the way this guide has throughout. On $2,000 a month of spending abroad, the difference between a 3% fee and no fee is $60 a month and $720 a year. Add avoided conversion markups and smarter ATM use, and a typical year abroad can easily keep several hundred dollars that would otherwise have leaked away in percentages. Against take-home pay of $5,894 a month in our New York example, or savings room of about £1,461 a month in London on a £75,000 salary with £4,505 net and £1,774 rent, that is not rounding error. It is a noticeable share of what you worked for.",
+          "None of this asks you to chase the perfect provider or watch exchange rates daily. Rates move, offers change, and the dated snapshot used in this guide, 1 dollar to 0.79 pounds, 0.92 euros, 3.6725 dirhams, 1.36 Canadian dollars and 1.52 Australian dollars, is a planning benchmark, not a live quote. The durable skill is simpler: know your percentages, pay in local currency, and compare what arrives. Do that in 2027 and your salary stays yours, wherever you spend it. If debt is part of your picture too, our [debt section](/debt) and [debt payoff calculator](/tools/debt-payoff-calculator) help you aim the money you save at the balance that costs you most."
+        ]
+      }
+    ],
+    "slug": "hidden-bank-card-fees-abroad-2027",
+    "title": "Hidden Bank and Card Fees Abroad in 2027: ATM Charges, Foreign Transaction Fees and Conversion Markups"
   }
 ];

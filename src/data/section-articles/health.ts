@@ -132,5 +132,116 @@ export const HEALTH_ARTICLES: SectionArticle[] = [
         "kind": "guide"
       }
     ]
+  },
+  {
+    "callout": {
+      "text": "For 2027, HSA limits are $4,500 self-only and $9,000 family. US workers paid $7,471 toward family premiums in 2026, with HSA-plan family deductibles averaging $5,380. Price premium, deductible, employer HSA money, and tax saving together, and remember London, Berlin, and Dubai net pay already handles healthcare very differently.",
+      "title": "The one-line takeaway"
+    },
+    "category": "Health & Insurance",
+    "date": "2026-12-12",
+    "description": "For 2027 the HSA limit is $4,500 self-only and $9,000 family, while US workers paid $7,471 toward family premiums in 2026. Here is the HDHP math versus NHS, Berlin, and Dubai cover.",
+    "excerpt": "In the US, choosing a health plan is choosing how much of your salary healthcare gets. In London, Berlin, and Dubai, that choice mostly happens for you. The pay difference is bigger than most people realize.",
+    "heroStats": [
+      {
+        "label": "2027 HSA contribution limit (IRS)",
+        "note": "Self-only / family coverage, plus $1,000 catch-up at 55+",
+        "value": "$4,500 / $9,000"
+      },
+      {
+        "label": "US worker family premium share (KFF, 2026)",
+        "note": "About $623 a month before any deductible or copay",
+        "value": "$7,471/yr"
+      },
+      {
+        "label": "Average family deductible, HSA plans (KFF, 2026)",
+        "note": "Aggregate family deductible vs $3,320 for PPOs",
+        "value": "$5,380"
+      }
+    ],
+    "readingMinutes": 8,
+    "related": [
+      {
+        "href": "/salary-after-tax",
+        "kind": "calculator",
+        "label": "Salary after tax calculator"
+      },
+      {
+        "href": "/tools/budget-calculator",
+        "kind": "calculator",
+        "label": "Budget tool"
+      },
+      {
+        "href": "/compare",
+        "kind": "calculator",
+        "label": "Compare two cities"
+      },
+      {
+        "href": "/guides/nyc-100k",
+        "kind": "guide",
+        "label": "New York $100K salary guide"
+      },
+      {
+        "href": "/guides/dubai-300k",
+        "kind": "guide",
+        "label": "Dubai AED 300K salary guide"
+      },
+      {
+        "href": "/health",
+        "kind": "guide",
+        "label": "Health and insurance section"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Two decisions hiding inside one US health plan",
+        "paragraphs": [
+          "Every open enrollment season, US workers face a choice that barely exists in our other flagship cities: pay more from every paycheck for a low-deductible plan, or pay less in premiums, accept a high deductible, and use a Health Savings Account, an HSA, to soften the blow. It looks like a paperwork decision. It is actually a salary decision, worth thousands of dollars a year either way.",
+          "The scale first. [KFF's 2026 Employer Health Benefits Survey](http://ehbs.kff.org/pdf/2009/7937.pdf) put the average annual premium for employer family coverage at $28,303 in 2026, with workers contributing $7,471 of it on average, about $623 a month, before a single doctor visit. Single coverage averaged $9,804 in total premiums, with workers contributing $1,672. The average deductible for single coverage, among workers whose plan had a general annual deductible, was $1,955 in 2026. Against flagship New York net pay of $5,894 a month in 2027 on a $100K salary, rent $2,655, a $623 monthly family premium share alone is about 11% of take-home pay, and it is usually deducted before that net figure even lands.",
+          "That is the context for the HDHP question. You are not choosing between paying for healthcare and not paying. You are choosing how the bill is split between certain premium deductions and uncertain out-of-pocket costs, with a tax break attached to one of the options."
+        ]
+      },
+      {
+        "heading": "The 2027 HDHP and HSA rules, in plain English",
+        "paragraphs": [
+          "An HDHP is a high-deductible health plan that qualifies you to contribute to an HSA. For 2027, [IRS Revenue Procedure 2026-24](https://www.irs.gov/pub/irs-irbs/irb26-25.pdf) sets the HSA contribution limit at $4,500 for self-only coverage and $9,000 for family coverage, with an extra $1,000 catch-up if you are 55 or older. To qualify in 2027, the plan deductible must be at least $1,750 self-only or $3,500 family, and in-network out-of-pocket costs cannot exceed $8,700 self-only or $17,400 family. Employer contributions to your HSA count toward those limits, so the room left for your own money shrinks by whatever your employer puts in.",
+          "The HSA is the sweetener, and it is genuinely sweet. Money goes in pre-tax through payroll, grows tax-free, and comes out tax-free for qualified medical expenses. No other US account gets all three treatments. Illustrative math: contributing the full $4,500 self-only limit in 2027 is $375 a month, and the family limit of $9,000 is $750 a month. At an illustrative combined tax saving of 25 cents per dollar contributed, the family contribution would save about $2,250 in tax over the year. Your real rate depends on your bracket and state, so treat that as an example of the mechanism, not a promise.",
+          "The catch is the deductible you must clear before the plan pays much. KFF's 2026 survey found the average aggregate family deductible in HSA-qualified plans was $5,380, versus $3,320 for PPOs, a gap of $2,060. In exchange, workers in HSA-qualified plans contributed less toward family premiums: $6,211 on average in 2026 versus $7,471 across all plan types, a saving of $1,260 a year, about $105 a month. So the typical trade, in 2026 averages, is roughly $1,260 less in premiums plus HSA tax savings, against about $2,060 more deductible exposure if your family actually needs care."
+        ]
+      },
+      {
+        "heading": "Who wins: the low-use, high-use, and in-between years",
+        "paragraphs": [
+          "Run three illustrative years on those 2026 averages, labeled as examples. In a low-use year, say a few checkups and one urgent care visit, the HDHP family pays the lower premium, spends a few hundred dollars out of pocket, and banks the rest of its HSA contributions for future years. The HSA money does not expire, which is the crucial difference from a use-it-or-lose-it flexible spending account. Low-use years are where HDHPs quietly build wealth.",
+          "In a high-use year, a surgery, a baby, a chronic condition flare-up, the family likely clears the $5,380 average family deductible and keeps paying coinsurance toward the out-of-pocket maximum. The premium saving of $1,260 and even a healthy HSA tax saving may not cover the extra $2,060 of deductible, let alone costs beyond it. This is where the low-deductible plan earns its higher premium: it converts a scary, lumpy bill into a predictable payroll deduction. If a planned procedure or pregnancy is on the 2027 calendar, price the low-deductible option very carefully before defaulting to the cheaper premium.",
+          "The in-between year is where most families live, and where the honest answer is: add up premium share, expected out-of-pocket costs, employer HSA contributions, and your tax saving, for both plans, using your own expected care. One more factor people miss: cash flow. A deductible is due when care happens, often early in the year, while premium savings arrive slowly each paycheck. An HDHP without an emergency fund or a seeded HSA can push a family onto a credit card, and interest charges erase the plan's advantages fast. Our [budget tool](/tools/budget-calculator) is a good place to give the deductible its own monthly line before you enroll.",
+          "Also check the network and the drug formulary, not just the deductible. A plan that excludes your doctors or prices your regular medication badly can cost more than any premium difference. And confirm the plan is genuinely HSA-qualified for 2027, with deductibles at or above $1,750 and $3,500, because a high deductible alone does not automatically make HSA contributions legal. Terms like deductible, copay, and coinsurance are defined in our [glossary](/glossary) if the enrollment packet reads like alphabet soup."
+        ]
+      },
+      {
+        "heading": "London: the NHS removes the decision, not the cost",
+        "paragraphs": [
+          "Compare that with London. Flagship net pay is £4,505 a month in 2027 on £75K, rent £1,774, saving £1,461, and NHS care is free at the point of use for residents, funded through general taxation rather than a per-plan premium deducted for family cover. There is no deductible to clear before a GP or hospital treats you, and no open-enrollment gamble on next year's health. Prescriptions in England carry a per-item charge for many adults, with exemptions, and dental and optical care often involve charges, but the catastrophic-bill risk that shapes US plan choice simply is not there.",
+          "That does not mean healthcare is free in London; it means it is prepaid through the tax system that already produced that £4,505 net figure. The honest comparison is not NHS versus nothing. It is a US salary minus $623 a month in family premium share, minus deductible exposure, versus a London salary whose net pay already reflects the funding. Many people comparing a New York offer with a London one forget to subtract the US health costs, and overrate the American paycheck by thousands. Our [London £75K guide](/guides/london-75k) and [New York $100K guide](/guides/nyc-100k) let you see both baskets side by side, and [compare](/compare) runs the two-city version."
+        ]
+      },
+      {
+        "heading": "Berlin and Dubai: contributions and employer cover",
+        "paragraphs": [
+          "Berlin sits between the two models. Flagship net pay is €4,004 a month in 2027 on €80K, rent €854, saving €2,066. Statutory health insurance there is income-based: the general contribution rate is 14.6% of gross pay plus a fund-specific additional contribution averaging 2.9% in 2026, split equally between employer and employee, as summarized in [Germany Trade and Invest's employment and social insurance guide](https://www.gtai.de/en/invest/investment-guide/employment-social-insurance-germany). That means the employee share is about 8.75% of gross pay up to the contribution ceiling, already reflected in net pay, and in return there is no US-style deductible standing between you and care. Children are generally covered through a parent's policy without a separate family premium, which is a quiet but large family-budget advantage.",
+          "Dubai is the employer-cover model. Flagship net pay is AED 25,000 a month in 2027 on AED 300K, rent AED 7,292, saving AED 9,108, with no income tax. Health insurance is mandatory, and the [Dubai Health Authority's FAQ](https://dha.gov.ae/en/faqs) states the employer must enroll employees and bear the cost without transferring it to them, with the Essential Benefits Plan as the minimum level of cover. So the employee premium share is zero, which flatters take-home pay beautifully. The questions to ask instead are about quality and scope: which network, what annual limit, what copays, and crucially whether your spouse and children are covered by the employer or fall to you as their sponsor. A generous family policy in Dubai is worth a great deal; a minimum employee-only policy leaves a family buying cover at market prices. Read the [Dubai AED 300K guide](/guides/dubai-300k) and [Berlin €80K guide](/guides/berlin-80k) with those questions in hand."
+        ]
+      },
+      {
+        "heading": "How to choose for 2027, wherever you live",
+        "paragraphs": [
+          "If you are choosing US plans for 2027, do four sums for each option: annual premium share, expected out-of-pocket costs in a normal year, worst-case out-of-pocket maximum, and the value of employer HSA money plus your tax saving. Choose the HDHP if the premium saving plus employer HSA contributions plus tax savings comfortably exceeds the extra deductible you realistically expect to pay, and if you can cash-flow a bad month. Choose the low-deductible plan if planned care, regular medication, or thin savings make predictability worth more than the premium difference.",
+          "If you are comparing job offers across countries, normalize healthcare before comparing salaries. Subtract the US family premium share, around $7,471 a year on 2026 KFF averages, and a realistic deductible allowance from the American offer. Treat London and Berlin net pay as already health-funded, while checking prescription, dental, and private top-up costs you would genuinely pay. In Dubai, price family cover explicitly if the employer does not include it. Start from [salary after tax](/salary-after-tax) for each city, then layer healthcare on top, because that order prevents the most common relocation misjudgment.",
+          "Healthcare will take a real slice of pay in 2027 wherever you live. The difference is whether it takes it predictably through tax and contributions, invisibly through an employer's policy, or in the very visible American way: $623 a month off the paycheck, then a deductible to clear before the plan helps. Know which system you are in, price it honestly, and the salary comparison finally means something. The [health section](/health) and [saving section](/saving) carry the follow-up detail."
+        ]
+      }
+    ],
+    "slug": "hdhp-vs-low-deductible-hsa-2027",
+    "title": "HDHP vs Low-Deductible Plan + HSA in 2027: What Healthcare Takes From Pay"
   }
 ];

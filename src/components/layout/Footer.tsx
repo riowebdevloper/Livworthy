@@ -110,29 +110,11 @@ export const Footer: React.FC<FooterProps> = ({
     <footer id="livworthy-footer" data-testid="livworth-footer" className="bg-[#FFFFFF] border-t border-[#DCE3E0] mt-16 py-12 text-sm text-[#60706D]" dir={isRtl ? 'rtl' : 'ltr'}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* 2027 Tax Release Alerts Banner */}
-        <div className="mb-10 p-6 rounded-2xl bg-[#F7F8F5] border border-[#DCE3E0] flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="space-y-1">
-            <div className="flex items-center space-x-2">
-              <span className="text-xs font-bold uppercase tracking-wider bg-[#DDF2EC] text-[#0D625B] px-2.5 py-0.5 rounded-full">
-                2027 Tax Radar
-              </span>
-              <h3 className="font-bold text-sm text-[#102A2E]">
-                Stay Informed on 2027 Statutory Tax Law Releases
-              </h3>
-            </div>
-            <p className="text-xs text-[#60706D] max-w-xl">
-              Join the monthly updates list for salary and cost-of-living data, including when official 2027 statutory withholding schedules (IRS, HMRC, CRA, ATO, FTA) are confirmed.
-            </p>
-          </div>
-          <EmailCaptureForm source="footer" variant="inline" />
-        </div>
-
         {/* Main 4-Column Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 mb-10">
           
           {/* Column 1: Brand & Charter */}
-          <div className="space-y-4">
+          <div className="space-y-4 lg:col-span-3">
             <button
               type="button"
               onClick={() => {
@@ -169,7 +151,7 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
 
           {/* Column 2: Products & Calculators */}
-          <div>
+          <div className="lg:col-span-5">
             <button
               type="button"
               onClick={() => {
@@ -181,7 +163,7 @@ export const Footer: React.FC<FooterProps> = ({
               <span>{dict.footer.calculatorsTitle}</span>
               <ChevronRight className="w-3 h-3 ml-1 text-[#167D75] opacity-0 group-hover:opacity-100 transition-opacity" />
             </button>
-            <ul className="space-y-1 text-xs">
+            <ul className="grid grid-cols-2 gap-x-6 gap-y-1 text-xs sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
               <li>
                 <button
                   type="button"
@@ -388,7 +370,7 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
 
           {/* Column 3: Featured Global Salary Guides */}
-          <div>
+          <div className="lg:col-span-2">
             <a
               href="/guides"
               onClick={(e) => {
@@ -401,7 +383,7 @@ export const Footer: React.FC<FooterProps> = ({
               <span>{dict.footer.intelligenceTitle}</span>
               <ChevronRight className="w-3.5 h-3.5 ml-1 text-[#167D75] transition-transform group-hover:translate-x-0.5" />
             </a>
-            <ul className="space-y-1 text-xs">
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs md:grid-cols-1">
               {POPULAR_GUIDE_LINKS.map((guide) => (
                 <li key={guide.slug}>
                   <a
@@ -440,7 +422,7 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
 
           {/* Column 4: Integrity, Standards & E-E-A-T */}
-          <div>
+          <div className="lg:col-span-2">
             <button
               type="button"
               onClick={onOpenMethodology}
@@ -449,7 +431,7 @@ export const Footer: React.FC<FooterProps> = ({
               <span>{dict.footer.institutionalTitle}</span>
               <ChevronRight className="w-3.5 h-3.5 ml-1 text-[#167D75] transition-transform group-hover:translate-x-0.5" />
             </button>
-            <ul className="space-y-1 text-xs">
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs md:grid-cols-1">
               <li>
                 <button
                   type="button"

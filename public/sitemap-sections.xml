@@ -106,12 +106,22 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.livworthy.com/budgeting/why-your-salary-runs-out-before-month-end-2027</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.livworthy.com/saving</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.livworthy.com/saving/emergency-fund-how-much-do-you-need-2027</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.livworthy.com/saving/sinking-funds-and-high-yield-savings-2027</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -126,12 +136,22 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.livworthy.com/debt/credit-card-minimum-payment-trap-avalanche-vs-snowball-2027</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.livworthy.com/investing</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.livworthy.com/investing/investing-basics-from-your-salary-2027</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.livworthy.com/investing/index-funds-vs-picking-stocks-2027</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -146,12 +166,22 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.livworthy.com/retirement/401k-employer-match-and-vesting-2027</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.livworthy.com/family</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.livworthy.com/family/cost-of-raising-a-family-by-city-2027</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.livworthy.com/family/childcare-vs-second-income-2027</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -166,12 +196,22 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.livworthy.com/travel/holiday-cost-vs-salary-2027</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.livworthy.com/health</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.livworthy.com/health/healthcare-cost-by-country-2027</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.livworthy.com/health/hdhp-vs-low-deductible-hsa-2027</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -186,12 +226,22 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.livworthy.com/education/student-loan-repayment-vs-salary-2027</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.livworthy.com/banking</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.livworthy.com/banking/banking-and-currency-conversion-basics-2027</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.livworthy.com/banking/hidden-bank-card-fees-abroad-2027</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
