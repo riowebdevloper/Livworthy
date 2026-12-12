@@ -141,12 +141,32 @@ export const HomeNewsBlog: React.FC = () => {
             <BookOpen className="w-3.5 h-3.5" /> Guides by Topic
           </span>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-[#102A2E] mt-1 tracking-tight">
-            Business, Jobs, Rent &amp; Tax — With Real Numbers
+            Finance Is in Everything — Every Section, Real Numbers
           </h2>
           <p className="text-sm text-[#60706D] mt-2 max-w-2xl leading-relaxed">
-            Which business works where, which jobs AI cannot cover, how much rent your salary can
-            carry, and where tax leaves you the most — verified figures, sourced at every claim.
+            Business, jobs, rent, tax, budgeting, saving, debt, investing, family, travel, health,
+            education and banking — verified figures, sourced at every claim. Or start from your
+            life stage:
           </p>
+          <div className="flex flex-wrap gap-2 mt-4">
+            {[
+              { href: '/life-stages#student', label: 'Student' },
+              { href: '/life-stages#first-job', label: 'First Job' },
+              { href: '/life-stages#family', label: 'Family' },
+              { href: '/life-stages#retiree', label: 'Retiree' },
+              { href: '/tools', label: 'All Calculators' },
+              { href: '/glossary', label: 'Finance Glossary' },
+              { href: '/search', label: 'Search' },
+            ].map((stage) => (
+              <a
+                key={stage.href}
+                href={stage.href}
+                className="px-4 py-2 bg-[#102A2E] text-white text-xs sm:text-sm font-semibold hover:bg-[#167D75] transition-colors"
+              >
+                {stage.label}
+              </a>
+            ))}
+          </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">

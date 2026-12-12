@@ -15,6 +15,10 @@ import { SeoPageRenderer } from '../src/lib/seo-renderer';
 import { createBlogPages } from './blog-pages';
 import { BLOG_POSTS } from '../src/data/blog-posts';
 import { createSectionPages } from './section-pages';
+import { createToolPages } from './tool-pages';
+import { createAdoptPages } from './adopt-pages';
+import { TOOLS } from '../src/data/tools';
+import { shareDownloadUi } from './share-ui';
 import { CONTENT_SECTIONS } from '../src/data/sections';
 import { NEWS_ITEMS } from '../src/data/news-items';
 import { createLocalizedLongFormPages } from './localized-long-form-pages';
@@ -896,6 +900,11 @@ export function runSeoGenerator() {
   // 2i. Content sections (/business, /jobs, /rent, /tax + guides) —
   // English root only, data-driven from src/data/sections.ts (12 Dec 2026).
   pages.push(...createSectionPages(BASE_URL));
+
+  // 2j. Calculator tools (/tools + /tools/<slug>), glossary, search,
+  // rankings and how-we-make-money (12 Dec 2026 expansion).
+  pages.push(...createToolPages(BASE_URL));
+  pages.push(...createAdoptPages(BASE_URL));
 
   // Full localized long-form authority routes.
   pages.push(...createLocalizedLongFormPages(BASE_URL));
@@ -2892,6 +2901,13 @@ function renderPageHtml(
     html = html.replace('</body>', `${staticConsentBanner}\n  </body>`);
   }
 
+  // Mobile side share/download pop-up on static pages (12 Dec 2026).
+  // Interactive React calculator pages keep their existing share panels;
+  // section/tool/adopt pages already embed it in bodyContent.
+  if (!isInteractivePage && !html.includes('id="lw-share-ui"')) {
+    html = html.replace('</body>', `${shareDownloadUi()}\n  </body>`);
+  }
+
   return html;
 }
 
@@ -2980,10 +2996,15 @@ function generateSitemaps(distDir: string, publicDir: string, pages: SeoPage[]) 
   );
   const reportsPages = indexablePages.filter((p) => p.relativePath.startsWith('reports/'));
   const blogPages = indexablePages.filter((p) => p.relativePath.startsWith('blog/'));
-  const sectionPages = indexablePages.filter((p) =>
-    CONTENT_SECTIONS.some(
-      (s) => p.relativePath === `${s.slug}/index.html` || p.relativePath.startsWith(`${s.slug}/`),
-    ),
+  const sectionPages = indexablePages.filter(
+    (p) =>
+      p.relativePath === 'life-stages/index.html' ||
+      p.relativePath === 'glossary/index.html' ||
+      p.relativePath === 'how-we-make-money/index.html' ||
+      p.relativePath.startsWith('rankings/') ||
+      CONTENT_SECTIONS.some(
+        (s) => p.relativePath === `${s.slug}/index.html` || p.relativePath.startsWith(`${s.slug}/`),
+      ),
   );
   const programmaticHubPages = indexablePages.filter(
     (p) =>
@@ -3052,6 +3073,8 @@ ${items
   const reportsXml = buildUrlSet(reportsPages);
   const blogXml = buildUrlSet(blogPages);
   const sectionsXml = buildUrlSet(sectionPages);
+  const toolPages = indexablePages.filter((p) => p.relativePath.startsWith('tools/'));
+  const toolsXml = buildUrlSet(toolPages);
 
   // Segmented multilingual sitemaps contain only real canonical localized routes for verified Tier-1 locales.
   // Stage 4 cleanup: no sitemap-en.xml — /en/* pages are duplicates of the root
@@ -3097,6 +3120,9 @@ ${items
   <sitemap>
     <loc>${BASE_URL}/sitemap-sections.xml</loc>
   </sitemap>
+  <sitemap>
+    <loc>${BASE_URL}/sitemap-tools.xml</loc>
+  </sitemap>
 ${tier1Locales.map(loc => `  <sitemap>
     <loc>${BASE_URL}/sitemap-${loc}.xml</loc>
   </sitemap>`).join('\n')}
@@ -3114,6 +3140,7 @@ ${tier1Locales.map(loc => `  <sitemap>
     { name: 'sitemap-reports.xml', content: reportsXml },
     { name: 'sitemap-blog.xml', content: blogXml },
     { name: 'sitemap-sections.xml', content: sectionsXml },
+    { name: 'sitemap-tools.xml', content: toolsXml },
     ...localeSitemaps,
   ];
 
@@ -3136,7 +3163,7 @@ ${tier1Locales.map(loc => `  <sitemap>
     fs.writeFileSync(path.join(publicDir, f.name), f.content);
   }
 
-  console.log(`[SEO Generator] Generated sitemap index + ${localeSitemaps.length + 10} segmented sitemaps (${indexablePages.length + mainUrls.length} total URLs).`);
+  console.log(`[SEO Generator] Generated sitemap index + ${localeSitemaps.length + 11} segmented sitemaps (${indexablePages.length + mainUrls.length} total URLs).`);
 }
 
 function writeStaticFiles(distDir: string, publicDir: string) {
@@ -3192,6 +3219,19 @@ ${[...BLOG_POSTS]
   .sort((a, b) => b.date.localeCompare(a.date))
   .map((post) => `- [${post.title}](${BASE_URL}/blog/${post.slug})`)
   .join('\n')}
+
+## Money Calculators & Tools
+- [All Calculators](${BASE_URL}/tools) — budget, saving, debt, investing, retirement, rent vs buy, tax comparison, relocation, currency, education, wedding, freelance and everyday tools, formula shown on every page.
+${TOOLS.map((t) => `- [${t.name}](${BASE_URL}/tools/${t.slug}) — ${t.description}`).join('\n')}
+
+## Glossary, Rankings & Trust
+- [Finance Glossary](${BASE_URL}/glossary) — money terms in plain English, linked to guides and calculators.
+- [Best Cities to Save in 2027](${BASE_URL}/rankings/best-cities-to-save-2027) — flagship cities ranked by share of take-home pay saved.
+- [How LivWorthy Makes Money](${BASE_URL}/how-we-make-money) — advertising, disclosed affiliate links and editorial independence.
+- [Search LivWorthy](${BASE_URL}/search)
+
+## Money by Life Stage
+- [Life Stages](${BASE_URL}/life-stages) — Student, First Job, Family and Retiree entry points into every LivWorthy section.
 
 ## Business, Jobs, Rent & Tax Sections
 ${CONTENT_SECTIONS.map(

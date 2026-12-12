@@ -120,97 +120,99 @@ export const BUSINESS_ARTICLES: SectionArticle[] = [
     ]
   },
   {
-    "slug": "low-cost-business-ideas-2027-laptop",
-    "title": "Low-Cost Business Ideas for 2027 You Can Start With a Laptop",
-    "description": "Five low-cost laptop business ideas for 2027 you can test while keeping your salary: AI setup services, tutoring, local SEO, bookkeeping support and niche calculators, with no income promises.",
-    "excerpt": "Keep your salary, sell a skill first, and let paid clients decide. Five laptop ideas with honest startup-cost framing and verified take-home benchmarks to measure against.",
+    "slug": "starting-a-business-texas-vs-california-2027",
+    "title": "Starting a Business in Texas vs California in 2027: State Tax, Rent and What You Keep",
+    "description": "Texas vs California for starting a business in 2027: no Texas personal income tax and a $2.65 million franchise-tax no-tax-due threshold for 2026–2027 reports, California $800 LLC tax and 8.84% corporation tax, plus rent and what you keep.",
+    "excerpt": "Texas taxes the entity lightly and your personal income not at all. California charges from day one and taxes owners at up to 13.3% in 2026 rules. Rent then decides how much of the difference you actually feel.",
     "date": "2026-12-12",
-    "category": "Business ideas",
+    "category": "Business guides",
     "readingMinutes": 7,
     "heroStats": [
       {
-        "label": "NYC take-home benchmark",
-        "value": "$5,894/mo net",
-        "note": "$100K salary after 29.3% deductions, verified LivWorthy benchmark"
+        "label": "Texas franchise tax, 2026–2027 reports",
+        "value": "$0 up to $2.65M revenue",
+        "note": "No-tax-due threshold $2,650,000; rates 0.75% standard and 0.375% retail/wholesale above it, per the Texas Comptroller"
       },
       {
-        "label": "Berlin take-home benchmark",
-        "value": "€4,004/mo net",
-        "note": "€80K salary after 39.9% deductions, verified LivWorthy benchmark"
+        "label": "California LLC and corporation tax, 2027",
+        "value": "$800/yr LLC tax · 8.84% corp tax",
+        "note": "Standard $800 annual LLC tax, reduced to $400 in the first taxable year for new LLCs in 2027–2029; corporation tax 8.84%, per the FTB"
       },
       {
-        "label": "Startup-cost framing",
-        "value": "About one-third under $5,000",
-        "note": "SBA data summarized Dec 2026; illustrative ranges labeled in text, no income claims"
+        "label": "Rent share of median take-home, 2026 index",
+        "value": "Austin ~30% vs NYC 57%",
+        "note": "LivWorthy Salary-to-Rent Index 2026, median professional salaries; NYC $100K = $5,894/mo net after 29.3% deductions"
       }
     ],
     "sections": [
       {
-        "heading": "Keep the salary. Start small. That is the whole strategy.",
+        "heading": "The real question: after tax and rent, what do you keep?",
         "paragraphs": [
-          "The most underrated business plan for 2027 is boring: keep your job, start a laptop service on the side where your contract allows it, and let real clients tell you whether the idea deserves more of your life. No lease. No inventory. No quitting on a hopeful spreadsheet. A laptop business should first prove that strangers will pay, then earn the right to replace salary income.",
-          "That matters because take-home pay is already tighter than gross salary suggests. In our verified benchmark, a $100,000 New York City salary is $5,894 a month net after 29.3% deductions. See the [NYC $100K guide](/guides/nyc-100k). In Berlin, a €80,000 salary is €4,004 a month net after 39.9% deductions, shown in our [Berlin €80K guide](/guides/berlin-80k). Use the [salary after tax calculator](/salary-after-tax) for your own city. If your monthly base is that hard won, a side business that needs heavy upfront spending is fighting your rent before it serves a client."
+          "Choosing Texas or California in 2027 is two decisions in one coat: how the state taxes the business and you, and what it costs to live there while clients are still slow to pay.",
+          "This guide uses official 2026 rules and 2026–2027 report-year figures, labeled as such, framed for a 2027 start. Run your numbers with our [salary after tax calculator](/salary-after-tax), [tax hub](/tax), and [business guides](/business). No state guarantees clients or income; it only changes how much you keep."
         ]
       },
       {
-        "heading": "What low cost really means, without invented income claims",
+        "heading": "Texas: no personal income tax, and a franchise tax most small firms do not pay",
         "paragraphs": [
-          "Low cost does not mean free, and it never means guaranteed income. This guide makes no earnings promises for any idea below. What it can do is separate businesses whose main input is your skill and time from businesses that need premises, stock, or staff before the first sale.",
-          "For scale, a December 2026 summary of U.S. Small Business Administration data notes that [about one-third of small businesses launch with less than $5,000](https://www.nw.bank/resources/biz-buzz-blog/detail/blog/2026/12/09/debunking-startup-costs-for-gen-z-business-owners), and that service businesses can often start with a laptop, internet, and basic software. Separately, illustrative planning ranges checked in October 2026 put a [microbusiness or solopreneur launch at $2,000 to $10,000 for laptop, software, and licences, with domain and hosting at $50 to $300 a year](https://m.bestmoney.com/business-loans/articles/how-much-does-it-cost-to-start-a-small-business). Treat those as labeled planning ranges for 2026, not quotes for 2027 and not a forecast of what you will earn.",
-          "Your real budget is a list, not a slogan: registration where required, software you will actually use, a domain, basic insurance or professional advice where your service needs it, and a cushion for slow months. The SBA approach summarized in 2026 guidance is to split one-time costs from monthly costs and count monthly expenses honestly. If you already own a reliable laptop, your cash cost can sit at the low end. If you need training, certification, or paid ads to get clients, say so in the budget instead of calling it passive."
+          "Start with the headline people move for. Texas has no state personal income tax: the [Texas Comptroller notes the state does not have a personal income tax](https://comptroller.texas.gov/economy/fiscal-notes/archive/2023/oct/docs/fn.pdf), so salary or owner income you take personally is not reduced by a Texas income-tax layer in 2027 planning. Federal tax still applies, of course. Texas simply does not add its own percentage on top.",
+          "The business-level tax is the franchise tax, sometimes called the margin tax. The Comptroller describes it as a [privilege tax on each taxable entity formed or organized in Texas or doing business in Texas](https://comptroller.texas.gov/taxes/franchise/). It is charged on taxable margin, not on net profit. In the Comptroller’s 2026–2027 biennial revenue estimate, margin starts from total revenue, then subtracts one of four deductions — cost of goods sold, 30% of total revenue, total compensation, or $1 million — before apportioning the result to Texas by gross receipts, as set out in the [2026–2027 Biennial Revenue Estimate](https://comptroller.texas.gov/transparency/reports/biennial-revenue-estimate/2026-27/docs/bre-2026-27.pdf).",
+          "For a small 2027 start, the number that matters most is the threshold. For 2026 and 2027 reports, the Comptroller lists a [no-tax-due threshold of $2,650,000, with tax rates of 0.375% for retail or wholesale and 0.75% for other entities](https://comptroller.texas.gov/taxes/franchise/) on apportioned taxable margin. Below that revenue level, franchise tax due is $0, although an information report is still part of staying in good standing. Above it, the same table lists an EZ computation rate of 0.331% for entities with total revenue up to $20 million in 2026–2027, and a compensation deduction limit of $480,000 for those report years.",
+          "Note: $2.65 million is revenue, not profit, and a threshold, not a deduction. A solo consultant or agency billing well under it in 2027 would generally owe no Texas franchise tax, while still handling federal tax, sales tax where it applies, and local permits."
         ],
         "bullets": [
-          "Skill-first, premises-last: if rent or inventory is required before client one, it is not a laptop start.",
-          "Budget one-time and monthly costs separately, including software renewals and tax or accounting help.",
-          "Judge the idea by paid invoices and repeat clients, never by follower counts or projected income."
+          "Personal income tax in Texas: none at state level, per the Texas Comptroller (checked for 2027 planning).",
+          "Franchise (margin) tax, 2026–2027 reports: $0 due at or below $2,650,000 of revenue; 0.75% standard or 0.375% retail/wholesale on taxable margin above it.",
+          "Margin is revenue minus one allowed deduction, apportioned to Texas — it is not a tax on net profit, so model it before you cross the threshold."
         ]
       },
       {
-        "heading": "Idea 1: AI setup services for local businesses",
+        "heading": "California: an $800 annual charge, 8.84% corporation tax, and fees that scale",
         "paragraphs": [
-          "Many local firms do not need a lecture about artificial intelligence. They need someone patient to set up the tools they already pay for: a booking form that works, email templates, a simple customer list, review replies, appointment reminders, and staff instructions written in plain language. That is a service you can sell by the project, from a laptop, without building software yourself.",
-          "Start with one trade you understand, such as clinics, salons, trades, tutors, or small agencies. Offer a fixed-scope setup, a short training session, and a handover document. Charge for the outcome and the time, keep client data handling explicit, and do not promise revenue growth you cannot control. The low-cost part is real: your inputs are skill, templates, and communication. The hard part is trust, so a small paid pilot for one business beats a polished website with no clients. Compare any side income with your net salary using [gross vs net salary explained](/blog/gross-vs-net-salary-explained), so you know what an extra project is worth after tax in your country."
+          "California starts charging earlier. The Franchise Tax Board (FTB) summarizes the current structure plainly: [all corporations doing business in California pay franchise tax of 8.84% of taxable income apportioned to California, with an $800 minimum franchise tax, and every LLC organized or doing business in the state pays an annual tax equal to that minimum](https://www.ftb.ca.gov/about-ftb/data-reports-plans/2026-Min-Tax-Exemption-Deployed-Military-Report-FINAL-Published.pdf). In other words, the familiar $800 is the standard annual LLC tax in 2026 rules, and for a corporation it is a floor: you pay the greater of $800 or 8.84% of California taxable income.",
+          "There is one 2027 nuance worth knowing before you budget. The same FTB report notes that, under SB 180, for taxable years beginning on or after 1 January 2027 and before 1 January 2030, [the annual tax on an LLC doing business in California is reduced from $800 to $400 for the company’s first taxable year](https://www.ftb.ca.gov/about-ftb/data-reports-plans/2026-Min-Tax-Exemption-Deployed-Military-Report-FINAL-Published.pdf). So a brand-new California LLC starting in 2027 should budget $400 for year one, then the standard $800 a year after that, unless the law changes again. Corporations have their own first-year exemption from the $800 minimum, while 8.84% still applies to taxable income.",
+          "Two more costs catch founders out. An LLC can owe an additional annual fee on top of the $800 once California income reaches higher levels, so check the FTB fee schedule. And forming in another state does not dodge California tax if you live and operate there. Entity choice changes which layers hit you — see our [business ideas hub](/business-ideas) and talk to a California CPA before filing."
+        ],
+        "bullets": [
+          "California LLC annual tax: $800 standard in 2026 rules; $400 in the first taxable year for new LLCs with years beginning in 2027–2029, per the FTB.",
+          "California corporation tax: 8.84% of California taxable income, with an $800 minimum franchise tax, per the FTB.",
+          "Budget beyond the headline: an additional LLC fee can apply at higher California income, and operating in California triggers tax even if you formed elsewhere."
         ]
       },
       {
-        "heading": "Idea 2: Tutoring and exam or interview coaching",
+        "heading": "The owner layer: 0% in Texas versus up to 13.3% in California",
         "paragraphs": [
-          "Tutoring stays on this list because the startup list is short: a laptop, video calls, shared documents, and a subject you can genuinely teach. School subjects, languages, coding basics, spreadsheet skills, and job interview practice all fit. Parents and adult learners usually care about clarity, reliability, and progress they can see, not about your branding.",
-          "Keep it honest and sustainable. Teach only what you know well, set cancellation rules before the first session, and track progress in writing. If you work with children, follow local safeguarding and background-check expectations for your market. The business grows through referrals and repeat bookings, which is slower than social media promises and much more durable. While employed, a few weekly sessions can test demand without touching your salary base, subject to your employment contract. Our [jobs hub](/jobs) and [job offers page](/job-offers) can help you compare employed routes if tutoring reveals a subject employers also pay for."
+          "Entity tax is only half the stack. Most small owners also pay personal tax on salary, distributions, or pass-through income. In Texas that state layer is 0%, because there is no state personal income tax. In California it is very much not zero. FTB analysis of current law describes [nine personal income tax rates ranging from 1% to 12.3%, plus a 1% tax on taxable income above $1 million](https://www.ftb.ca.gov/tax-pros/law/legislation/2025-2026/AB1428-032825-040925.pdf) — which is how the top California personal rate reaches 13.3% in 2026 rules.",
+          "Most founders will not touch the top bracket in year one, so model your real expected income. At modest owner income, California’s personal layer may be a fair price for its customers and talent. At high income, 0% versus a double-digit rate becomes a major budget line. Our [compare tool](/compare) and [salary vs city guide](/salary-vs-city) help you test it."
         ]
       },
       {
-        "heading": "Idea 3: Local SEO and Google profile help",
+        "heading": "Rent and take-home: where the Texas case gets stronger",
         "paragraphs": [
-          "Local search help is unglamorous and useful. A plumber, dentist, cafe, or repair shop needs accurate opening hours, services, photos, reviews handled politely, and pages that answer the questions nearby customers actually ask. Much of that work is writing, checking details, and consistency, all laptop based.",
-          "Sell a cleanup and maintenance package with clear deliverables: profile audit, service list, photo checklist, review reply templates, and one location page written properly. Do not guarantee rankings. Search results depend on competition, distance, reviews, and factors no freelancer controls. What you can guarantee is the work, the reporting, and the accuracy. That honesty is also your marketing, because local owners talk to each other. Before pricing, check your own monthly floor with the [salary needed calculator](/salary-needed), so a cheap retainer does not quietly become unpaid evenings."
+          "Now add housing, because a low-tax state you cannot afford to live in is not low cost. In the LivWorthy Salary-to-Rent Index 2026, based on median professional salaries, rent took about 30% of median take-home pay in Austin, compared with 57% in New York City. That Austin figure is the kind of headroom a new business needs: roughly the classic 30% rent rule, met at the median, while the median New York earner hands over well over half. See the full ranking in our [Salary-to-Rent Index](/reports/salary-to-rent-index) and the [Austin city page](/cities/austin).",
+          "New York is the warning label for headline salaries. In our verified benchmark, $100,000 in New York City is $5,894 a month net after 29.3% deductions, per the [NYC $100K guide](/guides/nyc-100k). What matters is net pay minus rent. We print no invented San Francisco rent here; check dated listings against your net with our [rent hub](/rent) and [cost of living pages](/cost-of-living).",
+          "In short for 2027: Texas pairs no state personal income tax and a high franchise-tax threshold with Austin rent near 30% of median take-home in the 2026 index. California pairs higher state layers with deeper client, talent, and funding markets. There, you pay for access; in Texas, you keep more and bet you can find the work."
         ]
       },
       {
-        "heading": "Idea 4: Bookkeeping support and spreadsheet cleanup",
+        "heading": "Which business fits which state in 2027?",
         "paragraphs": [
-          "Small businesses often drown in receipts, invoices, and spreadsheets that made sense to whoever built them. Bookkeeping support, invoice chasing systems, expense categorization, and monthly summary packs can be delivered remotely if you are trained and careful. This is not a shortcut around qualifications: tax filing and regulated advice belong to qualified professionals in each country, and you should say where your service stops.",
-          "The laptop economics work because software is the office. The trust economics are stricter. You are handling financial records, so confidentiality, backups, access controls, and clear engagement letters matter from client one. Start with cleanup projects and monthly routines for very small firms, learn one accounting stack properly, and refer out anything beyond your competence. If this direction appeals, our [tax hub](/tax) explains the salary and tax concepts your clients will ask about, and the [business hub](/business) collects related starter guides."
+          "Texas fits first if your clients are national or remote, your margins are thin, and keeping owner income free of a state layer matters more than being near a specific industry cluster. Agencies, consultants, bookkeepers, online services, e-commerce operations, and trades serving growing Texas metros all fit that pattern. Staying under the $2,650,000 no-tax-due threshold for 2026–2027 reports keeps the state entity tax at $0 while you prove demand.",
+          "California fits first if buyers, hires, or investors there will pay for proximity, as in parts of tech, media, and biotech. Price the state layers into your rates from month one: $800 a year after the $400 first year in 2027, possible LLC fees, 8.84% for a C corporation, and personal tax on what you take out. If the revenue premium is real, it can be worth it. If it is only prestige, Texas keeps more.",
+          "Either way, consider starting while employed where your contract allows, and compare that alternative via our [job offers page](/job-offers) and [jobs hub](/jobs)."
         ]
       },
       {
-        "heading": "Idea 5: Niche calculators, guides, and content that answers one question well",
+        "heading": "A five-number checklist before you commit",
         "paragraphs": [
-          "LivWorthy itself is built on a simple observation: people search for exact money questions, such as what a salary leaves after tax and rent in a specific city, and they stay when the answer is clear and sourced. A niche calculator or guide business follows the same pattern in another field. Pick a question with real demand, answer it with verified figures and dates, and update it when the figures change.",
-          "This is the slowest idea on the list and the easiest to oversell. Content income is not promised here, and traffic can take months or never arrive. Costs can stay low, domain and hosting in the illustrative $50 to $300 a year range checked in October 2026, plus your time. The asset is trust: sourced numbers, internal links to useful tools such as our [cost of living pages](/cost-of-living) and [compare tool](/compare), and corrections when data moves. If you enjoy research and writing, test one narrow topic while employed. If you need money next month, choose a client service instead."
-        ]
-      },
-      {
-        "heading": "How to test any of these in 30 days without risking your salary",
-        "paragraphs": [
-          "Week one is permission and positioning. Check your employment contract, visa or residency rules, and tax registration duties for side income in your country. Then pick one audience and one offer with a fixed scope. Week two is conversations: talk to potential buyers, ask what they already pay to solve the problem, and listen for the exact words they use. Week three is a paid pilot, small enough to deliver well in evenings. Week four is review: did they pay on time, would they buy again, and what did delivery really cost in hours?",
-          "Measure against your verified take-home, not your gross salary. Against a New York benchmark of $5,894 a month net on $100,000, or a Berlin benchmark of €4,004 a month net on €80,000, a side project only needs to be judged on three things at first: cash collected after costs and tax, hours spent, and whether a second client exists. If those three look healthy for several months, you have a business decision to make. If not, you have learned cheaply, which is exactly what a laptop start is for. Test city costs before relocating for an idea with our [rent hub](/rent) and [salary to rent index](/reports/salary-to-rent-index)."
+          "Write down five numbers for 2027: expected revenue, profit, what you will pay yourself, the rent you will actually sign, and months you can survive with no business income. Then run Texas — $0 franchise tax at or below $2,650,000 of revenue for 2026–2027 reports, 0.75% or 0.375% of margin above it, no state personal income tax — against California: $400 first-year LLC tax in 2027, $800 after that, 8.84% corporation tax where it applies, and personal rates of 1% to 13.3% in 2026 rules.",
+          "Add rent from a real, dated listing, not a brochure, and compare what is left each month. If Texas wins after that, it is a real win. If California wins because clients there pay more, that is real too. Tax decides how much you keep; customers decide whether there is anything to keep."
         ]
       }
     ],
     "callout": {
-      "title": "No income promise, not financial advice",
-      "text": "None of these ideas guarantees clients or earnings. Startup ranges are labeled 2026 planning figures, not 2027 quotes. Check your employment contract, tax registration duties and any regulated-activity rules before taking paid side work."
+      "title": "Not tax or financial advice",
+      "text": "General information for 2027 planning, using Texas Comptroller figures for 2026–2027 reports and California FTB rules labeled 2026 in the text, plus the LivWorthy Salary-to-Rent Index 2026. Entity choice, residency, where you do business, and how you pay yourself can change the result. Confirm current rates with a qualified tax adviser before registering or relocating."
     },
     "related": [
       {
@@ -224,12 +226,12 @@ export const BUSINESS_ARTICLES: SectionArticle[] = [
         "kind": "guide"
       },
       {
-        "label": "Berlin €80K guide",
-        "href": "/guides/berlin-80k",
+        "label": "Austin city page",
+        "href": "/cities/austin",
         "kind": "guide"
       },
       {
-        "label": "Salary to rent index",
+        "label": "Salary-to-Rent Index",
         "href": "/reports/salary-to-rent-index",
         "kind": "report"
       }

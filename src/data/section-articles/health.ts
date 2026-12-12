@@ -1,0 +1,136 @@
+import type { SectionArticle } from '../sections';
+
+export const HEALTH_ARTICLES: SectionArticle[] = [
+  {
+    "slug": "healthcare-cost-by-country-2027",
+    "title": "Healthcare Cost by Country in 2027: What You Pay in London, Berlin, Dubai, Toronto and Sydney",
+    "description": "Healthcare costs in 2027 compared: NHS prescriptions in London, Berlin payroll deductions, Dubai employer cover, Toronto public care and Sydney private premiums plus the Medicare levy.",
+    "excerpt": "In one city healthcare is free at the doctor's door. In another it is a payroll deduction. In a third it rides on your employer. Here is what you actually pay in 2027.",
+    "date": "2026-12-12",
+    "category": "Health & Insurance",
+    "readingMinutes": 7,
+    "heroStats": [
+      {
+        "label": "London prescription",
+        "value": "£9.90/item",
+        "note": "NHS charge in England, frozen for 2026/27"
+      },
+      {
+        "label": "Dubai EBP floor",
+        "value": "AED 48-66/mo",
+        "note": "Minimum plan band in 2026 — not typical expat cover"
+      },
+      {
+        "label": "Sydney private cover",
+        "value": "A$303/mo",
+        "note": "Average single combined cover at April 2026 rates, optional"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "The short answer: five cities, five different ways to pay",
+        "paragraphs": [
+          "Healthcare cost in 2027 is a system, not one number. London: care free at the point of use, small charges like prescriptions. Berlin: insurance bundled into payroll deductions. Dubai: mandatory cover, normally via your employer. Toronto: public core care, with drugs and dental often outside it. Sydney: public Medicare under an optional private market.",
+          "Comparing offers on salary alone misleads you: a higher salary with a private premium can be worth less than a lower salary where care is covered. This guide shows what you pay in each city in 2027, with year-labeled figures. Pair it with the [salary after tax calculator](/salary-after-tax)."
+        ]
+      },
+      {
+        "heading": "London in 2027: free at the point of use, small charges at the edges",
+        "paragraphs": [
+          "London runs on the NHS: in 2027, GP visits and hospital treatment are free at the point of use for people entitled to NHS care. There is no bill for seeing your doctor and no monthly premium to be covered; care is funded through general taxation. That is part of why deductions on a £75,000 salary leave £4,505 a month in 2026-27.",
+          "The charge most people actually meet is prescriptions. In England, the NHS prescription charge is frozen at £9.90 per item for 2026/27, according to [GOV.UK](https://www.gov.uk/government/news/chancellor-freezes-charges-to-keep-prescriptions-under-a-tenner). If you need regular medication, a prepayment certificate caps the cost: £32.05 for three months or £114.50 for twelve months in 2026/27. Dental and eye care carry their own charges; private treatment is a choice, not a requirement. Some visa routes also include an immigration health charge, so check yours. Our [London on £75K guide](/guides/london-75k) shows the full monthly picture."
+        ],
+        "bullets": [
+          "GP and hospital care in London in 2027: free at the point of use for those entitled to NHS care.",
+          "Prescriptions in England in 2026/27: £9.90 per item; prepayment certificates £32.05 (3 months) or £114.50 (12 months).",
+          "Dental and optical care: charges apply; private treatment is optional, not required for cover."
+        ]
+      },
+      {
+        "heading": "Berlin in 2027: health insurance inside the payroll deduction",
+        "paragraphs": [
+          "Berlin looks expensive on a payslip and calm at the doctor's office. On €80,000 in 2026-27, total deductions are 39.9%, leaving €4,004 a month. Health insurance is one contribution inside that deduction, alongside pension, unemployment, long-term care and income tax — so the whole 39.9% is not a healthcare cost; it is the whole safety net, health cover included.",
+          "The effect in 2027 is predictability: no separate premium to shop for, and no five-figure hospital bill. Berlin takes more from the paycheck and asks little at the point of care. The [Berlin on €80K guide](/guides/berlin-80k) and [cost of living calculator](/cost-of-living) show how €4,004 stretches after €854 warm rent."
+        ]
+      },
+      {
+        "heading": "Dubai in 2027: mandatory cover, normally through your employer",
+        "paragraphs": [
+          "Dubai has no income tax and no public system covering everyone. Health insurance is mandatory and, for employees, normally arranged and paid for by the employer. That makes the offer letter the healthcare document: network, limits and dependant cover can matter as much as a small salary difference in 2027.",
+          "Beware the cheapest quoted number. The Essential Benefits Plan (EBP) is Dubai's minimum compliant plan, in a regulated band of AED 550 to AED 750 per member per year plus VAT in 2026 — roughly AED 48 to AED 66 a month, per the [Dubai Health Authority band](https://en.insurancear.org/health-insurance-dubai-cost/). That floor targets lower-paid employees; it is not typical expat cover, and a 2027 professional package usually sits well above it. For planning only, our modeled scenarios use AED 200 a month (modest top-up) and AED 600 a month (richer cover) — labeled modeled figures, not quoted premiums.",
+          "If your employer covers you well, your personal line can be near zero beyond copays. If dependants are excluded, the gap comes from your AED 25,000 monthly take-home on an AED 300,000 salary. Read the [Dubai on AED 300K guide](/guides/dubai-300k) and check [family money](/family) before signing."
+        ],
+        "bullets": [
+          "Dubai employees in 2027: cover is mandatory and normally employer-arranged — check dependants and network.",
+          "EBP floor in 2026: AED 550-750/year plus VAT, about AED 48-66/mo — a legal minimum, not typical expat cover.",
+          "Modeled planning scenarios only: AED 200/mo modest top-up, AED 600/mo richer cover — not quoted premiums."
+        ]
+      },
+      {
+        "heading": "Toronto in 2027: public core care, private gaps around it",
+        "paragraphs": [
+          "Canada's public system covers medically necessary hospital and physician care, so a doctor's visit or hospital stay in Toronto in 2027 does not come with a US-style bill. That core is tax-funded, part of the deduction picture behind any salary you convert with the [salary after tax calculator](/salary-after-tax).",
+          "The gaps are where your budget feels it: prescription drugs outside hospital, dental, vision and many therapies are commonly paid out of pocket or through employer supplementary benefits. In 2027 that benefits plan is the real healthcare perk, and waiting times for some non-urgent care are the other trade-off. A job with strong benefits is quietly worth more than the same salary without them. Compare in [job offers](/job-offers) and [salary vs city](/salary-vs-city)."
+        ]
+      },
+      {
+        "heading": "Sydney in 2027: Medicare underneath, private cover on top",
+        "paragraphs": [
+          "Sydney gives you both systems at once. Medicare provides public cover, funded in part by the Medicare levy: 2% of taxable income, according to the [Australian Taxation Office](https://www.ato.gov.au/api/public/content/0-98f170ca-1848-4079-a77c-2bace5ba0c8c). On A$120,000 of taxable income, that levy is A$2,400 a year in 2026-27 terms — already inside the tax picture, not a separate bill you shop for.",
+          "Private cover in Sydney in 2027 is optional — bought for faster elective treatment, choice of doctor, or extras like dental and optical. It is not cheap: single combined hospital and extras cover averaged A$3,632 a year, about A$303 a month, at rates from 1 April 2026, calculated from the [PrivateHealth.gov.au pricing dataset](https://checkrate.com.au/average-health-insurance/) before any rebate. Higher earners without hospital cover may also face a Medicare levy surcharge. Whether A$303 a month is worth it depends on your health, income and value on speed — this guide educates, it does not recommend a product. Test the budget in the [compare tool](/compare)."
+        ],
+        "bullets": [
+          "Medicare levy in 2026-27: 2% of taxable income — A$2,400/year on A$120,000.",
+          "Private combined cover, single, April 2026 rates: A$3,632/year, about A$303/mo before rebate — optional.",
+          "Higher earners without hospital cover may pay a Medicare levy surcharge; check your income band."
+        ]
+      },
+      {
+        "heading": "Insurance basics: how to read any plan in 2027",
+        "paragraphs": [
+          "Five words decide what any plan really costs. Premium: what you pay monthly regardless. Deductible or excess: what you pay first. Copay or coinsurance: your share of each bill after that. Network: the hospitals and doctors your plan works with. Exclusions and waiting periods: what is not covered, or not yet.",
+          "A cheap premium with a huge excess and thin network can cost more in a bad year than a pricier plan that pays. Compare 2027 plans on a bad-year scenario: twelve months of premium, plus excess and likely copays. Check dependants, maternity, dental, mental health and pre-existing conditions by name. This is education, not advice — for a personal decision, talk to a qualified adviser locally."
+        ],
+        "bullets": [
+          "Premium: the monthly price of having the plan at all.",
+          "Deductible/excess: what you pay first before insurance contributes.",
+          "Copay/coinsurance: your share of each bill after the excess.",
+          "Network, exclusions and waiting periods: where cover quietly narrows — read them by name."
+        ]
+      },
+      {
+        "heading": "How to budget healthcare into a 2027 move",
+        "paragraphs": [
+          "Put healthcare beside rent and tax before accepting a 2027 offer. London: budget small (£9.90 prescriptions in 2026/27). Berlin: cost already inside 39.9% deductions. Dubai: confirm employer cover; price dependant gaps against modeled scenarios, not the AED 48-66 EBP floor. Toronto: value supplementary benefits. Sydney: count the A$2,400 levy on A$120,000 and decide deliberately on A$303/mo private cover.",
+          "Then look at what is left. Explore our [health section](/health), the household angle in [family](/family), and test finalists with [salary vs city](/salary-vs-city)."
+        ]
+      }
+    ],
+    "callout": {
+      "title": "The 2027 healthcare verdict",
+      "text": "London charges £9.90 per prescription item in 2026/27 with care free at the point of use; Berlin bundles cover into 39.9% payroll deductions; Dubai relies on employer cover far above the AED 48-66/mo EBP floor; Toronto covers core care publicly with private gaps; Sydney adds optional private cover at about A$303/mo on top of a 2% Medicare levy."
+    },
+    "related": [
+      {
+        "label": "Health & Insurance Hub",
+        "href": "/health",
+        "kind": "guide"
+      },
+      {
+        "label": "Salary After Tax Calculator",
+        "href": "/salary-after-tax",
+        "kind": "calculator"
+      },
+      {
+        "label": "London on £75K: Full Breakdown",
+        "href": "/guides/london-75k",
+        "kind": "guide"
+      },
+      {
+        "label": "Dubai on AED 300K: Full Breakdown",
+        "href": "/guides/dubai-300k",
+        "kind": "guide"
+      }
+    ]
+  }
+];

@@ -18,12 +18,28 @@ export type ActiveTab =
 
 const SECTION_NAV = {
   button: 'Guides by Topic',
-  aria: 'Guides by topic: Business, Jobs and Career, Rent and Housing, Tax Comparisons',
+  aria: 'Guides by topic: Business, Business Ideas, Jobs and Career, Rent and Housing, Tax Comparisons, Salary vs City',
   items: [
-    { href: '/business', label: 'Business Guides & Ideas' },
+    { href: '/life-stages', label: 'Life Stages: Student to Retiree' },
+    { href: '/tools', label: 'Calculators & Tools' },
+    { href: '/glossary', label: 'Finance Glossary' },
+    { href: '/search', label: 'Search LivWorthy' },
+    { href: '/business', label: 'Business Guides' },
+    { href: '/business-ideas', label: 'Business Ideas' },
     { href: '/jobs', label: 'Jobs & Career' },
     { href: '/rent', label: 'Rent & Housing' },
     { href: '/tax', label: 'Tax Comparisons' },
+    { href: '/salary-vs-city', label: 'Salary vs City' },
+    { href: '/budgeting', label: 'Everyday Money & Budgeting' },
+    { href: '/saving', label: 'Saving & Emergency Fund' },
+    { href: '/debt', label: 'Debt, Loans & Credit' },
+    { href: '/investing', label: 'Investing Basics' },
+    { href: '/retirement', label: 'Retirement & Pension' },
+    { href: '/family', label: 'Family & Household Money' },
+    { href: '/travel', label: 'Travel & Relocation Money' },
+    { href: '/health', label: 'Health & Insurance Money' },
+    { href: '/education', label: 'Education Money' },
+    { href: '/banking', label: 'Banking & Money Tools' },
   ],
 };
 

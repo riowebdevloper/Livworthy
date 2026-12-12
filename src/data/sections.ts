@@ -24,9 +24,21 @@
  */
 
 import { BUSINESS_ARTICLES } from './section-articles/business';
+import { BUSINESS_IDEAS_ARTICLES } from './section-articles/business-ideas';
 import { JOBS_ARTICLES } from './section-articles/jobs';
 import { RENT_ARTICLES } from './section-articles/rent';
 import { TAX_ARTICLES } from './section-articles/tax';
+import { SALARY_VS_CITY_ARTICLES } from './section-articles/salary-vs-city';
+import { BUDGETING_ARTICLES } from './section-articles/budgeting';
+import { SAVING_ARTICLES } from './section-articles/saving';
+import { DEBT_ARTICLES } from './section-articles/debt';
+import { INVESTING_ARTICLES } from './section-articles/investing';
+import { RETIREMENT_ARTICLES } from './section-articles/retirement';
+import { FAMILY_ARTICLES } from './section-articles/family';
+import { TRAVEL_ARTICLES } from './section-articles/travel';
+import { HEALTH_ARTICLES } from './section-articles/health';
+import { EDUCATION_ARTICLES } from './section-articles/education';
+import { BANKING_ARTICLES } from './section-articles/banking';
 
 export interface SectionStat {
   label: string;
@@ -64,8 +76,8 @@ export interface SectionArticle {
 }
 
 export interface ContentSection {
-  /** Route segment: /business, /jobs, /rent, /tax */
-  slug: 'business' | 'jobs' | 'rent' | 'tax';
+  /** Route segment: /business, /business-ideas, /jobs, /rent, /tax, /salary-vs-city */
+  slug: string;
   /** Short nav label. */
   navLabel: string;
   /** Hub H1. */
@@ -95,11 +107,30 @@ export const CONTENT_SECTIONS: ContentSection[] = [
     ],
     covers: [
       'Which business is best in which city or country',
-      'Business ideas by startup budget, with honest cost ranges',
+      'Starting a business state by state and country by country, compared',
       'Setup and tax compared: free zones, limited companies, sole traders',
       'Keeping your salary while you start — the side-income math',
     ],
     articles: BUSINESS_ARTICLES,
+  },
+  {
+    slug: 'business-ideas',
+    navLabel: 'Business Ideas',
+    heading: 'Business ideas: what to start, what it costs, what you keep',
+    title: 'Business Ideas 2027 — Low-Cost Ideas by Budget, With Honest Math | LivWorthy',
+    description:
+      'Business ideas for 2027 by startup budget — under $500, $5,000 and $50,000 — judged on startup cost, time to first income and what you actually keep, not hype.',
+    intro: [
+      'Most business-idea lists fail you in the same way: they tell you what to start, but never what it costs, how long until it pays, or what is left after tax and rent. This section does the money math first. Every idea here is judged on startup cost, time to first income, and whether it survives AI — because finance is in everything, from food and travel to family services, and a good idea is one whose numbers work in your city.',
+      'We also keep the comparison honest: a side business does not compete with zero, it competes with your salary. So ideas here are measured against verified take-home benchmarks, with sourced cost ranges and no invented income claims. If an idea cannot beat keeping your job and saving the difference, we say so.',
+    ],
+    covers: [
+      'Low-cost business ideas you can start with a laptop',
+      'Business ideas by budget: under $500, $5,000 and $50,000',
+      'Side-hustle ideas that survive AI — local services people still pay for',
+      'Food, travel and family-service ideas through the money lens',
+    ],
+    articles: BUSINESS_IDEAS_ARTICLES,
   },
   {
     slug: 'jobs',
@@ -157,6 +188,205 @@ export const CONTENT_SECTIONS: ContentSection[] = [
       'No-income-tax states and regions, compared on take-home pay',
     ],
     articles: TAX_ARTICLES,
+  },
+  {
+    slug: 'salary-vs-city',
+    navLabel: 'Salary vs City',
+    heading: 'Salary vs city fit: what you need, where, to live well',
+    title: 'Salary vs City Fit 2027 — What Salary You Need in Each City | LivWorthy',
+    description:
+      'What salary do you need in each city in 2027, and where does the same paycheck save the most? Comfortable-single math for New York, London, Dubai, Toronto, Sydney and Berlin.',
+    intro: [
+      'Is this salary enough in this city? It is the question behind almost every relocation, job offer and rent decision — and it cannot be answered from the gross number alone. This section answers it properly: work backwards from rent and everyday costs to the gross salary you actually need, city by city, with verified take-home figures.',
+      'We also rank the same paycheck across cities by what it saves, because the ranking surprises people. The highest-tax city on our list keeps the largest share of net pay; the tax-free one does not automatically win. Food, travel, family costs, housing — finance is in everything, and this is where all of it meets one number: what is left at the end of the month.',
+    ],
+    covers: [
+      'What salary you need in each city — comfortable-single math',
+      'The same paycheck in 6 cities, ranked by what you actually save',
+      'Relocation offers decoded: comparing two offers in different cities',
+      'Is $100K good in 2027? The answer depends on the city, here is why',
+    ],
+    articles: SALARY_VS_CITY_ARTICLES,
+  },
+  {
+    slug: 'budgeting',
+    navLabel: 'Everyday Money',
+    heading: 'Everyday money & budgeting: make the month work on what you keep',
+    title: 'Everyday Money & Budgeting Guides 2027 — Budgets That Work on Real Take-Home Pay | LivWorthy',
+    description: 'How to budget in 2027 on your actual take-home pay — food, transport, bills and expenses controlled city by city, with verified salary and rent figures.',
+    intro: [
+      'A budget built on your gross salary is fiction. The money you can actually plan with is what lands after tax — $5,894 a month on a $100,000 New York salary in our verified 2026 computation, £4,505 on £75,000 in London, €4,004 on €80,000 in Berlin. This section builds everyday money plans on that real number: food and groceries, transport, bills, and the small leaks that decide whether the month ends ahead or behind.',
+      'Rich, poor or middle class, the equation is the same — money in, money out, and what is left. The guides here test popular rules like 50/30/20 against real city rents, then show how to adjust when rent alone takes 45% of take-home pay, as it does on that New York salary. No shame, no hype: just arithmetic that fits your life.',
+    ],
+    covers: [
+      'Making a budget on net pay that survives real rent',
+      'Food and grocery costs by city, and how to control them',
+      'Transport and bills: the fixed costs hiding in plain sight',
+      'Expense control systems for irregular and gig income',
+    ],
+    articles: BUDGETING_ARTICLES,
+  },
+  {
+    slug: 'saving',
+    navLabel: 'Saving',
+    heading: 'Saving & emergency fund: build the cushion, city by city',
+    title: 'Saving & Emergency Fund Guides 2027 — How Much to Save and How Fast | LivWorthy',
+    description: 'How big an emergency fund you need in 2027 and how fast your city lets you build it — verified monthly savings from Dubai to Berlin to New York.',
+    intro: [
+      'Saving is not what is left after spending; in most cities it is what the city allows you to keep. On our verified flagship salaries, monthly savings range from about $1,650 in New York to AED 9,108 in Dubai and €2,066 in Berlin — same professional life, very different cushion-building speed. This section turns that into a plan: how big your emergency fund should be, and how many months your current city needs to build it.',
+      'We cover the order of operations too — starter cushion first, then the full three to six months, where to keep it so it stays boring and available, and how saving changes when income is irregular, freelance or shared across a family. Every figure carries its year and source.',
+    ],
+    covers: [
+      'Emergency fund size: the 3–6 month rule applied to your city',
+      'How fast you can save on a real salary, city by city',
+      'Where to keep savings so they stay safe and reachable',
+      'Saving on irregular, gig and freelance income',
+    ],
+    articles: SAVING_ARTICLES,
+  },
+  {
+    slug: 'debt',
+    navLabel: 'Debt & Credit',
+    heading: 'Debt, loans & credit: what borrowing really costs you',
+    title: 'Debt, Loans & Credit Guides 2027 — True Cost of Borrowing and Payoff Math | LivWorthy',
+    description: 'What credit cards and loans really cost in 2027, how credit scores work, and payoff plans measured against your actual monthly savings capacity.',
+    intro: [
+      'Debt is rented money, and the rent is the interest. This section prices that rent honestly: current card and loan rates from official data, the payoff math shown step by step, and credit-score basics explained without jargon — then measured against the only number that decides your plan, how much your salary actually leaves you each month.',
+      'On a $100,000 New York salary that is roughly $1,650 a month after rent and essentials in our verified 2026 basket; on £75,000 in London it is £1,461. A payoff plan that ignores that ceiling fails by February. Ours start from it.',
+    ],
+    covers: [
+      'True cost of credit cards and personal loans, with current rates',
+      'Debt payoff plans sized to your real monthly savings',
+      'Credit score basics: what moves it and what does not',
+      'Mortgage and big-loan cost, explained before you sign',
+    ],
+    articles: DEBT_ARTICLES,
+  },
+  {
+    slug: 'investing',
+    navLabel: 'Investing Basics',
+    heading: 'Investing basics: start from your salary, without the hype',
+    title: 'Investing Basics 2027 — Start Investing From Your Salary, Education Only | LivWorthy',
+    description: 'Beginner investing education for 2027: emergency fund first, employer match, diversification and fees — no return projections, no product hype.',
+    intro: [
+      'Investing from a salary is a habit, not a prediction. This section teaches the basics in the order that protects you: emergency cushion first, any employer match next, then diversified low-fee investing with money you will not need soon. We make no return projections and recommend no products — anyone who promises you a return is selling something.',
+      'What we do show is the input side with verified figures: how much a real salary in Berlin, Toronto, Dubai or New York actually leaves each month to invest, and how fees and taxes quietly change the outcome. Education first, decisions yours.',
+    ],
+    covers: [
+      'Investing from salary: the safe order of operations',
+      'Employer match, index funds and diversification, explained plainly',
+      'Fees and taxes: the quiet drag on every portfolio',
+      'Tax-advantaged accounts basics by country',
+    ],
+    articles: INVESTING_ARTICLES,
+  },
+  {
+    slug: 'retirement',
+    navLabel: 'Retirement',
+    heading: 'Retirement & pension: where your savings stretch furthest',
+    title: 'Retirement & Pension Guides 2027 — Retire Where Your Salary Stretches | LivWorthy',
+    description: 'Retirement math for 2027: monthly savings by city on verified salaries, pension basics by country, and where a working life leaves the biggest cushion.',
+    intro: [
+      'Retirement is decided decades early, mostly by one number: how much each working month leaves you to put aside. On our verified flagship salaries that ranges from about $1,650 a month in New York to AED 9,108 in Dubai and €2,066 in Berlin — before any investment growth, which we never project. This section compares that savings engine city by city, plus the pension systems underneath it.',
+      'We also cover the moving parts people miss: employer pension contributions paid on top of salary, like Australia\'s 12% superannuation; deductions that already include pension and health cover, as in Berlin; and what retiring in a cheaper city does to a fixed income. Verified figures, year-labeled, sourced.',
+    ],
+    covers: [
+      'Retire where your salary stretches: savings by city compared',
+      'Pension basics by country: state, employer and private',
+      'How much you need to retire, worked backwards honestly',
+      'Retiring abroad: cost, tax and healthcare money',
+    ],
+    articles: RETIREMENT_ARTICLES,
+  },
+  {
+    slug: 'family',
+    navLabel: 'Family Money',
+    heading: 'Family & household money: kids, childcare, weddings, home',
+    title: 'Family & Household Money Guides 2027 — Cost of Kids and Childcare by City | LivWorthy',
+    description: 'What a family really costs in 2027: childcare, bigger rent and household budgets in London, Toronto, Berlin, Dubai and Sydney, with sourced figures.',
+    intro: [
+      'A family budget is a salary equation with more people in it. Childcare alone runs from about €23 a month for lunch in Berlin\'s free-Kita system to £802 a month in inner London in the figures we verified for 2026 — before the bigger flat, the extra food and everything else. This section prices family life city by city so a move or a baby never ambushes the budget.',
+      'Weddings, first homes, supporting parents, one income versus two: household money decisions are where finance touches family life directly. We run each one through the same take-home-minus-costs math as our calculators, with sources at every figure.',
+    ],
+    covers: [
+      'Cost of kids and childcare by city, sourced and compared',
+      'Family budget on one income vs two',
+      'Wedding cost without wrecking the savings plan',
+      'Bigger home, bigger rent: the family housing step-up',
+    ],
+    articles: FAMILY_ARTICLES,
+  },
+  {
+    slug: 'travel',
+    navLabel: 'Travel Money',
+    heading: 'Travel & relocation money: trips and moves, priced honestly',
+    title: 'Travel & Relocation Money Guides 2027 — Trip and Moving Costs by City | LivWorthy',
+    description: 'What trips and relocations really cost in 2027: deposits, first-month math and salary bridges for New York, London, Dubai and Berlin, with verified rents.',
+    intro: [
+      'Moving city is a finance event disguised as a life event. Before the first paycheck lands you owe deposits, first month\'s rent, flights and setup — on verified 2026 rents that first housing payment alone is about $5,310 in New York at $2,655 a month, and far more where landlords screen with rules like New York\'s 40x. This section itemizes relocation money so the move never eats the emergency fund by surprise.',
+      'Travel gets the same treatment: trip costs by city and country through the money lens — what a week actually costs where you are going, how currency conversion quietly takes its cut, and how to budget travel from a salary without debt.',
+    ],
+    covers: [
+      'Relocation cost itemized: deposits, first month, setup',
+      'Trip cost by city and country, budgeted from salary',
+      'Currency conversion traps when you travel or move',
+      'Salary bridge: surviving until the first paycheck abroad',
+    ],
+    articles: TRAVEL_ARTICLES,
+  },
+  {
+    slug: 'health',
+    navLabel: 'Health & Insurance',
+    heading: 'Health & insurance money: what care costs where you live',
+    title: 'Health & Insurance Money Guides 2027 — Healthcare Cost by Country | LivWorthy',
+    description: 'Healthcare cost by country in 2027: NHS, German social insurance, Dubai employer cover, Sydney premiums and Toronto — what you pay, sourced and compared.',
+    intro: [
+      'Healthcare is either in your deductions, in your premiums, or in your emergency fund — there is no fourth option. Berlin\'s 39.9% total deductions on an €80,000 salary in our verified 2026 computation already include health insurance; London\'s £4,505 monthly take-home sits beside an NHS that is free at the point of use; Dubai\'s zero salary tax comes with employer-arranged cover you must check before you sign. This section compares those systems in money terms.',
+      'Insurance basics get the same plain treatment: what cover actually protects your salary, what is duplicate, and what a family should budget in each flagship city. Education only, no product recommendations, sources at every figure.',
+    ],
+    covers: [
+      'Healthcare cost by country, compared in money terms',
+      'Insurance basics that protect your salary',
+      'Employer cover abroad: what to check before signing',
+      'Family health budgets by city',
+    ],
+    articles: HEALTH_ARTICLES,
+  },
+  {
+    slug: 'education',
+    navLabel: 'Education Money',
+    heading: 'Education money: study costs and student budgets by country',
+    title: 'Education Money Guides 2027 — Cost of Studying Abroad and Student Budgets | LivWorthy',
+    description: 'Cost of studying abroad in 2027: tuition plus living costs in Germany, the UK, Canada and the US, with verified city rents and student budget math.',
+    intro: [
+      'Education is the biggest investment most people ever make, and its price depends as much on the city as the university. Tuition in Germany\'s public system is a semester fee; in London it is five figures before rent of £1,774 a month for a one-bedroom in the ONS October 2026 average. This section adds tuition and living costs together, country by country, so students and parents see the full number before committing.',
+      'Student budgets, part-time work rules in money terms, education loans and what a degree must earn to pay for itself — all through the same take-home lens, with official sources and year labels on every figure.',
+    ],
+    covers: [
+      'Cost of studying abroad: tuition plus living cost by country',
+      'Student budget math in expensive cities',
+      'Education loans: true cost and repayment from salary',
+      'First job after graduation: making the degree pay',
+    ],
+    articles: EDUCATION_ARTICLES,
+  },
+  {
+    slug: 'banking',
+    navLabel: 'Banking & Tools',
+    heading: 'Banking & money tools: accounts, fees and currency, explained',
+    title: 'Banking & Money Tools Guides 2027 — Fees, Currency Conversion, Sending Money Home | LivWorthy',
+    description: 'Banking basics for 2027: account fees, exchange-rate markups, remittance costs and getting paid across borders — education only, no product hype.',
+    intro: [
+      'Banking looks free until you read the exchange rate. The gap between the rate you see on the news and the rate your bank gives you is a fee by another name, and on a monthly salary sent home it can cost more than every account fee combined. This section explains accounts, fees and currency conversion in plain money terms, with worked examples.',
+      'Getting paid across borders, multi-currency accounts, sending money home and the tools that track it all — education only, no product recommendations, official data where costs are compared. Finance is in everything; banking is where it moves.',
+    ],
+    covers: [
+      'Account fees and the traps that actually cost money',
+      'Currency conversion: exchange-rate markup math',
+      'Sending money home: remittance cost compared',
+      'Getting paid across borders on a salary',
+    ],
+    articles: BANKING_ARTICLES,
   },
 ];
 

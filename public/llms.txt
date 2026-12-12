@@ -43,10 +43,43 @@ A global income and living intelligence platform that helps people understand wh
 - [How Much Salary Do You Actually Need to Live in New York City?](https://www.livworthy.com/blog/salary-needed-to-live-in-nyc)
 - [Gross vs Net Salary: What Your Offer Letter Isn't Telling You](https://www.livworthy.com/blog/gross-vs-net-salary-explained)
 
+## Money Calculators & Tools
+- [All Calculators](https://www.livworthy.com/tools) — budget, saving, debt, investing, retirement, rent vs buy, tax comparison, relocation, currency, education, wedding, freelance and everyday tools, formula shown on every page.
+- [Budget Calculator](https://www.livworthy.com/tools/budget-calculator) — Split your monthly take-home pay with the 50/30/20 rule or your own percentages — needs, wants and savings in real money, not percentages.
+- [Savings Goal Calculator](https://www.livworthy.com/tools/savings-goal-calculator) — How long to reach a savings goal from what you have and what you save monthly — with an optional return assumption you control.
+- [Emergency Fund Calculator](https://www.livworthy.com/tools/emergency-fund-calculator) — Size your emergency fund from your real monthly expenses and see how many months your current saving needs to build it.
+- [Compound Interest Calculator](https://www.livworthy.com/tools/compound-interest-calculator) — See how regular monthly investing grows under a return assumption you set — education framing, with contributions and growth shown separately.
+- [Retirement Calculator](https://www.livworthy.com/tools/retirement-calculator) — How much you may need at retirement for a target monthly income, what your current saving builds, and the monthly amount that closes the gap.
+- [Loan / EMI Calculator](https://www.livworthy.com/tools/loan-emi-calculator) — Monthly EMI, total interest and total cost for any loan — see what borrowing really costs before you sign.
+- [Mortgage Calculator](https://www.livworthy.com/tools/mortgage-calculator) — Monthly mortgage payment including deposit, interest, property tax and insurance — the full cost of buying, not just the loan.
+- [Rent vs Buy Calculator](https://www.livworthy.com/tools/rent-vs-buy-calculator) — Renting versus buying over the years you will actually stay — total rent paid against interest, tax, insurance, maintenance and equity built.
+- [Debt Payoff Calculator](https://www.livworthy.com/tools/debt-payoff-calculator) — How long a fixed monthly payment needs to clear a balance, and how much interest it costs on the way.
+- [Credit Card Payoff Calculator](https://www.livworthy.com/tools/credit-card-payoff-calculator) — Minimum payments versus a fixed payment: how long each takes to clear a card balance and what the minimum-payment trap costs.
+- [Tax Comparison Tool](https://www.livworthy.com/tools/tax-comparison-tool) — Compare total deductions, take-home pay, rent and savings across New York, London, Dubai, Toronto, Sydney and Berlin on verified flagship salaries.
+- [Salary-vs-City Fit Tool](https://www.livworthy.com/tools/salary-vs-city-fit) — Enter a gross salary in a flagship city and see estimated take-home, rent and what is left — using verified effective deduction rates.
+- [Relocation Cost Calculator](https://www.livworthy.com/tools/relocation-cost-calculator) — Itemize the upfront cost of moving city: deposit, first month, flights, shipping, temporary housing and setup — before the first paycheck.
+- [Currency Converter](https://www.livworthy.com/tools/currency-converter) — Convert between USD, GBP, EUR, AED, CAD, AUD and SAR using LivWorthy’s dated benchmark rates, and see what a bank markup really costs.
+- [Education Cost Calculator](https://www.livworthy.com/tools/education-cost-calculator) — Total cost of a degree abroad: annual tuition plus monthly living costs over the full course, and the monthly saving that funds it.
+- [Wedding / Family Event Cost Planner](https://www.livworthy.com/tools/wedding-cost-planner) — Plan a wedding or family event by guests and per-guest cost, with contingency — and the monthly saving that pays for it without debt.
+- [Freelance Rate Calculator](https://www.livworthy.com/tools/freelance-rate-calculator) — Turn a target annual income into the hourly and day rate you must charge, after expenses, tax and non-billable time.
+- [Tip & Bill Split Calculator](https://www.livworthy.com/tools/tip-bill-split-calculator) — Tip amount, total bill and fair per-person split in seconds — the small everyday math done right.
+
+## Glossary, Rankings & Trust
+- [Finance Glossary](https://www.livworthy.com/glossary) — money terms in plain English, linked to guides and calculators.
+- [Best Cities to Save in 2027](https://www.livworthy.com/rankings/best-cities-to-save-2027) — flagship cities ranked by share of take-home pay saved.
+- [How LivWorthy Makes Money](https://www.livworthy.com/how-we-make-money) — advertising, disclosed affiliate links and editorial independence.
+- [Search LivWorthy](https://www.livworthy.com/search)
+
+## Money by Life Stage
+- [Life Stages](https://www.livworthy.com/life-stages) — Student, First Job, Family and Retiree entry points into every LivWorthy section.
+
 ## Business, Jobs, Rent & Tax Sections
 - [Business](https://www.livworthy.com/business) — Which business is best in which city or country in 2027 — setup, tax and rent compared with verified figures, so you can see what a business actually leaves you.
   - [Best Business to Start in Dubai vs London in 2027: Tax, Setup and What You Keep](https://www.livworthy.com/business/best-business-to-start-dubai-vs-london-2027)
-  - [Low-Cost Business Ideas for 2027 You Can Start With a Laptop](https://www.livworthy.com/business/low-cost-business-ideas-2027-laptop)
+  - [Starting a Business in Texas vs California in 2027: State Tax, Rent and What You Keep](https://www.livworthy.com/business/starting-a-business-texas-vs-california-2027)
+- [Business Ideas](https://www.livworthy.com/business-ideas) — Business ideas for 2027 by startup budget — under $500, $5,000 and $50,000 — judged on startup cost, time to first income and what you actually keep, not hype.
+  - [Low-Cost Business Ideas for 2027 You Can Start With a Laptop](https://www.livworthy.com/business-ideas/low-cost-business-ideas-2027-laptop)
+  - [Business Ideas by Budget in 2027: Under $500, $5,000 and $50,000](https://www.livworthy.com/business-ideas/business-ideas-by-budget-2027)
 - [Jobs & Career](https://www.livworthy.com/jobs) — Trending jobs, AI-safe careers AI cannot cover, and the cities where each role actually pays — BLS-sourced pay and growth, checked against tax and rent.
   - [AI-Safe Jobs AI Can't Cover in 2027: Hands-On Roles Ranked by Pay After Rent](https://www.livworthy.com/jobs/ai-safe-jobs-ai-cannot-cover-2027)
   - [Fastest-Growing Jobs for 2027: Pay, Openings and Where Rent Leaves You Ahead](https://www.livworthy.com/jobs/fastest-growing-jobs-2027-pay-and-rent)
@@ -56,6 +89,29 @@ A global income and living intelligence platform that helps people understand wh
 - [Tax Comparisons](https://www.livworthy.com/tax) — Income tax and total deductions compared across New York, London, Dubai, Toronto, Sydney and Berlin — ranked by what you actually keep after tax and rent.
   - [Lowest Income Tax Countries in 2027, Ranked by What You Actually Keep](https://www.livworthy.com/tax/lowest-income-tax-countries-2027-what-you-keep)
   - [Expat Tax Breaks in 2027: The Netherlands 30% Ruling and Zero-Tax Salaries Compared](https://www.livworthy.com/tax/expat-tax-breaks-2027-30-percent-ruling)
+- [Salary vs City](https://www.livworthy.com/salary-vs-city) — What salary do you need in each city in 2027, and where does the same paycheck save the most? Comfortable-single math for New York, London, Dubai, Toronto, Sydney and Berlin.
+  - [What Salary Do You Need in Each City in 2027? The Comfortable-Single Math](https://www.livworthy.com/salary-vs-city/what-salary-do-you-need-in-each-city-2027)
+  - [The Same Paycheck in 6 Cities in 2027, Ranked by What You Actually Save](https://www.livworthy.com/salary-vs-city/same-salary-6-cities-ranked-by-savings-2027)
+- [Everyday Money](https://www.livworthy.com/budgeting) — How to budget in 2027 on your actual take-home pay — food, transport, bills and expenses controlled city by city, with verified salary and rent figures.
+  - [How to Make a Budget That Actually Works in 2027, Whatever You Earn](https://www.livworthy.com/budgeting/how-to-make-a-budget-that-works-2027)
+- [Saving](https://www.livworthy.com/saving) — How big an emergency fund you need in 2027 and how fast your city lets you build it — verified monthly savings from Dubai to Berlin to New York.
+  - [Emergency Fund in 2027: How Much You Actually Need, by City](https://www.livworthy.com/saving/emergency-fund-how-much-do-you-need-2027)
+- [Debt & Credit](https://www.livworthy.com/debt) — What credit cards and loans really cost in 2027, how credit scores work, and payoff plans measured against your actual monthly savings capacity.
+  - [How Much Does Debt Really Cost in 2027? Credit Cards, Loans and the Payoff Math](https://www.livworthy.com/debt/how-much-does-debt-really-cost-2027)
+- [Investing Basics](https://www.livworthy.com/investing) — Beginner investing education for 2027: emergency fund first, employer match, diversification and fees — no return projections, no product hype.
+  - [Investing Basics in 2027: How to Start Investing From Your Salary](https://www.livworthy.com/investing/investing-basics-from-your-salary-2027)
+- [Retirement](https://www.livworthy.com/retirement) — Retirement math for 2027: monthly savings by city on verified salaries, pension basics by country, and where a working life leaves the biggest cushion.
+  - [Retire Where Your Salary Stretches in 2027: Savings by City, Compared](https://www.livworthy.com/retirement/retire-where-your-salary-stretches-2027)
+- [Family Money](https://www.livworthy.com/family) — What a family really costs in 2027: childcare, bigger rent and household budgets in London, Toronto, Berlin, Dubai and Sydney, with sourced figures.
+  - [What Does a Family Really Cost in 2027? Kids, Childcare and Rent by City](https://www.livworthy.com/family/cost-of-raising-a-family-by-city-2027)
+- [Travel Money](https://www.livworthy.com/travel) — What trips and relocations really cost in 2027: deposits, first-month math and salary bridges for New York, London, Dubai and Berlin, with verified rents.
+  - [What Does It Cost to Move to a New City in 2027? Relocation Money, Itemized](https://www.livworthy.com/travel/cost-of-moving-to-a-new-city-2027)
+- [Health & Insurance](https://www.livworthy.com/health) — Healthcare cost by country in 2027: NHS, German social insurance, Dubai employer cover, Sydney premiums and Toronto — what you pay, sourced and compared.
+  - [Healthcare Cost by Country in 2027: What You Pay in London, Berlin, Dubai, Toronto and Sydney](https://www.livworthy.com/health/healthcare-cost-by-country-2027)
+- [Education Money](https://www.livworthy.com/education) — Cost of studying abroad in 2027: tuition plus living costs in Germany, the UK, Canada and the US, with verified city rents and student budget math.
+  - [Cost of Studying Abroad in 2027: Tuition Plus Living Costs by Country](https://www.livworthy.com/education/cost-of-studying-abroad-by-country-2027)
+- [Banking & Tools](https://www.livworthy.com/banking) — Banking basics for 2027: account fees, exchange-rate markups, remittance costs and getting paid across borders — education only, no product hype.
+  - [Banking Basics in 2027: Account Fees, Currency Conversion and Sending Money Home](https://www.livworthy.com/banking/banking-and-currency-conversion-basics-2027)
 
 ## Topics People Research With LivWorthy
 People combine these topics with the LivWorthy name when they search — each topic is covered in depth at the linked page:

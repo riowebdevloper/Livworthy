@@ -119,4 +119,30 @@ export const FEATURED_IMAGES: Record<string, FeaturedImage> = {
     'blog-gross-vs-net-salary.jpg',
     'Gross vs net salary — LivWorthy tax comparisons: where you keep the most of what you earn'
   ),
+  '/business-ideas': img(
+    'guide-london-75k.jpg',
+    'Tower Bridge and the City of London at dusk — LivWorthy business ideas by budget, with honest startup-cost math'
+  ),
+  '/salary-vs-city': img(
+    'compare-new-york-vs-toronto.jpg',
+    'New York City and Toronto skylines side by side — LivWorthy salary vs city fit: what salary you need in each city'
+  ),
+  '/life-stages': img(
+    'homepage-new-york-skyline.jpg',
+    'Manhattan skyline at dusk — LivWorthy money by life stage: student, first job, family, retiree'
+  ),
+  '/budgeting': img('blog-gross-vs-net-salary.jpg', 'Gross vs net salary — LivWorthy everyday money and budgeting guides'),
+  '/saving': img('guide-berlin-80k.jpg', 'Berlin skyline — LivWorthy saving and emergency fund guides'),
+  '/debt': img('guide-new-york-100k.jpg', 'New York City skyline — LivWorthy debt, loans and credit guides'),
+  '/investing': img('guide-sydney-120k.jpg', 'Sydney Opera House at night — LivWorthy investing basics education'),
+  '/retirement': img('guide-dubai-300k.jpg', 'Dubai skyline at sunset — LivWorthy retirement and pension guides'),
+  '/family': img('guide-toronto-100k.jpg', 'Toronto skyline and CN Tower at dusk — LivWorthy family and household money guides'),
+  '/travel': img('compare-dubai-vs-riyadh.jpg', 'Dubai and Riyadh skylines — LivWorthy travel and relocation money guides'),
+  '/health': img('guide-london-75k.jpg', 'Tower Bridge and City of London — LivWorthy health and insurance money guides'),
+  '/education': img('guide-berlin-80k.jpg', 'Berlin skyline — LivWorthy education money and studying abroad guides'),
+  '/banking': img('blog-index.jpg', 'LivWorthy banking and money tools guides — fees, currency and sending money home'),
+  '/tools': img('blog-index.jpg', 'LivWorthy money calculators — budget, debt, rent vs buy, tax and more, formula shown'),
+  '/glossary': img('blog-gross-vs-net-salary.jpg', 'Gross vs net salary — LivWorthy finance glossary in plain English'),
+  '/rankings/best-cities-to-save-2027': img('compare-new-york-vs-toronto.jpg', 'New York and Toronto skylines — best cities to save money in 2027, ranked by savings share'),
+  '/how-we-make-money': img('homepage-new-york-skyline.jpg', 'Manhattan skyline at dusk — how LivWorthy makes money and stays independent'),
 };

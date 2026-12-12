@@ -344,10 +344,28 @@ export const Footer: React.FC<FooterProps> = ({
                 </a>
               </li>
               {[
-                { href: '/business', label: 'Business Guides & Ideas' },
+                { href: '/life-stages', label: 'Life Stages' },
+                { href: '/tools', label: 'Calculators & Tools' },
+                { href: '/glossary', label: 'Finance Glossary' },
+                { href: '/search', label: 'Search' },
+                { href: '/rankings/best-cities-to-save-2027', label: 'Best Cities to Save 2027' },
+                { href: '/how-we-make-money', label: 'How We Make Money' },
+                { href: '/business', label: 'Business Guides' },
+                { href: '/business-ideas', label: 'Business Ideas' },
                 { href: '/jobs', label: 'Jobs & Career' },
                 { href: '/rent', label: 'Rent & Housing' },
                 { href: '/tax', label: 'Tax Comparisons' },
+                { href: '/salary-vs-city', label: 'Salary vs City' },
+                { href: '/budgeting', label: 'Everyday Money' },
+                { href: '/saving', label: 'Saving' },
+                { href: '/debt', label: 'Debt & Credit' },
+                { href: '/investing', label: 'Investing Basics' },
+                { href: '/retirement', label: 'Retirement' },
+                { href: '/family', label: 'Family Money' },
+                { href: '/travel', label: 'Travel Money' },
+                { href: '/health', label: 'Health & Insurance' },
+                { href: '/education', label: 'Education Money' },
+                { href: '/banking', label: 'Banking & Tools' },
               ].map((item) => (
                 <li key={item.href}>
                   <a

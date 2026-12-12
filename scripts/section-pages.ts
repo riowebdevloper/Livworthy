@@ -1,5 +1,8 @@
 import { CONTENT_SECTIONS, ContentSection, SectionArticle } from '../src/data/sections';
 import type { SeoPage } from './seo-generators-content';
+import { TOOLS } from '../src/data/tools';
+import { shareDownloadUi } from './share-ui';
+import { newsletterBlock } from './adopt-pages';
 
 /**
  * Content-section pages (/business, /jobs, /rent, /tax + /<section>/<slug>)
@@ -66,8 +69,182 @@ function otherSectionsNav(current: ContentSection): string {
         </section>`;
 }
 
+function relatedToolsBlock(section: ContentSection): string {
+  const mine = TOOLS.filter((t) => t.section === section.slug);
+  const others = TOOLS.filter((t) => t.section !== section.slug).slice(0, Math.max(0, 4 - mine.length));
+  const tools = [...mine, ...others].slice(0, 4);
+  return `
+        <section class="mt-12 bg-[#FFFFFF] border border-[#DCE3E0] p-6">
+          <h2 class="text-lg font-bold text-[#102A2E] mb-1">Also see — calculators for this topic</h2>
+          <p class="text-sm text-[#60706D] mb-4">Ye bhi dekh lo: run your own numbers, formula shown on every tool page.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${tools
+              .map(
+                (t) => `
+            <a href="/tools/${t.slug}" class="block border border-[#DCE3E0] p-4 hover:border-[#167D75]">
+              <span class="block text-sm font-bold text-[#102A2E]">${escapeHtml(t.name)}</span>
+              <span class="block text-xs text-[#60706D] mt-1 leading-relaxed">${escapeHtml(t.description)}</span>
+            </a>`,
+              )
+              .join('')}
+          </div>
+          <p class="mt-4 text-sm flex flex-wrap gap-4">
+            <a href="/tools" class="text-[#167D75] font-semibold hover:underline">All calculators →</a>
+            <a href="/glossary" class="text-[#167D75] font-semibold hover:underline">Finance glossary →</a>
+            <a href="/search" class="text-[#167D75] font-semibold hover:underline">Search LivWorthy →</a>
+          </p>
+        </section>`;
+}
+
+const LIFE_STAGES = [
+  {
+    id: 'student',
+    label: 'Student',
+    heading: 'Student money: study costs, budgets and first income',
+    text: 'Tuition is only half the bill — rent, food and transport decide whether a degree is affordable. Start with what studying really costs by country, then build a student budget on money you actually have, and see what your first salary needs to look like for the degree to pay for itself.',
+    links: [
+      { href: '/education', label: 'Education Money guides' },
+      { href: '/budgeting', label: 'Everyday Money & Budgeting' },
+      { href: '/rent', label: 'Rent & Housing' },
+      { href: '/banking', label: 'Banking & Money Tools' },
+    ],
+  },
+  {
+    id: 'first-job',
+    label: 'First Job',
+    heading: 'First job money: paycheck, rent and the first savings',
+    text: 'Your first offer letter shows gross pay; your life runs on net. Learn what your salary becomes after tax, how much rent it can carry in your city, which jobs are growing and AI-safe, and how to build the first emergency cushion before lifestyle eats the raise.',
+    links: [
+      { href: '/salary-after-tax', label: 'Salary After Tax Calculator' },
+      { href: '/jobs', label: 'Jobs & Career guides' },
+      { href: '/salary-vs-city', label: 'Salary vs City Fit' },
+      { href: '/saving', label: 'Saving & Emergency Fund' },
+    ],
+  },
+  {
+    id: 'family',
+    label: 'Family',
+    heading: 'Family money: kids, childcare, home and one-or-two incomes',
+    text: 'Family life reprices everything: childcare, a bigger home, health cover, food for more people. Compare what a family really costs city by city, decide one income versus two with real numbers, and keep saving while the household grows.',
+    links: [
+      { href: '/family', label: 'Family & Household Money' },
+      { href: '/rent', label: 'Rent & Housing' },
+      { href: '/health', label: 'Health & Insurance Money' },
+      { href: '/budgeting', label: 'Everyday Money & Budgeting' },
+    ],
+  },
+  {
+    id: 'retiree',
+    label: 'Retiree',
+    heading: 'Retiree money: pension, healthcare and where savings stretch',
+    text: 'Retirement turns savings into income and location into a pay rise or a pay cut. Compare pension systems, healthcare costs and monthly living costs by city, and see where a fixed income stretches furthest without guesswork.',
+    links: [
+      { href: '/retirement', label: 'Retirement & Pension guides' },
+      { href: '/health', label: 'Health & Insurance Money' },
+      { href: '/travel', label: 'Travel & Relocation Money' },
+      { href: '/salary-vs-city', label: 'Salary vs City Fit' },
+    ],
+  },
+];
+
+function createLifeStagesPage(baseUrl: string): SeoPage {
+  const url = `${baseUrl}/life-stages`;
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
+          { '@type': 'ListItem', position: 2, name: 'Life Stages', item: url },
+        ],
+      },
+      {
+        '@type': 'CollectionPage',
+        '@id': `${url}#collection`,
+        name: 'Money by Life Stage — Student, First Job, Family, Retiree | LivWorthy',
+        description:
+          'Finance is in every life: student budgets, first-job paychecks, family costs and retirement money — start from your life stage and reach the right LivWorthy section.',
+        url,
+        publisher: { '@id': `${baseUrl}/#organization` },
+      },
+    ],
+  };
+
+  const body = `
+    <div class="min-h-screen bg-[#F7F8F5]">
+      <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <nav aria-label="Breadcrumb" class="text-xs text-[#60706D] mb-6">
+          <a href="/" class="hover:text-[#167D75]">Home</a> /
+          <span class="text-[#102A2E] font-semibold">Life Stages</span>
+        </nav>
+        <header class="mb-10">
+          <div class="inline-flex items-center space-x-2 px-3 py-1 bg-[#E8F3F1] border border-[#BCE1DC] text-xs font-semibold text-[#167D75] mb-3">
+            <span>LivWorthy Life Stages</span>
+            <span>•</span>
+            <span>Every person, every stage, one money equation</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight">Money by life stage: start where you are</h1>
+          <p class="mt-3 text-base text-[#60706D] max-w-3xl leading-relaxed">
+            Finance is in everyone's life — rich, poor, middle class, student or retiree. The questions
+            change with your stage of life, but the equation never does: what comes in after tax, what
+            your city and household take back, and what is left. Pick your stage below and go straight
+            to the guides, calculators and city data built for it. Every figure is verified, year-labeled
+            and sourced at the claim.
+          </p>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          ${LIFE_STAGES.map(
+            (stage) => `
+          <section id="${stage.id}" class="bg-[#FFFFFF] border border-[#DCE3E0] p-6 shadow-xs">
+            <span class="text-[11px] font-bold text-[#167D75] tracking-wide uppercase">${escapeHtml(stage.label)}</span>
+            <h2 class="text-xl font-bold text-[#102A2E] mt-1 mb-2">${escapeHtml(stage.heading)}</h2>
+            <p class="text-sm text-[#60706D] leading-relaxed mb-4">${escapeHtml(stage.text)}</p>
+            <div class="flex flex-wrap gap-2 text-sm">
+              ${stage.links
+                .map(
+                  (l, i) =>
+                    `<a href="${l.href}" class="px-4 py-2 ${i === 0 ? 'bg-teal-700 text-white hover:bg-teal-800' : 'bg-slate-100 text-slate-800 hover:bg-slate-200'} font-medium">${escapeHtml(l.label)}</a>`,
+                )
+                .join('')}
+            </div>
+          </section>`,
+          ).join('')}
+        </div>
+
+        <section class="mt-12 bg-[#FFFFFF] border border-[#DCE3E0] p-6">
+          <h2 class="text-lg font-bold text-[#102A2E] mb-3">All LivWorthy sections</h2>
+          <div class="flex flex-wrap gap-2 text-sm">
+            ${CONTENT_SECTIONS.map(
+              (s) =>
+                `<a href="/${s.slug}" class="px-4 py-2 bg-slate-100 text-slate-800 font-medium hover:bg-slate-200">${escapeHtml(s.navLabel)}</a>`,
+            ).join('')}
+            <a href="/blog" class="px-4 py-2 bg-slate-100 text-slate-800 font-medium hover:bg-slate-200">Blog</a>
+            <a href="/tools" class="px-4 py-2 bg-teal-700 text-white font-medium hover:bg-teal-800">All Calculators</a>
+          </div>
+        </section>
+      </main>
+    </div>
+    ${shareDownloadUi()}
+  `;
+
+  return {
+    relativePath: 'life-stages/index.html',
+    canonicalUrl: url,
+    title: 'Money by Life Stage — Student, First Job, Family, Retiree | LivWorthy',
+    description:
+      'Finance is in every life: student budgets, first-job paychecks, family costs and retirement money — start from your life stage and reach the right LivWorthy section.',
+    robots: 'index, follow',
+    bodyContent: body,
+    structuredData,
+    changefreq: 'weekly',
+    priority: 0.8,
+  };
+}
+
 export function createSectionPages(baseUrl: string): SeoPage[] {
-  const pages: SeoPage[] = [];
+  const pages: SeoPage[] = [createLifeStagesPage(baseUrl)];
 
   for (const section of CONTENT_SECTIONS) {
     pages.push(createSectionHubPage(baseUrl, section));
@@ -124,6 +301,8 @@ function createSectionHubPage(baseUrl: string, section: ContentSection): SeoPage
             <span>LivWorthy ${escapeHtml(section.navLabel)}</span>
             <span>•</span>
             <span>Verified figures, sourced at every claim</span>
+            <span>•</span>
+            <span>By LivWorthy • Last updated December 12, 2026</span>
           </div>
           <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight">${escapeHtml(section.heading)}</h1>
           ${section.intro
@@ -186,9 +365,12 @@ function createSectionHubPage(baseUrl: string, section: ContentSection): SeoPage
           </div>
         </section>
 
+        ${relatedToolsBlock(section)}
         ${otherSectionsNav(section)}
+        <div class="mt-12">${newsletterBlock()}</div>
       </main>
     </div>
+    ${shareDownloadUi()}
   `;
 
   return {
@@ -259,7 +441,7 @@ function createSectionArticlePage(
         <header class="mb-8">
           <div class="flex flex-wrap items-center gap-2 mb-3">
             <span class="inline-flex items-center px-3 py-1 bg-[#E8F3F1] border border-[#BCE1DC] text-xs font-semibold text-[#167D75]">${escapeHtml(article.category)}</span>
-            <span class="text-xs text-[#879895]">${formatDate(article.date)} • ${article.readingMinutes} min read • LivWorthy</span>
+            <span class="text-xs text-[#879895]">By LivWorthy • Published ${formatDate(article.date)} • Last updated ${formatDate(article.date)} • ${article.readingMinutes} min read</span>
           </div>
           <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight">${escapeHtml(article.title)}</h1>
           <p class="mt-3 text-base text-[#60706D] leading-relaxed">${escapeHtml(article.excerpt)}</p>
@@ -283,10 +465,22 @@ function createSectionArticlePage(
             : ''
         }
 
+        <nav aria-label="Table of contents" class="bg-[#FFFFFF] border border-[#DCE3E0] p-5 mb-10">
+          <h2 class="text-sm font-bold text-[#102A2E] mb-2">In this guide</h2>
+          <ol class="list-decimal pl-5 space-y-1 text-sm">
+            ${article.sections
+              .map(
+                (sec, i) =>
+                  `<li><a href="#section-${i + 1}" class="text-[#167D75] font-medium hover:underline">${escapeHtml(sec.heading)}</a></li>`,
+              )
+              .join('')}
+          </ol>
+        </nav>
+
         ${article.sections
           .map(
-            (sec) => `
-        <section class="mb-8">
+            (sec, i) => `
+        <section class="mb-8" id="section-${i + 1}">
           <h2 class="text-2xl font-bold text-[#102A2E] mb-3">${escapeHtml(sec.heading)}</h2>
           ${sec.paragraphs.map((para) => `<p class="text-[15px] text-[#334D4A] leading-relaxed mb-3">${renderInline(para)}</p>`).join('')}
           ${
@@ -331,16 +525,20 @@ function createSectionArticlePage(
             : ''
         }
 
+        ${relatedToolsBlock(section)}
         ${otherSectionsNav(section)}
+        <div class="mt-12">${newsletterBlock()}</div>
 
         <footer class="mt-10 pt-6 border-t border-slate-200 flex flex-wrap gap-4 text-xs font-semibold text-teal-800">
           <a href="/${section.slug}" class="hover:underline">← All ${escapeHtml(section.navLabel)} guides</a>
           <a href="/methodology" class="hover:underline">Calculation Methodology →</a>
           <a href="/sources" class="hover:underline">Evidence Registry &amp; Primary Sources →</a>
           <a href="/editorial-policy" class="hover:underline">Editorial &amp; Verification Policy →</a>
+          <a href="/how-we-make-money" class="hover:underline">How We Make Money →</a>
         </footer>
       </article>
     </div>
+    ${shareDownloadUi()}
   `;
 
   return {
