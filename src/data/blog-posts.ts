@@ -867,6 +867,257 @@ export const BLOG_POSTS: BlogPost[] = [
       { label: 'Salary-to-Rent Index', href: '/reports/salary-to-rent-index', kind: 'report' },
     ],
   },
+  {
+    "slug": "minimum-wage-2027-by-state-january-1-raises",
+    "title": "Minimum Wage 2027 by State: The 16 January 1 Raises, and What They Add to Your Paycheck",
+    "description": "Sixteen US states raise their minimum wage on 1 January 2027. Washington reaches $17.73, Michigan makes the biggest jump to $15.00 — here is every rate, what the raise adds per week and year, and what rent it can carry.",
+    "excerpt": "On 1 January 2027, minimum wage workers in 16 states get a raise — from 26 cents an hour in Nebraska to $1.27 in Michigan. Here is the full table, the paycheck math, and the honest rent test.",
+    "date": "2026-12-13",
+    "category": "Salary Basics",
+    "readingMinutes": 7,
+    "heroStats": [
+      {
+        "label": "States raising pay",
+        "value": "16 states",
+        "note": "From 1 January 2027"
+      },
+      {
+        "label": "Highest 2027 rate",
+        "value": "$17.73 an hour",
+        "note": "Washington"
+      },
+      {
+        "label": "Biggest jump",
+        "value": "+$1.27 an hour",
+        "note": "Michigan, to $15.00"
+      },
+      {
+        "label": "Workers affected",
+        "value": "6.6 million+",
+        "note": "About $645 a year on average (EPI)"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "The short answer",
+        "paragraphs": [
+          "Sixteen states raise their minimum wage on 1 January 2027, lifting pay for more than 6.6 million workers, according to the [Economic Policy Institute's compilation of state agency announcements](https://www.epi.org/blog/sixteen-states-will-raise-their-minimum-wages-on-january-1-lifting-pay-for-over-6-6-million-workers/). Washington will have the highest state rate in the country at $17.73 an hour. Michigan makes the biggest single jump, up $1.27 to exactly $15.00. At the other end, Nebraska's raise is 26 cents, to $15.26.",
+          "Most of these increases are automatic inflation adjustments written into state law, so they arrive without any new vote in a legislature. A few, Michigan and Rhode Island among them, are scheduled steps from laws passed earlier. Either way, if you earn at or near the minimum in one of these states, your January paycheck should show the new rate — no asking required.",
+          "Below: the full table, what each raise adds per week and year, and what rent the new wage can actually carry."
+        ]
+      },
+      {
+        "heading": "Minimum wage 2027: the 16 January 1 rates",
+        "paragraphs": [
+          "Here are the new general minimum wages from 1 January 2027, highest first, with the size of each raise. The figures come from the [Economic Policy Institute's state-by-state table](https://www.epi.org/blog/sixteen-states-will-raise-their-minimum-wages-on-january-1-lifting-pay-for-over-6-6-million-workers/), built from state agency announcements and state legislation. Tipped wages, small-employer rates and youth rates can differ, and some cities set higher local minimums, so treat this as the standard adult rate for most workers."
+        ],
+        "bullets": [
+          "Washington — $17.73 an hour (+$0.60)",
+          "Connecticut — $17.48 an hour (+$0.54)",
+          "California — $17.40 an hour (+$0.50)",
+          "Rhode Island — $17.00 an hour (+$1.00)",
+          "New Jersey — $16.48 an hour (+$0.56)",
+          "Colorado — $15.71 an hour (+$0.55)",
+          "Maine — $15.70 an hour (+$0.60)",
+          "Arizona — $15.65 an hour (+$0.50)",
+          "Nebraska — $15.26 an hour (+$0.26)",
+          "Michigan — $15.00 an hour (+$1.27)",
+          "Vermont — $14.91 an hour (+$0.49)",
+          "Virginia — $13.75 an hour (+$0.98)",
+          "South Dakota — $12.30 an hour (+$0.45)",
+          "Minnesota — $11.87 an hour (+$0.46)",
+          "Ohio — $11.40 an hour (+$0.40)",
+          "Montana — $11.20 an hour (+$0.35)"
+        ]
+      },
+      {
+        "heading": "What the raise adds to a paycheck",
+        "paragraphs": [
+          "An hourly raise sounds small until you multiply it by a working year. At forty hours a week for fifty-two weeks — 2,080 hours — every 10 cents an hour is $208 a year before tax. So Nebraska's 26-cent raise is about $541 a year full-time, a typical 50-to-60-cent raise in states like California, Washington and Maine is roughly $1,040 to $1,248 a year, Rhode Island's full dollar is $2,080 a year, and Michigan's $1.27 is $2,641.60 a year — an extra $50.80 in every forty-hour week.",
+          "The [Economic Policy Institute estimates](https://www.epi.org/blog/sixteen-states-will-raise-their-minimum-wages-on-january-1-lifting-pay-for-over-6-6-million-workers/) the average affected worker gains about $645 a year, and closer to $900 in Michigan and Rhode Island. The average sits below the full-time math because many minimum wage workers work part-time, and the estimate counts people just above the old minimum whose pay rises too. Your gain depends on your hours — the per-week figure matters more than the headline.",
+          "Tax takes a slice: Social Security and Medicare 7.65%, federal income tax perhaps 10% or 12% at these levels, plus state tax where it applies. Run your new rate through our [salary after tax calculator](/salary-after-tax) and judge the raise by what lands in your account."
+        ]
+      },
+      {
+        "heading": "Michigan and Washington: the two ends of the story",
+        "paragraphs": [
+          "Michigan is the headline because $15.00 is a threshold with a long history. The rise from $13.73 is the final scheduled step of a 2025 law, and it makes Michigan the 18th state with a minimum wage of at least $15, per the [Economic Policy Institute](https://www.epi.org/blog/sixteen-states-will-raise-their-minimum-wages-on-january-1-lifting-pay-for-over-6-6-million-workers/). Full-time, $15.00 an hour is $600 a week and $31,200 a year before tax. From 2028, Michigan's rate rises with inflation, so the floor should stop quietly shrinking in real terms.",
+          "Washington shows where inflation indexing leads over time: $17.73 an hour, which is $709.20 a week and about $36,878 a year full-time before tax. Connecticut at $17.48, California at $17.40 and Rhode Island at $17.00 join it above $17. Four states over $17, while the federal floor has not moved since 2009 — that gap is the whole story of American minimum wages in one sentence.",
+          "Notice who is missing: New York's inflation increase is paused for 2027 under a job-market off-ramp, and Missouri's automatic increases were repealed. The mechanism behind a minimum wage matters as much as the number."
+        ]
+      },
+      {
+        "heading": "The rent test: what can the new wage carry?",
+        "paragraphs": [
+          "Here is where LivWorthy always takes the conversation, because rent is the bill that decides whether a wage works. The old rule of thumb says keep rent at or below 30% of gross pay; we explain its strengths and limits in our guide to [how much of your salary should go to rent](/blog/how-much-of-your-salary-should-go-to-rent). Apply it to Michigan's new floor: $31,200 a year is $2,600 a month gross, so the 30% rent budget is $780 a month. In Washington, $36,878 a year gives a 30% budget of about $922 a month.",
+          "Now compare that with the market. The median asking rent for a one-bedroom home in the United States was [$1,400 a month in December 2026](https://easyrental.ai/market/reports/2026-12), based on more than 1.75 million active listings, and it was flat against November. To carry a $1,400 rent inside the 30% rule you need a gross salary of $56,000 a year — about $26.92 an hour full-time. No state minimum wage in 2027 reaches that. Even Washington's $17.73 leaves the typical one-bedroom well above the rule.",
+          "The raises still matter — an extra $50.80 a week in Michigan is real money — and in lower-rent cities or shared housing the new rates come much closer to working. Our [Salary Needed calculator](/salary-needed) works backwards from a city's costs, and the [Salary-to-Rent Index](/reports/salary-to-rent-index) shows the squeeze city by city. Judge every wage by the rent it has to carry."
+        ]
+      },
+      {
+        "heading": "The federal floor has not moved",
+        "paragraphs": [
+          "While 16 states raise their floors, the federal minimum wage stays at $7.25 an hour, where it has sat since 2009. The [US Department of Labor](https://www.dol.gov/agencies/whd/minimum-wage) maintains the official federal and state tables, and [Ballotpedia's state-by-state compilation](https://ballotpedia.org/Minimum_wage_by_state_in_the_United_States) counts 20 states still using the federal $7.25 rate going into 2027. Full-time, $7.25 is $290 a week and $15,080 a year before tax — less than half of Michigan's new annual floor.",
+          "In those 20 states, nothing changes on 1 January unless your employer or city acts. State and city minimums now do the real work — two people in the same job can face legal floors over $10 an hour apart. Where your state rate is higher, it governs your paycheck."
+        ]
+      },
+      {
+        "heading": "What to do in January 2027",
+        "paragraphs": [
+          "First, check your first January paycheck. The new rate applies to hours worked from 1 January 2027, so the first pay period covering January hours should show it. If it does not, ask payroll first, then your state labor department — underpayment at the minimum is common enough that checking is simply prudent.",
+          "Second, give the extra money a job before it arrives — a small automatic savings transfer on payday, or an extra payment on expensive debt. Unassigned raises disappear into general spending.",
+          "Third, re-run your rent math: take your new monthly take-home from the [salary after tax calculator](/salary-after-tax), divide by three, and compare it with your rent. If rent sits far above that line, the problem is the pairing of wage and city, not your effort."
+        ]
+      },
+      {
+        "heading": "Frequently asked questions",
+        "paragraphs": [
+          "Which states raise their minimum wage on 1 January 2027? Sixteen: Arizona, California, Colorado, Connecticut, Maine, Michigan, Minnesota, Montana, Nebraska, New Jersey, Ohio, Rhode Island, South Dakota, Vermont, Virginia and Washington. Rates run from $11.20 in Montana to $17.73 in Washington, per the Economic Policy Institute's compilation of state announcements.",
+          "Which state has the highest minimum wage in 2027? Washington, at $17.73 an hour from 1 January 2027. Connecticut ($17.48), California ($17.40) and Rhode Island ($17.00) are the other states above $17. Some cities set higher local minimums on top of state rates.",
+          "How much is Michigan's $15.00 minimum wage a year? Full-time at forty hours a week, $15.00 an hour is $600 a week and $31,200 a year before tax. The $1.27 raise from $13.73 adds $50.80 a week, or $2,641.60 a year, before tax.",
+          "Is the federal minimum wage going up in 2027? No. It remains $7.25 an hour, unchanged since 2009, and 20 states still use that federal rate. Where a state or city sets a higher minimum, the higher rate is the one that applies to your paycheck."
+        ]
+      }
+    ],
+    "callout": {
+      "title": "The one-line version",
+      "text": "Sixteen states raise minimum pay on 1 January 2027 — Washington highest at $17.73, Michigan's $1.27 jump to $15.00 biggest — worth about $645 a year to the average affected worker, while the federal floor stays $7.25."
+    },
+    "related": [
+      {
+        "label": "Salary After Tax Calculator",
+        "href": "/salary-after-tax",
+        "kind": "calculator"
+      },
+      {
+        "label": "Salary Needed Calculator",
+        "href": "/salary-needed",
+        "kind": "calculator"
+      },
+      {
+        "label": "How Much of Your Salary Should Go to Rent?",
+        "href": "/blog/how-much-of-your-salary-should-go-to-rent",
+        "kind": "guide"
+      },
+      {
+        "label": "Salary-to-Rent Index",
+        "href": "/reports/salary-to-rent-index",
+        "kind": "report"
+      }
+    ]
+  },
+  {
+    "slug": "is-100000-a-good-salary-in-2027",
+    "title": "Is $100,000 a Good Salary in 2027? Take-Home Pay, Rent and the Honest Answer",
+    "description": "$100,000 in 2027 takes home $79,461 a year in a no-state-tax state, but $5,894 a month in New York City against $2,655 rent. With the new IRS figures, here is when six figures is genuinely good — and when it is not.",
+    "excerpt": "Six figures still sounds like arrival. In 2027 it lands at $6,622 a month where there is no state income tax — and $5,894 a month in New York City, where rent takes 45% of it. The city decides the answer.",
+    "date": "2026-12-13",
+    "category": "Salary Basics",
+    "readingMinutes": 7,
+    "heroStats": [
+      {
+        "label": "Take-home, no state tax",
+        "value": "$79,461 a year",
+        "note": "$6,622 a month, single filer, 2027"
+      },
+      {
+        "label": "2027 standard deduction",
+        "value": "$16,600",
+        "note": "Single filer, IRS Rev. Proc. 2026-35"
+      },
+      {
+        "label": "New York City take-home",
+        "value": "$5,894 a month",
+        "note": "29.3% in deductions"
+      },
+      {
+        "label": "Typical NYC 1-bed rent",
+        "value": "$2,655 a month",
+        "note": "45.0% of that take-home pay"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "The short answer",
+        "paragraphs": [
+          "Yes, $100,000 is a good salary in 2027 — in most of the country. In a state with no income tax, a single filer keeps $79,461 of it, which is $6,622 a month. Against a typical one-bedroom rent, that leaves real room to save, travel and breathe. In New York City, the same salary lands at $5,894 a month and a typical one-bedroom takes $2,655 of it, and suddenly six figures feels like treading water. Same job, same headline number, two different lives.",
+          "That is the honest shape of this question, and it is why LivWorthy never answers it from the gross figure alone. A salary is good or not depending on three things: what survives tax, what rent claims, and what is left after the ordinary costs of a month. This guide runs $100,000 through all three using the official 2027 tax figures, so you can judge an offer, a move or a raise by the receipt rather than the press release."
+        ]
+      },
+      {
+        "heading": "The 2027 tax figures behind the paycheck",
+        "paragraphs": [
+          "The Internal Revenue Service published the 2027 inflation adjustments on 5 November 2026 in [Revenue Procedure 2026-35](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts). For a single filer, the standard deduction rises to $16,600 in 2027, up $500 from 2026, and the seven federal rates stay the same while every bracket threshold moves up with inflation. These figures apply to income earned in 2027, on the return filed in 2028.",
+          "On $100,000, the $16,600 standard deduction leaves $83,400 of taxable income, and the last dollar falls in the 22% federal bracket. The result, in a state with no income tax, is [$79,461 a year in take-home pay](https://calcbucks.com/blog/100000-after-tax-us/) — $6,622 a month, or about $3,056 per two-week paycheck. That is roughly $280 a year more than the same salary kept under 2026 rules: the inflation adjustment quietly hands a little back, even without a raise.",
+          "Notice what does the damage. Federal income tax on $100,000 in 2027 is about $12,890, and Social Security plus Medicare take another $7,650. Together they claim just over a fifth of gross pay before any state tax enters the picture. Our [salary after tax calculator](/salary-after-tax) runs the same math for your state and filing status — because the state line is where identical offers stop being identical."
+        ]
+      },
+      {
+        "heading": "Where you live changes the salary",
+        "paragraphs": [
+          "In a no-state-income-tax state — Texas and Florida are the famous examples — $100,000 means $6,622 a month in hand. Add a state income tax and the monthly figure falls by hundreds of dollars; add a city tax on top, as New York City does, and it falls further. In New York City, $100,000 lands at $5,894 a month after 29.3% in combined deductions. That is $728 a month less than the no-tax-state version of the exact same salary.",
+          "None of this makes one state simply better than another — wages, rents and public services all move together, and a $100,000 offer in one city is not the same job market as $100,000 in another. But it does mean you should never compare two offers, or two cities, on gross salary. Compare take-home minus rent. That single subtraction predicts how a month will feel better than any headline number, and it is the equation behind every city guide on LivWorthy, including our breakdown of the [salary needed to live in New York City](/blog/salary-needed-to-live-in-nyc)."
+        ]
+      },
+      {
+        "heading": "The rent test decides it",
+        "paragraphs": [
+          "Start with the national picture. The median asking rent for a one-bedroom home in the United States was [$1,400 a month in December 2026](https://easyrental.ai/market/reports/2026-12), flat against November across more than 1.75 million listings, while a broader tracker put the overall median asking rent at [$1,699 a month](https://average-rent.com/rent-report/). Against $6,622 a month in take-home pay, a $1,400 rent is about 21% — comfortably inside the old 30% rule, with room for bills, food, transport and saving. In that setting, $100,000 is unambiguously a good salary.",
+          "New York is the stress test. A typical one-bedroom there rents for about $2,655 a month, which is 45.0% of the $5,894 monthly take-home — far above the 30% rule, which on $100,000 gross would allow $2,500 a month. After rent and the ordinary essentials of a month — food, transport, bills, insurance — our New York basket leaves roughly $1,660 a month. That is not poverty, and plenty of people would gladly take it. But it is not the financial freedom the phrase six figures promises, either. Our [Salary-to-Rent Index](/reports/salary-to-rent-index) shows the same pattern across major metros: rent share, not salary size, breaks the month.",
+          "So the practical rule is simple. If your rent sits near or below about $2,000 a month, $100,000 in 2027 gives you a strong, saveable life in most states. If rent pushes toward $2,655 and beyond, the salary still works, but it works like a much smaller salary somewhere cheaper — and a raise, a roommate or a different city each change the answer more than another few thousand on the offer letter."
+        ]
+      },
+      {
+        "heading": "Saving on $100,000 in 2027",
+        "paragraphs": [
+          "The 2027 retirement limits give this salary real saving power, if rent allows it. The IRS announced on 12 November 2026 that the [401(k) employee contribution limit rises to $25,500 for 2027](https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500), up $1,000 from 2026, while the IRA limit stays at $7,500. On a $100,000 salary, maxing a 401(k) means deferring a quarter of gross pay — possible where rent is $1,400, painful where rent is $2,655, which is the rent test showing up again in a different costume.",
+          "You do not need to max anything for $100,000 to count as good. A steadier benchmark: after rent and essentials, can you save a consistent slice every month without white-knuckling? In the no-tax-state, median-rent version of this salary, the answer is easily yes. In the New York version, with about $1,660 left after rent and essentials, saving is possible but competes directly with enjoying the city you are paying so much to live in. That tension, not the tax bill, is what people mean when they say $100,000 does not feel like $100,000 anymore."
+        ]
+      },
+      {
+        "heading": "So, is it a good salary?",
+        "paragraphs": [
+          "For a single person in a median-rent city: yes, clearly. You keep $6,622 a month in a no-state-tax state, rent takes about a fifth of it, and the 2027 tax adjustments add roughly $280 a year back against 2026. For a single person in New York City: it is a workable, respectable salary that rent keeps on a short leash — $5,894 in, $2,655 straight out to a landlord, about $1,660 left after essentials. For a household supporting children on one income, or carrying large debt payments, the same $100,000 stretches much thinner everywhere, and the rent line decides even more.",
+          "Before you judge any $100,000 offer, run three numbers: take-home in that state, using the [salary after tax calculator](/salary-after-tax); the real rent for the home you would actually accept; and what remains after essentials, which the [Salary Needed calculator](/salary-needed) works backwards from city by city. If the remainder lets you save every month, it is a good salary. If it does not, the problem is the pairing of salary and city — and that is fixable in ways a headline number is not."
+        ]
+      },
+      {
+        "heading": "Frequently asked questions",
+        "paragraphs": [
+          "How much is $100,000 a year after tax in 2027? For a single filer in a state with no income tax, about $79,461 a year — $6,622 a month — after roughly $12,890 of federal income tax and $7,650 of Social Security and Medicare, using the 2027 standard deduction of $16,600. State and city taxes reduce it further; in New York City it lands at $5,894 a month.",
+          "Is $100,000 a good salary in New York City in 2027? It is workable but tight for a solo renter. Take-home pay is $5,894 a month, a typical one-bedroom rents for about $2,655 — 45.0% of take-home — and after rent and ordinary essentials roughly $1,660 a month remains. Sharing housing changes the picture more than a small raise does.",
+          "How much rent can I afford on $100,000? The 30% rule on gross pay allows $2,500 a month. A stricter, take-home-based test: keep rent near a third of what lands. That is about $2,200 a month in a no-state-tax state and about $1,965 in New York City — both below New York's typical $2,655 one-bedroom rent, which is why the city feels expensive even on six figures.",
+          "What changed for a $100,000 salary in 2027? The IRS raised the single standard deduction to $16,600 and moved bracket thresholds up with inflation under Revenue Procedure 2026-35, so the same salary keeps roughly $280 a year more than under 2026 rules in a no-state-tax state. The 401(k) limit also rises to $25,500 for 2027."
+        ]
+      }
+    ],
+    "callout": {
+      "title": "The one-line version",
+      "text": "$100,000 in 2027 keeps $79,461 a year where there is no state income tax — a genuinely good salary at median rent — but lands at $5,894 a month in New York City against $2,655 rent, where it merely works."
+    },
+    "related": [
+      {
+        "label": "Salary After Tax Calculator",
+        "href": "/salary-after-tax",
+        "kind": "calculator"
+      },
+      {
+        "label": "Salary Needed Calculator",
+        "href": "/salary-needed",
+        "kind": "calculator"
+      },
+      {
+        "label": "Salary Needed to Live in NYC",
+        "href": "/blog/salary-needed-to-live-in-nyc",
+        "kind": "guide"
+      },
+      {
+        "label": "Salary-to-Rent Index",
+        "href": "/reports/salary-to-rent-index",
+        "kind": "report"
+      }
+    ]
+  }
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {

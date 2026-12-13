@@ -25,6 +25,57 @@ export interface NewsItem {
 
 export const NEWS_ITEMS: NewsItem[] = [
   {
+    id: 'minimum-wage-january-1-2027-michigan-2026-12-13',
+    headline: '16 states raise minimum pay on 1 January 2027 — Michigan jumps $1.27 to $15.00',
+    date: '2026-12-13',
+    summary:
+      'Sixteen states lift their minimum wage on 1 January 2027, according to the Economic Policy Institute’s compilation of state agency announcements. Michigan makes the biggest jump, up $1.27 to $15.00 an hour; Washington goes highest at $17.73, Connecticut reaches $17.48 and California $17.40. More than 6.6 million workers are affected, gaining about $645 a year on average, while the federal floor stays at $7.25.',
+    salaryAngle:
+      'What it means for your salary: Michigan’s raise alone is worth $50.80 a week — $2,641.60 a year full-time before tax. Even so, a 30%-of-pay rent budget on $15.00 an hour is $780 a month, well under the $1,400 US median one-bedroom rent, so the raise helps the month without yet fixing the rent math.',
+    sourceName: 'Economic Policy Institute',
+    sourceUrl:
+      'https://www.epi.org/blog/sixteen-states-will-raise-their-minimum-wages-on-january-1-lifting-pay-for-over-6-6-million-workers/',
+    internalLink: { label: 'Minimum wage 2027 by state', url: '/blog/minimum-wage-2027-by-state-january-1-raises' },
+  },
+  {
+    id: 'irs-2027-brackets-100k-paycheck-2026-12-13',
+    headline: '2027 IRS brackets are set — a $100,000 paycheck keeps about $280 more',
+    date: '2026-12-13',
+    summary:
+      'The IRS published the 2027 inflation adjustments in Revenue Procedure 2026-35: the single standard deduction rises to $16,600 and bracket thresholds move up with inflation. A single filer earning $100,000 in a state with no income tax takes home $79,461 in 2027 — $6,622 a month, about $280 a year more than under 2026 rules. The 401(k) contribution limit also rises to $25,500.',
+    salaryAngle:
+      'What it means for your salary: the same $100,000 offer quietly pays a little more in 2027 without any raise. But where you earn it still matters far more — in New York City that salary lands at $5,894 a month against typical one-bedroom rent of $2,655.',
+    sourceName: 'Internal Revenue Service (Rev. Proc. 2026-35)',
+    sourceUrl:
+      'https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts',
+    internalLink: { label: 'Is $100,000 a good salary in 2027?', url: '/blog/is-100000-a-good-salary-in-2027' },
+  },
+  {
+    id: 'us-rents-flat-december-2026-12-13',
+    headline: 'US rents are flat in December — median asking rent $1,699, one-bedrooms $1,400',
+    date: '2026-12-13',
+    summary:
+      'Average Rent’s December 2026 report puts the US median asking rent at $1,699 a month across 152,100 tracked units, while Easy Rental’s December tracker holds the median one-bedroom at $1,400, unchanged from November, across more than 1.75 million listings. About 30% of single-unit listings have cut their asking price, by a median $100.',
+    salaryAngle:
+      'What it means for your salary: flat rents plus widespread price cuts give renters rare negotiating room heading into 2027 — a $100 cut is $1,200 a year back in your pocket. Carrying a $1,400 one-bedroom inside the 30% rule still needs about $56,000 a year gross, so where you rent matters as much as what you earn.',
+    sourceName: 'Average Rent (US National Rent Report, December 2026)',
+    sourceUrl: 'https://average-rent.com/rent-report/',
+    internalLink: { label: 'See the Salary-to-Rent Index', url: '/reports/salary-to-rent-index' },
+  },
+  {
+    id: 'propertymark-london-rent-salary-2026-12-13',
+    headline: 'London rent now needs a £67,590 salary, Propertymark finds',
+    date: '2026-12-13',
+    summary:
+      'Average agreed rents rose in eight of 11 UK regions between October and November 2026, according to Propertymark’s latest tracker. London remains the most expensive market: an average agreed rent of £2,253 a month carries a representative salary requirement of £67,590 a year, calculated at 30 times the monthly rent — the referencing bar letting agents typically apply.',
+    salaryAngle:
+      'What it means for your salary: in London the referencing test, not just the rent itself, decides who can sign a lease — an average home now asks for a £67,590 gross salary before a tenant is even approved. On a £75,000 salary, rent and everyday costs still leave about £1,461 a month, which shows how much headroom that threshold really demands.',
+    sourceName: 'Propertymark (via The Intermediary)',
+    sourceUrl:
+      'https://theintermediary.co.uk/2026/12/agreed-rents-rise-as-supply-and-demand-pressures-persist-propertymark/',
+    internalLink: { label: 'Guide: Living on £75K in London', url: '/guides/london-75k' },
+  },
+  {
     id: 'h1b-prevailing-wage-final-rule-2026-12-11',
     headline: 'H-1B prevailing wages jump from 9 February 2027 — every level rises sharply',
     date: '2026-12-11',
