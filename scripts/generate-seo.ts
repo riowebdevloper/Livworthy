@@ -21,7 +21,8 @@ import { PROFESSIONS } from '../src/data/professions';
 import { createAdoptPages } from './adopt-pages';
 import { TOOLS } from '../src/data/tools';
 import { shareDownloadUi } from './share-ui';
-import { ALTERNATE_NAMES, KNOWS_ABOUT_FULL, ALTERNATE_NAMES_LIGHT, KNOWS_ABOUT_LIGHT, SCHEMA_COUNTS } from './schema-coverage';
+import { ALTERNATE_NAMES_LIGHT, KNOWS_ABOUT_LIGHT, SCHEMA_COUNTS } from './schema-coverage';
+import { divideSchema } from './schema-division';
 import { CONTENT_SECTIONS } from '../src/data/sections';
 import { NEWS_ITEMS } from '../src/data/news-items';
 import { createLocalizedLongFormPages } from './localized-long-form-pages';
@@ -236,8 +237,11 @@ export function runSeoGenerator() {
         '@type': 'Organization',
         '@id': `${BASE_URL}/#organization`,
         name: 'LivWorthy',
-        alternateName: ALTERNATE_NAMES,
-        knowsAbout: KNOWS_ABOUT_FULL,
+        // Schema division (13 Dec 2026): homepage keeps only light
+        // brand/entity identity; the full keyword list is divided by
+        // topic across tool/guide/blog/city/section pages.
+        alternateName: ALTERNATE_NAMES_LIGHT,
+        knowsAbout: KNOWS_ABOUT_LIGHT,
         url: `${BASE_URL}/`,
         logo: `${BASE_URL}/logo.png`,
         description: PLATFORM_IDENTITY.coreDefinition,
@@ -1689,6 +1693,43 @@ export function runSeoGenerator() {
   }
   if (qualityGateDemotions > 0) {
     console.log(`[Quality Gate] Demoted ${qualityGateDemotions} thin/unverified pages to noindex, follow to protect publisher trust.`);
+  }
+
+  // Schema division (Nick, 13 Dec 2026): distribute the full keyword
+  // schema by topic relevance across existing pages; homepage stays light.
+  {
+    const pagePaths = pages.map((p) => p.relativePath.replace(/\/index\.html$/, '').replace(/^index\.html$/, ''));
+    const division = divideSchema(pagePaths);
+    const acc = division.accounting;
+    console.log(
+      `[Schema Division] ${acc.assignedAlternateName}/${acc.totalAlternateName} alternateName + ` +
+        `${acc.assignedKnowsAbout}/${acc.totalKnowsAbout} knowsAbout assigned across ${acc.pagesUsed} pages; ` +
+        `max ${acc.maxEntriesOnOnePage} entries on one page. By type: ${JSON.stringify(acc.byPageType)}`,
+    );
+    if (acc.assignedAlternateName !== acc.totalAlternateName || acc.assignedKnowsAbout !== acc.totalKnowsAbout) {
+      throw new Error('[Schema Division] coverage accounting mismatch — entries would be lost');
+    }
+    for (const page of pages) {
+      const pathKey = page.relativePath.replace(/\/index\.html$/, '').replace(/^index\.html$/, '');
+      const bucket = division.buckets.get(pathKey);
+      if (!bucket || (bucket.alternateName.length === 0 && bucket.knowsAbout.length === 0)) continue;
+      const orgNode: any = {
+        '@type': 'Organization',
+        '@id': `${BASE_URL}/#organization`,
+        name: 'LivWorthy',
+        url: `${BASE_URL}/`,
+      };
+      if (bucket.alternateName.length) orgNode.alternateName = bucket.alternateName;
+      if (bucket.knowsAbout.length) orgNode.knowsAbout = bucket.knowsAbout;
+      const sd = page.structuredData;
+      if (sd && Array.isArray(sd['@graph'])) {
+        sd['@graph'] = [...sd['@graph'], orgNode];
+      } else if (sd && typeof sd === 'object') {
+        page.structuredData = { '@context': 'https://schema.org', '@graph': [sd, orgNode] };
+      } else {
+        page.structuredData = { '@context': 'https://schema.org', '@graph': [orgNode] };
+      }
+    }
   }
 
   // Write all static HTML files
@@ -3213,7 +3254,7 @@ ${PLATFORM_IDENTITY.coreDefinition}
 - **Salary Needed:** Deterministic inverse solver computing gross compensation needed to sustain defined living standards and savings goals.
 - **Cost of Living:** Metro-level benchmarks for housing, food, transit, healthcare, and utilities across 39 commercial markets.
 - **City Comparison:** Cross-border purchasing-power and lifestyle equivalence modeling with real-time FX snapshot tracking.
-- **Schema Coverage:** The homepage Organization structured data lists the full ${SCHEMA_COUNTS.total} coverage entries (${SCHEMA_COUNTS.alternateName} alternateName brand variants, ${SCHEMA_COUNTS.knowsAbout} knowsAbout topics across cities, countries, states, tools and finance sections); all other pages carry a light ${SCHEMA_COUNTS.lightTotal}-entry schema (core brand variants and core topics) to keep pages fast.
+- **Schema Coverage:** LivWorthy's ${SCHEMA_COUNTS.total} schema coverage entries (${SCHEMA_COUNTS.alternateName} alternateName brand variants, ${SCHEMA_COUNTS.knowsAbout} knowsAbout topics) are divided by topic across the site — tool topics on tool pages, city topics on city pages, guide/blog/section/profession/state/localised topics on their own pages — so each page's structured data matches its subject and no page is heavy. The homepage carries only the light ${SCHEMA_COUNTS.lightTotal}-entry brand/entity identity schema (core brand variants and core topics).
 - **Job Offer Evaluator:** Multi-currency total compensation evaluator separating cash earnings from non-cash benefits.
 
 ## Algorithmic & Data Governance
