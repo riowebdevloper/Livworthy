@@ -5,6 +5,7 @@ import { siYoutube, siInstagram, siFacebook, siPinterest, siTiktok, siReddit, si
 import { LivWorthLogo } from '../ui/LivWorthBrand';
 import { ActiveTab } from './Header';
 import { POPULAR_GUIDE_LINKS, TOTAL_GUIDES_COUNT } from '../../data/salary-guides-links';
+import { BLOG_POSTS } from '../../data/blog-posts';
 import { useI18n } from '../../context/I18nContext';
 import { EmailCaptureForm } from '../calculator/EmailCaptureForm';
 import {
@@ -101,6 +102,9 @@ export const Footer: React.FC<FooterProps> = ({
   onSelectCity,
 }) => {
   const { locale, dict, isRtl } = useI18n();
+  const latestBlogPosts = [...BLOG_POSTS]
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, 6);
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -317,14 +321,6 @@ export const Footer: React.FC<FooterProps> = ({
                   {dict.footer.empiricalReports}
                 </a>
               </li>
-              <li>
-                <a
-                  href="/blog"
-                  className="w-full min-h-[24px] py-1 flex items-center hover:text-[#102A2E] text-left transition-colors"
-                >
-                  {dict.nav.blog}
-                </a>
-              </li>
               {[
                 { href: '/life-stages', label: 'Life Stages' },
                 { href: '/tools', label: 'Calculators & Tools' },
@@ -520,6 +516,35 @@ export const Footer: React.FC<FooterProps> = ({
             </ul>
           </div>
 
+        </div>
+
+        {/* Blog — heading block with latest posts (Nick, 14 Dec 2026:
+            blog kept as a proper heading in the footer, not a buried link) */}
+        <div className="border-t border-[#F7F8F5] pt-6 pb-6">
+          <h3 className="font-bold text-xs uppercase tracking-wider text-[#102A2E] mb-3">
+            <a href="/blog" className="hover:text-[#167D75] transition-colors">
+              {dict.nav.blog}
+            </a>
+          </h3>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-1 text-xs">
+            {latestBlogPosts.map((post) => (
+              <li key={post.slug}>
+                <a
+                  href={`/blog/${post.slug}`}
+                  className="w-full min-h-[24px] py-1 flex items-center hover:text-[#167D75] text-left transition-colors"
+                  title={post.title}
+                >
+                  <span className="line-clamp-2">{post.title}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a
+            href="/blog"
+            className="inline-flex items-center text-xs font-bold text-[#167D75] hover:underline min-h-[24px] py-1 mt-2"
+          >
+            All blog posts →
+          </a>
         </div>
 
         {/* Monthly Salary & Cost-of-Living Updates Signup */}

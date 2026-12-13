@@ -810,6 +810,8 @@ export function runSeoGenerator() {
             </div>
           </div>
 
+          ${renderFooterBlogHtml()}
+
           <div class="border-t border-[#F7F8F5] pt-6 pb-6">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <span class="font-bold text-xs uppercase tracking-wider text-[#102A2E]">Popular City Income Hubs</span>
@@ -2966,6 +2968,24 @@ function renderPageHtml(
     html = html.replace('</body>', () => `${shareDownloadUi(pageLang)}\n  </body>`);
   }
 
+  // Footer Blog heading block on English static pages (Nick, 14 Dec 2026).
+  // Homepage prerender already carries it inside its footer; blog pages
+  // themselves and localised pages (complete-local-language rule) skip it.
+  const pagePath = currentUrl.pathname;
+  if (
+    !isInteractivePage &&
+    pageLang === 'en' &&
+    !pagePath.startsWith('/blog') &&
+    !html.includes('id="lw-footer-blog"')
+  ) {
+    const footerBlog = `
+    <footer class="bg-[#FFFFFF] border-t border-[#DCE3E0] mt-16 py-10 text-sm text-[#60706D]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">${renderFooterBlogHtml()}
+      </div>
+    </footer>`;
+    html = html.replace('</body>', () => `${footerBlog}\n  </body>`);
+  }
+
   return html;
 }
 
@@ -2977,6 +2997,28 @@ function escapeHtml(str: string): string {
     .replace(/"/g, '&quot;');
 }
 
+
+/**
+ * Footer Blog heading block (Nick, 14 Dec 2026): the blog kept as a proper
+ * heading in the footer — same heading style as the other footer columns —
+ * with the latest posts under it, not a plain buried link.
+ */
+function renderFooterBlogHtml(): string {
+  const posts = [...BLOG_POSTS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
+  return `
+          <div id="lw-footer-blog" class="border-t border-[#F7F8F5] pt-6 pb-6">
+            <h3 class="font-bold text-xs uppercase tracking-wider text-[#102A2E] mb-3"><a href="/blog" class="hover:text-[#167D75] transition-colors">Blog</a></h3>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-1 text-xs">
+              ${posts
+                .map(
+                  (p) =>
+                    `<li><a href="/blog/${p.slug}" class="min-h-[24px] py-1 flex items-center hover:text-[#167D75] transition-colors" title="${escapeHtml(p.title)}"><span>${escapeHtml(p.title)}</span></a></li>`
+                )
+                .join('\n              ')}
+            </ul>
+            <a href="/blog" class="inline-flex items-center text-xs font-bold text-[#167D75] hover:underline min-h-[24px] py-1 mt-2">All blog posts →</a>
+          </div>`;
+}
 
 function renderHomeNewsBlogHtml(): string {
   const fmt = (iso: string) =>
