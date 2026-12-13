@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { SalaryWorthView } from './components/calculator/SalaryWorthView';
 import { HomeEditorialShowcase } from './components/home/HomeEditorialShowcase';
 import { HomeNewsBlog } from './components/home/HomeNewsBlog';
+import { HomeLayoutSections } from './components/home/HomeLayoutSections';
 import { Header, ActiveTab } from './components/layout/Header';
 import { ShareDownloadSideButtons } from './components/system/ShareDownloadSideButtons';
 // Defer below-the-fold Footer to reduce initial JS payload
@@ -773,6 +774,7 @@ function AppContent() {
               onNavigateToCompare={() => handleSelectTab('compare')}
               onCalculationOutcome={handleSalaryWorthOutcome}
             />
+            <HomeLayoutSections />
             <HomeNewsBlog />
             <HomeEditorialShowcase />
           </>

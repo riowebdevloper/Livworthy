@@ -350,7 +350,7 @@ function createToolPage(baseUrl: string, tool: ToolDef): SeoPage {
 
   const body = `
     <div class="min-h-screen bg-[#F7F8F5]">
-      <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+      <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
         <nav aria-label="Breadcrumb" class="text-xs text-[#60706D] mb-6">
           <a href="/" class="hover:text-[#167D75]">Home</a> /
           <a href="/tools" class="hover:text-[#167D75]">Tools</a> /
@@ -363,10 +363,22 @@ function createToolPage(baseUrl: string, tool: ToolDef): SeoPage {
             <span class="text-xs text-[#879895]">By LivWorthy • Last updated ${UPDATED} • Formula shown below</span>
           </div>
           <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight">${escapeHtml(tool.name)}</h1>
-          <p class="mt-3 text-base text-[#60706D] leading-relaxed">${escapeHtml(tool.description)}</p>
+          <p class="mt-3 text-base text-[#60706D] leading-relaxed max-w-3xl">${escapeHtml(tool.description)}</p>
         </header>
 
-        <section aria-label="Calculator" class="bg-[#FFFFFF] border border-[#DCE3E0] p-6 mb-10">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+        <div class="lg:col-span-2 min-w-0">
+        <nav aria-label="On this page" class="bg-[#FFFFFF] border border-[#DCE3E0] border-l-4 border-l-[#167D75] p-5 mb-10">
+          <div class="text-[11px] font-bold tracking-wide uppercase text-[#167D75] mb-3">On this page</div>
+          <ul class="space-y-2 text-sm font-medium">
+            <li><a href="#calculator" class="text-[#102A2E] hover:text-[#167D75]">The calculator</a></li>
+            <li><a href="#how-it-works" class="text-[#102A2E] hover:text-[#167D75]">How this calculator works</a></li>
+            <li><a href="#also-see" class="text-[#102A2E] hover:text-[#167D75]">Guides behind these numbers</a></li>
+            <li><a href="#related-calculators" class="text-[#102A2E] hover:text-[#167D75]">Related calculators</a></li>
+          </ul>
+        </nav>
+
+        <section id="calculator" aria-label="Calculator" class="bg-[#FFFFFF] border border-[#DCE3E0] p-6 mb-10">
           <form id="lw-tool-form" data-formula="${tool.formula}">
             ${currencyBar}
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -381,14 +393,14 @@ function createToolPage(baseUrl: string, tool: ToolDef): SeoPage {
           <p class="mt-3 text-xs text-[#60706D]">On mobile, use the SHARE button on the side to send this page.</p>
         </section>
 
-        <section class="mb-10">
+        <section id="how-it-works" class="mb-10">
           <h2 class="text-2xl font-bold text-[#102A2E] mb-3">How this calculator works</h2>
           <p class="text-[15px] text-[#334D4A] leading-relaxed mb-3">${renderInline(tool.method)}</p>
           <p class="text-[15px] text-[#334D4A] leading-relaxed mb-3">${renderInline(tool.example)}</p>
           ${tool.explain.map((para) => `<p class="text-[15px] text-[#334D4A] leading-relaxed mb-3">${renderInline(para)}</p>`).join('')}
         </section>
 
-        <section class="bg-[#FFFFFF] border border-[#DCE3E0] p-6 mb-10">
+        <section id="also-see" class="bg-[#FFFFFF] border border-[#DCE3E0] p-6 mb-10">
           <h2 class="text-lg font-bold text-[#102A2E] mb-1">Also see — guides behind these numbers</h2>
           <p class="text-sm text-[#60706D] mb-4">Ye bhi dekh lo: the ${escapeHtml(tool.sectionLabel)} guides and related pages that explain the inputs.</p>
           <div class="flex flex-wrap gap-2 text-sm">
@@ -396,21 +408,72 @@ function createToolPage(baseUrl: string, tool: ToolDef): SeoPage {
             ${section ? linkBtn(`/${section.slug}`, `All ${section.navLabel} guides`) : ''}
           </div>
         </section>
+        </div>
 
-        <section class="bg-[#FFFFFF] border border-[#DCE3E0] p-6 mb-10">
-          <h2 class="text-lg font-bold text-[#102A2E] mb-3">Related calculators</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            ${relatedTools(tool)
+        <aside class="space-y-6 min-w-0">
+          <section id="related-calculators" class="bg-[#FFFFFF] border border-[#DCE3E0]">
+            <h2 class="bg-[#102A2E] text-white text-xs font-bold tracking-wide uppercase px-5 py-3">Related tools</h2>
+            <div>
+              ${relatedTools(tool)
+                .map(
+                  (t) => `
+              <a href="/tools/${t.slug}" class="block px-5 py-4 border-b border-[#DCE3E0] hover:bg-[#F7F8F5]">
+                <span class="block text-sm font-bold text-[#102A2E]">${escapeHtml(t.name)}</span>
+                <span class="block text-xs text-[#60706D] mt-1 leading-relaxed">${escapeHtml(t.description)}</span>
+              </a>`,
+                )
+                .join('')}
+            </div>
+            <p class="px-5 py-4 text-sm"><a href="/tools" class="text-[#167D75] font-semibold hover:underline">All LivWorthy calculators →</a></p>
+          </section>
+
+          <section class="bg-[#FFFFFF] border border-[#DCE3E0]">
+            <h2 class="bg-[#167D75] text-white text-xs font-bold tracking-wide uppercase px-5 py-3">Related guides</h2>
+            <div>
+              ${tool.relatedGuides
+                .map(
+                  (g) => `
+              <a href="${g.href}" class="block px-5 py-4 border-b border-[#DCE3E0] hover:bg-[#F7F8F5]">
+                <span class="block text-sm font-bold text-[#102A2E]">${escapeHtml(g.label)}</span>
+              </a>`,
+                )
+                .join('')}
+            </div>
+          </section>
+
+          <section class="bg-[#FFFFFF] border border-[#DCE3E0]">
+            <h2 class="bg-[#0D524D] text-white text-xs font-bold tracking-wide uppercase px-5 py-3">City pages</h2>
+            <div>
+              <a href="/guides/nyc-100k" class="block px-5 py-4 border-b border-[#DCE3E0] hover:bg-[#F7F8F5]"><span class="block text-sm font-bold text-[#102A2E]">New York salary &amp; cost guide</span><span class="block text-xs text-[#60706D] mt-1">Take-home, rent and savings in NYC.</span></a>
+              <a href="/guides/london-75k" class="block px-5 py-4 border-b border-[#DCE3E0] hover:bg-[#F7F8F5]"><span class="block text-sm font-bold text-[#102A2E]">London salary &amp; cost guide</span><span class="block text-xs text-[#60706D] mt-1">What a London salary really leaves you.</span></a>
+              <a href="/guides/berlin-80k" class="block px-5 py-4 border-b border-[#DCE3E0] hover:bg-[#F7F8F5]"><span class="block text-sm font-bold text-[#102A2E]">Berlin salary &amp; cost guide</span><span class="block text-xs text-[#60706D] mt-1">Lower rent, higher tax — the full picture.</span></a>
+              <a href="/guides/dubai-300k" class="block px-5 py-4 hover:bg-[#F7F8F5]"><span class="block text-sm font-bold text-[#102A2E]">Dubai salary &amp; cost guide</span><span class="block text-xs text-[#60706D] mt-1">Zero tax, and what rent takes back.</span></a>
+            </div>
+          </section>
+
+          <section class="bg-[#DDF2EC] border border-[#BCE1DC] p-5">
+            <p class="text-sm text-[#102A2E] leading-relaxed"><strong>How we verify:</strong> every figure on this page links to its source, carries its year, and is checked against official statistics. See our <a href="/methodology" class="text-[#167D75] font-semibold hover:underline">Methodology</a> and <a href="/editorial-policy" class="text-[#167D75] font-semibold hover:underline">Editorial Policy</a>.</p>
+          </section>
+        </aside>
+        </div>
+
+        <section class="mt-12 mb-10">
+          <div class="flex items-end justify-between gap-4 border-b-2 border-[#102A2E] pb-3">
+            <h2 class="text-xl sm:text-2xl font-extrabold text-[#102A2E] tracking-tight">You may also <span class="text-[#167D75]">like</span></h2>
+          </div>
+          <p class="text-sm text-[#60706D] mt-3">Keep exploring — related pages picked for this topic.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-5">
+            ${tool.relatedGuides
+              .slice(0, 3)
               .map(
-                (t) => `
-            <a href="/tools/${t.slug}" class="block border border-[#DCE3E0] p-5 hover:border-[#167D75]">
-              <span class="block text-sm font-bold text-[#102A2E]">${escapeHtml(t.name)}</span>
-              <span class="block text-xs text-[#60706D] mt-1 leading-relaxed">${escapeHtml(t.description)}</span>
-            </a>`,
+                (g) => `
+            <article class="bg-[#FFFFFF] border border-[#DCE3E0] p-5 hover:border-[#167D75] transition-colors">
+              <span class="text-[11px] font-bold text-[#167D75] uppercase tracking-wider">${escapeHtml(tool.sectionLabel)}</span>
+              <h3 class="text-base font-bold text-[#102A2E] mt-1 leading-snug"><a href="${g.href}" class="hover:text-[#167D75]">${escapeHtml(g.label)}</a></h3>
+            </article>`,
               )
               .join('')}
           </div>
-          <p class="mt-4 text-sm"><a href="/tools" class="text-[#167D75] font-semibold hover:underline">All LivWorthy calculators →</a></p>
         </section>
 
         <footer class="pt-6 border-t border-slate-200 flex flex-wrap gap-4 text-xs font-semibold text-teal-800">
