@@ -165,7 +165,7 @@ export const idDictionary: I18nDictionary = {
     monthlyUpdates: 'Dapatkan data gaji & biaya hidup terbaru untuk kota Anda setiap bulan',
     emailUpdatesAriaLabel: 'Alamat email untuk pembaruan gaji dan biaya hidup bulanan',
     subscribe: 'Berlangganan',
-    subscribed: 'Berhasil berlangganan! Pembaruan bulanan akan dikirim ke kotak masuk Anda.',
+    subscribed: 'Berhasil berlangganan! Pembaruan mingguan akan dikirim ke kotak masuk Anda.',
     invalidEmail: 'Masukkan alamat email yang valid.',
     subscribeFailed: 'Langganan gagal. Silakan coba lagi.',
     followLivworthy: 'Ikuti LivWorthy',

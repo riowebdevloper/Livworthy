@@ -12,7 +12,7 @@ export const SALARY_VS_CITY_ARTICLES: SectionArticle[] = [
     "heroStats": [
       {
         "label": "NYC comfortable single",
-        "value": "≈$89,300/yr",
+        "value": "≈$90,600/yr",
         "note": "Gross salary estimate for 2027, single person"
       },
       {
@@ -31,7 +31,7 @@ export const SALARY_VS_CITY_ARTICLES: SectionArticle[] = [
         "heading": "The short answer: start with the rent, not the offer",
         "paragraphs": [
           "Ask what salary you need in a city and most answers start from the job offer, then wave at the rent. That is backwards. What decides whether a city works for you is a monthly equation: take-home pay, minus rent, minus everyday living costs, equals what is left. If that last number is positive and meaningful, the salary fits the city. If it is zero or negative, an impressive-sounding gross figure is just decoration.",
-          "So for 2027 we ran the equation in reverse for six flagship cities, using 2026-27 tax deductions and the latest observed 2026 rents, each labeled with its period below. One result up front: a single person in New York City needs roughly $89,300 a year gross to live comfortably in 2027 — less than the $100,000 flagship salary we test, but far more than the median earner there actually takes home. Berlin, meanwhile, works comfortably on €80,000 despite the heaviest deductions of the six. The difference is almost entirely rent."
+          "So for 2027 we ran the equation in reverse for six flagship cities, using 2026-27 tax deductions and the latest observed 2026 rents, each labeled with its period below. One result up front: a single person in New York City needs roughly $90,600 a year gross to live comfortably in 2027 — less than the $100,000 flagship salary we test, but far more than the median earner there actually takes home. Berlin, meanwhile, works comfortably on €80,000 despite the heaviest deductions of the six. The difference is almost entirely rent."
         ]
       },
       {
@@ -47,10 +47,10 @@ export const SALARY_VS_CITY_ARTICLES: SectionArticle[] = [
         ]
       },
       {
-        "heading": "Worked example: New York City and the $89,300 line",
+        "heading": "Worked example: New York City and the $90,600 line",
         "paragraphs": [
-          "New York is the cleanest illustration because we have both ends of the range. At the flagship $100,000 gross in 2026-27, deductions take 29.3%, leaving $5,894 a month net. Rent of $2,655 a month takes 45% of that take-home pay — already well past the classic 30% guideline — and after everyday living costs, roughly $1,650 a month is left over. That is a working life with room to save, and our comfortable-single estimate for 2027 sits a little lower, at about $89,300 gross. Below that line, something has to give: a roommate, a longer commute, or the savings target. The full breakdown is in our [NYC $100k guide](/guides/nyc-100k), and the deeper dive is [the salary needed to live in NYC](/blog/salary-needed-to-live-in-nyc).",
-          "Now the landlord's version. New York landlords commonly demand annual income of 40 times the monthly rent, so a $4,200-a-month listing requires a $168,000 salary on paper — nearly double the comfortable-single figure. That rule is a screening device, not a budget, but it explains why people earning perfectly livable salaries still get rejected for apartments. It also puts the median picture in context: in our [Salary-to-Rent Index](/reports/salary-to-rent-index), rent takes 57% of median take-home pay in New York, against 30% in Austin and 27% in Berlin. The median New Yorker is not failing at budgeting; the city's rent is simply priced for a salary most residents do not have."
+          "New York is the cleanest illustration because we have both ends of the range. At the flagship $100,000 gross in 2026-27, deductions take 29.3%, leaving $5,894 a month net. Rent of $2,729 a month takes 46% of that take-home pay — already well past the classic 30% guideline — and after everyday living costs, roughly $1,573 a month is left over. That is a working life with room to save, and our comfortable-single estimate for 2027 sits a little lower, at about $90,600 gross. Below that line, something has to give: a roommate, a longer commute, or the savings target. The full breakdown is in our [NYC $100k guide](/guides/nyc-100k), and the deeper dive is [the salary needed to live in NYC](/blog/salary-needed-to-live-in-nyc).",
+          "Now the landlord's version. New York landlords commonly demand annual income of 40 times the monthly rent, so a $4,200-a-month listing requires a $168,000 salary on paper — nearly double the comfortable-single figure. That rule is a screening device, not a budget, but it explains why people earning perfectly livable salaries still get rejected for apartments. It also puts the median picture in context: in our [Salary-to-Rent Index](/reports/salary-to-rent-index), rent takes 59% of take-home pay at the illustrative New York salary in our Salary-to-Rent Index, against 28% in Austin and 27% in Berlin. The median New Yorker is not failing at budgeting; the city's rent is simply priced for a salary most residents do not have."
         ]
       },
       {
@@ -60,7 +60,7 @@ export const SALARY_VS_CITY_ARTICLES: SectionArticle[] = [
           "Toronto, Sydney and Berlin sit in between, and Berlin is the surprise. Toronto on CA$100,000 keeps CA$6,184 a month after 25.8% deductions, pays CA$2,382 rent (TRREB, Q3 2026) and saves CA$2,056. Sydney on A$120,000 keeps A$7,590 after 24.1% deductions, pays A$3,033 rent (NSW figures, April–June 2026) and saves A$2,457. Berlin on €80,000 loses a hefty 39.9% to deductions and keeps only €4,004 — yet warm rent of €854 a month for 50m² (Q3 2026) is so low that €2,066 a month still gets saved, more than half of take-home pay. High tax, low rent beats low tax, high rent more often than people expect."
         ],
         "bullets": [
-          "New York — $100,000 gross (2026-27): $5,894/mo net, $2,655 rent, ~$1,650/mo left. Comfortable single ≈ $89,300/yr for 2027. See the [NYC guide](/guides/nyc-100k).",
+          "New York — $100,000 gross (2026-27): $5,894/mo net, $2,729 rent, ~$1,573/mo left. Comfortable single ≈ $90,600/yr for 2027. See the [NYC guide](/guides/nyc-100k).",
           "London — £75,000 gross (2026-27): £4,505/mo net, £1,774 rent (ONS, Oct 2026), £1,461/mo saved. See the [London guide](/guides/london-75k).",
           "Dubai — AED 300,000 gross: AED 25,000/mo net at 0% salary tax, AED 7,292 Marina rent (Ejari median, Dec 2025–Nov 2026), AED 9,108/mo saved. See the [Dubai guide](/guides/dubai-300k).",
           "Toronto — CA$100,000 gross (2026-27): CA$6,184/mo net, CA$2,382 rent (TRREB, Q3 2026), CA$2,056/mo saved. See the [Toronto guide](/guides/toronto-100k).",
@@ -85,7 +85,7 @@ export const SALARY_VS_CITY_ARTICLES: SectionArticle[] = [
     ],
     "callout": {
       "title": "The one-line version",
-      "text": "Needed salary = (rent + living costs + savings target) grossed up for tax. In 2027 that is ≈$89,300 for a comfortable single in New York — while Berlin works on €80,000 despite 39.9% deductions, because €854 rent changes everything."
+      "text": "Needed salary = (rent + living costs + savings target) grossed up for tax. In 2027 that is ≈$90,600 for a comfortable single in New York — while Berlin works on €80,000 despite 39.9% deductions, because €854 rent changes everything."
     },
     "related": [
       {
@@ -131,8 +131,8 @@ export const SALARY_VS_CITY_ARTICLES: SectionArticle[] = [
       },
       {
         "label": "New York savings share",
-        "value": "28.0% of net",
-        "note": "~$1,650 left of $5,894/mo take-home, 2026-27"
+        "value": "26.7% of net",
+        "note": "~$1,573 left of $5,894/mo take-home, 2026-27"
       }
     ],
     "sections": [
@@ -148,7 +148,7 @@ export const SALARY_VS_CITY_ARTICLES: SectionArticle[] = [
           "3. Toronto — CA$2,056 saved of CA$6,184/mo net = 33.2% (on CA$100,000 gross, 2026-27).",
           "4. London — £1,461 saved of £4,505/mo net = 32.4% (on £75,000 gross, 2026-27).",
           "5. Sydney — A$2,457 saved of A$7,590/mo net = 32.4% (on A$120,000 gross, 2026-27; a statistical tie with London).",
-          "6. New York — ~$1,650 left of $5,894/mo net = 28.0% (on $100,000 gross, 2026-27)."
+          "6. New York — ~$1,573 left of $5,894/mo net = 26.7% (on $100,000 gross, 2026-27)."
         ]
       },
       {
@@ -175,7 +175,7 @@ export const SALARY_VS_CITY_ARTICLES: SectionArticle[] = [
       {
         "heading": "New York last: the $100,000 salary that saves the least",
         "paragraphs": [
-          "New York brings up the rear at 28.0%, and it is not close to the middle pack. The $100,000 flagship salary loses 29.3% to deductions in 2026-27, leaving $5,894 a month. Rent of $2,655 takes 45% of take-home pay — the highest rent share of the six — and after living costs roughly $1,650 a month remains. That is still real money, and our comfortable-single estimate of about $89,300 gross for 2027 shows the salary does work. But as a savings machine, the most celebrated paycheck in the ranking is the weakest. The full picture is in our [NYC $100k guide](/guides/nyc-100k).",
+          "New York brings up the rear at 26.7%, and it is not close to the middle pack. The $100,000 flagship salary loses 29.3% to deductions in 2026-27, leaving $5,894 a month. Rent of $2,729 takes 46% of take-home pay — the highest rent share of the six — and after living costs roughly $1,573 a month remains. That is still real money, and our comfortable-single estimate of about $90,600 gross for 2027 shows the salary does work. But as a savings machine, the most celebrated paycheck in the ranking is the weakest. The full picture is in our [NYC $100k guide](/guides/nyc-100k).",
           "Step down from flagship to median and it gets stark: in the [Salary-to-Rent Index](/reports/salary-to-rent-index), rent consumes 57% of median take-home pay in New York, versus 30% in Austin. And the city's landlords add their own filter, commonly demanding income of 40 times monthly rent — $168,000 of salary for a $4,200 listing. None of this says do not move to New York; careers and lives are built there for good reasons. It says price the move honestly, with the [salary after tax calculator](/salary-after-tax) and [cost of living pages](/cost-of-living), rather than assuming six figures automatically means getting ahead."
         ]
       },
@@ -189,7 +189,7 @@ export const SALARY_VS_CITY_ARTICLES: SectionArticle[] = [
     ],
     "callout": {
       "title": "The one-line version",
-      "text": "Ranked by share of take-home pay saved in 2027: Berlin 51.6%, Dubai 36.4%, Toronto 33.2%, London 32.4%, Sydney 32.4%, New York 28.0%. The highest-tax city wins; the famous $100,000 salary finishes last. Rent, not tax, is the deciding claim."
+      "text": "Ranked by share of take-home pay saved in 2027: Berlin 51.6%, Dubai 36.4%, Toronto 33.2%, London 32.4%, Sydney 32.4%, New York 26.7%. The highest-tax city wins; the famous $100,000 salary finishes last. Rent, not tax, is the deciding claim."
     },
     "related": [
       {
@@ -210,6 +210,114 @@ export const SALARY_VS_CITY_ARTICLES: SectionArticle[] = [
       {
         "label": "Berlin on €80,000 guide",
         "href": "/guides/berlin-80k",
+        "kind": "guide"
+      }
+    ]
+  },
+  {
+    "slug": "is-100k-still-good-in-2027-after-inflation",
+    "title": "Is $100K Still Good in 2027 After 3.7% Inflation? The New York Math, Honestly",
+    "description": "CPI rose 3.7% year on year in November 2026, so a flat $100,000 salary buys about $96,432 of last year's goods. In New York it still nets $5,894 a month against $2,729 benchmark rent. Here is whether that is still good.",
+    "excerpt": "$100K used to be a finish line. After 3.7% inflation it is a moving target. Here is what $100,000 actually does in New York in 2027, line by line.",
+    "date": "2026-12-14",
+    "category": "Salary vs City",
+    "readingMinutes": 7,
+    "heroStats": [
+      {
+        "label": "CPI, November 2026 (BLS)",
+        "value": "+3.7% year on year",
+        "note": "Shelter also +3.7%; food at home +3.1%"
+      },
+      {
+        "label": "NYC net on $100K (verified)",
+        "value": "$5,894/mo",
+        "note": "2026 computation; rent benchmark $2,729 HUD FY2027"
+      },
+      {
+        "label": "Left after full basket",
+        "value": "~$1,573/mo",
+        "note": "Savings capacity on flagship figures"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "The short answer: yes in New York, but inflation is quietly taxing it",
+        "paragraphs": [
+          "Yes — $100,000 is still a good salary in 2027, including in expensive New York, but it is a slightly smaller salary than it was a year ago and the difference is measurable. [The Bureau of Labor Statistics reported CPI up 3.7% year on year in November 2026](https://www.bls.gov/news.release/archives/cpi_12102026.htm). Illustrative division: $100,000 divided by 1.037 is about $96,432, meaning a flat $100K buys roughly what $96,432 bought a year earlier. To stand still in purchasing power, that salary needs to become about $103,700.",
+          "Against that, the verified New York flagship still works: $100,000 nets $5,894 a month in our 2026 computation after federal, state, city and payroll taxes, benchmark one-bedroom rent is $2,729 on HUD FY2027 Fair Market Rent, and the full living basket leaves about $1,573 a month of savings capacity. A salary that funds rent, a full life and $1,573 of monthly saving is objectively good. The honest question is not whether $100K is good, but how fast inflation and rent are eroding the margin — and what raise or move restores it. Run your own figure through the [salary after tax calculator](/salary-after-tax)."
+        ]
+      },
+      {
+        "heading": "The inflation tax: 3.7% on everything, including the basket",
+        "paragraphs": [
+          "Inflation does not send a bill; it raises every bill slightly. Shelter rose 3.7% year on year in November 2026 and food at home rose 3.1%, per [BLS CPI data](https://www.bls.gov/news.release/archives/cpi_12102026.htm). Illustrative math on the flagship basket: our New York monthly basket totals about $4,321 including the $2,729 rent. If the whole basket rose 3.7%, that is about $160 a month more — and if pay stayed flat, savings capacity falls from about $1,573 to roughly $1,413 a month. Nothing dramatic happened; about $1,920 a year of saving quietly became spending.",
+          "That is why a flat salary in an inflationary year is a pay cut with good manners. It is also why the January conversation matters: a 3.7% raise on $100,000 is $3,700, taking pay to $103,700 and merely restoring last year's purchasing power. A raise below inflation is a real-terms cut, whatever the nominal number says. Our guide to [what salary you need in each city](/salary-vs-city/what-salary-do-you-need-in-each-city-2027) works backwards from costs to required gross pay, and the [salary needed](/salary-needed) calculator does it for your city and rent.",
+          "Tax softens none of this automatically. Brackets and the standard deduction are inflation-adjusted — for 2027 the standard deduction is $16,600 single, per [the IRS](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts) — which stops inflation from pushing you into higher real tax, but it does not restore purchasing power. Payroll tax at 7.65%, with Social Security capped at the $192,300 wage base for 2027 per [the SSA](https://www.ssa.gov/cola/factsheets/2027.html), applies to the whole $100K either way."
+        ],
+        "bullets": [
+          "Flat $100K at 3.7% inflation buys ~$96,432 of last year's goods.",
+          "Standing still requires ~$103,700; a smaller raise is a real-terms cut.",
+          "Illustrative: basket +3.7% is ~$160/mo, cutting savings $1,573 to ~$1,413."
+        ]
+      },
+      {
+        "heading": "New York at $100K: where the $5,894 goes",
+        "paragraphs": [
+          "The flagship month, on verified figures: net pay $5,894, rent $2,729, which is 46.3% of net — well above the classic 30% rule — then utilities, food, transit and the rest of the basket bring total spending to about $4,321, leaving roughly $1,573. The [New York $100K guide](/guides/nyc-100k) itemises every line. Two facts stand out. First, rent share is the whole story: at 46% of net, New York housing is what makes $100K feel smaller than it sounds. Second, even at that share, the month still saves more than many households manage anywhere.",
+          "Sharing changes the verdict completely. Splitting a two-bedroom instead of renting a one-bedroom alone can cut the rent line by over a thousand dollars a month in benchmark terms, pushing savings capacity toward $2,700 territory in our flagship scenarios. Same salary, same city, radically different outcome — which is why 'is $100K good?' has no honest answer without 'living how, and where?' attached. The [rent section](/rent), our [rent renewal guide](/rent/january-rent-renewal-negotiate-move-or-absorb-2027) and the [salary-to-rent index](/reports/salary-to-rent-index) quantify that swing.",
+          "Landlord screening adds a practical footnote: New York's common 40-times rule means $100,000 qualifies for rent up to $2,500 a month, below the $2,729 benchmark. In practice that pushes solo $100K earners toward outer-borough one-bedrooms, studios, or sharing — another reason the lived answer differs from the headline."
+        ]
+      },
+      {
+        "heading": "The same $100K elsewhere: city decides the verdict",
+        "paragraphs": [
+          "Compare flagship cities and $100K-equivalent salaries change character. London: £75,000 nets £4,505 a month, average one-bedroom rent £1,774 (ONS October 2026), savings about £1,461 — a 39% rent share. Berlin: €80,000 nets €4,004, benchmark rent €854, savings about €2,066 — a 21% rent share, the healthiest of the three despite the heaviest deductions. Dubai: AED 300,000 nets the full AED 25,000 with zero salary tax, rent AED 7,292, savings AED 9,108. The [London £75K](/guides/london-75k), [Berlin €80K](/guides/berlin-80k) and [Dubai AED 300K](/guides/dubai-300k) guides show each basket, and our ranking of [the same salary in six cities](/salary-vs-city/same-salary-6-cities-ranked-by-savings-2027) orders them by what survives.",
+          "The lesson generalises beyond flagships: salary quality is net pay minus rent, in that order, and inflation attacks both sides — raising the basket while flat pay shrinks in real terms. A $100K offer in a city with $1,400 rent can beat a $120K offer where rent is $2,729, once tax is counted. [Compare two cities](/compare), [job offers](/job-offers) and [cost of living](/cost-of-living) exist to run exactly that comparison before you sign, and the [Toronto $100K guide](/guides/toronto-100k) shows a North American alternative at the same headline number.",
+          "So the 2027 answer is conditional but clear: $100K is good where rent share stays near or below a third of net pay, workable-but-tight at New York's 46% solo share, and genuinely strong when sharing or in lower-rent cities. Inflation at 3.7% does not change that ranking; it just means standing still requires a raise."
+        ],
+        "bullets": [
+          "NYC: $5,894 net, $2,729 rent (46%), ~$1,573 saved.",
+          "London: £4,505 net, £1,774 rent (39%), ~£1,461 saved.",
+          "Berlin: €4,004 net, €854 rent (21%), ~€2,066 saved."
+        ]
+      },
+      {
+        "heading": "What to do with this in January 2027",
+        "paragraphs": [
+          "Three moves follow from the math. First, price your raise request in real terms: 3.7% restores purchasing power, anything above it is progress, anything below is a quiet cut — bring the BLS figure, not a feeling. Second, attack rent share before lifestyle: negotiating a renewal, sharing, or moving one neighbourhood out moves savings more than skipping small pleasures, as the [budgeting section](/budgeting) shows. Third, protect the savings line explicitly: if the basket rises about $160 a month, decide whether savings absorb it or spending does, in the [budget tool](/tools/budget-calculator), rather than letting it happen silently.",
+          "$100K in 2027 is still good money. It is just no longer money you can leave on autopilot while inflation, shelter at 3.7% and food at 3.1% reprice your month around it. Treat the salary as a system — net pay, rent share, savings rate — and it keeps working. Explore [salary vs city](/salary-vs-city) and [saving](/saving) for the follow-through." ,
+          "A final perspective check: $100,000 remains well above typical individual earnings in most places, and the flagship math shows why it still feels like arrival money when housing is controlled. The households who struggle on $100K in 2027 are rarely undone by groceries or subscriptions; they are undone by a rent share near half of net pay, a car payment sized for the gross salary, or several years of flat pay during inflation. Fix those three structural lines and the salary does what people expect it to do. Leave them, and no budgeting app will rescue the month. That structural honesty, not the headline number, is what makes $100K good."
+        ]
+      }
+    ],
+    "callout": {
+      "title": "The $100K verdict for 2027",
+      "text": "At 3.7% CPI inflation (BLS, November 2026), a flat $100,000 buys about $96,432 of last year's goods and needs ~$103,700 to stand still. In New York it still nets $5,894/mo against $2,729 HUD FY2027 benchmark rent, saving ~$1,573/mo — good, tight solo, strong shared, and stronger still where rent share is lower."
+    },
+    "related": [
+      {
+        "label": "Salary vs City Hub",
+        "href": "/salary-vs-city",
+        "kind": "guide"
+      },
+      {
+        "label": "What Salary You Need in Each City",
+        "href": "/salary-vs-city/what-salary-do-you-need-in-each-city-2027",
+        "kind": "guide"
+      },
+      {
+        "label": "Same Salary, 6 Cities Ranked by Savings",
+        "href": "/salary-vs-city/same-salary-6-cities-ranked-by-savings-2027",
+        "kind": "guide"
+      },
+      {
+        "label": "Salary After Tax Calculator",
+        "href": "/salary-after-tax",
+        "kind": "calculator"
+      },
+      {
+        "label": "New York $100K Salary Guide",
+        "href": "/guides/nyc-100k",
         "kind": "guide"
       }
     ]

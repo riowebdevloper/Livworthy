@@ -18,7 +18,7 @@ export const SAVING_ARTICLES: SectionArticle[] = [
       {
         "label": "New York build time",
         "value": "7.7 months",
-        "note": "To save 3 months of spending at about $1,650/mo on $5,894 net, 2026-27"
+        "note": "To save 3 months of spending at about $1,573/mo on $5,894 net, 2026-27"
       },
       {
         "label": "Dubai savings rate",
@@ -38,12 +38,12 @@ export const SAVING_ARTICLES: SectionArticle[] = [
         "heading": "The target, city by city, in real money",
         "paragraphs": [
           "Rules of thumb get useful when you price them. Using our 2026-27 flagship cases — take-home pay minus what is actually saved each month gives a monthly spending basket — here is what three and six months look like. In Berlin, €80,000 nets €4,004 a month and about €2,066 is saved, so spending runs near €1,938 a month. Three months of that is €5,814; six months is €11,628. In London, £75,000 nets £4,505 and about £1,461 is saved, so spending is roughly £3,044 a month: a £9,132 three-month target and £18,264 for six. For context, the average London one-bedroom rent alone was £1,774 a month in October 2026, per the [ONS private rent figures](https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/privaterentandhousepricesuk/latest).",
-          "New York is the expensive end. A $100,000 salary nets $5,894 a month in 2026-27, with about $1,650 left after the cost basket, so spending runs near $4,244 a month. Three months is $12,732 and six months is $25,464. Dubai is the high-savings end: AED 300,000 a year is AED 25,000 a month net, about AED 9,108 is saved, and spending is roughly AED 15,892 a month, putting three months at AED 47,676 and six at AED 95,352. One caution: these baskets include some non-essential spending, so a strict essentials-only target would be somewhat lower in every city. Treat these as upper-bound targets — hitting them means you are genuinely covered."
+          "New York is the expensive end. A $100,000 salary nets $5,894 a month in 2026-27, with about $1,573 left after the cost basket, so spending runs near $4,321 a month. Three months is $12,963 and six months is $25,926. Dubai is the high-savings end: AED 300,000 a year is AED 25,000 a month net, about AED 9,108 is saved, and spending is roughly AED 15,892 a month, putting three months at AED 47,676 and six at AED 95,352. One caution: these baskets include some non-essential spending, so a strict essentials-only target would be somewhat lower in every city. Treat these as upper-bound targets — hitting them means you are genuinely covered."
         ],
         "bullets": [
           "Berlin 2026-27: €1,938/mo spending — 3 months €5,814, 6 months €11,628.",
           "London 2026-27: £3,044/mo spending — 3 months £9,132, 6 months £18,264.",
-          "New York 2026-27: $4,244/mo spending — 3 months $12,732, 6 months $25,464.",
+          "New York 2026-27: $4,321/mo spending — 3 months $12,963, 6 months $25,926.",
           "Dubai 2026-27: AED 15,892/mo spending — 3 months AED 47,676, 6 months AED 95,352."
         ]
       },
@@ -51,7 +51,7 @@ export const SAVING_ARTICLES: SectionArticle[] = [
         "heading": "How long it actually takes to build",
         "paragraphs": [
           "The target is only half the story. The other half is your savings rate, and this is where city and rent quietly decide everything. Berlin saves €2,066 a month — over half of take-home — because rent is only €854, or 21.3% of net. At that rate, three months of spending takes about 2.8 months to build, and six months takes about 5.6 months. Dubai saves AED 9,108 a month, about 36% of net, so three months of spending takes roughly 5.2 months and six months about 10.5 months. In both cities, a full emergency fund is a one-year project or less.",
-          "London and New York tell a slower story, and it is not about discipline. London saves £1,461 a month, about 32% of net, so three months of spending takes about 6.3 months to build and six months about 12.5 months. New York saves roughly $1,650 a month, about 28% of net, against much higher spending: three months takes about 7.7 months, and six months about 15.4 months. Same effort, different rent, very different timeline. That is why the [budgeting section](/budgeting) and the [rent section](/rent) belong in any savings conversation — the fastest way to build a fund faster is usually a cheaper fixed-cost base, not a stricter grocery list.",
+          "London and New York tell a slower story, and it is not about discipline. London saves £1,461 a month, about 32% of net, so three months of spending takes about 6.3 months to build and six months about 12.5 months. New York saves roughly $1,573 a month, about 27% of net, against much higher spending: three months takes about 8.2 months, and six months about 16.5 months. Same effort, different rent, very different timeline. That is why the [budgeting section](/budgeting) and the [rent section](/rent) belong in any savings conversation — the fastest way to build a fund faster is usually a cheaper fixed-cost base, not a stricter grocery list.",
           "If your own timeline looks long, do not wait for the full target before feeling any benefit. The starter cushion comes first, then one month, then three. Each stage removes a specific kind of panic. Run your own numbers with the [salary after tax calculator](/salary-after-tax) and the [cost of living calculator](/cost-of-living), or compare what the same salary saves elsewhere with the [city comparison tool](/compare)."
         ]
       },
@@ -79,7 +79,7 @@ export const SAVING_ARTICLES: SectionArticle[] = [
     ],
     "callout": {
       "title": "Rent decides your timeline",
-      "text": "Berlin builds three months of cover in about 2.8 months; New York needs about 7.7 — on similar savings effort. The difference is rent at 21.3% of net versus 45.0%. If your fund is building slowly, look at fixed costs before blaming your discipline."
+      "text": "Berlin builds three months of cover in about 2.8 months; New York needs about 8.2 — on similar savings effort. The difference is rent at 21.3% of net versus 46.3%. If your fund is building slowly, look at fixed costs before blaming your discipline."
     },
     "related": [
       {
@@ -198,7 +198,7 @@ export const SAVING_ARTICLES: SectionArticle[] = [
         "heading": "Funding it from salary without breaking the month",
         "paragraphs": [
           "Where does the money come from? From the same place every other line comes from: take-home pay, allocated on payday before flexible spending starts. How much room you have depends heavily on your city and rent. In our 2026-27 examples, Berlin on €80,000 nets about €4,004 a month with rent of €854 and saves about €2,066 — 51.6% of net — so sinking funds are easy to absorb. Dubai on AED 300,000 nets AED 25,000, pays AED 7,292 in rent and saves AED 9,108, or 36.4% of net. London on £75,000 nets £4,505, pays £1,774 in rent and saves £1,461, about 32.4% of net. Sydney on A$120,000 nets A$7,590, pays A$3,033 and saves A$2,457. Toronto on CA$100,000 nets CA$6,184, pays CA$2,382 and saves CA$2,056.",
-          "If your saving margin is thinner — New York on $100,000 nets $5,894 with $2,655 rent, a 45.0% rent share, is the tight example — start with the single most painful irregular bill and fund only that. One funded category changes the feel of the year, and the habit matters more than covering everything at once. Automate the transfer for payday, label each pot by name, and raise the amount when pay rises. The [budget tool](/tools/budget-calculator) shows whether the transfer fits alongside rent and bills, and the [budgeting section](/budgeting) covers bending the overall split around a high rent share."
+          "If your saving margin is thinner — New York on $100,000 nets $5,894 with $2,729 rent, a 46.3% rent share, is the tight example — start with the single most painful irregular bill and fund only that. One funded category changes the feel of the year, and the habit matters more than covering everything at once. Automate the transfer for payday, label each pot by name, and raise the amount when pay rises. The [budget tool](/tools/budget-calculator) shows whether the transfer fits alongside rent and bills, and the [budgeting section](/budgeting) covers bending the overall split around a high rent share."
         ]
       },
       {

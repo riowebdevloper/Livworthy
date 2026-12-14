@@ -4,7 +4,7 @@ export const RETIREMENT_ARTICLES: SectionArticle[] = [
   {
     "slug": "retire-where-your-salary-stretches-2027",
     "title": "Retire Where Your Salary Stretches in 2027: Savings by City, Compared",
-    "description": "On flagship 2027 salaries, monthly savings range from about $1,650 in New York City to AED 9,108 in Dubai. Here is what is left to invest, city by city, and how pensions change the picture.",
+    "description": "On flagship 2027 salaries, monthly savings range from about $1,573 in New York City to AED 9,108 in Dubai. Here is what is left to invest, city by city, and how pensions change the picture.",
     "excerpt": "Retirement is mostly built in your working years, one monthly surplus at a time. We compared what is actually left after rent and living costs in six flagship cities for 2027.",
     "date": "2026-12-12",
     "category": "Retirement & Pension",
@@ -51,7 +51,7 @@ export const RETIREMENT_ARTICLES: SectionArticle[] = [
           "Toronto (2027): CA$2,056 a month left from CA$6,184 net pay, or 33.2%. The worked example is in our [Toronto CA$100K guide](/guides/toronto-100k).",
           "Sydney (2027): A$2,457 a month left from A$7,590 net pay, or 32.4%, before counting employer superannuation.",
           "London (2027): £1,461 a month left from £4,505 net pay, or 32.4%. See our [London £75K guide](/guides/london-75k) for the full basket.",
-          "New York City (2027): about $1,650 a month left from $5,894 net pay, roughly 28.0% of take-home pay."
+          "New York City (2027): about $1,573 a month left from $5,894 net pay, roughly 26.7% of take-home pay."
         ]
       },
       {
@@ -192,7 +192,7 @@ export const RETIREMENT_ARTICLES: SectionArticle[] = [
         "heading": "The offer hiding inside your paycheck",
         "paragraphs": [
           "Okay so, here is a strange thing about American paychecks. Two people can earn the exact same salary at two different companies, and one of them quietly gets thousands of dollars a year more — not as salary, but as an employer contribution to a 401(k) retirement plan. The mechanism is the employer match: you contribute a percentage of your pay from each paycheck, and your employer adds money alongside it, up to a limit set by the plan's formula.",
-          "People call it free money, and you will see why in a moment. But hold on — it is only free if you claim it, and only yours if you stay long enough to keep it. Those two conditions, the match formula and the vesting schedule, are where real money gets left behind every year. This guide works through both on a $100,000 salary, using LivWorthy's verified New York City flagship case as the anchor: $100,000 gross leaves $5,894 a month net with rent at $2,655 a month, as shown in our [New York City $100K guide](/guides/nyc-100k). Run your own offer through the [salary after tax calculator](/salary-after-tax) to see your version of that starting point."
+          "People call it free money, and you will see why in a moment. But hold on — it is only free if you claim it, and only yours if you stay long enough to keep it. Those two conditions, the match formula and the vesting schedule, are where real money gets left behind every year. This guide works through both on a $100,000 salary, using LivWorthy's verified New York City flagship case as the anchor: $100,000 gross leaves $5,894 a month net with rent at $2,729 a month, as shown in our [New York City $100K guide](/guides/nyc-100k). Run your own offer through the [salary after tax calculator](/salary-after-tax) to see your version of that starting point."
         ]
       },
       {
@@ -233,11 +233,131 @@ export const RETIREMENT_ARTICLES: SectionArticle[] = [
         "heading": "Your 2027 checklist before you touch anything else",
         "paragraphs": [
           "So here is the practical order of operations for 2027. First, find your plan's match formula and the contribution percentage needed for the full match — remember, Vanguard's median plan needed 6.0% of pay, per [How America Saves 2025](https://corporate.vanguard.com/content/dam/corp/research/pdf/how_america_saves_report_2025.pdf). Second, check your current contribution rate against that threshold; if you are below it, raising your rate to the threshold is usually the single highest-value change available to you, because the match is an immediate addition no market return can be relied on to match. Third, find your vesting schedule and your current vested percentage, especially before resigning. Fourth, only after the match is claimed, decide what else your leftover can do — an emergency cushion first if you do not have one, which our [saving section](/saving) covers, then additional retirement contributions within the IRS 2027 limit of $25,500 if your budget genuinely allows it.",
-          "One honest caution to finish. Claiming the full match still has to fit your real life. On the New York City flagship numbers — $5,894 a month net, $2,655 rent — a 6% contribution is $500 a month of gross pay, and the effect on your take-home depends on whether contributions are pre-tax or Roth and on your tax situation; our [tax section](/tax) explains the moving parts. If contributing the full match threshold would push you onto a credit card, build the cushion and step the rate up as pay rises rather than borrowing to invest. The goal is a system you keep for decades: claim the match, respect the vesting clock, and let regular contributions do the slow work. This guide is general education, not financial or tax advice. Check your own plan documents, and consider a qualified adviser for decisions about your money. More background lives in our [retirement section](/retirement) and [glossary](/glossary)."
+          "One honest caution to finish. Claiming the full match still has to fit your real life. On the New York City flagship numbers — $5,894 a month net, $2,729 rent — a 6% contribution is $500 a month of gross pay, and the effect on your take-home depends on whether contributions are pre-tax or Roth and on your tax situation; our [tax section](/tax) explains the moving parts. If contributing the full match threshold would push you onto a credit card, build the cushion and step the rate up as pay rises rather than borrowing to invest. The goal is a system you keep for decades: claim the match, respect the vesting clock, and let regular contributions do the slow work. This guide is general education, not financial or tax advice. Check your own plan documents, and consider a qualified adviser for decisions about your money. More background lives in our [retirement section](/retirement) and [glossary](/glossary)."
         ]
       }
     ],
     "slug": "401k-employer-match-and-vesting-2027",
     "title": "401(k) Employer Match and Vesting in 2027: The Free Money People Leave Behind"
+  },
+  {
+    "slug": "january-2027-social-security-cola-medicare-part-b",
+    "title": "Your January 2027 Social Security Check: 3.6% COLA Minus Medicare Part B",
+    "description": "Social Security benefits rise 3.6% for 2027, taking the average retired-worker benefit to about $2,170 a month, while the standard Medicare Part B premium is $209.40. Here is what actually lands in January 2027.",
+    "excerpt": "A 3.6% raise sounds simple until Medicare takes its share first. Here is the January 2027 check, line by line, and what it means next to rent.",
+    "date": "2026-12-14",
+    "category": "Retirement & Pension",
+    "readingMinutes": 7,
+    "heroStats": [
+      {
+        "label": "2027 Social Security COLA (SSA)",
+        "value": "3.6%",
+        "note": "Average retired-worker benefit about $2,170/mo"
+      },
+      {
+        "label": "2027 Medicare Part B premium (CMS)",
+        "value": "$209.40/mo",
+        "note": "Standard premium, usually deducted from the check"
+      },
+      {
+        "label": "2027 Part B deductible (CMS)",
+        "value": "$292",
+        "note": "Annual deductible before Part B pays"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "The short answer: about $2,170 gross, about $1,961 after Part B",
+        "paragraphs": [
+          "For 2027, [the Social Security Administration announced a 3.6% cost-of-living adjustment](https://www.ssa.gov/cola/factsheets/2027.html), with the average retired-worker benefit at about $2,170 a month. Working backwards, that implies an average benefit of roughly $2,095 a month before the increase — so the COLA itself is worth about $75 a month on the average check. That is the gross figure, and it is not what lands in the bank account.",
+          "For most retirees, the Medicare Part B premium comes straight out of the check. For 2027, [CMS set the standard Part B premium at $209.40 a month](https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles). Illustrative math on the average benefit: $2,170 minus $209.40 leaves about $1,961 a month before any tax withholding or other deductions. So the honest January 2027 headline is not '3.6% more' — it is 'about $75 more gross, minus whatever your Part B premium does'. This guide separates those two moving parts, then puts the result next to rent, because that is where retirement money succeeds or fails. The [retirement section](/retirement) carries the wider picture."
+        ]
+      },
+      {
+        "heading": "The 3.6% COLA: what it is and what it is not",
+        "paragraphs": [
+          "The COLA is Social Security's inflation adjustment: when consumer prices rise, benefits are increased so the check keeps roughly the same purchasing power. A 3.6% adjustment for 2027, per [the SSA fact sheet](https://www.ssa.gov/cola/factsheets/2027.html), means every benefit is multiplied by 1.036 — it is not a flat dollar amount, so larger benefits gain more dollars and smaller benefits gain fewer. On the average benefit of about $2,170 a month, the increase works out to roughly $75 a month, or about $900 across 2027.",
+          "What the COLA is not: a raise in living standards. It is designed to stand still against inflation, and whether it succeeds for you depends on your personal inflation rate. If your rent rises faster than the general price index, or your medical costs jump, a 3.6% COLA can still leave you behind. That is why the rent comparison later in this guide matters more than the percentage. Our guide on [retiring where your salary stretches](/retirement/retire-where-your-salary-stretches-2027) runs the same logic across cities, and the [cost of living calculator](/cost-of-living) lets you test a fixed income against a specific place.",
+          "Timing matters too: the increased benefit is the one paid in January 2027, reflecting December 2026 entitlement. If your January deposit looks unchanged, check whether a premium change absorbed the increase before assuming an error — which brings us to Part B."
+        ],
+        "bullets": [
+          "2027 COLA: 3.6% (SSA); average retired-worker benefit about $2,170/mo.",
+          "Derived: the COLA is worth roughly $75/mo on the average benefit.",
+          "COLA tracks general inflation; your rent and medical costs may rise faster."
+        ]
+      },
+      {
+        "heading": "Medicare Part B in 2027: $209.40 premium, $292 deductible",
+        "paragraphs": [
+          "Part B covers doctors, outpatient care and related services, and most retirees pay the standard premium. For 2027, [CMS announced a standard monthly Part B premium of $209.40 and an annual Part B deductible of $292](https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles). The premium is normally deducted from the Social Security check, which is why the COLA and the premium must always be read together: one raises the gross, the other decides the net.",
+          "Illustrative math, labelled as such: average benefit $2,170, minus standard Part B premium $209.40, equals about $1,961 a month deposited, before tax withholding, Part D drug-plan premiums, or any Medicare Advantage or supplement premiums you choose. Across a year, the standard Part B premium alone is $209.40 times 12, which is $2,512.80 — a real budget line, not a rounding error. The $292 deductible is separate: it is what you pay for Part B services in 2027 before Medicare starts paying its share.",
+          "Two protections are worth knowing qualitatively. A hold-harmless rule generally prevents the Part B premium increase from reducing most beneficiaries' net Social Security check year to year, and higher-income retirees pay income-related premium surcharges above the standard $209.40. Your own notice from Social Security states your exact 2027 premium; trust that letter over any average, including ours. The [health section](/health) explains how US healthcare deductions compare with London, Berlin and Dubai, where cover is handled very differently."
+        ],
+        "bullets": [
+          "2027 standard Part B premium: $209.40/mo (CMS), usually deducted from the check.",
+          "2027 Part B deductible: $292 for the year (CMS).",
+          "Illustrative: $2,170 average benefit minus $209.40 leaves about $1,961/mo."
+        ]
+      },
+      {
+        "heading": "What $1,961 a month has to cover: the rent test",
+        "paragraphs": [
+          "Put the illustrative net check next to verified rents and the retirement geography problem appears immediately. New York's benchmark one-bedroom rent is $2,729 a month on HUD FY2027 Fair Market Rent — more than the entire average net check. London's average one-bedroom is £1,774 a month in the ONS October 2026 figures. Berlin's benchmark is €854 a month. The same Social Security check is inadequate alone in one flagship city, tight in another, and workable in a third, before food, utilities or medicine enter the picture.",
+          "That is not an argument that everyone should move; it is an argument that housing is the retirement decision. A paid-off home, a long-held below-market lease, or a move to a cheaper city changes the arithmetic more than any COLA. Our [rent section](/rent), [salary vs city](/salary-vs-city) and [rankings of best cities to save](/rankings/best-cities-to-save-2027) quantify those gaps, and the [New York $100K guide](/guides/nyc-100k) shows what working-age net pay looks like against the same $2,729 rent — $5,894 a month in the verified 2026 computation, which is why the savings years matter so much.",
+          "For households with two benefits, or a benefit plus a pension or part-time work, run the combined net against the same rent lines in the [budget tool](/tools/budget-calculator). The [family section](/family) covers the household version of this math, including supporting parents on a fixed income."
+        ]
+      },
+      {
+        "heading": "Still working? The 2027 401(k) limit is $25,500",
+        "paragraphs": [
+          "If retirement is still ahead of you, January 2027 is when the other number in this story resets: [the IRS raised the 401(k) elective deferral limit to $25,500 for 2027](https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500). Spread evenly, that is $2,125 a month, or about $981 per biweekly paycheck — illustrative division, not advice to max out regardless of cash flow. The employer match comes first in almost every sensible ordering, which our guide to [401(k) match and vesting in 2027](/retirement/401k-employer-match-and-vesting-2027) explains with the vesting traps included.",
+          "The connection to the COLA story is direct: Social Security at about $2,170 a month gross is a floor, not a full retirement income in an expensive city. What you add during working years — match captured, contributions raised with each pay rise, fees kept low — decides whether the January check is the whole budget or just its most reliable line. The [retirement calculator](/tools/retirement-calculator) and [saving section](/saving) help size that gap without projecting investment returns, which we never do.",
+          "Set the 2027 contribution percentage in January, not 'later this year'. A percentage set late has to be painfully large to reach the same annual total, and a match missed in early paychecks is usually gone for good."
+        ],
+        "bullets": [
+          "2027 401(k) elective deferral limit: $25,500 (IRS).",
+          "Illustrative spread: $2,125/mo, about $981 per biweekly paycheck.",
+          "Capture the full employer match before chasing the limit."
+        ]
+      },
+      {
+        "heading": "Reading your own January 2027 notice",
+        "paragraphs": [
+          "Your Social Security notice states your exact 2027 benefit and Part B premium; compare those two lines with December's to see your personal version of this guide's math. If the net barely moved, the premium likely absorbed the COLA. If it rose by roughly 3.6% of your benefit, your premium was probably held harmless or unchanged. Either way, budget from the net deposit, not the headline percentage.",
+          "Then give the net figure a job: rent first, then food, utilities, medicine and transport, in the [budget tool](/tools/budget-calculator). If rent alone takes most of the check, the [rent renewal guide](/rent/january-rent-renewal-negotiate-move-or-absorb-2027) and [compare two cities](/compare) are the honest next reads. A 3.6% COLA helps; a housing cost that fits the check helps far more."
+        ]
+      }
+    ],
+    "callout": {
+      "title": "The January 2027 check, honestly",
+      "text": "3.6% COLA takes the average retired-worker benefit to about $2,170/mo in 2027 (SSA). The standard Medicare Part B premium is $209.40/mo with a $292 deductible (CMS), leaving roughly $1,961/mo on the average check before other deductions — which is why rent, not the COLA percentage, decides retirement comfort."
+    },
+    "related": [
+      {
+        "label": "Retirement & Pension Hub",
+        "href": "/retirement",
+        "kind": "guide"
+      },
+      {
+        "label": "401(k) Match and Vesting 2027",
+        "href": "/retirement/401k-employer-match-and-vesting-2027",
+        "kind": "guide"
+      },
+      {
+        "label": "Retirement Calculator",
+        "href": "/tools/retirement-calculator",
+        "kind": "calculator"
+      },
+      {
+        "label": "Cost of Living Calculator",
+        "href": "/cost-of-living",
+        "kind": "calculator"
+      },
+      {
+        "label": "Rent & Housing Hub",
+        "href": "/rent",
+        "kind": "guide"
+      }
+    ]
   }
 ];

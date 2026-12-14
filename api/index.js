@@ -3586,6 +3586,188 @@ var EVIDENCE_SOURCES = {
     verifiedAt: "2026-12-12",
     verifiedBy: "LivWorthy state-pages pass (12 Dec 2026)",
     notes: "Labelled 2026: brackets/deduction/credit are inflation-indexed and the 2027 withholding formula was unpublished. Federal subtraction and exemption credit modelled via federalTaxSubtractionCap/exemptionCredit; phase-outs do not bind at the $75,000 example. Portland-area local taxes (Preschool for All, Supportive Housing Services) excluded from worked example and flagged on page."
+  },
+  "us-hud-nyc-fmr-fy2027": {
+    id: "us-hud-nyc-fmr-fy2027",
+    organization: "U.S. Department of Housing and Urban Development (HUD)",
+    sourceType: "Government / Tax Authority",
+    canonicalReference: "HUD FY2027 Fair Market Rents (effective 1 Oct 2026), New York, NY HUD Metro FMR Area: studio $2,593, 1-bed $2,729, 2-bed $2,971, 3-bed $3,760",
+    url: "https://www.huduser.gov/portal/datasets/fmr.html",
+    jurisdiction: "New York City Metro Area",
+    reliabilityTier: "Tier 1",
+    retrievedAt: "2026-12-14",
+    effectiveDate: "2026-10-01",
+    verifiedAt: "2026-12-14",
+    verifiedBy: "LivWorthy city-basket real-rent batch (14 Dec 2026)",
+    notes: "40th-percentile gross rent including utilities. Rent line refreshed 14 Dec 2026 (FY2026: $2,529/$2,655/$2,910/$3,644); other NYC basket lines remain on the 2026-01 benchmark."
+  },
+  "us-hud-sf-fmr-fy2027": {
+    id: "us-hud-sf-fmr-fy2027",
+    organization: "U.S. Department of Housing and Urban Development (HUD)",
+    sourceType: "Government / Tax Authority",
+    canonicalReference: "HUD FY2027 Fair Market Rents (effective 1 Oct 2026), San Francisco, CA HUD Metro FMR Area: studio $2,574, 1-bed $3,003, 2-bed $3,697, 3-bed $4,832",
+    url: "https://www.huduser.gov/portal/datasets/fmr.html",
+    jurisdiction: "San Francisco Metro Area",
+    reliabilityTier: "Tier 1",
+    retrievedAt: "2026-12-14",
+    effectiveDate: "2026-10-01",
+    verifiedAt: "2026-12-14",
+    verifiedBy: "LivWorthy city-basket real-rent batch (14 Dec 2026)",
+    notes: "40th-percentile gross rent including utilities. Rent line only; all other basket lines remain LivWorthy modeled planning estimates (benchmark dated 2024-12)."
+  },
+  "us-hud-la-fmr-fy2027": {
+    id: "us-hud-la-fmr-fy2027",
+    organization: "U.S. Department of Housing and Urban Development (HUD)",
+    sourceType: "Government / Tax Authority",
+    canonicalReference: "HUD FY2027 Fair Market Rents (effective 1 Oct 2026), Los Angeles-Long Beach-Glendale, CA HUD Metro FMR Area: studio $2,151, 1-bed $2,402, 2-bed $2,964, 3-bed $3,760",
+    url: "https://www.huduser.gov/portal/datasets/fmr.html",
+    jurisdiction: "Los Angeles Metro Area",
+    reliabilityTier: "Tier 1",
+    retrievedAt: "2026-12-14",
+    effectiveDate: "2026-10-01",
+    verifiedAt: "2026-12-14",
+    verifiedBy: "LivWorthy city-basket real-rent batch (14 Dec 2026)",
+    notes: "40th-percentile gross rent including utilities. Rent line only; all other basket lines remain LivWorthy modeled planning estimates (benchmark dated 2024-12)."
+  },
+  "us-hud-seattle-fmr-fy2027": {
+    id: "us-hud-seattle-fmr-fy2027",
+    organization: "U.S. Department of Housing and Urban Development (HUD)",
+    sourceType: "Government / Tax Authority",
+    canonicalReference: "HUD FY2027 Fair Market Rents (effective 1 Oct 2026), Seattle-Bellevue, WA HUD Metro FMR Area: studio $2,091, 1-bed $2,180, 2-bed $2,549, 3-bed $3,324",
+    url: "https://www.huduser.gov/portal/datasets/fmr.html",
+    jurisdiction: "Seattle Metro Area",
+    reliabilityTier: "Tier 1",
+    retrievedAt: "2026-12-14",
+    effectiveDate: "2026-10-01",
+    verifiedAt: "2026-12-14",
+    verifiedBy: "LivWorthy city-basket real-rent batch (14 Dec 2026)",
+    notes: "40th-percentile gross rent including utilities. Rent line only; all other basket lines remain LivWorthy modeled planning estimates (benchmark dated 2024-12)."
+  },
+  "us-hud-austin-fmr-fy2027": {
+    id: "us-hud-austin-fmr-fy2027",
+    organization: "U.S. Department of Housing and Urban Development (HUD)",
+    sourceType: "Government / Tax Authority",
+    canonicalReference: "HUD FY2027 Fair Market Rents (effective 1 Oct 2026), Austin-Round Rock-San Marcos, TX MSA: studio $1,447, 1-bed $1,530, 2-bed $1,817, 3-bed $2,292",
+    url: "https://www.huduser.gov/portal/datasets/fmr.html",
+    jurisdiction: "Austin Metro Area",
+    reliabilityTier: "Tier 1",
+    retrievedAt: "2026-12-14",
+    effectiveDate: "2026-10-01",
+    verifiedAt: "2026-12-14",
+    verifiedBy: "LivWorthy city-basket real-rent batch (14 Dec 2026)",
+    notes: "40th-percentile gross rent including utilities. Rent line only; all other basket lines remain LivWorthy modeled planning estimates (benchmark dated 2024-12)."
+  },
+  "us-hud-chicago-fmr-fy2027": {
+    id: "us-hud-chicago-fmr-fy2027",
+    organization: "U.S. Department of Housing and Urban Development (HUD)",
+    sourceType: "Government / Tax Authority",
+    canonicalReference: "HUD FY2027 Fair Market Rents (effective 1 Oct 2026), Chicago-Joliet-Naperville, IL HUD Metro FMR Area: studio $1,678, 1-bed $1,780, 2-bed $2,011, 3-bed $2,586",
+    url: "https://www.huduser.gov/portal/datasets/fmr.html",
+    jurisdiction: "Chicago Metro Area",
+    reliabilityTier: "Tier 1",
+    retrievedAt: "2026-12-14",
+    effectiveDate: "2026-10-01",
+    verifiedAt: "2026-12-14",
+    verifiedBy: "LivWorthy city-basket real-rent batch (14 Dec 2026)",
+    notes: "40th-percentile gross rent including utilities. Rent line only; all other basket lines remain LivWorthy modeled planning estimates (benchmark dated 2024-12)."
+  },
+  "us-hud-miami-fmr-fy2027": {
+    id: "us-hud-miami-fmr-fy2027",
+    organization: "U.S. Department of Housing and Urban Development (HUD)",
+    sourceType: "Government / Tax Authority",
+    canonicalReference: "HUD FY2027 Fair Market Rents (effective 1 Oct 2026), Miami-Miami Beach-Kendall, FL HUD Metro FMR Area: studio $1,953, 1-bed $2,121, 2-bed $2,564, 3-bed $3,277",
+    url: "https://www.huduser.gov/portal/datasets/fmr.html",
+    jurisdiction: "Miami Metro Area",
+    reliabilityTier: "Tier 1",
+    retrievedAt: "2026-12-14",
+    effectiveDate: "2026-10-01",
+    verifiedAt: "2026-12-14",
+    verifiedBy: "LivWorthy city-basket real-rent batch (14 Dec 2026)",
+    notes: "40th-percentile gross rent including utilities. Rent line only; all other basket lines remain LivWorthy modeled planning estimates (benchmark dated 2024-12)."
+  },
+  "us-hud-boston-fmr-fy2027": {
+    id: "us-hud-boston-fmr-fy2027",
+    organization: "U.S. Department of Housing and Urban Development (HUD)",
+    sourceType: "Government / Tax Authority",
+    canonicalReference: "HUD FY2027 Fair Market Rents (effective 1 Oct 2026), Boston-Cambridge-Quincy, MA-NH HUD Metro FMR Area: studio $2,440, 1-bed $2,518, 2-bed $3,008, 3-bed $3,584",
+    url: "https://www.huduser.gov/portal/datasets/fmr.html",
+    jurisdiction: "Boston Metro Area",
+    reliabilityTier: "Tier 1",
+    retrievedAt: "2026-12-14",
+    effectiveDate: "2026-10-01",
+    verifiedAt: "2026-12-14",
+    verifiedBy: "LivWorthy city-basket real-rent batch (14 Dec 2026)",
+    notes: "40th-percentile gross rent including utilities. Rent line only; all other basket lines remain LivWorthy modeled planning estimates (benchmark dated 2024-12)."
+  },
+  "us-hud-dc-fmr-fy2027": {
+    id: "us-hud-dc-fmr-fy2027",
+    organization: "U.S. Department of Housing and Urban Development (HUD)",
+    sourceType: "Government / Tax Authority",
+    canonicalReference: "HUD FY2027 Fair Market Rents (effective 1 Oct 2026), Washington-Arlington-Alexandria, DC-VA-MD HUD Metro FMR Area: studio $2,111, 1-bed $2,204, 2-bed $2,438, 3-bed $3,107",
+    url: "https://www.huduser.gov/portal/datasets/fmr.html",
+    jurisdiction: "Washington DC Metro Area",
+    reliabilityTier: "Tier 1",
+    retrievedAt: "2026-12-14",
+    effectiveDate: "2026-10-01",
+    verifiedAt: "2026-12-14",
+    verifiedBy: "LivWorthy city-basket real-rent batch (14 Dec 2026)",
+    notes: "40th-percentile gross rent including utilities. Rent line only; all other basket lines remain LivWorthy modeled planning estimates (benchmark dated 2024-12). 1-bed $2,204 also recorded in us-hud-fmr-fy2027."
+  },
+  "ca-cmhc-vancouver-rental-2026-10": {
+    id: "ca-cmhc-vancouver-rental-2026-10",
+    organization: "Canada Mortgage and Housing Corporation (CMHC)",
+    sourceType: "Housing Market Registry",
+    canonicalReference: "Rental Market Report, October 2026: Vancouver CMA average rent, purpose-built units that changed tenants in prior 12 months \u2014 studio CA$1,833, 1-bed CA$2,075, 2-bed CA$2,687, 3-bed CA$3,587",
+    url: "https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/market-reports/rental-market-reports-major-centres",
+    jurisdiction: "Canada / Vancouver CMA",
+    reliabilityTier: "Tier 1",
+    retrievedAt: "2026-12-14",
+    effectiveDate: "2026-10-01",
+    verifiedAt: "2026-12-14",
+    verifiedBy: "LivWorthy city-basket real-rent batch (14 Dec 2026)",
+    notes: "Average (not median) for turned-over purpose-built units; not a new condo-lease figure, so not like-for-like with Toronto TRREB new-lease benchmark. Rent line only; all other basket lines remain LivWorthy modeled planning estimates (benchmark dated 2024-12)."
+  },
+  "au-homes-victoria-rental-report-2026q2": {
+    id: "au-homes-victoria-rental-report-2026q2",
+    organization: "Homes Victoria (Victorian Department of Families, Fairness and Housing)",
+    sourceType: "Housing Market Registry",
+    canonicalReference: "Rental Report, June quarter 2026: metropolitan Melbourne median rent for new lettings \u2014 1-bed A$520/week, 2-bed A$620/week, 3-bed A$680/week",
+    url: "https://www.dffh.vic.gov.au/publications/rental-report",
+    jurisdiction: "Australia / Melbourne",
+    reliabilityTier: "Tier 1",
+    retrievedAt: "2026-12-14",
+    effectiveDate: "2026-06-30",
+    verifiedAt: "2026-12-14",
+    verifiedBy: "LivWorthy city-basket real-rent batch (14 Dec 2026)",
+    notes: "Monthly equivalents at weekly x 52/12: A$2,253 / A$2,687 / A$2,947. No studio series used; studio A$1,750 remains a modeled estimate. Rent line only; all other basket lines remain LivWorthy modeled planning estimates (benchmark dated 2024-12)."
+  },
+  "de-immoscout24-munich-wohnbarometer-2026q3": {
+    id: "de-immoscout24-munich-wohnbarometer-2026q3",
+    organization: "ImmoScout24 / Scout24",
+    sourceType: "Housing Market Registry",
+    canonicalReference: "WohnBarometer Q3 2026: Munich asking rent EUR 20.20/m2 cold; Nebenkosten EUR 4.34/m2; derived warm EUR 24.54/m2",
+    url: "https://www.immobilienscout24.de/wohnbarometer.html",
+    jurisdiction: "Germany / Munich",
+    reliabilityTier: "Tier 2",
+    retrievedAt: "2026-12-14",
+    effectiveDate: "2026-09-30",
+    verifiedAt: "2026-12-14",
+    verifiedBy: "LivWorthy city-basket real-rent batch (14 Dec 2026)",
+    notes: "Derived warm rent applied to 30/50/70/90 m2: EUR 736/1,227/1,718/2,209. Asking rents, not achieved; per-m2 derivation, so the basket line is a modeled estimate from a Tier 2 source. Nebenkosten cross-reference: https://risi.muenchen.de/risi/dokument/v/9691561 . Heating/hot water inside warm rent, so baseUtilities cut to electricity-only ~EUR 47 to avoid double-counting. All other basket lines remain modeled estimates (2024-12)."
+  },
+  "es-idealista-madrid-rent-2026-09": {
+    id: "es-idealista-madrid-rent-2026-09",
+    organization: "idealista (via frankly.es district rent guide)",
+    sourceType: "Housing Market Registry",
+    canonicalReference: "Madrid average asking rent EUR 23.4/m2, September 2026 (idealista data via frankly.es)",
+    url: "https://frankly.es/guides/how-much-is-rent-in-madrid-by-district-2026",
+    jurisdiction: "Spain / Madrid",
+    reliabilityTier: "Tier 2",
+    retrievedAt: "2026-12-14",
+    effectiveDate: "2026-09-30",
+    verifiedAt: "2026-12-14",
+    verifiedBy: "LivWorthy city-basket real-rent batch (14 Dec 2026)",
+    notes: "Tier 2/derived: EUR 23.4/m2 applied to 30/50/70/90 m2 = EUR 702/1,170/1,638/2,106. Asking rents, not achieved; per-m2 average skewed by small units, so larger-unit derived figures likely overstate typical asks. Basket line is a modeled estimate from a Tier 2 source. All other basket lines remain modeled estimates (2024-12)."
   }
 };
 var EVIDENCE_REGISTRY = EVIDENCE_SOURCES;
@@ -8857,7 +9039,7 @@ var CITY_COL_BENCHMARKS = {
   // --- UNITED STATES ---
   nyc: {
     currency: "USD",
-    rentBase: { studio: 2529, "1-bedroom": 2655, "2-bedroom": 2910, "3-bedroom": 3644 },
+    rentBase: { studio: 2593, "1-bedroom": 2729, "2-bedroom": 2971, "3-bedroom": 3760 },
     groceriesPerAdult: 440,
     groceriesPerChild: 280,
     diningPerAdult: 260,
@@ -8873,14 +9055,14 @@ var CITY_COL_BENCHMARKS = {
     lifestyleBasePerAdult: { essential: 110, moderate: 260, comfortable: 480 },
     childcarePerChild: 1450,
     sourceDate: "2026-01",
-    evidenceSourceId: "us-hud-nyc-fmr-2026",
+    evidenceSourceId: "us-hud-nyc-fmr-fy2027",
     metadata: {
       housing: {
         statisticType: "fair_market_rent",
-        sourceId: "us-hud-nyc-fmr-2026",
-        observationPeriod: "FY 2026 (eff. 2025-10-01)",
-        lastVerifiedDate: "2026-10-05",
-        methodologyNote: "HUD 40th percentile Fair Market Rent for New York, NY HUD Metro FMR Area.",
+        sourceId: "us-hud-nyc-fmr-fy2027",
+        observationPeriod: "FY 2027 (eff. 2026-10-01)",
+        lastVerifiedDate: "2026-12-14",
+        methodologyNote: "HUD FY2027 Fair Market Rent, 40th percentile gross rent including utilities, New York, NY HUD Metro FMR Area: studio $2,593, 1-bedroom $2,729, 2-bedroom $2,971, 3-bedroom $3,760. Rent line refreshed 14 Dec 2026; other basket lines remain on the 2026-01 benchmark, so sourceDate is unchanged.",
         unit: "monthly_gross_rent"
       },
       transit: {
@@ -8937,7 +9119,7 @@ var CITY_COL_BENCHMARKS = {
   },
   sf: {
     currency: "USD",
-    rentBase: { studio: 2200, "1-bedroom": 2650, "2-bedroom": 3450, "3-bedroom": 4450 },
+    rentBase: { studio: 2574, "1-bedroom": 3003, "2-bedroom": 3697, "3-bedroom": 4832 },
     groceriesPerAdult: 420,
     groceriesPerChild: 260,
     diningPerAdult: 250,
@@ -8953,11 +9135,21 @@ var CITY_COL_BENCHMARKS = {
     lifestyleBasePerAdult: { essential: 110, moderate: 250, comfortable: 460 },
     childcarePerChild: 1600,
     sourceDate: "2024-12",
-    evidenceSourceId: "us-hud-sf-fmr-2024"
+    evidenceSourceId: "us-hud-sf-fmr-2024",
+    metadata: {
+      housing: {
+        statisticType: "fair_market_rent",
+        sourceId: "us-hud-sf-fmr-fy2027",
+        observationPeriod: "FY 2027 (eff. 2026-10-01)",
+        lastVerifiedDate: "2026-12-14",
+        methodologyNote: "HUD FY2027 Fair Market Rent, 40th percentile gross rent including utilities, San Francisco, CA HUD Metro FMR Area: studio $2,574, 1-bedroom $3,003, 2-bedroom $3,697, 3-bedroom $4,832. Rent line only: all other basket lines remain LivWorthy modeled planning estimates (benchmark dated 2024-12), so sourceDate is unchanged until the full basket is refreshed.",
+        unit: "monthly_gross_rent"
+      }
+    }
   },
   la: {
     currency: "USD",
-    rentBase: { studio: 1850, "1-bedroom": 2250, "2-bedroom": 2950, "3-bedroom": 3850 },
+    rentBase: { studio: 2151, "1-bedroom": 2402, "2-bedroom": 2964, "3-bedroom": 3760 },
     groceriesPerAdult: 390,
     groceriesPerChild: 240,
     diningPerAdult: 220,
@@ -8973,11 +9165,21 @@ var CITY_COL_BENCHMARKS = {
     lifestyleBasePerAdult: { essential: 100, moderate: 230, comfortable: 420 },
     childcarePerChild: 1350,
     sourceDate: "2024-12",
-    evidenceSourceId: "us-hud-la-fmr-2024"
+    evidenceSourceId: "us-hud-la-fmr-2024",
+    metadata: {
+      housing: {
+        statisticType: "fair_market_rent",
+        sourceId: "us-hud-la-fmr-fy2027",
+        observationPeriod: "FY 2027 (eff. 2026-10-01)",
+        lastVerifiedDate: "2026-12-14",
+        methodologyNote: "HUD FY2027 Fair Market Rent, 40th percentile gross rent including utilities, Los Angeles-Long Beach-Glendale, CA HUD Metro FMR Area: studio $2,151, 1-bedroom $2,402, 2-bedroom $2,964, 3-bedroom $3,760. Rent line only: all other basket lines remain LivWorthy modeled planning estimates (benchmark dated 2024-12), so sourceDate is unchanged until the full basket is refreshed.",
+        unit: "monthly_gross_rent"
+      }
+    }
   },
   seattle: {
     currency: "USD",
-    rentBase: { studio: 1750, "1-bedroom": 2100, "2-bedroom": 2750, "3-bedroom": 3650 },
+    rentBase: { studio: 2091, "1-bedroom": 2180, "2-bedroom": 2549, "3-bedroom": 3324 },
     groceriesPerAdult: 400,
     groceriesPerChild: 250,
     diningPerAdult: 220,
@@ -8993,11 +9195,21 @@ var CITY_COL_BENCHMARKS = {
     lifestyleBasePerAdult: { essential: 100, moderate: 220, comfortable: 410 },
     childcarePerChild: 1400,
     sourceDate: "2024-12",
-    evidenceSourceId: "us-hud-seattle-fmr-2024"
+    evidenceSourceId: "us-hud-seattle-fmr-2024",
+    metadata: {
+      housing: {
+        statisticType: "fair_market_rent",
+        sourceId: "us-hud-seattle-fmr-fy2027",
+        observationPeriod: "FY 2027 (eff. 2026-10-01)",
+        lastVerifiedDate: "2026-12-14",
+        methodologyNote: "HUD FY2027 Fair Market Rent, 40th percentile gross rent including utilities, Seattle-Bellevue, WA HUD Metro FMR Area: studio $2,091, 1-bedroom $2,180, 2-bedroom $2,549, 3-bedroom $3,324. Rent line only: all other basket lines remain LivWorthy modeled planning estimates (benchmark dated 2024-12), so sourceDate is unchanged until the full basket is refreshed.",
+        unit: "monthly_gross_rent"
+      }
+    }
   },
   austin: {
     currency: "USD",
-    rentBase: { studio: 1450, "1-bedroom": 1650, "2-bedroom": 2150, "3-bedroom": 2850 },
+    rentBase: { studio: 1447, "1-bedroom": 1530, "2-bedroom": 1817, "3-bedroom": 2292 },
     groceriesPerAdult: 360,
     groceriesPerChild: 220,
     diningPerAdult: 200,
@@ -9013,11 +9225,21 @@ var CITY_COL_BENCHMARKS = {
     lifestyleBasePerAdult: { essential: 90, moderate: 210, comfortable: 380 },
     childcarePerChild: 1100,
     sourceDate: "2024-12",
-    evidenceSourceId: "us-hud-austin-fmr-2024"
+    evidenceSourceId: "us-hud-austin-fmr-2024",
+    metadata: {
+      housing: {
+        statisticType: "fair_market_rent",
+        sourceId: "us-hud-austin-fmr-fy2027",
+        observationPeriod: "FY 2027 (eff. 2026-10-01)",
+        lastVerifiedDate: "2026-12-14",
+        methodologyNote: "HUD FY2027 Fair Market Rent, 40th percentile gross rent including utilities, Austin-Round Rock-San Marcos, TX MSA: studio $1,447, 1-bedroom $1,530, 2-bedroom $1,817, 3-bedroom $2,292. Rent line only: all other basket lines remain LivWorthy modeled planning estimates (benchmark dated 2024-12), so sourceDate is unchanged until the full basket is refreshed.",
+        unit: "monthly_gross_rent"
+      }
+    }
   },
   chicago: {
     currency: "USD",
-    rentBase: { studio: 1500, "1-bedroom": 1800, "2-bedroom": 2350, "3-bedroom": 3100 },
+    rentBase: { studio: 1678, "1-bedroom": 1780, "2-bedroom": 2011, "3-bedroom": 2586 },
     groceriesPerAdult: 370,
     groceriesPerChild: 230,
     diningPerAdult: 210,
@@ -9033,11 +9255,21 @@ var CITY_COL_BENCHMARKS = {
     lifestyleBasePerAdult: { essential: 90, moderate: 210, comfortable: 390 },
     childcarePerChild: 1250,
     sourceDate: "2024-12",
-    evidenceSourceId: "us-hud-chicago-fmr-2024"
+    evidenceSourceId: "us-hud-chicago-fmr-2024",
+    metadata: {
+      housing: {
+        statisticType: "fair_market_rent",
+        sourceId: "us-hud-chicago-fmr-fy2027",
+        observationPeriod: "FY 2027 (eff. 2026-10-01)",
+        lastVerifiedDate: "2026-12-14",
+        methodologyNote: "HUD FY2027 Fair Market Rent, 40th percentile gross rent including utilities, Chicago-Joliet-Naperville, IL HUD Metro FMR Area: studio $1,678, 1-bedroom $1,780, 2-bedroom $2,011, 3-bedroom $2,586. Rent line only: all other basket lines remain LivWorthy modeled planning estimates (benchmark dated 2024-12), so sourceDate is unchanged until the full basket is refreshed.",
+        unit: "monthly_gross_rent"
+      }
+    }
   },
   miami: {
     currency: "USD",
-    rentBase: { studio: 1800, "1-bedroom": 2150, "2-bedroom": 2850, "3-bedroom": 3750 },
+    rentBase: { studio: 1953, "1-bedroom": 2121, "2-bedroom": 2564, "3-bedroom": 3277 },
     groceriesPerAdult: 380,
     groceriesPerChild: 240,
     diningPerAdult: 230,
@@ -9053,11 +9285,21 @@ var CITY_COL_BENCHMARKS = {
     lifestyleBasePerAdult: { essential: 100, moderate: 230, comfortable: 420 },
     childcarePerChild: 1150,
     sourceDate: "2024-12",
-    evidenceSourceId: "us-hud-miami-fmr-2024"
+    evidenceSourceId: "us-hud-miami-fmr-2024",
+    metadata: {
+      housing: {
+        statisticType: "fair_market_rent",
+        sourceId: "us-hud-miami-fmr-fy2027",
+        observationPeriod: "FY 2027 (eff. 2026-10-01)",
+        lastVerifiedDate: "2026-12-14",
+        methodologyNote: "HUD FY2027 Fair Market Rent, 40th percentile gross rent including utilities, Miami-Miami Beach-Kendall, FL HUD Metro FMR Area: studio $1,953, 1-bedroom $2,121, 2-bedroom $2,564, 3-bedroom $3,277. Rent line only: all other basket lines remain LivWorthy modeled planning estimates (benchmark dated 2024-12), so sourceDate is unchanged until the full basket is refreshed.",
+        unit: "monthly_gross_rent"
+      }
+    }
   },
   boston: {
     currency: "USD",
-    rentBase: { studio: 2100, "1-bedroom": 2500, "2-bedroom": 3250, "3-bedroom": 4200 },
+    rentBase: { studio: 2440, "1-bedroom": 2518, "2-bedroom": 3008, "3-bedroom": 3584 },
     groceriesPerAdult: 410,
     groceriesPerChild: 260,
     diningPerAdult: 240,
@@ -9073,11 +9315,21 @@ var CITY_COL_BENCHMARKS = {
     lifestyleBasePerAdult: { essential: 105, moderate: 240, comfortable: 440 },
     childcarePerChild: 1550,
     sourceDate: "2024-12",
-    evidenceSourceId: "us-hud-boston-fmr-2024"
+    evidenceSourceId: "us-hud-boston-fmr-2024",
+    metadata: {
+      housing: {
+        statisticType: "fair_market_rent",
+        sourceId: "us-hud-boston-fmr-fy2027",
+        observationPeriod: "FY 2027 (eff. 2026-10-01)",
+        lastVerifiedDate: "2026-12-14",
+        methodologyNote: "HUD FY2027 Fair Market Rent, 40th percentile gross rent including utilities, Boston-Cambridge-Quincy, MA-NH HUD Metro FMR Area: studio $2,440, 1-bedroom $2,518, 2-bedroom $3,008, 3-bedroom $3,584. Rent line only: all other basket lines remain LivWorthy modeled planning estimates (benchmark dated 2024-12), so sourceDate is unchanged until the full basket is refreshed.",
+        unit: "monthly_gross_rent"
+      }
+    }
   },
   dc: {
     currency: "USD",
-    rentBase: { studio: 1900, "1-bedroom": 2250, "2-bedroom": 2950, "3-bedroom": 3900 },
+    rentBase: { studio: 2111, "1-bedroom": 2204, "2-bedroom": 2438, "3-bedroom": 3107 },
     groceriesPerAdult: 400,
     groceriesPerChild: 250,
     diningPerAdult: 230,
@@ -9093,7 +9345,17 @@ var CITY_COL_BENCHMARKS = {
     lifestyleBasePerAdult: { essential: 100, moderate: 230, comfortable: 420 },
     childcarePerChild: 1450,
     sourceDate: "2024-12",
-    evidenceSourceId: "us-hud-dc-fmr-2024"
+    evidenceSourceId: "us-hud-dc-fmr-2024",
+    metadata: {
+      housing: {
+        statisticType: "fair_market_rent",
+        sourceId: "us-hud-dc-fmr-fy2027",
+        observationPeriod: "FY 2027 (eff. 2026-10-01)",
+        lastVerifiedDate: "2026-12-14",
+        methodologyNote: "HUD FY2027 Fair Market Rent, 40th percentile gross rent including utilities, Washington-Arlington-Alexandria, DC-VA-MD HUD Metro FMR Area: studio $2,111, 1-bedroom $2,204, 2-bedroom $2,438, 3-bedroom $3,107. Rent line only: all other basket lines remain LivWorthy modeled planning estimates (benchmark dated 2024-12), so sourceDate is unchanged until the full basket is refreshed.",
+        unit: "monthly_gross_rent"
+      }
+    }
   },
   // --- UNITED KINGDOM ---
   london: {
@@ -9454,7 +9716,7 @@ var CITY_COL_BENCHMARKS = {
   },
   vancouver: {
     currency: "CAD",
-    rentBase: { studio: 2150, "1-bedroom": 2600, "2-bedroom": 3450, "3-bedroom": 4400 },
+    rentBase: { studio: 1833, "1-bedroom": 2075, "2-bedroom": 2687, "3-bedroom": 3587 },
     groceriesPerAdult: 430,
     groceriesPerChild: 270,
     diningPerAdult: 250,
@@ -9470,7 +9732,17 @@ var CITY_COL_BENCHMARKS = {
     lifestyleBasePerAdult: { essential: 105, moderate: 240, comfortable: 430 },
     childcarePerChild: 1350,
     sourceDate: "2024-12",
-    evidenceSourceId: "ca-statcan-vancouver-2024"
+    evidenceSourceId: "ca-statcan-vancouver-2024",
+    metadata: {
+      housing: {
+        statisticType: "benchmark",
+        sourceId: "ca-cmhc-vancouver-rental-2026-10",
+        observationPeriod: "2026-10",
+        lastVerifiedDate: "2026-12-14",
+        methodologyNote: "CMHC Rental Market Report, October 2026: average rent for purpose-built rental units in the Vancouver CMA that changed tenants in the prior 12 months \u2014 studio CA$1,833, 1-bedroom CA$2,075, 2-bedroom CA$2,687, 3-bedroom CA$3,587. This is an average for turned-over purpose-built units, not a new condo-lease figure (Toronto's basis), so cross-city rent comparisons are not like-for-like. Rent line only: all other basket lines remain LivWorthy modeled planning estimates (benchmark dated 2024-12), so sourceDate is unchanged until the full basket is refreshed.",
+        unit: "monthly"
+      }
+    }
   },
   calgary: {
     currency: "CAD",
@@ -9573,7 +9845,7 @@ var CITY_COL_BENCHMARKS = {
   },
   melbourne: {
     currency: "AUD",
-    rentBase: { studio: 1750, "1-bedroom": 2150, "2-bedroom": 2850, "3-bedroom": 3650 },
+    rentBase: { studio: 1750, "1-bedroom": 2253, "2-bedroom": 2687, "3-bedroom": 2947 },
     groceriesPerAdult: 390,
     groceriesPerChild: 240,
     diningPerAdult: 240,
@@ -9589,7 +9861,17 @@ var CITY_COL_BENCHMARKS = {
     lifestyleBasePerAdult: { essential: 100, moderate: 230, comfortable: 410 },
     childcarePerChild: 1550,
     sourceDate: "2024-12",
-    evidenceSourceId: "au-abs-melbourne-2024"
+    evidenceSourceId: "au-abs-melbourne-2024",
+    metadata: {
+      housing: {
+        statisticType: "median",
+        sourceId: "au-homes-victoria-rental-report-2026q2",
+        observationPeriod: "2026-04 to 2026-06",
+        lastVerifiedDate: "2026-12-14",
+        methodologyNote: "Homes Victoria Rental Report, June quarter 2026: median rent for new lettings in metropolitan Melbourne \u2014 1-bedroom A$520/week (A$2,253/mo), 2-bedroom A$620/week (A$2,687/mo), 3-bedroom A$680/week (A$2,947/mo), converted at weekly x 52/12. No studio series is used here; the studio A$1,750 remains a modeled estimate. Rent line only: all other basket lines remain LivWorthy modeled planning estimates (benchmark dated 2024-12), so sourceDate is unchanged until the full basket is refreshed.",
+        unit: "monthly"
+      }
+    }
   },
   // --- GERMANY ---
   berlin: {
@@ -9672,11 +9954,12 @@ var CITY_COL_BENCHMARKS = {
   },
   munich: {
     currency: "EUR",
-    rentBase: { studio: 1250, "1-bedroom": 1600, "2-bedroom": 2250, "3-bedroom": 3100 },
+    rentBase: { studio: 736, "1-bedroom": 1227, "2-bedroom": 1718, "3-bedroom": 2209 },
     groceriesPerAdult: 340,
     groceriesPerChild: 210,
     diningPerAdult: 220,
-    baseUtilities: 260,
+    baseUtilities: 47,
+    // electricity only; heating/hot water sit inside Nebenkosten/warm rent (Berlin-style), cut from 260 to avoid double-counting
     utilitiesPerExtraPerson: 50,
     internetMonthly: 42,
     mobilePerAdult: 25,
@@ -9689,7 +9972,25 @@ var CITY_COL_BENCHMARKS = {
     lifestyleBasePerAdult: { essential: 95, moderate: 220, comfortable: 420 },
     childcarePerChild: 550,
     sourceDate: "2024-12",
-    evidenceSourceId: "de-destatis-munich-2024"
+    evidenceSourceId: "de-destatis-munich-2024",
+    metadata: {
+      housing: {
+        statisticType: "modeled_estimate",
+        sourceId: "de-immoscout24-munich-wohnbarometer-2026q3",
+        observationPeriod: "2026-Q3 asking rents",
+        lastVerifiedDate: "2026-12-14",
+        methodologyNote: "Derived warm rent for a newcomer: ImmoScout24 WohnBarometer Q3 2026 Munich asking rent EUR 20.20/m2 cold plus Nebenkosten EUR 4.34/m2 = EUR 24.54/m2 warm, applied to 30/50/70/90 m2 (EUR 736/1,227/1,718/2,209). Asking rents, not achieved rents, and a per-m2 derivation, so this is a modeled estimate built from a Tier 2 source, not an official statistic. Because heating/hot water sit inside the Nebenkosten/warm rent, baseUtilities is cut to electricity-only (~EUR 47, Berlin-style) to avoid double-counting. All other basket lines remain LivWorthy modeled planning estimates (benchmark dated 2024-12), so sourceDate is unchanged until the full basket is refreshed.",
+        unit: "monthly"
+      },
+      utilities: {
+        statisticType: "benchmark",
+        sourceId: "de-bdew-electricity-2026",
+        observationPeriod: "2026",
+        lastVerifiedDate: "2026-12-14",
+        methodologyNote: "Electricity only, ~EUR 47/mo derived (1,500 kWh/yr single adult x BDEW Oct 2026 average 37.3 ct/kWh), Berlin-style. Heating/hot water are inside the Nebenkosten component of the derived warm rent above, not counted again here; cut from the previous EUR 260 modeled line to avoid double-counting.",
+        unit: "monthly"
+      }
+    }
   },
   // --- FINLAND ---
   helsinki: {
@@ -9794,7 +10095,7 @@ var CITY_COL_BENCHMARKS = {
   // --- SPAIN ---
   madrid: {
     currency: "EUR",
-    rentBase: { studio: 850, "1-bedroom": 1100, "2-bedroom": 1550, "3-bedroom": 2100 },
+    rentBase: { studio: 702, "1-bedroom": 1170, "2-bedroom": 1638, "3-bedroom": 2106 },
     groceriesPerAdult: 260,
     groceriesPerChild: 160,
     diningPerAdult: 170,
@@ -9810,7 +10111,17 @@ var CITY_COL_BENCHMARKS = {
     lifestyleBasePerAdult: { essential: 75, moderate: 170, comfortable: 320 },
     childcarePerChild: 450,
     sourceDate: "2024-12",
-    evidenceSourceId: "es-ine-madrid-2024"
+    evidenceSourceId: "es-ine-madrid-2024",
+    metadata: {
+      housing: {
+        statisticType: "modeled_estimate",
+        sourceId: "es-idealista-madrid-rent-2026-09",
+        observationPeriod: "2026-09 asking rents",
+        lastVerifiedDate: "2026-12-14",
+        methodologyNote: "Derived from idealista asking rents: Madrid average EUR 23.4/m2 (Sep 2026, via frankly.es district rent guide) applied to 30/50/70/90 m2 (EUR 702/1,170/1,638/2,106). Tier 2/derived: asking rents, not achieved rents, and a per-m2 average skewed by small units, so larger-unit figures likely overstate what a typical 2- or 3-bedroom actually asks. A modeled estimate built from a Tier 2 source, not an official statistic. All other basket lines remain LivWorthy modeled planning estimates (benchmark dated 2024-12), so sourceDate is unchanged until the full basket is refreshed.",
+        unit: "monthly"
+      }
+    }
   },
   barcelona: {
     currency: "EUR",
@@ -11757,10 +12068,20 @@ var enDictionary = {
     monthlyUpdates: "Get updated salary & cost-of-living data for your city every month",
     emailUpdatesAriaLabel: "Email address for monthly salary and cost-of-living updates",
     subscribe: "Subscribe",
-    subscribed: "Subscribed! Monthly updates will arrive in your inbox.",
+    subscribed: "Subscribed! Weekly updates will arrive in your inbox.",
     invalidEmail: "Please enter a valid email address.",
     subscribeFailed: "Subscription failed. Please try again.",
-    followLivworthy: "Follow LivWorthy"
+    followLivworthy: "Follow LivWorthy",
+    shareThisPage: "Share this page",
+    closeSharePanel: "Close share panel",
+    sharePageBlurb: "Send these numbers to someone deciding on a salary, city or move.",
+    copyLink: "Copy link",
+    followTagline: "daily salary, rent and money numbers",
+    linkCopied: "Link copied.",
+    nativeShareUnavailable: "Native share is not available here \u2014 use a button below or copy the link.",
+    downloadedSummary: "Result card (PNG) and summary downloaded.",
+    shareButton: "Share",
+    downloadButton: "Download"
   },
   footer: {
     aboutDesc: "LivWorthy is an independent financial intelligence engine providing deterministic calculations for international salaries, statutory taxes, and urban living costs.",
@@ -12043,10 +12364,20 @@ var esDictionary = {
     monthlyUpdates: "Recibe cada mes datos actualizados de salarios y coste de vida para tu ciudad",
     emailUpdatesAriaLabel: "Direcci\xF3n de correo para novedades mensuales de salarios y coste de vida",
     subscribe: "Suscribirse",
-    subscribed: "\xA1Suscripci\xF3n confirmada! Recibir\xE1s las novedades mensuales en tu correo.",
+    subscribed: "\xA1Suscripci\xF3n confirmada! Recibir\xE1s las novedades semanales en tu correo.",
     invalidEmail: "Introduce una direcci\xF3n de correo v\xE1lida.",
     subscribeFailed: "La suscripci\xF3n fall\xF3. Int\xE9ntalo de nuevo.",
-    followLivworthy: "Sigue a LivWorthy"
+    followLivworthy: "Sigue a LivWorthy",
+    shareThisPage: "Compartir esta p\xE1gina",
+    closeSharePanel: "Cerrar el panel para compartir",
+    sharePageBlurb: "Env\xEDa estas cifras a alguien que decide sobre un salario, una ciudad o una mudanza.",
+    copyLink: "Copiar enlace",
+    followTagline: "cifras diarias de salario, alquiler y dinero",
+    linkCopied: "Enlace copiado.",
+    nativeShareUnavailable: "Compartir nativo no est\xE1 disponible aqu\xED: usa un bot\xF3n de abajo o copia el enlace.",
+    downloadedSummary: "Tarjeta de resultados (PNG) y resumen descargados.",
+    shareButton: "Compartir",
+    downloadButton: "Descargar"
   },
   footer: {
     aboutDesc: "LivWorthy es una plataforma de inteligencia financiera independiente que proporciona c\xE1lculos deterministas para salarios internacionales, impuestos y costo de vida.",
@@ -12329,10 +12660,20 @@ var frDictionary = {
     monthlyUpdates: "Recevez chaque mois des donn\xE9es actualis\xE9es sur les salaires et le co\xFBt de la vie dans votre ville",
     emailUpdatesAriaLabel: "Adresse e-mail pour les mises \xE0 jour mensuelles sur les salaires et le co\xFBt de la vie",
     subscribe: "S'abonner",
-    subscribed: "Inscription confirm\xE9e ! Vous recevrez les mises \xE0 jour mensuelles dans votre bo\xEEte mail.",
+    subscribed: "Inscription confirm\xE9e ! Vous recevrez les mises \xE0 jour hebdomadaires dans votre bo\xEEte mail.",
     invalidEmail: "Veuillez saisir une adresse e-mail valide.",
     subscribeFailed: "L'inscription a \xE9chou\xE9. Veuillez r\xE9essayer.",
-    followLivworthy: "Suivez LivWorthy"
+    followLivworthy: "Suivez LivWorthy",
+    shareThisPage: "Partager cette page",
+    closeSharePanel: "Fermer le panneau de partage",
+    sharePageBlurb: "Envoyez ces chiffres \xE0 quelqu'un qui d\xE9cide d'un salaire, d'une ville ou d'un d\xE9m\xE9nagement.",
+    copyLink: "Copier le lien",
+    followTagline: "chiffres quotidiens de salaire, de loyer et d'argent",
+    linkCopied: "Lien copi\xE9.",
+    nativeShareUnavailable: "Le partage natif n'est pas disponible ici \u2014 utilisez un bouton ci-dessous ou copiez le lien.",
+    downloadedSummary: "Carte de r\xE9sultats (PNG) et r\xE9sum\xE9 t\xE9l\xE9charg\xE9s.",
+    shareButton: "Partager",
+    downloadButton: "T\xE9l\xE9charger"
   },
   footer: {
     aboutDesc: "LivWorthy est un moteur ind\xE9pendant d\u2019intelligence financi\xE8re offrant des calculs d\xE9terministes pour les salaires internationaux, les imp\xF4ts et le co\xFBt de la vie.",
@@ -12615,10 +12956,20 @@ var arDictionary = {
     monthlyUpdates: "\u0627\u062D\u0635\u0644 \u0639\u0644\u0649 \u0628\u064A\u0627\u0646\u0627\u062A \u0645\u062D\u062F\u062B\u0629 \u0639\u0646 \u0627\u0644\u0631\u0648\u0627\u062A\u0628 \u0648\u062A\u0643\u0644\u0641\u0629 \u0627\u0644\u0645\u0639\u064A\u0634\u0629 \u0641\u064A \u0645\u062F\u064A\u0646\u062A\u0643 \u0643\u0644 \u0634\u0647\u0631",
     emailUpdatesAriaLabel: "\u0639\u0646\u0648\u0627\u0646 \u0627\u0644\u0628\u0631\u064A\u062F \u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u064A \u0644\u062A\u062D\u062F\u064A\u062B\u0627\u062A \u0627\u0644\u0631\u0648\u0627\u062A\u0628 \u0648\u062A\u0643\u0644\u0641\u0629 \u0627\u0644\u0645\u0639\u064A\u0634\u0629 \u0627\u0644\u0634\u0647\u0631\u064A\u0629",
     subscribe: "\u0627\u0634\u062A\u0631\u0643",
-    subscribed: "\u062A\u0645 \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643! \u0633\u062A\u0635\u0644\u0643 \u0627\u0644\u062A\u062D\u062F\u064A\u062B\u0627\u062A \u0627\u0644\u0634\u0647\u0631\u064A\u0629 \u0625\u0644\u0649 \u0628\u0631\u064A\u062F\u0643 \u0627\u0644\u0648\u0627\u0631\u062F.",
+    subscribed: "\u062A\u0645 \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643! \u0633\u062A\u0635\u0644\u0643 \u0627\u0644\u062A\u062D\u062F\u064A\u062B\u0627\u062A \u0627\u0644\u0623\u0633\u0628\u0648\u0639\u064A\u0629 \u0625\u0644\u0649 \u0628\u0631\u064A\u062F\u0643 \u0627\u0644\u0648\u0627\u0631\u062F.",
     invalidEmail: "\u064A\u0631\u062C\u0649 \u0625\u062F\u062E\u0627\u0644 \u0639\u0646\u0648\u0627\u0646 \u0628\u0631\u064A\u062F \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u064A \u0635\u0627\u0644\u062D.",
     subscribeFailed: "\u0641\u0634\u0644 \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643. \u064A\u0631\u062C\u0649 \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629 \u0645\u0631\u0629 \u0623\u062E\u0631\u0649.",
-    followLivworthy: "\u062A\u0627\u0628\u0639 LivWorthy"
+    followLivworthy: "\u062A\u0627\u0628\u0639 LivWorthy",
+    shareThisPage: "\u0645\u0634\u0627\u0631\u0643\u0629 \u0647\u0630\u0647 \u0627\u0644\u0635\u0641\u062D\u0629",
+    closeSharePanel: "\u0625\u063A\u0644\u0627\u0642 \u0644\u0648\u062D\u0629 \u0627\u0644\u0645\u0634\u0627\u0631\u0643\u0629",
+    sharePageBlurb: "\u0623\u0631\u0633\u0644 \u0647\u0630\u0647 \u0627\u0644\u0623\u0631\u0642\u0627\u0645 \u0625\u0644\u0649 \u0634\u062E\u0635 \u064A\u0642\u0631\u0631 \u0628\u0634\u0623\u0646 \u0631\u0627\u062A\u0628 \u0623\u0648 \u0645\u062F\u064A\u0646\u0629 \u0623\u0648 \u0627\u0646\u062A\u0642\u0627\u0644.",
+    copyLink: "\u0646\u0633\u062E \u0627\u0644\u0631\u0627\u0628\u0637",
+    followTagline: "\u0623\u0631\u0642\u0627\u0645 \u064A\u0648\u0645\u064A\u0629 \u0639\u0646 \u0627\u0644\u0631\u0627\u062A\u0628 \u0648\u0627\u0644\u0625\u064A\u062C\u0627\u0631 \u0648\u0627\u0644\u0645\u0627\u0644",
+    linkCopied: "\u062A\u0645 \u0646\u0633\u062E \u0627\u0644\u0631\u0627\u0628\u0637.",
+    nativeShareUnavailable: "\u0627\u0644\u0645\u0634\u0627\u0631\u0643\u0629 \u0627\u0644\u0623\u0635\u0644\u064A\u0629 \u063A\u064A\u0631 \u0645\u062A\u0627\u062D\u0629 \u0647\u0646\u0627 \u2014 \u0627\u0633\u062A\u062E\u062F\u0645 \u0632\u0631\u064B\u0627 \u0628\u0627\u0644\u0623\u0633\u0641\u0644 \u0623\u0648 \u0627\u0646\u0633\u062E \u0627\u0644\u0631\u0627\u0628\u0637.",
+    downloadedSummary: "\u062A\u0645 \u062A\u0646\u0632\u064A\u0644 \u0628\u0637\u0627\u0642\u0629 \u0627\u0644\u0646\u062A\u064A\u062C\u0629 (PNG) \u0648\u0627\u0644\u0645\u0644\u062E\u0635.",
+    shareButton: "\u0645\u0634\u0627\u0631\u0643\u0629",
+    downloadButton: "\u062A\u0646\u0632\u064A\u0644"
   },
   footer: {
     aboutDesc: "\u0644\u064A\u0641 \u0648\u0648\u0631\u062B\u064A \u0645\u0646\u0638\u0648\u0645\u0629 \u0630\u0643\u0627\u0621 \u0645\u0627\u0644\u064A \u0645\u0633\u062A\u0642\u0644\u0629 \u062A\u0648\u0641\u0631 \u062D\u0633\u0627\u0628\u0627\u062A \u062D\u062A\u0645\u064A\u0629 \u0644\u0644\u0631\u0648\u0627\u062A\u0628 \u0627\u0644\u062F\u0648\u0644\u064A\u0629 \u0648\u0627\u0644\u0636\u0631\u0627\u0626\u0628 \u0648\u062A\u0643\u0627\u0644\u064A\u0641 \u0627\u0644\u0645\u0639\u064A\u0634\u0629 \u0641\u064A \u0627\u0644\u0645\u062F\u0646.",
@@ -12901,10 +13252,20 @@ var deDictionary = {
     monthlyUpdates: "Erhalten Sie jeden Monat aktualisierte Gehalts- und Lebenshaltungsdaten f\xFCr Ihre Stadt",
     emailUpdatesAriaLabel: "E-Mail-Adresse f\xFCr monatliche Updates zu Gehalt und Lebenshaltungskosten",
     subscribe: "Abonnieren",
-    subscribed: "Abonniert! Die monatlichen Updates erhalten Sie in Ihr Postfach.",
+    subscribed: "Abonniert! Die w\xF6chentlichen Updates erhalten Sie in Ihr Postfach.",
     invalidEmail: "Bitte geben Sie eine g\xFCltige E-Mail-Adresse ein.",
     subscribeFailed: "Das Abonnement ist fehlgeschlagen. Bitte versuchen Sie es erneut.",
-    followLivworthy: "Folgen Sie LivWorthy"
+    followLivworthy: "Folgen Sie LivWorthy",
+    shareThisPage: "Diese Seite teilen",
+    closeSharePanel: "Teilen-Panel schlie\xDFen",
+    sharePageBlurb: "Schick diese Zahlen jemandem, der \xFCber Gehalt, Stadt oder Umzug entscheidet.",
+    copyLink: "Link kopieren",
+    followTagline: "t\xE4gliche Gehalts-, Miet- und Geldzahlen",
+    linkCopied: "Link kopiert.",
+    nativeShareUnavailable: "Natives Teilen ist hier nicht verf\xFCgbar \u2014 nutze eine Schaltfl\xE4che unten oder kopiere den Link.",
+    downloadedSummary: "Ergebniskarte (PNG) und Zusammenfassung heruntergeladen.",
+    shareButton: "Teilen",
+    downloadButton: "Herunterladen"
   },
   footer: {
     aboutDesc: "LivWorthy ist eine unabh\xE4ngige Finanzanalyse-Plattform f\xFCr deterministische Berechnungen internationaler Geh\xE4lter, Steuern und Lebenshaltungskosten.",
@@ -13187,10 +13548,20 @@ var ptDictionary = {
     monthlyUpdates: "Receba todos os meses dados atualizados de sal\xE1rios e custo de vida da sua cidade",
     emailUpdatesAriaLabel: "Endere\xE7o de e-mail para atualiza\xE7\xF5es mensais de sal\xE1rios e custo de vida",
     subscribe: "Assinar",
-    subscribed: "Assinatura confirmada! As atualiza\xE7\xF5es mensais chegar\xE3o ao seu e-mail.",
+    subscribed: "Assinatura confirmada! As atualiza\xE7\xF5es semanais chegar\xE3o ao seu e-mail.",
     invalidEmail: "Insira um endere\xE7o de e-mail v\xE1lido.",
     subscribeFailed: "A assinatura falhou. Tente novamente.",
-    followLivworthy: "Siga a LivWorthy"
+    followLivworthy: "Siga a LivWorthy",
+    shareThisPage: "Partilhar esta p\xE1gina",
+    closeSharePanel: "Fechar o painel de partilha",
+    sharePageBlurb: "Envie estes n\xFAmeros a algu\xE9m que decide sobre sal\xE1rio, cidade ou mudan\xE7a.",
+    copyLink: "Copiar link",
+    followTagline: "n\xFAmeros di\xE1rios de sal\xE1rio, renda e dinheiro",
+    linkCopied: "Link copiado.",
+    nativeShareUnavailable: "A partilha nativa n\xE3o est\xE1 dispon\xEDvel aqui \u2014 use um bot\xE3o abaixo ou copie o link.",
+    downloadedSummary: "Cart\xE3o de resultados (PNG) e resumo descarregados.",
+    shareButton: "Partilhar",
+    downloadButton: "Descarregar"
   },
   footer: {
     aboutDesc: "O LivWorthy \xE9 um motor independente de intelig\xEAncia financeira que fornece c\xE1lculos determin\xEDsticos de sal\xE1rios, impostos e custos de vida urbanos.",
@@ -13473,10 +13844,20 @@ var hiDictionary = {
     monthlyUpdates: "\u0939\u0930 \u092E\u0939\u0940\u0928\u0947 \u0905\u092A\u0928\u0947 \u0936\u0939\u0930 \u0915\u0947 \u0905\u092A\u0921\u0947\u091F\u0947\u0921 \u0935\u0947\u0924\u0928 \u0914\u0930 \u091C\u0940\u0935\u0928-\u092F\u093E\u092A\u0928 \u0932\u093E\u0917\u0924 \u0915\u0947 \u0906\u0902\u0915\u0921\u093C\u0947 \u092A\u093E\u090F\u0902",
     emailUpdatesAriaLabel: "\u092E\u093E\u0938\u093F\u0915 \u0935\u0947\u0924\u0928 \u0914\u0930 \u091C\u0940\u0935\u0928-\u092F\u093E\u092A\u0928 \u0932\u093E\u0917\u0924 \u0905\u092A\u0921\u0947\u091F \u0915\u0947 \u0932\u093F\u090F \u0908\u092E\u0947\u0932 \u092A\u0924\u093E",
     subscribe: "\u0938\u0926\u0938\u094D\u092F\u0924\u093E \u0932\u0947\u0902",
-    subscribed: "\u0938\u0926\u0938\u094D\u092F\u0924\u093E \u0939\u094B \u0917\u0908! \u092E\u093E\u0938\u093F\u0915 \u0905\u092A\u0921\u0947\u091F \u0906\u092A\u0915\u0947 \u0907\u0928\u092C\u0949\u0915\u094D\u0938 \u092E\u0947\u0902 \u0906\u090F\u0902\u0917\u0947\u0964",
+    subscribed: "\u0938\u0926\u0938\u094D\u092F\u0924\u093E \u0939\u094B \u0917\u0908! \u0938\u093E\u092A\u094D\u0924\u093E\u0939\u093F\u0915 \u0905\u092A\u0921\u0947\u091F \u0906\u092A\u0915\u0947 \u0907\u0928\u092C\u0949\u0915\u094D\u0938 \u092E\u0947\u0902 \u0906\u090F\u0902\u0917\u0947\u0964",
     invalidEmail: "\u0915\u0943\u092A\u092F\u093E \u090F\u0915 \u092E\u093E\u0928\u094D\u092F \u0908\u092E\u0947\u0932 \u092A\u0924\u093E \u0926\u0930\u094D\u091C \u0915\u0930\u0947\u0902\u0964",
     subscribeFailed: "\u0938\u0926\u0938\u094D\u092F\u0924\u093E \u0935\u093F\u092B\u0932 \u0930\u0939\u0940\u0964 \u0915\u0943\u092A\u092F\u093E \u092A\u0941\u0928\u0903 \u092A\u094D\u0930\u092F\u093E\u0938 \u0915\u0930\u0947\u0902\u0964",
-    followLivworthy: "LivWorthy \u0915\u094B \u092B\u093C\u0949\u0932\u094B \u0915\u0930\u0947\u0902"
+    followLivworthy: "LivWorthy \u0915\u094B \u092B\u093C\u0949\u0932\u094B \u0915\u0930\u0947\u0902",
+    shareThisPage: "\u092F\u0939 \u092A\u0947\u091C \u0938\u093E\u091D\u093E \u0915\u0930\u0947\u0902",
+    closeSharePanel: "\u0938\u093E\u091D\u093E \u092A\u0948\u0928\u0932 \u092C\u0902\u0926 \u0915\u0930\u0947\u0902",
+    sharePageBlurb: "\u092F\u0947 \u0906\u0902\u0915\u0921\u093C\u0947 \u0915\u093F\u0938\u0940 \u0910\u0938\u0947 \u0935\u094D\u092F\u0915\u094D\u0924\u093F \u0915\u094B \u092D\u0947\u091C\u0947\u0902 \u091C\u094B \u0935\u0947\u0924\u0928, \u0936\u0939\u0930 \u092F\u093E \u0938\u094D\u0925\u093E\u0928\u093E\u0902\u0924\u0930\u0923 \u0915\u093E \u092B\u0948\u0938\u0932\u093E \u0915\u0930 \u0930\u0939\u093E \u0939\u0948\u0964",
+    copyLink: "\u0932\u093F\u0902\u0915 \u0915\u0949\u092A\u0940 \u0915\u0930\u0947\u0902",
+    followTagline: "\u0930\u094B\u091C\u093C \u0915\u0947 \u0935\u0947\u0924\u0928, \u0915\u093F\u0930\u093E\u090F \u0914\u0930 \u092A\u0948\u0938\u0947 \u0915\u0947 \u0906\u0902\u0915\u0921\u093C\u0947",
+    linkCopied: "\u0932\u093F\u0902\u0915 \u0915\u0949\u092A\u0940 \u0939\u094B \u0917\u092F\u093E\u0964",
+    nativeShareUnavailable: "\u092F\u0939\u093E\u0901 \u0928\u0947\u091F\u093F\u0935 \u0936\u0947\u092F\u0930 \u0909\u092A\u0932\u092C\u094D\u0927 \u0928\u0939\u0940\u0902 \u0939\u0948 \u2014 \u0928\u0940\u091A\u0947 \u0915\u093E \u092C\u091F\u0928 \u0907\u0938\u094D\u0924\u0947\u092E\u093E\u0932 \u0915\u0930\u0947\u0902 \u092F\u093E \u0932\u093F\u0902\u0915 \u0915\u0949\u092A\u0940 \u0915\u0930\u0947\u0902\u0964",
+    downloadedSummary: "\u0930\u093F\u091C\u093C\u0932\u094D\u091F \u0915\u093E\u0930\u094D\u0921 (PNG) \u0914\u0930 \u0938\u093E\u0930\u093E\u0902\u0936 \u0921\u093E\u0909\u0928\u0932\u094B\u0921 \u0939\u094B \u0917\u092F\u093E\u0964",
+    shareButton: "\u0938\u093E\u091D\u093E \u0915\u0930\u0947\u0902",
+    downloadButton: "\u0921\u093E\u0909\u0928\u0932\u094B\u0921"
   },
   footer: {
     aboutDesc: "\u0932\u093F\u0935\u0935\u0930\u094D\u0926\u0940 \u090F\u0915 \u0938\u094D\u0935\u0924\u0902\u0924\u094D\u0930 \u0935\u093F\u0924\u094D\u0924\u0940\u092F \u0935\u093F\u0936\u094D\u0932\u0947\u0937\u0923 \u092E\u0902\u091A \u0939\u0948 \u091C\u094B \u0905\u0902\u0924\u0930\u0930\u093E\u0937\u094D\u091F\u094D\u0930\u0940\u092F \u0935\u0947\u0924\u0928, \u0915\u0930\u094B\u0902 \u0914\u0930 \u0936\u0939\u0930\u0940 \u091C\u0940\u0935\u0928 \u0932\u093E\u0917\u0924 \u0915\u0947 \u0932\u093F\u090F \u092A\u0942\u0930\u094D\u0923\u0924\u0903 \u0917\u0923\u093F\u0924\u0940\u092F \u0914\u0930 \u0938\u091F\u0940\u0915 \u0917\u0923\u0928\u093E \u092A\u094D\u0930\u0926\u093E\u0928 \u0915\u0930\u0924\u093E \u0939\u0948\u0964",
@@ -13759,10 +14140,20 @@ var urDictionary = {
     monthlyUpdates: "\u06C1\u0631 \u0645\u0627\u06C1 \u0627\u067E\u0646\u06D2 \u0634\u06C1\u0631 \u06A9\u06D2 \u062A\u0627\u0632\u06C1 \u062A\u0631\u06CC\u0646 \u062A\u0646\u062E\u0648\u0627\u06C1 \u0627\u0648\u0631 \u0644\u0627\u06AF\u062A\u0650 \u0632\u0646\u062F\u06AF\u06CC \u06A9\u06D2 \u0627\u0639\u062F\u0627\u062F \u0648 \u0634\u0645\u0627\u0631 \u062D\u0627\u0635\u0644 \u06A9\u0631\u06CC\u06BA",
     emailUpdatesAriaLabel: "\u0645\u0627\u06C1\u0627\u0646\u06C1 \u062A\u0646\u062E\u0648\u0627\u06C1 \u0627\u0648\u0631 \u0644\u0627\u06AF\u062A\u0650 \u0632\u0646\u062F\u06AF\u06CC \u06A9\u06CC \u0627\u067E\u0688\u06CC\u0679\u0633 \u06A9\u06D2 \u0644\u06CC\u06D2 \u0627\u06CC \u0645\u06CC\u0644 \u0627\u06CC\u0688\u0631\u06CC\u0633",
     subscribe: "\u0633\u0628\u0633\u06A9\u0631\u0627\u0626\u0628 \u06A9\u0631\u06CC\u06BA",
-    subscribed: "\u0633\u0628\u0633\u06A9\u0631\u0627\u0626\u0628 \u06C1\u0648 \u06AF\u06CC\u0627! \u0645\u0627\u06C1\u0627\u0646\u06C1 \u0627\u067E\u0688\u06CC\u0679\u0633 \u0622\u067E \u06A9\u06D2 \u0627\u0646 \u0628\u0627\u06A9\u0633 \u0645\u06CC\u06BA \u0622\u0626\u06CC\u06BA \u06AF\u06CC\u06D4",
+    subscribed: "\u0633\u0628\u0633\u06A9\u0631\u0627\u0626\u0628 \u06C1\u0648 \u06AF\u06CC\u0627! \u06C1\u0641\u062A\u06C1 \u0648\u0627\u0631 \u0627\u067E\u0688\u06CC\u0679\u0633 \u0622\u067E \u06A9\u06D2 \u0627\u0646 \u0628\u0627\u06A9\u0633 \u0645\u06CC\u06BA \u0622\u0626\u06CC\u06BA \u06AF\u06CC\u06D4",
     invalidEmail: "\u0628\u0631\u0627\u06C1 \u06A9\u0631\u0645 \u0627\u06CC\u06A9 \u062F\u0631\u0633\u062A \u0627\u06CC \u0645\u06CC\u0644 \u0627\u06CC\u0688\u0631\u06CC\u0633 \u062F\u0631\u062C \u06A9\u0631\u06CC\u06BA\u06D4",
     subscribeFailed: "\u0633\u0628\u0633\u06A9\u0631\u067E\u0634\u0646 \u0646\u0627\u06A9\u0627\u0645 \u0631\u06C1\u06CC\u06D4 \u0628\u0631\u0627\u06C1 \u06A9\u0631\u0645 \u062F\u0648\u0628\u0627\u0631\u06C1 \u06A9\u0648\u0634\u0634 \u06A9\u0631\u06CC\u06BA\u06D4",
-    followLivworthy: "LivWorthy \u06A9\u0648 \u0641\u0627\u0644\u0648 \u06A9\u0631\u06CC\u06BA"
+    followLivworthy: "LivWorthy \u06A9\u0648 \u0641\u0627\u0644\u0648 \u06A9\u0631\u06CC\u06BA",
+    shareThisPage: "\u06CC\u06C1 \u0635\u0641\u062D\u06C1 \u0634\u06CC\u0626\u0631 \u06A9\u0631\u06CC\u06BA",
+    closeSharePanel: "\u0634\u06CC\u0626\u0631 \u067E\u06CC\u0646\u0644 \u0628\u0646\u062F \u06A9\u0631\u06CC\u06BA",
+    sharePageBlurb: "\u06CC\u06C1 \u0627\u0639\u062F\u0627\u062F \u06A9\u0633\u06CC \u0627\u06CC\u0633\u06D2 \u0634\u062E\u0635 \u06A9\u0648 \u0628\u06BE\u06CC\u062C\u06CC\u06BA \u062C\u0648 \u062A\u0646\u062E\u0648\u0627\u06C1\u060C \u0634\u06C1\u0631 \u06CC\u0627 \u0645\u0646\u062A\u0642\u0644\u06CC \u06A9\u0627 \u0641\u06CC\u0635\u0644\u06C1 \u06A9\u0631 \u0631\u06C1\u0627 \u06C1\u06D2\u06D4",
+    copyLink: "\u0644\u0646\u06A9 \u06A9\u0627\u067E\u06CC \u06A9\u0631\u06CC\u06BA",
+    followTagline: "\u0631\u0648\u0632\u0627\u0646\u06C1 \u062A\u0646\u062E\u0648\u0627\u06C1\u060C \u06A9\u0631\u0627\u06CC\u06C1 \u0627\u0648\u0631 \u067E\u06CC\u0633\u06D2 \u06A9\u06D2 \u0627\u0639\u062F\u0627\u062F",
+    linkCopied: "\u0644\u0646\u06A9 \u06A9\u0627\u067E\u06CC \u06C1\u0648 \u06AF\u06CC\u0627\u06D4",
+    nativeShareUnavailable: "\u06CC\u06C1\u0627\u06BA \u0646\u06CC\u0679\u0648 \u0634\u06CC\u0626\u0631 \u062F\u0633\u062A\u06CC\u0627\u0628 \u0646\u06C1\u06CC\u06BA \u2014 \u0646\u06CC\u0686\u06D2 \u0648\u0627\u0644\u0627 \u0628\u0679\u0646 \u0627\u0633\u062A\u0639\u0645\u0627\u0644 \u06A9\u0631\u06CC\u06BA \u06CC\u0627 \u0644\u0646\u06A9 \u06A9\u0627\u067E\u06CC \u06A9\u0631\u06CC\u06BA\u06D4",
+    downloadedSummary: "\u0646\u062A\u06CC\u062C\u06C1 \u06A9\u0627\u0631\u0688 (PNG) \u0627\u0648\u0631 \u062E\u0644\u0627\u0635\u06C1 \u0688\u0627\u0624\u0646 \u0644\u0648\u0688 \u06C1\u0648 \u06AF\u06CC\u0627\u06D4",
+    shareButton: "\u0634\u06CC\u0626\u0631 \u06A9\u0631\u06CC\u06BA",
+    downloadButton: "\u0688\u0627\u0624\u0646 \u0644\u0648\u0688"
   },
   footer: {
     aboutDesc: "\u0644\u06CC\u0648 \u0648\u0631\u062F\u06CC \u0627\u06CC\u06A9 \u0622\u0632\u0627\u062F \u0645\u0627\u0644\u06CC\u0627\u062A\u06CC \u062A\u062C\u0632\u06CC\u0627\u062A\u06CC \u067E\u0644\u06CC\u0679 \u0641\u0627\u0631\u0645 \u06C1\u06D2 \u062C\u0648 \u0628\u06CC\u0646 \u0627\u0644\u0627\u0642\u0648\u0627\u0645\u06CC \u062A\u0646\u062E\u0648\u0627\u06C1\u0648\u06BA\u060C \u0679\u06CC\u06A9\u0633\u0648\u06BA \u0627\u0648\u0631 \u0634\u06C1\u0631\u06CC \u0627\u062E\u0631\u0627\u062C\u0627\u062A\u0650 \u0632\u0646\u062F\u06AF\u06CC \u06A9\u06D2 \u0644\u06CC\u06D2 \u0642\u0637\u0639\u06CC \u0627\u0648\u0631 \u0631\u06CC\u0627\u0636\u06CC\u0627\u062A\u06CC \u062D\u0633\u0627\u0628 \u06A9\u062A\u0627\u0628 \u0641\u0631\u0627\u06C1\u0645 \u06A9\u0631\u062A\u0627 \u06C1\u06D2\u06D4",
@@ -14045,10 +14436,20 @@ var zhDictionary = {
     monthlyUpdates: "\u6BCF\u6708\u83B7\u53D6\u60A8\u6240\u5728\u57CE\u5E02\u7684\u6700\u65B0\u85AA\u8D44\u548C\u751F\u6D3B\u6210\u672C\u6570\u636E",
     emailUpdatesAriaLabel: "\u7528\u4E8E\u63A5\u6536\u6BCF\u6708\u85AA\u8D44\u548C\u751F\u6D3B\u6210\u672C\u66F4\u65B0\u7684\u7535\u5B50\u90AE\u4EF6\u5730\u5740",
     subscribe: "\u8BA2\u9605",
-    subscribed: "\u8BA2\u9605\u6210\u529F\uFF01\u6BCF\u6708\u66F4\u65B0\u5C06\u53D1\u9001\u5230\u60A8\u7684\u6536\u4EF6\u7BB1\u3002",
+    subscribed: "\u8BA2\u9605\u6210\u529F\uFF01\u6BCF\u5468\u66F4\u65B0\u5C06\u53D1\u9001\u5230\u60A8\u7684\u6536\u4EF6\u7BB1\u3002",
     invalidEmail: "\u8BF7\u8F93\u5165\u6709\u6548\u7684\u7535\u5B50\u90AE\u4EF6\u5730\u5740\u3002",
     subscribeFailed: "\u8BA2\u9605\u5931\u8D25\u3002\u8BF7\u91CD\u8BD5\u3002",
-    followLivworthy: "\u5173\u6CE8 LivWorthy"
+    followLivworthy: "\u5173\u6CE8 LivWorthy",
+    shareThisPage: "\u5206\u4EAB\u6B64\u9875\u9762",
+    closeSharePanel: "\u5173\u95ED\u5206\u4EAB\u9762\u677F",
+    sharePageBlurb: "\u628A\u8FD9\u4E9B\u6570\u5B57\u53D1\u7ED9\u6B63\u5728\u51B3\u5B9A\u5DE5\u8D44\u3001\u57CE\u5E02\u6216\u642C\u5BB6\u7684\u4EBA\u3002",
+    copyLink: "\u590D\u5236\u94FE\u63A5",
+    followTagline: "\u6BCF\u65E5\u5DE5\u8D44\u3001\u79DF\u91D1\u548C\u91D1\u94B1\u6570\u5B57",
+    linkCopied: "\u94FE\u63A5\u5DF2\u590D\u5236\u3002",
+    nativeShareUnavailable: "\u6B64\u5904\u65E0\u6CD5\u4F7F\u7528\u7CFB\u7EDF\u5206\u4EAB\u2014\u2014\u8BF7\u4F7F\u7528\u4E0B\u65B9\u6309\u94AE\u6216\u590D\u5236\u94FE\u63A5\u3002",
+    downloadedSummary: "\u7ED3\u679C\u5361\uFF08PNG\uFF09\u548C\u6458\u8981\u5DF2\u4E0B\u8F7D\u3002",
+    shareButton: "\u5206\u4EAB",
+    downloadButton: "\u4E0B\u8F7D"
   },
   footer: {
     aboutDesc: "LivWorthy \u662F\u4E00\u4E2A\u72EC\u7ACB\u7684\u5168\u7403\u8D22\u52A1\u60C5\u62A5\u5F15\u64CE\uFF0C\u4E3A\u56FD\u9645\u85AA\u916C\u3001\u6CD5\u5B9A\u4E2A\u7A0E\u53CA\u90FD\u4F1A\u751F\u6D3B\u6210\u672C\u63D0\u4F9B\u4E25\u683C\u7684\u786E\u5B9A\u6027\u6570\u5B66\u6D4B\u7B97\u3002",
@@ -14331,10 +14732,20 @@ var jaDictionary = {
     monthlyUpdates: "\u6BCE\u6708\u3001\u3042\u306A\u305F\u306E\u90FD\u5E02\u306E\u6700\u65B0\u306E\u7D66\u4E0E\u3068\u751F\u6D3B\u8CBB\u30C7\u30FC\u30BF\u3092\u53D7\u3051\u53D6\u308C\u307E\u3059",
     emailUpdatesAriaLabel: "\u6BCE\u6708\u306E\u7D66\u4E0E\u3068\u751F\u6D3B\u8CBB\u306E\u66F4\u65B0\u3092\u53D7\u3051\u53D6\u308B\u30E1\u30FC\u30EB\u30A2\u30C9\u30EC\u30B9",
     subscribe: "\u767B\u9332\u3059\u308B",
-    subscribed: "\u767B\u9332\u304C\u5B8C\u4E86\u3057\u307E\u3057\u305F\uFF01\u6BCE\u6708\u306E\u66F4\u65B0\u304C\u53D7\u4FE1\u30C8\u30EC\u30A4\u306B\u5C4A\u304D\u307E\u3059\u3002",
+    subscribed: "\u767B\u9332\u304C\u5B8C\u4E86\u3057\u307E\u3057\u305F\uFF01\u6BCE\u9031\u306E\u66F4\u65B0\u304C\u53D7\u4FE1\u30C8\u30EC\u30A4\u306B\u5C4A\u304D\u307E\u3059\u3002",
     invalidEmail: "\u6709\u52B9\u306A\u30E1\u30FC\u30EB\u30A2\u30C9\u30EC\u30B9\u3092\u5165\u529B\u3057\u3066\u304F\u3060\u3055\u3044\u3002",
     subscribeFailed: "\u767B\u9332\u306B\u5931\u6557\u3057\u307E\u3057\u305F\u3002\u3082\u3046\u4E00\u5EA6\u304A\u8A66\u3057\u304F\u3060\u3055\u3044\u3002",
-    followLivworthy: "LivWorthy\u3092\u30D5\u30A9\u30ED\u30FC"
+    followLivworthy: "LivWorthy\u3092\u30D5\u30A9\u30ED\u30FC",
+    shareThisPage: "\u3053\u306E\u30DA\u30FC\u30B8\u3092\u5171\u6709",
+    closeSharePanel: "\u5171\u6709\u30D1\u30CD\u30EB\u3092\u9589\u3058\u308B",
+    sharePageBlurb: "\u7D66\u6599\u3084\u90FD\u5E02\u3001\u5F15\u3063\u8D8A\u3057\u3092\u691C\u8A0E\u3057\u3066\u3044\u308B\u4EBA\u306B\u3053\u306E\u6570\u5B57\u3092\u9001\u308A\u307E\u3057\u3087\u3046\u3002",
+    copyLink: "\u30EA\u30F3\u30AF\u3092\u30B3\u30D4\u30FC",
+    followTagline: "\u7D66\u6599\u30FB\u5BB6\u8CC3\u30FB\u304A\u91D1\u306E\u6570\u5B57\u3092\u6BCE\u65E5",
+    linkCopied: "\u30EA\u30F3\u30AF\u3092\u30B3\u30D4\u30FC\u3057\u307E\u3057\u305F\u3002",
+    nativeShareUnavailable: "\u3053\u3053\u3067\u306F\u30CD\u30A4\u30C6\u30A3\u30D6\u5171\u6709\u304C\u4F7F\u3048\u307E\u305B\u3093\u3002\u4E0B\u306E\u30DC\u30BF\u30F3\u3092\u4F7F\u3046\u304B\u3001\u30EA\u30F3\u30AF\u3092\u30B3\u30D4\u30FC\u3057\u3066\u304F\u3060\u3055\u3044\u3002",
+    downloadedSummary: "\u7D50\u679C\u30AB\u30FC\u30C9\uFF08PNG\uFF09\u3068\u8981\u7D04\u3092\u30C0\u30A6\u30F3\u30ED\u30FC\u30C9\u3057\u307E\u3057\u305F\u3002",
+    shareButton: "\u5171\u6709",
+    downloadButton: "\u30C0\u30A6\u30F3\u30ED\u30FC\u30C9"
   },
   footer: {
     aboutDesc: "LivWorthy\u306F\u3001\u56FD\u969B\u7684\u306A\u7D66\u4E0E\u3001\u6CD5\u5B9A\u7A0E\u5236\u3001\u90FD\u5E02\u751F\u6D3B\u8CBB\u306E\u6570\u7406\u78BA\u5B9A\u8A08\u7B97\u3092\u63D0\u4F9B\u3059\u308B\u72EC\u7ACB\u7CFB\u30D5\u30A3\u30F3\u30C6\u30C3\u30AF\u77E5\u898B\u30A8\u30F3\u30B8\u30F3\u3067\u3059\u3002",
@@ -14609,10 +15020,20 @@ var itDictionary = {
     monthlyUpdates: "Ricevi ogni mese dati aggiornati su stipendi e costo della vita nella tua citt\xE0",
     emailUpdatesAriaLabel: "Indirizzo e-mail per gli aggiornamenti mensili su stipendi e costo della vita",
     subscribe: "Iscriviti",
-    subscribed: "Iscrizione completata! Gli aggiornamenti mensili arriveranno nella tua casella e-mail.",
+    subscribed: "Iscrizione completata! Gli aggiornamenti settimanali arriveranno nella tua casella e-mail.",
     invalidEmail: "Inserisci un indirizzo e-mail valido.",
     subscribeFailed: "Iscrizione non riuscita. Riprova.",
-    followLivworthy: "Segui LivWorthy"
+    followLivworthy: "Segui LivWorthy",
+    shareThisPage: "Condividi questa pagina",
+    closeSharePanel: "Chiudi il pannello di condivisione",
+    sharePageBlurb: "Invia questi numeri a chi sta decidendo su stipendio, citt\xE0 o trasferimento.",
+    copyLink: "Copia link",
+    followTagline: "numeri quotidiani su stipendio, affitto e denaro",
+    linkCopied: "Link copiato.",
+    nativeShareUnavailable: "La condivisione nativa non \xE8 disponibile qui: usa un pulsante qui sotto o copia il link.",
+    downloadedSummary: "Scheda risultato (PNG) e riepilogo scaricati.",
+    shareButton: "Condividi",
+    downloadButton: "Scarica"
   },
   footer: {
     aboutDesc: "LivWorthy \xE8 la piattaforma indipendente di intelligence economica e retributiva per professionisti, espatriati e aziende.",
@@ -14895,10 +15316,20 @@ var nlDictionary = {
     monthlyUpdates: "Ontvang elke maand bijgewerkte salaris- en kosten-van-levensonderhoudgegevens voor uw stad",
     emailUpdatesAriaLabel: "E-mailadres voor maandelijkse updates over salaris en kosten van levensonderhoud",
     subscribe: "Abonneren",
-    subscribed: "Geabonneerd! De maandelijkse updates ontvangt u in uw inbox.",
+    subscribed: "Geabonneerd! De wekelijkse updates ontvangt u in uw inbox.",
     invalidEmail: "Voer een geldig e-mailadres in.",
     subscribeFailed: "Abonneren mislukt. Probeer het opnieuw.",
-    followLivworthy: "Volg LivWorthy"
+    followLivworthy: "Volg LivWorthy",
+    shareThisPage: "Deel deze pagina",
+    closeSharePanel: "Deelpaneel sluiten",
+    sharePageBlurb: "Stuur deze cijfers naar iemand die beslist over salaris, stad of verhuizing.",
+    copyLink: "Link kopi\xEBren",
+    followTagline: "dagelijkse salaris-, huur- en geldcijfers",
+    linkCopied: "Link gekopieerd.",
+    nativeShareUnavailable: "Native delen is hier niet beschikbaar \u2014 gebruik een knop hieronder of kopieer de link.",
+    downloadedSummary: "Resultaatkaart (PNG) en samenvatting gedownload.",
+    shareButton: "Delen",
+    downloadButton: "Downloaden"
   },
   footer: {
     aboutDesc: "LivWorthy is het onafhankelijke platform voor salaris- en leefkostenintelligentie voor expats en professionals.",
@@ -15181,10 +15612,20 @@ var fiDictionary = {
     monthlyUpdates: "Saat joka kuukausi p\xE4ivitetyt palkka- ja elinkustannustiedot kaupungistasi",
     emailUpdatesAriaLabel: "S\xE4hk\xF6postiosoite kuukausittaisia palkka- ja elinkustannusp\xE4ivityksi\xE4 varten",
     subscribe: "Tilaa",
-    subscribed: "Tilattu! Kuukausip\xE4ivitykset saapuvat s\xE4hk\xF6postiisi.",
+    subscribed: "Tilattu! Viikkop\xE4ivitykset saapuvat s\xE4hk\xF6postiisi.",
     invalidEmail: "Sy\xF6t\xE4 kelvollinen s\xE4hk\xF6postiosoite.",
     subscribeFailed: "Tilaus ep\xE4onnistui. Yrit\xE4 uudelleen.",
-    followLivworthy: "Seuraa LivWorthy\xE4"
+    followLivworthy: "Seuraa LivWorthy\xE4",
+    shareThisPage: "Jaa t\xE4m\xE4 sivu",
+    closeSharePanel: "Sulje jakopaneeli",
+    sharePageBlurb: "L\xE4het\xE4 n\xE4m\xE4 luvut jollekin, joka p\xE4\xE4tt\xE4\xE4 palkasta, kaupungista tai muutosta.",
+    copyLink: "Kopioi linkki",
+    followTagline: "p\xE4ivitt\xE4iset palkka-, vuokra- ja rahaluvut",
+    linkCopied: "Linkki kopioitu.",
+    nativeShareUnavailable: "Natiivi jakaminen ei ole k\xE4ytett\xE4viss\xE4 t\xE4\xE4ll\xE4 \u2014 k\xE4yt\xE4 alla olevaa painiketta tai kopioi linkki.",
+    downloadedSummary: "Tuloskortti (PNG) ja yhteenveto ladattu.",
+    shareButton: "Jaa",
+    downloadButton: "Lataa"
   },
   footer: {
     aboutDesc: "LivWorthy on riippumaton talousanalyysialusta kansainv\xE4listen palkkojen, verojen ja elinkustannusten deterministisiin laskelmiin.",
@@ -15467,10 +15908,20 @@ var koDictionary = {
     monthlyUpdates: "\uB9E4\uB2EC \uAC70\uC8FC \uB3C4\uC2DC\uC758 \uCD5C\uC2E0 \uAE09\uC5EC \uBC0F \uC0DD\uD65C\uBE44 \uB370\uC774\uD130\uB97C \uBC1B\uC544\uBCF4\uC138\uC694",
     emailUpdatesAriaLabel: "\uC6D4\uAC04 \uAE09\uC5EC \uBC0F \uC0DD\uD65C\uBE44 \uC5C5\uB370\uC774\uD2B8\uB97C \uBC1B\uC744 \uC774\uBA54\uC77C \uC8FC\uC18C",
     subscribe: "\uAD6C\uB3C5\uD558\uAE30",
-    subscribed: "\uAD6C\uB3C5\uC774 \uC644\uB8CC\uB418\uC5C8\uC2B5\uB2C8\uB2E4! \uC6D4\uAC04 \uC5C5\uB370\uC774\uD2B8\uAC00 \uBC1B\uC740\uD3B8\uC9C0\uD568\uC73C\uB85C \uC804\uC1A1\uB429\uB2C8\uB2E4.",
+    subscribed: "\uAD6C\uB3C5\uC774 \uC644\uB8CC\uB418\uC5C8\uC2B5\uB2C8\uB2E4! \uC8FC\uAC04 \uC5C5\uB370\uC774\uD2B8\uAC00 \uBC1B\uC740\uD3B8\uC9C0\uD568\uC73C\uB85C \uC804\uC1A1\uB429\uB2C8\uB2E4.",
     invalidEmail: "\uC720\uD6A8\uD55C \uC774\uBA54\uC77C \uC8FC\uC18C\uB97C \uC785\uB825\uD558\uC138\uC694.",
     subscribeFailed: "\uAD6C\uB3C5\uC5D0 \uC2E4\uD328\uD588\uC2B5\uB2C8\uB2E4. \uB2E4\uC2DC \uC2DC\uB3C4\uD574 \uC8FC\uC138\uC694.",
-    followLivworthy: "LivWorthy \uD314\uB85C\uC6B0\uD558\uAE30"
+    followLivworthy: "LivWorthy \uD314\uB85C\uC6B0\uD558\uAE30",
+    shareThisPage: "\uC774 \uD398\uC774\uC9C0 \uACF5\uC720\uD558\uAE30",
+    closeSharePanel: "\uACF5\uC720 \uD328\uB110 \uB2EB\uAE30",
+    sharePageBlurb: "\uAE09\uC5EC, \uB3C4\uC2DC, \uC774\uC0AC\uB97C \uACB0\uC815\uD558\uB294 \uC0AC\uB78C\uC5D0\uAC8C \uC774 \uC22B\uC790\uB97C \uBCF4\uB0B4\uC138\uC694.",
+    copyLink: "\uB9C1\uD06C \uBCF5\uC0AC",
+    followTagline: "\uB9E4\uC77C \uAE09\uC5EC, \uC784\uB300\uB8CC, \uB3C8 \uAD00\uB828 \uC22B\uC790",
+    linkCopied: "\uB9C1\uD06C\uAC00 \uBCF5\uC0AC\uB418\uC5C8\uC2B5\uB2C8\uB2E4.",
+    nativeShareUnavailable: "\uC5EC\uAE30\uC11C\uB294 \uAE30\uBCF8 \uACF5\uC720\uB97C \uC0AC\uC6A9\uD560 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4. \uC544\uB798 \uBC84\uD2BC\uC744 \uC0AC\uC6A9\uD558\uAC70\uB098 \uB9C1\uD06C\uB97C \uBCF5\uC0AC\uD558\uC138\uC694.",
+    downloadedSummary: "\uACB0\uACFC \uCE74\uB4DC(PNG)\uC640 \uC694\uC57D\uC744 \uB2E4\uC6B4\uB85C\uB4DC\uD588\uC2B5\uB2C8\uB2E4.",
+    shareButton: "\uACF5\uC720",
+    downloadButton: "\uB2E4\uC6B4\uB85C\uB4DC"
   },
   footer: {
     aboutDesc: "LivWorthy\uB294 \uAE00\uB85C\uBC8C \uC778\uC7AC, \uC8FC\uC7AC\uC6D0, \uD574\uC678 \uCDE8\uC5C5\uC790\uB97C \uC704\uD55C \uB3C5\uB9BD\uC801\uC774\uACE0 \uAC1D\uAD00\uC801\uC778 \uC5F0\uBD09\xB7\uC138\uAE08\xB7\uC0DD\uD65C\uBE44 \uC778\uD154\uB9AC\uC804\uC2A4 \uD50C\uB7AB\uD3FC\uC785\uB2C8\uB2E4.",
@@ -15745,10 +16196,20 @@ var ruDictionary = {
     monthlyUpdates: "\u041F\u043E\u043B\u0443\u0447\u0430\u0439\u0442\u0435 \u043A\u0430\u0436\u0434\u044B\u0439 \u043C\u0435\u0441\u044F\u0446 \u043E\u0431\u043D\u043E\u0432\u043B\u0451\u043D\u043D\u044B\u0435 \u0434\u0430\u043D\u043D\u044B\u0435 \u043E \u0437\u0430\u0440\u043F\u043B\u0430\u0442\u0430\u0445 \u0438 \u0441\u0442\u043E\u0438\u043C\u043E\u0441\u0442\u0438 \u0436\u0438\u0437\u043D\u0438 \u0432 \u0432\u0430\u0448\u0435\u043C \u0433\u043E\u0440\u043E\u0434\u0435",
     emailUpdatesAriaLabel: "\u0410\u0434\u0440\u0435\u0441 \u044D\u043B\u0435\u043A\u0442\u0440\u043E\u043D\u043D\u043E\u0439 \u043F\u043E\u0447\u0442\u044B \u0434\u043B\u044F \u0435\u0436\u0435\u043C\u0435\u0441\u044F\u0447\u043D\u044B\u0445 \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0439 \u043E \u0437\u0430\u0440\u043F\u043B\u0430\u0442\u0430\u0445 \u0438 \u0441\u0442\u043E\u0438\u043C\u043E\u0441\u0442\u0438 \u0436\u0438\u0437\u043D\u0438",
     subscribe: "\u041F\u043E\u0434\u043F\u0438\u0441\u0430\u0442\u044C\u0441\u044F",
-    subscribed: "\u041F\u043E\u0434\u043F\u0438\u0441\u043A\u0430 \u043E\u0444\u043E\u0440\u043C\u043B\u0435\u043D\u0430! \u0415\u0436\u0435\u043C\u0435\u0441\u044F\u0447\u043D\u044B\u0435 \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F \u0431\u0443\u0434\u0443\u0442 \u043F\u0440\u0438\u0445\u043E\u0434\u0438\u0442\u044C \u043D\u0430 \u0432\u0430\u0448\u0443 \u043F\u043E\u0447\u0442\u0443.",
+    subscribed: "\u041F\u043E\u0434\u043F\u0438\u0441\u043A\u0430 \u043E\u0444\u043E\u0440\u043C\u043B\u0435\u043D\u0430! \u0415\u0436\u0435\u043D\u0435\u0434\u0435\u043B\u044C\u043D\u044B\u0435 \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F \u0431\u0443\u0434\u0443\u0442 \u043F\u0440\u0438\u0445\u043E\u0434\u0438\u0442\u044C \u043D\u0430 \u0432\u0430\u0448\u0443 \u043F\u043E\u0447\u0442\u0443.",
     invalidEmail: "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0442\u0435\u043B\u044C\u043D\u044B\u0439 \u0430\u0434\u0440\u0435\u0441 \u044D\u043B\u0435\u043A\u0442\u0440\u043E\u043D\u043D\u043E\u0439 \u043F\u043E\u0447\u0442\u044B.",
     subscribeFailed: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043E\u0444\u043E\u0440\u043C\u0438\u0442\u044C \u043F\u043E\u0434\u043F\u0438\u0441\u043A\u0443. \u041F\u043E\u043F\u0440\u043E\u0431\u0443\u0439\u0442\u0435 \u0435\u0449\u0451 \u0440\u0430\u0437.",
-    followLivworthy: "\u041F\u043E\u0434\u043F\u0438\u0448\u0438\u0442\u0435\u0441\u044C \u043D\u0430 LivWorthy"
+    followLivworthy: "\u041F\u043E\u0434\u043F\u0438\u0448\u0438\u0442\u0435\u0441\u044C \u043D\u0430 LivWorthy",
+    shareThisPage: "\u041F\u043E\u0434\u0435\u043B\u0438\u0442\u044C\u0441\u044F \u044D\u0442\u043E\u0439 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0435\u0439",
+    closeSharePanel: "\u0417\u0430\u043A\u0440\u044B\u0442\u044C \u043F\u0430\u043D\u0435\u043B\u044C",
+    sharePageBlurb: "\u041E\u0442\u043F\u0440\u0430\u0432\u044C\u0442\u0435 \u044D\u0442\u0438 \u0446\u0438\u0444\u0440\u044B \u0442\u043E\u043C\u0443, \u043A\u0442\u043E \u0440\u0435\u0448\u0430\u0435\u0442 \u0432\u043E\u043F\u0440\u043E\u0441 \u043E \u0437\u0430\u0440\u043F\u043B\u0430\u0442\u0435, \u0433\u043E\u0440\u043E\u0434\u0435 \u0438\u043B\u0438 \u043F\u0435\u0440\u0435\u0435\u0437\u0434\u0435.",
+    copyLink: "\u041A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u0441\u0441\u044B\u043B\u043A\u0443",
+    followTagline: "\u0435\u0436\u0435\u0434\u043D\u0435\u0432\u043D\u044B\u0435 \u0446\u0438\u0444\u0440\u044B \u043E \u0437\u0430\u0440\u043F\u043B\u0430\u0442\u0435, \u0430\u0440\u0435\u043D\u0434\u0435 \u0438 \u0434\u0435\u043D\u044C\u0433\u0430\u0445",
+    linkCopied: "\u0421\u0441\u044B\u043B\u043A\u0430 \u0441\u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u043D\u0430.",
+    nativeShareUnavailable: "\u0421\u0438\u0441\u0442\u0435\u043C\u043D\u044B\u0439 \u0434\u043E\u0441\u0442\u0443\u043F \u0437\u0434\u0435\u0441\u044C \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u0435\u043D \u2014 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0439\u0442\u0435 \u043A\u043D\u043E\u043F\u043A\u0443 \u043D\u0438\u0436\u0435 \u0438\u043B\u0438 \u0441\u043A\u043E\u043F\u0438\u0440\u0443\u0439\u0442\u0435 \u0441\u0441\u044B\u043B\u043A\u0443.",
+    downloadedSummary: "\u041A\u0430\u0440\u0442\u043E\u0447\u043A\u0430 \u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u0430 (PNG) \u0438 \u0441\u0432\u043E\u0434\u043A\u0430 \u0437\u0430\u0433\u0440\u0443\u0436\u0435\u043D\u044B.",
+    shareButton: "\u041F\u043E\u0434\u0435\u043B\u0438\u0442\u044C\u0441\u044F",
+    downloadButton: "\u0421\u043A\u0430\u0447\u0430\u0442\u044C"
   },
   footer: {
     aboutDesc: "LivWorthy \u043F\u0440\u0435\u0434\u043E\u0441\u0442\u0430\u0432\u043B\u044F\u0435\u0442 \u0434\u0435\u0442\u0435\u0440\u043C\u0438\u043D\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0439 \u0430\u043D\u0430\u043B\u0438\u0437 \u043F\u043E\u043A\u0443\u043F\u0430\u0442\u0435\u043B\u044C\u043D\u043E\u0439 \u0441\u043F\u043E\u0441\u043E\u0431\u043D\u043E\u0441\u0442\u0438, \u043D\u0430\u043B\u043E\u0433\u043E\u043E\u0431\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u0438 \u0441\u0442\u043E\u0438\u043C\u043E\u0441\u0442\u0438 \u0436\u0438\u0437\u043D\u0438 \u0432 \u0433\u043E\u0440\u043E\u0434\u0430\u0445 \u043C\u0438\u0440\u0430.",
@@ -16031,10 +16492,20 @@ var trDictionary = {
     monthlyUpdates: "\u015Eehriniz i\xE7in g\xFCncel maa\u015F ve ya\u015Fam maliyeti verilerini her ay al\u0131n",
     emailUpdatesAriaLabel: "Ayl\u0131k maa\u015F ve ya\u015Fam maliyeti g\xFCncellemeleri i\xE7in e-posta adresi",
     subscribe: "Abone olun",
-    subscribed: "Abone oldunuz! Ayl\u0131k g\xFCncellemeler gelen kutunuza g\xF6nderilecektir.",
+    subscribed: "Abone oldunuz! Haftal\u0131k g\xFCncellemeler gelen kutunuza g\xF6nderilecektir.",
     invalidEmail: "L\xFCtfen ge\xE7erli bir e-posta adresi girin.",
     subscribeFailed: "Abonelik ba\u015Far\u0131s\u0131z oldu. L\xFCtfen tekrar deneyin.",
-    followLivworthy: "LivWorthy'yi takip edin"
+    followLivworthy: "LivWorthy'yi takip edin",
+    shareThisPage: "Bu sayfay\u0131 payla\u015F",
+    closeSharePanel: "Payla\u015F\u0131m panelini kapat",
+    sharePageBlurb: "Bu rakamlar\u0131 maa\u015F, \u015Fehir veya ta\u015F\u0131nma karar\u0131 veren birine g\xF6nderin.",
+    copyLink: "Ba\u011Flant\u0131y\u0131 kopyala",
+    followTagline: "g\xFCnl\xFCk maa\u015F, kira ve para rakamlar\u0131",
+    linkCopied: "Ba\u011Flant\u0131 kopyaland\u0131.",
+    nativeShareUnavailable: "Yerel payla\u015F\u0131m burada kullan\u0131lam\u0131yor \u2014 a\u015Fa\u011F\u0131daki d\xFC\u011Fmeyi kullan\u0131n veya ba\u011Flant\u0131y\u0131 kopyalay\u0131n.",
+    downloadedSummary: "Sonu\xE7 kart\u0131 (PNG) ve \xF6zet indirildi.",
+    shareButton: "Payla\u015F",
+    downloadButton: "\u0130ndir"
   },
   footer: {
     aboutDesc: "LivWorthy, k\xFCresel \u015Fehirlerde al\u0131m g\xFCc\xFC, vergi ve ya\u015Fam maliyeti \xFCzerine deterministik zeka sunar.",
@@ -16309,10 +16780,20 @@ var plDictionary = {
     monthlyUpdates: "Otrzymuj co miesi\u0105c aktualne dane o wynagrodzeniach i kosztach \u017Cycia w swoim mie\u015Bcie",
     emailUpdatesAriaLabel: "Adres e-mail do comiesi\u0119cznych aktualizacji o wynagrodzeniach i kosztach \u017Cycia",
     subscribe: "Zapisz si\u0119",
-    subscribed: "Zapisano! Comiesi\u0119czne aktualizacje b\u0119d\u0105 trafia\u0107 na Twoj\u0105 skrzynk\u0119.",
+    subscribed: "Zapisano! Cotygodniowe aktualizacje b\u0119d\u0105 trafia\u0107 na Twoj\u0105 skrzynk\u0119.",
     invalidEmail: "Wprowad\u017A prawid\u0142owy adres e-mail.",
     subscribeFailed: "Zapis nie powi\xF3d\u0142 si\u0119. Spr\xF3buj ponownie.",
-    followLivworthy: "Obserwuj LivWorthy"
+    followLivworthy: "Obserwuj LivWorthy",
+    shareThisPage: "Udost\u0119pnij t\u0119 stron\u0119",
+    closeSharePanel: "Zamknij panel udost\u0119pniania",
+    sharePageBlurb: "Wy\u015Blij te liczby komu\u015B, kto decyduje o wynagrodzeniu, mie\u015Bcie lub przeprowadzce.",
+    copyLink: "Kopiuj link",
+    followTagline: "codzienne liczby o wynagrodzeniu, czynszu i pieni\u0105dzach",
+    linkCopied: "Link skopiowany.",
+    nativeShareUnavailable: "Udost\u0119pnianie systemowe nie jest tu dost\u0119pne \u2014 u\u017Cyj przycisku poni\u017Cej lub skopiuj link.",
+    downloadedSummary: "Karta wynik\xF3w (PNG) i podsumowanie pobrane.",
+    shareButton: "Udost\u0119pnij",
+    downloadButton: "Pobierz"
   },
   footer: {
     aboutDesc: "LivWorthy dostarcza rzetelne analizy si\u0142y nabywczej, obci\u0105\u017Ce\u0144 podatkowych i koszt\xF3w \u017Cycia na \u015Bwiecie.",
@@ -16587,10 +17068,20 @@ var idDictionary = {
     monthlyUpdates: "Dapatkan data gaji & biaya hidup terbaru untuk kota Anda setiap bulan",
     emailUpdatesAriaLabel: "Alamat email untuk pembaruan gaji dan biaya hidup bulanan",
     subscribe: "Berlangganan",
-    subscribed: "Berhasil berlangganan! Pembaruan bulanan akan dikirim ke kotak masuk Anda.",
+    subscribed: "Berhasil berlangganan! Pembaruan mingguan akan dikirim ke kotak masuk Anda.",
     invalidEmail: "Masukkan alamat email yang valid.",
     subscribeFailed: "Langganan gagal. Silakan coba lagi.",
-    followLivworthy: "Ikuti LivWorthy"
+    followLivworthy: "Ikuti LivWorthy",
+    shareThisPage: "Bagikan halaman ini",
+    closeSharePanel: "Tutup panel bagikan",
+    sharePageBlurb: "Kirim angka-angka ini ke seseorang yang memutuskan soal gaji, kota, atau pindah.",
+    copyLink: "Salin tautan",
+    followTagline: "angka gaji, sewa, dan uang setiap hari",
+    linkCopied: "Tautan tersalin.",
+    nativeShareUnavailable: "Berbagi bawaan tidak tersedia di sini \u2014 gunakan tombol di bawah atau salin tautannya.",
+    downloadedSummary: "Kartu hasil (PNG) dan ringkasan terunduh.",
+    shareButton: "Bagikan",
+    downloadButton: "Unduh"
   },
   footer: {
     aboutDesc: "LivWorthy menyediakan analisis deterministik daya beli, pajak, dan biaya hidup perkotaan di seluruh dunia.",
@@ -16865,10 +17356,20 @@ var viDictionary = {
     monthlyUpdates: "Nh\u1EADn d\u1EEF li\u1EC7u l\u01B0\u01A1ng v\xE0 chi ph\xED sinh ho\u1EA1t c\u1EADp nh\u1EADt cho th\xE0nh ph\u1ED1 c\u1EE7a b\u1EA1n m\u1ED7i th\xE1ng",
     emailUpdatesAriaLabel: "\u0110\u1ECBa ch\u1EC9 email \u0111\u1EC3 nh\u1EADn c\u1EADp nh\u1EADt h\xE0ng th\xE1ng v\u1EC1 l\u01B0\u01A1ng v\xE0 chi ph\xED sinh ho\u1EA1t",
     subscribe: "\u0110\u0103ng k\xFD",
-    subscribed: "\u0110\xE3 \u0111\u0103ng k\xFD! B\u1EA3n c\u1EADp nh\u1EADt h\xE0ng th\xE1ng s\u1EBD \u0111\u01B0\u1EE3c g\u1EEDi \u0111\u1EBFn h\u1ED9p th\u01B0 c\u1EE7a b\u1EA1n.",
+    subscribed: "\u0110\xE3 \u0111\u0103ng k\xFD! B\u1EA3n c\u1EADp nh\u1EADt h\xE0ng tu\u1EA7n s\u1EBD \u0111\u01B0\u1EE3c g\u1EEDi \u0111\u1EBFn h\u1ED9p th\u01B0 c\u1EE7a b\u1EA1n.",
     invalidEmail: "Vui l\xF2ng nh\u1EADp \u0111\u1ECBa ch\u1EC9 email h\u1EE3p l\u1EC7.",
     subscribeFailed: "\u0110\u0103ng k\xFD th\u1EA5t b\u1EA1i. Vui l\xF2ng th\u1EED l\u1EA1i.",
-    followLivworthy: "Theo d\xF5i LivWorthy"
+    followLivworthy: "Theo d\xF5i LivWorthy",
+    shareThisPage: "Chia s\u1EBB trang n\xE0y",
+    closeSharePanel: "\u0110\xF3ng b\u1EA3ng chia s\u1EBB",
+    sharePageBlurb: "G\u1EEDi nh\u1EEFng con s\u1ED1 n\xE0y cho ng\u01B0\u1EDDi \u0111ang quy\u1EBFt \u0111\u1ECBnh v\u1EC1 l\u01B0\u01A1ng, th\xE0nh ph\u1ED1 ho\u1EB7c chuy\u1EC3n nh\xE0.",
+    copyLink: "Sao ch\xE9p li\xEAn k\u1EBFt",
+    followTagline: "s\u1ED1 li\u1EC7u l\u01B0\u01A1ng, thu\xEA nh\xE0 v\xE0 ti\u1EC1n m\u1ED7i ng\xE0y",
+    linkCopied: "\u0110\xE3 sao ch\xE9p li\xEAn k\u1EBFt.",
+    nativeShareUnavailable: "Chia s\u1EBB g\u1ED1c kh\xF4ng kh\u1EA3 d\u1EE5ng \u1EDF \u0111\xE2y \u2014 h\xE3y d\xF9ng n\xFAt b\xEAn d\u01B0\u1EDBi ho\u1EB7c sao ch\xE9p li\xEAn k\u1EBFt.",
+    downloadedSummary: "\u0110\xE3 t\u1EA3i th\u1EBB k\u1EBFt qu\u1EA3 (PNG) v\xE0 b\u1EA3n t\xF3m t\u1EAFt.",
+    shareButton: "Chia s\u1EBB",
+    downloadButton: "T\u1EA3i xu\u1ED1ng"
   },
   footer: {
     aboutDesc: "LivWorthy cung c\u1EA5p n\u1EC1n t\u1EA3ng tr\xED tu\u1EC7 \u0111\u1ECBnh l\u01B0\u1EE3ng v\u1EC1 ti\u1EC1n l\u01B0\u01A1ng, thu\u1EBF v\xE0 chi ph\xED sinh ho\u1EA1t to\xE0n c\u1EA7u.",
@@ -17143,10 +17644,20 @@ var bnDictionary = {
     monthlyUpdates: "\u09AA\u09CD\u09B0\u09A4\u09BF \u09AE\u09BE\u09B8\u09C7 \u0986\u09AA\u09A8\u09BE\u09B0 \u09B6\u09B9\u09B0\u09C7\u09B0 \u09B9\u09BE\u09B2\u09A8\u09BE\u0997\u09BE\u09A6 \u09AC\u09C7\u09A4\u09A8 \u0993 \u099C\u09C0\u09AC\u09A8\u09AF\u09BE\u09A4\u09CD\u09B0\u09BE\u09B0 \u0996\u09B0\u099A\u09C7\u09B0 \u09A4\u09A5\u09CD\u09AF \u09AA\u09BE\u09A8",
     emailUpdatesAriaLabel: "\u09AE\u09BE\u09B8\u09BF\u0995 \u09AC\u09C7\u09A4\u09A8 \u0993 \u099C\u09C0\u09AC\u09A8\u09AF\u09BE\u09A4\u09CD\u09B0\u09BE\u09B0 \u0996\u09B0\u099A\u09C7\u09B0 \u0986\u09AA\u09A1\u09C7\u099F\u09C7\u09B0 \u099C\u09A8\u09CD\u09AF \u0987\u09AE\u09C7\u09B2 \u09A0\u09BF\u0995\u09BE\u09A8\u09BE",
     subscribe: "\u09B8\u09BE\u09AC\u09B8\u09CD\u0995\u09CD\u09B0\u09BE\u0987\u09AC \u0995\u09B0\u09C1\u09A8",
-    subscribed: "\u09B8\u09BE\u09AC\u09B8\u09CD\u0995\u09CD\u09B0\u09BE\u0987\u09AC \u09B9\u09AF\u09BC\u09C7\u099B\u09C7! \u09AE\u09BE\u09B8\u09BF\u0995 \u0986\u09AA\u09A1\u09C7\u099F \u0986\u09AA\u09A8\u09BE\u09B0 \u0987\u09A8\u09AC\u0995\u09CD\u09B8\u09C7 \u09AA\u09CC\u0981\u099B\u09BE\u09AC\u09C7\u0964",
+    subscribed: "\u09B8\u09BE\u09AC\u09B8\u09CD\u0995\u09CD\u09B0\u09BE\u0987\u09AC \u09B9\u09AF\u09BC\u09C7\u099B\u09C7! \u09B8\u09BE\u09AA\u09CD\u09A4\u09BE\u09B9\u09BF\u0995 \u0986\u09AA\u09A1\u09C7\u099F \u0986\u09AA\u09A8\u09BE\u09B0 \u0987\u09A8\u09AC\u0995\u09CD\u09B8\u09C7 \u09AA\u09CC\u0981\u099B\u09BE\u09AC\u09C7\u0964",
     invalidEmail: "\u0985\u09A8\u09C1\u0997\u09CD\u09B0\u09B9 \u0995\u09B0\u09C7 \u098F\u0995\u099F\u09BF \u09AC\u09C8\u09A7 \u0987\u09AE\u09C7\u09B2 \u09A0\u09BF\u0995\u09BE\u09A8\u09BE \u09B2\u09BF\u0996\u09C1\u09A8\u0964",
     subscribeFailed: "\u09B8\u09BE\u09AC\u09B8\u09CD\u0995\u09CD\u09B0\u09BF\u09AA\u09B6\u09A8 \u09AC\u09CD\u09AF\u09B0\u09CD\u09A5 \u09B9\u09AF\u09BC\u09C7\u099B\u09C7\u0964 \u0985\u09A8\u09C1\u0997\u09CD\u09B0\u09B9 \u0995\u09B0\u09C7 \u0986\u09AC\u09BE\u09B0 \u099A\u09C7\u09B7\u09CD\u099F\u09BE \u0995\u09B0\u09C1\u09A8\u0964",
-    followLivworthy: "LivWorthy \u09AB\u09B2\u09CB \u0995\u09B0\u09C1\u09A8"
+    followLivworthy: "LivWorthy \u09AB\u09B2\u09CB \u0995\u09B0\u09C1\u09A8",
+    shareThisPage: "\u098F\u0987 \u09AA\u09C7\u099C\u099F\u09BF \u09B6\u09C7\u09AF\u09BC\u09BE\u09B0 \u0995\u09B0\u09C1\u09A8",
+    closeSharePanel: "\u09B6\u09C7\u09AF\u09BC\u09BE\u09B0 \u09AA\u09CD\u09AF\u09BE\u09A8\u09C7\u09B2 \u09AC\u09A8\u09CD\u09A7 \u0995\u09B0\u09C1\u09A8",
+    sharePageBlurb: "\u09AC\u09C7\u09A4\u09A8, \u09B6\u09B9\u09B0 \u09AC\u09BE \u09B8\u09CD\u09A5\u09BE\u09A8\u09BE\u09A8\u09CD\u09A4\u09B0 \u09A8\u09BF\u09AF\u09BC\u09C7 \u09B8\u09BF\u09A6\u09CD\u09A7\u09BE\u09A8\u09CD\u09A4 \u09A8\u09BF\u099A\u09CD\u099B\u09C7\u09A8 \u098F\u09AE\u09A8 \u0995\u09BE\u0989\u0995\u09C7 \u098F\u0987 \u09B8\u0982\u0996\u09CD\u09AF\u09BE\u0997\u09C1\u09B2\u09CB \u09AA\u09BE\u09A0\u09BE\u09A8\u0964",
+    copyLink: "\u09B2\u09BF\u0999\u09CD\u0995 \u0995\u09AA\u09BF \u0995\u09B0\u09C1\u09A8",
+    followTagline: "\u09AA\u09CD\u09B0\u09A4\u09BF\u09A6\u09BF\u09A8\u09C7\u09B0 \u09AC\u09C7\u09A4\u09A8, \u09AD\u09BE\u09A1\u09BC\u09BE \u0993 \u0985\u09B0\u09CD\u09A5\u09C7\u09B0 \u09B8\u0982\u0996\u09CD\u09AF\u09BE",
+    linkCopied: "\u09B2\u09BF\u0999\u09CD\u0995 \u0995\u09AA\u09BF \u09B9\u09AF\u09BC\u09C7\u099B\u09C7\u0964",
+    nativeShareUnavailable: "\u098F\u0996\u09BE\u09A8\u09C7 \u09A8\u09C7\u099F\u09BF\u09AD \u09B6\u09C7\u09AF\u09BC\u09BE\u09B0 \u09AA\u09BE\u0993\u09AF\u09BC\u09BE \u09AF\u09BE\u099A\u09CD\u099B\u09C7 \u09A8\u09BE \u2014 \u09A8\u09BF\u099A\u09C7\u09B0 \u09AC\u09CB\u09A4\u09BE\u09AE \u09AC\u09CD\u09AF\u09AC\u09B9\u09BE\u09B0 \u0995\u09B0\u09C1\u09A8 \u09AC\u09BE \u09B2\u09BF\u0999\u09CD\u0995 \u0995\u09AA\u09BF \u0995\u09B0\u09C1\u09A8\u0964",
+    downloadedSummary: "\u09AB\u09B2\u09BE\u09AB\u09B2 \u0995\u09BE\u09B0\u09CD\u09A1 (PNG) \u0993 \u09B8\u09BE\u09B0\u09B8\u0982\u0995\u09CD\u09B7\u09C7\u09AA \u09A1\u09BE\u0989\u09A8\u09B2\u09CB\u09A1 \u09B9\u09AF\u09BC\u09C7\u099B\u09C7\u0964",
+    shareButton: "\u09B6\u09C7\u09AF\u09BC\u09BE\u09B0",
+    downloadButton: "\u09A1\u09BE\u0989\u09A8\u09B2\u09CB\u09A1"
   },
   footer: {
     aboutDesc: "LivWorthy \u09AC\u09BF\u09B6\u09CD\u09AC\u099C\u09C1\u09A1\u09BC\u09C7 \u09AC\u09BF\u09AD\u09BF\u09A8\u09CD\u09A8 \u09B6\u09B9\u09B0\u09C7\u09B0 \u09AC\u09C7\u09A4\u09A8, \u0995\u09B0 \u098F\u09AC\u0982 \u099C\u09C0\u09AC\u09A8\u09AF\u09BE\u09A4\u09CD\u09B0\u09BE\u09B0 \u09AC\u09CD\u09AF\u09AF\u09BC\u09C7\u09B0 \u0997\u09BE\u09A3\u09BF\u09A4\u09BF\u0995 \u0993 \u09A8\u09BF\u09B0\u09AA\u09C7\u0995\u09CD\u09B7 \u09AC\u09BF\u09B6\u09CD\u09B2\u09C7\u09B7\u09A3 \u09AA\u09CD\u09B0\u09A6\u09BE\u09A8 \u0995\u09B0\u09C7\u0964",
@@ -17421,10 +17932,20 @@ var paDictionary = {
     monthlyUpdates: "\u0A39\u0A30 \u0A2E\u0A39\u0A40\u0A28\u0A47 \u0A06\u0A2A\u0A23\u0A47 \u0A38\u0A3C\u0A39\u0A3F\u0A30 \u0A32\u0A08 \u0A05\u0A71\u0A2A\u0A21\u0A47\u0A1F \u0A15\u0A40\u0A24\u0A47 \u0A24\u0A28\u0A16\u0A3E\u0A39 \u0A05\u0A24\u0A47 \u0A30\u0A39\u0A3F\u0A23-\u0A38\u0A39\u0A3F\u0A23 \u0A26\u0A40 \u0A32\u0A3E\u0A17\u0A24 \u0A26\u0A47 \u0A05\u0A70\u0A15\u0A5C\u0A47 \u0A2A\u0A4D\u0A30\u0A3E\u0A2A\u0A24 \u0A15\u0A30\u0A4B",
     emailUpdatesAriaLabel: "\u0A2E\u0A3E\u0A38\u0A3F\u0A15 \u0A24\u0A28\u0A16\u0A3E\u0A39 \u0A05\u0A24\u0A47 \u0A30\u0A39\u0A3F\u0A23-\u0A38\u0A39\u0A3F\u0A23 \u0A26\u0A40 \u0A32\u0A3E\u0A17\u0A24 \u0A05\u0A71\u0A2A\u0A21\u0A47\u0A1F \u0A32\u0A08 \u0A08\u0A2E\u0A47\u0A32 \u0A2A\u0A24\u0A3E",
     subscribe: "\u0A38\u0A2C\u0A38\u0A15\u0A4D\u0A30\u0A3E\u0A08\u0A2C \u0A15\u0A30\u0A4B",
-    subscribed: "\u0A38\u0A2C\u0A38\u0A15\u0A4D\u0A30\u0A3E\u0A08\u0A2C \u0A39\u0A4B \u0A17\u0A3F\u0A06! \u0A2E\u0A3E\u0A38\u0A3F\u0A15 \u0A05\u0A71\u0A2A\u0A21\u0A47\u0A1F \u0A24\u0A41\u0A39\u0A3E\u0A21\u0A47 \u0A07\u0A28\u0A2C\u0A3E\u0A15\u0A38 \u0A35\u0A3F\u0A71\u0A1A \u0A06\u0A09\u0A23\u0A17\u0A47\u0964",
+    subscribed: "\u0A38\u0A2C\u0A38\u0A15\u0A4D\u0A30\u0A3E\u0A08\u0A2C \u0A39\u0A4B \u0A17\u0A3F\u0A06! \u0A39\u0A2B\u0A3C\u0A24\u0A3E\u0A35\u0A3E\u0A30\u0A40 \u0A05\u0A71\u0A2A\u0A21\u0A47\u0A1F \u0A24\u0A41\u0A39\u0A3E\u0A21\u0A47 \u0A07\u0A28\u0A2C\u0A3E\u0A15\u0A38 \u0A35\u0A3F\u0A71\u0A1A \u0A06\u0A09\u0A23\u0A17\u0A47\u0964",
     invalidEmail: "\u0A15\u0A3F\u0A30\u0A2A\u0A3E \u0A15\u0A30\u0A15\u0A47 \u0A07\u0A71\u0A15 \u0A35\u0A48\u0A27 \u0A08\u0A2E\u0A47\u0A32 \u0A2A\u0A24\u0A3E \u0A26\u0A30\u0A1C \u0A15\u0A30\u0A4B\u0964",
     subscribeFailed: "\u0A38\u0A2C\u0A38\u0A15\u0A4D\u0A30\u0A3F\u0A2A\u0A38\u0A3C\u0A28 \u0A05\u0A38\u0A2B\u0A32 \u0A30\u0A39\u0A40\u0964 \u0A15\u0A3F\u0A30\u0A2A\u0A3E \u0A15\u0A30\u0A15\u0A47 \u0A26\u0A41\u0A2C\u0A3E\u0A30\u0A3E \u0A15\u0A4B\u0A38\u0A3C\u0A3F\u0A38\u0A3C \u0A15\u0A30\u0A4B\u0964",
-    followLivworthy: "LivWorthy \u0A28\u0A42\u0A70 \u0A2B\u0A3E\u0A32\u0A4B \u0A15\u0A30\u0A4B"
+    followLivworthy: "LivWorthy \u0A28\u0A42\u0A70 \u0A2B\u0A3E\u0A32\u0A4B \u0A15\u0A30\u0A4B",
+    shareThisPage: "\u0A07\u0A39 \u0A2A\u0A47\u0A1C \u0A38\u0A3E\u0A02\u0A1D\u0A3E \u0A15\u0A30\u0A4B",
+    closeSharePanel: "\u0A38\u0A3E\u0A02\u0A1D\u0A3E \u0A2A\u0A48\u0A28\u0A32 \u0A2C\u0A70\u0A26 \u0A15\u0A30\u0A4B",
+    sharePageBlurb: "\u0A07\u0A39 \u0A05\u0A70\u0A15\u0A5C\u0A47 \u0A15\u0A3F\u0A38\u0A47 \u0A05\u0A1C\u0A3F\u0A39\u0A47 \u0A35\u0A3F\u0A05\u0A15\u0A24\u0A40 \u0A28\u0A42\u0A70 \u0A2D\u0A47\u0A1C\u0A4B \u0A1C\u0A4B \u0A24\u0A28\u0A16\u0A3E\u0A39, \u0A38\u0A3C\u0A39\u0A3F\u0A30 \u0A1C\u0A3E\u0A02 \u0A38\u0A25\u0A3E\u0A28\u0A3E\u0A02\u0A24\u0A30\u0A23 \u0A26\u0A3E \u0A2B\u0A48\u0A38\u0A32\u0A3E \u0A15\u0A30 \u0A30\u0A3F\u0A39\u0A3E \u0A39\u0A48\u0964",
+    copyLink: "\u0A32\u0A3F\u0A70\u0A15 \u0A15\u0A3E\u0A2A\u0A40 \u0A15\u0A30\u0A4B",
+    followTagline: "\u0A30\u0A4B\u0A1C\u0A3C \u0A26\u0A47 \u0A24\u0A28\u0A16\u0A3E\u0A39, \u0A15\u0A3F\u0A30\u0A3E\u0A0F \u0A05\u0A24\u0A47 \u0A2A\u0A48\u0A38\u0A47 \u0A26\u0A47 \u0A05\u0A70\u0A15\u0A5C\u0A47",
+    linkCopied: "\u0A32\u0A3F\u0A70\u0A15 \u0A15\u0A3E\u0A2A\u0A40 \u0A39\u0A4B \u0A17\u0A3F\u0A06\u0964",
+    nativeShareUnavailable: "\u0A07\u0A71\u0A25\u0A47 \u0A28\u0A47\u0A1F\u0A3F\u0A35 \u0A38\u0A3C\u0A47\u0A05\u0A30 \u0A09\u0A2A\u0A32\u0A2C\u0A27 \u0A28\u0A39\u0A40\u0A02 \u0A39\u0A48 \u2014 \u0A39\u0A47\u0A20\u0A3E\u0A02 \u0A35\u0A3E\u0A32\u0A3E \u0A2C\u0A1F\u0A28 \u0A35\u0A30\u0A24\u0A4B \u0A1C\u0A3E\u0A02 \u0A32\u0A3F\u0A70\u0A15 \u0A15\u0A3E\u0A2A\u0A40 \u0A15\u0A30\u0A4B\u0964",
+    downloadedSummary: "\u0A28\u0A24\u0A40\u0A1C\u0A3E \u0A15\u0A3E\u0A30\u0A21 (PNG) \u0A05\u0A24\u0A47 \u0A38\u0A3E\u0A30 \u0A21\u0A3E\u0A0A\u0A28\u0A32\u0A4B\u0A21 \u0A39\u0A4B \u0A17\u0A3F\u0A06\u0964",
+    shareButton: "\u0A38\u0A3E\u0A02\u0A1D\u0A3E \u0A15\u0A30\u0A4B",
+    downloadButton: "\u0A21\u0A3E\u0A0A\u0A28\u0A32\u0A4B\u0A21"
   },
   footer: {
     aboutDesc: "LivWorthy \u0A26\u0A41\u0A28\u0A40\u0A06 \u0A2D\u0A30 \u0A26\u0A47 \u0A38\u0A3C\u0A39\u0A3F\u0A30\u0A3E\u0A02 \u0A35\u0A3F\u0A71\u0A1A \u0A24\u0A28\u0A16\u0A3E\u0A39, \u0A1F\u0A48\u0A15\u0A38 \u0A05\u0A24\u0A47 \u0A30\u0A39\u0A3F\u0A23 \u0A26\u0A47 \u0A16\u0A30\u0A1A\u0A3F\u0A06\u0A02 \u0A26\u0A3E \u0A38\u0A39\u0A40 \u0A35\u0A3F\u0A38\u0A3C\u0A32\u0A47\u0A38\u0A3C\u0A23 \u0A2A\u0A47\u0A38\u0A3C \u0A15\u0A30\u0A26\u0A3E \u0A39\u0A48\u0964",
@@ -17699,10 +18220,20 @@ var msDictionary = {
     monthlyUpdates: "Dapatkan data gaji & kos sara hidup terkini untuk bandar anda setiap bulan",
     emailUpdatesAriaLabel: "Alamat e-mel untuk kemas kini gaji dan kos sara hidup bulanan",
     subscribe: "Langgan",
-    subscribed: "Berjaya melanggan! Kemas kini bulanan akan dihantar ke peti masuk anda.",
+    subscribed: "Berjaya melanggan! Kemas kini mingguan akan dihantar ke peti masuk anda.",
     invalidEmail: "Sila masukkan alamat e-mel yang sah.",
     subscribeFailed: "Langganan gagal. Sila cuba lagi.",
-    followLivworthy: "Ikuti LivWorthy"
+    followLivworthy: "Ikuti LivWorthy",
+    shareThisPage: "Kongsi halaman ini",
+    closeSharePanel: "Tutup panel kongsi",
+    sharePageBlurb: "Hantar angka ini kepada seseorang yang memutuskan tentang gaji, bandar atau berpindah.",
+    copyLink: "Salin pautan",
+    followTagline: "angka gaji, sewa dan wang setiap hari",
+    linkCopied: "Pautan disalin.",
+    nativeShareUnavailable: "Perkongsian asli tidak tersedia di sini \u2014 gunakan butang di bawah atau salin pautan.",
+    downloadedSummary: "Kad keputusan (PNG) dan ringkasan dimuat turun.",
+    shareButton: "Kongsi",
+    downloadButton: "Muat turun"
   },
   footer: {
     aboutDesc: "LivWorthy menyediakan analisis empirikal kuasa membeli, cukai, dan kos sara hidup bandar di seluruh dunia.",
@@ -17977,10 +18508,20 @@ var thDictionary = {
     monthlyUpdates: "\u0E23\u0E31\u0E1A\u0E02\u0E49\u0E2D\u0E21\u0E39\u0E25\u0E40\u0E07\u0E34\u0E19\u0E40\u0E14\u0E37\u0E2D\u0E19\u0E41\u0E25\u0E30\u0E04\u0E48\u0E32\u0E04\u0E23\u0E2D\u0E07\u0E0A\u0E35\u0E1E\u0E25\u0E48\u0E32\u0E2A\u0E38\u0E14\u0E2A\u0E33\u0E2B\u0E23\u0E31\u0E1A\u0E40\u0E21\u0E37\u0E2D\u0E07\u0E02\u0E2D\u0E07\u0E04\u0E38\u0E13\u0E17\u0E38\u0E01\u0E40\u0E14\u0E37\u0E2D\u0E19",
     emailUpdatesAriaLabel: "\u0E17\u0E35\u0E48\u0E2D\u0E22\u0E39\u0E48\u0E2D\u0E35\u0E40\u0E21\u0E25\u0E2A\u0E33\u0E2B\u0E23\u0E31\u0E1A\u0E01\u0E32\u0E23\u0E2D\u0E31\u0E1B\u0E40\u0E14\u0E15\u0E40\u0E07\u0E34\u0E19\u0E40\u0E14\u0E37\u0E2D\u0E19\u0E41\u0E25\u0E30\u0E04\u0E48\u0E32\u0E04\u0E23\u0E2D\u0E07\u0E0A\u0E35\u0E1E\u0E23\u0E32\u0E22\u0E40\u0E14\u0E37\u0E2D\u0E19",
     subscribe: "\u0E2A\u0E21\u0E31\u0E04\u0E23\u0E23\u0E31\u0E1A\u0E02\u0E49\u0E2D\u0E21\u0E39\u0E25",
-    subscribed: "\u0E2A\u0E21\u0E31\u0E04\u0E23\u0E40\u0E23\u0E35\u0E22\u0E1A\u0E23\u0E49\u0E2D\u0E22! \u0E01\u0E32\u0E23\u0E2D\u0E31\u0E1B\u0E40\u0E14\u0E15\u0E23\u0E32\u0E22\u0E40\u0E14\u0E37\u0E2D\u0E19\u0E08\u0E30\u0E16\u0E39\u0E01\u0E2A\u0E48\u0E07\u0E44\u0E1B\u0E22\u0E31\u0E07\u0E01\u0E25\u0E48\u0E2D\u0E07\u0E08\u0E14\u0E2B\u0E21\u0E32\u0E22\u0E02\u0E2D\u0E07\u0E04\u0E38\u0E13",
+    subscribed: "\u0E2A\u0E21\u0E31\u0E04\u0E23\u0E40\u0E23\u0E35\u0E22\u0E1A\u0E23\u0E49\u0E2D\u0E22! \u0E01\u0E32\u0E23\u0E2D\u0E31\u0E1B\u0E40\u0E14\u0E15\u0E23\u0E32\u0E22\u0E2A\u0E31\u0E1B\u0E14\u0E32\u0E2B\u0E4C\u0E08\u0E30\u0E16\u0E39\u0E01\u0E2A\u0E48\u0E07\u0E44\u0E1B\u0E22\u0E31\u0E07\u0E01\u0E25\u0E48\u0E2D\u0E07\u0E08\u0E14\u0E2B\u0E21\u0E32\u0E22\u0E02\u0E2D\u0E07\u0E04\u0E38\u0E13",
     invalidEmail: "\u0E42\u0E1B\u0E23\u0E14\u0E1B\u0E49\u0E2D\u0E19\u0E17\u0E35\u0E48\u0E2D\u0E22\u0E39\u0E48\u0E2D\u0E35\u0E40\u0E21\u0E25\u0E17\u0E35\u0E48\u0E16\u0E39\u0E01\u0E15\u0E49\u0E2D\u0E07",
     subscribeFailed: "\u0E01\u0E32\u0E23\u0E2A\u0E21\u0E31\u0E04\u0E23\u0E44\u0E21\u0E48\u0E2A\u0E33\u0E40\u0E23\u0E47\u0E08 \u0E42\u0E1B\u0E23\u0E14\u0E25\u0E2D\u0E07\u0E2D\u0E35\u0E01\u0E04\u0E23\u0E31\u0E49\u0E07",
-    followLivworthy: "\u0E15\u0E34\u0E14\u0E15\u0E32\u0E21 LivWorthy"
+    followLivworthy: "\u0E15\u0E34\u0E14\u0E15\u0E32\u0E21 LivWorthy",
+    shareThisPage: "\u0E41\u0E0A\u0E23\u0E4C\u0E2B\u0E19\u0E49\u0E32\u0E19\u0E35\u0E49",
+    closeSharePanel: "\u0E1B\u0E34\u0E14\u0E41\u0E1C\u0E07\u0E41\u0E0A\u0E23\u0E4C",
+    sharePageBlurb: "\u0E2A\u0E48\u0E07\u0E15\u0E31\u0E27\u0E40\u0E25\u0E02\u0E40\u0E2B\u0E25\u0E48\u0E32\u0E19\u0E35\u0E49\u0E43\u0E2B\u0E49\u0E04\u0E19\u0E17\u0E35\u0E48\u0E01\u0E33\u0E25\u0E31\u0E07\u0E15\u0E31\u0E14\u0E2A\u0E34\u0E19\u0E43\u0E08\u0E40\u0E23\u0E37\u0E48\u0E2D\u0E07\u0E40\u0E07\u0E34\u0E19\u0E40\u0E14\u0E37\u0E2D\u0E19 \u0E40\u0E21\u0E37\u0E2D\u0E07 \u0E2B\u0E23\u0E37\u0E2D\u0E01\u0E32\u0E23\u0E22\u0E49\u0E32\u0E22",
+    copyLink: "\u0E04\u0E31\u0E14\u0E25\u0E2D\u0E01\u0E25\u0E34\u0E07\u0E01\u0E4C",
+    followTagline: "\u0E15\u0E31\u0E27\u0E40\u0E25\u0E02\u0E40\u0E07\u0E34\u0E19\u0E40\u0E14\u0E37\u0E2D\u0E19 \u0E04\u0E48\u0E32\u0E40\u0E0A\u0E48\u0E32 \u0E41\u0E25\u0E30\u0E40\u0E07\u0E34\u0E19\u0E17\u0E38\u0E01\u0E27\u0E31\u0E19",
+    linkCopied: "\u0E04\u0E31\u0E14\u0E25\u0E2D\u0E01\u0E25\u0E34\u0E07\u0E01\u0E4C\u0E41\u0E25\u0E49\u0E27",
+    nativeShareUnavailable: "\u0E01\u0E32\u0E23\u0E41\u0E0A\u0E23\u0E4C\u0E41\u0E1A\u0E1A\u0E40\u0E19\u0E17\u0E35\u0E1F\u0E43\u0E0A\u0E49\u0E44\u0E21\u0E48\u0E44\u0E14\u0E49\u0E17\u0E35\u0E48\u0E19\u0E35\u0E48 \u2014 \u0E43\u0E0A\u0E49\u0E1B\u0E38\u0E48\u0E21\u0E14\u0E49\u0E32\u0E19\u0E25\u0E48\u0E32\u0E07\u0E2B\u0E23\u0E37\u0E2D\u0E04\u0E31\u0E14\u0E25\u0E2D\u0E01\u0E25\u0E34\u0E07\u0E01\u0E4C",
+    downloadedSummary: "\u0E14\u0E32\u0E27\u0E19\u0E4C\u0E42\u0E2B\u0E25\u0E14\u0E01\u0E32\u0E23\u0E4C\u0E14\u0E1C\u0E25\u0E25\u0E31\u0E1E\u0E18\u0E4C (PNG) \u0E41\u0E25\u0E30\u0E2A\u0E23\u0E38\u0E1B\u0E41\u0E25\u0E49\u0E27",
+    shareButton: "\u0E41\u0E0A\u0E23\u0E4C",
+    downloadButton: "\u0E14\u0E32\u0E27\u0E19\u0E4C\u0E42\u0E2B\u0E25\u0E14"
   },
   footer: {
     aboutDesc: "LivWorthy \u0E43\u0E2B\u0E49\u0E1A\u0E23\u0E34\u0E01\u0E32\u0E23\u0E27\u0E34\u0E40\u0E04\u0E23\u0E32\u0E30\u0E2B\u0E4C\u0E01\u0E33\u0E25\u0E31\u0E07\u0E0B\u0E37\u0E49\u0E2D \u0E20\u0E32\u0E29\u0E35 \u0E41\u0E25\u0E30\u0E04\u0E48\u0E32\u0E04\u0E23\u0E2D\u0E07\u0E0A\u0E35\u0E1E\u0E43\u0E19\u0E40\u0E21\u0E37\u0E2D\u0E07\u0E15\u0E48\u0E32\u0E07\u0E46 \u0E17\u0E31\u0E48\u0E27\u0E42\u0E25\u0E01\u0E14\u0E49\u0E27\u0E22\u0E41\u0E1A\u0E1A\u0E08\u0E33\u0E25\u0E2D\u0E07\u0E40\u0E0A\u0E34\u0E07\u0E04\u0E13\u0E34\u0E15\u0E28\u0E32\u0E2A\u0E15\u0E23\u0E4C",
@@ -18255,10 +18796,20 @@ var tlDictionary = {
     monthlyUpdates: "Kumuha ng updated na datos ng sahod at cost of living para sa iyong lungsod bawat buwan",
     emailUpdatesAriaLabel: "Email address para sa buwanang update ng sahod at cost of living",
     subscribe: "Mag-subscribe",
-    subscribed: "Naka-subscribe na! Darating ang buwanang update sa iyong inbox.",
+    subscribed: "Naka-subscribe na! Darating ang lingguhang update sa iyong inbox.",
     invalidEmail: "Pakilagay ng wastong email address.",
     subscribeFailed: "Nabigo ang subscription. Pakisubukang muli.",
-    followLivworthy: "I-follow ang LivWorthy"
+    followLivworthy: "I-follow ang LivWorthy",
+    shareThisPage: "Ibahagi ang pahinang ito",
+    closeSharePanel: "Isara ang share panel",
+    sharePageBlurb: "Ipadala ang mga numerong ito sa taong nagdedesisyon tungkol sa suweldo, lungsod o paglipat.",
+    copyLink: "Kopyahin ang link",
+    followTagline: "araw-araw na numero ng suweldo, upa at pera",
+    linkCopied: "Nakopya ang link.",
+    nativeShareUnavailable: "Hindi available dito ang native share \u2014 gamitin ang button sa ibaba o kopyahin ang link.",
+    downloadedSummary: "Na-download ang result card (PNG) at buod.",
+    shareButton: "Ibahagi",
+    downloadButton: "I-download"
   },
   footer: {
     aboutDesc: "Nagbibigay ang LivWorthy ng makatotohanang pagsusuri sa kapangyarihang bumili, buwis, at gastusin sa mga lungsod sa buong mundo.",

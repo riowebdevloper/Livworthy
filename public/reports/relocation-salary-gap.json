@@ -6,7 +6,7 @@
   "subtitle": "Illustrative gross compensation differentials for break-even moves across international migration corridors. Examples are hand-set illustrations, not solver output.",
   "metaDescription": "Discover the required salary adjustment when moving between London, Dubai, NYC, Austin, Toronto, and Sydney under 2026 statutory tax and living cost regimes.",
   "publishedDate": "2026-10-04",
-  "lastUpdated": "2026-12-07",
+  "lastUpdated": "2026-12-14",
   "citationString": "LivWorthy. (2026). International Relocation Salary Gap Report 2026. https://www.livworthy.com/reports/relocation-salary-gap",
   "methodologyNotes": [
     "Corridor figures are illustrative examples set by LivWorthy for orientation; they are not computed by an inverse solver and percentages across currencies are not FX-adjusted. Use the calculators for a computed comparison.",
@@ -77,7 +77,7 @@
       "USD 150,000",
       "USD 118,000",
       "-21%",
-      "0% Texas state income tax and 34% lower rent enable lower salary break-even"
+      "0% Texas state income tax and 49% lower benchmark rent (HUD FY2027: Austin $1,530 vs San Francisco $3,003) enable lower salary break-even"
     ],
     [
       "Toronto → Calgary",

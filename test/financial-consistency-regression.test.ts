@@ -74,7 +74,7 @@ console.log('=== RUNNING FINANCIAL CONSISTENCY & ADSENSE QA REGRESSION SUITE ===
   });
 
   const rentMonthly = toMajor(colRes.housingMonthly);
-  assert.strictEqual(rentMonthly, 2655, 'CostOfLivingEngine NYC 1-bed rent must be 2655 (HUD FY2026 FMR)');
+  assert.strictEqual(rentMonthly, 2729, 'CostOfLivingEngine NYC 1-bed rent must be 2729 (HUD FY2027 FMR)');
   console.log('  ✓ NYC $100K independent statutory calculation & engine confirmed');
 }
 
@@ -91,7 +91,7 @@ console.log('=== RUNNING FINANCIAL CONSISTENCY & ADSENSE QA REGRESSION SUITE ===
   assert.strictEqual(netRow[2], '100.0%');
 
   const expenseCategories = [
-    { name: 'Rent (HUD 1-Bed FMR Benchmark)', amount: 2655, pct: 45.0 },
+    { name: 'Rent (HUD 1-Bed FMR Benchmark)', amount: 2729, pct: 46.3 },
     { name: 'Utilities, Internet & Mobile', amount: 320, pct: 5.4 },
     { name: 'Groceries & Household Essentials', amount: 440, pct: 7.4 },
     { name: 'Dining Out, Social & Entertainment', amount: 260, pct: 4.4 },
@@ -115,14 +115,14 @@ console.log('=== RUNNING FINANCIAL CONSISTENCY & ADSENSE QA REGRESSION SUITE ===
   const savingsRow = rows.find((r) => String(r[0]).includes('Discretionary Savings'));
   assert.ok(savingsRow, 'Savings row must exist');
   const savingsAmount = parseInt(String(savingsRow[1]).replace(/[$,]/g, ''), 10);
-  assert.strictEqual(savingsAmount, 1647, 'Savings amount must be exactly $1,647');
-  totalPct += 27.9;
+  assert.strictEqual(savingsAmount, 1573, 'Savings amount must be exactly $1,573');
+  totalPct += 26.7;
 
-  // Exact dollar reconciliation: Expenses ($4,247) + Savings ($1,647) === Net Take-Home ($5,894)
-  assert.strictEqual(totalExpenses, 4247, 'Total monthly expenses must equal $4,247');
-  assert.strictEqual(totalExpenses + savingsAmount, 5894, 'Expenses ($4,247) + Savings ($1,647) must reconcile 100% to Net Take-Home ($5,894)');
+  // Exact dollar reconciliation: Expenses ($4,321) + Savings ($1,573) === Net Take-Home ($5,894)
+  assert.strictEqual(totalExpenses, 4321, 'Total monthly expenses must equal $4,321');
+  assert.strictEqual(totalExpenses + savingsAmount, 5894, 'Expenses ($4,321) + Savings ($1,573) must reconcile 100% to Net Take-Home ($5,894)');
   assert.ok(Math.abs(totalPct - 100.0) <= 0.3, 'Budget percentages must sum to ~100.0% (rounding)');
-  console.log('  ✓ NYC $100K monthly budget reconciles to the exact dollar ($4,247 expenses + $1,647 savings = $5,894 net)');
+  console.log('  ✓ NYC $100K monthly budget reconciles to the exact dollar ($4,321 expenses + $1,573 savings = $5,894 net)');
 }
 
 {
@@ -133,8 +133,8 @@ console.log('=== RUNNING FINANCIAL CONSISTENCY & ADSENSE QA REGRESSION SUITE ===
   assert.ok(guide.lifestyleContext.includes('$5,894/month'), 'Must include $5,894/month');
   assert.ok(guide.lifestyleContext.includes('$70,734/year'), 'Must include $70,734/year');
   assert.ok(guide.lifestyleContext.includes('29.3%'), 'Must include 29.3% effective tax');
-  assert.ok(guide.lifestyleContext.includes('$2,655'), 'Must include $2,655 HUD FMR');
-  assert.ok(guide.lifestyleContext.includes('~$1,647/month'), 'Must include ~$1,647/month uncommitted savings');
+  assert.ok(guide.lifestyleContext.includes('$2,729'), 'Must include $2,729 HUD FY2027 FMR');
+  assert.ok(guide.lifestyleContext.includes('~$1,573/month'), 'Must include ~$1,573/month uncommitted savings');
   console.log('  ✓ salary-guides.ts nyc-100k confirmed');
 }
 
@@ -144,7 +144,7 @@ console.log('=== RUNNING FINANCIAL CONSISTENCY & ADSENSE QA REGRESSION SUITE ===
   assert.ok(cluster, 'nyc-100k SEO cluster must exist');
   assert.ok(cluster.directAnswer.includes('$5,894 per month'), 'Must contain $5,894 per month');
   assert.ok(cluster.directAnswer.includes('$70,734 annually'), 'Must contain $70,734 annually');
-  assert.ok(cluster.directAnswer.includes('$2,655'), 'Must contain HUD FMR $2,655');
+  assert.ok(cluster.directAnswer.includes('$2,729'), 'Must contain HUD FY2027 FMR $2,729');
   assert.ok(!cluster.directAnswer.includes('$5,862'), 'Must not contain legacy $5,862');
   assert.ok(!cluster.directAnswer.includes('$70,340'), 'Must not contain legacy $70,340');
   assert.ok(!cluster.directAnswer.includes('$2,350'), 'Must not contain legacy $2,350');
@@ -173,8 +173,8 @@ console.log('=== RUNNING FINANCIAL CONSISTENCY & ADSENSE QA REGRESSION SUITE ===
   assert.ok(nyc, 'nyc city editorial must exist');
   assert.ok(nyc.takeHomePayAnalysis.includes('$5,894 ($70,734 a year)'), 'Must include $5,894 ($70,734 a year)');
   assert.ok(nyc.takeHomePayAnalysis.includes('29.3%'), 'Must include 29.3% effective tax');
-  assert.ok(nyc.housingMarketContext.includes('$2,655'), 'Must include HUD FMR $2,655');
-  assert.ok(nyc.housingMarketContext.includes('$106,200'), 'Must include 40x rule $106,200');
+  assert.ok(nyc.housingMarketContext.includes('$2,729'), 'Must include HUD FY2027 FMR $2,729');
+  assert.ok(nyc.housingMarketContext.includes('$109,160'), 'Must include 40x rule $109,160');
   assert.ok(nyc.transportAndMobility.includes('$35 rolling 7-day cap'), 'Must include OMNY $35 cap');
   assert.ok(!nyc.takeHomePayAnalysis.includes('$5,862'), 'Must not include legacy $5,862');
   assert.ok(!nyc.takeHomePayAnalysis.includes('$70,340'), 'Must not include legacy $70,340');
@@ -351,8 +351,8 @@ console.log('=== RUNNING FINANCIAL CONSISTENCY & ADSENSE QA REGRESSION SUITE ===
   // Miami Budget Table Exact Reconciliation
   const miaBudgetTable = US_EXTENDED_CLUSTERS['miami-90k'].sections.find(s => s.id === 'monthly-budget')?.table;
   assert.ok(miaBudgetTable, 'Miami budget table must exist');
-  // Rent ($2,150) + Utilities ($220) + Auto ($520) + Groceries ($380) + Dining ($320) + Healthcare ($150) = $3,740
-  // Savings: $2,272 -> $3,740 + $2,272 === $6,012
+  // Rent ($2,121 HUD FY2027) + Utilities ($220) + Auto ($520) + Groceries ($380) + Dining ($320) + Healthcare ($150) = $3,711
+  // Savings: $2,301 -> $3,711 + $2,301 === $6,012
   const miaRent = parseInt(String(miaBudgetTable.rows.find(r => String(r[0]).includes('Rent'))![1]).replace(/[^0-9]/g, ''), 10);
   const miaUtil = parseInt(String(miaBudgetTable.rows.find(r => String(r[0]).includes('Utilities'))![1]).replace(/[^0-9]/g, ''), 10);
   const miaAuto = parseInt(String(miaBudgetTable.rows.find(r => String(r[0]).includes('Auto'))![1]).replace(/[^0-9]/g, ''), 10);
@@ -361,8 +361,8 @@ console.log('=== RUNNING FINANCIAL CONSISTENCY & ADSENSE QA REGRESSION SUITE ===
   const miaHealth = parseInt(String(miaBudgetTable.rows.find(r => String(r[0]).includes('Healthcare'))![1]).replace(/[^0-9]/g, ''), 10);
   const miaSavings = parseInt(String(miaBudgetTable.rows.find(r => String(r[0]).includes('Discretionary Savings'))![1]).replace(/[^0-9]/g, ''), 10);
   const miaTotalExpenses = miaRent + miaUtil + miaAuto + miaGroc + miaDining + miaHealth;
-  assert.strictEqual(miaTotalExpenses, 3740, 'Miami monthly expenses must equal $3,740');
-  assert.strictEqual(miaTotalExpenses + miaSavings, 6012, 'Miami expenses ($3,740) + savings ($2,272) must equal $6,012 net');
+  assert.strictEqual(miaTotalExpenses, 3711, 'Miami monthly expenses must equal $3,711');
+  assert.strictEqual(miaTotalExpenses + miaSavings, 6012, 'Miami expenses ($3,711) + savings ($2,301) must equal $6,012 net');
   console.log('  ✓ Miami $90K numbers, 0% FL tax & exact budget reconciliation confirmed');
 }
 
@@ -385,7 +385,7 @@ console.log('=== RUNNING FINANCIAL CONSISTENCY & ADSENSE QA REGRESSION SUITE ===
   assert.ok(nycRow, 'NYC row must exist');
   assert.strictEqual(nycRow[2], '29.3%');
   assert.strictEqual(nycRow[3], 'USD 70,734');
-  assert.strictEqual(nycRow[7], '28%');
+  assert.strictEqual(nycRow[7], '27%'); // HUD FY2027 rent $2,729, 14 Dec 2026 batch
   assert.ok(repA.summaryInsights[1].includes('29.3% effective rate on $100K'));
   assert.ok(repA.summaryInsights[1].includes('$70,734 net'));
 
@@ -412,12 +412,12 @@ console.log('=== RUNNING FINANCIAL CONSISTENCY & ADSENSE QA REGRESSION SUITE ===
   const repB = getPurchasingPowerComparisonReport();
   const rowsB = repB.tableRows;
   const torontoRow = rowsB.find((r) => String(r[0]).includes('Toronto vs Vancouver'));
-  assert.strictEqual(torontoRow![3], '+9%'); // TRREB Q3 2026 Toronto rent
-  assert.ok(String(torontoRow![4]).includes('+9%'));
+  assert.strictEqual(torontoRow![3], '-13%'); // CMHC Oct 2026 Vancouver vs TRREB Toronto, bases differ
+  assert.ok(String(torontoRow![4]).includes('13% below'));
 
   const sydneyRow = rowsB.find((r) => String(r[0]).includes('Sydney vs Melbourne'));
-  assert.strictEqual(sydneyRow![3], '-29%'); // NSW DCJ Jun 2026 qtr Sydney rent
-  assert.ok(String(sydneyRow![4]).includes('-29%'));
+  assert.strictEqual(sydneyRow![3], '-26%'); // Homes Victoria Jun qtr 2026 Melbourne vs NSW DCJ Sydney
+  assert.ok(String(sydneyRow![4]).includes('-26%'));
 
   const repC = getSalaryToRentIndexReport();
   const rowsC = repC.tableRows;
@@ -425,13 +425,13 @@ console.log('=== RUNNING FINANCIAL CONSISTENCY & ADSENSE QA REGRESSION SUITE ===
   const nycRow = rowsC.find((r) => String(r[0]).includes('New York'));
   const londonRow = rowsC.find((r) => String(r[0]).includes('London'));
 
-  assert.strictEqual(austinRow![4], '30%');
-  assert.strictEqual(nycRow![4], '57%');
+  assert.strictEqual(austinRow![4], '28%'); // HUD FY2027 Austin rent $1,530
+  assert.strictEqual(nycRow![4], '59%'); // HUD FY2027 NYC rent $2,729
   assert.strictEqual(londonRow![4], '50%'); // ONS Oct 2026 London rent
 
-  assert.ok(repC.summaryInsights[0].includes('Austin (30%)'));
-  assert.ok(repC.summaryInsights[1].includes('57% and 50%'));
-  assert.ok(repC.summaryInsights[2].includes('Austin provides substantially lower rent burdens (30%)'));
+  assert.ok(repC.summaryInsights[0].includes('Austin (28%)'));
+  assert.ok(repC.summaryInsights[1].includes('59% and 50%'));
+  assert.ok(repC.summaryInsights[2].includes('Austin provides substantially lower rent burdens (28%'));
   console.log('  ✓ Report B and Report C findings verified');
 }
 

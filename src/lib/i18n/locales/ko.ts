@@ -179,7 +179,7 @@ export const koDictionary: I18nDictionary = {
     monthlyUpdates: '매달 거주 도시의 최신 급여 및 생활비 데이터를 받아보세요',
     emailUpdatesAriaLabel: '월간 급여 및 생활비 업데이트를 받을 이메일 주소',
     subscribe: '구독하기',
-    subscribed: '구독이 완료되었습니다! 월간 업데이트가 받은편지함으로 전송됩니다.',
+    subscribed: '구독이 완료되었습니다! 주간 업데이트가 받은편지함으로 전송됩니다.',
     invalidEmail: '유효한 이메일 주소를 입력하세요.',
     subscribeFailed: '구독에 실패했습니다. 다시 시도해 주세요.',
     followLivworthy: 'LivWorthy 팔로우하기',

@@ -602,7 +602,7 @@ export const RELOCATION_CORRIDORS: Record<string, RelocationCorridor> = {
     taxDifferentialOverview:
       'California imposes one of the highest state income tax burdens in the country. Moving to Texas removes California state income tax and SDI, worth roughly 7% to 9% of gross for typical tech earners (illustrative), with zero state income tax withholdings.',
     housingOverview:
-      'Austin rent and purchase prices are significantly lower than San Francisco. A modern apartment in downtown or East Austin averages $1,800-$2,600/month, compared to $3,200-$4,200 in San Francisco.',
+      'Austin rent is significantly lower than San Francisco: HUD FY2027 1-bedroom Fair Market Rent is $1,530/month in the Austin-Round Rock-San Marcos metro versus $3,003 in the San Francisco HUD Metro area (40th percentile gross rent including utilities); prime downtown apartments in both cities ask above those benchmarks.',
     transitLifestyleOverview:
       'Austin requires personal vehicle ownership and features hot summer months, but offers vibrant music, culinary, and outdoor lake culture without SF city surcharges.',
     year1TransitionFactors: [

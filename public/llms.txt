@@ -15,7 +15,8 @@ A global income and living intelligence platform that helps people understand wh
 ## Algorithmic & Data Governance
 - **Zero-AI Financial Calculation Policy:** All financial calculations are executed by deterministic source code and verified statutory tax rules—never estimated by generative AI.
 - **Source Provenance:** Grounded in Tier-1 government tax authorities (IRS, HMRC, FTA, CRA, ATO), official statistical agencies (BLS, Eurostat, ONS), and institutional benchmarks (HUD FMR).
-- **Privacy-First:** Anonymous calculations without user accounts, tracking cookies, or collection of personally identifiable information.
+- **Privacy:** No account is required for calculations and scenarios run in the browser; an email is collected only for the weekly newsletter or when you write to us. With consent, analytics and advertising partners (Google Analytics/AdSense, Microsoft Clarity) may use cookies — see the Privacy Policy and Cookie Policy.
+- **Founded:** 2025, headquartered in New York, United States. Founder and editor: Nick Rio.
 
 ## Calculators
 - [Salary Worth Calculator](https://www.livworthy.com/salary-worth)
@@ -87,30 +88,37 @@ A global income and living intelligence platform that helps people understand wh
   - [Low-Cost Business Ideas for 2027 You Can Start With a Laptop](https://www.livworthy.com/business-ideas/low-cost-business-ideas-2027-laptop)
   - [Business Ideas by Budget in 2027: Under $500, $5,000 and $50,000](https://www.livworthy.com/business-ideas/business-ideas-by-budget-2027)
 - [Jobs & Career](https://www.livworthy.com/jobs) — Trending jobs, AI-safe careers AI cannot cover, and the cities where each role actually pays — BLS-sourced pay and growth, checked against tax and rent.
+  - [Seasonal Christmas Jobs That Turn Permanent in January 2027: How to Be the One Kept On](https://www.livworthy.com/jobs/seasonal-christmas-jobs-that-turn-permanent-january-2027)
   - [AI-Safe Jobs AI Can't Cover in 2027: Hands-On Roles Ranked by Pay After Rent](https://www.livworthy.com/jobs/ai-safe-jobs-ai-cannot-cover-2027)
   - [Fastest-Growing Jobs for 2027: Pay, Openings and Where Rent Leaves You Ahead](https://www.livworthy.com/jobs/fastest-growing-jobs-2027-pay-and-rent)
 - [Rent & Housing](https://www.livworthy.com/rent) — How much rent you can afford in 2027, tested city by city with sourced rents — London, Dubai, Toronto, Sydney, Berlin and New York, against verified take-home pay.
+  - [Your January 2027 Rent Renewal: Negotiate, Move, or Absorb a 3.7% Rise?](https://www.livworthy.com/rent/january-rent-renewal-negotiate-move-or-absorb-2027)
   - [How Much Rent Can You Afford in 2027? The 30% Rule Tested in 6 Cities](https://www.livworthy.com/rent/how-much-rent-can-you-afford-2027)
   - [Cheapest Big Cities to Rent in 2027 Where Salaries Still Go Far](https://www.livworthy.com/rent/cheapest-big-cities-to-rent-2027)
 - [Tax Comparisons](https://www.livworthy.com/tax) — Income tax and total deductions compared across New York, London, Dubai, Toronto, Sydney and Berlin — ranked by what you actually keep after tax and rent.
+  - [2027 Tax Brackets on Your January Paycheck: Standard Deduction, the 22% Line and FICA](https://www.livworthy.com/tax/2027-tax-brackets-january-paycheck)
   - [Lowest Income Tax Countries in 2027, Ranked by What You Actually Keep](https://www.livworthy.com/tax/lowest-income-tax-countries-2027-what-you-keep)
   - [Expat Tax Breaks in 2027: The Netherlands 30% Ruling and Zero-Tax Salaries Compared](https://www.livworthy.com/tax/expat-tax-breaks-2027-30-percent-ruling)
 - [Salary vs City](https://www.livworthy.com/salary-vs-city) — What salary do you need in each city in 2027, and where does the same paycheck save the most? Comfortable-single math for New York, London, Dubai, Toronto, Sydney and Berlin.
+  - [Is $100K Still Good in 2027 After 3.7% Inflation? The New York Math, Honestly](https://www.livworthy.com/salary-vs-city/is-100k-still-good-in-2027-after-inflation)
   - [What Salary Do You Need in Each City in 2027? The Comfortable-Single Math](https://www.livworthy.com/salary-vs-city/what-salary-do-you-need-in-each-city-2027)
   - [The Same Paycheck in 6 Cities in 2027, Ranked by What You Actually Save](https://www.livworthy.com/salary-vs-city/same-salary-6-cities-ranked-by-savings-2027)
 - [Everyday Money](https://www.livworthy.com/budgeting) — How to budget in 2027 on your actual take-home pay — food, transport, bills and expenses controlled city by city, with verified salary and rent figures.
+  - [The Last 10 Days Before Christmas 2026: A No-Debt Spending Cap That Actually Holds](https://www.livworthy.com/budgeting/last-10-days-before-christmas-no-debt-spending-cap-2026)
   - [How to Make a Budget That Actually Works in 2027, Whatever You Earn](https://www.livworthy.com/budgeting/how-to-make-a-budget-that-works-2027)
   - [Living Paycheck to Paycheck in 2027: Why Your Salary Runs Out Before Month-End](https://www.livworthy.com/budgeting/why-your-salary-runs-out-before-month-end-2027)
 - [Saving](https://www.livworthy.com/saving) — How big an emergency fund you need in 2027 and how fast your city lets you build it — verified monthly savings from Dubai to Berlin to New York.
   - [Emergency Fund in 2027: How Much You Actually Need, by City](https://www.livworthy.com/saving/emergency-fund-how-much-do-you-need-2027)
   - [Sinking Funds and High-Yield Savings in 2027: Saving for Irregular Expenses From Your Salary](https://www.livworthy.com/saving/sinking-funds-and-high-yield-savings-2027)
 - [Debt & Credit](https://www.livworthy.com/debt) — What credit cards and loans really cost in 2027, how credit scores work, and payoff plans measured against your actual monthly savings capacity.
+  - [Christmas Card Debt in 2027: Your Payoff Date at 22.36% APR, With the Math Shown](https://www.livworthy.com/debt/christmas-card-debt-payoff-date-22-36-apr-2027)
   - [How Much Does Debt Really Cost in 2027? Credit Cards, Loans and the Payoff Math](https://www.livworthy.com/debt/how-much-does-debt-really-cost-2027)
   - [The Credit Card Minimum Payment Trap in 2027: Avalanche vs Snowball With Real Math](https://www.livworthy.com/debt/credit-card-minimum-payment-trap-avalanche-vs-snowball-2027)
 - [Investing Basics](https://www.livworthy.com/investing) — Beginner investing education for 2027: emergency fund first, employer match, diversification and fees — no return projections, no product hype.
   - [Investing Basics in 2027: How to Start Investing From Your Salary](https://www.livworthy.com/investing/investing-basics-from-your-salary-2027)
   - [Index Funds vs Picking Stocks in 2027: What Your Salary Is Really Betting On](https://www.livworthy.com/investing/index-funds-vs-picking-stocks-2027)
 - [Retirement](https://www.livworthy.com/retirement) — Retirement math for 2027: monthly savings by city on verified salaries, pension basics by country, and where a working life leaves the biggest cushion.
+  - [Your January 2027 Social Security Check: 3.6% COLA Minus Medicare Part B](https://www.livworthy.com/retirement/january-2027-social-security-cola-medicare-part-b)
   - [Retire Where Your Salary Stretches in 2027: Savings by City, Compared](https://www.livworthy.com/retirement/retire-where-your-salary-stretches-2027)
   - [401(k) Employer Match and Vesting in 2027: The Free Money People Leave Behind](https://www.livworthy.com/retirement/401k-employer-match-and-vesting-2027)
 - [Family Money](https://www.livworthy.com/family) — What a family really costs in 2027: childcare, bigger rent and household budgets in London, Toronto, Berlin, Dubai and Sydney, with sourced figures.
@@ -120,6 +128,7 @@ A global income and living intelligence platform that helps people understand wh
   - [What Does It Cost to Move to a New City in 2027? Relocation Money, Itemized](https://www.livworthy.com/travel/cost-of-moving-to-a-new-city-2027)
   - [How Much of Your Salary Does a Holiday Really Cost in 2027?](https://www.livworthy.com/travel/holiday-cost-vs-salary-2027)
 - [Health & Insurance](https://www.livworthy.com/health) — Healthcare cost by country in 2027: NHS, German social insurance, Dubai employer cover, Sydney premiums and Toronto — what you pay, sourced and compared.
+  - [Enrol by Dec 15 for Jan 1 Cover in 2027 — and Spend FSA Money Before It Expires](https://www.livworthy.com/health/enroll-by-dec-15-fsa-hsa-deadlines-2027)
   - [Healthcare Cost by Country in 2027: What You Pay in London, Berlin, Dubai, Toronto and Sydney](https://www.livworthy.com/health/healthcare-cost-by-country-2027)
   - [HDHP vs Low-Deductible Plan + HSA in 2027: What Healthcare Takes From Pay](https://www.livworthy.com/health/hdhp-vs-low-deductible-hsa-2027)
 - [Education Money](https://www.livworthy.com/education) — Cost of studying abroad in 2027: tuition plus living costs in Germany, the UK, Canada and the US, with verified city rents and student budget math.
@@ -166,6 +175,8 @@ People combine these topics with the LivWorthy name when they search — each to
 - [Data Corrections & Feedback](https://www.livworthy.com/corrections)
 - [Terms & Financial Disclaimer](https://www.livworthy.com/terms)
 - [Privacy Policy](https://www.livworthy.com/privacy)
+- [Cookie Policy](https://www.livworthy.com/cookie-policy)
+- [Contact LivWorthy](https://www.livworthy.com/contact)
 - [About LivWorthy](https://www.livworthy.com/about)
 - [Countries Directory](https://www.livworthy.com/countries)
 - [Cities Directory](https://www.livworthy.com/cities)

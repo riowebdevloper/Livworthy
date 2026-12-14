@@ -12,8 +12,8 @@ export const BUDGETING_ARTICLES: SectionArticle[] = [
     "heroStats": [
       {
         "label": "NYC rent share",
-        "value": "45.0% of net",
-        "note": "$2,655 rent on $5,894/mo take-home from $100K, 2026-27"
+        "value": "46.3% of net",
+        "note": "$2,729 rent on $5,894/mo take-home from $100K, 2026-27"
       },
       {
         "label": "Berlin rent share",
@@ -38,13 +38,13 @@ export const BUDGETING_ARTICLES: SectionArticle[] = [
         "heading": "The 50/30/20 rule, tested against real 2027 rents",
         "paragraphs": [
           "The most quoted budget split is 50/30/20: 50% of take-home for needs, 30% for wants, 20% for saving and extra debt payments. It is a decent starting shape. But does it survive contact with real rent? In Berlin, yes, comfortably. Half of €4,004 net is €2,002 for all needs, and rent of €854 a month in 2026-27 takes only 21.3% of take-home, leaving about €1,148 inside the needs bucket for food, transport, utilities and insurance. The rule fits because the rent is sane relative to pay.",
-          "In New York, the same rule breaks before you buy a single grocery. Half of $5,894 net is $2,947 for needs, and rent alone is $2,655 a month — 45.0% of take-home. That leaves $292 for every other need combined, which is not a budget, it is a fantasy. London sits in between: half of £4,505 net is about £2,253, and the average one-bedroom rent was £1,774 a month in October 2026, according to the [ONS Price Index of Private Rents](https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/privaterentandhousepricesuk/latest). That is 39.4% of net, leaving roughly £479 for all other needs. Tight, but not impossible.",
+          "In New York, the same rule breaks before you buy a single grocery. Half of $5,894 net is $2,947 for needs, and rent alone is $2,729 a month — 46.3% of take-home. That leaves $218 for every other need combined, which is not a budget, it is a fantasy. London sits in between: half of £4,505 net is about £2,253, and the average one-bedroom rent was £1,774 a month in October 2026, according to the [ONS Price Index of Private Rents](https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/privaterentandhousepricesuk/latest). That is 39.4% of net, leaving roughly £479 for all other needs. Tight, but not impossible.",
           "The lesson is not that 50/30/20 is useless. It is that the split has to bend around your rent, not the other way round. If rent eats 45% of net, a realistic 2027 split might be 65% needs, 15% wants, 20% saving — or 70/15/15 while you build a cushion. What matters is that the three buckets add to 100% of take-home and that saving is a named bucket, not whatever survives the month. Our [rent section](/rent) and [salary-vs-city guide](/salary-vs-city) help you see whether the rent line itself is the problem before you squeeze everything else."
         ],
         "bullets": [
           "Berlin 2026-27: €854 rent on €4,004 net = 21.3% — 50/30/20 fits with room to spare.",
           "London 2026-27: £1,774 rent (ONS, October 2026) on £4,505 net = 39.4% — the rule bends hard.",
-          "New York 2026-27: $2,655 rent on $5,894 net = 45.0% — needs alone break the 50% bucket.",
+          "New York 2026-27: $2,729 rent on $5,894 net = 46.3% — needs alone break the 50% bucket.",
           "Adjust the split to your rent. Never adjust your rent in your head to fit the split."
         ]
       },
@@ -132,8 +132,8 @@ export const BUDGETING_ARTICLES: SectionArticle[] = [
     "heroStats": [
       {
         "label": "NYC rent share",
-        "note": "$2,655 rent on $5,894/mo take-home from $100K, 2026-27",
-        "value": "45.0% of net"
+        "note": "$2,729 rent on $5,894/mo take-home from $100K, 2026-27",
+        "value": "46.3% of net"
       },
       {
         "label": "Berlin rent share",
@@ -189,14 +189,14 @@ export const BUDGETING_ARTICLES: SectionArticle[] = [
       },
       {
         "bullets": [
-          "New York 2026-27: $2,655 rent on $5,894 net = 45.0% — $3,239 left for everything else.",
+          "New York 2026-27: $2,729 rent on $5,894 net = 46.3% — $3,165 left for everything else.",
           "London 2026-27: £1,774 rent on £4,505 net = 39.4% — £2,731 left.",
           "Berlin 2026-27: €854 rent on €4,004 net = 21.3% — €3,150 left, despite lower net pay.",
           "Dubai 2026-27: AED 7,292 rent on AED 25,000 net = 29.2% — room to save AED 9,108/mo."
         ],
         "heading": "Rent share: the number that decides whether month-end is tight",
         "paragraphs": [
-          "Divide your rent by your monthly take-home pay. That one percentage explains more about your month than any spending app. In our 2026-27 flagship examples, a $100,000 salary in New York City nets about $5,894 a month, and rent of $2,655 takes 45.0% of it, leaving $3,239 for everything else. A £75,000 salary in London nets about £4,505 a month, and rent of £1,774 takes 39.4%, leaving £2,731. An €80,000 salary in Berlin nets about €4,004, and rent of €854 takes only 21.3%, leaving €3,150 — more left over than London, on lower take-home pay. Same discipline, completely different month.",
+          "Divide your rent by your monthly take-home pay. That one percentage explains more about your month than any spending app. In our 2026-27 flagship examples, a $100,000 salary in New York City nets about $5,894 a month, and rent of $2,729 takes 46.3% of it, leaving $3,165 for everything else. A £75,000 salary in London nets about £4,505 a month, and rent of £1,774 takes 39.4%, leaving £2,731. An €80,000 salary in Berlin nets about €4,004, and rent of €854 takes only 21.3%, leaving €3,150 — more left over than London, on lower take-home pay. Same discipline, completely different month.",
           "The other flagships tell the same story in 2026-27 terms. Toronto on CA$100,000 nets about CA$6,184 a month with rent of CA$2,382, a 38.5% share. Sydney on A$120,000 nets about A$7,590 with rent of A$3,033, almost exactly 40.0%. Dubai on AED 300,000 nets AED 25,000 a month with rent of AED 7,292, a 29.2% share, which is a big reason that example still saves AED 9,108 a month. Once rent passes roughly 40% of net, food, transport, bills, debt payments and any saving all have to fit into what remains, and one irregular bill is enough to empty the account early.",
           "So before you blame small spending, run your own number through the [salary after tax calculator](/salary-after-tax), then compare rent against net, not gross. If the share is the problem, the honest options are the big ones: a cheaper place, a housemate, a different neighbourhood, a higher salary, or a different city. The [salary needed calculator](/salary-needed) works backwards from the rent you are facing, and the [cost of living calculator](/cost-of-living) shows what the same pay does elsewhere. Squeezing groceries cannot fix a 45% rent share on its own."
         ]
@@ -238,5 +238,120 @@ export const BUDGETING_ARTICLES: SectionArticle[] = [
     ],
     "slug": "why-your-salary-runs-out-before-month-end-2027",
     "title": "Living Paycheck to Paycheck in 2027: Why Your Salary Runs Out Before Month-End"
+  },
+  {
+    "slug": "last-10-days-before-christmas-no-debt-spending-cap-2026",
+    "title": "The Last 10 Days Before Christmas 2026: A No-Debt Spending Cap That Actually Holds",
+    "description": "US holiday sales are forecast at $1.013 trillion for 2026, up 4.2%, while November 2026 CPI rose 3.7% and food at home 3.1%. Here is how to set a 10-day spending cap that keeps Christmas off the credit card.",
+    "excerpt": "Christmas is ten days away and the spending pressure peaks now. Set one cap, in cash terms, before the final rush — and January stays clean.",
+    "date": "2026-12-14",
+    "category": "Budgeting & Everyday Money",
+    "readingMinutes": 7,
+    "heroStats": [
+      {
+        "label": "2026 holiday sales forecast (NRF)",
+        "value": "$1.013 trillion",
+        "note": "Up 4.2% on 2025, per NRF"
+      },
+      {
+        "label": "CPI, November 2026 (BLS)",
+        "value": "+3.7% year on year",
+        "note": "Food at home +3.1%"
+      },
+      {
+        "label": "The method",
+        "value": "One cap, 10 days",
+        "note": "Gifts, food, travel and extras in a single number"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "The short answer: one cap for everything, set today",
+        "paragraphs": [
+          "The last ten days before Christmas are when budgets quietly break: a gift upgrade here, a bigger food shop there, travel extras, wrapping, tips, the office collection. Each item feels small; together they become January's credit card balance. The fix is unglamorous and effective: one spending cap covering everything Christmas-related for the next ten days, set today, in a number your January self can afford without borrowing.",
+          "The backdrop explains the pressure. [The National Retail Federation forecast 2026 holiday sales of $1.013 trillion, up 4.2%](https://nrf.com/media-center/press-releases/nrf-forecasts-2026-holiday-sales-growth-as-consumers-remain-resilient) — retailers are planning for you to spend, and their marketing is timed for exactly these ten days. Meanwhile [the Bureau of Labor Statistics reported CPI up 3.7% year on year in November 2026, with food at home up 3.1%](https://www.bls.gov/news.release/archives/cpi_12102026.htm), so the same trolley of food costs more than last Christmas before you add a single extra. A cap set in advance is how you stay the person deciding, instead of the season deciding for you. Start from real net pay in the [salary after tax calculator](/salary-after-tax), not from what feels affordable in a shop."
+        ]
+      },
+      {
+        "heading": "Set the cap from January backwards, not from December forwards",
+        "paragraphs": [
+          "Work backwards. January has rent, bills and the normal month to fund, and December's salary is already spoken for by most of it. The cap is what remains after January's essentials and your minimum savings are protected — not what is left in the account today, because today's balance includes money January needs. If that calculation produces a small number, that is information, not failure: a small honest cap beats a large imaginary one followed by card debt.",
+          "Use a real anchor. On our verified flagship, a $100,000 New York salary nets $5,894 a month in the 2026 computation, rent at the HUD FY2027 benchmark is $2,729, and the full monthly basket leaves about $1,573 of savings capacity. A household in that position might illustratively cap the final ten days at a few hundred dollars and still protect most of January's savings — the exact figure is yours to set, but it should be set against that $1,573-style remainder, not against gross pay. The [New York $100K guide](/guides/nyc-100k), [budget tool](/tools/budget-calculator) and our guide to [making a budget that works](/budgeting/how-to-make-a-budget-that-works-2027) show the full monthly picture.",
+          "Write the cap down where you will see it while shopping — a note on your phone beats a mental promise. Then split it into four envelopes, physical or digital: gifts remaining, food and drink, travel and hosting, and everything else. When an envelope empties, money moves between envelopes only by a deliberate decision, never by silent overflow onto a card."
+        ],
+        "bullets": [
+          "Cap = what January can spare, not what December's balance shows.",
+          "Four envelopes: gifts, food and drink, travel and hosting, everything else.",
+          "Anchor the cap to monthly savings capacity, e.g. about $1,573 on the NYC flagship."
+        ]
+      },
+      {
+        "heading": "Food: the 3.1% problem hiding in the big shop",
+        "paragraphs": [
+          "Food at home rose 3.1% year on year in November 2026, per [BLS CPI data](https://www.bls.gov/news.release/archives/cpi_12102026.htm). Illustrative math: a $700 monthly grocery basket at last year's prices costs about $722 at 3.1% higher prices — roughly $22 more before Christmas extras. The festive shop then stacks premium versions of everything on top: the bigger bird, the special cheese, drinks for guests, snacks 'just in case'. That stacking, not the 3.1%, is where food budgets blow up.",
+          "Control it with a list built from meals, not from aisles. Decide the actual menus for the days you are hosting, buy for those meals plus one contingency, and let 'just in case' items compete for the everything-else envelope. Leftovers are a plan, not an accident: a Boxing Day meal designed around Christmas leftovers is money already spent working twice. The [budgeting section](/budgeting) and [cost of living calculator](/cost-of-living) put food beside rent and transport so the trade-offs stay visible.",
+          "Hosting costs deserve honesty too. If feeding twelve people strains the cap, a shared table where guests bring a dish is normal, generous and far cheaper than silent overspending followed by January resentment. Nobody remembers whether the host paid for everything; everybody remembers whether the host was stressed."
+        ]
+      },
+      {
+        "heading": "Gifts: finish the list without upgrading it",
+        "paragraphs": [
+          "With ten days left, the gift list should be in finishing mode, not expanding mode. The expensive failure pattern is the late upgrade: the planned gift suddenly feels insufficient next to advertising, so it gets replaced by something pricier, and the original budget dies by comparison rather than by need. NRF's $1.013 trillion forecast, up 4.2% for 2026, is built partly on exactly that feeling, as [their holiday release](https://nrf.com/media-center/press-releases/nrf-forecasts-2026-holiday-sales-growth-as-consumers-remain-resilient) describes resilient consumer spending.",
+          "A calmer rule: gifts already bought are done. Gifts not yet bought get a per-person ceiling from the gifts envelope, and the ceiling does not move because a shop display suggested otherwise. If the envelope cannot cover someone, a thoughtful smaller gift, a shared experience in January, or an honest note beats a card-funded gesture that costs interest until spring. Our [family money](/family) guides cover the household politics of this, and the [savings goal calculator](/tools/savings-goal-calculator) turns 'next Christmas, funded monthly' into a number while the lesson is fresh.",
+          "That last point is the real upgrade: Christmas 2027 funded by a small monthly amount from January is cheaper and calmer than Christmas 2026 finished on credit. Ten days from now is too late for this year; it is exactly the right time to set up next year."
+        ]
+      },
+      {
+        "heading": "Why the card is the expensive option: 22.36% APR",
+        "paragraphs": [
+          "If the cap breaks and the overflow lands on a credit card, know the price. [The Federal Reserve's G.19 release puts the average APR on assessed-interest card accounts at 22.36%](https://www.federalreserve.gov/releases/g19/current/default.htm). Illustrative math at that rate: a $1,000 Christmas balance paid at $50 a month takes about 26 months to clear and costs roughly $263 in interest; at $100 a month it clears in about 12 months with roughly $117 of interest. The gifts are the same; the payment speed decides whether they cost $1,117 or $1,263.",
+          "That is the arithmetic the ten-day cap exists to prevent. A cap that feels restrictive on Dec 20 is far less restrictive than a $50 minimum-style payment running until 2029. Our [debt section](/debt), the [credit card payoff calculator](/tools/credit-card-payoff-calculator) and the guide to [Christmas card debt payoff dates](/debt/christmas-card-debt-payoff-date-22-36-apr-2027) show the full table. If a balance already exists, January's first move is a fixed payment above the minimum, set before the statement arrives.",
+          "And protect the basics while you do it: rent, utilities and minimum payments come before extra card payments, because late fees and credit damage cost more than interest. The [emergency fund calculator](/tools/emergency-fund-calculator) and [saving section](/saving) cover rebuilding the cushion once the card is clear."
+        ],
+        "bullets": [
+          "Average assessed-interest APR: 22.36% (Federal Reserve G.19).",
+          "Illustrative: $1,000 at $50/mo takes ~26 months and ~$263 interest.",
+          "Illustrative: $1,000 at $100/mo takes ~12 months and ~$117 interest."
+        ]
+      },
+      {
+        "heading": "The ten-day plan, day by day in spirit",
+        "paragraphs": [
+          "Today: set the cap and the four envelopes. This week: finish gifts inside the ceiling, write the food list from menus, and confirm travel costs in full, including the small ones. The final three days: spend only from envelopes, move money between them deliberately, and let sold-out items be replaced by simpler ones rather than pricier ones. Christmas Day itself should cost almost nothing extra; if it does, the plan leaked earlier.",
+          "On Dec 27, while the numbers are fresh, do the two January moves: check the card balance and set a fixed payoff payment if there is one, and start a small monthly Christmas 2027 fund. Then read [why your salary runs out before month-end](/budgeting/why-your-salary-runs-out-before-month-end-2027) with fresh eyes, because the same leak pattern that breaks December breaks ordinary months more quietly. A cap is not about spending less on people you love; it is about deciding the amount while you are calm, so the season cannot decide it while you are rushed."
+        ]
+      }
+    ],
+    "callout": {
+      "title": "The ten-day verdict",
+      "text": "Holiday sales are forecast at $1.013 trillion for 2026, up 4.2% (NRF), while November 2026 CPI rose 3.7% and food at home 3.1% (BLS). Set one ten-day cap from what January can spare, split it into envelopes, and keep the overflow off a card charging 22.36% APR (Federal Reserve)."
+    },
+    "related": [
+      {
+        "label": "Everyday Money & Budgeting Hub",
+        "href": "/budgeting",
+        "kind": "guide"
+      },
+      {
+        "label": "Budget Tool",
+        "href": "/tools/budget-calculator",
+        "kind": "calculator"
+      },
+      {
+        "label": "Credit Card Payoff Calculator",
+        "href": "/tools/credit-card-payoff-calculator",
+        "kind": "calculator"
+      },
+      {
+        "label": "Debt & Credit Hub",
+        "href": "/debt",
+        "kind": "guide"
+      },
+      {
+        "label": "Salary After Tax Calculator",
+        "href": "/salary-after-tax",
+        "kind": "calculator"
+      }
+    ]
   }
 ];

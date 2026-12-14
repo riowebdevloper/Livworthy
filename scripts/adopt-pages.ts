@@ -14,6 +14,7 @@ import { shareDownloadUi } from './share-ui';
  */
 
 const UPDATED = 'December 12, 2026';
+const HOW_WE_MAKE_MONEY_UPDATED = 'December 14, 2026';
 
 function escapeHtml(str: string): string {
   return str
@@ -53,7 +54,7 @@ export function newsletterBlock(): string {
         </section>`;
 }
 
-function shell(title: string, crumb: string, inner: string): string {
+function shell(title: string, crumb: string, inner: string, updated: string = UPDATED): string {
   return `
     <div class="min-h-screen bg-[#F7F8F5]">
       <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
@@ -64,7 +65,7 @@ function shell(title: string, crumb: string, inner: string): string {
         <header class="mb-10">
           <div class="flex flex-wrap items-center gap-2 mb-3">
             <span class="inline-flex items-center px-3 py-1 bg-[#E8F3F1] border border-[#BCE1DC] text-xs font-semibold text-[#167D75]">LivWorthy</span>
-            <span class="text-xs text-[#879895]">By LivWorthy • Last updated ${UPDATED}</span>
+            <span class="text-xs text-[#879895]">By LivWorthy • Last updated ${updated}</span>
           </div>
           <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight">${escapeHtml(title)}</h1>
         </header>
@@ -93,7 +94,7 @@ const GLOSSARY: { term: string; def: string; href: string; label: string }[] = [
   { term: 'Effective tax rate', def: 'Total deductions divided by gross salary, as one percentage. On $100,000 in New York our verified 2026 computation gives 29.3% — more honest than the top marginal bracket.', href: '/tax', label: 'Tax Comparisons' },
   { term: 'Marginal tax rate', def: 'The rate charged on the next unit of income, not on all of it. Progressive systems tax slices of income at rising rates.', href: '/tax/lowest-income-tax-countries-2027-what-you-keep', label: 'Lowest income tax, ranked by what you keep' },
   { term: '30% rule (rent)', def: 'A rule of thumb that rent should stay under 30% of gross income. In high-rent cities most salaries break it — the share of net pay is the truer test.', href: '/rent/how-much-rent-can-you-afford-2027', label: 'How much rent can you afford?' },
-  { term: '40x rule', def: 'A New York landlord screening rule: annual salary must be at least 40 times monthly rent. A $2,655 rent demands about $106,200 of salary.', href: '/rent', label: 'Rent & Housing guides' },
+  { term: '40x rule', def: 'A New York landlord screening rule: annual salary must be at least 40 times monthly rent. A $2,729 rent demands about $109,160 of salary.', href: '/rent', label: 'Rent & Housing guides' },
   { term: 'Emergency fund', def: 'Cash set aside for job loss, illness or urgent repairs — typically three to six months of essential expenses, kept reachable.', href: '/tools/emergency-fund-calculator', label: 'Emergency Fund Calculator' },
   { term: '50/30/20 rule', def: 'A budgeting split of take-home pay: 50% needs, 30% wants, 20% savings. A starting frame that must bend to your city rent.', href: '/tools/budget-calculator', label: 'Budget Calculator' },
   { term: 'Compound interest', def: 'Growth on growth: returns themselves earn returns over time. Time and consistency matter more than chasing high assumed rates.', href: '/tools/compound-interest-calculator', label: 'Compound Interest Calculator' },
@@ -271,7 +272,7 @@ function howWeMakeMoneyPage(baseUrl: string): SeoPage {
         <div class="space-y-5 text-[15px] text-[#334D4A] leading-relaxed mb-12">
           <p>LivWorthy is free to read and free to calculate with. This page explains, plainly, how the site earns money and — more importantly — what money can never buy here.</p>
           <h2 class="text-2xl font-bold text-[#102A2E] pt-4">Advertising</h2>
-          <p>We run, or plan to run, display advertising through networks such as Google AdSense. Adverts are labelled by the network, chosen by the network, and never written by us. An advertiser cannot change a tax figure, a rent, a ranking or a calculator result on this site.</p>
+          <p>We run advertising on LivWorthy, including Google AdSense: the AdSense code is live on the site and ads may be shown to visitors. Adverts are labelled by the network, chosen by the network, and never written by us. An advertiser cannot change a tax figure, a rent, a ranking or a calculator result on this site. How advertising cookies work, and how to control them, is explained in our <a href="/privacy" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2">Privacy Policy</a> and <a href="/cookie-policy" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2">Cookie Policy</a>.</p>
           <h2 class="text-2xl font-bold text-[#102A2E] pt-4">Affiliate links</h2>
           <p>Some outbound links may be affiliate links: if you sign up for a product through one, we may earn a commission at no extra cost to you. Where that applies, the link is disclosed near the recommendation. Commission never decides whether something is recommended — verified numbers do, and the <a href="/editorial-policy" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2">editorial policy</a> binds us to that.</p>
           <h2 class="text-2xl font-bold text-[#102A2E] pt-4">What we do not sell</h2>
@@ -290,7 +291,7 @@ function howWeMakeMoneyPage(baseUrl: string): SeoPage {
     description:
       'How LivWorthy earns money through advertising and disclosed affiliate links, and why no advertiser can change a figure, ranking or calculator result.',
     robots: 'index, follow',
-    bodyContent: shell('How LivWorthy makes money', 'How We Make Money', inner),
+    bodyContent: shell('How LivWorthy makes money', 'How We Make Money', inner, HOW_WE_MAKE_MONEY_UPDATED),
     structuredData: {
       '@context': 'https://schema.org',
       '@type': 'WebPage',
@@ -313,7 +314,7 @@ function rankingsPage(baseUrl: string): SeoPage {
     { city: 'Sydney', salary: 'A$120,000', ded: '24.1%', net: 'A$7,590', rent: 'A$3,033', save: 'A$2,457', share: 32, note: 'Plus 12% employer superannuation paid on top of salary.' },
     { city: 'London', salary: '£75,000', ded: '27.9%', net: '£4,505', rent: '£1,774', save: '£1,461', share: 32, note: 'ONS London-wide average rent, October 2026.' },
     { city: 'Toronto', salary: 'CA$100,000', ded: '25.8%', net: 'CA$6,184', rent: 'CA$2,382', save: 'CA$2,056', share: 33, note: 'New condo lease rent, TRREB Q3 2026.' },
-    { city: 'New York', salary: '$100,000', ded: '29.3%', net: '$5,894', rent: '$2,655', save: '~$1,650', share: 28, note: 'Biggest salary headline, smallest share survives rent.' },
+    { city: 'New York', salary: '$100,000', ded: '29.3%', net: '$5,894', rent: '$2,729', save: '~$1,573', share: 27, note: 'Biggest salary headline, smallest share survives rent.' },
   ].sort((a, b) => b.share - a.share);
   const inner = `
         <p class="text-base text-[#60706D] leading-relaxed mb-6">

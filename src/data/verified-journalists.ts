@@ -53,7 +53,7 @@ export const VERIFIED_MEDIA_CONTACTS: VerifiedMediaContact[] = [
     pitchSubject: 'New Data: What a $100K salary is actually worth across 15 global metros after taxes & rent',
     pitchAngle: 'Global Salary Worth Index measuring uncommitted savings capacity on $100K equivalent.',
     pitchBody:
-      'Hi Claire,\n\nFollowing your coverage on how six-figure earners navigate living costs in high-tax metros, we published the 2026 Global Salary Worth Index analyzing true net disposable income across 15 world hubs.\n\nKey finding: In New York City, 4 statutory deductions (Federal, NY State, NYC Resident, FICA) consume 29.3% of a $100k salary, leaving $5,894/mo. After HUD median rent ($2,655) and essential living, uncommitted savings is just 24%—compared to 51% in Dubai and 42% in Zurich.\n\nFull interactive study and CSV export: https://www.livworthy.com/reports/global-salary-worth-index\n\nLet me know if you would like custom data cuts for upcoming stories.',
+      'Hi Claire,\n\nFollowing your coverage on how six-figure earners navigate living costs in high-tax metros, we published the 2026 Global Salary Worth Index analyzing true net disposable income across 15 world hubs.\n\nKey finding: In New York City, 4 statutory deductions (Federal, NY State, NYC Resident, FICA) consume 29.3% of a $100k salary, leaving $5,894/mo. After HUD FY2027 Fair Market Rent ($2,729) and essential living, uncommitted savings is 27% of net pay—compared with 59% in Dubai and 47% in Zurich on the same index.\n\nFull interactive study and CSV export: https://www.livworthy.com/reports/global-salary-worth-index\n\nLet me know if you would like custom data cuts for upcoming stories.',
     status: 'PITCH_READY',
     notes: 'Active personal finance reporter covering wealth, inflation, and lifestyle affordability.',
   },
@@ -113,7 +113,7 @@ export const VERIFIED_MEDIA_CONTACTS: VerifiedMediaContact[] = [
     pitchSubject: 'New Research: Breaking down the exact math of six-figure salaries across US metros',
     pitchAngle: 'Deterministic inverse calculations for required living wages.',
     pitchBody:
-      'Hi Juliana,\n\nFollowing your reporting on the economic pressures facing modern workers, we published a mathematical breakdown of what six-figure salaries actually yield in major cities after statutory taxes, fair market rent (HUD FY2026), and essential living baskets.\n\nFull data and research paper: https://www.livworthy.com/reports/global-salary-worth-index\n\nAlways happy to run customized queries or state-by-state comparisons for your coverage.',
+      'Hi Juliana,\n\nFollowing your reporting on the economic pressures facing modern workers, we published a mathematical breakdown of what six-figure salaries actually yield in major cities after statutory taxes, fair market rent (HUD FY2027), and essential living baskets.\n\nFull data and research paper: https://www.livworthy.com/reports/global-salary-worth-index\n\nAlways happy to run customized queries or state-by-state comparisons for your coverage.',
     status: 'PITCH_READY',
     notes: 'Covers labor economics, living wages, and consumer affordability.',
   },

@@ -123,6 +123,7 @@ export const Footer: React.FC<FooterProps> = ({
             <div className="space-y-1.5 text-xs pt-1">
               <button
                 type="button"
+                id="footer-evidence-btn"
                 onClick={onOpenEvidence}
                 className="flex items-center text-[#167D75] hover:text-[#0D524D] font-medium transition-colors"
               >
@@ -131,6 +132,7 @@ export const Footer: React.FC<FooterProps> = ({
               </button>
               <button
                 type="button"
+                id="footer-methodology-btn"
                 onClick={onOpenMethodology}
                 className="flex items-center text-[#60706D] hover:text-[#102A2E] transition-colors"
               >
@@ -160,25 +162,22 @@ export const Footer: React.FC<FooterProps> = ({
             ))}
           </nav>
 
-          {/* Trust */}
+          {/* Trust — real page links (AdSense readiness: trust/legal pages
+              must be reachable as pages, not only as modals) */}
           <nav aria-label="Trust">
             <h3 className={headingClass}>Trust</h3>
-            <button type="button" id="footer-methodology-btn" onClick={onOpenMethodology} className={`${linkClass} text-left cursor-pointer`}>
-              {dict.nav.howItWorks}
-            </button>
-            <button type="button" id="footer-evidence-btn" onClick={onOpenEvidence} className={`${linkClass} text-left cursor-pointer`}>
-              {dict.nav.sources}
-            </button>
-            <a href="/editorial-policy" className={linkClass}>{dict.footer.editorialPolicy}</a>
-            <a href="/glossary" className={linkClass}> {'Finance Glossary'}</a>
             <a href="/about" className={linkClass}>{dict.footer.aboutLivworthy}</a>
+            <a href="/methodology" className={linkClass}>{dict.nav.howItWorks}</a>
+            <a href="/sources" className={linkClass}>{dict.nav.sources}</a>
+            <a href="/editorial-policy" className={linkClass}>{dict.footer.editorialPolicy}</a>
+            <a href="/corrections" className={linkClass}>{dict.footer.corrections}</a>
+            <a href="/how-we-make-money" className={linkClass}> {'How We Make Money'}</a>
+            <a href="/privacy" className={linkClass}>{dict.footer.privacy}</a>
+            <a href="/terms" className={linkClass}>{dict.footer.terms}</a>
+            <a href="/cookie-policy" className={linkClass}> {'Cookie Policy'}</a>
             <a href="/contact" className={linkClass}>Contact</a>
+            <a href="/glossary" className={linkClass}> {'Finance Glossary'}</a>
             <a href="/archive" className={linkClass}> {'Archive — Previous Years'}</a>
-            {onOpenCorrections && (
-              <button type="button" id="footer-corrections-btn" onClick={onOpenCorrections} className={`${linkClass} text-left cursor-pointer`}>
-                {dict.footer.corrections}
-              </button>
-            )}
           </nav>
         </div>
 
@@ -292,6 +291,10 @@ export const Footer: React.FC<FooterProps> = ({
             <a href="/terms" className="hover:underline hover:text-[#167D75]">{dict.footer.terms}</a>
             <span aria-hidden="true">·</span>
             <a href="/privacy" className="hover:underline hover:text-[#167D75]">{dict.footer.privacy}</a>
+            <span aria-hidden="true">·</span>
+            <a href="/how-we-make-money" className="hover:underline hover:text-[#167D75]"> {'How We Make Money'}</a>
+            <span aria-hidden="true">·</span>
+            <a href="/cookie-policy" className="hover:underline hover:text-[#167D75]"> {'Cookie Policy'}</a>
             <span aria-hidden="true">·</span>
             <a href="/contact" className="hover:underline hover:text-[#167D75]">Contact</a>
             <span aria-hidden="true">·</span>

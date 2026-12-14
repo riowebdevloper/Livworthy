@@ -110,7 +110,7 @@ export const EDUCATION_ARTICLES: SectionArticle[] = [
   },
   {
     "callout": {
-      "text": "An illustrative $30,000 loan at the 2026-27 federal undergraduate rate of 6.52% costs about $341 a month over 10 years and about $40,914 in total. Against New York take-home pay of $5,894 a month that is 5.8%, but against the $3,239 left after $2,655 rent it is 10.5%. Always divide by what is left after rent.",
+      "text": "An illustrative $30,000 loan at the 2026-27 federal undergraduate rate of 6.52% costs about $341 a month over 10 years and about $40,914 in total. Against New York take-home pay of $5,894 a month that is 5.8%, but against the $3,165 left after $2,729 rent it is 10.5%. Always divide by what is left after rent.",
       "title": "The payment is bigger than it looks"
     },
     "category": "Education",
@@ -125,7 +125,7 @@ export const EDUCATION_ARTICLES: SectionArticle[] = [
       },
       {
         "label": "Share of NYC take-home pay",
-        "note": "$100,000 salary, verified 2026 net; 10.5% of what is left after $2,655 rent",
+        "note": "$100,000 salary, verified 2026 net; 10.8% of what is left after $2,729 rent",
         "value": "5.8% of $5,894 a month net"
       },
       {
@@ -172,7 +172,7 @@ export const EDUCATION_ARTICLES: SectionArticle[] = [
         "heading": "Start with take-home pay, not the salary headline",
         "paragraphs": [
           "Here is the mistake almost everyone makes with student loans. They compare the monthly payment with their gross salary, feel reassured, and move on. But you do not spend your gross salary. You spend what lands in your account, and then rent takes the first big bite out of that. The loan payment has to fit into what remains, alongside food, transport, insurance and everything else. So for 2027 planning, judge the loan against take-home pay after rent. That is the honest denominator.",
-          "Take our verified New York example. A $100,000 salary in New York City means about $5,894 a month net in our 2026 verified figures, and rent of $2,655 a month in the same basket. That leaves $3,239 a month before bills, food and transport. A loan payment of about $341 a month, which we will build below, is 5.8% of net pay. That sounds manageable. Against the $3,239 left after rent, it is 10.5%. Same payment, very different feeling. See the full breakdown in our [NYC $100K guide](/guides/nyc-100k), and run your own salary through the [salary after tax calculator](/salary-after-tax) before you judge any payment.",
+          "Take our verified New York example. A $100,000 salary in New York City means about $5,894 a month net in our 2026 verified figures, and rent of $2,729 a month in the same basket. That leaves $3,165 a month before bills, food and transport. A loan payment of about $341 a month, which we will build below, is 5.8% of net pay. That sounds manageable. Against the $3,165 left after rent, it is 10.5%. Same payment, very different feeling. See the full breakdown in our [NYC $100K guide](/guides/nyc-100k), and run your own salary through the [salary after tax calculator](/salary-after-tax) before you judge any payment.",
           "This guide uses US federal loans for the worked examples because their rates and plans are published and checkable. If you borrowed privately, or in another country, the method is identical: payment divided by net pay, then payment divided by net pay minus rent. Only the rate and the rules change. Our wider [education section](/education) covers the cost of studying itself; this guide is about the years after, when the degree has to share a paycheck with rent."
         ]
       },
@@ -194,7 +194,7 @@ export const EDUCATION_ARTICLES: SectionArticle[] = [
         "heading": "Payoff math: what $30,000 really costs",
         "paragraphs": [
           "Now the worked example. This is illustrative math, labelled as such, using the verified 6.52% undergraduate rate above. Borrow $30,000, repay it in fixed monthly payments over 10 years, and the payment works out to about $341 a month. Over 120 payments you hand back about $40,914 in total, which means roughly $10,914 of that is interest. You borrowed $30,000 and paid back nearly $41,000. That gap is the real price of spreading the cost over a decade.",
-          "Scale it up and the picture sharpens. At the same 6.52% rate, $40,000 over 10 years is about $455 a month, about $54,552 in total, with roughly $14,552 of interest. Against the New York example, $455 is 7.7% of $5,894 net pay, but 14.0% of the $3,239 left after $2,655 rent. A graduate balance bites harder still: $60,000 at the 8.07% graduate rate over 10 years is about $730 a month and about $87,622 in total, so roughly $27,622 is interest. That $730 is 12.4% of the same net pay and 22.5% of what is left after rent. At that point the loan is effectively a second rent payment, smaller but just as non-negotiable.",
+          "Scale it up and the picture sharpens. At the same 6.52% rate, $40,000 over 10 years is about $455 a month, about $54,552 in total, with roughly $14,552 of interest. Against the New York example, $455 is 7.7% of $5,894 net pay, but 14.4% of the $3,165 left after $2,729 rent. A graduate balance bites harder still: $60,000 at the 8.07% graduate rate over 10 years is about $730 a month and about $87,622 in total, so roughly $27,622 is interest. That $730 is 12.4% of the same net pay and 22.5% of what is left after rent. At that point the loan is effectively a second rent payment, smaller but just as non-negotiable.",
           "Stretching the term lowers the monthly payment and raises the total, every time. The same illustrative $30,000 at 6.52% over 15 years drops to about $262 a month, but the total rises to about $47,099. Over 25 years it falls to about $203 a month, while the total climbs to about $60,881, more than double what you borrowed. A longer term can be the right call in a tight year, because cash flow matters. Just make that call knowingly: you are buying a smaller monthly payment with thousands of extra dollars of interest. Our [loan EMI calculator](/tools/loan-emi-calculator) lets you run your own balance, rate and term the same way."
         ]
       },
@@ -217,13 +217,13 @@ export const EDUCATION_ARTICLES: SectionArticle[] = [
       {
         "bullets": [
           "Judge the payment twice: as a share of net pay, and as a share of net pay after rent. The second share is the one you feel.",
-          "New York verified example: $5,894 net, $2,655 rent, $3,239 left; a $341 payment is 10.5% of that remainder.",
+          "New York verified example: $5,894 net, $2,729 rent, $3,165 left; a $341 payment is 10.8% of that remainder.",
           "Berlin verified example: €4,004 net, €854 rent, about €2,066 savings room, so a loan payment crowds the budget far less.",
           "Check your plan before paying extra: extra principal helps most when no forgiveness is coming."
         ],
         "heading": "Putting the loan next to rent, city by city",
         "paragraphs": [
-          "Finally, place the payment where you will actually live. In New York, the $341 illustrative payment sits on top of $2,655 rent against $5,894 net pay, so rent plus loan alone take $2,996, just over half of take-home pay. In London, our verified example is a £75,000 salary worth £4,505 a month net with rent of £1,774 and about £1,461 a month left to save in the full basket. A loan payment converted into pounds has to come out of that £1,461, not out of the £75,000 headline. In Berlin, an €80,000 salary means €4,004 a month net, rent of €854 and about €2,066 a month of savings room, so the same payment hurts far less. Lower rent is, in effect, a loan-repayment strategy. Compare the cities side by side with our [compare tool](/compare) and the [London £75K guide](/guides/london-75k) and [Berlin €80K guide](/guides/berlin-80k).",
+          "Finally, place the payment where you will actually live. In New York, the $341 illustrative payment sits on top of $2,729 rent against $5,894 net pay, so rent plus loan alone take $3,070, just over half of take-home pay. In London, our verified example is a £75,000 salary worth £4,505 a month net with rent of £1,774 and about £1,461 a month left to save in the full basket. A loan payment converted into pounds has to come out of that £1,461, not out of the £75,000 headline. In Berlin, an €80,000 salary means €4,004 a month net, rent of €854 and about €2,066 a month of savings room, so the same payment hurts far less. Lower rent is, in effect, a loan-repayment strategy. Compare the cities side by side with our [compare tool](/compare) and the [London £75K guide](/guides/london-75k) and [Berlin €80K guide](/guides/berlin-80k).",
           "Dubai shows the other extreme. A salary of AED 300,000 a year is AED 25,000 a month net in our verified figures, with rent of AED 7,292 and about AED 9,108 a month of savings room. A borrower who can work there for a few years, keep spending steady and aim the surplus at the loan can clear a balance that would take a decade elsewhere. That is not a reason to move on its own, and tax, visa and loan-servicing rules from abroad all need checking. It is a reminder that where you earn can matter as much as how much you earn. Our [Dubai AED 300K guide](/guides/dubai-300k) and [cost of living comparison](/cost-of-living) lay out that math, and the [education cost calculator](/tools/education-cost-calculator) helps if you are still deciding how much to borrow in the first place.",
           "So here is the 2027 checklist. Know your exact balance and rate for each loan. Price the standard payment, then divide it by net pay and by net pay minus rent. Choose a plan deliberately, standard for lowest total cost, income-driven for protection when earnings are low. Then decide whether extra payments beat your other debts and goals. Do that once, properly, and the loan stops being a vague worry and becomes a line in a budget you control. Terms like adjusted gross income and discretionary income are explained in our [glossary](/glossary) if any of the plan language is new."
         ]

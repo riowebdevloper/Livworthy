@@ -233,7 +233,7 @@ export const CONTENT_SECTIONS: ContentSection[] = [
     title: 'Saving & Emergency Fund Guides 2027 — How Much to Save and How Fast | LivWorthy',
     description: 'How big an emergency fund you need in 2027 and how fast your city lets you build it — verified monthly savings from Dubai to Berlin to New York.',
     intro: [
-      'Saving is not what is left after spending; in most cities it is what the city allows you to keep. On our verified flagship salaries, monthly savings range from about $1,650 in New York to AED 9,108 in Dubai and €2,066 in Berlin — same professional life, very different cushion-building speed. This section turns that into a plan: how big your emergency fund should be, and how many months your current city needs to build it.',
+      'Saving is not what is left after spending; in most cities it is what the city allows you to keep. On our verified flagship salaries, monthly savings range from about $1,573 in New York to AED 9,108 in Dubai and €2,066 in Berlin — same professional life, very different cushion-building speed. This section turns that into a plan: how big your emergency fund should be, and how many months your current city needs to build it.',
       'We cover the order of operations too — starter cushion first, then the full three to six months, where to keep it so it stays boring and available, and how saving changes when income is irregular, freelance or shared across a family. Every figure carries its year and source.',
     ],
     covers: [
@@ -252,7 +252,7 @@ export const CONTENT_SECTIONS: ContentSection[] = [
     description: 'What credit cards and loans really cost in 2027, how credit scores work, and payoff plans measured against your actual monthly savings capacity.',
     intro: [
       'Debt is rented money, and the rent is the interest. This section prices that rent honestly: current card and loan rates from official data, the payoff math shown step by step, and credit-score basics explained without jargon — then measured against the only number that decides your plan, how much your salary actually leaves you each month.',
-      'On a $100,000 New York salary that is roughly $1,650 a month after rent and essentials in our verified 2026 basket; on £75,000 in London it is £1,461. A payoff plan that ignores that ceiling fails by February. Ours start from it.',
+      'On a $100,000 New York salary that is roughly $1,573 a month after rent and essentials in our verified 2026 basket; on £75,000 in London it is £1,461. A payoff plan that ignores that ceiling fails by February. Ours start from it.',
     ],
     covers: [
       'True cost of credit cards and personal loans, with current rates',
@@ -287,7 +287,7 @@ export const CONTENT_SECTIONS: ContentSection[] = [
     title: 'Retirement & Pension Guides 2027 — Retire Where Your Salary Stretches | LivWorthy',
     description: 'Retirement math for 2027: monthly savings by city on verified salaries, pension basics by country, and where a working life leaves the biggest cushion.',
     intro: [
-      'Retirement is decided decades early, mostly by one number: how much each working month leaves you to put aside. On our verified flagship salaries that ranges from about $1,650 a month in New York to AED 9,108 in Dubai and €2,066 in Berlin — before any investment growth, which we never project. This section compares that savings engine city by city, plus the pension systems underneath it.',
+      'Retirement is decided decades early, mostly by one number: how much each working month leaves you to put aside. On our verified flagship salaries that ranges from about $1,573 a month in New York to AED 9,108 in Dubai and €2,066 in Berlin — before any investment growth, which we never project. This section compares that savings engine city by city, plus the pension systems underneath it.',
       'We also cover the moving parts people miss: employer pension contributions paid on top of salary, like Australia\'s 12% superannuation; deductions that already include pension and health cover, as in Berlin; and what retiring in a cheaper city does to a fixed income. Verified figures, year-labeled, sourced.',
     ],
     covers: [
@@ -323,7 +323,7 @@ export const CONTENT_SECTIONS: ContentSection[] = [
     title: 'Travel & Relocation Money Guides 2027 — Trip and Moving Costs by City | LivWorthy',
     description: 'What trips and relocations really cost in 2027: deposits, first-month math and salary bridges for New York, London, Dubai and Berlin, with verified rents.',
     intro: [
-      'Moving city is a finance event disguised as a life event. Before the first paycheck lands you owe deposits, first month\'s rent, flights and setup — on verified 2026 rents that first housing payment alone is about $5,310 in New York at $2,655 a month, and far more where landlords screen with rules like New York\'s 40x. This section itemizes relocation money so the move never eats the emergency fund by surprise.',
+      'Moving city is a finance event disguised as a life event. Before the first paycheck lands you owe deposits, first month\'s rent, flights and setup — on verified rents that first housing payment alone is about $5,458 in New York at $2,729 a month (HUD FY2027), and far more where landlords screen with rules like New York\'s 40x. This section itemizes relocation money so the move never eats the emergency fund by surprise.',
       'Travel gets the same treatment: trip costs by city and country through the money lens — what a week actually costs where you are going, how currency conversion quietly takes its cut, and how to budget travel from a salary without debt.',
     ],
     covers: [

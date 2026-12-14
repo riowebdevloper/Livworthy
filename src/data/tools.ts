@@ -66,7 +66,7 @@ export const TOOLS: ToolDef[] = [
     method:
       'Method: needs = income × needs%, wants = income × wants%, savings = the remainder. The 50/30/20 split is a starting rule of thumb, not a law — adjust the percentages to your city. Budget on net pay, never gross: check yours with the [salary after tax calculator](/salary-after-tax).',
     example:
-      'Worked example: on $5,894 a month take-home (a $100,000 New York salary in our verified 2026 computation), 50/30/20 gives $2,947 needs, $1,768 wants and $1,179 savings. New York rent alone at $2,655 eats most of the needs bucket — which is exactly why the percentages must bend to your city.',
+      'Worked example: on $5,894 a month take-home (a $100,000 New York salary in our verified 2026 computation), 50/30/20 gives $2,947 needs, $1,768 wants and $1,179 savings. New York rent alone at $2,729 eats most of the needs bucket — which is exactly why the percentages must bend to your city.',
     explain: [
       'A budget built on gross salary fails before it starts. The number that matters is take-home pay, and in expensive cities rent can take 45% of it before food or transport enter the picture. Our [budgeting guide](/budgeting/how-to-make-a-budget-that-works-2027) tests the 50/30/20 rule against real flagship-city rents and shows how to rebalance it honestly.',
       'Use this calculator with your real net pay, then compare the needs bucket against your actual rent from our [rent guides](/rent). If needs overflow, the fix is rarely willpower — it is housing, city, or income, and our [salary vs city guides](/salary-vs-city) price those options.',
@@ -96,7 +96,7 @@ export const TOOLS: ToolDef[] = [
     example:
       'Worked example: a $20,000 goal with $2,000 saved and $650 a month at 0% return takes 28 months ($2,000 + 28 × $650 = $20,200). At a 4% assumed return it takes about 27 months — the monthly habit does almost all the work.',
     explain: [
-      'Most savings goals are won by the monthly amount, not by returns. That is good news: the monthly amount is the part you control, and it depends heavily on your city — verified monthly savings on flagship salaries range from about $1,650 in New York to €2,066 in Berlin. See how fast your city lets you save in our [saving guides](/saving).',
+      'Most savings goals are won by the monthly amount, not by returns. That is good news: the monthly amount is the part you control, and it depends heavily on your city — verified monthly savings on flagship salaries range from about $1,573 in New York to €2,066 in Berlin. See how fast your city lets you save in our [saving guides](/saving).',
       'Before a big goal, build the emergency cushion first so one bad month does not raid the goal. The [emergency fund calculator](/tools/emergency-fund-calculator) sizes that cushion, and our [emergency fund guide](/saving/emergency-fund-how-much-do-you-need-2027) shows build times city by city.',
     ],
     relatedGuides: [
@@ -183,7 +183,7 @@ export const TOOLS: ToolDef[] = [
     example:
       'Worked example: age 35 to 65, $40,000 saved, $800 a month, 6% assumed return builds roughly $1,044,000. Funding $3,500 a month for 25 years at the same assumption needs roughly $543,000 at retirement — a surplus on these assumptions, which is exactly why you should also test 3% and 0%.',
     explain: [
-      'Retirement math has two levers you control — how much you save monthly and how many years it compounds — and one you do not: market returns. Our [retirement guide](/retirement/retire-where-your-salary-stretches-2027) compares the monthly savings engine itself across flagship cities, from about $1,650 in New York to AED 9,108 in Dubai on verified salaries.',
+      'Retirement math has two levers you control — how much you save monthly and how many years it compounds — and one you do not: market returns. Our [retirement guide](/retirement/retire-where-your-salary-stretches-2027) compares the monthly savings engine itself across flagship cities, from about $1,573 in New York to AED 9,108 in Dubai on verified salaries.',
       'Pensions change the target: employer contributions paid on top of salary, like Australia’s 12% superannuation, and state pensions all reduce what your own savings must fund. Read the [retirement and pension guides](/retirement) before treating any single number as your plan.',
     ],
     relatedGuides: [
@@ -211,7 +211,7 @@ export const TOOLS: ToolDef[] = [
       'Worked example: $25,000 over 5 years at 9% annual interest costs about $519 a month. Total payments are about $31,140, so the borrowing itself costs roughly $6,140 in interest.',
     explain: [
       'The EMI is the number lenders advertise; the total interest is the number that matters. A longer term always lowers the monthly payment and always raises the total cost. Our [debt cost guide](/debt/how-much-does-debt-really-cost-2027) puts current card and loan rates next to real monthly savings capacity.',
-      'Before borrowing, compare the EMI against what your salary actually leaves each month — on a $100,000 New York salary that is roughly $1,650 after rent and essentials in our verified 2026 basket. If the EMI eats most of it, the loan is too big, whatever the bank approves.',
+      'Before borrowing, compare the EMI against what your salary actually leaves each month — on a $100,000 New York salary that is roughly $1,573 after rent and essentials in our verified 2026 basket. If the EMI eats most of it, the loan is too big, whatever the bank approves.',
     ],
     relatedGuides: [
       { label: 'How much does debt really cost in 2027?', href: '/debt/how-much-does-debt-really-cost-2027' },
@@ -239,7 +239,7 @@ export const TOOLS: ToolDef[] = [
     example:
       'Worked example: a $450,000 home with 20% deposit borrows $360,000. At 6.5% over 30 years, principal and interest are about $2,275 a month; adding $5,400 a year of tax and insurance ($450 a month) gives roughly $2,725 a month all-in before maintenance.',
     explain: [
-      'Compare that all-in figure with rent for a similar home, not with the loan payment alone. In our flagship cities, verified one-bedroom rents run from €854 a month in Berlin to $2,655 in New York — the buy decision flips completely depending on which side of that range you live. Our [rent guides](/rent) price the renting side properly.',
+      'Compare that all-in figure with rent for a similar home, not with the loan payment alone. In our flagship cities, verified one-bedroom rents run from €854 a month in Berlin to $2,729 in New York — the buy decision flips completely depending on which side of that range you live. Our [rent guides](/rent) price the renting side properly.',
       'Then run the head-to-head in the [rent vs buy calculator](/tools/rent-vs-buy-calculator), including how long you will actually stay. Buying usually needs years to beat renting once transaction costs are counted.',
     ],
     relatedGuides: [
@@ -269,7 +269,7 @@ export const TOOLS: ToolDef[] = [
     example:
       'Worked example: renting at $2,200 for 7 years costs $184,800. Buying a $450,000 home with 20% deposit at 6.5% builds roughly $35,000 of equity in 7 years but pays about $157,000 of interest plus costs — on these flat-price assumptions renting is cheaper over 7 years, and buying needs a longer stay or price growth to win.',
     explain: [
-      'The stay length is the decision. Transaction costs and early-years interest punish short stays; equity and rent inflation reward long ones. Our [rent and housing guides](/rent) show how the rent side differs by city — a €854 Berlin rent and a $2,655 New York rent produce opposite answers on similar salaries.',
+      'The stay length is the decision. Transaction costs and early-years interest punish short stays; equity and rent inflation reward long ones. Our [rent and housing guides](/rent) show how the rent side differs by city — a €854 Berlin rent and a $2,729 New York rent produce opposite answers on similar salaries.',
       'Also count what the deposit could have done elsewhere and whether buying locks you out of a better job in another city. The [salary vs city guides](/salary-vs-city) price that flexibility.',
     ],
     relatedGuides: [
@@ -370,9 +370,9 @@ export const TOOLS: ToolDef[] = [
       f('rentOverride', 'Monthly rent override (0 = verified city rent)', 0),
     ],
     method:
-      'Method: estimated net = gross × (1 − verified flagship effective deduction rate) ÷ 12, minus rent. Effective rates from verified 2026 computations (NYC 29.3%, London 27.9%, Dubai 0%, Toronto 25.8%, Sydney 24.1%, Berlin 39.9%) and sourced 2026 rents (NYC $2,655; London £1,774 ONS Oct 2026; Dubai AED 7,292 Ejari median; Toronto CA$2,382 TRREB Q3 2026; Sydney A$3,033 NSW Apr–Jun 2026; Berlin €854 Q3 2026). An estimate for fit-checking — exact figures need the [salary after tax calculator](/salary-after-tax).',
+      'Method: estimated net = gross × (1 − verified flagship effective deduction rate) ÷ 12, minus rent. Effective rates from verified 2026 computations (NYC 29.3%, London 27.9%, Dubai 0%, Toronto 25.8%, Sydney 24.1%, Berlin 39.9%) and sourced rents (NYC $2,729 HUD FY2027; London £1,774 ONS Oct 2026; Dubai AED 7,292 Ejari median; Toronto CA$2,382 TRREB Q3 2026; Sydney A$3,033 NSW Apr–Jun 2026; Berlin €854 Q3 2026). An estimate for fit-checking — exact figures need the [salary after tax calculator](/salary-after-tax).',
     example:
-      'Worked example: $100,000 in New York estimates $5,894 a month net; minus $2,655 rent leaves $3,239 before everyday costs, and roughly $1,650 a month reaches savings in our verified basket.',
+      'Worked example: $100,000 in New York estimates $5,894 a month net; minus $2,729 rent leaves $3,165 before everyday costs, and roughly $1,573 a month reaches savings in our verified basket.',
     explain: [
       'Fit is a share, not a salary: what percentage of take-home survives rent decides whether an offer improves your life. Our [same-paycheck ranking](/salary-vs-city/same-salary-6-cities-ranked-by-savings-2027) shows Berlin keeping the largest share despite the highest deductions.',
       'Working backwards — what gross salary a city demands — is covered in [what salary you need in each city](/salary-vs-city/what-salary-do-you-need-in-each-city-2027) and the [salary needed calculator](/salary-needed).',
@@ -392,7 +392,7 @@ export const TOOLS: ToolDef[] = [
       'Itemize the upfront cost of moving city: deposit, first month, flights, shipping, temporary housing and setup — before the first paycheck.',
     formula: 'relocation',
     fields: [
-      f('rent', 'Monthly rent in the new city', 2655),
+      f('rent', 'Monthly rent in the new city', 2729),
       f('depositMonths', 'Deposit (months of rent)', 1, 'months', 0.5),
       f('flights', 'Flights and travel', 600),
       f('shipping', 'Shipping / moving', 1500),
@@ -402,7 +402,7 @@ export const TOOLS: ToolDef[] = [
     method:
       'Method: upfront total = deposit (rent × deposit months) + first month rent + flights + shipping + temporary housing + setup. Keep a separate emergency cushion on top — moving is exactly when surprises happen.',
     example:
-      'Worked example: New York rent of $2,655 with a one-month deposit means $5,310 of housing cash before you sleep there; adding $600 flights, $1,500 shipping, $1,200 temporary housing and $1,000 setup brings the move to about $9,610 upfront.',
+      'Worked example: New York rent of $2,729 with a one-month deposit means $5,458 of housing cash before you sleep there; adding $600 flights, $1,500 shipping, $1,200 temporary housing and $1,000 setup brings the move to about $9,758 upfront.',
     explain: [
       'Relocation surprises are usually timing, not totals: deposits and first month land weeks before the first paycheck. Our [relocation cost guide](/travel/cost-of-moving-to-a-new-city-2027) itemizes the stack by city, including landlord screening like New York’s 40x rule.',
       'Compare the move against the offer itself with the [job offer evaluator](/job-offers) and check the new city’s savings rate in our [salary vs city guides](/salary-vs-city) — a move that costs $10,000 but saves $800 more a month pays back in just over a year.',
@@ -491,7 +491,7 @@ export const TOOLS: ToolDef[] = [
     example:
       'Worked example: 120 guests at $85, plus $6,000 venue and $5,000 other, is $21,200; with 10% contingency the plan is $23,320, needing about $1,666 a month saved over 14 months.',
     explain: [
-      'A wedding funded from savings is a celebration; the same wedding on a credit card at 24% APR is a multi-year tax on the marriage. Price the event from your real monthly surplus — verified flagship salaries leave roughly $1,650 to AED 9,108 a month depending on city.',
+      'A wedding funded from savings is a celebration; the same wedding on a credit card at 24% APR is a multi-year tax on the marriage. Price the event from your real monthly surplus — verified flagship salaries leave roughly $1,573 to AED 9,108 a month depending on city.',
       'Our [family money guides](/family) run the bigger household numbers — childcare, housing step-ups and one-versus-two incomes — so the wedding plan fits the life after it.',
     ],
     relatedGuides: [

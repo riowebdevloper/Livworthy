@@ -137,14 +137,18 @@
     <meta property="og:description" content="Know what your income is really worth. Precision global income and living intelligence platform." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.livworthy.com/" />
-    <meta property="og:image" content="https://www.livworthy.com/logo.png" />
+    <meta property="og:image" content="https://www.livworthy.com/images/featured/homepage-new-york-skyline.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Manhattan skyline at dusk over the Hudson River, New York City — LivWorthy salary and cost-of-living intelligence" />
     <meta property="og:site_name" content="LivWorthy" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="LivWorthy — Know what your income is really worth" />
     <meta name="twitter:description" content="Know what your income is really worth. Precision global income and living intelligence platform." />
-    <meta name="twitter:image" content="https://www.livworthy.com/logo.png" />
+    <meta name="twitter:image" content="https://www.livworthy.com/images/featured/homepage-new-york-skyline.jpg" />
+    <meta name="twitter:image:alt" content="Manhattan skyline at dusk over the Hudson River, New York City — LivWorthy salary and cost-of-living intelligence" />
 
     <!-- Favicon & Touch Icons -->
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
@@ -230,7 +234,26 @@
           "alternateName": ["Liv Worthy", "LivWorthy Global", "Liv Worthy Global", "livworthyglobal", "@livworthyglobal", "LivWorthy.com", "livworthy.com", "Live Worthy", "Liv-Worthy", "LIVWORTHY"],
               "knowsAbout": ["Salary After Tax Calculator", "Salary Calculator", "Take Home Pay Calculator", "Net Salary Calculator", "Gross to Net Salary Calculator", "Salary Needed Calculator", "How Much Salary Do I Need", "Cost of Living Calculator", "Cost of Living Comparison", "Cost of Living by City", "Salary to Rent Ratio", "Rent Affordability Calculator", "How Much Rent Can I Afford", "Job Offer Comparison", "Job Offer Value Calculator", "Relocation Salary Guide", "Relocation Cost Calculator", "Is This Salary Enough", "Is My Salary Enough", "Salary Worth Calculator", "What Is My Salary Worth", "Personal Finance Research", "Salary Research", "Take Home Pay by City", "Net Pay Calculator", "Monthly Salary After Tax", "Annual Salary After Tax", "Salary Breakdown", "Paycheck Calculator", "Income Tax Calculator", "Salary Guide", "City Salary Guide", "Retirement Salary Planning", "How to Live Worthy", "Live Worthy Finance", "Worthy Living Salary Guide"],
           "url": "https://www.livworthy.com/",
-          "logo": "https://www.livworthy.com/logo.png"
+          "logo": "https://www.livworthy.com/logo.png",
+          "founder": { "@type": "Person", "name": "Nick Rio" },
+          "foundingDate": "2025",
+          "address": { "@type": "PostalAddress", "addressLocality": "New York", "addressRegion": "NY", "addressCountry": "US" },
+          "sameAs": [
+            "https://www.youtube.com/@livworthyglobal",
+            "https://www.instagram.com/livworthyglobal",
+            "https://www.facebook.com/profile.php?id=61595236532430",
+            "https://www.pinterest.com/livworthyglobal/",
+            "https://www.tiktok.com/@livworthyglobal",
+            "https://www.reddit.com/user/livworthyglobal/",
+            "https://www.quora.com/profile/Livworthyglobal",
+            "https://x.com/JamesRio7y"
+          ],
+          "contactPoint": [
+            { "@type": "ContactPoint", "email": "contact@livworthy.com", "contactType": "customer support" },
+            { "@type": "ContactPoint", "email": "editorial@livworthy.com", "contactType": "editorial" },
+            { "@type": "ContactPoint", "email": "corrections@livworthy.com", "contactType": "data corrections" },
+            { "@type": "ContactPoint", "email": "privacy@livworthy.com", "contactType": "privacy" }
+          ]
         }
       ]
     }
@@ -238,6 +261,14 @@
   </head>
   <body class="bg-[#F7F8F5] text-[#102A2E] antialiased selection:bg-[#DDF2EC] selection:text-[#102A2E]">
     <div id="root"></div>
+    <script>
+      document.addEventListener('click', function (e) {
+        var t = e.target;
+        if (t && t.closest && t.closest('[data-lw-cookie-preferences]')) {
+          window.dispatchEvent(new CustomEvent('livworthy:open-cookie-preferences'));
+        }
+      });
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -6,11 +6,11 @@
   "subtitle": "Bilateral head-to-head purchasing power illustrations across international relocation corridors. Rents are modeled benchmark baskets; cross-currency pairs are not FX-adjusted.",
   "metaDescription": "Compare net purchasing power, rent burdens, and disposable income differences across NYC, London, Dubai, Toronto, Sydney, and Singapore.",
   "publishedDate": "2026-10-02",
-  "lastUpdated": "2026-12-07",
+  "lastUpdated": "2026-12-14",
   "citationString": "LivWorthy. (2026). Global Metro Purchasing Power Comparison Report. https://www.livworthy.com/reports/purchasing-power-comparison",
   "methodologyNotes": [
     "Models true net after-tax salary retention against localized basket of housing, transport, groceries, and utilities.",
-    "Housing comparisons use LivWorthy benchmark basket 1-bedroom rents (modeled estimates, Dec 2024), not national median rent series.",
+    "Housing comparisons use LivWorthy benchmark basket 1-bedroom rents; rent lines for the pairs shown are sourced as labelled in the notes, while non-rent basket lines for several cities remain modeled estimates (Dec 2024).",
     "FX valuations reflect dated benchmark baseline snapshots (1 USD = 0.79 GBP, 3.67 AED, 1.36 CAD, 1.52 AUD, 0.92 EUR)."
   ],
   "primarySources": [
@@ -33,7 +33,7 @@
   "summaryInsights": [
     "Relocating from London to Dubai on equivalent senior packages yields an average 38% increase in discretionary savings due to 0% PIT and competitive utility structures.",
     "A New York salary of $100,000 matches the lifestyle purchasing power of approximately £68,500 in London or 285,000 AED in Dubai.",
-    "Munich requires approximately €14,900 more gross salary than Berlin to maintain identical housing and uncommitted savings buffers."
+    "Munich benchmark warm rent (€1,227/month derived, Q3 2026 asking) runs €373/month — €4,476 a year — above Berlin (€854/month), before any salary difference."
   ],
   "tableHeaders": [
     "Metro Corridor",
@@ -46,14 +46,14 @@
     [
       "New York City vs London",
       "USD 100,000 / GBP 75,000",
-      "USD 2,655 vs GBP 1,774",
+      "USD 2,729 vs GBP 1,774",
       "n/a (different currencies)",
       "Higher NYC gross offset by lower London nominal rent"
     ],
     [
       "New York City vs Dubai",
       "USD 100,000 / AED 350,000",
-      "USD 2,655 vs AED 7,292",
+      "USD 2,729 vs AED 7,292",
       "n/a (different currencies)",
       "Dubai 0% personal income tax vs layered NYC taxes (illustrative; not FX-adjusted)"
     ],
@@ -67,23 +67,23 @@
     [
       "Toronto vs Vancouver",
       "CAD 100,000 / CAD 100,000",
-      "CAD 2,382 vs CAD 2,600",
-      "+9%",
-      "Vancouver rent carries a 9% premium over Toronto new-lease benchmark (+9%)"
+      "CAD 2,382 vs CAD 2,075",
+      "-13%",
+      "Vancouver benchmark (CMHC Oct 2026 average, turned-over purpose-built units) sits 13% below Toronto new condo-lease benchmark — different bases, not like-for-like"
     ],
     [
       "Sydney vs Melbourne",
       "AUD 120,000 / AUD 120,000",
-      "AUD 3,033 vs AUD 2,150",
-      "-29%",
-      "Melbourne housing offers 29% savings compared to Sydney median new lease (-29%)"
+      "AUD 3,033 vs AUD 2,253",
+      "-26%",
+      "Melbourne median new-letting rent (Homes Victoria Jun qtr 2026) is 26% below Sydney median new-bond rent (-26%)"
     ],
     [
       "Berlin vs Munich",
       "EUR 80,000 / EUR 80,000",
-      "EUR 854 vs EUR 1,600",
-      "+87%",
-      "Identical federal tax schedules, but Munich rent is 87% higher than Berlin existing-stock warm benchmark"
+      "EUR 854 vs EUR 1,227",
+      "+44%",
+      "Identical federal tax schedules, but Munich derived warm rent is 44% higher than Berlin existing-stock warm benchmark (both ImmoScout24 Q3 2026 asking, derived)"
     ],
     [
       "Singapore vs Dubai",

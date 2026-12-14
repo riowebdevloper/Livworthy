@@ -90,25 +90,25 @@ export function getGlobalSalaryWorthIndexReport(): EmpiricalReportMetadata {
     metaDescription:
       'The 2026 Global Salary Worth Index evaluates actual disposable income across NYC, London, Dubai, Sydney, Toronto, Berlin, Singapore, and Zurich.',
     publishedDate: '2026-10-01',
-    lastUpdated: '2026-12-07',
+    lastUpdated: '2026-12-14',
     citationString:
       'LivWorthy. (2026). Global Salary Worth Index 2026: Deterministic Net Disposable Income Across International Metros. https://www.livworthy.com/reports/global-salary-worth-index',
     methodologyNotes: [
       'Calculations model single filers without dependents claiming standard statutory deductions under verified 2026 tax schedules.',
       'Statutory deductions combine national income tax, regional/state tax, municipal income tax, and mandatory payroll/social insurance withholdings.',
-      'Housing uses the LivWorthy benchmark basket 1-bedroom rent per city (modeled estimate, Dec 2024, except NYC HUD FMR FY2026 and Riyadh). It is not a median rent series.',
+      'Housing uses the LivWorthy benchmark basket 1-bedroom rent per city. Flagship rents are sourced (NYC HUD FMR FY2027; London ONS Oct 2026; Dubai Ejari median; Toronto TRREB Q3 2026; Sydney NSW DCJ Apr-Jun 2026; Berlin derived warm rent Q3 2026); Singapore and Zurich rents remain modeled estimates (Dec 2024). It is not a median rent series.',
       'Tax figures are computed by deterministic code from statutory schedules; living-cost inputs are modeled estimates and are labelled as such.',
     ],
     primarySources: [
       { name: 'Internal Revenue Service (IRS Rev. Proc. 2025-32)', url: 'https://www.irs.gov', jurisdiction: 'United States' },
       { name: 'HM Revenue & Customs (HMRC 2025/26 PAYE)', url: 'https://www.gov.uk/government/organisations/hm-revenue-customs', jurisdiction: 'United Kingdom' },
       { name: 'Federal Tax Authority (FTA Decree 47/2022)', url: 'https://tax.gov.ae', jurisdiction: 'United Arab Emirates' },
-      { name: 'HUD Office of Policy Development & Research (FMR FY2026)', url: 'https://www.huduser.gov', jurisdiction: 'United States' },
+      { name: 'HUD Office of Policy Development & Research (FMR FY2027)', url: 'https://www.huduser.gov/portal/datasets/fmr.html', jurisdiction: 'United States' },
       { name: 'Office for National Statistics (ONS Private Rental Market)', url: 'https://www.ons.gov.uk', jurisdiction: 'United Kingdom' },
     ],
     summaryInsights: [
       'Dubai demonstrates the highest uncommitted net savings capacity (59% savings rate on 350,000 AED, retaining 206,180 AED annually) driven by 0% statutory personal income tax.',
-      'New York City residents face the steepest combined tax burden among US metros (29.3% effective rate on $100K) due to layered Federal, State, and NYC Local Resident taxes, yielding $70,734 net and $19,919 in annual uncommitted savings (28% of net take-home pay, equivalent to 20% of gross salary).',
+      'New York City residents face the steepest combined tax burden among US metros (29.3% effective rate on $100K) due to layered Federal, State, and NYC Local Resident taxes, yielding $70,734 net and $18,886 in annual uncommitted savings (27% of net take-home pay, equivalent to 19% of gross salary) after HUD FY2027 1-bedroom rent of $2,729/month.',
       'London professionals earning £75,000 retain £54,057 net (27.9% effective tax rate), leaving £21,781 annually (40% savings rate) after average London housing (£1,774/mo, ONS Oct 2026) and baseline living costs.',
       'Zurich provides strong absolute purchasing power: despite high nominal living costs, moderate cantonal taxation leaves 47% disposable savings capacity (CHF 47,028 annually) on 130,000 CHF.',
     ],
@@ -136,9 +136,9 @@ export function getPurchasingPowerComparisonReport(): EmpiricalReportMetadata {
     { cityA: 'nyc', cityB: 'london', grossA: 100000, currA: 'USD', grossB: 75000, currB: 'GBP', note: 'Higher NYC gross offset by lower London nominal rent' },
     { cityA: 'nyc', cityB: 'dubai', grossA: 100000, currA: 'USD', grossB: 350000, currB: 'AED', note: 'Dubai 0% personal income tax vs layered NYC taxes (illustrative; not FX-adjusted)' },
     { cityA: 'london', cityB: 'dubai', grossA: 75000, currA: 'GBP', grossB: 350000, currB: 'AED', note: 'Elimination of UK higher-rate tax vs Dubai 0% (illustrative; not FX-adjusted)' },
-    { cityA: 'toronto', cityB: 'vancouver', grossA: 100000, currA: 'CAD', grossB: 100000, currB: 'CAD', note: 'Vancouver rent carries a 9% premium over Toronto new-lease benchmark (+9%)' },
-    { cityA: 'sydney', cityB: 'melbourne', grossA: 120000, currA: 'AUD', grossB: 120000, currB: 'AUD', note: 'Melbourne housing offers 29% savings compared to Sydney median new lease (-29%)' },
-    { cityA: 'berlin', cityB: 'munich', grossA: 80000, currA: 'EUR', grossB: 80000, currB: 'EUR', note: 'Identical federal tax schedules, but Munich rent is 87% higher than Berlin existing-stock warm benchmark' },
+    { cityA: 'toronto', cityB: 'vancouver', grossA: 100000, currA: 'CAD', grossB: 100000, currB: 'CAD', note: 'Vancouver benchmark (CMHC Oct 2026 average, turned-over purpose-built units) sits 13% below Toronto new condo-lease benchmark — different bases, not like-for-like' },
+    { cityA: 'sydney', cityB: 'melbourne', grossA: 120000, currA: 'AUD', grossB: 120000, currB: 'AUD', note: 'Melbourne median new-letting rent (Homes Victoria Jun qtr 2026) is 26% below Sydney median new-bond rent (-26%)' },
+    { cityA: 'berlin', cityB: 'munich', grossA: 80000, currA: 'EUR', grossB: 80000, currB: 'EUR', note: 'Identical federal tax schedules, but Munich derived warm rent is 44% higher than Berlin existing-stock warm benchmark (both ImmoScout24 Q3 2026 asking, derived)' },
     { cityA: 'singapore', cityB: 'dubai', grossA: 120000, currA: 'SGD', grossB: 350000, currB: 'AED', note: 'Both boast low/zero personal income tax; Dubai rents offer larger unit footprints' },
   ];
 
@@ -178,12 +178,12 @@ export function getPurchasingPowerComparisonReport(): EmpiricalReportMetadata {
     metaDescription:
       'Compare net purchasing power, rent burdens, and disposable income differences across NYC, London, Dubai, Toronto, Sydney, and Singapore.',
     publishedDate: '2026-10-02',
-    lastUpdated: '2026-12-07',
+    lastUpdated: '2026-12-14',
     citationString:
       'LivWorthy. (2026). Global Metro Purchasing Power Comparison Report. https://www.livworthy.com/reports/purchasing-power-comparison',
     methodologyNotes: [
       'Models true net after-tax salary retention against localized basket of housing, transport, groceries, and utilities.',
-      'Housing comparisons use LivWorthy benchmark basket 1-bedroom rents (modeled estimates, Dec 2024), not national median rent series.',
+      'Housing comparisons use LivWorthy benchmark basket 1-bedroom rents; rent lines for the pairs shown are sourced as labelled in the notes, while non-rent basket lines for several cities remain modeled estimates (Dec 2024).',
       'FX valuations reflect dated benchmark baseline snapshots (1 USD = 0.79 GBP, 3.67 AED, 1.36 CAD, 1.52 AUD, 0.92 EUR).',
     ],
     primarySources: [
@@ -194,7 +194,7 @@ export function getPurchasingPowerComparisonReport(): EmpiricalReportMetadata {
     summaryInsights: [
       'Relocating from London to Dubai on equivalent senior packages yields an average 38% increase in discretionary savings due to 0% PIT and competitive utility structures.',
       'A New York salary of $100,000 matches the lifestyle purchasing power of approximately £68,500 in London or 285,000 AED in Dubai.',
-      'Munich requires approximately €14,900 more gross salary than Berlin to maintain identical housing and uncommitted savings buffers.',
+      'Munich benchmark warm rent (€1,227/month derived, Q3 2026 asking) runs €373/month — €4,476 a year — above Berlin (€854/month), before any salary difference.',
     ],
     tableHeaders: [
       'Metro Corridor',
@@ -271,23 +271,23 @@ export function getSalaryToRentIndexReport(): EmpiricalReportMetadata {
     metaDescription:
       'The 2026 Salary-to-Rent Index compares illustrative gross salaries (not measured medians) with LivWorthy benchmark basket rents across 10 major global cities.',
     publishedDate: '2026-10-03',
-    lastUpdated: '2026-12-07',
+    lastUpdated: '2026-12-14',
     citationString:
       'LivWorthy. (2026). International Salary-to-Rent Ratio Index 2026. https://www.livworthy.com/reports/salary-to-rent-index',
     methodologyNotes: [
-      'Housing costs are LivWorthy benchmark basket 1-bedroom rents (modeled estimates, Dec 2024; NYC is HUD FMR FY2026).',
+      'Housing costs are LivWorthy benchmark basket 1-bedroom rents (NYC, Austin and Munich rent lines sourced/derived 2026 as labelled in the city benchmarks; Zurich, Dubai, Toronto, Sydney, London and Paris as per their city metadata).',
       'Income baselines are illustrative gross salaries chosen for comparison; they are not measured median earnings and should not be quoted as medians.',
       'Rent burden threshold: Below 30% is considered financially sound; 30–40% is moderate; above 40% represents significant housing cost distress.',
     ],
     primarySources: [
-      { name: 'U.S. Department of Housing and Urban Development (HUD FMR FY2026)', url: 'https://www.huduser.gov/portal/datasets/fmr.html', jurisdiction: 'United States' },
+      { name: 'U.S. Department of Housing and Urban Development (HUD FMR FY2027)', url: 'https://www.huduser.gov/portal/datasets/fmr.html', jurisdiction: 'United States' },
       { name: 'UK Valuation Office Agency / ONS', url: 'https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/priceindexofprivaterentsukmonthlypricestatistics', jurisdiction: 'United Kingdom' },
       { name: 'Statistisches Bundesamt (Destatis)', url: 'https://www.destatis.de/EN/Themes/Labour/Earnings/Earnings-Earnings-Differences/Tables/liste-average-gross-monthly-earnings.html', jurisdiction: 'Germany' },
     ],
     summaryInsights: [
-      'Berlin (27%), Austin (30%), and Zurich (32%) offer the most favorable salary-to-rent profiles (<35% of net pay), affording substantial uncommitted savings at these illustrative salaries.',
-      'New York City and London exhibit severe housing burdens, where benchmark 1-bed rents absorb 57% and 50% of net take-home pay at these illustrative salaries respectively.',
-      'Austin provides substantially lower rent burdens (30%) than New York (57%) at these illustrative salaries.',
+      'Berlin (27%), Austin (28%), and Zurich (32%) offer the most favorable salary-to-rent profiles (<35% of net pay), affording substantial uncommitted savings at these illustrative salaries.',
+      'New York City and London exhibit severe housing burdens, where benchmark 1-bed rents absorb 59% and 50% of net take-home pay at these illustrative salaries respectively.',
+      'Austin provides substantially lower rent burdens (28%, HUD FY2027 1-bed $1,530) than New York (59%, HUD FY2027 1-bed $2,729) at these illustrative salaries.',
     ],
     tableHeaders: [
       'Metro & Country',
@@ -310,7 +310,7 @@ export function getRelocationSalaryGapReport(): EmpiricalReportMetadata {
   const corridors = [
     { origin: 'London', dest: 'Dubai', origCurr: 'GBP', destCurr: 'AED', origGross: 80000, reqDestGross: 340000, gapPct: '-12%', factor: '0% UAE personal income tax eliminates 40% UK statutory drag' },
     { origin: 'New York', dest: 'London', origCurr: 'USD', destCurr: 'GBP', origGross: 120000, reqDestGross: 98000, gapPct: '+18%', factor: 'UK higher-rate income tax and NHS surcharges require compensatory gross' },
-    { origin: 'San Francisco', dest: 'Austin', origCurr: 'USD', destCurr: 'USD', origGross: 150000, reqDestGross: 118000, gapPct: '-21%', factor: '0% Texas state income tax and 34% lower rent enable lower salary break-even' },
+    { origin: 'San Francisco', dest: 'Austin', origCurr: 'USD', destCurr: 'USD', origGross: 150000, reqDestGross: 118000, gapPct: '-21%', factor: '0% Texas state income tax and 49% lower benchmark rent (HUD FY2027: Austin $1,530 vs San Francisco $3,003) enable lower salary break-even' },
     { origin: 'Toronto', dest: 'Calgary', origCurr: 'CAD', destCurr: 'CAD', origGross: 100000, reqDestGross: 86000, gapPct: '-14%', factor: 'Lower provincial income tax in Alberta plus 28% cheaper housing' },
     { origin: 'Sydney', dest: 'London', origCurr: 'AUD', destCurr: 'GBP', origGross: 130000, reqDestGross: 78000, gapPct: '+8%', factor: 'London rent premium offsets parity in disposable income' },
   ];
@@ -337,7 +337,7 @@ export function getRelocationSalaryGapReport(): EmpiricalReportMetadata {
     metaDescription:
       'Discover the required salary adjustment when moving between London, Dubai, NYC, Austin, Toronto, and Sydney under 2026 statutory tax and living cost regimes.',
     publishedDate: '2026-10-04',
-    lastUpdated: '2026-12-07',
+    lastUpdated: '2026-12-14',
     citationString:
       'LivWorthy. (2026). International Relocation Salary Gap Report 2026. https://www.livworthy.com/reports/relocation-salary-gap',
     methodologyNotes: [

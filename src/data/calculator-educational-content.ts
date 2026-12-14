@@ -60,9 +60,9 @@ export const CALCULATOR_EDITORIAL_MODULES: Record<string, CalculatorEditorialMod
       taxBreakdown:
         'Here’s where the paycheck shrinks under 2026 statutory rates: Federal tax takes $13,170. New York State takes $4,860. The NYC resident tax adds another $3,441. Then FICA (Social Security & Medicare) takes $7,650. Total statutory withholdings equal $29,266 (a 29.3% effective rate). Your real take-home pay is $70,734 a year—or $5,894 a month in your checking account.',
       rentAndLiving:
-        'A typical 1-bedroom fair market apartment across the city runs $2,655/mo (HUD FY2026 FMR). Add $440 for groceries, $260 for dining out, $152 for MTA transit (OMNY $35/wk cap), $320 for ConEd utilities & broadband, $160 for healthcare copays, and $260 for personal care. Basic monthly overhead comes out to $4,247.',
+        'A typical 1-bedroom fair market apartment across the city runs $2,729/mo (HUD FY2027 FMR). Add $440 for groceries, $260 for dining out, $152 for MTA transit (OMNY $35/wk cap), $320 for ConEd utilities & broadband, $160 for healthcare copays, and $260 for personal care. Basic monthly overhead comes out to $4,321.',
       finalTakeaway:
-        'Subtract $4,247 in living costs from your $5,894 take-home pay. You have $1,647 left each month (28.1% of net pay). That’s your uncommitted cash cushion for 401(k) retirement savings, emergency reserves, and investments. Independent 1-bedroom rent consumes ~45% of net pay—requiring outer-borough renting or roommate sharing to expand discretionary cash flow.',
+        'Subtract $4,321 in living costs from your $5,894 take-home pay. You have $1,573 left each month (26.7% of net pay). That’s your uncommitted cash cushion for 401(k) retirement savings, emergency reserves, and investments. Independent 1-bedroom rent consumes ~45% of net pay—requiring outer-borough renting or roommate sharing to expand discretionary cash flow.',
     },
     howToInterpret:
       'Keep your eyes on your monthly cash cushion, not the gross salary on your offer letter. If your leftover money after rent and groceries is under 15% of your take-home pay, one unexpected bill or rent bump will hurt. If your buffer is 25% or higher, you’re in a solid position to build wealth and handle surprises.',

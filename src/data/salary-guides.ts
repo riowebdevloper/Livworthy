@@ -26,7 +26,7 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     salaryMajor: 100_000,
     currency: 'USD',
     headlineSummary: 'For a single earner living independently in a typical 1-bedroom apartment, $100,000 is a viable, moderate salary in New York City.',
-    lifestyleContext: 'Yields $5,894/month ($70,734/year) in net take-home pay after federal, NY State, and NYC resident income taxes (29.3% effective rate). After baseline housing ($2,655/mo HUD FY2026 Fair Market Rent), food, and transit, you retain ~$1,647/month in uncommitted discretionary savings.',
+    lifestyleContext: 'Yields $5,894/month ($70,734/year) in net take-home pay after federal, NY State, and NYC resident income taxes (29.3% effective rate). After baseline housing ($2,729/mo HUD FY2027 Fair Market Rent), food, and transit, you retain ~$1,573/month in uncommitted discretionary savings.',
     benchmarkContext: 'Exceeds the median individual worker earnings in NYC (~$65,000) while positioning earners comfortably above essential baseline expenses.',
   },
   'nyc-150k': {
@@ -38,7 +38,7 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     salaryMajor: 150_000,
     currency: 'USD',
     headlineSummary: 'At $150,000, a single professional can live comfortably in prime Manhattan, Brooklyn, or Queens neighborhoods while saving aggressively.',
-    lifestyleContext: 'Delivers $8,341/month ($100,089/year) in net take-home pay under 2026 statutory tax law (33.3% total deductions incl. NY Paid Family Leave, after the NYC school tax credit). After a 1-bedroom apartment ($2,655 HUD FMR to $3,250 prime), monthly uncommitted cash flow exceeds $2,500 for investing and leisure.',
+    lifestyleContext: 'Delivers $8,341/month ($100,089/year) in net take-home pay under 2026 statutory tax law (33.3% total deductions incl. NY Paid Family Leave, after the NYC school tax credit). After a 1-bedroom apartment ($2,729 HUD FY2027 FMR to $3,250 prime), monthly uncommitted cash flow exceeds $2,500 for investing and leisure.',
     benchmarkContext: 'Places an earner in the top 15% of individual income earners in the NYC metro area.',
   },
   'sf-150k': {
@@ -50,7 +50,7 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     salaryMajor: 150_000,
     currency: 'USD',
     headlineSummary: 'In the high-cost San Francisco Bay Area, $150,000 provides a comfortable living standard for single professionals.',
-    lifestyleContext: 'Yields roughly $8,491/month after federal tax, FICA, California state tax and CA SDI (32.1% total deductions). After rent in popular neighborhoods (~$2,650/mo) and tech hub living costs, monthly surplus remains strong (~$4,500/mo).',
+    lifestyleContext: 'Yields roughly $8,491/month after federal tax, FICA, California state tax and CA SDI (32.1% total deductions). After benchmark rent (HUD FY2027 1-bedroom FMR $3,003/mo, gross incl. utilities) and tech hub living costs, monthly surplus remains strong (~$4,000/mo on the benchmark basket).',
     benchmarkContext: 'Aligned with mid-level tech compensation while well above the citywide individual median.',
   },
   'sf-200k': {
@@ -62,7 +62,7 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     salaryMajor: 200_000,
     currency: 'USD',
     headlineSummary: '$200,000 is an upper-tier income in San Francisco, enabling high 401(k) funding, luxury housing, and substantial disposable wealth creation.',
-    lifestyleContext: 'Generates ~$11,181/month in statutory take-home pay (32.9% effective rate). Easily accommodates modern rentals ($2,650–$3,800/mo) with over $5,000/month left for investing and wealth building.',
+    lifestyleContext: 'Generates ~$11,181/month in statutory take-home pay (32.9% effective rate). Easily accommodates modern rentals ($3,003 HUD FY2027 1-bedroom FMR to $3,800/mo prime) with over $5,000/month left for investing and wealth building.',
     benchmarkContext: 'Common for senior engineering, legal, or product management roles in Silicon Valley and SF.',
   },
   'austin-100k': {
@@ -74,7 +74,7 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     salaryMajor: 100_000,
     currency: 'USD',
     headlineSummary: 'Benefiting from 0% Texas state personal income tax, $100,000 goes substantially further in Austin than in coastal metros.',
-    lifestyleContext: 'Delivers approximately $6,598/month in net pay (20.8% effective tax rate). With median 1-bedroom rents around $1,650/mo, single professionals retain over $3,600/month in surplus savings.',
+    lifestyleContext: 'Delivers approximately $6,598/month in net pay (20.8% effective tax rate). With HUD FY2027 1-bedroom Fair Market Rent at $1,530/mo, single professionals retain over $3,700/month in surplus savings on the benchmark basket.',
     benchmarkContext: 'Far above the Austin median worker income (~$56,000), offering an enviable balance of tech-hub career growth and affordability.',
   },
   'chicago-100k': {
@@ -86,7 +86,7 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     salaryMajor: 100_000,
     currency: 'USD',
     headlineSummary: '$100,000 is a very strong salary in Chicago, providing access to premier neighborhoods like Lincoln Park or West Loop.',
-    lifestyleContext: 'Yields ~$6,197/month net after federal and Illinois flat (4.95%) tax (25.6% effective rate). After rent (~$1,800/mo) and CTA transit, monthly savings comfortably top $3,000.',
+    lifestyleContext: 'Yields ~$6,197/month net after federal and Illinois flat (4.95%) tax (25.6% effective rate). After rent (HUD FY2027 1-bedroom FMR $1,780/mo) and CTA transit, monthly savings comfortably top $3,000 (~$3,100 on the benchmark basket).',
     benchmarkContext: 'Well above the Chicago individual median full-time income (~$52,000).',
   },
   'seattle-130k': {
@@ -98,7 +98,7 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     salaryMajor: 130_000,
     currency: 'USD',
     headlineSummary: 'With no Washington state personal income tax, $130,000 provides high take-home power in the Pacific Northwest tech capital.',
-    lifestyleContext: 'Retains ~$8,193/month in net income (24.4% total deductions; 0% WA state personal income tax, but WA PFML + WA Cares premiums apply). Even after typical 1-bedroom rent (~$2,100), single earners have over $4,650 in monthly disposable income.',
+    lifestyleContext: 'Retains ~$8,193/month in net income (24.4% total deductions; 0% WA state personal income tax, but WA PFML + WA Cares premiums apply). Even after benchmark 1-bedroom rent (HUD FY2027 FMR $2,180/mo), single earners have over $4,600 in monthly disposable income on the benchmark basket.',
     benchmarkContext: 'Sits near mid-level engineering benchmarks across Microsoft and Amazon ecosystems.',
   },
   'la-120k': {
@@ -110,7 +110,7 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     salaryMajor: 120_000,
     currency: 'USD',
     headlineSummary: '$120,000 enables a comfortable lifestyle in Southern California, though car ownership and housing choices require conscious budgeting.',
-    lifestyleContext: 'Produces ~$7,161/month in net pay after California progressive tax brackets (28.4% effective rate). After rent (~$2,250/mo) and auto expenses, savings total ~$3,500/mo.',
+    lifestyleContext: 'Produces ~$7,161/month in net pay after California progressive tax brackets (28.4% effective rate). After rent (HUD FY2027 1-bedroom FMR $2,402/mo) and auto expenses, savings total ~$3,400/mo on the benchmark basket.',
     benchmarkContext: 'Outpaces the LA county individual median wage (~$49,000) by more than 2x.',
   },
   'boston-110k': {
@@ -122,7 +122,7 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     salaryMajor: 110_000,
     currency: 'USD',
     headlineSummary: '$110,000 provides financial security in Boston\'s biotech, higher-ed, and financial hub.',
-    lifestyleContext: 'Delivers ~$6,702/month net under Massachusetts 5% flat income tax plus MA PFML (26.9% total deductions). After rent (~$2,500/mo) and MBTA costs, monthly discretionary buffer is ~$2,700.',
+    lifestyleContext: 'Delivers ~$6,702/month net under Massachusetts 5% flat income tax plus MA PFML (26.9% total deductions). After rent (HUD FY2027 1-bedroom FMR $2,518/mo) and MBTA costs, monthly discretionary buffer is ~$2,700 on the benchmark basket.',
     benchmarkContext: 'Strong professional wage exceeding the metro area median earner by roughly 45%.',
   },
   'miami-90k': {
@@ -134,7 +134,7 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     salaryMajor: 90_000,
     currency: 'USD',
     headlineSummary: 'With 0% Florida state income tax, $90,000 is a solid compensation tier in South Florida.',
-    lifestyleContext: 'Takes home ~$6,012/month net (19.8% effective rate with 0% Florida state income tax). With rents averaging $2,150, single professionals retain ~$2,400/month in savings.',
+    lifestyleContext: 'Takes home ~$6,012/month net (19.8% effective rate with 0% Florida state income tax). With benchmark rent at HUD FY2027 1-bedroom FMR $2,121/mo, single professionals retain ~$2,500/month in savings on the benchmark basket.',
     benchmarkContext: 'Comfortably above the Miami-Dade median household wage.',
   },
 
@@ -282,7 +282,7 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     salaryMajor: 100_000,
     currency: 'CAD',
     headlineSummary: 'CA$100,000 affords a comfortable lifestyle in British Columbia, though high housing costs require careful budgeting.',
-    lifestyleContext: 'Net pay is ~CA$6,281/month (24.6% effective deductions) under federal and BC provincial tax. After Downtown or Kitsilano rent (~CA$2,600/mo) and the benchmark basket, monthly savings average ~CA$2,270.',
+    lifestyleContext: 'Net pay is ~CA$6,281/month (24.6% effective deductions) under federal and BC provincial tax. After benchmark rent (CMHC Oct 2026 average CA$2,075/mo for turned-over purpose-built units; prime Downtown/Kitsilano leases price higher) and the benchmark basket, monthly savings average ~CA$2,800.',
     benchmarkContext: 'Surpasses the Vancouver full-time median income (~CA$61,000).',
   },
   'calgary-90k': {
@@ -322,7 +322,7 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     salaryMajor: 100_000,
     currency: 'AUD',
     headlineSummary: 'A$100,000 provides a great balance of cultural lifestyle, dining, and savings in Victoria\'s capital.',
-    lifestyleContext: 'Net take-home is ~A$6,457/month (22.5% effective deductions). With rents averaging A$2,150/month, single earners save over A$2,900/month on the benchmark basket.',
+    lifestyleContext: 'Net take-home is ~A$6,457/month (22.5% effective deductions). With benchmark rent at A$2,253/month (Homes Victoria median new lettings, Jun qtr 2026), single earners save over A$2,800/month on the benchmark basket.',
     benchmarkContext: 'Exceeds the Victorian median wage by over 25%.',
   },
 
@@ -350,7 +350,7 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     salaryMajor: 90_000,
     currency: 'EUR',
     headlineSummary: '€90,000 is a competitive senior salary in Germany\'s wealthiest major city and industrial center.',
-    lifestyleContext: 'Yields ~€4,437/month net (40.8% effective deductions incl. statutory social insurance, Steuerklasse I). With Munich rents (~€1,600 for a 1-bedroom flat) and everyday costs, monthly discretionary savings reach ~€1,650.',
+    lifestyleContext: 'Yields ~€4,437/month net (40.8% effective deductions incl. statutory social insurance, Steuerklasse I). With Munich derived warm rent (~€1,227 for a 50 m² 1-bedroom flat, ImmoScout24 Q3 2026 asking + Nebenkosten) and everyday costs, monthly discretionary savings reach ~€2,220 on the benchmark basket.',
     benchmarkContext: 'Matches senior engineering and corporate consulting benchmarks in Bavaria.',
   },
 
@@ -542,7 +542,7 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     salaryMajor: 50_000,
     currency: 'EUR',
     headlineSummary: '€50,000 puts an individual in the top 15% of salary earners in Spain, affording high quality of life in Madrid.',
-    lifestyleContext: 'Net monthly pay is €3,016 (27.6% effective rate) after IRPF (state + Madrid autonomous scales) and Seguridad Social — or €2,585 per payment on a 14-pagas contract. With typical Madrid rent (~€1,100/mo), savings average ~€1,021/month.',
+    lifestyleContext: 'Net monthly pay is €3,016 (27.6% effective rate) after IRPF (state + Madrid autonomous scales) and Seguridad Social — or €2,585 per payment on a 14-pagas contract. With derived Madrid rent (~€1,170/mo for 50 m² at idealista Sep 2026 asking average, Tier 2/derived), savings average ~€950/month on the benchmark basket.',
     benchmarkContext: 'Far above the Spanish national average wage (~€27,000).',
   },
 };

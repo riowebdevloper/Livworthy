@@ -38,14 +38,14 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
     metaDescription:
       'Is $100K enough to live in NYC? A $100,000 salary yields $5,894/mo ($70,734 net) after federal, NYS, NYC & FICA taxes. See real 2026 rent, budgets & savings.',
     directAnswer:
-      'Yes, $100,000 is enough to live comfortably as a single earner in New York City, placing you well above the citywide individual median worker income (~$65,000). Under 2026 statutory tax schedules, net take-home pay is $5,894 per month ($70,734 annually or approximately $2,726 bi-weekly), an effective tax rate of 29.3% across Federal, NY State, NYC Resident, and FICA withholdings. On standard NYC 40× landlord screening, $100K qualifies for up to $2,500/month in rent. Renting independently at the [HUD Fair Market Rent benchmark](source:us-hud-nyc-fmr-2026) ($2,655) leaves approximately $1,647 monthly for uncommitted savings, emergency funds, and discretionary spending. Sharing a 2-bedroom with a roommate ($1,400–$1,600 rent share) increases monthly uncommitted savings to over $2,700.',
+      'Yes, $100,000 is enough to live comfortably as a single earner in New York City, placing you well above the citywide individual median worker income (~$65,000). Under 2026 statutory tax schedules, net take-home pay is $5,894 per month ($70,734 annually or approximately $2,726 bi-weekly), an effective tax rate of 29.3% across Federal, NY State, NYC Resident, and FICA withholdings. On standard NYC 40× landlord screening, $100K qualifies for up to $2,500/month in rent. Renting independently at the [HUD Fair Market Rent benchmark](source:us-hud-nyc-fmr-fy2027) ($2,729) leaves approximately $1,573 monthly for uncommitted savings, emergency funds, and discretionary spending. Sharing a 2-bedroom with a roommate ($1,400–$1,600 rent share) increases monthly uncommitted savings to over $2,700.',
     sections: [
       {
         id: 'verdict',
         h2: 'Is $100K enough to live in NYC in 2026?',
         paragraphs: [
           'On a $100,000 salary in [New York City](/cities/nyc), rent makes a bigger difference to your monthly budget than almost any small spending cut. In 2026, earning six figures provides genuine financial independence and a comfortable baseline for a single earner, though it does not stretch to luxury high-rises in prime Manhattan.',
-          'Your practical purchasing power depends decisively on your living arrangement. A professional renting an independent 1-bedroom apartment at the 2026 [HUD Fair Market Rent benchmark](source:us-hud-nyc-fmr-2026) ($2,655/mo) in transit-accessible neighborhoods (Astoria, Sunnyside, Crown Heights, or Bushwick) can comfortably save $1,647 every month while enjoying dining, entertainment, and weekend travel. In contrast, splitting a 2-bedroom with a roommate ($1,400–$1,600/mo share) increases savings to over $2,700/mo, whereas renting a luxury doorman studio in SoHo or the West Village on a solo $100K income stretches cash flow to its absolute limit.',
+          'Your practical purchasing power depends decisively on your living arrangement. A professional renting an independent 1-bedroom apartment at the [HUD FY2027 Fair Market Rent benchmark](source:us-hud-nyc-fmr-fy2027) ($2,729/mo) in transit-accessible neighborhoods (Astoria, Sunnyside, Crown Heights, or Bushwick) can comfortably save $1,573 every month while enjoying dining, entertainment, and weekend travel. In contrast, splitting a 2-bedroom with a roommate ($1,400–$1,600/mo share) increases savings to over $2,700/mo, whereas renting a luxury doorman studio in SoHo or the West Village on a solo $100K income stretches cash flow to its absolute limit.',
         ],
       },
       {
@@ -101,7 +101,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         h2: 'Typical rent on a $100K salary: The 40× rule vs reality',
         paragraphs: [
           'Most New York City landlords and property management companies require prospective tenants to demonstrate an annual gross income of at least 40 times the monthly rent. On a $100,000 salary, the mathematical 40× ceiling equals exactly **$2,500/month** in rent without requiring an institutional guarantor. New York\'s rent burden is ranked against other global cities in the [Salary-to-Rent Index](/reports/salary-to-rent-index).',
-          'While median 1-bedroom asking rents across Manhattan core exceed $4,200/month, neighborhood selection unlocks high-quality housing within budget. Solo renters can look slightly below the $2,655 HUD benchmark in outer boroughs or opt for a 2-bedroom shared with a roommate to keep rent well inside the 40× standard:',
+          'While median 1-bedroom asking rents across Manhattan core exceed $4,200/month, neighborhood selection unlocks high-quality housing within budget. Solo renters can look slightly below the $2,729 HUD benchmark in outer boroughs or opt for a 2-bedroom shared with a roommate to keep rent well inside the 40× standard:',
         ],
         subsections: [
           {
@@ -128,14 +128,14 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
           headers: ['Budget Category', 'Monthly Amount', '% of Net Take-Home'],
           rows: [
             ['Net Take-Home Pay', '$5,894', '100.0%'],
-            ['Rent (HUD 1-Bed FMR Benchmark)', '$2,655', '45.0%'],
+            ['Rent (HUD 1-Bed FMR Benchmark)', '$2,729', '46.3%'],
             ['Utilities, Internet & Mobile', '$320', '5.4%'],
             ['Groceries & Household Essentials', '$440', '7.4%'],
             ['Dining Out, Social & Entertainment', '$260', '4.4%'],
             ['MTA OMNY Fare-Capped Transit ($35/wk cap)', '$152', '2.6%'],
             ['Healthcare (Premium share & copays)', '$160', '2.7%'],
             ['Personal Care, Apparel & Subscriptions', '$260', '4.4%'],
-            ['Discretionary Savings / Investments / Buffer', '$1,647', '27.9%'],
+            ['Discretionary Savings / Investments / Buffer', '$1,573', '26.7%'],
           ],
         },
       },
@@ -144,15 +144,15 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         h2: 'Solo apartment vs roommate budget on $100K in NYC',
         paragraphs: [
           'The decision between living alone and sharing an apartment is the single largest determinant of wealth accumulation in New York City.',
-          'Living alone in a 1-bedroom at the [HUD Fair Market Rent benchmark](source:us-hud-nyc-fmr-2026) ($2,655/mo) commits 45.0% of your take-home pay to rent, leaving $1,647/mo ($19,920/yr) for savings and emergencies.',
-          'Splitting a 2-bedroom apartment with a roommate ($1,500/mo rent share) reduces housing costs to 25.4% of net income and cuts utilities in half ($160 vs $320). This increases discretionary savings to **$2,975/mo** ($35,700/yr)—delivering an extra $15,780 in annual savings that can fully fund both a traditional or Roth IRA ($7,500 in 2026 under IRS Notice 2024-80) and substantial 401(k) contributions.',
+          'Living alone in a 1-bedroom at the [HUD Fair Market Rent benchmark](source:us-hud-nyc-fmr-fy2027) ($2,729/mo) commits 46.3% of your take-home pay to rent, leaving $1,573/mo ($18,876/yr) for savings and emergencies.',
+          'Splitting a 2-bedroom apartment with a roommate ($1,500/mo rent share) reduces housing costs to 25.4% of net income and cuts utilities in half ($160 vs $320). This increases discretionary savings to **$2,975/mo** ($35,700/yr)—delivering an extra $16,824 in annual savings versus solo living at the benchmark rent that can fully fund both a traditional or Roth IRA ($7,500 in 2026 under IRS Notice 2024-80) and substantial 401(k) contributions.',
         ],
       },
       {
         id: 'single-vs-couple',
         h2: 'Can one person live comfortably on $100K? Can a couple or family live on $100K in NYC?',
         paragraphs: [
-          'For a single earner, $100,000 provides genuine financial flexibility in New York City, enabling an independent 1-bedroom apartment in outer boroughs or comfortable roommate living with $1,647 to $2,700+ monthly in savings.',
+          'For a single earner, $100,000 provides genuine financial flexibility in New York City, enabling an independent 1-bedroom apartment in outer boroughs or comfortable roommate living with $1,573 to $2,700+ monthly in savings.',
           'For a couple living on a single $100K income, the budget tightens considerably. While married filing jointly slightly lowers federal and NYS taxes, dual groceries, MTA transit passes, mobile plans, and healthcare copays increase living costs to ~$5,400/month, leaving a modest monthly buffer of $600 to $800.',
           'For a family with a child, a single $100K income is under severe financial strain in NYC. Center-based infant and toddler care averages $1,800 to $2,600 per month across the five boroughs, which rapidly consumes the remaining disposable income unless subsidized or augmented by a second household earner.',
         ],
@@ -161,13 +161,13 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         id: 'emergency-fund',
         h2: 'Emergency fund timeline: How fast can you build a financial safety buffer on $100K?',
         paragraphs: [
-          'With living expenses averaging $4,247/month for a single renter in an independent 1-bedroom, maintaining a liquid cash reserve is vital against unexpected healthcare costs, tech layoffs, or lease transition fees.',
+          'With living expenses averaging $4,321/month for a single renter in an independent 1-bedroom, maintaining a liquid cash reserve is vital against unexpected healthcare costs, tech layoffs, or lease transition fees.',
           'Based on verified 2026 cash flow models, here is the realistic timeline to build emergency reserves on a $100K NYC salary:',
         ],
         subsections: [
           {
-            h3: 'Solo Renter (Saving $1,647/mo at $2,655 HUD FMR)',
-            content: 'A 3-month baseline safety reserve ($12,741) requires approximately 7.7 months of continuous savings. Reaching a full 6-month emergency fund ($25,482) requires approximately 15.3 months of steady discipline.',
+            h3: 'Solo Renter (Saving $1,573/mo at $2,729 HUD FMR)',
+            content: 'A 3-month baseline safety reserve ($12,963) requires approximately 8.2 months of continuous savings. Reaching a full 6-month emergency fund ($25,926) requires approximately 16.5 months of steady discipline.',
           },
           {
             h3: 'Roommate Living (Saving $2,975/mo with $1,500 rent share)',
@@ -186,7 +186,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         id: 'savings-potential',
         h2: 'How much can you save on $100K in NYC?',
         paragraphs: [
-          'A disciplined saver sharing an apartment ($1,400 rent share) can save over $2,400 monthly (nearly $30,000 annually). Living alone in a $2,655 Fair Market Rent apartment leaves approximately $1,647 per month for 401(k), IRA, and emergency fund contributions.',
+          'A disciplined saver sharing an apartment ($1,400 rent share) can save over $2,400 monthly (nearly $30,000 annually). Living alone in a $2,729 Fair Market Rent apartment leaves approximately $1,573 per month for 401(k), IRA, and emergency fund contributions.',
           'To model custom payroll withholdings with 401(k) or pre-tax health insurance deductions, test your scenario in our [NYC Salary After Tax Calculator](/salary-after-tax?city=nyc). To calculate the exact gross salary needed for your preferred neighborhood rent, explore the [Salary Needed to Live in NYC Tool](/salary-needed?city=nyc).',
         ],
       },
@@ -195,8 +195,8 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         h2: '$100K in NYC vs Miami, London and Zurich',
         paragraphs: [
           'How does $100K in New York City compare to other major commercial capitals?',
-          'Compared to [Miami ($90K salary)](/guides/miami-90k), Florida’s 0% state income tax means a $90,000 salary in Miami yields $6,012/mo net—slightly more take-home cash than $100,000 in New York City ($5,894/mo)—while median rent in Miami is roughly $500/month cheaper ($2,150 vs $2,655).',
-          'Compared to [Zurich (CHF 130K salary)](/guides/zurich-130k), Switzerland’s low cantonal tax and strong currency deliver more than double the absolute monthly savings (CHF 4,141 vs $1,647).',
+          'Compared to [Miami ($90K salary)](/guides/miami-90k), Florida’s 0% state income tax means a $90,000 salary in Miami yields $6,012/mo net—slightly more take-home cash than $100,000 in New York City ($5,894/mo)—while benchmark rent in Miami is roughly $600/month cheaper ($2,121 vs $2,729, both HUD FY2027 FMR).',
+          'Compared to [Zurich (CHF 130K salary)](/guides/zurich-130k), Switzerland’s low cantonal tax and strong currency deliver more than double the absolute monthly savings (CHF 4,141 vs $1,573).',
           'Compared to London (£75,000 / £4,505/mo net), after factoring in free NHS healthcare and slightly lower rental costs in outer zones, purchasing power is broadly comparable.',
         ],
       },
@@ -205,7 +205,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         h2: 'Methodology and assumptions',
         paragraphs: [
           'All calculations are generated deterministically using the official LivWorthy statutory tax engine and baseline cost of living index. Tax computations reflect a single filer taking the standard deduction ($16,100) without employer retirement match or itemized deductions under [IRS Rev. Proc. 2025-32](source:us-irs-tax-2026), NYS Tax Law § 601 ([Form IT-2105-I](source:us-nys-tax-2026)), and [NYC Admin Code § 11-1701](source:us-nyc-tax-2026) for Tax Year 2026.',
-          'Cost of living estimates are benchmarked from verified municipal datasets including the US Department of Housing and Urban Development ([HUD FY 2026 FMR](source:us-hud-nyc-fmr-2026)) and Metropolitan Transportation Authority ([MTA OMNY fare capping](source:us-mta-nyc-transit-2026)). Monthly budget allocations reconcile to the rounded monthly net take-home pay of $5,894 ($4,247 itemized expenses + $1,647 discretionary savings/buffer) derived from the exact statutory annual net of $70,734.16 ($5,906.60 monthly).',
+          'Cost of living estimates are benchmarked from verified municipal datasets including the US Department of Housing and Urban Development ([HUD FY2027 FMR](source:us-hud-nyc-fmr-fy2027)) and Metropolitan Transportation Authority ([MTA OMNY fare capping](source:us-mta-nyc-transit-2026)). Monthly budget allocations reconcile to the rounded monthly net take-home pay of $5,894 ($4,321 itemized expenses + $1,573 discretionary savings/buffer) derived from the statutory annual net of $70,734 ($5,894.50 monthly).',
         ],
       },
     ],
@@ -213,7 +213,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
       {
         question: 'Is $100K enough to live in NYC?',
         answer:
-          'Yes, $100,000 is enough to live comfortably as a single person in New York City. It delivers $5,894 per month in net take-home pay after federal, NY State, NYC local, and FICA taxes. Renting a 1-bedroom at the HUD Fair Market Rent benchmark ($2,655) leaves approximately $1,647 per month in uncommitted discretionary savings.',
+          'Yes, $100,000 is enough to live comfortably as a single person in New York City. It delivers $5,894 per month in net take-home pay after federal, NY State, NYC local, and FICA taxes. Renting a 1-bedroom at the HUD Fair Market Rent benchmark ($2,729) leaves approximately $1,573 per month in uncommitted discretionary savings.',
       },
       {
         question: 'What is $100K salary New York take-home pay?',
@@ -248,7 +248,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
       {
         question: 'How much can I save a month on $100K in NYC?',
         answer:
-          'After tax ($5,894 in) and a typical one-bedroom rent ($2,655 out), a realistic saving figure is around **$1,647 a month** — if your other spending stays disciplined. Rent is the swing factor: every $200 less in rent is roughly $200 more saved. Try the numbers with your own rent in LivWorthy\'s NYC salary guide.',
+          'After tax ($5,894 in) and a typical one-bedroom rent ($2,729 out), a realistic saving figure is around **$1,573 a month** — if your other spending stays disciplined. Rent is the swing factor: every $200 less in rent is roughly $200 more saved. Try the numbers with your own rent in LivWorthy\'s NYC salary guide.',
       },
     ],
     relatedLinks: [
@@ -454,7 +454,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         id: 'take-home-vs-col',
         h2: 'Take-home pay vs living costs in NYC',
         paragraphs: [
-          'Knowing your net take-home pay is only half the financial equation. With baseline single-person living costs in NYC modeled at approximately $4,247 per month (including 1-bedroom HUD Fair Market Rent of $2,655), a gross salary below $75,000 leaves narrow room for savings unless housing is shared.',
+          'Knowing your net take-home pay is only half the financial equation. With baseline single-person living costs in NYC modeled at approximately $4,321 per month (including 1-bedroom HUD Fair Market Rent of $2,729), a gross salary below $75,000 leaves narrow room for savings unless housing is shared.',
         ],
       },
       {
@@ -583,7 +583,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
     metaDescription:
       'Explore NYC living costs for rent, food, transportation, utilities, healthcare and household expenses, with salary and savings context.',
     directAnswer:
-      'The estimated monthly cost of living for a single adult in New York City is approximately $4,247 per month ($50,960 annually), including HUD FY 2026 Fair Market Rent ($2,655 for a 1-bedroom), utilities ($320), food and groceries ($700), MTA OMNY fare-capped transit ($151.67 modeled benchmark), healthcare ($160), and baseline personal expenses. For a couple sharing a 1-bedroom, modeled expenses total approximately $5,788 per month ($69,456 annually). For a family of four in a 2-bedroom ($2,910 FMR), modeled costs total roughly $9,593 per month ($115,120 annually). Housing represents 50% to 62% of baseline expenses.',
+      'The estimated monthly cost of living for a single adult in New York City is approximately $4,321 per month ($51,852 annually), including HUD FY2027 Fair Market Rent ($2,729 for a 1-bedroom), utilities ($320), food and groceries ($700), MTA OMNY fare-capped transit ($151.67 modeled benchmark), healthcare ($160), and baseline personal expenses. For a couple sharing a 1-bedroom, modeled expenses total approximately $5,862 per month ($70,344 annually). For a family of four in a 2-bedroom ($2,971 FMR), modeled costs total roughly $9,654 per month ($115,848 annually). Housing represents 50% to 62% of baseline expenses.',
     sections: [
       {
         id: 'overview',
@@ -596,7 +596,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         id: 'housing-rent',
         h2: 'Housing and rent in New York City',
         paragraphs: [
-          'Rent is overwhelmingly the primary cost driver in NYC. Under HUD\'s FY 2026 Fair Market Rents for the New York, NY HUD Metro FMR Area (effective Oct 1, 2025), official 40th percentile benchmarks are: Studio: $2,529; 1-Bedroom: $2,655; 2-Bedroom: $2,910; 3-Bedroom: $3,644.',
+          'Rent is overwhelmingly the primary cost driver in NYC. Under HUD\'s FY2027 Fair Market Rents for the New York, NY HUD Metro FMR Area (effective Oct 1, 2026), official 40th percentile gross-rent benchmarks are: Studio: $2,593; 1-Bedroom: $2,729; 2-Bedroom: $2,971; 3-Bedroom: $3,760.',
           'Rents vary significantly across the five boroughs: prime Manhattan neighborhoods command higher premiums, while Brooklyn, Queens, and the Bronx offer options closer to the regional baseline.',
         ],
       },
@@ -622,9 +622,9 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         table: {
           headers: ['Household Profile', 'Monthly Rent', 'Other Expenses', 'Total Monthly Cost', 'Gross Salary Needed'],
           rows: [
-            ['Single Adult (1-Bed)', '$2,655', '$1,592', '$4,247', '~$88,500'],
-            ['Couple (1-Bed Shared)', '$2,655', '$3,133', '$5,788', '~$122,000'],
-            ['Family of 4 (2-Bed)', '$2,910', '$6,683', '$9,593', '~$210,000'],
+            ['Single Adult (1-Bed)', '$2,729', '$1,592', '$4,321', '~$88,500'],
+            ['Couple (1-Bed Shared)', '$2,729', '$3,133', '$5,862', '~$122,000'],
+            ['Family of 4 (2-Bed)', '$2,971', '$6,683', '$9,654', '~$210,000'],
           ],
         },
       },
@@ -639,12 +639,12 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         id: 'methodology',
         h2: 'Methodology and sources',
         paragraphs: [
-          'Living cost benchmarks are modeled from official municipal rent surveys (HUD FY 2026 Fair Market Rents), MTA 2026 fare schedules, and BLS Consumer Expenditure Surveys updated for regional CPI.',
+          'Living cost benchmarks are modeled from official municipal rent surveys (HUD FY2027 Fair Market Rents), MTA 2026 fare schedules, and BLS Consumer Expenditure Surveys updated for regional CPI.',
         ],
       },
     ],
     faq: [
-      { question: 'What is the typical monthly cost of living benchmark in NYC for one person?', answer: 'The modeled monthly living cost benchmark for a single adult living independently in NYC is approximately $4,247 including 1-bedroom HUD Fair Market Rent ($2,655), utilities ($320), food ($700), MTA transit ($151.67 modeled equivalent), healthcare ($160), and personal essentials.' },
+      { question: 'What is the typical monthly cost of living benchmark in NYC for one person?', answer: 'The modeled monthly living cost benchmark for a single adult living independently in NYC is approximately $4,321 including 1-bedroom HUD Fair Market Rent ($2,729), utilities ($320), food ($700), MTA transit ($151.67 modeled equivalent), healthcare ($160), and personal essentials.' },
       { question: 'Is New York City more expensive than London?', answer: 'Yes. Overall cost of living in NYC is approximately 20% to 25% higher than in London, particularly for rent, healthcare, and dining out.' },
       { question: 'How much do groceries cost per month in NYC?', answer: 'A single adult typically spends between $440 (groceries at home) and $700 (including dining out) per month in New York City based on BLS consumer benchmarks.' },
       { question: 'Do you need a car in New York City?', answer: 'No. The majority of NYC residents in Manhattan, Brooklyn, and Queens rely entirely on the 24/7 MTA subway and bus network. Owning a car in NYC adds $500–$1,000/month in parking and insurance costs.' },
@@ -721,7 +721,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         id: 'methodology',
         h2: 'Methodology and sources',
         paragraphs: [
-          'Calculations compare deterministic statutory tax models in both jurisdictions using a deterministic benchmark exchange rate snapshot (dated 2026-01-01). Housing and expenditure figures reflect verified authoritative benchmarks per category, including HUD FY 2026 Fair Market Rents and MTA 2026 fare schedules.',
+          'Calculations compare deterministic statutory tax models in both jurisdictions using a deterministic benchmark exchange rate snapshot (dated 2026-01-01). Housing and expenditure figures reflect verified authoritative benchmarks per category, including HUD FY2027 Fair Market Rents and MTA 2026 fare schedules.',
         ],
       },
     ],
@@ -1404,7 +1404,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
     metaDescription:
       'Compare NYC and Toronto on verified $100K salaries: NYC keeps $5,894/mo, Toronto keeps CA$6,184/mo — rent and the exchange rate decide the rest.',
     directAnswer:
-      'At the same headline salary, Toronto keeps more of its own pay and New York pays more in absolute terms. A $100,000 NYC salary nets $5,894 a month after federal, state, city and FICA taxes (29.3% deducted, against [IRS schedules](source:us-hud-nyc-fmr-2026)), while a CA$100,000 Toronto salary nets CA$6,184 a month after federal tax, Ontario tax, CPP and EI (25.8% deducted, [CRA basis](source:ca-cra-tax-2026)). Rent takes 45% of net in New York ($2,655 HUD benchmark) against 39% in Toronto (CA$2,382 new condo lease, TRREB Q3 2026), leaving $1,647 a month in NYC and CA$2,056 in Toronto after the full living basket.',
+      'At the same headline salary, Toronto keeps more of its own pay and New York pays more in absolute terms. A $100,000 NYC salary nets $5,894 a month after federal, state, city and FICA taxes (29.3% deducted, against [IRS schedules](source:us-hud-nyc-fmr-fy2027)), while a CA$100,000 Toronto salary nets CA$6,184 a month after federal tax, Ontario tax, CPP and EI (25.8% deducted, [CRA basis](source:ca-cra-tax-2026)). Rent takes 46% of net in New York ($2,729 HUD benchmark) against 39% in Toronto (CA$2,382 new condo lease, TRREB Q3 2026), leaving $1,573 a month in NYC and CA$2,056 in Toronto after the full living basket.',
     sections: [
       {
         id: 'at-a-glance',
@@ -1419,10 +1419,10 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
             ['Net pay per year', '$70,734', 'CA$74,206'],
             ['Net pay per month', '$5,894', 'CA$6,184'],
             ['Effective deductions', '29.3%', '25.8%'],
-            ['Benchmark 1-bedroom rent', '$2,655', 'CA$2,382'],
-            ['Rent as a share of net pay', '45%', '40%'],
+            ['Benchmark 1-bedroom rent', '$2,729', 'CA$2,382'],
+            ['Rent as a share of net pay', '46%', '39%'],
             ['Living basket (excluding rent)', '$1,592 / month', 'CA$1,746 / month'],
-            ['Left after rent and basket', '$1,647 / month', 'CA$2,056 / month'],
+            ['Left after rent and basket', '$1,573 / month', 'CA$2,056 / month'],
           ],
         },
       },
@@ -1438,7 +1438,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         id: 'rent-burden',
         h2: 'Rent burden: both expensive, New York more so',
         paragraphs: [
-          'The HUD Fair Market Rent benchmark puts a New York 1-bedroom at $2,655 — 45% of the flagship net pay. Toronto’s benchmark 1-bedroom is CA$2,382 (new condo lease, TRREB Q3 2026; existing purpose-built tenants average CA$1,750 per CMHC Oct 2026), which is 39% of its net pay. Both cities fail the 30% affordability rule at the $100,000 tier; New York fails it harder, and its landlord 40× rule means the benchmark apartment technically requires a $106,200 salary to qualify without a guarantor.',
+          'The HUD Fair Market Rent benchmark puts a New York 1-bedroom at $2,729 — 46% of the flagship net pay. Toronto’s benchmark 1-bedroom is CA$2,382 (new condo lease, TRREB Q3 2026; existing purpose-built tenants average CA$1,750 per CMHC Oct 2026), which is 39% of its net pay. Both cities fail the 30% affordability rule at the $100,000 tier; New York fails it harder, and its landlord 40× rule means the benchmark apartment technically requires a $109,160 salary to qualify without a guarantor.',
           'The rest of the basket is closer than the rents: $1,592 a month in New York excluding rent against CA$1,746 in Toronto, where the transit pass is pricier but healthcare out-of-pocket costs are far lower under provincial coverage.',
         ],
       },
@@ -1446,7 +1446,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         id: 'what-remains',
         h2: 'What remains at the end of the month',
         paragraphs: [
-          'New York leaves $1,647 a month; Toronto leaves CA$2,056. At this site’s benchmark exchange snapshot (1 January 2026, CA$1 = US$0.735), Toronto’s remainder is worth roughly $1,511 — so at exactly $100,000 on both sides, New York still banks slightly more in dollar terms, because its gross converts at par while Toronto’s net is discounted by the exchange rate. Toronto’s win is structural, not absolute: a lighter tax wedge, a smaller rent share, and publicly funded healthcare that removes the US insurance line from the basket entirely.',
+          'New York leaves $1,573 a month; Toronto leaves CA$2,056. At this site’s benchmark exchange snapshot (1 January 2026, CA$1 = US$0.735), Toronto’s remainder is worth roughly $1,511 — so at exactly $100,000 on both sides, New York still banks slightly more in dollar terms, because its gross converts at par while Toronto’s net is discounted by the exchange rate. Toronto’s win is structural, not absolute: a lighter tax wedge, a smaller rent share, and publicly funded healthcare that removes the US insurance line from the basket entirely.',
           'The practical reading: a Toronto-to-New-York move needs a raise well beyond the exchange rate to be a financial upgrade, and a New York-to-Toronto move at the same nominal salary is usually a lifestyle upgrade and a small dollar-savings downgrade — unless the Toronto offer is above CA$120,000, where the arithmetic flips.',
         ],
       },
@@ -1454,7 +1454,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         id: 'who-suits',
         h2: 'Who each city suits',
         paragraphs: [
-          'Choose New York if your ceiling matters — global finance, senior tech, media — and you expect to climb well past $100,000, where US pay scales outrun Canada’s even after the heavier tax stack. Choose Toronto if you are at the flagship tier and staying there a while, value the 39%-instead-of-45% rent burden and a surplus that is larger in its own currency (CA$2,056 against $1,647), or want the Canadian immigration and healthcare framework underneath your budget. For remote workers paid in USD, Toronto is the arbitrage: a US-dollar income against Canadian-dollar costs.',
+          'Choose New York if your ceiling matters — global finance, senior tech, media — and you expect to climb well past $100,000, where US pay scales outrun Canada’s even after the heavier tax stack. Choose Toronto if you are at the flagship tier and staying there a while, value the 39%-instead-of-46% rent burden and a surplus that is larger in its own currency (CA$2,056 against $1,573), or want the Canadian immigration and healthcare framework underneath your budget. For remote workers paid in USD, Toronto is the arbitrage: a US-dollar income against Canadian-dollar costs.',
         ],
       },
       {
@@ -1466,10 +1466,10 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
       },
     ],
     faq: [
-      { question: 'Is Toronto cheaper than New York?', answer: 'Yes on the two lines that dominate: rent (CA$2,382 benchmark vs $2,655) and total deductions (25.8% vs 29.3%). After rent and the full basket, Toronto leaves CA$2,056 a month against New York’s $1,647 — though in US-dollar terms at the benchmark snapshot, New York’s remainder is slightly larger.' },
+      { question: 'Is Toronto cheaper than New York?', answer: 'Yes on the two lines that dominate: rent (CA$2,382 benchmark vs $2,729) and total deductions (25.8% vs 29.3%). After rent and the full basket, Toronto leaves CA$2,056 a month against New York’s $1,573 — though in US-dollar terms at the benchmark snapshot, New York’s remainder is slightly larger.' },
       { question: 'How much is $100,000 after tax in NYC?', answer: '$5,894 a month — $70,734 a year — after federal income tax, FICA, New York State tax and the NYC resident income tax, an effective deduction of 29.3%.' },
       { question: 'How much is CA$100,000 after tax in Toronto?', answer: 'CA$6,184 a month — CA$74,206 a year. Federal tax (CA$13,302), Ontario tax (CA$6,723), CPP (CA$4,646) and EI (CA$1,123) take 25.8% in total.' },
-      { question: 'Is $100,000 a good salary in both cities?', answer: 'Yes, but it works harder in Toronto. In New York it is the classic flagship professional salary — comfortable for a single earner, with $1,647 a month left after the full basket. In Toronto the same headline keeps a larger share of itself (74.2% vs 70.9%) and leaves CA$2,056 a month in local currency, though that is worth slightly less than New York’s remainder once converted to US dollars.' },
+      { question: 'Is $100,000 a good salary in both cities?', answer: 'Yes, but it works harder in Toronto. In New York it is the classic flagship professional salary — comfortable for a single earner, with $1,573 a month left after the full basket. In Toronto the same headline keeps a larger share of itself (74.2% vs 70.9%) and leaves CA$2,056 a month in local currency, though that is worth slightly less than New York’s remainder once converted to US dollars.' },
     ],
     relatedLinks: [
       { title: 'Is $100K a Good Salary in NYC?', url: '/guides/nyc-100k', description: 'The full NYC flagship budget.', category: 'guide' },
@@ -1478,7 +1478,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
       { title: 'Toronto City Page', url: '/cities/toronto', description: 'Toronto salary, tax and living-cost intelligence.', category: 'city' },
       { title: 'Toronto vs Vancouver', url: '/compare/toronto-vs-vancouver', description: 'Canada’s two big-city markets compared.', category: 'comparison' },
     ],
-    evidenceSourceIds: ['us-hud-nyc-fmr-2026', 'us-bls-cex-nyc-2026', 'ca-cra-tax-2026', 'ca-statcan-toronto-2024'],
+    evidenceSourceIds: ['us-hud-nyc-fmr-fy2027', 'us-bls-cex-nyc-2026', 'ca-cra-tax-2026', 'ca-statcan-toronto-2024'],
     capabilityRequirements: { tax: true, col: true, comparison: true },
   },
 
@@ -2069,7 +2069,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         id: 'rent-context',
         h2: 'Housing and rent in San Francisco',
         paragraphs: [
-          'Median 1-bedroom rent in San Francisco averages $2,850 to $3,200 per month. On $150,000, you qualify for up to $3,750/month under the 40x rule ($150,000 / 40), allowing you to rent an independent apartment without roommates.',
+          'HUD’s FY2027 Fair Market Rent for a 1-bedroom in the San Francisco HUD Metro area is $3,003 per month (40th percentile gross rent including utilities) — our benchmark rent, with the rest of the basket still a modeled estimate; prime neighbourhoods ask $2,850 to $3,200. On $150,000, you qualify for up to $3,750/month under the 40x rule ($150,000 / 40), allowing you to rent an independent apartment without roommates.',
         ],
       },
       {
@@ -2100,7 +2100,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         id: 'methodology',
         h2: 'Methodology and sources',
         paragraphs: [
-          'Modeled deterministically using California Franchise Tax Board (FTB) 2026/2026 brackets, IRS schedules, and verified Bay Area housing market reports.',
+          'Modeled deterministically using California Franchise Tax Board (FTB) brackets, IRS schedules, and HUD FY2027 Fair Market Rents for the San Francisco HUD Metro area (benchmark rent $3,003 for a 1-bedroom; non-rent basket lines remain modeled estimates).',
         ],
       },
     ],
@@ -2143,7 +2143,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
     metaDescription:
       'See what a $100,000 salary is worth in Austin after federal taxes, 0% Texas state income tax, housing costs, transportation and savings.',
     directAnswer:
-      'Yes, $100,000 is an outstanding salary in Austin, Texas, placing an individual in the top 20% of earners metro-wide. Because Texas has 0% state personal income tax, your take-home pay is significantly higher than in coastal tech hubs like NYC or San Francisco. A single filer nets approximately $6,561 per month ($78,736 annually, an effective tax rate of just 21.3%). With median 1-bedroom rents around $1,650/month, $100K affords upscale apartment living, car expenses, and over $2,500 per month in savings.',
+      'Yes, $100,000 is an outstanding salary in Austin, Texas, placing an individual in the top 20% of earners metro-wide. Because Texas has 0% state personal income tax, your take-home pay is significantly higher than in coastal tech hubs like NYC or San Francisco. A single filer nets approximately $6,561 per month ($78,736 annually, an effective tax rate of just 21.3%). With HUD FY2027 1-bedroom Fair Market Rent at $1,530/month, $100K affords upscale apartment living, car expenses, and over $2,500 per month in savings.',
     sections: [
       {
         id: 'verdict',
@@ -2164,7 +2164,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         id: 'housing-rent',
         h2: 'Housing and rent in Austin',
         paragraphs: [
-          'Following significant apartment construction, 1-bedroom rents in Austin have stabilized at $1,550 to $1,800/month for modern mid-rises with pools and fitness centers. Under standard landlord rules, $100,000 easily qualifies for up to $2,500/month.',
+          'Following significant apartment construction, HUD’s FY2027 Fair Market Rent for a 1-bedroom in the Austin-Round Rock-San Marcos metro is $1,530/month (40th percentile gross rent including utilities) — our benchmark, with the rest of the basket still a modeled estimate; modern mid-rises with pools and fitness centers ask above it. Under standard landlord rules, $100,000 easily qualifies for up to $2,500/month.',
         ],
       },
       {

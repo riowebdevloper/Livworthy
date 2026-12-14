@@ -1,5 +1,16 @@
 import { BLOG_POSTS, BlogPost } from '../src/data/blog-posts';
+import { FEATURED_IMAGES } from '../src/data/featured-images';
 import type { SeoPage } from './seo-generators-content';
+import {
+  articleRailsAssets,
+  capLinks,
+  DEFAULT_CALCULATORS,
+  DEFAULT_GUIDES,
+  headingIds,
+  latestNewsLinks,
+  renderLeftRail,
+  renderRightRail,
+} from './article-rails';
 
 /**
  * Blog pages (/blog, /blog/[slug]) — English root only, following the same
@@ -21,15 +32,15 @@ function escapeHtml(str: string): string {
 
 /**
  * Render a paragraph/bullet with inline links. Authors write links in the
- * post data as [anchor text](url) — only https:// external URLs and
+ * post data as [anchor text](url) — only http(s):// external URLs and
  * root-relative internal paths are honoured; anything else stays plain text.
  * External links open in a new tab with rel="noopener noreferrer".
  */
 function renderInline(text: string): string {
   return escapeHtml(text).replace(
-    /\[([^\]]+)\]\((https:\/\/[^\s)]+|\/[^\s)]*)\)/g,
+    /\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/[^\s)]*)\)/g,
     (_m, label: string, url: string) => {
-      const external = url.startsWith('https://');
+      const external = url.startsWith('http://') || url.startsWith('https://');
       const attrs = external ? ' target="_blank" rel="noopener noreferrer"' : '';
       return `<a href="${url}" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2 hover:decoration-[#167D75]"${attrs}>${label}</a>`;
     },
@@ -158,14 +169,15 @@ export function createBlogPages(baseUrl: string): SeoPage[] {
 
   // 2. Individual Post Pages (/blog/[slug])
   for (const post of sorted) {
-    pages.push(createBlogPostPage(baseUrl, post));
+    pages.push(createBlogPostPage(baseUrl, post, sorted));
   }
 
   return pages;
 }
 
-function createBlogPostPage(baseUrl: string, post: BlogPost): SeoPage {
+function createBlogPostPage(baseUrl: string, post: BlogPost, sorted: BlogPost[]): SeoPage {
   const postUrl = `${baseUrl}/blog/${post.slug}`;
+  const featured = FEATURED_IMAGES[`/blog/${post.slug}`] ?? FEATURED_IMAGES['/blog'];
 
   const structuredData = {
     '@context': 'https://schema.org',
@@ -186,6 +198,12 @@ function createBlogPostPage(baseUrl: string, post: BlogPost): SeoPage {
         url: postUrl,
         datePublished: post.date,
         dateModified: post.date,
+        image: {
+          '@type': 'ImageObject',
+          url: `${baseUrl}${featured.src}`,
+          width: featured.width,
+          height: featured.height,
+        },
         articleSection: post.category,
         author: {
           '@type': 'Organization',
@@ -203,9 +221,43 @@ function createBlogPostPage(baseUrl: string, post: BlogPost): SeoPage {
     ],
   };
 
+  const ids = headingIds(post.sections.map((sec) => sec.heading));
+  const calculators = capLinks(
+    [
+      ...post.related.filter((r) => r.kind === 'calculator'),
+      ...DEFAULT_CALCULATORS,
+    ],
+    4,
+  );
+  const guides = capLinks(
+    [
+      ...post.related.filter((r) => r.kind !== 'calculator'),
+      ...DEFAULT_GUIDES,
+    ],
+    4,
+  );
+  const others = sorted.filter((p) => p.slug !== post.slug);
+  const relatedArticles = capLinks(
+    [
+      ...others.filter((p) => p.category === post.category),
+      ...others.filter((p) => p.category !== post.category),
+    ].map((p) => ({
+      label: p.title,
+      href: `/blog/${p.slug}`,
+      meta: `${p.category} • ${formatDate(p.date)}`,
+    })),
+    5,
+  );
+
   const body = `
     <div class="min-h-screen bg-[#F7F8F5]">
-      <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+      <div class="lw-article-layout">
+      ${renderLeftRail({
+        contents: post.sections.map((sec, i) => ({ id: ids[i], label: sec.heading })),
+        calculators,
+        guides,
+      })}
+      <article class="lw-article-centre py-10 sm:py-12">
         <nav aria-label="Breadcrumb" class="text-xs text-[#60706D] mb-6">
           <a href="/" class="hover:text-[#167D75]">Home</a> /
           <a href="/blog" class="hover:text-[#167D75]">Blog</a> /
@@ -241,9 +293,9 @@ function createBlogPostPage(baseUrl: string, post: BlogPost): SeoPage {
 
         ${post.sections
           .map(
-            (section) => `
+            (section, i) => `
         <section class="mb-8">
-          <h2 class="text-2xl font-bold text-[#102A2E] mb-3">${escapeHtml(section.heading)}</h2>
+          <h2 id="${ids[i]}" class="text-2xl font-bold text-[#102A2E] mb-3">${escapeHtml(section.heading)}</h2>
           ${section.paragraphs.map((para) => `<p class="text-[15px] text-[#334D4A] leading-relaxed mb-3">${renderInline(para)}</p>`).join('')}
           ${
             section.bullets && section.bullets.length > 0
@@ -294,6 +346,12 @@ function createBlogPostPage(baseUrl: string, post: BlogPost): SeoPage {
           <a href="/editorial-policy" class="hover:underline">Editorial &amp; Verification Policy →</a>
         </footer>
       </article>
+      ${renderRightRail({
+        related: relatedArticles,
+        news: latestNewsLinks(`/blog/${post.slug}`),
+      })}
+      </div>
+      ${articleRailsAssets()}
     </div>
   `;
 

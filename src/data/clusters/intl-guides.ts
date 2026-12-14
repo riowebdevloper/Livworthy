@@ -246,14 +246,14 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
     metaDescription:
       'Detailed financial analysis of a CA$100,000 salary in Vancouver. See net take-home pay after CRA federal and BC provincial tax, Kitsilano rents, and monthly savings.',
     directAnswer:
-      'Yes, CA$100,000 is a solid professional salary in Vancouver, placing an individual comfortably above the British Columbia median worker income (~CA$56,000). Under 2026 statutory tax law (CRA Federal, BC provincial tax, and CPP/EI contributions), a single earner takes home approximately CA$6,281 per month (CA$75,373 annually), representing effective deductions of 24.6%. With central Vancouver 1-bedroom apartments leasing at the CMHC benchmark of ~CA$2,600/month, single professionals retain over CA$2,400 monthly in uncommitted savings on the benchmark basket.',
+      'Yes, CA$100,000 is a solid professional salary in Vancouver, placing an individual comfortably above the British Columbia median worker income (~CA$56,000). Under 2026 statutory tax law (CRA Federal, BC provincial tax, and CPP/EI contributions), a single earner takes home approximately CA$6,281 per month (CA$75,373 annually), representing effective deductions of 24.6%. With benchmark rent at the CMHC Oct 2026 average of CA$2,075/month (purpose-built units that changed tenants in the prior 12 months; prime new condo leases price higher), single professionals retain about CA$3,000 monthly in uncommitted savings on the table below.',
     sections: [
       {
         id: 'verdict',
         h2: 'Is CA$100K a good salary in Vancouver?',
         paragraphs: [
           'In Vancouver, CA$100,000 crosses the six-figure threshold and affords financial independence, though housing costs require conscious budgeting. Known for its stunning coastal-mountain geography and mild climate, Vancouver ranks alongside Toronto as Canada’s most competitive rental market.',
-          'British Columbia features slightly lower provincial income tax rates on moderate incomes than Ontario. On CA$100K, you can comfortably lease an independent 1-bedroom apartment in neighborhoods like Kitsilano, Mount Pleasant, or the West End, commute via TransLink’s SkyTrain, and save over CA$25,000 annually.',
+          'British Columbia features slightly lower provincial income tax rates on moderate incomes than Ontario. On CA$100K, you can comfortably lease an independent 1-bedroom apartment in neighborhoods like Kitsilano, Mount Pleasant, or the West End, commute via TransLink’s SkyTrain, and save over CA$30,000 annually at benchmark rent.',
         ],
       },
       {
@@ -274,13 +274,13 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
           headers: ['Budget Category', 'Monthly Amount', '% of Net Take-Home'],
           rows: [
             ['Net Take-Home Pay', 'CA$6,281', '100.0%'],
-            ['Rent (CMHC 1-Bed Vancouver Benchmark)', 'CA$2,600', '41.4%'],
+            ['Rent (CMHC Oct 2026 Avg, Turned-Over Purpose-Built)', 'CA$2,075', '33.0%'],
             ['Utilities, BC Hydro & High-Speed Internet', 'CA$180', '2.9%'],
             ['Groceries & Supermarket Essentials', 'CA$430', '6.8%'],
             ['Dining Out, Coffee & Entertainment', 'CA$380', '6.1%'],
             ['TransLink Compass Card (1-Zone)', 'CA$105', '1.7%'],
             ['Healthcare Premium & Medical Out-of-Pocket', 'CA$110', '1.8%'],
-            ['Discretionary Savings / TFSA / RRSP Buffer', 'CA$2,476', '39.4%'],
+            ['Discretionary Savings / TFSA / RRSP Buffer', 'CA$3,001', '47.8%'],
           ],
         },
       },
@@ -296,15 +296,15 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'household-scenarios',
         h2: 'Single earner vs couple on CA$100K in Vancouver',
         paragraphs: [
-          'For a single person, CA$100,000 provides independent housing and annual savings exceeding CA$25,000.',
-          'For a couple on a single CA$100K income, housing costs (CA$2,600) consume about 41% of take-home pay. While comfortable, higher grocery and recreation costs reduce monthly savings to approximately CA$1,000 to CA$1,300.',
+          'For a single person, CA$100,000 provides independent housing and annual savings exceeding CA$30,000 at benchmark rent.',
+          'For a couple on a single CA$100K income, benchmark housing costs (CA$2,075) consume about 33% of take-home pay. While comfortable, higher grocery and recreation costs reduce monthly savings to approximately CA$1,500 to CA$1,800 at benchmark rent.',
         ],
       },
       {
         id: 'methodology',
         h2: 'Methodology and primary source data',
         paragraphs: [
-          'Calculations are deterministically derived using LivWorthy’s statutory engine using CRA 2026 federal brackets, BC provincial tax rates, and official CPP/EI contribution ceilings. Housing benchmarks reflect Canada Mortgage and Housing Corporation (CMHC) Rental Market statistics for Greater Vancouver.',
+          'Calculations are deterministically derived using LivWorthy’s statutory engine using CRA 2026 federal brackets, BC provincial tax rates, and official CPP/EI contribution ceilings. Housing benchmark is CMHC’s October 2026 average rent for purpose-built units in the Vancouver CMA that changed tenants in the prior 12 months (CA$2,075 for a 1-bedroom); it is not a new condo-lease figure, and prime listings price above it. Non-rent basket lines remain modeled estimates.',
         ],
       },
     ],
@@ -470,7 +470,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
     metaDescription:
       'Detailed financial analysis of an AU$100,000 salary in Melbourne. See net take-home pay after ATO FY2026–27 tax and Medicare levy, Fitzroy rents, and monthly savings.',
     directAnswer:
-      'Yes, AU$100,000 is a very good salary in Melbourne, exceeding the Australian individual median worker income (~AU$67,000) by nearly 50%. Under FY2026–27 ATO resident rates (15% first band, plus the 2% Medicare levy), a single earner takes home approximately AU$6,457 per month (AU$77,480 annually), representing effective deductions of 22.5%. With central Melbourne 1-bedroom apartments leasing at ~AU$2,150/month, single professionals retain over AU$2,900 monthly in uncommitted savings on the benchmark basket.',
+      'Yes, AU$100,000 is a very good salary in Melbourne, exceeding the Australian individual median worker income (~AU$67,000) by nearly 50%. Under FY2026–27 ATO resident rates (15% first band, plus the 2% Medicare levy), a single earner takes home approximately AU$6,457 per month (AU$77,480 annually), representing effective deductions of 22.5%. With benchmark rent at AU$2,253/month (Homes Victoria median new lettings, June quarter 2026), single professionals retain over AU$2,800 monthly in uncommitted savings on the benchmark basket.',
     sections: [
       {
         id: 'verdict',
@@ -498,13 +498,13 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
           headers: ['Budget Category', 'Monthly Amount', '% of Net Take-Home'],
           rows: [
             ['Net Take-Home Pay', 'AU$6,457', '100.0%'],
-            ['Rent (ABS 1-Bed Melbourne Benchmark)', 'AU$2,150', '33.3%'],
+            ['Rent (Homes Victoria Median New Letting, Jun Qtr 2026)', 'AU$2,253', '34.9%'],
             ['Utilities, Electricity, Gas & High-Speed NBN', 'AU$210', '3.3%'],
             ['Groceries & Supermarket Essentials', 'AU$410', '6.3%'],
             ['Dining Out, Coffee & Entertainment', 'AU$450', '7.0%'],
             ['myki Public Transport Pass (Zone 1/2)', 'AU$180', '2.8%'],
             ['Private Health Insurance (Hospital & Extras)', 'AU$145', '2.2%'],
-            ['Discretionary Savings / Investments / Buffer', 'AU$2,912', '45.1%'],
+            ['Discretionary Savings / Investments / Buffer', 'AU$2,809', '43.5%'],
           ],
         },
       },
@@ -528,7 +528,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'methodology',
         h2: 'Methodology and primary source data',
         paragraphs: [
-          'Calculations are deterministically derived using LivWorthy’s statutory engine using ATO FY2026–27 resident tax schedules and the 2% Medicare levy (Medicare Levy Surcharge excluded, assuming appropriate private hospital cover). Housing costs benchmarked from Australian Bureau of Statistics (ABS) and Victorian Department of Families, Fairness and Housing rental reports.',
+          'Calculations are deterministically derived using LivWorthy’s statutory engine using ATO FY2026–27 resident tax schedules and the 2% Medicare levy (Medicare Levy Surcharge excluded, assuming appropriate private hospital cover). Housing benchmark is Homes Victoria Rental Report median rent for new lettings in metropolitan Melbourne, June quarter 2026 (1-bedroom A$520/week = A$2,253/month); studio remains a modeled estimate and non-rent basket lines remain modeled estimates.',
         ],
       },
     ],
@@ -582,7 +582,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
     metaDescription:
       'Detailed financial breakdown of a €90,000 salary in Munich. See net take-home pay after German tax and social contributions, Schwabing rents, and monthly savings.',
     directAnswer:
-      'Yes, €90,000 is an upper-tier engineering and corporate management salary in Munich, placing an earner in the top 10% of German wage earners and outperforming the Bavarian median (~€54,000) by over 65%. Under 2026 German statutory tax law (Steuerklasse I: wage tax plus comprehensive health, pension, care, and unemployment social insurances; solidarity surcharge €0 at this salary), a single filer takes home approximately €4,437 per month (€53,245 annually), representing an effective total deduction rate of 40.8%. With central Munich 1-bedroom apartments leasing at ~€1,600/month, single earners retain over €1,700 monthly in clean discretionary savings on the benchmark basket.',
+      'Yes, €90,000 is an upper-tier engineering and corporate management salary in Munich, placing an earner in the top 10% of German wage earners and outperforming the Bavarian median (~€54,000) by over 65%. Under 2026 German statutory tax law (Steuerklasse I: wage tax plus comprehensive health, pension, care, and unemployment social insurances; solidarity surcharge €0 at this salary), a single filer takes home approximately €4,437 per month (€53,245 annually), representing an effective total deduction rate of 40.8%. With derived warm rent at ~€1,227/month for a 50 m² 1-bedroom (ImmoScout24 Q3 2026 asking + Nebenkosten; prime central listings ask more), single earners retain over €2,300 monthly in clean discretionary savings on the table below.',
     sections: [
       {
         id: 'verdict',
@@ -610,13 +610,12 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
           headers: ['Budget Category', 'Monthly Amount', '% of Net Take-Home'],
           rows: [
             ['Net Take-Home Pay', '€4,437', '100.0%'],
-            ['Rent (Mietspiegel 1-Bed Munich Benchmark)', '€1,600', '36.1%'],
-            ['Nebenkosten (Heating, Water, Building Fees)', '€240', '5.4%'],
+            ['Rent (Derived Warm, 50 m², incl. Nebenkosten)', '€1,227', '27.7%'],
             ['Electricity & High-Speed Fiber Internet', '€110', '2.5%'],
             ['Groceries & Supermarket Essentials', '€320', '7.2%'],
             ['Dining Out, Biergärten & Cultural Life', '€380', '8.6%'],
             ['Deutschlandticket / MVV Public Transit', '€58', '1.3%'],
-            ['Discretionary Savings / Investments / Buffer', '€1,729', '39.0%'],
+            ['Discretionary Savings / Investments / Buffer', '€2,342', '52.8%'],
           ],
         },
       },
@@ -640,7 +639,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'methodology',
         h2: 'Methodology and primary source data',
         paragraphs: [
-          'Calculations are deterministically derived using LivWorthy’s statutory tax engine using the BMF Programmablaufplan 2026 wage-tax model (Steuerklasse I, no church tax, average Zusatzbeitrag) and official GKV/DRV social contribution ceilings. Housing benchmarks reflect the official Münchner Mietspiegel and Destatis housing data.',
+          'Calculations are deterministically derived using LivWorthy’s statutory tax engine using the BMF Programmablaufplan 2026 wage-tax model (Steuerklasse I, no church tax, average Zusatzbeitrag) and official GKV/DRV social contribution ceilings. Housing benchmark is derived warm rent: ImmoScout24 WohnBarometer Q3 2026 Munich asking rent €20.20/m² cold plus Nebenkosten €4.34/m² (€24.54/m² warm) applied to 50 m² = €1,227. Asking rents, not achieved; a modeled estimate from a Tier 2 source. Heating/hot water sit inside the warm rent, so utilities here are electricity/internet only. Non-rent basket lines remain modeled estimates.',
         ],
       },
     ],
@@ -648,7 +647,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
       {
         question: 'Is €90,000 a good salary in Munich?',
         answer:
-          'Yes, €90,000 is an upper-tier professional salary in Munich, placing an earner in the top 10% nationwide and enabling independent living in prime neighborhoods while saving over €1,700 monthly on the benchmark basket.',
+          'Yes, €90,000 is an upper-tier professional salary in Munich, placing an earner in the top 10% nationwide and enabling independent living in prime neighborhoods while saving over €2,300 monthly on the benchmark table at derived warm rent.',
       },
       {
         question: 'What is €90K after tax in Germany?',
@@ -658,7 +657,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
       {
         question: 'Is rent higher in Munich or Berlin?',
         answer:
-          'Munich is significantly more expensive than Berlin. Median 1-bedroom rents in Munich (~€1,600) carry a large premium over equivalent existing-stock housing in Berlin (~€854 warm for 50 m²).',
+          'Munich is significantly more expensive than Berlin. Derived warm rent for a 50 m² 1-bedroom in Munich (~€1,227, Q3 2026 asking + Nebenkosten) carries a ~44% premium over equivalent existing-stock housing in Berlin (~€854 warm for 50 m², same method).',
       },
     ],
     relatedLinks: [
@@ -1351,7 +1350,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
     metaDescription:
       'Detailed financial breakdown of a €50,000 salary in Madrid. See net take-home pay after Spanish IRPF tax and Seguridad Social, Chamberí rents, and monthly savings.',
     directAnswer:
-      'Yes, €50,000 is an upper-tier professional salary in Madrid, placing an earner comfortably in the top 12% of Spanish wage earners and significantly outperforming the Madrid individual median income (~€30,000) by over 65%. Under 2026 Spanish statutory tax legislation (IRPF state scale and Comunidad de Madrid autonomous scale plus Seguridad Social), a single filer takes home €3,016 per month (€36,190 annually), representing an effective total deduction rate of 27.6%. With central Madrid 1-bedroom apartments leasing at the INE benchmark of ~€1,100/month, single professionals retain roughly €1,021 monthly in uncommitted savings on the full benchmark basket.',
+      'Yes, €50,000 is an upper-tier professional salary in Madrid, placing an earner comfortably in the top 12% of Spanish wage earners and significantly outperforming the Madrid individual median income (~€30,000) by over 65%. Under 2026 Spanish statutory tax legislation (IRPF state scale and Comunidad de Madrid autonomous scale plus Seguridad Social), a single filer takes home €3,016 per month (€36,190 annually), representing an effective total deduction rate of 27.6%. With derived rent at ~€1,170/month for 50 m² (idealista Sep 2026 average asking rent €23.4/m², Tier 2/derived; central districts ask more), single professionals retain roughly €950 monthly in uncommitted savings on the full benchmark basket.',
     sections: [
       {
         id: 'verdict',
@@ -1379,13 +1378,13 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
           headers: ['Budget Category', 'Monthly Amount', '% of Net Take-Home'],
           rows: [
             ['Net Take-Home Pay (12 Months)', '€3,016', '100.0%'],
-            ['Rent (INE 1-Bed Central Madrid Benchmark)', '€1,100', '36.5%'],
+            ['Rent (Derived, 50 m² at Sep 2026 Asking Avg)', '€1,170', '38.8%'],
             ['Comunidad & Utilities (Electric, Gas & Internet)', '€160', '5.3%'],
             ['Groceries & Supermarket Essentials (Mercadona)', '€250', '8.3%'],
             ['Dining Out, Tapas & Social Entertainment', '€300', '9.9%'],
             ['Metro de Madrid Abono Transporte (Zone A)', '€55', '1.8%'],
             ['Private Healthcare Complement (Sanitas / Adeslas)', '€60', '2.0%'],
-            ['Discretionary Savings / Investments / Buffer', '€1,091', '36.2%'],
+            ['Discretionary Savings / Investments / Buffer', '€1,021', '33.9%'],
           ],
         },
       },
@@ -1401,7 +1400,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'household-scenarios',
         h2: 'Single earner vs couple on €50K in Madrid',
         paragraphs: [
-          'For a single earner, €50,000 affords independent living in premier central barrios and annual savings exceeding €12,000.',
+          'For a single earner, €50,000 affords independent living in premier central barrios and annual savings of roughly €11,400 on the benchmark basket.',
           'For a couple living on a single €50K income, finances are comfortable. Shared housing and low grocery costs allow a couple to live well while saving approximately €600 to €800 monthly.',
         ],
       },
@@ -1409,7 +1408,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'methodology',
         h2: 'Methodology and primary source data',
         paragraphs: [
-          'Calculations are deterministically derived using LivWorthy’s statutory engine using Agencia Tributaria (AEAT) 2026 state and Comunidad de Madrid IRPF scales, and official Seguridad Social schedules. Housing costs benchmarked from Instituto Nacional de Estadística (INE) rental statistics.',
+          'Calculations are deterministically derived using LivWorthy’s statutory engine using Agencia Tributaria (AEAT) 2026 state and Comunidad de Madrid IRPF scales, and official Seguridad Social schedules. Housing benchmark is derived from idealista asking rents (Madrid average €23.4/m², Sep 2026, via frankly.es) applied to 50 m² = €1,170. Tier 2/derived: asking rents, not achieved, and the per-m² average is skewed by small units. Non-rent basket lines remain modeled estimates.',
         ],
       },
     ],

@@ -11,7 +11,7 @@ export const RENT_ARTICLES: SectionArticle[] = [
     readingMinutes: 7,
     heroStats: [
       { label: "Berlin rent share", value: "21.3% of net", note: "€854 warm rent on €4,004/mo take-home, 2026-27" },
-      { label: "New York rent share", value: "45.0% of net", note: "$2,655 rent on $5,894/mo take-home, 2026-27" },
+      { label: "New York rent share", value: "46.3% of net", note: "$2,729 rent on $5,894/mo take-home, 2026-27" },
       { label: "Cities passing 30%", value: "2 of 6", note: "Only Berlin and Dubai clear the classic rule" },
     ],
     sections: [
@@ -38,7 +38,7 @@ export const RENT_ARTICLES: SectionArticle[] = [
         heading: "The 2027 test: six salaries, six rents, one rule",
         paragraphs: [
           "Start with the two cities that pass. In Berlin, an €80,000 salary nets €4,004 a month in 2026-27 after 39.9% deductions, and a 50m² existing-stock apartment costs about €854 a month warm — that is €13.23/m² cold rent plus €3.83/m² in Nebenkosten, from the [ImmoScout24 WohnBarometer for Q3 2026](https://www.scout24.com/fileadmin/user_upload/WohnBarometer_Q3_2026_-_Miete.pdf). Rent takes 21.3% of take-home, comfortably inside the rule, and still leaves roughly €2,066 a month in savings after the rest of the cost basket. Dubai passes too, but only just: AED 300,000 a year is AED 25,000 a month with 0% personal income tax, and a Marina one-bedroom at AED 7,292 a month — the [Ejari registered median for December 2025 to November 2026](https://dubaimmo.com/en/dubai-rent-prices-by-area/) — takes 29.2% of net, leaving about AED 9,108 a month saved.",
-          "Now the four that fail, and fail by a lot. London: £1,774 rent on £4,505 net is 39.4%. Toronto: a CA$100,000 salary nets CA$6,184 a month in 2026-27 after 25.8% deductions, and a one-bedroom new condo lease at CA$2,382 a month in [TRREB's Q3 2026 rental report](https://trreb.ca/wp-content/files/market-stats/rental-reports/rental_report_Q3-2026.pdf) takes 38.5%. Sydney: A$120,000 nets A$7,590 a month after 24.1% deductions, and the one-bedroom median new lease of A$3,033 a month from [NSW DCJ data for April to June 2026](https://dcj.nsw.gov.au/about-us/families-and-communities-statistics/housing-rent-and-sales.html) takes exactly 40.0%. New York is the extreme: $100,000 nets $5,894 a month after 29.3% deductions, and rent of $2,655 a month takes 45.0% of take-home, leaving only about $1,650 a month after the full cost basket.",
+          "Now the four that fail, and fail by a lot. London: £1,774 rent on £4,505 net is 39.4%. Toronto: a CA$100,000 salary nets CA$6,184 a month in 2026-27 after 25.8% deductions, and a one-bedroom new condo lease at CA$2,382 a month in [TRREB's Q3 2026 rental report](https://trreb.ca/wp-content/files/market-stats/rental-reports/rental_report_Q3-2026.pdf) takes 38.5%. Sydney: A$120,000 nets A$7,590 a month after 24.1% deductions, and the one-bedroom median new lease of A$3,033 a month from [NSW DCJ data for April to June 2026](https://dcj.nsw.gov.au/about-us/families-and-communities-statistics/housing-rent-and-sales.html) takes exactly 40.0%. New York is the extreme: $100,000 nets $5,894 a month after 29.3% deductions, and rent of $2,729 a month takes 46.3% of take-home, leaving only about $1,573 a month after the full cost basket.",
           "These are not low salaries — the rule breaks because one-bedroom rents have detached from what a single good salary can carry at 30% of net. To hit 30% in London on that salary you would need rent at £1,352, some £422 below the October 2026 average. In New York you would need $1,768, nearly $900 below the going rent. Our [Salary-to-Rent Index](/reports/salary-to-rent-index) shows the same story at median salaries: rent absorbs 57% of median take-home in New York City versus 30% in Austin and 27% in Berlin. The [city comparison tool](/compare) lets you run your own salary across all six before you commit to a move.",
         ],
         bullets: [
@@ -47,20 +47,20 @@ export const RENT_ARTICLES: SectionArticle[] = [
           "Toronto 2026-27: CA$2,382 rent / CA$6,184 net = 38.5% — fails, CA$2,056/mo saved.",
           "London 2026-27: £1,774 rent / £4,505 net = 39.4% — fails, £1,461/mo saved.",
           "Sydney 2026-27: A$3,033 rent / A$7,590 net = 40.0% — fails, A$2,457/mo saved.",
-          "New York 2026-27: $2,655 rent / $5,894 net = 45.0% — fails, about $1,650/mo left.",
+          "New York 2026-27: $2,729 rent / $5,894 net = 46.3% — fails, about $1,573/mo left.",
         ],
       },
       {
         heading: "New York's 40x rule: the landlord's version of affordability",
         paragraphs: [
-          "New York landlords run their own test, and it is blunter than the 30% rule: your annual gross salary must be at least 40 times the monthly rent. A $4,200-a-month apartment therefore demands a $168,000 salary — no exceptions for savings, no credit for a frugal lifestyle, just the multiple. Apply it to our flagship case and the $2,655 rent on a $100,000 salary in 2026-27 needs $106,200 of gross income to clear the gate, which means the $100,000 earner does not even qualify for the average place without a guarantor or roommates. The 40x rule is roughly the 30%-of-gross rule in disguise — 40 times monthly rent works out to rent at 30% of gross annual pay — which is exactly why it feels so disconnected from take-home reality.",
+          "New York landlords run their own test, and it is blunter than the 30% rule: your annual gross salary must be at least 40 times the monthly rent. A $4,200-a-month apartment therefore demands a $168,000 salary — no exceptions for savings, no credit for a frugal lifestyle, just the multiple. Apply it to our flagship case and the $2,729 rent on a $100,000 salary in 2026-27 needs $109,160 of gross income to clear the gate, which means the $100,000 earner does not even qualify for the average place without a guarantor or roommates. The 40x rule is roughly the 30%-of-gross rule in disguise — 40 times monthly rent works out to rent at 30% of gross annual pay — which is exactly why it feels so disconnected from take-home reality.",
           "Every city has a gatekeeper test — income multiples, deposits, guarantors. Passing the landlord's test and your own budget test are two different things; you need both. Our [New York $100K guide](/guides/nyc-100k) breaks down what that salary really leaves you month to month, and the [cost of living calculator](/cost-of-living) shows how the rent line interacts with everything else you have to pay for.",
         ],
       },
       {
         heading: "What to use instead: a rent ceiling you can actually live with",
         paragraphs: [
-          "If 30% of net is unreachable, budget from the savings end: decide what you must save in 2027, subtract realistic non-rent costs, and the remainder is your true rent ceiling. Look at the flagship cases again: London fails the 30% test at 39.4% yet still saves £1,461 a month, and Sydney fails at 40.0% while saving A$2,457. Those households are not in trouble; they are just not living by a rule written for a cheaper era. The danger zone is when high rent share and thin savings arrive together — New York's 45.0% share with about $1,650 left is workable, but one rent rise or one tax change eats the cushion fast.",
+          "If 30% of net is unreachable, budget from the savings end: decide what you must save in 2027, subtract realistic non-rent costs, and the remainder is your true rent ceiling. Look at the flagship cases again: London fails the 30% test at 39.4% yet still saves £1,461 a month, and Sydney fails at 40.0% while saving A$2,457. Those households are not in trouble; they are just not living by a rule written for a cheaper era. The danger zone is when high rent share and thin savings arrive together — New York's 46.3% share with about $1,573 left is workable, but one rent rise or one tax change eats the cushion fast.",
           "A sensible 2027 framework looks like this: treat 30% of net as the comfort target, 35-40% as the stretch zone that demands real savings elsewhere, and anything above 40% as a deliberate, time-boxed choice — a year near the office, a short posting — rather than a default. Then check the trade against your career: a higher rent share can be worth it if the city pays you more, which is why our [jobs and career section](/jobs) and [tax comparisons](/tax) sit alongside the [rent guides](/rent). Rent is never just rent; it is the price of access to a salary.",
         ],
         bullets: [
@@ -79,7 +79,7 @@ export const RENT_ARTICLES: SectionArticle[] = [
     ],
     callout: {
       title: "The 2027 verdict",
-      text: "On 2026-27 flagship salaries, only Berlin (21.3% of net) and Dubai (29.2%) satisfy the 30% rule. London (39.4%), Toronto (38.5%), Sydney (40.0%) and New York (45.0%) all break it — yet most still save. Budget from take-home pay and a savings target, not from a rule of thumb.",
+      text: "On 2026-27 flagship salaries, only Berlin (21.3% of net) and Dubai (29.2%) satisfy the 30% rule. London (39.4%), Toronto (38.5%), Sydney (40.0%) and New York (46.3%) all break it — yet most still save. Budget from take-home pay and a savings target, not from a rule of thumb.",
     },
     related: [
       { label: "Salary After Tax Calculator", href: "/salary-after-tax", kind: "calculator" },
@@ -99,7 +99,7 @@ export const RENT_ARTICLES: SectionArticle[] = [
     heroStats: [
       { label: "Cheapest: Berlin", value: "21.3% of net", note: "€854 warm rent on €4,004/mo take-home, 2026-27" },
       { label: "Dubai citywide", value: "19.7% of net", note: "AED 4,917 median 1-bed vs AED 7,292 in the Marina" },
-      { label: "Most expensive: NYC", value: "45.0% of net", note: "$2,655 rent on $5,894/mo take-home, 2026-27" },
+      { label: "Most expensive: NYC", value: "46.3% of net", note: "$2,729 rent on $5,894/mo take-home, 2026-27" },
     ],
     sections: [
       {
@@ -119,7 +119,7 @@ export const RENT_ARTICLES: SectionArticle[] = [
       {
         heading: "The 2027 ranking: rent share of take-home pay",
         paragraphs: [
-          "Here is the full flagship table for 2026-27, cheapest first. Berlin leads at 21.3% (€854 on €4,004 net). Dubai follows at 29.2% (AED 7,292 on AED 25,000 net). Then the expensive cluster: Toronto at 38.5%, where CA$100,000 nets CA$6,184 a month after 25.8% deductions and a one-bedroom new condo lease costs CA$2,382 in [TRREB's Q3 2026 rental report](https://trreb.ca/wp-content/files/market-stats/rental-reports/rental_report_Q3-2026.pdf); London at 39.4%, where £75,000 nets £4,505 after 27.9% deductions and the average one-bedroom rent is £1,774 in the [ONS Price Index of Private Rents for October 2026](https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/privaterentandhousepricesuk/latest); and Sydney at 40.0%, where A$120,000 nets A$7,590 after 24.1% deductions against a one-bedroom median new lease of A$3,033 from [NSW DCJ data for April to June 2026](https://dcj.nsw.gov.au/about-us/families-and-communities-statistics/housing-rent-and-sales.html). New York brings up the rear at 45.0% — $2,655 rent on $5,894 net from a $100,000 salary after 29.3% deductions, leaving only about $1,650 a month.",
+          "Here is the full flagship table for 2026-27, cheapest first. Berlin leads at 21.3% (€854 on €4,004 net). Dubai follows at 29.2% (AED 7,292 on AED 25,000 net). Then the expensive cluster: Toronto at 38.5%, where CA$100,000 nets CA$6,184 a month after 25.8% deductions and a one-bedroom new condo lease costs CA$2,382 in [TRREB's Q3 2026 rental report](https://trreb.ca/wp-content/files/market-stats/rental-reports/rental_report_Q3-2026.pdf); London at 39.4%, where £75,000 nets £4,505 after 27.9% deductions and the average one-bedroom rent is £1,774 in the [ONS Price Index of Private Rents for October 2026](https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/privaterentandhousepricesuk/latest); and Sydney at 40.0%, where A$120,000 nets A$7,590 after 24.1% deductions against a one-bedroom median new lease of A$3,033 from [NSW DCJ data for April to June 2026](https://dcj.nsw.gov.au/about-us/families-and-communities-statistics/housing-rent-and-sales.html). New York brings up the rear at 46.3% — $2,729 rent on $5,894 net from a $100,000 salary after 29.3% deductions, leaving only about $1,573 a month.",
           "Two patterns are worth naming. First, the gap between cheapest and most expensive is not marginal — New York's rent share is more than double Berlin's, on salaries that are broadly comparable professional incomes. Second, savings do not collapse everywhere rent is high: Sydney still saves A$2,457 a month and Toronto CA$2,056, because their salaries are strong. The [Salary-to-Rent Index](/reports/salary-to-rent-index) confirms the ordering at median salaries too, with Berlin at 27% of median take-home against New York City's 57% and Austin's 30%. Use the [compare tool](/compare) to see how your own offer would rank before you fall in love with a skyline.",
         ],
         bullets: [
@@ -128,7 +128,7 @@ export const RENT_ARTICLES: SectionArticle[] = [
           "3. Toronto 2026-27: 38.5% of net — CA$2,382 rent, CA$2,056/mo saved.",
           "4. London 2026-27: 39.4% of net — £1,774 rent, £1,461/mo saved.",
           "5. Sydney 2026-27: 40.0% of net — A$3,033 rent, A$2,457/mo saved.",
-          "6. New York 2026-27: 45.0% of net — $2,655 rent, about $1,650/mo left.",
+          "6. New York 2026-27: 46.3% of net — $2,729 rent, about $1,573/mo left.",
         ],
       },
       {
@@ -149,20 +149,20 @@ export const RENT_ARTICLES: SectionArticle[] = [
           "Want the lowest rent share: Berlin existing stock at 21.3% of net, or Dubai outside the Marina at about 19.7%.",
           "Want maximum monthly savings: Dubai, with AED 9,108/mo saved even at Marina rents in 2026-27.",
           "Want English-speaking depth and still save: Sydney (A$2,457/mo) and Toronto (CA$2,056/mo) lead the expensive cluster.",
-          "Want New York: budget for 45.0% of net on $100,000 — or negotiate the salary up first.",
+          "Want New York: budget for 46.3% of net on $100,000 — or negotiate the salary up first.",
         ],
       },
       {
         heading: "The bottom line for 2027",
         paragraphs: [
-          "Cheap big-city renting in 2027 is real, but it is concentrated. Berlin, at 21.3% of take-home for existing stock and about 30.5% for new-build, is the standout Western capital. Dubai, at 29.2% in the Marina and roughly 19.7% citywide on an untaxed salary, is the standout overall for pure savings. Everywhere else in our flagship set — Toronto 38.5%, London 39.4%, Sydney 40.0%, New York 45.0% — rent has outrun the old affordability rules, and the winning move is a higher salary, a shared place, or a deliberate, time-boxed splurge rather than pretending 30% still applies.",
+          "Cheap big-city renting in 2027 is real, but it is concentrated. Berlin, at 21.3% of take-home for existing stock and about 30.5% for new-build, is the standout Western capital. Dubai, at 29.2% in the Marina and roughly 19.7% citywide on an untaxed salary, is the standout overall for pure savings. Everywhere else in our flagship set — Toronto 38.5%, London 39.4%, Sydney 40.0%, New York 46.3% — rent has outrun the old affordability rules, and the winning move is a higher salary, a shared place, or a deliberate, time-boxed splurge rather than pretending 30% still applies.",
           "Whichever city you pick, do the division before you sign: monthly rent over monthly take-home, both dated 2026-27. Cheap is what is left at month's end — and in 2027 Berlin and Dubai leave the most. See [Toronto on CA$100K](/guides/toronto-100k), [Sydney on A$120K](/guides/sydney-120k) and [New York on $100K](/guides/nyc-100k) for the full baskets.",
         ],
       },
     ],
     callout: {
       title: "2027 cheap-rent verdict",
-      text: "Berlin leads on rent share at 21.3% of net (existing stock, 2026-27), Dubai is second at 29.2% in the Marina and about 19.7% citywide. Toronto, London, Sydney and New York all sit between 38.5% and 45.0% — affordable only because their flagship salaries are strong.",
+      text: "Berlin leads on rent share at 21.3% of net (existing stock, 2026-27), Dubai is second at 29.2% in the Marina and about 19.7% citywide. Toronto, London, Sydney and New York all sit between 38.5% and 46.3% — affordable only because their flagship salaries are strong.",
     },
     related: [
       { label: "Berlin City Guide", href: "/cities/berlin", kind: "guide" },
@@ -171,4 +171,112 @@ export const RENT_ARTICLES: SectionArticle[] = [
       { label: "Dubai on AED 300K: Full Breakdown", href: "/guides/dubai-300k", kind: "guide" },
     ],
   },
+  {
+    "slug": "january-rent-renewal-negotiate-move-or-absorb-2027",
+    "title": "Your January 2027 Rent Renewal: Negotiate, Move, or Absorb a 3.7% Rise?",
+    "description": "Shelter costs rose 3.7% year on year in November 2026 CPI. On benchmark rents that is about $101 more in New York, £66 in London and €32 in Berlin. Here is how to decide whether to negotiate, move or absorb it.",
+    "excerpt": "A 3.7% rent rise sounds small until you multiply it by twelve. Here is the renewal math on real benchmark rents, and when moving actually pays.",
+    "date": "2026-12-14",
+    "category": "Rent & Housing",
+    "readingMinutes": 7,
+    "heroStats": [
+      {
+        "label": "Shelter inflation, Nov 2026 (BLS)",
+        "value": "+3.7% year on year",
+        "note": "CPI shelter component"
+      },
+      {
+        "label": "NYC benchmark rent (HUD FY2027)",
+        "value": "$2,729/mo",
+        "note": "1-bedroom Fair Market Rent; +3.7% is about $101/mo"
+      },
+      {
+        "label": "Berlin benchmark rent",
+        "value": "€854/mo",
+        "note": "1-bedroom warm rent; +3.7% is about €32/mo"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "The short answer: price all three options before you sign",
+        "paragraphs": [
+          "January renewals arrive with a number already printed, and most tenants treat it as weather — something to endure. It is not weather; it is an opening offer in a negotiation where you have three real options: negotiate the increase down, move somewhere cheaper, or absorb it because moving costs more. The right choice depends on arithmetic most people never do. This guide does it, on verified benchmark rents.",
+          "The backdrop: [the Bureau of Labor Statistics reported shelter costs up 3.7% year on year in November 2026](https://www.bls.gov/news.release/archives/cpi_12102026.htm), inside headline CPI of 3.7%. Shelter is the largest single component of most household budgets, so a 3.7% shelter rise is the inflation that actually reaches your bank account. Illustrative math on our flagship benchmarks: 3.7% on New York's $2,729 HUD FY2027 one-bedroom benchmark is about $101 a month, roughly $1,212 a year. On London's £1,774 ONS October 2026 average one-bedroom it is about £66 a month. On Berlin's €854 benchmark it is about €32 a month. Same percentage, very different pain — which is why the decision is local, not general. Start with your net pay in the [salary after tax calculator](/salary-after-tax)."
+        ]
+      },
+      {
+        "heading": "Negotiate: what a landlord actually responds to",
+        "paragraphs": [
+          "Landlords raise rent to market, but they also fear vacancy, turnover cost and an unknown tenant. A renewal negotiation works when it prices those fears: a reliable tenant who pays on time, stays another year and saves the landlord a vacant month plus reletting costs is worth a smaller increase. Illustrative framing: if your increase is $101 a month, asking to halve it saves about $606 over the year, while one vacant month costs the landlord the full $2,729 benchmark-scale rent. You do not need to say that rudely; you need to make staying easy to say yes to.",
+          "Bring specifics. A longer lease term, a slightly earlier payment date, flexibility on minor repairs, or a mid-lease review instead of a January jump are all currency. So is evidence: comparable listings nearby at lower rents, especially in winter when demand softens. Know your local rules before the conversation — notice periods, caps and tenant protections vary enormously by city and country, and the [rent section](/rent) plus our guide to [how much rent you can afford](/rent/how-much-rent-can-you-afford-2027) cover the affordability side while local law covers the rights side.",
+          "Ask in writing, politely, with a number. 'Could we renew at half the proposed increase in exchange for a 14-month term?' is a negotiation. Silence followed by a signature is not. The worst realistic outcome is the original offer, which you were going to accept anyway."
+        ],
+        "bullets": [
+          "Illustrative: 3.7% on $2,729 is ~$101/mo, ~$1,212/yr; halving it saves ~$606.",
+          "Your leverage: on-time history, longer term, no vacancy or reletting cost.",
+          "Ask in writing with a specific number and something offered in exchange."
+        ]
+      },
+      {
+        "heading": "Move: when the cheaper rent is not cheaper",
+        "paragraphs": [
+          "Moving looks decisive and sometimes is — but price the whole move, not just the new rent. Deposit, first month, agency or broker fees where they apply, movers or van hire, overlapping rent, new furniture for a different layout, and the time cost of searching in winter all belong in the comparison. Illustrative rule: if moving costs $2,000 all-in and saves $150 a month, it takes about 13 months to break even. If you might move again within a year for work, absorbing a 3.7% rise can be the cheaper choice even though it feels like surrender.",
+          "Where you move matters as much as whether. Our guide to the [cheapest big cities to rent in 2027](/rent/cheapest-big-cities-to-rent-2027) and the [salary-to-rent index](/reports/salary-to-rent-index) rank places by rent against pay, because a cheaper city with much lower wages can leave you worse off. Berlin's €854 benchmark against €4,004 flagship net pay is a 21% rent share; London's £1,774 against £4,505 net is 39%; New York's $2,729 against $5,894 net is 46%. Those shares, from the [Berlin €80K](/guides/berlin-80k), [London £75K](/guides/london-75k) and [New York $100K](/guides/nyc-100k) guides, decide how much a 3.7% rise actually hurts.",
+          "Official data helps you judge whether your increase is even market-rate. [ONS private rent statistics](https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/privaterentandhousepricesuk/latest) track UK rents including London's £1,774 average, and German asking-rent data such as the [Scout24 WohnBarometer](https://www.scout24.com/fileadmin/user_upload/WohnBarometer_Q3_2026_-_Miete.pdf) underpins Berlin-style benchmarks. If your landlord's increase runs well ahead of the local index, that is negotiation evidence; if it runs behind, absorbing it may be quietly winning."
+        ]
+      },
+      {
+        "heading": "Absorb: when paying the rise is the smart move",
+        "paragraphs": [
+          "Absorbing is a decision, not a defeat, when the alternatives cost more. If your rent is below market, your landlord is decent, your commute is short and moving would cost thousands, a 3.7% rise that keeps a good home is often the best buy available. The mistake is absorbing without adjusting anything else: $101 a month in New York terms has to come from somewhere, and if it comes silently from savings, the renewal just cut your annual saving by about $1,212.",
+          "Make the adjustment explicit. On the New York flagship, savings capacity is about $1,573 a month after the full basket; absorbing $101 takes it to roughly $1,472, still healthy. In London terms, £66 from £1,461 of flagship savings leaves about £1,395. In Berlin, €32 from €2,066 leaves about €2,034. Illustrative subtractions, but they show the point: the same 3.7% is a nuisance where rent share is low and a real cut where it is high. The [budget tool](/tools/budget-calculator), [cost of living calculator](/cost-of-living) and [budgeting section](/budgeting) help you place the increase deliberately instead of discovering it in March.",
+          "Also check what the rent includes. A rise that bundles utilities, parking or furnishings you previously paid separately is smaller than it looks; a rise alongside new separate charges is bigger. Compare total housing cost, never the headline rent alone — the [rent vs buy calculator](/tools/rent-vs-buy-calculator) applies the same total-cost logic to the bigger question."
+        ],
+        "bullets": [
+          "Absorb deliberately: name which budget line funds the increase.",
+          "Illustrative: NYC savings $1,573 minus $101 leaves ~$1,472/mo.",
+          "Compare total housing cost including utilities and fees, not headline rent."
+        ]
+      },
+      {
+        "heading": "The January decision, step by step",
+        "paragraphs": [
+          "First, compute your increase in money per year, not percent: monthly rise times twelve. Second, price negotiation: what could you offer — term, timing, flexibility — to halve it? Third, price moving honestly, including every one-off cost, and divide by the monthly saving to get break-even months. Fourth, check your rent share of net pay; above roughly 40%, a move or a serious negotiation deserves real effort, while near 20% the rise is absorbable. The [salary needed](/salary-needed) and [compare two cities](/compare) tools run those numbers for your situation.",
+          "Whatever you choose, choose it before the deadline pressure chooses for you. Renewal letters are timed to make signing feel urgent; your leverage is highest while you still have time to move. A week of arithmetic in December is worth more than a year of resenting a number you never questioned. Explore the [rent section](/rent) and [salary vs city](/salary-vs-city) for the wider map, and the [Dubai AED 300K guide](/guides/dubai-300k) for how a zero-tax, employer-cover city changes the same equation." ,
+          "One more January-specific check before you decide: winter is when heating, lighting and staying-in costs peak, so judge the renewal against your most expensive month, not your average one. If the higher rent plus winter utilities still leaves your savings line intact, absorbing is safe. If the combination pushes the month negative, that is the signal to negotiate harder or move, because a budget that only works in mild weather does not work. The [emergency fund calculator](/tools/emergency-fund-calculator) and [saving section](/saving) help you test how many winter months your cushion can cover while you decide."
+        ]
+      }
+    ],
+    "callout": {
+      "title": "The renewal verdict",
+      "text": "Shelter rose 3.7% year on year in November 2026 (BLS). Illustratively that is ~$101/mo on NYC's $2,729 HUD FY2027 benchmark, ~£66 on London's £1,774 ONS average and ~€32 on Berlin's €854. Negotiate with term and reliability, price moving including one-off costs, or absorb it from a named budget line — but decide with the annual number in front of you."
+    },
+    "related": [
+      {
+        "label": "Rent & Housing Hub",
+        "href": "/rent",
+        "kind": "guide"
+      },
+      {
+        "label": "How Much Rent Can You Afford 2027",
+        "href": "/rent/how-much-rent-can-you-afford-2027",
+        "kind": "guide"
+      },
+      {
+        "label": "Cheapest Big Cities to Rent 2027",
+        "href": "/rent/cheapest-big-cities-to-rent-2027",
+        "kind": "guide"
+      },
+      {
+        "label": "Salary After Tax Calculator",
+        "href": "/salary-after-tax",
+        "kind": "calculator"
+      },
+      {
+        "label": "Rent vs Buy Calculator",
+        "href": "/tools/rent-vs-buy-calculator",
+        "kind": "calculator"
+      }
+    ]
+  }
 ];

@@ -43,7 +43,7 @@ export const TAX_ARTICLES: SectionArticle[] = [
         heading: "Ranking two: what you actually save each month",
         paragraphs: [
           "Now the part that changes decisions. Using LivWorthy's 2026 monthly cost baskets, Dubai saves AED 9,108 a month out of AED 25,000 net pay in 2026. That is about 36% of take-home pay kept, which is genuinely strong. Riyadh, on the same 0% salary tax in 2026, saves SAR 15,174 a month out of SAR 25,000, helped by centre-average rent of SAR 4,366 a month in 2026, within a range of SAR 3,000 to SAR 7,500 a month depending on area and building. Same tax rate, very different rent, very different savings. That alone should tell you tax is only half the equation.",
-          "Berlin is the surprise. Despite that 39.9% deduction rate in 2026, the Berlin basket leaves €2,066 saved a month out of €4,004 net pay in 2026 — roughly 52% of take-home pay. Read that again. The highest-deduction city on this list keeps the largest share of its net pay, because rent and everyday costs are comparatively gentle. Toronto saves CA$2,056 a month on CA$6,184 net in 2026, about 33%. Sydney saves A$2,457 a month on A$7,590 net in 2026, about 32%. London saves £1,461 a month on £4,505 net in 2026, also about 32%. New York City saves roughly $1,650 a month on $5,894 net in 2026, about 28%, the thinnest share here despite a mid-pack tax rate. Rent does that. Our [cost of living comparison](/cost-of-living) and [rent section](/rent) show how quickly housing eats a tax advantage.",
+          "Berlin is the surprise. Despite that 39.9% deduction rate in 2026, the Berlin basket leaves €2,066 saved a month out of €4,004 net pay in 2026 — roughly 52% of take-home pay. Read that again. The highest-deduction city on this list keeps the largest share of its net pay, because rent and everyday costs are comparatively gentle. Toronto saves CA$2,056 a month on CA$6,184 net in 2026, about 33%. Sydney saves A$2,457 a month on A$7,590 net in 2026, about 32%. London saves £1,461 a month on £4,505 net in 2026, also about 32%. New York City saves roughly $1,573 a month on $5,894 net in 2026, about 28%, the thinnest share here despite a mid-pack tax rate. Rent does that. Our [cost of living comparison](/cost-of-living) and [rent section](/rent) show how quickly housing eats a tax advantage.",
           "A fair warning on comparing these savings figures across currencies: AED 9,108, €2,066 and £1,461 are not directly interchangeable amounts, and your spending habits will move every one of them. The share of net pay saved is the cleaner comparison, because it shows how much breathing room a city leaves you relative to what you earn there. By that measure, Berlin in 2026 beats every zero-tax and low-tax option on this page except Riyadh. Lowest tax does not mean most kept. Sometimes it does not even come close.",
         ],
       },
@@ -64,7 +64,7 @@ export const TAX_ARTICLES: SectionArticle[] = [
     ],
     callout: {
       title: "Lowest tax is not the same as most kept",
-      text: "In LivWorthy's verified 2026 figures, Berlin deducts 39.9% yet saves about 52% of net pay (€2,066 of €4,004 a month), while New York City deducts 29.3% and saves about 28% (roughly $1,650 of $5,894 a month). Rank cities by savings after rent, not by tax rate alone.",
+      text: "In LivWorthy's verified 2026 figures, Berlin deducts 39.9% yet saves about 52% of net pay (€2,066 of €4,004 a month), while New York City deducts 29.3% and saves about 27% (roughly $1,573 of $5,894 a month). Rank cities by savings after rent, not by tax rate alone.",
     },
     related: [
       { label: "Salary after tax calculator", href: "/salary-after-tax", kind: "calculator" },
@@ -144,4 +144,118 @@ export const TAX_ARTICLES: SectionArticle[] = [
       { label: "Tax section", href: "/tax", kind: "report" },
     ],
   },
+  {
+    "slug": "2027-tax-brackets-january-paycheck",
+    "title": "2027 Tax Brackets on Your January Paycheck: Standard Deduction, the 22% Line and FICA",
+    "description": "For 2027 the standard deduction is $16,600 single and $33,200 joint, the 22% bracket starts above $52,025 of taxable income for single filers, and Social Security tax applies up to a $192,300 wage base. Here is what that does to a January paycheck.",
+    "excerpt": "Your first 2027 paycheck will already reflect new tax numbers. Here is what changed, what did not, and how to check whether your withholding makes sense.",
+    "date": "2026-12-14",
+    "category": "Tax",
+    "readingMinutes": 7,
+    "heroStats": [
+      {
+        "label": "2027 standard deduction (IRS)",
+        "value": "$16,600 / $33,200",
+        "note": "Single / married filing jointly"
+      },
+      {
+        "label": "2027 22% bracket starts (single)",
+        "value": "Above $52,025",
+        "note": "Taxable income, after the standard deduction"
+      },
+      {
+        "label": "2027 Social Security wage base (SSA)",
+        "value": "$192,300",
+        "note": "Payroll tax 7.65% below the cap"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "The short answer: three numbers move your January 2027 paycheck",
+        "paragraphs": [
+          "Three 2027 figures decide most of what changes on a US paycheck in January. First, [the IRS set the 2027 standard deduction at $16,600 for single filers and $33,200 for married couples filing jointly](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts). Second, the 22% federal bracket for single filers starts above $52,025 of taxable income in 2027, per the same IRS release. Third, [the Social Security Administration put the 2027 wage base at $192,300](https://www.ssa.gov/cola/factsheets/2027.html), the earnings cap up to which Social Security payroll tax applies.",
+          "None of these is a tax cut or a tax rise in the dramatic sense; they are inflation adjustments, and that is exactly why they matter quietly. If your pay rises only with inflation and the brackets rise with inflation too, your tax bill should roughly stand still in real terms. If your pay is flat while brackets move up, you keep a little more. This guide shows the mechanics on real salary levels, then how to sanity-check your first 2027 payslip. Run your own gross through the [salary after tax calculator](/salary-after-tax) alongside it."
+        ]
+      },
+      {
+        "heading": "The standard deduction: $16,600 of 2027 income the federal tax never sees",
+        "paragraphs": [
+          "The standard deduction is the amount of income federal income tax simply ignores. For 2027 it is $16,600 single and $33,200 joint, according to [the IRS inflation-adjustment release](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts). Illustrative math: on a $100,000 salary with no other adjustments, taxable income is $100,000 minus $16,600, which is $83,400. Every bracket rate applies to slices of that $83,400, not to the full $100,000 — the single most common misunderstanding in tax conversations.",
+          "That is also why a raise never makes you poorer through federal brackets alone. Only the dollars inside a higher bracket are taxed at the higher rate; the dollars below keep their lower rates. When someone says a raise 'pushed them into the 22% bracket', what actually happened is that some of their taxable income crossed $52,025 in 2027 terms. The rest is still taxed at the lower rates, and the first $16,600 is not taxed at all.",
+          "Withholding on your January 2027 paycheck is an estimate of that annual calculation, spread across pay periods. If your life changed — marriage, a child, a second job, big deductions — January is when to update your W-4 rather than discovering a mismatch next spring. Our [tax section](/tax) and the guide to [lowest income tax countries in 2027](/tax/lowest-income-tax-countries-2027-what-you-keep) put the US numbers beside London, Berlin and Dubai, where the deduction structure looks very different."
+        ],
+        "bullets": [
+          "2027 standard deduction: $16,600 single, $33,200 married filing jointly (IRS).",
+          "Illustrative: $100,000 salary minus $16,600 leaves $83,400 of taxable income.",
+          "Bracket rates apply to slices of taxable income, never to your whole salary."
+        ]
+      },
+      {
+        "heading": "The 22% line at $52,025: what crossing it actually costs",
+        "paragraphs": [
+          "For single filers in 2027, [the 22% bracket applies to taxable income above $52,025](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts). Add the $16,600 standard deduction back and, in the simplest illustrative case, a single filer with no other adjustments reaches the 22% marginal rate at a gross salary of about $68,625. Below that, marginal dollars are taxed at lower rates; above it, each extra dollar of taxable income costs 22 cents in federal tax — before state tax and payroll tax.",
+          "Marginal versus effective rate is the distinction that keeps January payslips from looking like a scam. Your marginal rate is the rate on your next dollar; your effective rate is total tax divided by total income, and it is always lower because of the standard deduction and the lower brackets underneath. On our verified flagship, a $100,000 New York salary nets $5,894 a month in the 2026 computation once federal, state, city and payroll taxes are counted — an effective deduction of about 29.3% overall, even though the federal marginal rate inside that stack is higher than the federal effective rate. The [New York $100K guide](/guides/nyc-100k) shows the full stack line by line.",
+          "Practical use: when you price a raise, a bonus or a job offer for 2027, apply your marginal rate to the extra dollars, not your effective rate to the whole salary. The [job offers](/job-offers) and [salary needed](/salary-needed) tools are built for exactly that comparison, and [salary vs city](/salary-vs-city) shows why the same gross keeps different amounts in different places."
+        ]
+      },
+      {
+        "heading": "Payroll tax in 2027: 7.65% until the $192,300 wage base",
+        "paragraphs": [
+          "Federal income tax is only part of the January deduction. Employee payroll tax is 7.65% of wages — 6.2% for Social Security plus 1.45% for Medicare — and [the Social Security wage base for 2027 is $192,300](https://www.ssa.gov/cola/factsheets/2027.html). Illustrative math: on $100,000 of wages, payroll tax is $7,650 across the year, because the whole salary sits below the cap. The maximum Social Security tax an employee pays in 2027 is 6.2% of $192,300, which is $11,922.60; earnings above the wage base escape the 6.2% part, though the 1.45% Medicare part continues.",
+          "That cap creates a strange payslip pattern for high earners: once cumulative 2027 wages pass $192,300, take-home pay jumps because the 6.2% deduction stops, then drops again the following January when it restarts. If your January 2027 paycheck looks smaller than your December 2026 one on the same salary, this reset is a likely reason, not a pay cut. The same reset logic applies in reverse to retirement contributions: [the 401(k) elective deferral limit rises to $25,500 for 2027](https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500), so January is when to set the per-paycheck percentage that actually reaches your target by December.",
+          "Compare that with Berlin, where health, pension and unemployment contributions sit inside one large deduction — the [Berlin €80K guide](/guides/berlin-80k) nets €4,004 a month — or Dubai, where salary tax is zero and the [Dubai AED 300K guide](/guides/dubai-300k) nets the full AED 25,000. Our [expat tax breaks guide](/tax/expat-tax-breaks-2027-30-percent-ruling) covers the regimes movers ask about most, and [compare two cities](/compare) runs the head-to-head."
+        ],
+        "bullets": [
+          "Employee payroll tax: 7.65% (6.2% Social Security + 1.45% Medicare).",
+          "2027 Social Security wage base: $192,300 (SSA); maximum employee Social Security tax $11,922.60.",
+          "Illustrative: payroll tax on $100,000 of 2027 wages is $7,650."
+        ]
+      },
+      {
+        "heading": "Checking your first 2027 payslip in five minutes",
+        "paragraphs": [
+          "Start with gross pay for the period, then separate the deductions into three piles: federal income tax withholding, payroll tax at 7.65% of taxable wages, and everything else — state and city tax, retirement, health premiums. Payroll tax is the easiest to verify because it is a flat percentage until the wage base. Federal withholding should move only slightly from December if your pay and W-4 did not change, because the 2027 adjustments are inflation-sized, not structural.",
+          "If federal withholding jumped a lot, look for a life or paperwork change: a W-4 that reset, a bonus taxed as supplemental wages, or a benefit election that changed pre-tax deductions in January. Health premiums and FSA or HSA elections set during open enrolment land on the same January payslip, which is why our [health deadlines guide](/health/enroll-by-dec-15-fsa-hsa-deadlines-2027) and the [budgeting section](/budgeting) belong next to this one. Use the [cost of living calculator](/cost-of-living) and [budget tool](/tools/budget-calculator) to see what the new net figure leaves after rent.",
+          "Finally, remember what the January paycheck cannot tell you: your actual 2027 tax bill depends on the whole year — bonuses, side income, deductions, credits. Withholding is a monthly estimate, not a verdict. The goal in January is simply that the estimate is sane, so April holds no surprises in either direction."
+        ]
+      },
+      {
+        "heading": "The 2027 tax picture in one paragraph",
+        "paragraphs": [
+          "For 2027: standard deduction $16,600 single and $33,200 joint; 22% federal bracket above $52,025 of taxable income for single filers; payroll tax 7.65% with Social Security capped at a $192,300 wage base. Price raises at your marginal rate, judge salaries by net pay, and check the first payslip while there is still time to fix the paperwork. The [tax section](/tax), [salary after tax calculator](/salary-after-tax) and [London £75K guide](/guides/london-75k) carry the comparisons from here."
+        ]
+      }
+    ],
+    "callout": {
+      "title": "The January 2027 verdict",
+      "text": "2027 standard deduction: $16,600 single, $33,200 joint (IRS). The 22% bracket starts above $52,025 of taxable income for single filers. Payroll tax stays 7.65%, with Social Security capped at the $192,300 wage base (SSA) — so a smaller January paycheck on flat pay is usually the cap resetting, not a pay cut."
+    },
+    "related": [
+      {
+        "label": "Tax Comparisons Hub",
+        "href": "/tax",
+        "kind": "guide"
+      },
+      {
+        "label": "Salary After Tax Calculator",
+        "href": "/salary-after-tax",
+        "kind": "calculator"
+      },
+      {
+        "label": "New York $100K Salary Guide",
+        "href": "/guides/nyc-100k",
+        "kind": "guide"
+      },
+      {
+        "label": "Lowest Income Tax Countries 2027",
+        "href": "/tax/lowest-income-tax-countries-2027-what-you-keep",
+        "kind": "guide"
+      },
+      {
+        "label": "Compare Two Cities",
+        "href": "/compare",
+        "kind": "calculator"
+      }
+    ]
+  }
 ];

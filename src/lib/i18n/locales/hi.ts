@@ -182,7 +182,7 @@ export const hiDictionary: I18nDictionary = {
     monthlyUpdates: 'हर महीने अपने शहर के अपडेटेड वेतन और जीवन-यापन लागत के आंकड़े पाएं',
     emailUpdatesAriaLabel: 'मासिक वेतन और जीवन-यापन लागत अपडेट के लिए ईमेल पता',
     subscribe: 'सदस्यता लें',
-    subscribed: 'सदस्यता हो गई! मासिक अपडेट आपके इनबॉक्स में आएंगे।',
+    subscribed: 'सदस्यता हो गई! साप्ताहिक अपडेट आपके इनबॉक्स में आएंगे।',
     invalidEmail: 'कृपया एक मान्य ईमेल पता दर्ज करें।',
     subscribeFailed: 'सदस्यता विफल रही। कृपया पुनः प्रयास करें।',
     followLivworthy: 'LivWorthy को फ़ॉलो करें',

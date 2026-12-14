@@ -197,7 +197,7 @@ export const HEALTH_ARTICLES: SectionArticle[] = [
         "heading": "Two decisions hiding inside one US health plan",
         "paragraphs": [
           "Every open enrollment season, US workers face a choice that barely exists in our other flagship cities: pay more from every paycheck for a low-deductible plan, or pay less in premiums, accept a high deductible, and use a Health Savings Account, an HSA, to soften the blow. It looks like a paperwork decision. It is actually a salary decision, worth thousands of dollars a year either way.",
-          "The scale first. [KFF's 2026 Employer Health Benefits Survey](http://ehbs.kff.org/pdf/2009/7937.pdf) put the average annual premium for employer family coverage at $28,303 in 2026, with workers contributing $7,471 of it on average, about $623 a month, before a single doctor visit. Single coverage averaged $9,804 in total premiums, with workers contributing $1,672. The average deductible for single coverage, among workers whose plan had a general annual deductible, was $1,955 in 2026. Against flagship New York net pay of $5,894 a month in 2027 on a $100K salary, rent $2,655, a $623 monthly family premium share alone is about 11% of take-home pay, and it is usually deducted before that net figure even lands.",
+          "The scale first. [KFF's 2026 Employer Health Benefits Survey](http://ehbs.kff.org/pdf/2009/7937.pdf) put the average annual premium for employer family coverage at $28,303 in 2026, with workers contributing $7,471 of it on average, about $623 a month, before a single doctor visit. Single coverage averaged $9,804 in total premiums, with workers contributing $1,672. The average deductible for single coverage, among workers whose plan had a general annual deductible, was $1,955 in 2026. Against flagship New York net pay of $5,894 a month in 2027 on a $100K salary, rent $2,729, a $623 monthly family premium share alone is about 11% of take-home pay, and it is usually deducted before that net figure even lands.",
           "That is the context for the HDHP question. You are not choosing between paying for healthcare and not paying. You are choosing how the bill is split between certain premium deductions and uncertain out-of-pocket costs, with a tax break attached to one of the options."
         ]
       },
@@ -243,5 +243,124 @@ export const HEALTH_ARTICLES: SectionArticle[] = [
     ],
     "slug": "hdhp-vs-low-deductible-hsa-2027",
     "title": "HDHP vs Low-Deductible Plan + HSA in 2027: What Healthcare Takes From Pay"
+  },
+  {
+    "slug": "enroll-by-dec-15-fsa-hsa-deadlines-2027",
+    "title": "Enrol by Dec 15 for Jan 1 Cover in 2027 — and Spend FSA Money Before It Expires",
+    "description": "Dec 15, 2026 is the deadline to enrol for health cover starting Jan 1, 2027, and health FSA money can expire at year-end. The 2027 FSA limit is $3,500 with a $700 carryover cap; HSA limits are $4,500 and $9,000.",
+    "excerpt": "Two December deadlines decide a lot of your 2027 healthcare money: enrol by Dec 15 for cover that starts Jan 1, and check your FSA balance before unused money disappears.",
+    "date": "2026-12-14",
+    "category": "Health & Insurance",
+    "readingMinutes": 7,
+    "heroStats": [
+      {
+        "label": "Enrol-by date for Jan 1, 2027 cover",
+        "value": "Dec 15, 2026",
+        "note": "HealthCare.gov open enrolment deadline"
+      },
+      {
+        "label": "2027 health FSA limit (IRS)",
+        "value": "$3,500",
+        "note": "Carryover capped at $700 if your plan offers it"
+      },
+      {
+        "label": "2027 HSA limit (IRS)",
+        "value": "$4,500 / $9,000",
+        "note": "Self-only / family coverage"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "The short answer: two deadlines, one week apart in importance",
+        "paragraphs": [
+          "If you buy your own health insurance through the marketplace, Dec 15, 2026 is the date that matters: enrol by then and your cover starts Jan 1, 2027. [HealthCare.gov lists Dec 15 as the deadline for Jan 1 coverage](https://www.healthcare.gov/quick-guide/dates-and-deadlines/), with open enrolment itself running into January for a later start date. Miss Dec 15 and you may still enrol, but your cover starts later — and a gap in cover in January is exactly when a winter illness or accident becomes a five-figure problem instead of a copay.",
+          "The second deadline is quieter and catches more people: flexible spending account (FSA) money. A health FSA is use-it-or-lose-it in a way a health savings account (HSA) is not. For 2027, [the IRS set the health FSA salary-reduction limit at $3,500, with a maximum carryover of $700](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts) where a plan offers carryover at all. That means money you put aside in 2026 and did not spend can simply vanish. This guide walks through both deadlines, then the 2027 numbers worth planning around. Start from your take-home pay with the [salary after tax calculator](/salary-after-tax), because premiums come out of that number, not your gross salary."
+        ]
+      },
+      {
+        "heading": "Dec 15, 2026: enrol for cover that starts Jan 1, 2027",
+        "paragraphs": [
+          "HealthCare.gov's dates page is the reference to trust here: [enrol by Dec 15, 2026 for coverage beginning Jan 1, 2027](https://www.healthcare.gov/quick-guide/dates-and-deadlines/). Enrol after that, during the rest of open enrolment, and coverage generally starts Feb 1, 2027 instead. That one-month difference is not a technicality. A January hospital visit without cover is billed at full price, and no premium saving compensates for that risk.",
+          "Before you click enrol, do the salary math properly. A premium is only half the price of a plan; the deductible is the other half. Our companion guide on [HDHP vs low-deductible plans and HSAs in 2027](/health/hdhp-vs-low-deductible-hsa-2027) prices that trade-off with 2026 survey averages, and [healthcare cost by country in 2027](/health/healthcare-cost-by-country-2027) shows how different this looks in London, Berlin and Dubai. If you are comparing a US offer against a move abroad, run both through [compare two cities](/compare) and the [New York $100K guide](/guides/nyc-100k) so the premium is subtracted before you judge the salary.",
+          "Also check the network and the drug list, not just the premium. A plan that excludes your doctor or prices your regular medication badly can cost more than a slightly higher premium that covers both. Terms like deductible, copay and coinsurance are defined in our [glossary](/glossary) if the enrolment screens read like alphabet soup."
+        ]
+      },
+      {
+        "heading": "FSA money: spend it, carry a little, or lose it",
+        "paragraphs": [
+          "A health FSA lets you pay medical costs with pre-tax money, which is genuinely valuable — but the account is designed to expire. For 2027 the IRS limit is $3,500, about $292 a month if you spread it evenly, and [the maximum amount a plan may let you carry into the next year is $700](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts). Some plans offer a short grace period instead of carryover; some offer neither. Your employer's plan document, not the IRS headline, decides which rule applies to you, so check it this week, not on Dec 31.",
+          "The practical move in mid-December 2026 is simple: log in, read your remaining 2026 balance, and compare it with what your plan lets you carry. Anything above that carryover cap needs an eligible expense before the deadline — glasses, dental work you have been postponing, prescriptions, or other qualified costs. Spending $300 of expiring FSA money on care you actually need beats forfeiting it. Spending it on things you do not need just to avoid forfeiture is still better than losing it entirely, but planned care is the smarter use.",
+          "Then set your 2027 election with the lesson included. If you forfeited money in 2026, elect less for 2027; the $3,500 cap is a ceiling, not a target. Estimate predictable costs — prescriptions, therapy, dental, vision — and fund that, plus a small buffer. Our [budget tool](/tools/budget-calculator) is a good place to give healthcare its own monthly line, and the [budgeting section](/budgeting) covers how fixed lines like this fit a real month."
+        ],
+        "bullets": [
+          "2027 health FSA limit: $3,500 (IRS), roughly $292 a month spread evenly.",
+          "2027 carryover cap: $700, and only if your employer's plan offers carryover.",
+          "Check your 2026 balance now: anything above your plan's carryover needs an eligible expense before year-end."
+        ]
+      },
+      {
+        "heading": "HSA money in 2027: the account that does not expire",
+        "paragraphs": [
+          "The HSA is the FSA's opposite: money rolls over year after year and stays yours when you change jobs. For 2027, [IRS Revenue Procedure 2026-24 sets the HSA contribution limit at $4,500 for self-only coverage and $9,000 for family coverage](https://www.irs.gov/pub/irs-drop/rp-26-24.pdf). That is $375 a month self-only or $750 a month family if you spread contributions evenly, and employer contributions count toward the limit, so subtract whatever your employer seeds before setting your own amount.",
+          "You only get an HSA with a qualifying high-deductible health plan, and that pairing is the real decision. The premium is usually lower, the deductible is higher, and the HSA's triple tax treatment — pre-tax in, tax-free growth, tax-free out for medical costs — softens the deductible if you actually fund it. Our [HDHP vs low-deductible guide](/health/hdhp-vs-low-deductible-hsa-2027) runs low-use and high-use years on 2026 averages so you can see when each plan wins. If you are healthy, funded and cash-flow comfortable, the HSA route can quietly build a medical cushion; if a baby or surgery is planned for 2027, price predictability first.",
+          "One warning that applies to both accounts: do not fund either one so aggressively that January rent goes on a credit card. Tax savings of a few hundred dollars are erased fast by card interest, which is why the [debt section](/debt) and the [emergency fund calculator](/tools/emergency-fund-calculator) belong in the same conversation as enrolment."
+        ],
+        "bullets": [
+          "2027 HSA limits: $4,500 self-only, $9,000 family (IRS Revenue Procedure 2026-24).",
+          "HSA money rolls over and is portable; FSA money largely expires.",
+          "Employer HSA contributions count toward your limit — check before electing."
+        ]
+      },
+      {
+        "heading": "How this looks outside the US in 2027",
+        "paragraphs": [
+          "If you are reading this while weighing a move, notice how much of this deadline stress is American. In London, NHS care is free at the point of use and funded through taxation already reflected in net pay — the [London £75K guide](/guides/london-75k) shows £4,505 a month net in our verified flagship figures. In Berlin, health insurance sits inside payroll deductions, which is why the [Berlin €80K guide](/guides/berlin-80k) nets €4,004 with cover already handled. In Dubai, cover is mandatory and normally employer-arranged, so the questions are about network and dependants, as the [Dubai AED 300K guide](/guides/dubai-300k) explains.",
+          "That does not make healthcare free in those cities; it makes it prepaid and predictable. The honest comparison subtracts US premiums and deductible exposure from a US salary before ranking it against London or Berlin. Our [health section](/health) and [salary vs city](/salary-vs-city) guides do that normalisation step by step, and [family money](/family) covers the dependant-cover question that decides many Dubai and US offers."
+        ]
+      },
+      {
+        "heading": "Your December 2026 checklist",
+        "paragraphs": [
+          "This week: confirm whether you need marketplace cover for Jan 1, 2027 and enrol by Dec 15, 2026 if you do. Check your 2026 FSA balance against your plan's carryover rule and schedule any eligible care before the money expires. Set 2027 FSA or HSA elections from predictable costs, not from the $3,500 or $4,500/$9,000 ceilings. Then look at the whole month — premium, rent, savings — in the [cost of living calculator](/cost-of-living) and [saving section](/saving), because healthcare is one line in a salary equation, not a separate universe.",
+          "Deadlines like these reward people who act a week early and punish people who act a day late, and the amounts are not small: a month without cover, or a few hundred dollars of forfeited FSA money, is real salary leaking away. Ten minutes this week protects both."
+        ],
+        "bullets": [
+          "Enrol by Dec 15, 2026 for Jan 1, 2027 marketplace cover (HealthCare.gov).",
+          "Spend 2026 FSA money above your plan's carryover cap before it expires.",
+          "Set 2027 elections from predictable costs: FSA up to $3,500, HSA up to $4,500/$9,000."
+        ]
+      }
+    ],
+    "callout": {
+      "title": "The December verdict",
+      "text": "Enrol by Dec 15, 2026 for health cover starting Jan 1, 2027 (HealthCare.gov). Spend 2026 FSA money before it expires — the 2027 FSA limit is $3,500 with carryover capped at $700 where offered (IRS) — and remember HSA money, up to $4,500 self-only or $9,000 family in 2027, rolls over instead."
+    },
+    "related": [
+      {
+        "label": "Health & Insurance Hub",
+        "href": "/health",
+        "kind": "guide"
+      },
+      {
+        "label": "HDHP vs Low-Deductible + HSA 2027",
+        "href": "/health/hdhp-vs-low-deductible-hsa-2027",
+        "kind": "guide"
+      },
+      {
+        "label": "Salary After Tax Calculator",
+        "href": "/salary-after-tax",
+        "kind": "calculator"
+      },
+      {
+        "label": "Budget Tool",
+        "href": "/tools/budget-calculator",
+        "kind": "calculator"
+      },
+      {
+        "label": "New York $100K Salary Guide",
+        "href": "/guides/nyc-100k",
+        "kind": "guide"
+      }
+    ]
   }
 ];

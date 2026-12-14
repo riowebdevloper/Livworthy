@@ -26,7 +26,7 @@ export const US_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
     metaDescription:
       'Detailed financial breakdown of a $200,000 salary in San Francisco. See net take-home pay under California tax law, rent in prime neighborhoods, and monthly savings capacity.',
     directAnswer:
-      'Yes, $200,000 is an upper-tier professional salary in San Francisco, placing you well into the top 15% of individual earners metro-wide. Under 2026 statutory tax law (Federal, California state income tax, and FICA), a single filer takes home approximately $11,181 per month ($134,173 annually), representing an effective tax rate of 32.9%. Renting an independent 1-bedroom apartment at the HUD Fair Market Rent ($2,650/month) leaves a substantial monthly discretionary buffer of over $7,000 for aggressive 401(k) contributions, investments, and leisure.',
+      'Yes, $200,000 is an upper-tier professional salary in San Francisco, placing you well into the top 15% of individual earners metro-wide. Under 2026 statutory tax law (Federal, California state income tax, and FICA), a single filer takes home approximately $11,181 per month ($134,173 annually), representing an effective tax rate of 32.9%. Renting an independent 1-bedroom apartment at the HUD FY2027 Fair Market Rent ($3,003/month) leaves a substantial monthly discretionary buffer of over $6,600 on the table below for aggressive 401(k) contributions, investments, and leisure.',
     sections: [
       {
         id: 'verdict',
@@ -54,13 +54,13 @@ export const US_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
           headers: ['Budget Category', 'Monthly Amount', '% of Net Take-Home'],
           rows: [
             ['Net Take-Home Pay', '$11,181', '100.0%'],
-            ['Rent (HUD 1-Bed FMR Benchmark)', '$2,650', '23.7%'],
+            ['Rent (HUD FY2027 1-Bed FMR Benchmark)', '$3,003', '26.9%'],
             ['Utilities, Internet & Mobile', '$310', '2.8%'],
             ['Groceries & Household Essentials', '$430', '3.8%'],
             ['Dining Out, Social & Entertainment', '$450', '4.0%'],
             ['Muni / BART Public Transit Pass', '$130', '1.2%'],
             ['Healthcare Premium & Medical Out-of-Pocket', '$170', '1.5%'],
-            ['Discretionary Savings / 401(k) / Investments', '$7,041', '63.0%'],
+            ['Discretionary Savings / 401(k) / Investments', '$6,688', '59.8%'],
           ],
         },
       },
@@ -76,7 +76,7 @@ export const US_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'household-scenarios',
         h2: 'Single earner vs couple living on $200K in SF',
         paragraphs: [
-          'For a single earner, $200,000 provides massive financial runway. Even after comfortable housing and generous dining, you retain over $84,000 annually in uncommitted cash flow.',
+          'For a single earner, $200,000 provides massive financial runway. Even after comfortable housing and generous dining, you retain about $80,000 annually in uncommitted cash flow on the benchmark table.',
           'For a couple living on a single $200K income, the budget remains very comfortable. Married filing jointly status expands federal and state tax brackets, increasing monthly take-home to roughly $11,950. With doubled food, healthcare, and leisure costs, a couple still saves approximately $5,500 per month.',
         ],
       },
@@ -84,7 +84,7 @@ export const US_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'methodology',
         h2: 'Methodology and primary source data',
         paragraphs: [
-          'All calculations are generated deterministically by the LivWorthy statutory tax engine and baseline cost-of-living index. Calculations model a single filer claiming standard statutory deductions under Internal Revenue Service (IRS Rev. Proc. 2025-32) and California Franchise Tax Board (FTB) schedules. Housing reflects HUD FY 2026 40th percentile Fair Market Rents for the San Francisco HMFA.',
+          'All calculations are generated deterministically by the LivWorthy statutory tax engine and baseline cost-of-living index. Calculations model a single filer claiming standard statutory deductions under Internal Revenue Service (IRS Rev. Proc. 2025-32) and California Franchise Tax Board (FTB) schedules. Housing reflects HUD FY2027 40th percentile Fair Market Rents (gross, including utilities) for the San Francisco HUD Metro FMR Area; non-rent basket lines remain modeled estimates.',
         ],
       },
     ],
@@ -97,7 +97,7 @@ export const US_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
       {
         question: 'How much can I save on a $200K salary in SF?',
         answer:
-          'A single earner living in a typical 1-bedroom apartment ($2,650/mo) can easily save $5,000 to $7,000 per month ($60,000 to $84,000 annually), allowing full 401(k) maxing, backdoor Roth IRA contributions, and aggressive brokerage investing.',
+          'A single earner living in a typical 1-bedroom apartment at the HUD FY2027 benchmark ($3,003/mo) can easily save $5,000 to $6,700 per month on the benchmark table, allowing full 401(k) maxing, backdoor Roth IRA contributions, and aggressive brokerage investing.',
       },
       {
         question: 'What is $200K bi-weekly after tax in California?',
@@ -138,7 +138,7 @@ export const US_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
     metaDescription:
       'Detailed financial analysis of a $100,000 salary in Chicago. See net take-home pay after Illinois flat tax and federal withholding, median rents in Lincoln Park, and monthly savings.',
     directAnswer:
-      'Yes, $100,000 is an excellent salary in Chicago, placing an earner substantially above the citywide individual median worker income (~$52,000). Under 2026 statutory tax law (Federal, Illinois flat 4.95% state tax, and FICA), a single filer takes home approximately $6,197 per month ($74,367 annually), representing an effective tax rate of 25.6%. With HUD Fair Market Rents for 1-bedroom apartments averaging $1,800/month, single professionals retain over $3,000 per month in uncommitted savings.',
+      'Yes, $100,000 is an excellent salary in Chicago, placing an earner substantially above the citywide individual median worker income (~$52,000). Under 2026 statutory tax law (Federal, Illinois flat 4.95% state tax, and FICA), a single filer takes home approximately $6,197 per month ($74,367 annually), representing an effective tax rate of 25.6%. With HUD FY2027 Fair Market Rent for a 1-bedroom at $1,780/month, single professionals retain over $3,000 per month in uncommitted savings.',
     sections: [
       {
         id: 'verdict',
@@ -166,13 +166,13 @@ export const US_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
           headers: ['Budget Category', 'Monthly Amount', '% of Net Take-Home'],
           rows: [
             ['Net Take-Home Pay', '$6,197', '100.0%'],
-            ['Rent (HUD 1-Bed FMR Benchmark)', '$1,800', '29.0%'],
+            ['Rent (HUD FY2027 1-Bed FMR Benchmark)', '$1,780', '28.7%'],
             ['Utilities, Electric & Internet', '$220', '3.5%'],
             ['Groceries & Supermarket Essentials', '$390', '6.3%'],
             ['Dining Out, Social & Entertainment', '$360', '5.8%'],
             ["CTA 30-Day 'L' & Bus Transit Pass", '$75', '1.2%'],
             ['Healthcare Premium & Medical Out-of-Pocket', '$160', '2.6%'],
-            ['Discretionary Savings / Investments / Buffer', '$3,192', '51.5%'],
+            ['Discretionary Savings / Investments / Buffer', '$3,212', '51.8%'],
           ],
         },
       },
@@ -196,7 +196,7 @@ export const US_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'methodology',
         h2: 'Methodology and primary source data',
         paragraphs: [
-          'Calculations are executed deterministically by LivWorthy’s statutory tax engine using IRS Rev. Proc. 2025-32 and Illinois Department of Revenue Form IL-1040 statutory schedules. Housing costs reflect HUD FY 2026 Fair Market Rents for the Chicago-Joliet-Naperville, IL HUD Metro FMR Area.',
+          'Calculations are executed deterministically by LivWorthy’s statutory tax engine using IRS Rev. Proc. 2025-32 and Illinois Department of Revenue Form IL-1040 statutory schedules. Housing costs reflect HUD FY2027 Fair Market Rents (40th percentile gross rent including utilities, effective 1 Oct 2026); non-rent basket lines remain modeled estimates for the Chicago-Joliet-Naperville, IL HUD Metro FMR Area.',
         ],
       },
     ],
@@ -250,7 +250,7 @@ export const US_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
     metaDescription:
       'Comprehensive financial analysis of a $130,000 salary in Seattle. See take-home pay with 0% Washington state income tax, King County rents, and monthly disposable savings.',
     directAnswer:
-      'Yes, $130,000 is a strong professional salary in Seattle. Benefiting from 0% Washington State personal income tax, a single earner takes home approximately $8,193 per month ($98,318 annually), representing an effective tax rate of just 24.4%. With typical 1-bedroom apartments in central Seattle leasing at the HUD Fair Market Rent benchmark of $2,100/month, single professionals retain over $4,650 monthly in uncommitted savings.',
+      'Yes, $130,000 is a strong professional salary in Seattle. Benefiting from 0% Washington State personal income tax, a single earner takes home approximately $8,193 per month ($98,318 annually), representing an effective tax rate of just 24.4%. With typical 1-bedroom apartments in central Seattle leasing at the HUD FY2027 Fair Market Rent benchmark of $2,180/month, single professionals retain over $4,600 monthly in uncommitted savings on the benchmark basket.',
     sections: [
       {
         id: 'verdict',
@@ -278,13 +278,13 @@ export const US_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
           headers: ['Budget Category', 'Monthly Amount', '% of Net Take-Home'],
           rows: [
             ['Net Take-Home Pay', '$8,193', '100.0%'],
-            ['Rent (HUD 1-Bed FMR Benchmark)', '$2,100', '25.6%'],
+            ['Rent (HUD FY2027 1-Bed FMR Benchmark)', '$2,180', '26.6%'],
             ['Utilities, Electric (Seattle City Light) & Web', '$240', '2.9%'],
             ['Groceries & Supermarket Essentials', '$410', '4.9%'],
             ['Dining Out, Coffee & Entertainment', '$420', '5.0%'],
             ['ORCA Transit Card / Sound Transit', '$110', '1.3%'],
             ['Healthcare Premium & Medical Out-of-Pocket', '$160', '1.9%'],
-            ['Discretionary Savings / Investments / Buffer', '$4,903', '58.8%'],
+            ['Discretionary Savings / Investments / Buffer', '$4,823', '58.9%'],
           ],
         },
       },
@@ -308,7 +308,7 @@ export const US_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'methodology',
         h2: 'Methodology and primary source data',
         paragraphs: [
-          'Calculations are deterministically derived using the LivWorthy statutory engine and IRS Rev. Proc. 2025-32 schedules with 0% Washington state personal wage tax. Housing costs reflect HUD FY 2026 Fair Market Rents for the Seattle-Bellevue, WA HUD Metro FMR Area.',
+          'Calculations are deterministically derived using the LivWorthy statutory engine and IRS Rev. Proc. 2025-32 schedules with 0% Washington state personal wage tax. Housing costs reflect HUD FY2027 Fair Market Rents (40th percentile gross rent including utilities, effective 1 Oct 2026); non-rent basket lines remain modeled estimates for the Seattle-Bellevue, WA HUD Metro FMR Area.',
         ],
       },
     ],
@@ -326,7 +326,7 @@ export const US_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
       {
         question: 'Is $130K enough to live alone in Seattle?',
         answer:
-          'Yes, $130,000 is more than enough to live alone in Seattle. You can easily afford a 1-bedroom in prime neighborhoods ($2,100/mo) and still retain over $4,650 per month for investments and discretionary spending.',
+          'Yes, $130,000 is more than enough to live alone in Seattle. You can easily afford a 1-bedroom at the HUD FY2027 benchmark ($2,180/mo) and still retain over $4,600 per month for investments and discretionary spending on the benchmark basket.',
       },
     ],
     relatedLinks: [
@@ -362,7 +362,7 @@ export const US_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
     metaDescription:
       'In-depth financial analysis of a $120,000 salary in Los Angeles. See net take-home pay after California state and federal taxes, LA County rents, car expenses, and monthly savings.',
     directAnswer:
-      'Yes, $120,000 is a solid, comfortable salary in Los Angeles, outperforming the LA County individual median worker earnings (~$49,000) by more than 2.4×. Under 2026 statutory tax law (Federal, California progressive income tax, and FICA), a single filer takes home approximately $7,161 per month ($85,936 annually), representing an effective tax rate of 28.4%. After baseline housing ($2,250/month HUD Fair Market Rent) and essential automobile costs, single earners retain over $3,500/month in uncommitted cash flow.',
+      'Yes, $120,000 is a solid, comfortable salary in Los Angeles, outperforming the LA County individual median worker earnings (~$49,000) by more than 2.4×. Under 2026 statutory tax law (Federal, California progressive income tax, and FICA), a single filer takes home approximately $7,161 per month ($85,936 annually), representing an effective tax rate of 28.4%. After baseline housing ($2,402/month HUD FY2027 Fair Market Rent) and essential automobile costs, single earners retain over $3,300/month in uncommitted cash flow on the benchmark basket.',
     sections: [
       {
         id: 'verdict',
@@ -390,13 +390,13 @@ export const US_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
           headers: ['Budget Category', 'Monthly Amount', '% of Net Take-Home'],
           rows: [
             ['Net Take-Home Pay', '$7,161', '100.0%'],
-            ['Rent (HUD 1-Bed FMR Benchmark)', '$2,250', '31.4%'],
+            ['Rent (HUD FY2027 1-Bed FMR Benchmark)', '$2,402', '33.5%'],
             ['Utilities, Electric (LADWP) & Internet', '$230', '3.2%'],
             ['Auto Loan, Insurance & Fuel', '$650', '9.1%'],
             ['Groceries & Supermarket Essentials', '$410', '5.7%'],
             ['Dining Out, Social & Entertainment', '$390', '5.4%'],
             ['Healthcare Premium & Medical Out-of-Pocket', '$160', '2.2%'],
-            ['Discretionary Savings / Investments / Buffer', '$3,071', '42.9%'],
+            ['Discretionary Savings / Investments / Buffer', '$2,919', '40.8%'],
           ],
         },
       },
@@ -420,7 +420,7 @@ export const US_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'methodology',
         h2: 'Methodology and primary source data',
         paragraphs: [
-          'Calculations are executed deterministically by LivWorthy using IRS Rev. Proc. 2025-32 schedules and California FTB Form 540 statutory brackets. Housing reflects HUD FY 2026 Fair Market Rents for the Los Angeles-Long Beach-Glendale, CA HUD Metro FMR Area.',
+          'Calculations are executed deterministically by LivWorthy using IRS Rev. Proc. 2025-32 schedules and California FTB Form 540 statutory brackets. Housing reflects HUD FY2027 Fair Market Rents (40th percentile gross rent including utilities, effective 1 Oct 2026); non-rent basket lines remain modeled estimates for the Los Angeles-Long Beach-Glendale, CA HUD Metro FMR Area.',
         ],
       },
     ],
@@ -433,7 +433,7 @@ export const US_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
       {
         question: 'Can I afford to live alone in LA on $120K?',
         answer:
-          'Yes. With monthly take-home pay of $7,161, a $2,250 1-bedroom apartment accounts for only ~31% of net income, leaving ample buffer for vehicle payments, groceries, and dining.',
+          'Yes. With monthly take-home pay of $7,161, a $2,402 1-bedroom apartment (HUD FY2027 FMR) accounts for ~34% of net income, leaving ample buffer for vehicle payments, groceries, and dining.',
       },
       {
         question: 'What is $120K bi-weekly after tax in California?',
@@ -474,7 +474,7 @@ export const US_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
     metaDescription:
       'Detailed financial analysis of a $110,000 salary in Boston. See net take-home pay after Massachusetts flat tax and federal withholding, Cambridge rents, and monthly savings.',
     directAnswer:
-      'Yes, $110,000 is a strong professional salary in Boston, outpacing the metro area individual median worker income by approximately 45%. Under 2026 statutory tax law (Federal, Massachusetts flat 5.0% income tax, and FICA), a single filer takes home approximately $6,702 per month ($80,429 annually), representing total deductions of 26.9% including MA PFML. After baseline housing ($2,500/month HUD Fair Market Rent) and MBTA transit, single earners retain over $2,700/month in uncommitted savings.',
+      'Yes, $110,000 is a strong professional salary in Boston, outpacing the metro area individual median worker income by approximately 45%. Under 2026 statutory tax law (Federal, Massachusetts flat 5.0% income tax, and FICA), a single filer takes home approximately $6,702 per month ($80,429 annually), representing total deductions of 26.9% including MA PFML. After baseline housing ($2,518/month HUD FY2027 Fair Market Rent) and MBTA transit, single earners retain over $2,700/month in uncommitted savings on the benchmark basket.',
     sections: [
       {
         id: 'verdict',
@@ -502,13 +502,13 @@ export const US_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
           headers: ['Budget Category', 'Monthly Amount', '% of Net Take-Home'],
           rows: [
             ['Net Take-Home Pay', '$6,702', '100.0%'],
-            ['Rent (HUD 1-Bed FMR Benchmark)', '$2,500', '37.1%'],
+            ['Rent (HUD FY2027 1-Bed FMR Benchmark)', '$2,518', '37.6%'],
             ['Utilities, Heating & Internet', '$260', '3.9%'],
             ['Groceries & Supermarket Essentials', '$410', '6.1%'],
             ['Dining Out, Social & Entertainment', '$360', '5.3%'],
             ['MBTA LinkPass Subway & Bus Pass', '$90', '1.3%'],
             ['Healthcare Premium & Medical Out-of-Pocket', '$160', '2.4%'],
-            ['Discretionary Savings / Investments / Buffer', '$2,965', '43.9%'],
+            ['Discretionary Savings / Investments / Buffer', '$2,947', '44.0%'],
           ],
         },
       },
@@ -516,7 +516,7 @@ export const US_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'neighborhoods',
         h2: 'Where to live in Boston on $110K',
         paragraphs: [
-          'Landlord 40× screening guidelines qualify a $110K earner for rents up to $2,750/month. At the $2,200 to $2,500 benchmark level, you can find excellent independent 1-bedrooms.',
+          'Landlord 40× screening guidelines qualify a $110K earner for rents up to $2,750/month. At the $2,518 HUD FY2027 benchmark level, you can find excellent independent 1-bedrooms.',
           'In Somerville (Davis Square, Union Square), vibrant dining and Green Line extension access offer 1-bedrooms from $2,200 to $2,550. In Cambridge (Porter, Inman), historic apartments lease between $2,300 and $2,650. In Allston-Brighton or Brookline, accessible units rent between $2,100 and $2,450 with direct Green Line access.',
         ],
       },
@@ -525,14 +525,14 @@ export const US_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         h2: 'Single earner vs couple on $110K in Boston',
         paragraphs: [
           'For a single earner, $110,000 affords independent living and savings of approximately $30,000 to $35,000 annually.',
-          'For a couple living on a single $110K income, housing costs ($2,500) consume about 35% of joint net take-home ($7,150). With shared groceries and utilities, monthly savings average around $1,500 to $1,800.',
+          'For a couple living on a single $110K income, housing costs ($2,518) consume about 35% of joint net take-home ($7,150). With shared groceries and utilities, monthly savings average around $1,500 to $1,800.',
         ],
       },
       {
         id: 'methodology',
         h2: 'Methodology and primary source data',
         paragraphs: [
-          'Calculations are deterministically derived using the LivWorthy statutory engine and IRS Rev. Proc. 2025-32 schedules with Massachusetts Department of Revenue Form 1 flat 5% schedules. Housing reflects HUD FY 2026 Fair Market Rents for the Boston-Cambridge-Quincy, MA-NH HUD Metro FMR Area.',
+          'Calculations are deterministically derived using the LivWorthy statutory engine and IRS Rev. Proc. 2025-32 schedules with Massachusetts Department of Revenue Form 1 flat 5% schedules. Housing reflects HUD FY2027 Fair Market Rents (40th percentile gross rent including utilities, effective 1 Oct 2026); non-rent basket lines remain modeled estimates for the Boston-Cambridge-Quincy, MA-NH HUD Metro FMR Area.',
         ],
       },
     ],
@@ -540,7 +540,7 @@ export const US_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
       {
         question: 'Is $110K enough to live alone in Boston?',
         answer:
-          'Yes, $110,000 is enough to rent an independent 1-bedroom apartment in Somerville, Cambridge, or Brighton ($2,300–$2,500/mo) and still save over $2,700 per month.',
+          'Yes, $110,000 is enough to rent an independent 1-bedroom apartment at the HUD FY2027 benchmark ($2,518/mo) and still save over $2,700 per month on the benchmark basket.',
       },
       {
         question: 'What is the Massachusetts state income tax on $110K?',
@@ -589,7 +589,7 @@ export const US_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
     metaDescription:
       'Is $90K a good salary in Miami? A $90,000 salary yields $6,012/mo net ($72,145/yr) with 0% Florida state tax. See 2026 Miami-Dade rent, auto costs & budget.',
     directAnswer:
-      'Yes, $90,000 is a solid, comfortable compensation tier in Miami, comfortably exceeding the Miami-Dade County individual median worker earnings (~$44,000) by more than 2×. Benefiting from 0% Florida State personal income tax under Article VII, Section 5 of the Florida Constitution, a single earner takes home approximately $6,012 per month ($72,145 annually or ~$2,775 bi-weekly), representing an effective tax rate of just 19.8% (paid solely to Federal income tax and FICA). Under standard 40× landlord screening, $90K qualifies for up to $2,250/month in rent. After baseline housing ($2,150/month [HUD Fair Market Rent](source:us-hud-miami-fmr-2026) in Miami-Dade) and essential living costs, single professionals retain approximately $2,272 to $2,400 monthly in clean uncommitted savings.',
+      'Yes, $90,000 is a solid, comfortable compensation tier in Miami, comfortably exceeding the Miami-Dade County individual median worker earnings (~$44,000) by more than 2×. Benefiting from 0% Florida State personal income tax under Article VII, Section 5 of the Florida Constitution, a single earner takes home approximately $6,012 per month ($72,145 annually or ~$2,775 bi-weekly), representing an effective tax rate of just 19.8% (paid solely to Federal income tax and FICA). Under standard 40× landlord screening, $90K qualifies for up to $2,250/month in rent. After baseline housing ($2,121/month [HUD FY2027 Fair Market Rent](source:us-hud-miami-fmr-fy2027) in Miami-Dade) and essential living costs, single professionals retain approximately $2,300 to $2,500 monthly in clean uncommitted savings on the benchmark basket.',
     sections: [
       {
         id: 'verdict',
@@ -652,13 +652,13 @@ export const US_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
           headers: ['Budget Category', 'Monthly Amount', '% of Net Take-Home'],
           rows: [
             ['Net Take-Home Pay', '$6,012', '100.0%'],
-            ['Rent (HUD 1-Bed FMR Benchmark)', '$2,150', '35.8%'],
+            ['Rent (HUD FY2027 1-Bed FMR Benchmark)', '$2,121', '35.3%'],
             ['Utilities, A/C Electric (FPL) & Web', '$220', '3.7%'],
             ['Auto Loan, Insurance & Gas', '$520', '8.6%'],
             ['Groceries & Supermarket Essentials', '$380', '6.3%'],
             ['Dining Out, Social & Entertainment', '$320', '5.3%'],
             ['Healthcare Premium & Medical Out-of-Pocket', '$150', '2.5%'],
-            ['Discretionary Savings / Investments / Buffer', '$2,272', '37.8%'],
+            ['Discretionary Savings / Investments / Buffer', '$2,301', '38.3%'],
           ],
         },
       },
@@ -701,7 +701,7 @@ export const US_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         h2: 'Single earner vs couple or family on $90K in Miami',
         paragraphs: [
           'For a single individual, $90,000 is more than sufficient for independent luxury living, vehicle ownership, and annual savings exceeding $25,000.',
-          'For a couple supported by a single $90K income, finances remain stable. Joint federal filing increases take-home pay to approximately $6,350/month. With shared 1-bedroom rent ($2,150) and dual food and healthcare overhead, a couple saves approximately $1,200 to $1,500 every month.',
+          'For a couple supported by a single $90K income, finances remain stable. Joint federal filing increases take-home pay to approximately $6,350/month. With shared 1-bedroom rent ($2,121) and dual food and healthcare overhead, a couple saves approximately $1,200 to $1,500 every month.',
           'For families with children, childcare and private schooling are significant considerations. Full-time preschool and infant care in Miami-Dade typically costs between $1,000 and $1,600 per month, which tightens a solo $90K budget considerably, making family health insurance premiums and vehicle costs paramount.',
         ],
       },
@@ -709,7 +709,7 @@ export const US_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'emergency-fund',
         h2: 'Emergency fund timeline: How fast can you build cash reserves in Miami?',
         paragraphs: [
-          'With itemized baseline living expenses of $3,740/month (rent $2,150, car loan/insurance/gas $520, utilities/FPL $220, groceries $380, dining $320, healthcare $150), building a cash reserve protects against storm deductibles, vehicle repairs, and medical contingencies:',
+          'With itemized baseline living expenses of $3,711/month (rent $2,121, car loan/insurance/gas $520, utilities/FPL $220, groceries $380, dining $320, healthcare $150), building a cash reserve protects against storm deductibles, vehicle repairs, and medical contingencies:',
         ],
         subsections: [
           {
@@ -730,7 +730,7 @@ export const US_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'savings-potential',
         h2: 'How much can you save on $90K in Miami?',
         paragraphs: [
-          'A single earner living in an independent 1-bedroom apartment at the $2,150 HUD benchmark retains approximately $2,272 per month ($27,264 annually) in uncommitted discretionary cash flow.',
+          'A single earner living in an independent 1-bedroom apartment at the $2,121 HUD FY2027 benchmark retains approximately $2,301 per month on the table above in uncommitted discretionary cash flow.',
           'This surplus allows an earner to easily max out a traditional or Roth IRA ($7,500 in 2026, or $8,600 for eligible age 50+ catch-up, subject to earned income and Roth modified AGI phase-outs per IRS Notice 2024-80 / Rev. Proc. 2025-32), contribute $10,000+ to an employer 401(k), and maintain a robust emergency fund reserve.',
           'To model custom payroll withholdings or explore how your take-home cash compares with California or New York, test your scenario in our [Miami Salary After Tax Calculator](/salary-after-tax?city=miami) or run a [Miami vs NYC Relocation Comparison](/compare?city=miami).',
         ],
@@ -740,7 +740,7 @@ export const US_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         h2: 'Methodology and primary source data',
         paragraphs: [
           'Calculations are deterministically generated by the LivWorthy statutory engine using IRS Rev. Proc. 2025-32 federal schedules and Article VII, Section 5 of the Florida Constitution (0% state personal income tax).',
-          'Housing costs reflect HUD FY 2026 Fair Market Rents for the Miami-Miami Beach-Kendall, FL HUD Metro FMR Area. Auto expense benchmarks are derived from Florida Department of Highway Safety and Motor Vehicles (FLHSMV) and regional insurance rate indices.',
+          'Housing costs reflect HUD FY2027 Fair Market Rents (40th percentile gross rent including utilities, effective 1 Oct 2026); non-rent basket lines remain modeled estimates for the Miami-Miami Beach-Kendall, FL HUD Metro FMR Area. Auto expense benchmarks are derived from Florida Department of Highway Safety and Motor Vehicles (FLHSMV) and regional insurance rate indices.',
         ],
       },
     ],
@@ -763,7 +763,7 @@ export const US_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
       {
         question: 'Can you live comfortably in Miami on $90K?',
         answer:
-          'Yes, $90K allows you to rent a 1-bedroom apartment in areas like Edgewater or Coral Gables ($2,150/mo) and still retain over $2,200 per month for savings and leisure.',
+          'Yes, $90K allows you to rent a 1-bedroom apartment at the HUD FY2027 benchmark ($2,121/mo) and still retain over $2,300 per month for savings and leisure on the benchmark table.',
       },
       {
         question: 'Do you need a car to live in Miami on $90K?',
@@ -778,7 +778,7 @@ export const US_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
       {
         question: 'How does $90K in Miami compare to New York City?',
         answer:
-          'Because Florida has 0% state income tax and New York City levies federal, state, and city income taxes, a $90,000 salary in Miami yields $6,012/month in net cash—virtually identical to a $100,000 salary in New York City ($5,894/mo). Furthermore, median 1-bedroom rents in Miami-Dade are roughly $500/month cheaper ($2,150 vs $2,655 HUD FMR).',
+          'Because Florida has 0% state income tax and New York City levies federal, state, and city income taxes, a $90,000 salary in Miami yields $6,012/month in net cash—virtually identical to a $100,000 salary in New York City ($5,894/mo). Furthermore, benchmark 1-bedroom rents in Miami-Dade are roughly $600/month cheaper ($2,121 vs $2,729 HUD FY2027 FMR).',
       },
     ],
     relatedLinks: [

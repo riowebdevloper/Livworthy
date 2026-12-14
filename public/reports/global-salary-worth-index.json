@@ -6,12 +6,12 @@
   "subtitle": "Modeled comparison of gross compensation, statutory withholdings, benchmark rent burdens, and uncommitted savings capacity across major commercial capitals. Tax figures are computed from statutory schedules; living-cost baskets are LivWorthy modeled estimates.",
   "metaDescription": "The 2026 Global Salary Worth Index evaluates actual disposable income across NYC, London, Dubai, Sydney, Toronto, Berlin, Singapore, and Zurich.",
   "publishedDate": "2026-10-01",
-  "lastUpdated": "2026-12-07",
+  "lastUpdated": "2026-12-14",
   "citationString": "LivWorthy. (2026). Global Salary Worth Index 2026: Deterministic Net Disposable Income Across International Metros. https://www.livworthy.com/reports/global-salary-worth-index",
   "methodologyNotes": [
     "Calculations model single filers without dependents claiming standard statutory deductions under verified 2026 tax schedules.",
     "Statutory deductions combine national income tax, regional/state tax, municipal income tax, and mandatory payroll/social insurance withholdings.",
-    "Housing uses the LivWorthy benchmark basket 1-bedroom rent per city (modeled estimate, Dec 2024, except NYC HUD FMR FY2026 and Riyadh). It is not a median rent series.",
+    "Housing uses the LivWorthy benchmark basket 1-bedroom rent per city. Flagship rents are sourced (NYC HUD FMR FY2027; London ONS Oct 2026; Dubai Ejari median; Toronto TRREB Q3 2026; Sydney NSW DCJ Apr-Jun 2026; Berlin derived warm rent Q3 2026); Singapore and Zurich rents remain modeled estimates (Dec 2024). It is not a median rent series.",
     "Tax figures are computed by deterministic code from statutory schedules; living-cost inputs are modeled estimates and are labelled as such."
   ],
   "primarySources": [
@@ -31,8 +31,8 @@
       "jurisdiction": "United Arab Emirates"
     },
     {
-      "name": "HUD Office of Policy Development & Research (FMR FY2026)",
-      "url": "https://www.huduser.gov",
+      "name": "HUD Office of Policy Development & Research (FMR FY2027)",
+      "url": "https://www.huduser.gov/portal/datasets/fmr.html",
       "jurisdiction": "United States"
     },
     {
@@ -43,7 +43,7 @@
   ],
   "summaryInsights": [
     "Dubai demonstrates the highest uncommitted net savings capacity (59% savings rate on 350,000 AED, retaining 206,180 AED annually) driven by 0% statutory personal income tax.",
-    "New York City residents face the steepest combined tax burden among US metros (29.3% effective rate on $100K) due to layered Federal, State, and NYC Local Resident taxes, yielding $70,734 net and $19,919 in annual uncommitted savings (28% of net take-home pay, equivalent to 20% of gross salary).",
+    "New York City residents face the steepest combined tax burden among US metros (29.3% effective rate on $100K) due to layered Federal, State, and NYC Local Resident taxes, yielding $70,734 net and $18,886 in annual uncommitted savings (27% of net take-home pay, equivalent to 19% of gross salary) after HUD FY2027 1-bedroom rent of $2,729/month.",
     "London professionals earning £75,000 retain £54,057 net (27.9% effective tax rate), leaving £21,781 annually (40% savings rate) after average London housing (£1,774/mo, ONS Oct 2026) and baseline living costs.",
     "Zurich provides strong absolute purchasing power: despite high nominal living costs, moderate cantonal taxation leaves 47% disposable savings capacity (CHF 47,028 annually) on 130,000 CHF."
   ],
@@ -63,10 +63,10 @@
       "USD 100,000",
       "29.3%",
       "USD 70,734",
-      "USD 31,860",
+      "USD 32,748",
       "USD 19,100",
-      "USD 19,774",
-      "28%"
+      "USD 18,886",
+      "27%"
     ],
     [
       "London, United Kingdom",

@@ -24,7 +24,7 @@ export const JOBS_ARTICLES: SectionArticle[] = [
       {
         "label": "NYC $100K take-home",
         "value": "$5,894/mo",
-        "note": "LivWorthy benchmark, 29.3% deductions; rent benchmark $2,655/mo"
+        "note": "LivWorthy benchmark, 29.3% deductions; rent benchmark $2,729/mo"
       },
       {
         "label": "Rent share of median take-home",
@@ -68,9 +68,9 @@ export const JOBS_ARTICLES: SectionArticle[] = [
       {
         "heading": "Now the part most rankings skip: tax, then rent",
         "paragraphs": [
-          "Here is where LivWorthy looks at it differently. Gross pay is the number on the offer letter. It is not the number you live on. Take our New York City benchmark: a $100,000 salary in NYC works out to $5,894 a month net, after 29.3% in deductions, and the rent benchmark we use alongside it is $2,655 a month. Subtract one from the other and $3,239 a month is left before food, transport, bills and everything else. Rent alone takes about 45% of that take-home pay. Our full walkthrough is in [the NYC $100K guide](/guides/nyc-100k), and you can compare cities on the [cost of living pages](/cost-of-living).",
+          "Here is where LivWorthy looks at it differently. Gross pay is the number on the offer letter. It is not the number you live on. Take our New York City benchmark: a $100,000 salary in NYC works out to $5,894 a month net, after 29.3% in deductions, and the rent benchmark we use alongside it is $2,729 a month. Subtract one from the other and $3,165 a month is left before food, transport, bills and everything else. Rent alone takes about 45% of that take-home pay. Our full walkthrough is in [the NYC $100K guide](/guides/nyc-100k), and you can compare cities on the [cost of living pages](/cost-of-living).",
           "Now compare that with the median picture. In the [LivWorthy Rent Index](/reports/salary-to-rent-index), rent takes about 30% of median take-home pay in [Austin](/cities/austin), against 57% of median take-home pay in [New York City](/cities/nyc). Read that again, because it changes the ranking. The same hands-on worker, earning a median-level paycheck, keeps a very different share of it depending on the city. In Austin the median rent burden leaves room to save. In New York City, at the median, rent takes well over half of take-home pay before anything else is paid.",
-          "That is why we say pay after rent, not just pay. A registered nurse near the $97,550 median from 2025 has more cushion against a $2,655 rent than a trade worker near $63,190 to $64,120, simply because the starting number is higher. But move that same trade worker to a city where rent takes about 30% of median take-home instead of 57%, and the monthly math can flip in their favor. Before you accept an offer in a new city, run it through [job offers](/job-offers) and read [how much of your salary should go to rent](/blog/how-much-of-your-salary-should-go-to-rent)."
+          "That is why we say pay after rent, not just pay. A registered nurse near the $97,550 median from 2025 has more cushion against a $2,729 rent than a trade worker near $63,190 to $64,120, simply because the starting number is higher. But move that same trade worker to a city where rent takes about 30% of median take-home instead of 57%, and the monthly math can flip in their favor. Before you accept an offer in a new city, run it through [job offers](/job-offers) and read [how much of your salary should go to rent](/blog/how-much-of-your-salary-should-go-to-rent)."
         ]
       },
       {
@@ -217,6 +217,121 @@ export const JOBS_ARTICLES: SectionArticle[] = [
         "label": "LivWorthy Rent Index",
         "href": "/reports/salary-to-rent-index",
         "kind": "report"
+      }
+    ]
+  },
+  {
+    "slug": "seasonal-christmas-jobs-that-turn-permanent-january-2027",
+    "title": "Seasonal Christmas Jobs That Turn Permanent in January 2027: How to Be the One Kept On",
+    "description": "Retailers planned 325,000 to 375,000 seasonal hires for the 2026 holidays. Most contracts end in January — here is how seasonal workers become permanent, and which growing roles to aim at next.",
+    "excerpt": "Hundreds of thousands of seasonal contracts end in January 2027. A minority of those workers get kept on. The difference is usually visible by mid-December.",
+    "date": "2026-12-14",
+    "category": "Jobs & Career",
+    "readingMinutes": 7,
+    "heroStats": [
+      {
+        "label": "2026 seasonal retail hires (NRF)",
+        "value": "325,000–375,000",
+        "note": "Planned holiday hiring range"
+      },
+      {
+        "label": "2026 holiday sales forecast (NRF)",
+        "value": "$1.013 trillion",
+        "note": "Up 4.2% — why stores staffed up"
+      },
+      {
+        "label": "Data scientists, 2024–34 (BLS)",
+        "value": "+33.5% growth",
+        "note": "Among the fastest-growing AI-linked roles"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "The short answer: January permanence is decided in December",
+        "paragraphs": [
+          "For the 2026 holiday season, [the National Retail Federation expected retailers to hire between 325,000 and 375,000 seasonal workers](https://nrf.com/media-center/press-releases/nrf-forecasts-2026-holiday-sales-growth-as-consumers-remain-resilient), supporting forecast holiday sales of $1.013 trillion, up 4.2%. Most of those contracts are designed to end when the season does. But every store, warehouse and delivery operation loses permanent staff in January too — resignations, returns-season reshuffles, new-year restructuring — and the first candidates for those openings are the seasonal workers already trained, already known, and already proven reliable.",
+          "That makes the last weeks of December 2026 an audition, whether or not anyone calls it one. Managers deciding whom to keep are not reading CVs; they are remembering who showed up, who handled the rush calmly, and who they would trust on a normal Tuesday in February. This guide covers how to be that person, how to ask for the permanent role properly, and — if the seasonal job still ends — which growing fields to aim at next, with official data. Price any offer against rent with the [salary after tax calculator](/salary-after-tax) and [salary needed](/salary-needed) tools before celebrating the headline wage."
+        ]
+      },
+      {
+        "heading": "What managers actually keep: reliability you can prove",
+        "paragraphs": [
+          "Seasonal hiring is a numbers game; permanent hiring is a trust game. The seasonal workers who convert share unglamorous traits: they arrive on time for unpopular shifts, they learn the till, the stockroom or the route without being chased, they stay pleasant at hour nine of a peak day, and they make the manager's January easier rather than harder. None of that requires talent you do not have. All of it is visible, and all of it is being noticed in the busiest weeks, when character shows.",
+          "Make the reliability legible. Volunteer for one shift nobody wants. Learn one extra task — returns, stock counts, opening or closing routines — that permanent staff do. If you spot a recurring problem, fix the small version of it and mention it once, briefly. You are building the sentence your manager will say in January: 'Keep her, she can already do returns and she never missed a shift.' Our guide to [AI-safe jobs AI cannot cover](/jobs/ai-safe-jobs-ai-cannot-cover-2027) explains why hands-on reliability keeps its value, and the [jobs section](/jobs) ranks roles by pay after rent.",
+          "Protect the basics while you do it: sleep, transport money, and a phone that stays charged. Seasonal work fails people through exhaustion and logistics more often than through ability. A worker who burns out in the final week loses the audition at the exact moment it is scored."
+        ],
+        "bullets": [
+          "Show up for unpopular shifts; reliability is the audition.",
+          "Learn one permanent-staff task: returns, stock, opening or closing.",
+          "Be the person who makes January easier, and say so once, clearly."
+        ]
+      },
+      {
+        "heading": "Asking for the permanent role, properly and early",
+        "paragraphs": [
+          "Do not wait to be discovered. In mid-to-late December 2026, once you have a few good weeks behind you, tell your manager directly that you want to stay on permanently if a role opens, and ask what would make that possible. That conversation does three things: it puts your name in the January pile before the pile forms, it tells you whether conversion is realistic at this location, and it may surface openings at sister stores or in the warehouse that never get advertised externally.",
+          "Bring specifics, not just enthusiasm: the shifts you can cover, the tasks you can already do, any flexibility on location or hours. If the answer is 'maybe, depends on January budgets', ask when the decision happens and whether you can be considered for returns-season or stocktake work in the meantime — January returns are real work that keeps you inside the building while budgets settle. If the answer is a clear no, ask for a reference while your good weeks are fresh, and ask which nearby employers hire in January. The [job offers](/job-offers) tool helps compare whatever comes next, and [compare two cities](/compare) matters if the permanent role means moving.",
+          "Get any promise in writing. A verbal 'we'll keep you on' in December can evaporate in a January budget meeting; an email or contract cannot. Until it is written, keep applying elsewhere — hope is not a January income plan, and the [budgeting section](/budgeting) covers bridging a gap month without card debt."
+        ]
+      },
+      {
+        "heading": "If it ends anyway: aim at growth, with BLS data",
+        "paragraphs": [
+          "Some seasonal jobs end no matter how well you perform, because the headcount genuinely disappears. The move then is to aim the January search at fields that are growing, using official projections rather than vibes. [The Bureau of Labor Statistics, examining AI, information technology and employment for 2024–34, highlights data scientists growing 33.5%](https://www.bls.gov/opub/ted/2026/artificial-intelligence-information-technology-and-employment-2024-34.htm) — a reminder that the AI era creates roles as well as threatening them. BLS also publishes [AI exposure categories](https://www.bls.gov/emp/publications/ai-exposure-categories.htm) that separate theoretical exposure from observed use, and is explicit that exposure does not automatically mean job loss.",
+          "You do not need to become a data scientist by February. The practical reading is directional: roles combining hands-on work, customer trust and basic digital fluency — the exact mix seasonal retail and logistics just trained you in — sit on the safer side of those categories. Our guide to the [fastest-growing jobs in 2027](/jobs/fastest-growing-jobs-2027-pay-and-rent) ranks options by verified pay and rent, and [AI-safe jobs](/jobs/ai-safe-jobs-ai-cannot-cover-2027) does the same for hands-on roles. Test any wage against local rent in [cost of living](/cost-of-living) before accepting, because a permanent job that cannot cover rent is a slower problem, not a solution.",
+          "Use the seasonal reference immediately, while the manager remembers your December. A reference that says 'hired for Christmas, kept through returns, would rehire permanently' is worth more in January than a polished CV with no recent proof."
+        ],
+        "bullets": [
+          "Data scientists: +33.5% projected growth, 2024–34 (BLS).",
+          "BLS AI exposure categories: exposure is not the same as job loss.",
+          "Hands-on skill plus digital fluency is the durable combination."
+        ]
+      },
+      {
+        "heading": "The money side: seasonal pay, January rent",
+        "paragraphs": [
+          "Seasonal work often pays weekly or fortnightly, which feels like abundance in December and becomes a cliff in January. Treat December's extra shifts as January's rent arriving early: set aside the January housing payment before gift spending touches it. On our flagship numbers, benchmark one-bedroom rent is $2,729 in New York on HUD FY2027 figures and £1,774 in London on ONS October 2026 averages — a permanent role has to clear rent like that with room to spare, which is why the [rent section](/rent) and [salary vs city](/salary-vs-city) belong in a job search.",
+          "If conversion happens, check the permanent package beyond the wage: guaranteed hours, sick pay, holiday accrual, pension contributions and shift patterns decide what the job is really worth. A slightly lower wage with guaranteed hours usually beats a higher wage with unpredictable scheduling, because rent is not unpredictable. The [New York $100K guide](/guides/nyc-100k) shows how a full salary stack looks after tax, and the [budget tool](/tools/budget-calculator) turns an offer into a month you can actually live.",
+          "And if January brings a gap, bridge it without expensive credit. Card balances at the Federal Reserve's 22.36% average APR turn a one-month gap into a year of payments, as our [Christmas card debt guide](/debt/christmas-card-debt-payoff-date-22-36-apr-2027) shows. A smaller, honest January beats a financed one."
+        ]
+      },
+      {
+        "heading": "Your December-to-January checklist",
+        "paragraphs": [
+          "This week: tell your manager you want to stay, learn one permanent task, and protect your reliability through the peak. Before Christmas: ask when January decisions happen and whether returns-season work exists. In January: get any offer in writing, check guaranteed hours against rent, and keep applying until the contract is signed. If it ends: use the reference immediately and aim at growing, hands-on-plus-digital roles using BLS data rather than guesswork.",
+          "Between 325,000 and 375,000 people were hired for this season. Most contracts end. The ones that do not end usually belong to workers who treated December as an audition and January as a negotiation — both of which you can still do, starting this week. Explore the [jobs section](/jobs) and [saving section](/saving) for the next steps."
+        ]
+      }
+    ],
+    "callout": {
+      "title": "The seasonal-to-permanent verdict",
+      "text": "Retailers planned 325,000–375,000 seasonal hires for 2026 (NRF). Conversion to permanent work in January 2027 goes to workers who prove reliability in December, ask early and specifically, and get the offer in writing — while BLS data, like data scientists growing 33.5% over 2024–34, points the fallback search toward growing roles."
+    },
+    "related": [
+      {
+        "label": "Jobs & Career Hub",
+        "href": "/jobs",
+        "kind": "guide"
+      },
+      {
+        "label": "Fastest-Growing Jobs 2027",
+        "href": "/jobs/fastest-growing-jobs-2027-pay-and-rent",
+        "kind": "guide"
+      },
+      {
+        "label": "AI-Safe Jobs 2027",
+        "href": "/jobs/ai-safe-jobs-ai-cannot-cover-2027",
+        "kind": "guide"
+      },
+      {
+        "label": "Salary After Tax Calculator",
+        "href": "/salary-after-tax",
+        "kind": "calculator"
+      },
+      {
+        "label": "Job Offers Comparison",
+        "href": "/job-offers",
+        "kind": "calculator"
       }
     ]
   }

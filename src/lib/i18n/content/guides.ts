@@ -16,10 +16,10 @@ export const LOCALIZED_GUIDES: Record<string, Record<string, LocalizedGuideConte
       locale: 'en',
       title: 'Is $100K a Good Salary in New York City? (2026 Reality Check)',
       h1: 'Is $100K a Good Salary in New York City?',
-      directAnswer: 'Yes, $100,000 is a viable, moderate salary for a single adult in NYC. After federal, NY state, and NYC resident income taxes, take-home pay is roughly $5,894/month ($70,734/year, 29.3% effective tax), leaving ~$1,647/month in uncommitted savings after housing (HUD FY2026 Fair Market Rent of $2,655) and standard living costs.',
+      directAnswer: 'Yes, $100,000 is a viable, moderate salary for a single adult in NYC. After federal, NY state, and NYC resident income taxes, take-home pay is roughly $5,894/month ($70,734/year, 29.3% effective tax), leaving ~$1,573/month in uncommitted savings after housing (HUD FY2027 Fair Market Rent of $2,729) and standard living costs.',
       intro: 'In New York City, six-figure earnings are widely considered the benchmark for financial independence. However, the triple-tier tax system and high rental costs require disciplined budget management to build long-term wealth.',
-      breakdownNarrative: 'A gross salary of $100,000 faces an effective combined tax rate of approximately 29.3% ($2,427/month in withholdings across IRS, NYS, and NYC resident taxes, plus FICA). Housing absorbs approximately 45% of net take-home pay for an independent renter at the HUD FY2026 Fair Market Rent benchmark of $2,655/month (standard landlord 40x qualifying income of $106,200). Basic utilities with ConEdison and high-speed broadband cost ~$220/month, while NYC transit via the OMNY 7-day rolling fare cap ($35/week, ~$151.67/month) provides 24/7 access across all five boroughs without the financial burden of auto ownership.',
-      recommendation: 'Target an apartment under $2,655/month in neighborhoods like Astoria, Crown Heights, or Sunnyside, or consider living with a flatmate in prime Manhattan to maximize your annual savings rate above 25%.',
+      breakdownNarrative: 'A gross salary of $100,000 faces an effective combined tax rate of approximately 29.3% ($2,427/month in withholdings across IRS, NYS, and NYC resident taxes, plus FICA). Housing absorbs approximately 46% of net take-home pay for an independent renter at the HUD FY2027 Fair Market Rent benchmark of $2,729/month (standard landlord 40x qualifying income of $109,160). Basic utilities with ConEdison and high-speed broadband cost ~$220/month, while NYC transit via the OMNY 7-day rolling fare cap ($35/week, ~$151.67/month) provides 24/7 access across all five boroughs without the financial burden of auto ownership.',
+      recommendation: 'Target an apartment under $2,729/month in neighborhoods like Astoria, Crown Heights, or Sunnyside, or consider living with a flatmate in prime Manhattan to maximize your annual savings rate above 25%.',
       faq: [
         {
           question: 'What is the net monthly take-home pay for $100k in NYC?',
@@ -27,7 +27,7 @@ export const LOCALIZED_GUIDES: Record<string, Record<string, LocalizedGuideConte
         },
         {
           question: 'Can you live alone on $100k in Manhattan?',
-          answer: 'Yes, in neighborhoods like Upper East Side, Inwood, or Washington Heights, though meeting landlord 40x qualification for median 1-bedroom apartments ($2,655/month = $106,200 required gross) frequently makes co-living or outer-borough rental more accessible.',
+          answer: 'Yes, in neighborhoods like Upper East Side, Inwood, or Washington Heights, though meeting landlord 40x qualification for median 1-bedroom apartments ($2,729/month = $109,160 required gross) frequently makes co-living or outer-borough rental more accessible.',
         },
       ],
       seoTitle: 'Is $100K a Good Salary in NYC? Net Pay & Rent Breakdown (2026)',
@@ -39,9 +39,9 @@ export const LOCALIZED_GUIDES: Record<string, Record<string, LocalizedGuideConte
       locale: 'es',
       title: '¿Es $100.000 un buen salario en Nueva York? (Análisis 2026)',
       h1: '¿Es $100.000 un buen salario en la ciudad de Nueva York?',
-      directAnswer: 'Sí, $100.000 es un salario viable y moderado para una persona soltera en NYC. Tras impuestos federales, estatales y municipales de Nueva York, el ingreso neto mensual es de $5.894 ($70.734 anuales, tasa efectiva del 29,3%), dejando unos $1.660 al mes para ahorro tras cubrir un alquiler de referencia HUD FY2026 de $2.655 y gastos básicos.',
+      directAnswer: 'Sí, $100.000 es un salario viable y moderado para una persona soltera en NYC. Tras impuestos federales, estatales y municipales de Nueva York, el ingreso neto mensual es de $5.894 ($70.734 anuales, tasa efectiva del 29,3%), dejando unos $1.660 al mes para ahorro tras cubrir un alquiler de referencia HUD FY2027 de $2.655 y gastos básicos.',
       intro: 'En Nueva York, superar las seis cifras es la meta tradicional para la independencia financiera. Sin embargo, la triple retención fiscal acumulativa y los altos alquileres exigen un presupuesto riguroso para mantener liquidez.',
-      breakdownNarrative: 'Un sueldo bruto de $100.000 enfrenta una tasa impositiva efectiva combinada del 29,3% ($2.427 al mes en retenciones del IRS, Estado de NY, Ciudad de NYC y FICA). La vivienda absorbe cerca del 45% del salario neto para el alquiler de referencia HUD FY2026 de $2.655/mes (regla del 40x = $106.200 de ingreso bruto). Los suministros con ConEdison e internet suman unos $220 al mes, y el sistema OMNY con tope de $35/semana (~$151,67/mes) resuelve el transporte integral.',
+      breakdownNarrative: 'Un sueldo bruto de $100.000 enfrenta una tasa impositiva efectiva combinada del 29,3% ($2.427 al mes en retenciones del IRS, Estado de NY, Ciudad de NYC y FICA). La vivienda absorbe cerca del 45% del salario neto para el alquiler de referencia HUD FY2027 de $2.655/mes (regla del 40x = $106.200 de ingreso bruto). Los suministros con ConEdison e internet suman unos $220 al mes, y el sistema OMNY con tope de $35/semana (~$151,67/mes) resuelve el transporte integral.',
       recommendation: 'Busque opciones de alquiler por debajo de $2.655 al mes en zonas como Astoria o Crown Heights, o comparta apartamento en Manhattan para mantener una tasa de ahorro superior al 25%.',
       faq: [
         {
@@ -62,9 +62,9 @@ export const LOCALIZED_GUIDES: Record<string, Record<string, LocalizedGuideConte
       locale: 'fr',
       title: '100 000 $ est-il un bon salaire à New York ? (Réalité 2026)',
       h1: '100 000 $ est-il un bon salaire à New York ?',
-      directAnswer: 'Oui, 100 000 $ est un salaire convenable pour un célibataire à New York. Après déduction des impôts fédéral américain, de l’État de New York et de la ville de NYC, le salaire net mensuel est d’environ 5 907 $ (70 879 $ par an, taux effectif de 29,1 %), permettant d’épargner environ 1 660 $ par mois après le loyer de référence HUD FY2026 de 2 655 $ et les dépenses de base.',
+      directAnswer: 'Oui, 100 000 $ est un salaire convenable pour un célibataire à New York. Après déduction des impôts fédéral américain, de l’État de New York et de la ville de NYC, le salaire net mensuel est d’environ 5 907 $ (70 879 $ par an, taux effectif de 29,1 %), permettant d’épargner environ 1 660 $ par mois après le loyer de référence HUD FY2027 de 2 655 $ et les dépenses de base.',
       intro: 'À New York, atteindre six chiffres est souvent perçu comme le seuil d’autonomie financière. La triple imposition locale et les loyers élevés réduisent toutefois la marge de manœuvre sans une gestion budgétaire rigoureuse.',
-      breakdownNarrative: 'Le taux effectif combiné d’imposition atteint environ 29,1 %, soit 2 427 $ par mois prélevés à la source (IRS, État, Ville et cotisations FICA). Le logement absorbe environ 45 % du revenu net pour le loyer repère HUD FY2026 de 2 655 $/mois (règle des 40x = 106 200 $ de salaire brut requis). L’électricité avec ConEdison et internet coûtent environ 220 $ par mois, tandis que le plafond OMNY de 35 $/semaine (~151,67 $/mois) permet d’éviter toute dépense automobile.',
+      breakdownNarrative: 'Le taux effectif combiné d’imposition atteint environ 29,1 %, soit 2 427 $ par mois prélevés à la source (IRS, État, Ville et cotisations FICA). Le logement absorbe environ 45 % du revenu net pour le loyer repère HUD FY2027 de 2 655 $/mois (règle des 40x = 106 200 $ de salaire brut requis). L’électricité avec ConEdison et internet coûtent environ 220 $ par mois, tandis que le plafond OMNY de 35 $/semaine (~151,67 $/mois) permet d’éviter toute dépense automobile.',
       recommendation: 'Visez un loyer inférieur à 2 655 $ dans des quartiers comme Astoria ou Bushwick, ou privilégiez la colocation à Manhattan pour préserver une capacité d’épargne saine supérieure à 25 % de vos revenus nets.',
       faq: [
         {
@@ -85,10 +85,10 @@ export const LOCALIZED_GUIDES: Record<string, Record<string, LocalizedGuideConte
       locale: 'ar',
       title: 'هل راتب 100 ألف دولار كافٍ في نيويورك؟ (دليل 2026)',
       h1: 'هل 100,000 دولار راتب جيد للعيش في نيويورك؟',
-      directAnswer: 'نعم، يُعتبر راتب 100,000 دولار سنوياً دخلاً جيداً ومعتدلاً للمهنيين غير المتزوجين في مدينة نيويورك. بعد استقطاع الضرائب الفيدرالية وضريبة ولاية نيويورك وضريبة إقامة المدينة ورسوم الضمان الاجتماعي FICA، يبلغ صافي الراتب الشهري نحو 5,894 دولارات (70,734 دولاراً سنوياً بمعدل ضريبة فعلي 29.3%). يتيح هذا الدخل استئجار شقة بغرفة نوم واحدة بمعيار HUD البالغ 2,655 دولاراً مع ادخار ما يقارب 1,647 دولاراً شهرياً.',
+      directAnswer: 'نعم، يُعتبر راتب 100,000 دولار سنوياً دخلاً جيداً ومعتدلاً للمهنيين غير المتزوجين في مدينة نيويورك. بعد استقطاع الضرائب الفيدرالية وضريبة ولاية نيويورك وضريبة إقامة المدينة ورسوم الضمان الاجتماعي FICA، يبلغ صافي الراتب الشهري نحو 5,894 دولارات (70,734 دولاراً سنوياً بمعدل ضريبة فعلي 29.3%). يتيح هذا الدخل استئجار شقة بغرفة نوم واحدة بمعيار HUD البالغ 2,729 دولاراً مع ادخار ما يقارب 1,573 دولاراً شهرياً.',
       intro: 'يمثل تحقيق دخل سنوي مكون من ست خانات في نيويورك هدفاً تقليدياً لبلوغ الاستقلال المالي. ومع ذلك، تؤدي الضرائب الثلاثية المتراكمة وتكاليف الإيجار المرتفعة إلى تآكل جزء كبير من الراتب، مما يستلزم إدارة دقيقة وميزانية مدروسة للمصاريف الشهرية.',
-      breakdownNarrative: 'يواجه الراتب الإجمالي البالغ 100,000 دولار معدل ضريبة فعلي يبلغ نحو 29.3%، أي ما يعادل استقطاعاً شهرياً قدره 2,427 دولاراً لصالح مصلحة الضرائب والولاية والمدينة. ويستحوذ السكن على نحو 45% من صافي الدخل عند معيار إيجار HUD البالغ 2,655 دولاراً شهرياً (قاعدة الـ 40 ضعفاً تتطلب 106,200 دولار دخلاً سنوياً). وتكلف فواتير الكهرباء والإنترنت نحو 220 دولاراً مع سقف أسبوعي للمواصلات OMNY بقيمة 35 دولاراً (~151.67 دولاراً شهرياً).',
-      recommendation: 'يُنصح باختيار شقة لا يتجاوز إيجارها 2,655 دولاراً شهرياً في أحياء مثل أستوريا أو كراون هايتس، أو مشاركة سكن في مانهاتن لضمان الحفاظ على معدل ادخار شهري يتجاوز 25% من صافي الراتب.',
+      breakdownNarrative: 'يواجه الراتب الإجمالي البالغ 100,000 دولار معدل ضريبة فعلي يبلغ نحو 29.3%، أي ما يعادل استقطاعاً شهرياً قدره 2,427 دولاراً لصالح مصلحة الضرائب والولاية والمدينة. ويستحوذ السكن على نحو 46% من صافي الدخل عند معيار إيجار HUD البالغ 2,729 دولاراً شهرياً (قاعدة الـ 40 ضعفاً تتطلب 109,160 دولار دخلاً سنوياً). وتكلف فواتير الكهرباء والإنترنت نحو 220 دولاراً مع سقف أسبوعي للمواصلات OMNY بقيمة 35 دولاراً (~151.67 دولاراً شهرياً).',
+      recommendation: 'يُنصح باختيار شقة لا يتجاوز إيجارها 2,729 دولاراً شهرياً في أحياء مثل أستوريا أو كراون هايتس، أو مشاركة سكن في مانهاتن لضمان الحفاظ على معدل ادخار شهري يتجاوز 25% من صافي الراتب.',
       faq: [
         {
           question: 'كم يبلغ صافي الراتب الشهري لمبلغ 100 ألف دولار في نيويورك؟',
@@ -96,7 +96,7 @@ export const LOCALIZED_GUIDES: Record<string, Record<string, LocalizedGuideConte
         },
         {
           question: 'هل تكفي 100 ألف دولار للعيش بمفردك واستئجار شقة في مانهاتن؟',
-          answer: 'نعم، في أحياء مثل آبر إيست سايد أو إنوود، مع العلم أن شرط الملاك (40 ضعف الإيجار لإيجار HUD البالغ 2,655 دولاراً) يتطلب 106,200 دولار.',
+          answer: 'نعم، في أحياء مثل آبر إيست سايد أو إنوود، مع العلم أن شرط الملاك (40 ضعف الإيجار لإيجار HUD البالغ 2,729 دولاراً) يتطلب 109,160 دولار.',
         },
       ],
       seoTitle: 'هل 100 ألف دولار كافية في نيويورك؟ الراتب الصافي والإيجار 2026',
@@ -131,9 +131,9 @@ export const LOCALIZED_GUIDES: Record<string, Record<string, LocalizedGuideConte
       locale: 'pt',
       title: 'US$ 100 mil é um bom salário em Nova York? (Realidade 2026)',
       h1: 'US$ 100.000 é um bom salário em Nova York?',
-      directAnswer: 'Sim, US$ 100.000 anuais é um salário sólido e acima da média para um profissional solteiro em Nova York. Após as retenções tributárias do IRS federal, do estado de Nova York, da taxa municipal de NYC e dos encargos previdenciários do FICA, o salário líquido real é de cerca de US$ 5.894 por mês (US$ 70.734 por ano, alíquota efetiva de 29,3%). Esse montante permite alugar um apartamento de referência HUD FY2026 de US$ 2.655 e poupar aproximadamente US$ 1.660 mensais.',
+      directAnswer: 'Sim, US$ 100.000 anuais é um salário sólido e acima da média para um profissional solteiro em Nova York. Após as retenções tributárias do IRS federal, do estado de Nova York, da taxa municipal de NYC e dos encargos previdenciários do FICA, o salário líquido real é de cerca de US$ 5.894 por mês (US$ 70.734 por ano, alíquota efetiva de 29,3%). Esse montante permite alugar um apartamento de referência HUD FY2027 de US$ 2.655 e poupar aproximadamente US$ 1.660 mensais.',
       intro: 'Na cidade de Nova York, atingir remuneração de seis dígitos é amplamente considerado o marco da autonomia financeira. No entanto, o sistema fiscal tripartite e os elevados aluguéis exigem planejamento financeiro disciplinado para manter liquidez positiva.',
-      breakdownNarrative: 'O salário bruto de US$ 100.000 sofre tributação efetiva de 29,3%, totalizando US$ 2.427 ao mês em deduções na fonte. Os custos habitacionais absorvem cerca de 45% da renda líquida para a referência HUD FY2026 de US$ 2.655/mês (regra de 40x requer renda de US$ 106.200). Custos adicionais incluem transporte OMNY com teto semanal de US$ 35 (~US$ 151,67/mês) e energia ConEdison e internet em torno de US$ 220 mensais.',
+      breakdownNarrative: 'O salário bruto de US$ 100.000 sofre tributação efetiva de 29,3%, totalizando US$ 2.427 ao mês em deduções na fonte. Os custos habitacionais absorvem cerca de 45% da renda líquida para a referência HUD FY2027 de US$ 2.655/mês (regra de 40x requer renda de US$ 106.200). Custos adicionais incluem transporte OMNY com teto semanal de US$ 35 (~US$ 151,67/mês) e energia ConEdison e internet em torno de US$ 220 mensais.',
       recommendation: 'Mantenha o valor do aluguel abaixo de US$ 2.655 mensais ou considere dividir um apartamento em Manhattan para assegurar uma taxa de poupança superior a 25% da sua renda líquida.',
       faq: [
         {
@@ -154,10 +154,10 @@ export const LOCALIZED_GUIDES: Record<string, Record<string, LocalizedGuideConte
       locale: 'hi',
       title: 'क्या न्यूयॉर्क में $100K का वेतन अच्छा है? (2026 विश्लेषण)',
       h1: 'क्या न्यूयॉर्क शहर में $100,000 एक अच्छा वेतन है?',
-      directAnswer: 'हाँ, न्यूयॉर्क शहर में एक अकेले कामकाजी व्यक्ति के लिए $100,000 वार्षिक वेतन एक सम्मानजनक और व्यावहारिक आय है। अमेरिकी संघीय कर, न्यूयॉर्क राज्य कर, शहर के निवासी कर और FICA कटौतियों के बाद शुद्ध मासिक हाथ में आने वाला वेतन लगभग $5,894 (वार्षिक $70,734, प्रभावी कर दर 29.3%) होता है। यह आय HUD FY2026 मानक के $2,655 के एक बेडरूम अपार्टमेंट का किराया चुकाने के बाद लगभग $1,647 प्रति माह की शुद्ध बचत करने में सक्षम बनाती है।',
+      directAnswer: 'हाँ, न्यूयॉर्क शहर में एक अकेले कामकाजी व्यक्ति के लिए $100,000 वार्षिक वेतन एक सम्मानजनक और व्यावहारिक आय है। अमेरिकी संघीय कर, न्यूयॉर्क राज्य कर, शहर के निवासी कर और FICA कटौतियों के बाद शुद्ध मासिक हाथ में आने वाला वेतन लगभग $5,894 (वार्षिक $70,734, प्रभावी कर दर 29.3%) होता है। यह आय HUD FY2027 मानक के $2,729 के एक बेडरूम अपार्टमेंट का किराया चुकाने के बाद लगभग $1,573 प्रति माह की शुद्ध बचत करने में सक्षम बनाती है।',
       intro: 'न्यूयॉर्क शहर में छह अंकों का वार्षिक वेतन वित्तीय स्वतंत्रता का मानक माना जाता है। फिर भी, त्रि-स्तरीय कर प्रणाली और महंगे आवासीय बाजार के कारण अपनी वित्तीय स्थिति मजबूत बनाए रखने के लिए संतुलित मासिक बजट आवश्यक है।',
-      breakdownNarrative: '$100,000 के सकल वेतन पर प्रभावी संयुक्त कर दर लगभग 29.3% ($2,427 प्रति माह) होती है। HUD FY2026 बेंचमार्क ($2,655 प्रति माह) पर किराया शुद्ध वेतन का लगभग 45% हिस्सा लेता है (40 गुना आय नियम के लिए $106,200 आवश्यक)। इसके अलावा OMNY 7-दिवसीय $35/सप्ताह कैप (~$151.67/माह) और लगभग $220 बिजली व इंटरनेट का खर्च होता है।',
-      recommendation: 'अपनी बचत दर को 25% से अधिक रखने के लिए $2,655 प्रति माह से कम किराये का आवास चुनें, या मैनहट्टन में किसी साथी के साथ फ्लैट साझा करने पर विचार करें।',
+      breakdownNarrative: '$100,000 के सकल वेतन पर प्रभावी संयुक्त कर दर लगभग 29.3% ($2,427 प्रति माह) होती है। HUD FY2027 बेंचमार्क ($2,729 प्रति माह) पर किराया शुद्ध वेतन का लगभग 46% हिस्सा लेता है (40 गुना आय नियम के लिए $109,160 आवश्यक)। इसके अलावा OMNY 7-दिवसीय $35/सप्ताह कैप (~$151.67/माह) और लगभग $220 बिजली व इंटरनेट का खर्च होता है।',
+      recommendation: 'अपनी बचत दर को 25% से अधिक रखने के लिए $2,729 प्रति माह से कम किराये का आवास चुनें, या मैनहट्टन में किसी साथी के साथ फ्लैट साझा करने पर विचार करें।',
       faq: [
         {
           question: 'न्यूयॉर्क में $100,000 वार्षिक वेतन पर शुद्ध मासिक वेतन कितना मिलता है?',
@@ -165,7 +165,7 @@ export const LOCALIZED_GUIDES: Record<string, Record<string, LocalizedGuideConte
         },
         {
           question: 'क्या $100k वेतन पर मैनहट्टन में अकेले रहना संभव है?',
-          answer: 'हाँ, अपर ईस्ट साइड या वाशिंगटन हाइट्स में, अथवा सह-आवास द्वारा, क्योंकि $2,655 के HUD किराये के लिए 40 गुना आय नियम के तहत $106,200 की आय आवश्यक होती है।',
+          answer: 'हाँ, अपर ईस्ट साइड या वाशिंगटन हाइट्स में, अथवा सह-आवास द्वारा, क्योंकि $2,729 के HUD किराये के लिए 40 गुना आय नियम के तहत $109,160 की आय आवश्यक होती है।',
         },
       ],
       seoTitle: 'न्यूयॉर्क में $100K वेतन: शुद्ध आय और किराये का विश्लेषण 2026',
@@ -177,10 +177,10 @@ export const LOCALIZED_GUIDES: Record<string, Record<string, LocalizedGuideConte
       locale: 'ur',
       title: 'کیا نیویارک میں $100K کی تنخواہ کافی ہے؟ (2026 جائزہ)',
       h1: 'کیا نیویارک سٹی میں $100,000 اچھی تنخواہ ہے؟',
-      directAnswer: 'جی ہاں، نیویارک سٹی میں اکیلے ملازمت پیشہ فرد کے لیے سالانہ 100,000 ڈالر ایک معقول اور مستحکم آمدنی سمجھی جاتی ہے۔ امریکی وفاقی، ریاستی، نیویارک سٹی ریذیڈنٹ ٹیکس اور FICA سوشل سیکیورٹی کٹوتیوں کے بعد خالص ماہانہ آمدنی تقریباً 5,894 ڈالر (سالانہ 70,734 ڈالر، مؤثر ٹیکس شرح 29.3%) حاصل ہوتی ہے۔ اس رقم میں سے HUD FY2026 کے 2,655 ڈالر ماہانہ کرایہ ادا کرنے کے بعد تقریباً 1,647 ڈالر ماہانہ بچت ممکن ہے۔',
+      directAnswer: 'جی ہاں، نیویارک سٹی میں اکیلے ملازمت پیشہ فرد کے لیے سالانہ 100,000 ڈالر ایک معقول اور مستحکم آمدنی سمجھی جاتی ہے۔ امریکی وفاقی، ریاستی، نیویارک سٹی ریذیڈنٹ ٹیکس اور FICA سوشل سیکیورٹی کٹوتیوں کے بعد خالص ماہانہ آمدنی تقریباً 5,894 ڈالر (سالانہ 70,734 ڈالر، مؤثر ٹیکس شرح 29.3%) حاصل ہوتی ہے۔ اس رقم میں سے HUD FY2027 کے 2,729 ڈالر ماہانہ کرایہ ادا کرنے کے بعد تقریباً 1,573 ڈالر ماہانہ بچت ممکن ہے۔',
       intro: 'نیویارک میں ایک لاکھ ڈالر کی سالانہ آمدنی خودمختار طرز زندگی کے لیے اہم سنگ میل سمجھی جاتی ہے۔ تاہم تین سطحی ٹیکسوں اور بھاری کرایوں کی وجہ سے اپنے مالی معاملات کو مستحکم رکھنے کے لیے منظم بجٹ ناگزیر ہے۔',
-      breakdownNarrative: 'ایک لاکھ ڈالر تنخواہ پر مؤثر ٹیکس کی شرح تقریباً 29.1 فیصد ہے، جس کے تحت ماہانہ 2,427 ڈالر ٹیکس کٹوتیوں میں جاتے ہیں۔ HUD FY2026 رینٹ بینچ مارک (2,655 ڈالر) خالص آمدنی کا 45 فیصد حصہ لیتا ہے (40 گنا آمدنی اصول کے تحت 106,200 ڈالر درکار)۔ جب کہ OMNY ہفتہ وار حد (35 ڈالر/ہفتہ، ~151.67 ڈالر/ماہ) اور بجلی و انٹرنیٹ کے 220 ڈالر اخراجات میں شامل ہوتے ہیں۔',
-      recommendation: 'اپنی ماہانہ بچت کی شرح کو 25 فیصد سے زائد رکھنے کے لیے 2,655 ڈالر سے کم کرائے کا انتخاب کریں یا مین ہیٹن میں رہائش کے لیے فلیٹ شیئرنگ کریں۔',
+      breakdownNarrative: 'ایک لاکھ ڈالر تنخواہ پر مؤثر ٹیکس کی شرح تقریباً 29.1 فیصد ہے، جس کے تحت ماہانہ 2,427 ڈالر ٹیکس کٹوتیوں میں جاتے ہیں۔ HUD FY2027 رینٹ بینچ مارک (2,729 ڈالر) خالص آمدنی کا 45 فیصد حصہ لیتا ہے (40 گنا آمدنی اصول کے تحت 109,160 ڈالر درکار)۔ جب کہ OMNY ہفتہ وار حد (35 ڈالر/ہفتہ، ~151.67 ڈالر/ماہ) اور بجلی و انٹرنیٹ کے 220 ڈالر اخراجات میں شامل ہوتے ہیں۔',
+      recommendation: 'اپنی ماہانہ بچت کی شرح کو 25 فیصد سے زائد رکھنے کے لیے 2,729 ڈالر سے کم کرائے کا انتخاب کریں یا مین ہیٹن میں رہائش کے لیے فلیٹ شیئرنگ کریں۔',
       faq: [
         {
           question: 'نیویارک میں ایک لاکھ ڈالر کمانے والے کو ماہانہ کتنی خالص رقم ملتی ہے؟',
@@ -188,7 +188,7 @@ export const LOCALIZED_GUIDES: Record<string, Record<string, LocalizedGuideConte
         },
         {
           question: 'کیا ایک لاکھ ڈالر تنخواہ پر مین ہیٹن میں اکیلے رہنا ممکن ہے؟',
-          answer: 'جی ہاں، اپر ایسٹ سائیڈ یا واشنگٹن ہائٹس جیسے علاقوں میں یا روم میٹ کے ساتھ، کیونکہ HUD کرایہ 2,655 ڈالر پر مکان مالکان کے 40 گنا آمدنی کی شرط 106,200 ڈالر تقاضا کرتی ہے۔',
+          answer: 'جی ہاں، اپر ایسٹ سائیڈ یا واشنگٹن ہائٹس جیسے علاقوں میں یا روم میٹ کے ساتھ، کیونکہ HUD کرایہ 2,729 ڈالر پر مکان مالکان کے 40 گنا آمدنی کی شرط 109,160 ڈالر تقاضا کرتی ہے۔',
         },
       ],
       seoTitle: 'نیویارک میں $100K تنخواہ: ٹیکس اور کرائے کی تفصیل 2026',
@@ -200,10 +200,10 @@ export const LOCALIZED_GUIDES: Record<string, Record<string, LocalizedGuideConte
       locale: 'zh',
       title: '在纽约年薪10万美元够用吗？（2026年到手收入与房租测算）',
       h1: '在纽约市年薪10万美元算好薪水吗？',
-      directAnswer: '是的，对于在纽约市生活的单身职场人士而言，10万美元（100k）是一份稳健且处于中上水平的体面年薪。在扣除美国联邦所得税、纽约州个人所得税、纽约市本地居民税以及FICA社保医保后，实际每月净到手收入约为5,894美元（折合年净收入约70,734美元，综合有效税率29.3%）。在支付HUD FY2026官方基准约2,655美元的一居室房租后，每月仍可保留约1,647美元的可支配储蓄与生活结余。',
+      directAnswer: '是的，对于在纽约市生活的单身职场人士而言，10万美元（100k）是一份稳健且处于中上水平的体面年薪。在扣除美国联邦所得税、纽约州个人所得税、纽约市本地居民税以及FICA社保医保后，实际每月净到手收入约为5,894美元（折合年净收入约70,734美元，综合有效税率29.3%）。在支付HUD FY2027官方基准约2,729美元的一居室房租后，每月仍可保留约1,573美元的可支配储蓄与生活结余。',
       intro: '在纽约市，年薪跨入六位数门槛向来被视为实现经济自立与舒适生活的关键指标。然而，纽约市独特的联邦、州、市三级重叠税制以及全美领先的租赁市场成本，意味着高薪群体同样需要保持高度自律的预算规划与现金流管控。',
-      breakdownNarrative: '年薪10万美元的综合有效税率约为29.3%，相当于每月有2,427美元的工资直接在发薪日前被扣缴。按HUD FY2026全区公平市场租金（FMR）2,655美元/月计算，住房支出约占税后净收入的45%（房东40倍月租年薪审核线为106,200美元）。固定通勤方面，每周35美元的OMNY乘车上限（约151.67美元/月）完全满足全城全天候出行需求，加上ConEdison电费与宽带费约220美元。',
-      recommendation: '建议将月租金严格控制在2,655美元以内（例如选择皇后区Astoria或布鲁克林成熟社区），或在曼哈顿核心区域考虑与室友合租，以确保将净收入储蓄率稳定在25%以上。',
+      breakdownNarrative: '年薪10万美元的综合有效税率约为29.3%，相当于每月有2,427美元的工资直接在发薪日前被扣缴。按HUD FY2027全区公平市场租金（FMR）2,729美元/月计算，住房支出约占税后净收入的46%（房东40倍月租年薪审核线为109,160美元）。固定通勤方面，每周35美元的OMNY乘车上限（约151.67美元/月）完全满足全城全天候出行需求，加上ConEdison电费与宽带费约220美元。',
+      recommendation: '建议将月租金严格控制在2,729美元以内（例如选择皇后区Astoria或布鲁克林成熟社区），或在曼哈顿核心区域考虑与室友合租，以确保将净收入储蓄率稳定在25%以上。',
       faq: [
         {
           question: '在纽约市年薪10万美元每月税后实际到手多少？',
@@ -211,7 +211,7 @@ export const LOCALIZED_GUIDES: Record<string, Record<string, LocalizedGuideConte
         },
         {
           question: '年薪10万美元能在曼哈顿独立租房居住吗？',
-          answer: '可以，在上东区或因伍德等社区，或通过合租方式；因为对于中位数2,655美元/月的租金，房东严格执行的40倍月租年薪审核线通常要求106,200美元年收入。',
+          answer: '可以，在上东区或因伍德等社区，或通过合租方式；因为对于中位数2,729美元/月的租金，房东严格执行的40倍月租年薪审核线通常要求109,160美元年收入。',
         },
       ],
       seoTitle: '在纽约年薪10万美元生活指南：税后收入与房租分析 2026',
@@ -223,10 +223,10 @@ export const LOCALIZED_GUIDES: Record<string, Record<string, LocalizedGuideConte
       locale: 'ja',
       title: 'ニューヨークで年収10万ドルは十分か？（2026年手取りと家賃の現実）',
       h1: 'ニューヨーク市で年収10万ドルは良い給与ですか？',
-      directAnswer: 'はい、ニューヨーク市で暮らす単身者にとって、年収10万ドル（100k）は堅実で安定した生活を送るための十分な給与水準です。米国連邦税、ニューヨーク州税、ニューヨーク市居住者税、およびFICA社会保障税を差し引いた後の実質手取り額は月額約5,894ドル（年間約70,734ドル、実効税率29.3%）となります。HUD FY2026基準家賃である月額約2,655ドルの1ベッドルーム家賃を支払った後でも、毎月約1,647ドルの貯蓄余力および自由裁量資金を確保できます。',
+      directAnswer: 'はい、ニューヨーク市で暮らす単身者にとって、年収10万ドル（100k）は堅実で安定した生活を送るための十分な給与水準です。米国連邦税、ニューヨーク州税、ニューヨーク市居住者税、およびFICA社会保障税を差し引いた後の実質手取り額は月額約5,894ドル（年間約70,734ドル、実効税率29.3%）となります。HUD FY2027基準家賃である月額約2,729ドルの1ベッドルーム家賃を支払った後でも、毎月約1,573ドルの貯蓄余力および自由裁量資金を確保できます。',
       intro: 'ニューヨーク市において6桁（10万ドル以上）の年収は、経済的自立と都市生活の安定を象徴する重要なマイルストーンです。しかし、連邦・州・市の3層にわたる重層的な税負担と全米屈指の家賃水準のため、資産形成には綿密な生活設計と支出管理が不可欠です。',
-      breakdownNarrative: '年収10万ドルの実効税率は約29.3%で、毎月約2,427ドルが源泉徴収されます。HUD FY2026基準家賃（2,655ドル/月）を想定した場合、家賃が手取り月収の約45%を占めます（家主の40倍年収審査基準では106,200ドルの年収が必要）。週35ドルのOMNY乗車上限制度（月約151.67ドル）により交通費が抑制され、光熱費・通信費約220ドルを含めても堅実な生活設計が可能です。',
-      recommendation: '健全な家計管理のためには家賃を月額2,655ドル以内に抑えるか、マンハッタン中心部ではルームシェアを選択することで、手取り収入の25%以上を貯蓄・投資に回す体制を構築することを推奨します。',
+      breakdownNarrative: '年収10万ドルの実効税率は約29.3%で、毎月約2,427ドルが源泉徴収されます。HUD FY2027基準家賃（2,729ドル/月）を想定した場合、家賃が手取り月収の約46%を占めます（家主の40倍年収審査基準では109,160ドルの年収が必要）。週35ドルのOMNY乗車上限制度（月約151.67ドル）により交通費が抑制され、光熱費・通信費約220ドルを含めても堅実な生活設計が可能です。',
+      recommendation: '健全な家計管理のためには家賃を月額2,729ドル以内に抑えるか、マンハッタン中心部ではルームシェアを選択することで、手取り収入の25%以上を貯蓄・投資に回す体制を構築することを推奨します。',
       faq: [
         {
           question: 'ニューヨーク市で年収10万ドルの実質手取り月額はいくらですか？',
@@ -234,7 +234,7 @@ export const LOCALIZED_GUIDES: Record<string, Record<string, LocalizedGuideConte
         },
         {
           question: '年収10万ドルでマンハッタンに一人暮らしすることは可能ですか？',
-          answer: '可能です。アッパーイーストサイドやワシントンハイツ等、またはルームシェアの活用により実現可能です（HUD基準家賃2,655ドルに対する40倍年収要件は106,200ドルとなります）。',
+          answer: '可能です。アッパーイーストサイドやワシントンハイツ等、またはルームシェアの活用により実現可能です（HUD基準家賃2,729ドルに対する40倍年収要件は109,160ドルとなります）。',
         },
       ],
       seoTitle: 'ニューヨーク年収10万ドルの手取り給与と生活費検証 2026',
@@ -647,9 +647,9 @@ export const LOCALIZED_GUIDES: Record<string, Record<string, LocalizedGuideConte
       locale: 'en',
       title: 'Is €90K a Good Salary in Munich? (2026 Reality Check)',
       h1: 'Is €90K a Good Salary in Munich?',
-      directAnswer: 'Yes — but Munich rent takes a large share. €90,000 gross leaves about €53,245 net per year, roughly €4,437 per month, for a single, childless person in tax class I with no church tax. Deductions total 40.8%: wage tax of €19,438, no solidarity surcharge at this salary, and social contributions of €17,317. With typical warm rent around €1,600 for a small flat, about €1,650 per month remains after everyday costs.',
+      directAnswer: 'Yes — but Munich rent takes a large share. €90,000 gross leaves about €53,245 net per year, roughly €4,437 per month, for a single, childless person in tax class I with no church tax. Deductions total 40.8%: wage tax of €19,438, no solidarity surcharge at this salary, and social contributions of €17,317. With derived warm rent around €1,227 for a 50 m² flat (ImmoScout24 Q3 2026 asking + Nebenkosten; prime listings ask more), about €2,223 per month remains after everyday costs on the benchmark basket.',
       intro: 'Munich combines some of Germany\'s highest salaries with its highest big-city rents. This guide breaks down a €90,000 salary end to end: every deduction, the tax class behind it, and what survives Munich living costs.',
-      breakdownNarrative: 'Wage tax of €19,438 plus social contributions of €17,317 add up to €36,755 in deductions; the solidarity surcharge is €0 because the wage tax sits below the €20,350 exemption threshold. Church tax is not included: Bavaria charges church members 8% of their wage tax (about €1,555 a year here). The decisive cost is housing — around €1,600 warm for a small flat, well above Berlin levels, which is why €90,000 in Munich leaves about the same monthly savings as €80,000 in Berlin.',
+      breakdownNarrative: 'Wage tax of €19,438 plus social contributions of €17,317 add up to €36,755 in deductions; the solidarity surcharge is €0 because the wage tax sits below the €20,350 exemption threshold. Church tax is not included: Bavaria charges church members 8% of their wage tax (about €1,555 a year here). The decisive cost is housing — around €1,227 warm derived for a 50 m² flat, well above Berlin’s €854 on the same method, which is why €90,000 in Munich leaves only modestly more monthly savings than €80,000 in Berlin despite €10,000 more gross.',
       recommendation: 'In Munich, always compare offers net of rent: €300 less rent is worth more than a noticeably larger gross raise, because it escapes income-tax progression entirely. Run your own tax class and church-tax scenario in our salary-after-tax calculator.',
       faq: [
         {
@@ -658,7 +658,7 @@ export const LOCALIZED_GUIDES: Record<string, Record<string, LocalizedGuideConte
         },
         {
           question: 'Why does Munich leave no more than Berlin despite a higher salary?',
-          answer: 'Rent and everyday prices. The extra €10,000 gross is worth about €433 a month net, but a small flat costs around €1,600 warm in Munich versus about €854 for a 50 m² flat in Berlin\'s existing housing stock, and the everyday basket runs about €100 higher — together they more than eat the net advantage, leaving Munich savings (about €1,650) well below Berlin\'s (€2,066).',
+          answer: 'Rent and everyday prices. The extra €10,000 gross is worth about €433 a month net, but derived warm rent for a 50 m² flat is around €1,227 in Munich versus about €854 in Berlin (both ImmoScout24 Q3 2026 asking + Nebenkosten) — a €373 gap that eats most of the net advantage, leaving Munich benchmark savings (about €2,223) only modestly above Berlin\'s €80,000 example (€2,066).',
         },
       ],
       seoTitle: 'Is €90K a Good Salary in Munich? Net Pay & Rent Breakdown (2026)',
@@ -670,9 +670,9 @@ export const LOCALIZED_GUIDES: Record<string, Record<string, LocalizedGuideConte
       locale: 'de',
       title: 'Nettogehalt in München: Was von 90.000 € brutto bleibt',
       h1: 'Nettogehalt in München: Was von 90.000 € brutto bleibt',
-      directAnswer: 'Kurz gesagt: Von 90.000 € Bruttojahresgehalt bleiben einem Single in München 53.245 € netto im Jahr, also 4.437 € im Monat. Gerechnet ist mit Steuerklasse I, ledig, kinderlos und ohne Kirchensteuer. Abgezogen werden 19.438 € Lohnsteuer und 17.317 € Sozialabgaben – zusammen 40,8 % des Bruttos; Solidaritätszuschlag fällt bei diesem Gehalt nicht an. Das eigentliche Münchner Problem ist aber weniger die Steuer als die Miete: Für eine kleine eigene Wohnung sind rund 1.600 € warm realistisch. Nach etwa 1.187 € Alltagsausgaben bleiben dann noch rund 1.650 € im Monat übrig.',
+      directAnswer: 'Kurz gesagt: Von 90.000 € Bruttojahresgehalt bleiben einem Single in München 53.245 € netto im Jahr, also 4.437 € im Monat. Gerechnet ist mit Steuerklasse I, ledig, kinderlos und ohne Kirchensteuer. Abgezogen werden 19.438 € Lohnsteuer und 17.317 € Sozialabgaben – zusammen 40,8 % des Bruttos; Solidaritätszuschlag fällt bei diesem Gehalt nicht an. Das eigentliche Münchner Problem ist aber weniger die Steuer als die Miete: Für eine 50-m²-Wohnung ergibt sich eine abgeleitete Warmmiete von rund 1.227 € (ImmoScout24 WohnBarometer Q3 2026: 20,20 €/m² kalt plus 4,34 €/m² Nebenkosten; gefragte Lagen liegen darüber). Nach etwa 987 € Alltagsausgaben bleiben dann noch rund 2.223 € im Monat übrig.',
       intro: 'München ist die teuerste Großstadt Deutschlands – und gleichzeitig eine der Städte mit den höchsten Gehältern. 90.000 € brutto sind hier ein starkes Senior-Gehalt, etwa in der Industrie, in der IT oder in der Beratung. Doch was am Ende zählt, ist die Kombination aus Netto und Miete: In keiner anderen deutschen Großstadt frisst die Wohnung einen so großen Teil des Einkommens wie hier. Diese Seite rechnet das Beispiel vollständig durch – vom Brutto über jeden einzelnen Abzug bis zu dem Betrag, der nach Miete und Alltag in München wirklich übrig bleibt. Und sie zeigt, warum ein niedrigeres Gehalt in einer günstigeren Stadt am Monatsende mehr wert sein kann.',
-      breakdownNarrative: 'Von 90.000 € brutto gehen 19.438 € Lohnsteuer und 17.317 € Sozialabgaben ab (Steuerklasse I, kinderlos, ohne Kirchensteuer); der Solidaritätszuschlag beträgt 0 €, weil die Lohnsteuer unter der Freigrenze von 20.350 € liegt. Es bleiben 53.245 € netto im Jahr, also 4.437 € im Monat. Nach rund 1.600 € Warmmiete und etwa 1.187 € Alltagsausgaben bleiben rund 1.650 € monatlich übrig.',
+      breakdownNarrative: 'Von 90.000 € brutto gehen 19.438 € Lohnsteuer und 17.317 € Sozialabgaben ab (Steuerklasse I, kinderlos, ohne Kirchensteuer); der Solidaritätszuschlag beträgt 0 €, weil die Lohnsteuer unter der Freigrenze von 20.350 € liegt. Es bleiben 53.245 € netto im Jahr, also 4.437 € im Monat. Nach rund 1.227 € abgeleiteter Warmmiete (50 m²) und etwa 987 € Alltagsausgaben bleiben rund 2.223 € monatlich übrig.',
       sections: [
         {
           heading: 'Die Rechnung Schritt für Schritt: vom Brutto zum Netto',
@@ -705,15 +705,15 @@ export const LOCALIZED_GUIDES: Record<string, Record<string, LocalizedGuideConte
         {
           heading: 'Lebenshaltungskosten in München: die Miete entscheidet',
           paragraphs: [
-            'Jetzt zur eigentlichen Münchner Frage: Was kostet das Leben hier? Für eine kleine eigene Wohnung – ein bis zwei Zimmer in einer normalen Wohnlage – sind rund 1.600 € Warmmiete im Monat realistisch. Das sind rund 36 % deines Nettos und deutlich mehr als in Berlin, wo dieselbe Rechnung mit 1.250 € auskommt. Wer zentral oder in besonders gefragten Vierteln wie Schwabing oder der Maxvorstadt sucht, zahlt oft noch mehr. WG-Zimmer, kleinere Wohnungen und die Randlagen entlang der S-Bahn sind die üblichen Ventile, wenn das Budget nicht mitspielen will.',
-            'Für den übrigen Alltag – Lebensmittel, Strom und Internet, Mobilität, Freizeit, Kleidung und die Rücklagen für Unvorhergesehenes – setzen wir rund 1.187 € im Monat an. München ist auch abseits der Miete kein billiges Pflaster: Gastronomie, Freizeit und Dienstleistungen liegen spürbar über dem Bundesdurchschnitt. Dafür sind die Wege kurz, der ÖPNV mit U-Bahn, S-Bahn und Tram gut ausgebaut, und mit dem Deutschlandticket bist du im Nahverkehr flexibel unterwegs. Ein eigenes Auto ist auch in München für die meisten Singles entbehrlich – und angesichts der Parkplatzsituation oft eher Last als Freiheit.',
-            'Miete und Alltag zusammen ergeben 2.787 € Ausgaben im Monat. Das ist eine ehrliche, keine geschönte Rechnung – und sie erklärt, warum sich 90.000 € in München im Alltag weniger üppig anfühlen, als die Zahl auf dem Arbeitsvertrag verspricht.',
+            'Jetzt zur eigentlichen Münchner Frage: Was kostet das Leben hier? Für eine 50-m²-Wohnung ergibt die abgeleitete Warmmiete rund 1.227 € im Monat (Angebotsmieten Q3 2026 plus Nebenkosten). Das sind rund 28 % deines Nettos und deutlich mehr als in Berlin, wo dieselbe Rechnung mit 854 € auskommt. Wer zentral oder in besonders gefragten Vierteln wie Schwabing oder der Maxvorstadt sucht, zahlt oft noch mehr. WG-Zimmer, kleinere Wohnungen und die Randlagen entlang der S-Bahn sind die üblichen Ventile, wenn das Budget nicht mitspielen will.',
+            'Für den übrigen Alltag – Lebensmittel, Strom und Internet, Mobilität, Freizeit, Kleidung und die Rücklagen für Unvorhergesehenes – setzen wir rund 987 € im Monat an (Heizung und Warmwasser stecken bereits in den Nebenkosten der Warmmiete). München ist auch abseits der Miete kein billiges Pflaster: Gastronomie, Freizeit und Dienstleistungen liegen spürbar über dem Bundesdurchschnitt. Dafür sind die Wege kurz, der ÖPNV mit U-Bahn, S-Bahn und Tram gut ausgebaut, und mit dem Deutschlandticket bist du im Nahverkehr flexibel unterwegs. Ein eigenes Auto ist auch in München für die meisten Singles entbehrlich – und angesichts der Parkplatzsituation oft eher Last als Freiheit.',
+            'Miete und Alltag zusammen ergeben 2.214 € Ausgaben im Monat. Das ist eine ehrliche, keine geschönte Rechnung – und sie erklärt, warum sich 90.000 € in München im Alltag weniger üppig anfühlen, als die Zahl auf dem Arbeitsvertrag verspricht.',
           ],
         },
         {
           heading: 'Was am Monatsende übrig bleibt',
           paragraphs: [
-            'Die Endabrechnung: 4.437 € Netto minus 1.600 € Miete minus 1.187 € Alltag ergibt rund 1.650 €, die jeden Monat übrig bleiben – aufs Jahr gerechnet etwa 19.800 €. Das ist trotz Münchner Preise eine ordentliche Sparleistung. Aber es ist praktisch derselbe Betrag wie im Berliner Beispiel (rund 1.670 €), obwohl das Brutto dort 10.000 € niedriger liegt: Der Netto-Vorteil des höheren Gehalts – rund 433 € im Monat – wird von der höheren Miete und dem teureren Alltag fast vollständig aufgezehrt. Der Unterschied hat einen Namen: Miete.',
+            'Die Endabrechnung: 4.437 € Netto minus 1.227 € Miete minus 987 € Alltag ergibt rund 2.223 €, die jeden Monat übrig bleiben – aufs Jahr gerechnet etwa 26.676 €. Das ist trotz Münchner Preise eine ordentliche Sparleistung, aber nur modest mehr als im Berliner 80.000-€-Beispiel (rund 2.066 €), obwohl das Brutto dort 10.000 € niedriger liegt: Der Netto-Vorteil des höheren Gehalts – rund 433 € im Monat – wird von der um 373 € höheren Warmmiete fast vollständig aufgezehrt. Der Unterschied hat einen Namen: Miete.',
             'Dein größter Hebel ist deshalb die Wohnung: 300 € weniger Miete wirken wie eine deutliche Gehaltserhöhung – nur ohne Steuerprogression, also voll wirksam. Der zweite Hebel ist die Pendelentscheidung: Wer im Umland wohnt und mit der S-Bahn in die Stadt fährt, tauscht Fahrzeit gegen oft mehrere hundert Euro mehr Spielraum im Monat. Und der dritte Hebel bleibt die Gehaltsverhandlung selbst – nur solltest du sie in München immer am Netto nach Miete messen, nicht am Brutto.',
           ],
         },
@@ -727,7 +727,7 @@ export const LOCALIZED_GUIDES: Record<string, Record<string, LocalizedGuideConte
         },
         {
           question: 'Warum bleibt in München nicht mehr übrig als in Berlin, obwohl ich mehr verdiene?',
-          answer: 'Wegen der Miete: Eine kleine eigene Wohnung kostet in München rund 1.600 € warm, in Berlin rechnen wir mit 1.250 €. Dazu kommt ein teurerer Alltag. Zusammen zehrt das den Netto-Vorteil des höheren Gehalts (rund 433 € im Monat) fast vollständig auf – übrig bleiben in beiden Städten rund 1.650 bis 1.670 €.',
+          answer: 'Wegen der Miete: Die abgeleitete Warmmiete für 50 m² liegt in München bei rund 1.227 €, in Berlin bei 854 € (gleiche Methode, Q3 2026). Die Differenz von 373 € zehrt den Netto-Vorteil des höheren Gehalts (rund 433 € im Monat) fast vollständig auf – übrig bleiben rund 2.223 € in München gegenüber rund 2.066 € im Berliner 80.000-€-Beispiel.',
         },
         {
           question: 'Wie hoch ist die Kirchensteuer in Bayern?',
@@ -873,9 +873,9 @@ export const LOCALIZED_GUIDES: Record<string, Record<string, LocalizedGuideConte
       locale: 'en',
       title: 'Is €50K a Good Salary in Madrid? (2026 Reality Check)',
       h1: 'Is €50K a Good Salary in Madrid?',
-      directAnswer: 'Yes. €50,000 gross in Madrid leaves €36,190 net per year — €3,016 per month over 12 payments, or €2,585 per payment over 14 pagas. Social contributions are €3,250 (6.50%) and IRPF is €10,560, split between the state cuota (€5,602) and the Madrid regional cuota (€4,958). After typical rent of €1,100 and about €895 of monthly living costs, roughly €1,021 per month remains.',
+      directAnswer: 'Yes. €50,000 gross in Madrid leaves €36,190 net per year — €3,016 per month over 12 payments, or €2,585 per payment over 14 pagas. Social contributions are €3,250 (6.50%) and IRPF is €10,560, split between the state cuota (€5,602) and the Madrid regional cuota (€4,958). After derived rent of €1,170 for 50 m² (idealista Sep 2026 asking average €23.4/m², Tier 2/derived) and about €895 of monthly living costs, roughly €951 per month remains.',
       intro: 'Madrid combines Spain’s highest salaries with moderate capital-city costs. This guide walks through the full calculation for €50,000: the two IRPF scales, the 12 vs 14 pagas question, and what is left after Madrid living costs.',
-      breakdownNarrative: 'The deductions are Seguridad Social (€3,250 per year at 6.50%) and IRPF (€10,560), which is charged in two parts — a state scale and the Community of Madrid’s own scale, the lightest in mainland Spain. In Catalonia the same salary nets €882 less per year. Net pay of €3,016 per month compares with typical Madrid 1-bedroom rent of €1,100, so a single renter keeps about a third of take-home pay after all benchmark costs.',
+      breakdownNarrative: 'The deductions are Seguridad Social (€3,250 per year at 6.50%) and IRPF (€10,560), which is charged in two parts — a state scale and the Community of Madrid’s own scale, the lightest in mainland Spain. In Catalonia the same salary nets €882 less per year. Net pay of €3,016 per month compares with derived Madrid rent of €1,170 for 50 m², so a single renter keeps just under a third of take-home pay after all benchmark costs.',
       recommendation: 'Judge any Madrid offer by three numbers: the annual net in your autonomous community, a realistic rent in your target district, and your everyday budget. Our salary-after-tax calculator runs your own scenario — including 12 or 14 pagas — in seconds.',
       faq: [
         {
@@ -896,9 +896,9 @@ export const LOCALIZED_GUIDES: Record<string, Record<string, LocalizedGuideConte
       locale: 'es',
       title: 'Sueldo neto en Madrid: cuánto te queda de 50.000 € brutos',
       h1: 'De 50.000 € brutos a tu cuenta: el sueldo neto real en Madrid',
-      directAnswer: 'Con un sueldo bruto de 50.000 € al año en Madrid, el neto es de 36.190,21 € al año: 3.015,85 € al mes en 12 pagas, o 2.585,02 € por paga en 14 pagas. La Seguridad Social se lleva 3.250 € (el 6,50 %) y el IRPF, 10.559,79 € — 5.602,25 € de cuota estatal y 4.957,54 € de cuota autonómica madrileña. La carga total es del 27,6 %. Tras un alquiler típico de 1.100 € y unos 895 € de gastos, te quedan unos 1.021 € al mes.',
+      directAnswer: 'Con un sueldo bruto de 50.000 € al año en Madrid, el neto es de 36.190,21 € al año: 3.015,85 € al mes en 12 pagas, o 2.585,02 € por paga en 14 pagas. La Seguridad Social se lleva 3.250 € (el 6,50 %) y el IRPF, 10.559,79 € — 5.602,25 € de cuota estatal y 4.957,54 € de cuota autonómica madrileña. La carga total es del 27,6 %. Tras un alquiler derivado de 1.170 € para 50 m² (media de oferta de idealista de septiembre de 2026, 23,4 €/m², nivel 2/derivado) y unos 895 € de gastos, te quedan unos 951 € al mes.',
       intro: 'En España las ofertas se anuncian en bruto anual, y esa cifra dice muy poco de lo que llega a tu cuenta. En Madrid, además, no basta con aplicar «el IRPF» como si fuera un solo impuesto: hay dos escalas, la estatal y la autonómica, y la de Madrid es la más baja de la España peninsular. Esta guía deshace la cuenta completa de un sueldo de 50.000 € — Seguridad Social, las dos cuotas, 12 o 14 pagas y coste de vida — hasta el número que importa: lo que te queda a fin de mes.',
-      breakdownNarrative: 'De 50.000 € brutos se descuentan 3.250 € de Seguridad Social y 10.559,79 € de IRPF (5.602,25 € estatales y 4.957,54 € autonómicos). Quedan 36.190,21 € netos: 3.015,85 € al mes en 12 pagas o 2.585,02 € por paga en 14. En Cataluña el neto bajaría a 35.307,50 €. Tras 1.100 € de alquiler y 895 € de gastos, sobran unos 1.021 € al mes.',
+      breakdownNarrative: 'De 50.000 € brutos se descuentan 3.250 € de Seguridad Social y 10.559,79 € de IRPF (5.602,25 € estatales y 4.957,54 € autonómicos). Quedan 36.190,21 € netos: 3.015,85 € al mes en 12 pagas o 2.585,02 € por paga en 14. En Cataluña el neto bajaría a 35.307,50 €. Tras 1.170 € de alquiler derivado y 895 € de gastos, sobran unos 951 € al mes.',
       sections: [
         {
           heading: 'La cuenta completa, paso a paso',
@@ -927,20 +927,20 @@ export const LOCALIZED_GUIDES: Record<string, Record<string, LocalizedGuideConte
           heading: '12 o 14 pagas: qué cambia y qué no cambia',
           paragraphs: [
             'La pregunta clásica de las calculadoras españolas tiene una respuesta corta: el neto anual no cambia ni un céntimo. Con 12 pagas cobras 3.015,85 € al mes. Con 14, cobras 2.585,02 € por paga — las doce mensuales más las dos extraordinarias, normalmente en junio o julio y en diciembre — y la suma es exactamente los mismos 36.190,21 €. Seguridad Social e IRPF se calculan sobre el salario anual, no sobre el número de pagas.',
-            'Lo que sí cambia es tu flujo de caja. Con 14 pagas, el mes a mes es más justo (2.585,02 € frente a unos 1.995 € de gastos típicos) y las extras funcionan como un ahorro forzoso que llega en verano y en Navidad. Con 12 pagas, tú decides qué hacer con la diferencia. Ninguna opción es «mejor» fiscalmente. Eso sí: al comparar ofertas, exige siempre la cifra anual, porque un mensual aparentemente mayor puede ser el mismo salario en 12 pagas.',
+            'Lo que sí cambia es tu flujo de caja. Con 14 pagas, el mes a mes es más justo (2.585,02 € frente a unos 2.065 € de gastos típicos) y las extras funcionan como un ahorro forzoso que llega en verano y en Navidad. Con 12 pagas, tú decides qué hacer con la diferencia. Ninguna opción es «mejor» fiscalmente. Eso sí: al comparar ofertas, exige siempre la cifra anual, porque un mensual aparentemente mayor puede ser el mismo salario en 12 pagas.',
           ],
         },
         {
           heading: 'Coste de vida en Madrid: en qué se va el neto',
           paragraphs: [
-            'El alquiler manda. Nuestro dato de referencia para Madrid, construido sobre estadísticas del INE, sitúa un piso de un dormitorio en 1.100 € al mes (el de dos dormitorios ronda 1.500 €). Salamanca o Chamberí quedan por encima; los distritos bien comunicados fuera de la M-30, por debajo. Frente a un neto de 3.015,85 €, ese alquiler se lleva el 36,5 %: alto, pero lejos del 45–50 % de París o Londres.',
-            'El resto de la cesta mensual suma unos 895 €: 260 € de alimentación, 170 € de restaurantes, 160 € de suministros (luz, agua, calefacción), 35 € de internet, 20 € de móvil, 55 € de transporte — el abono mensual madrileño —, 25 € de salud y 170 € de ocio. En total, 1.995 € al mes de gasto típico para una persona sola que alquila. Son cifras de referencia: compartir piso o elegir un distrito más barato las reduce mucho.',
+            'El alquiler manda. Nuestro dato de referencia para Madrid, derivado de la media de oferta de idealista de septiembre de 2026 (23,4 €/m², nivel 2/derivado), sitúa un piso de 50 m² en 1.170 € al mes (el de 70 m² derivaría a 1.638 €, probablemente sobreestimado por el sesgo de los pisos pequeños). Salamanca o Chamberí quedan por encima; los distritos bien comunicados fuera de la M-30, por debajo. Frente a un neto de 3.015,85 €, ese alquiler se lleva el 38,8 %: alto, pero lejos del 45–50 % de París o Londres.',
+            'El resto de la cesta mensual suma unos 895 €: 260 € de alimentación, 170 € de restaurantes, 160 € de suministros (luz, agua, calefacción), 35 € de internet, 20 € de móvil, 55 € de transporte — el abono mensual madrileño —, 25 € de salud y 170 € de ocio. En total, 2.065 € al mes de gasto típico para una persona sola que alquila. Son cifras de referencia: compartir piso o elegir un distrito más barato las reduce mucho.',
           ],
         },
         {
           heading: 'Lo que queda a fin de mes',
           paragraphs: [
-            'La resta final: 3.015,85 € de neto mensual menos 1.995 € de gastos dejan 1.020,85 € al mes, unos 12.250 € al año — una capacidad de ahorro del 33,8 % sobre el neto. Permite construir un colchón, invertir con regularidad o asumir un gasto grande sin deuda. Con 14 pagas la foto mensual es más estrecha, pero las extras devuelven el mismo total anual.',
+            'La resta final: 3.015,85 € de neto mensual menos 2.065 € de gastos dejan 950,85 € al mes, unos 11.410 € al año — una capacidad de ahorro del 31,5 % sobre el neto. Permite construir un colchón, invertir con regularidad o asumir un gasto grande sin deuda. Con 14 pagas la foto mensual es más estrecha, pero las extras devuelven el mismo total anual.',
             'Tres factores mueven este resultado: el alquiler (cada 100 € de renta son 100 € de ahorro), la comunidad autónoma (883 € al año entre Madrid y Cataluña) y el bruto negociado: por encima de esta base, cada 1.000 € extra dejan unos 599 € netos tras la Seguridad Social (6,50 %) y el IRPF al marginal combinado del 35,9 %. Quien conoce estas palancas negocia con ventaja.',
           ],
         },

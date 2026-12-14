@@ -35,11 +35,13 @@ export const PLATFORM_IDENTITY = {
   productionApp: 'https://www.livworthy.com',
   publisher: 'LivWorthy',
   mission:
-    'To provide transparent, deterministic, and verifiable financial living intelligence without advertising distortion, AI hallucinations, or synthetic approximations.',
+    'To provide transparent, deterministic, and verifiable financial living intelligence without advertising influence on figures, AI hallucinations, or synthetic approximations.',
+  founder: 'Nick Rio',
+  headquarters: 'New York, United States',
   zeroAiMathPolicy:
     'Tax calculations are executed by deterministic code operating on official statutory tables. Cost-of-living baskets are LivWorthy modeled estimates (labelled as such, with per-category sources where available) and currency conversion uses a dated FX snapshot.',
   privacyCommitment:
-    'Anonymous by design. LivWorthy does not require user registration or account credentials for calculations, and processes scenarios client-side or ephemerally. Email addresses are collected only when a visitor explicitly subscribes to the monthly updates list or submits a data-correction report.',
+    'No account is required for calculations, and salary scenarios are processed in your browser or ephemerally rather than saved to a user profile. We do collect an email address when you explicitly subscribe to the weekly newsletter or write to us, and — only with the consent described in our Privacy and Cookie Policies — analytics and advertising partners such as Google and Microsoft may set cookies or similar identifiers.',
 };
 
 export const CORE_GLOSSARY: GlossaryTerm[] = [
@@ -268,30 +270,6 @@ export const CORRECTIONS_LOG = [
     summary:
       'Full calculator data audit and fix phase: COL engine no longer substitutes the NYC basket for benchmark-less cities; Singapore CPF modelled with citizen/PR toggle; Netherlands 2026 Box 1 and 30% ruling corrected (€5,240/mo); US state payroll levies (CA SDI, WA PFML/Cares, MA PFML, NY PFL) and NYC school tax credit added (NYC $100K net $5,894/mo); Zurich cantonal Grundtarif model; India guide figures sourced from Finance Act 2025; modeled living-cost baskets and reports relabelled as estimates.',
     sourceReference: 'Official sources per jurisdiction; see evidence registry CORRECTED 7 Dec 2026 notes',
-    status: 'VERIFIED_AND_DEPLOYED',
-  },
-  {
-    id: 'corr-2024-001',
-    date: '2024-11-15',
-    jurisdiction: 'United States (Federal)',
-    summary: 'Adjusted standard deduction and tax bracket thresholds for single filers to match IRS 2024 inflation adjustments.',
-    sourceReference: 'IRS Rev. Proc. 2023-34 / IRS Newsroom',
-    status: 'VERIFIED_AND_DEPLOYED',
-  },
-  {
-    id: 'corr-2024-002',
-    date: '2024-07-01',
-    jurisdiction: 'Australia',
-    summary: 'Implemented Australian Stage 3 revised personal income tax rate schedules effective July 1, 2024.',
-    sourceReference: 'ATO Treasury Laws Amendment Act 2024',
-    status: 'VERIFIED_AND_DEPLOYED',
-  },
-  {
-    id: 'corr-2024-003',
-    date: '2024-04-06',
-    jurisdiction: 'United Kingdom',
-    summary: 'Updated Class 1 National Insurance employee primary contribution rate to 8% following Chancellor Spring Budget enactment.',
-    sourceReference: 'HMRC National Insurance Guidelines 2024/25',
     status: 'VERIFIED_AND_DEPLOYED',
   },
 ];

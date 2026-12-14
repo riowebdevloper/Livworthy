@@ -11,7 +11,7 @@ const STORAGE_KEY = 'livworthy_cookie_consent';
 export function CookieConsentBanner() {
   const [isOpen, setIsOpen] = useState(false);
   const [showPreferences, setShowPreferences] = useState(false);
-  const [analyticsEnabled, setAnalyticsEnabled] = useState(true);
+  const [analyticsEnabled, setAnalyticsEnabled] = useState(false);
   const [marketingEnabled, setMarketingEnabled] = useState(false);
 
   useEffect(() => {
@@ -31,7 +31,7 @@ export function CookieConsentBanner() {
         const stored = localStorage.getItem(STORAGE_KEY);
         if (stored) {
           const parsed = JSON.parse(stored) as CookieConsentState;
-          setAnalyticsEnabled(parsed.analytics ?? true);
+          setAnalyticsEnabled(parsed.analytics ?? false);
           setMarketingEnabled(parsed.marketing ?? false);
         }
       } catch {}
@@ -112,7 +112,12 @@ export function CookieConsentBanner() {
               </h2>
             </div>
             <p className="text-xs text-slate-300 leading-tight">
-              Essential storage used for calculations. Analytics optional under GDPR & Consent Mode v2.
+              We use essential storage for calculations and language preferences. With your consent, we and
+              partners such as Google also use analytics and advertising cookies — including cookies that
+              can personalise ads — to measure traffic and fund the free tools. Read our{' '}
+              <a href="/privacy" className="underline underline-offset-2 hover:text-emerald-300">Privacy Policy</a>{' '}
+              and{' '}
+              <a href="/cookie-policy" className="underline underline-offset-2 hover:text-emerald-300">Cookie Policy</a>.
             </p>
           </div>
 
@@ -210,6 +215,9 @@ export function CookieConsentBanner() {
               <div className="flex items-center gap-4 text-xs text-slate-400">
                 <a href="/privacy" className="hover:text-emerald-400 underline underline-offset-2">
                   Privacy Policy
+                </a>
+                <a href="/cookie-policy" className="hover:text-emerald-400 underline underline-offset-2">
+                  Cookie Policy
                 </a>
                 <a href="/data-policy" className="hover:text-emerald-400 underline underline-offset-2">
                   Data Policy

@@ -3,6 +3,18 @@ import type { SeoPage } from './seo-generators-content';
 import { TOOLS } from '../src/data/tools';
 import { shareDownloadUi } from './share-ui';
 import { newsletterBlock } from './adopt-pages';
+import { FEATURED_IMAGES } from '../src/data/featured-images';
+import { BLOG_POSTS } from '../src/data/blog-posts';
+import {
+  articleRailsAssets,
+  capLinks,
+  DEFAULT_CALCULATORS,
+  DEFAULT_GUIDES,
+  headingIds,
+  latestNewsLinks,
+  renderLeftRail,
+  renderRightRail,
+} from './article-rails';
 
 /**
  * Content-section pages (/business, /jobs, /rent, /tax + /<section>/<slug>)
@@ -26,15 +38,15 @@ function escapeHtml(str: string): string {
 
 /**
  * Render a paragraph/bullet with inline links. Authors write links in the
- * article data as [anchor text](url) — only https:// external URLs and
+ * article data as [anchor text](url) — only http(s):// external URLs and
  * root-relative internal paths are honoured; anything else stays plain text.
  * External links open in a new tab with rel="noopener noreferrer".
  */
 function renderInline(text: string): string {
   return escapeHtml(text).replace(
-    /\[([^\]]+)\]\((https:\/\/[^\s)]+|\/[^\s)]*)\)/g,
+    /\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/[^\s)]*)\)/g,
     (_m, label: string, url: string) => {
-      const external = url.startsWith('https://');
+      const external = url.startsWith('http://') || url.startsWith('https://');
       const attrs = external ? ' target="_blank" rel="noopener noreferrer"' : '';
       return `<a href="${url}" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2 hover:decoration-[#167D75]"${attrs}>${label}</a>`;
     },
@@ -393,6 +405,10 @@ function createSectionArticlePage(
   article: SectionArticle,
 ): SeoPage {
   const articleUrl = `${baseUrl}/${section.slug}/${article.slug}`;
+  const featured =
+    FEATURED_IMAGES[`/${section.slug}/${article.slug}`] ??
+    FEATURED_IMAGES[`/${section.slug}`] ??
+    FEATURED_IMAGES['/'];
 
   const structuredData = {
     '@context': 'https://schema.org',
@@ -413,6 +429,12 @@ function createSectionArticlePage(
         url: articleUrl,
         datePublished: article.date,
         dateModified: article.date,
+        image: {
+          '@type': 'ImageObject',
+          url: `${baseUrl}${featured.src}`,
+          width: featured.width,
+          height: featured.height,
+        },
         articleSection: section.navLabel,
         author: {
           '@type': 'Organization',
@@ -430,9 +452,51 @@ function createSectionArticlePage(
     ],
   };
 
+  const ids = headingIds(article.sections.map((sec) => sec.heading));
+  const calculators = capLinks(
+    [
+      ...article.related.filter((r) => r.kind === 'calculator'),
+      ...TOOLS.filter((t) => t.section === section.slug).map((t) => ({
+        label: t.name,
+        href: `/tools/${t.slug}`,
+      })),
+      ...DEFAULT_CALCULATORS,
+    ],
+    4,
+  );
+  const guides = capLinks(
+    [
+      ...article.related.filter((r) => r.kind !== 'calculator'),
+      ...DEFAULT_GUIDES,
+    ],
+    4,
+  );
+  const siblings = [...section.articles]
+    .filter((a) => a.slug !== article.slug)
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .map((a) => ({
+      label: a.title,
+      href: `/${section.slug}/${a.slug}`,
+      meta: `${section.navLabel} • ${formatDate(a.date)}`,
+    }));
+  const blogLinks = [...BLOG_POSTS]
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .map((post) => ({
+      label: post.title,
+      href: `/blog/${post.slug}`,
+      meta: `${post.category} • ${formatDate(post.date)}`,
+    }));
+  const relatedArticles = capLinks([...siblings, ...blogLinks], 5);
+
   const body = `
     <div class="min-h-screen bg-[#F7F8F5]">
-      <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+      <div class="lw-article-layout">
+      ${renderLeftRail({
+        contents: article.sections.map((sec, i) => ({ id: ids[i], label: sec.heading })),
+        calculators,
+        guides,
+      })}
+      <article class="lw-article-centre py-10 sm:py-12">
         <nav aria-label="Breadcrumb" class="text-xs text-[#60706D] mb-6">
           <a href="/" class="hover:text-[#167D75]">Home</a> /
           <a href="/${section.slug}" class="hover:text-[#167D75]">${escapeHtml(section.navLabel)}</a> /
@@ -466,13 +530,13 @@ function createSectionArticlePage(
             : ''
         }
 
-        <nav aria-label="Table of contents" class="bg-[#FFFFFF] border border-[#DCE3E0] p-6 mb-12">
+        <nav aria-label="Table of contents" class="lw-mobile-toc bg-[#FFFFFF] border border-[#DCE3E0] p-6 mb-12">
           <h2 class="text-sm font-bold text-[#102A2E] mb-3">In this guide</h2>
           <ol class="list-decimal pl-5 space-y-1 text-sm">
             ${article.sections
               .map(
                 (sec, i) =>
-                  `<li><a href="#section-${i + 1}" class="text-[#167D75] font-medium hover:underline">${escapeHtml(sec.heading)}</a></li>`,
+                  `<li><a href="#${ids[i]}" class="text-[#167D75] font-medium hover:underline">${escapeHtml(sec.heading)}</a></li>`,
               )
               .join('')}
           </ol>
@@ -481,8 +545,8 @@ function createSectionArticlePage(
         ${article.sections
           .map(
             (sec, i) => `
-        <section class="mb-8" id="section-${i + 1}">
-          <h2 class="text-2xl font-bold text-[#102A2E] mb-3">${escapeHtml(sec.heading)}</h2>
+        <section class="mb-8">
+          <h2 id="${ids[i]}" class="text-2xl font-bold text-[#102A2E] mb-3">${escapeHtml(sec.heading)}</h2>
           ${sec.paragraphs.map((para) => `<p class="text-[15px] text-[#334D4A] leading-relaxed mb-3">${renderInline(para)}</p>`).join('')}
           ${
             sec.bullets && sec.bullets.length > 0
@@ -526,10 +590,6 @@ function createSectionArticlePage(
             : ''
         }
 
-        ${relatedToolsBlock(section)}
-        ${otherSectionsNav(section)}
-        <div class="mt-12">${newsletterBlock()}</div>
-
         <footer class="mt-12 pt-6 border-t border-slate-200 flex flex-wrap gap-4 text-xs font-semibold text-teal-800">
           <a href="/${section.slug}" class="hover:underline">← All ${escapeHtml(section.navLabel)} guides</a>
           <a href="/methodology" class="hover:underline">Calculation Methodology →</a>
@@ -538,6 +598,17 @@ function createSectionArticlePage(
           <a href="/how-we-make-money" class="hover:underline">How We Make Money →</a>
         </footer>
       </article>
+      ${renderRightRail({
+        related: relatedArticles,
+        news: latestNewsLinks(`/${section.slug}/${article.slug}`),
+      })}
+      </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-4">
+        ${relatedToolsBlock(section)}
+        ${otherSectionsNav(section)}
+        <div class="mt-12">${newsletterBlock()}</div>
+      </div>
+      ${articleRailsAssets()}
     </div>
     ${shareDownloadUi()}
   `;

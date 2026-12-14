@@ -77,7 +77,7 @@ function formatText(raw: string): string {
 export function renderFormattedContent(text: string, collectedSourceIds?: string[]): string {
   if (!text) return '';
 
-  const linkRegex = /\[([^\]]+)\]\(((?:source:[a-z0-9_-]+)|(?:https:\/\/[^\s)]+)|(?:\/[a-zA-Z0-9_\-\/]*))\)/g;
+  const linkRegex = /\[([^\]]+)\]\(((?:source:[a-z0-9_-]+)|(?:https?:\/\/[^\s)]+)|(?:\/[a-zA-Z0-9_\-\/?=&%#.+]*))\)/g;
   let result = '';
   let lastIndex = 0;
   let match: RegExpExecArray | null;

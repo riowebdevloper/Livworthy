@@ -50,6 +50,37 @@ import {
 
 const BASE_URL = 'https://www.livworthy.com';
 
+// Brand facts (Nick, confirmed): founded 2025, HQ New York, United States,
+// founder Nick Rio. sameAs mirrors the verified footer social profiles.
+const ORG_SAME_AS = [
+  'https://www.youtube.com/@livworthyglobal',
+  'https://www.instagram.com/livworthyglobal',
+  'https://www.facebook.com/profile.php?id=61595236532430',
+  'https://www.pinterest.com/livworthyglobal/',
+  'https://www.tiktok.com/@livworthyglobal',
+  'https://www.reddit.com/user/livworthyglobal/',
+  'https://www.quora.com/profile/Livworthyglobal',
+  'https://x.com/JamesRio7y',
+];
+const ORG_CONTACT_POINTS = [
+  { '@type': 'ContactPoint', email: 'contact@livworthy.com', contactType: 'customer support' },
+  { '@type': 'ContactPoint', email: 'editorial@livworthy.com', contactType: 'editorial' },
+  { '@type': 'ContactPoint', email: 'corrections@livworthy.com', contactType: 'data corrections' },
+  { '@type': 'ContactPoint', email: 'privacy@livworthy.com', contactType: 'privacy' },
+];
+const ORG_IDENTITY = {
+  founder: { '@type': 'Person', name: 'Nick Rio' },
+  foundingDate: '2025',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'New York',
+    addressRegion: 'NY',
+    addressCountry: 'US',
+  },
+  sameAs: ORG_SAME_AS,
+  contactPoint: ORG_CONTACT_POINTS,
+};
+
 interface SeoPage {
   relativePath: string; // e.g. 'countries/us/index.html'
   canonicalUrl: string; // e.g. 'https://www.livworthy.com/countries/us'
@@ -245,6 +276,7 @@ export function runSeoGenerator() {
         url: `${BASE_URL}/`,
         logo: `${BASE_URL}/logo.png`,
         description: PLATFORM_IDENTITY.coreDefinition,
+        ...ORG_IDENTITY,
         publishingPrinciples: `${BASE_URL}/editorial-policy`,
         correctionsPolicy: `${BASE_URL}/corrections`,
       },
@@ -481,7 +513,7 @@ export function runSeoGenerator() {
                   </div>
                   <div class="text-left sm:text-right shrink-0">
                     <span class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#167D75]">+$19,919</span>
-                    <span class="text-sm font-bold text-[#60706D] block mt-0.5">+$1,647 / month</span>
+                    <span class="text-sm font-bold text-[#60706D] block mt-0.5">+$1,573 / month</span>
                   </div>
                 </div>
               </div>
@@ -805,8 +837,12 @@ export function runSeoGenerator() {
                 <li><a href="/sources" class="min-h-[24px] py-1 flex items-center hover:text-[#102A2E] underline">Sources & Evidence Registry</a></li>
                 <li><a href="/about" class="min-h-[24px] py-1 flex items-center hover:text-[#102A2E]">About LivWorthy</a></li>
                 <li><a href="/editorial-policy" class="min-h-[24px] py-1 flex items-center hover:text-[#102A2E]">Editorial & Verification Policy</a></li>
-                <li><a href="/data-policy" class="min-h-[44px] sm:min-h-[24px] py-2 sm:py-1 flex items-center hover:text-[#102A2E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75] rounded">Data Policy (Zero PII & Zero Fabrication)</a></li>
+                <li><a href="/data-policy" class="min-h-[44px] sm:min-h-[24px] py-2 sm:py-1 flex items-center hover:text-[#102A2E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75] rounded">Data Policy</a></li>
+                <li><a href="/corrections" class="min-h-[44px] sm:min-h-[24px] py-2 sm:py-1 flex items-center hover:text-[#102A2E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75] rounded">Corrections</a></li>
+                <li><a href="/how-we-make-money" class="min-h-[44px] sm:min-h-[24px] py-2 sm:py-1 flex items-center hover:text-[#102A2E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75] rounded">How We Make Money</a></li>
                 <li><a href="/privacy" class="min-h-[44px] sm:min-h-[24px] py-2 sm:py-1 flex items-center hover:text-[#102A2E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75] rounded">Privacy Policy</a></li>
+                <li><a href="/terms" class="min-h-[44px] sm:min-h-[24px] py-2 sm:py-1 flex items-center hover:text-[#102A2E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75] rounded">Terms</a></li>
+                <li><a href="/cookie-policy" class="min-h-[44px] sm:min-h-[24px] py-2 sm:py-1 flex items-center hover:text-[#102A2E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75] rounded">Cookie Policy</a></li>
                 <li><a href="/contact" class="min-h-[44px] sm:min-h-[24px] py-2 sm:py-1 flex items-center hover:text-[#102A2E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75] rounded">Contact</a></li>
               </ul>
             </div>
@@ -854,7 +890,7 @@ export function runSeoGenerator() {
           </div>
 
           <div class="border-t border-[#DCE3E0] mt-8 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-[#60706D] gap-3">
-            <p>© ${new Date().getFullYear()} LivWorthy Inc. All rights reserved.</p>
+            <p>© ${new Date().getFullYear()} LivWorthy. All rights reserved.</p>
             <p>Figures verified against official sources · 2027–28 data</p>
             <nav aria-label="Legal and policy links" class="flex flex-wrap items-center justify-center sm:justify-end gap-x-2 sm:gap-x-3 gap-y-2 text-xs">
               <a href="/about" class="inline-flex items-center min-h-[40px] sm:min-h-0 py-2 sm:py-0 px-1.5 sm:px-0 hover:underline hover:text-[#167D75] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75] rounded">About</a>
@@ -873,7 +909,13 @@ export function runSeoGenerator() {
               <span class="hidden sm:inline" aria-hidden="true">·</span>
               <a href="/privacy" class="inline-flex items-center min-h-[40px] sm:min-h-0 py-2 sm:py-0 px-1.5 sm:px-0 hover:underline hover:text-[#167D75] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75] rounded">Privacy Policy</a>
               <span class="hidden sm:inline" aria-hidden="true">·</span>
+              <a href="/how-we-make-money" class="inline-flex items-center min-h-[40px] sm:min-h-0 py-2 sm:py-0 px-1.5 sm:px-0 hover:underline hover:text-[#167D75] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75] rounded">How We Make Money</a>
+              <span class="hidden sm:inline" aria-hidden="true">·</span>
+              <a href="/cookie-policy" class="inline-flex items-center min-h-[40px] sm:min-h-0 py-2 sm:py-0 px-1.5 sm:px-0 hover:underline hover:text-[#167D75] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75] rounded">Cookie Policy</a>
+              <span class="hidden sm:inline" aria-hidden="true">·</span>
               <a href="/contact" class="inline-flex items-center min-h-[40px] sm:min-h-0 py-2 sm:py-0 px-1.5 sm:px-0 hover:underline hover:text-[#167D75] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75] rounded">Contact</a>
+              <span class="hidden sm:inline" aria-hidden="true">·</span>
+              <button type="button" data-lw-cookie-preferences class="inline-flex items-center min-h-[40px] sm:min-h-0 py-2 sm:py-0 px-1.5 sm:px-0 hover:underline hover:text-[#167D75] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75] rounded">Cookie Preferences</button>
             </nav>
           </div>
         </div>
@@ -2221,56 +2263,93 @@ function createDirectoryPages(): SeoPage[] {
 
 function createTransparencyPages(): SeoPage[] {
   const pages: SeoPage[] = [];
+  const UPDATED = 'December 14, 2026';
+  const link = 'text-[#167D75] underline font-medium';
+  const trustLinks = `
+        <div class="mt-10 pt-6 border-t border-slate-200 flex flex-wrap gap-4 text-sm font-semibold text-teal-800">
+          <a href="/about" class="hover:underline">About LivWorthy →</a>
+          <a href="/methodology" class="hover:underline">Calculation Methodology →</a>
+          <a href="/sources" class="hover:underline">Verified Sources Registry →</a>
+          <a href="/editorial-policy" class="hover:underline">Editorial Policy →</a>
+          <a href="/corrections" class="hover:underline">Corrections &amp; Feedback →</a>
+          <a href="/how-we-make-money" class="hover:underline">How We Make Money →</a>
+          <a href="/privacy" class="hover:underline">Privacy Policy →</a>
+          <a href="/cookie-policy" class="hover:underline">Cookie Policy →</a>
+          <a href="/contact" class="hover:underline">Contact →</a>
+        </div>`;
 
   // /about
   pages.push({
     relativePath: 'about/index.html',
     canonicalUrl: `${BASE_URL}/about`,
-    title: 'About LivWorthy — Global Income & Living Intelligence',
-    description: 'Learn about LivWorthy, our organizational charter, deterministic financial methodology, and mission to deliver transparent income intelligence.',
+    title: 'About LivWorthy — Founded 2025, New York | Salary & Cost of Living',
+    description:
+      'LivWorthy was founded in 2025 by Nick Rio and is headquartered in New York, United States. Salary-after-tax and cost-of-living calculators and guides built on verified official sources.',
     robots: 'index, follow',
     priority: 0.8,
     changefreq: 'monthly',
     structuredData: {
       '@context': 'https://schema.org',
-      '@type': 'AboutPage',
-      name: 'About LivWorthy',
-      url: `${BASE_URL}/about`,
-      description: PLATFORM_IDENTITY.coreDefinition,
-      publisher: { '@id': `${BASE_URL}/#organization` },
+      '@graph': [
+        {
+          '@type': 'AboutPage',
+          name: 'About LivWorthy',
+          url: `${BASE_URL}/about`,
+          description: PLATFORM_IDENTITY.coreDefinition,
+          publisher: { '@id': `${BASE_URL}/#organization` },
+          mainEntity: { '@id': `${BASE_URL}/#organization` },
+        },
+        {
+          '@type': 'Organization',
+          '@id': `${BASE_URL}/#organization`,
+          name: 'LivWorthy',
+          url: `${BASE_URL}/`,
+          logo: `${BASE_URL}/logo.png`,
+          description: PLATFORM_IDENTITY.coreDefinition,
+          ...ORG_IDENTITY,
+        },
+      ],
     },
     bodyContent: `
       <article class="max-w-4xl mx-auto px-4 py-8">
         <nav aria-label="Breadcrumb" class="text-sm text-slate-500 mb-6"><a href="/" class="hover:text-teal-700">Home</a> / <span class="text-slate-800 font-bold">About</span></nav>
         <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight">About LivWorthy</h1>
         <p class="mt-3 text-lg text-slate-700 leading-relaxed font-medium">${PLATFORM_IDENTITY.coreDefinition}</p>
-        
-        <section class="mt-8 p-6 bg-slate-50 rounded-2xl border border-slate-200 space-y-3">
-          <h2 class="text-xl font-bold text-[#102A2E]">Our Core Mission</h2>
-          <p class="text-sm text-slate-700 leading-relaxed">${PLATFORM_IDENTITY.mission}</p>
+        <p class="mt-2 text-xs text-slate-500">Last updated ${UPDATED}</p>
+
+        <section class="mt-8 p-6 bg-slate-50 border border-slate-200 space-y-3">
+          <h2 class="text-xl font-bold text-[#102A2E]">Who runs LivWorthy</h2>
+          <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-slate-700">
+            <div><dt class="font-bold text-[#102A2E]">Founder &amp; editor</dt><dd class="mt-1">Nick Rio</dd></div>
+            <div><dt class="font-bold text-[#102A2E]">Founded</dt><dd class="mt-1">2025</dd></div>
+            <div><dt class="font-bold text-[#102A2E]">Headquarters</dt><dd class="mt-1">New York, United States</dd></div>
+            <div><dt class="font-bold text-[#102A2E]">Contact</dt><dd class="mt-1"><a href="mailto:contact@livworthy.com" class="${link}">contact@livworthy.com</a> · <a href="/contact" class="${link}">all contact options</a></dd></div>
+          </dl>
+          <p class="text-sm text-slate-700 leading-relaxed">LivWorthy is an independent publication founded and edited by Nick Rio. Editorial decisions, calculator data and corrections are his responsibility; the named editor for everything on this site is Nick Rio.</p>
         </section>
 
         <section class="mt-8 space-y-4 text-sm text-slate-700 leading-relaxed">
-          <h2 class="text-xl font-bold text-[#102A2E]">Why LivWorthy Exists</h2>
-          <p>Gross compensation numbers are deceptive. A nominal $120,000 salary in one jurisdiction can produce vastly different discretionary lifestyle outcomes compared to €80,000 or £75,000 elsewhere once statutory payroll withholdings, progressive regional income taxes, mandatory social insurance, and metro-specific rent costs are accounted for.</p>
-          <p>LivWorthy replaces anecdotal internet estimates with deterministic, mathematical modeling rooted in official government gazettes, statutory tax brackets, and fair-market housing benchmarks.</p>
+          <h2 class="text-xl font-bold text-[#102A2E]">What LivWorthy does</h2>
+          <p>Gross compensation numbers are deceptive. A nominal $120,000 salary in one jurisdiction can produce a very different life compared with €80,000 or £75,000 elsewhere once statutory payroll withholdings, progressive regional income taxes, mandatory social insurance, and city-specific rent are accounted for. LivWorthy answers the question underneath every job offer and relocation: what is this income really worth, in this place?</p>
+          <p>The site combines three things. First, <a href="/tools" class="${link}">calculators</a> — salary after tax, salary needed, cost of living, city comparison, rent affordability, budgeting and more — that run deterministic engines on official statutory tables. Second, city, country, state and profession guides that put a specific salary in a specific place and show the full monthly math. Third, everyday-money sections covering rent, jobs, tax, business, saving, debt, family, health, education and travel, plus a <a href="/blog" class="${link}">blog</a> and verified news on tax and rent changes.</p>
+          <p>${PLATFORM_IDENTITY.mission}</p>
+        </section>
+
+        <section class="mt-8 space-y-4 text-sm text-slate-700 leading-relaxed">
+          <h2 class="text-xl font-bold text-[#102A2E]">Editorial approach</h2>
+          <p>Every figure we publish carries its year and a source link at the exact claim. Current guides target 2027–28; 2026 and earlier figures appear only where they are labelled as the computation vintage or in the <a href="/archive" class="${link}">Archive</a>. Where a cost-of-living basket is a LivWorthy modelled estimate rather than a directly sourced statistic, it is labelled as an estimate. Where we cannot verify a figure, we do not publish it as fact.</p>
+          <p>Calculations are never produced by a language model: tax and living-cost math runs in deterministic code, and AI assistance in research and drafting is disclosed and human-reviewed under our <a href="/editorial-policy" class="${link}">editorial policy</a>. Errors, when found, are fixed and recorded in the public <a href="/corrections" class="${link}">corrections log</a>. How the site earns money — advertising and disclosed affiliate links — and why advertisers cannot influence figures is explained in <a href="/how-we-make-money" class="${link}">how we make money</a>.</p>
         </section>
 
         <section class="mt-8 space-y-3">
-          <h2 class="text-xl font-bold text-[#102A2E]">Algorithmic Principles</h2>
+          <h2 class="text-xl font-bold text-[#102A2E]">Algorithmic principles</h2>
           <ul class="list-disc pl-5 text-sm text-slate-700 space-y-2">
-            <li><strong>Zero-AI Financial Calculations:</strong> All tax brackets and living expense sums are evaluated by deterministic source code. Generative LLMs are never permitted to calculate monetary values.</li>
-            <li><strong>Minor-Unit Integer Arithmetic:</strong> Currency is stored in integer minor units (cents, pence, fils) to avoid floating-point errors.</li>
-            <li><strong>Anonymous by Design:</strong> Scenarios do not require user accounts, emails, or personal identifiers.</li>
+            <li><strong>Deterministic calculations:</strong> ${PLATFORM_IDENTITY.zeroAiMathPolicy}</li>
+            <li><strong>Minor-unit integer arithmetic:</strong> currency is handled in integer minor units (cents, pence, fils) to avoid floating-point errors.</li>
+            <li><strong>No account needed:</strong> calculators work without registration; scenarios run in your browser. What we do collect — newsletter email, and consent-based analytics and advertising cookies — is set out in the <a href="/privacy" class="${link}">Privacy Policy</a>.</li>
           </ul>
         </section>
-
-        <div class="mt-10 pt-6 border-t border-slate-200 flex flex-wrap gap-4 text-sm font-semibold text-teal-800">
-          <a href="/methodology" class="hover:underline">Calculation Methodology →</a>
-          <a href="/sources" class="hover:underline">Verified Sources Registry →</a>
-          <a href="/editorial-policy" class="hover:underline">Editorial Policy →</a>
-          <a href="/corrections" class="hover:underline">Corrections & Feedback →</a>
-        </div>
+        ${trustLinks}
       </article>
     `,
   });
@@ -2280,7 +2359,7 @@ function createTransparencyPages(): SeoPage[] {
     relativePath: 'methodology/index.html',
     canonicalUrl: `${BASE_URL}/methodology`,
     title: 'Calculation Methodology & Financial Standards | LivWorthy',
-    description: 'Detailed explanation of LivWorthy deterministic calculation engine, statutory tax schedules, minor-unit money arithmetic, and inverse solvers.',
+    description: 'How LivWorthy calculates take-home pay and living costs: deterministic engines, statutory tax schedules, assumptions, limitations, update cadence and the 2027–28 data-year policy.',
     robots: 'index, follow',
     priority: 0.8,
     changefreq: 'monthly',
@@ -2290,43 +2369,68 @@ function createTransparencyPages(): SeoPage[] {
       name: 'LivWorthy Calculation Methodology',
       url: `${BASE_URL}/methodology`,
       description: 'Deterministic financial living intelligence architecture',
+      publisher: { '@id': `${BASE_URL}/#organization` },
     },
     bodyContent: `
       <article class="max-w-4xl mx-auto px-4 py-8">
         <nav aria-label="Breadcrumb" class="text-sm text-slate-500 mb-6"><a href="/" class="hover:text-teal-700">Home</a> / <span class="text-slate-800 font-bold">Methodology</span></nav>
-        <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E]">Calculation Methodology & Standards</h1>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E]">Calculation Methodology &amp; Standards</h1>
         <p class="mt-2 text-slate-600">Deterministic, reproducible, and verifiable financial living intelligence.</p>
+        <p class="mt-2 text-xs text-slate-500">Maintained by Nick Rio, founder and editor · Last updated ${UPDATED}</p>
 
-        <section class="mt-8 p-6 bg-teal-50 border border-teal-200 rounded-2xl space-y-2">
-          <h2 class="text-lg font-bold text-teal-900">Zero-AI Financial Calculation Rule</h2>
+        <section class="mt-8 p-6 bg-teal-50 border border-teal-200 space-y-2">
+          <h2 class="text-lg font-bold text-teal-900">Deterministic calculation rule</h2>
           <p class="text-sm text-teal-950 leading-relaxed">${PLATFORM_IDENTITY.zeroAiMathPolicy}</p>
         </section>
 
         <section class="mt-8 space-y-4 text-sm text-slate-700 leading-relaxed">
-          <h2 class="text-xl font-bold text-[#102A2E]">The Calculation Pipeline</h2>
-          <div class="p-4 bg-white border border-slate-200 rounded-xl font-mono text-xs text-slate-800 space-y-1">
+          <h2 class="text-xl font-bold text-[#102A2E]">The calculation pipeline</h2>
+          <div class="p-4 bg-white border border-slate-200 font-mono text-xs text-slate-800 space-y-1">
             <div>Gross Cash Compensation</div>
             <div class="text-teal-700">  ↓ Statutory Tax Engine (Federal + Regional/State + Municipal + Social Contributions)</div>
             <div>Statutory Net Take-Home Pay</div>
-            <div class="text-teal-700">  ↓ Housing Benchmark (HUD FMR / Local Rental Census)</div>
+            <div class="text-teal-700">  ↓ Housing Benchmark (sourced median / fair-market rent for the city)</div>
             <div>Net Income After Shelter</div>
-            <div class="text-teal-700">  ↓ Essential Living Costs Basket (BLS CEX / Eurostat Weights)</div>
-            <div class="font-bold text-teal-800">Uncommitted Disposable Cash & Savings Capacity</div>
+            <div class="text-teal-700">  ↓ Essential Living Costs Basket (food, transport, bills, health, essentials)</div>
+            <div class="font-bold text-teal-800">Uncommitted Disposable Cash &amp; Savings Capacity</div>
           </div>
+          <p>To answer “what salary do I need to live in London or New York?”, LivWorthy also runs the pipeline backwards: a bounded inverse solver finds the gross salary that covers target housing, living costs and a desired savings amount through the same progressive tax brackets.</p>
+        </section>
+
+        <section class="mt-8 space-y-3 text-sm text-slate-700 leading-relaxed">
+          <h2 class="text-xl font-bold text-[#102A2E]">Assumptions</h2>
+          <ul class="list-disc pl-5 space-y-2">
+            <li><strong>Standard cases:</strong> worked examples assume a single filer taking the standard deduction or personal allowance, employed (not self-employed), resident for tax in the stated place, unless the page says otherwise.</li>
+            <li><strong>Cash salary only:</strong> bonuses, equity and non-cash benefits are excluded from take-home math unless a page explicitly includes them; employer pension contributions paid on top of salary are noted separately.</li>
+            <li><strong>One defined basket:</strong> living-cost baskets describe a defined household (stated on the page — usually a single person in a one-bedroom home). Your household, neighbourhood and habits will differ.</li>
+            <li><strong>Currency conversion:</strong> cross-currency comparisons use a dated foreign-exchange snapshot, labelled with its date on the page; rates move, so converted figures are a snapshot, not a live quote.</li>
+          </ul>
+        </section>
+
+        <section class="mt-8 space-y-3 text-sm text-slate-700 leading-relaxed">
+          <h2 class="text-xl font-bold text-[#102A2E]">Limitations</h2>
+          <ul class="list-disc pl-5 space-y-2">
+            <li>Results are estimates for planning, not personal tax, legal or financial advice; individual deductions, residency rules, visa status and employer schemes change outcomes.</li>
+            <li>Flagship city baskets use directly sourced rents and costs; other city baskets are LivWorthy modelled estimates and are labelled as estimates until replaced with sourced data.</li>
+            <li>Tax law changes during the year. A figure is only as current as its labelled year and source date.</li>
+            <li>Median rents and costs describe the middle of a market, not any specific listing or household.</li>
+          </ul>
+        </section>
+
+        <section class="mt-8 space-y-3 text-sm text-slate-700 leading-relaxed">
+          <h2 class="text-xl font-bold text-[#102A2E]">Data years and update cadence</h2>
+          <p>Current guides and calculators target <strong>2027–28</strong>, and every figure is labelled with its year. Where a computation uses the latest verified statutory tables (for example 2026 rates applied to 2027 planning), the page states that vintage explicitly. Figures for 2026 and earlier live only in the labelled <a href="/archive" class="${link}">Archive</a> or as clearly dated historical context.</p>
+          <p>Tax schedules are reviewed when authorities publish new tables and at least annually for each supported jurisdiction; rent and cost benchmarks are refreshed as new official releases land; flagship city data is re-verified in batches. Corrections between scheduled reviews are made as soon as a discrepancy is verified and recorded in the <a href="/corrections" class="${link}">corrections log</a>.</p>
+          <p>Sources are listed in the <a href="/sources" class="${link}">verified sources registry</a>, and the rules governing research, AI assistance and review are in the <a href="/editorial-policy" class="${link}">editorial policy</a>. This page is maintained by Nick Rio; methodology questions go to <a href="mailto:editorial@livworthy.com" class="${link}">editorial@livworthy.com</a>.</p>
         </section>
 
         <section class="mt-8 space-y-3">
-          <h2 class="text-xl font-bold text-[#102A2E]">Inverse Solver Engine (Salary Needed)</h2>
-          <p class="text-sm text-slate-700 leading-relaxed">To answer "What salary do I need to live in London or New York?", LivWorthy implements a bounded inverse root-finding algorithm. Given target housing, living costs, and desired savings, the engine solves backwards through the non-linear progressive tax brackets to establish the exact gross income needed.</p>
-        </section>
-
-        <section class="mt-8 space-y-3">
-          <h2 class="text-xl font-bold text-[#102A2E]">Canonical Financial Terminology</h2>
+          <h2 class="text-xl font-bold text-[#102A2E]">Canonical financial terminology</h2>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
             ${CORE_GLOSSARY.slice(0, 6)
               .map(
                 (g) => `
-                <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 text-xs">
+                <div class="p-3 bg-slate-50 border border-slate-200 text-xs">
                   <h3 class="font-bold text-slate-900">${g.term}</h3>
                   <p class="text-slate-600 mt-1">${g.shortDefinition}</p>
                 </div>
@@ -2335,6 +2439,7 @@ function createTransparencyPages(): SeoPage[] {
               .join('')}
           </div>
         </section>
+        ${trustLinks}
       </article>
     `,
   });
@@ -2353,22 +2458,23 @@ function createTransparencyPages(): SeoPage[] {
       '@type': 'WebPage',
       name: 'LivWorthy Verified Sources Registry',
       url: `${BASE_URL}/sources`,
+      publisher: { '@id': `${BASE_URL}/#organization` },
     },
     bodyContent: `
       <article class="max-w-4xl mx-auto px-4 py-8">
         <nav aria-label="Breadcrumb" class="text-sm text-slate-500 mb-6"><a href="/" class="hover:text-teal-700">Home</a> / <span class="text-slate-800 font-bold">Sources</span></nav>
-        <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E]">Verified Sources & Evidence Registry</h1>
-        <p class="mt-2 text-slate-600">Every calculation is traceable to authoritative government and statistical publications.</p>
-
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E]">Verified Sources &amp; Evidence Registry</h1>
+        <p class="mt-2 text-slate-600">Every calculation is traceable to authoritative government and statistical publications. Individual guides also link the exact source at the exact figure.</p>
+        <p class="mt-2 text-xs text-slate-500">Last updated ${UPDATED}</p>
         <section class="mt-8 space-y-4">
-          <h2 class="text-xl font-bold text-[#102A2E]">Authoritative Data Sources</h2>
+          <h2 class="text-xl font-bold text-[#102A2E]">Authoritative data sources</h2>
           <div class="grid grid-cols-1 gap-4">
             ${AUTHORITATIVE_SOURCES.map(
               (s) => `
-              <div class="p-4 bg-white border border-slate-200 rounded-xl space-y-2 shadow-xs">
+              <div class="p-4 bg-white border border-slate-200 space-y-2 shadow-xs">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <h3 class="font-bold text-slate-900 text-sm">${s.name}</h3>
-                  <span class="px-2 py-0.5 bg-teal-50 text-teal-800 text-xs font-semibold rounded">${s.tier}</span>
+                  <span class="px-2 py-0.5 bg-teal-50 text-teal-800 text-xs font-semibold">${s.tier}</span>
                 </div>
                 <p class="text-xs text-slate-600">${s.description}</p>
                 <div class="flex flex-wrap items-center justify-between text-xs text-slate-500 pt-2 border-t border-slate-100">
@@ -2380,6 +2486,7 @@ function createTransparencyPages(): SeoPage[] {
             ).join('')}
           </div>
         </section>
+        ${trustLinks}
       </article>
     `,
   });
@@ -2389,7 +2496,7 @@ function createTransparencyPages(): SeoPage[] {
     relativePath: 'editorial-policy/index.html',
     canonicalUrl: `${BASE_URL}/editorial-policy`,
     title: 'Editorial & Verification Policy | LivWorthy',
-    description: 'LivWorthy editorial guidelines, information-quality standards, and independence from advertising bias.',
+    description: 'LivWorthy editorial policy: primary sourcing, AI-use disclosure, human review by founder Nick Rio, sponsored-content rules and corrections.',
     robots: 'index, follow',
     priority: 0.7,
     changefreq: 'monthly',
@@ -2398,31 +2505,37 @@ function createTransparencyPages(): SeoPage[] {
       '@type': 'WebPage',
       name: 'LivWorthy Editorial Policy',
       url: `${BASE_URL}/editorial-policy`,
+      publisher: { '@id': `${BASE_URL}/#organization` },
     },
     bodyContent: `
       <article class="max-w-4xl mx-auto px-4 py-8">
         <nav aria-label="Breadcrumb" class="text-sm text-slate-500 mb-6"><a href="/" class="hover:text-teal-700">Home</a> / <span class="text-slate-800 font-bold">Editorial Policy</span></nav>
         <h1 class="text-3xl font-extrabold text-[#102A2E]">Editorial &amp; Information Quality Policy</h1>
+        <p class="mt-2 text-xs text-slate-500">Editor: Nick Rio, founder · Last updated ${UPDATED}</p>
         <div class="mt-6 space-y-5 text-sm text-slate-700 leading-relaxed">
-          <p>LivWorthy is committed to publishing financial living intelligence of the highest evidentiary standard. Our research focuses on global compensation, statutory taxation, and residential affordability across major metropolitan centers worldwide.</p>
-          
-          <h2 class="text-xl font-bold text-[#102A2E] mt-6">1. Evidentiary Hierarchy &amp; Primary Sourcing</h2>
-          <p>Every mathematical computation, statutory tax bracket, and cost-of-living benchmark published on LivWorthy must trace to verified primary sources. We strictly prioritize:</p>
+          <p>LivWorthy publishes salary, tax and cost-of-living intelligence. The named editor responsible for this policy and for what appears on the site is <strong>Nick Rio</strong>, the founder. This page explains how content is researched, checked and corrected, how AI tools are used, and where advertising stops.</p>
+
+          <h2 class="text-xl font-bold text-[#102A2E] mt-6">1. Evidentiary hierarchy &amp; primary sourcing</h2>
+          <p>Every computation, statutory tax bracket and cost benchmark must trace to a verified source, linked at the exact figure or claim. We prioritise:</p>
           <ul class="list-disc pl-5 space-y-2">
-            <li><strong>Tier 1 — Statutory Tax Authorities:</strong> Official government revenue services including the US Internal Revenue Service (IRS), UK HM Revenue &amp; Customs (HMRC), Canada Revenue Agency (CRA), Australian Taxation Office (ATO), German Bundesministerium der Finanzen, and equivalent statutory gazettes.</li>
-            <li><strong>Tier 2 — National Statistical Registries:</strong> Official metropolitan datasets published by the US Bureau of Labor Statistics (BLS), UK Office for National Statistics (ONS), Eurostat, and official metropolitan housing departments (e.g. HUD Fair Market Rents).</li>
-            <li><strong>Tier 3 — Spatial &amp; Spatial Econometric Models:</strong> For cities with limited municipal reporting, secondary datasets are calibrated against regional benchmarks and explicitly flagged as DERIVED or LIMITED.</li>
+            <li><strong>Tier 1 — Statutory authorities:</strong> official revenue services and gazettes (for example IRS, HMRC, CRA, ATO, UAE FTA).</li>
+            <li><strong>Tier 2 — National statistics:</strong> official statistical agencies and housing authorities (for example BLS, ONS, Eurostat, HUD).</li>
+            <li><strong>Tier 3 — Labelled models:</strong> where direct statistics do not exist, LivWorthy modelled estimates are used only when labelled as estimates, with their basis stated.</li>
           </ul>
+          <p>We do not fabricate figures. If a rule or benchmark cannot be verified for a jurisdiction, the page says so instead of filling the gap with a guess.</p>
 
-          <h2 class="text-xl font-bold text-[#102A2E] mt-6">2. Zero Data Fabrication &amp; Synthetic Fallback Ban</h2>
-          <p>Under the LivWorthy Integrity Charter, our engineers and researchers never fabricate tax brackets, cost-of-living indices, or ratings. If official statutory rules are not yet verified for a specific jurisdiction, the jurisdiction is explicitly marked as "UNDER VERIFICATION" or "PROVISIONAL" rather than populated with synthetic guesses.</p>
+          <h2 class="text-xl font-bold text-[#102A2E] mt-6">2. How AI is used — and where it is not</h2>
+          <p>LivWorthy uses AI tools to assist with research and drafting: gathering candidate sources, structuring articles, and producing first drafts. AI output is never published unchecked. Figures in AI-assisted drafts are verified against the primary sources above before publication, and a human editorial review by the founder, Nick Rio, is required before content goes live.</p>
+          <p>Calculations are a hard exception: <strong>all calculator math is performed by deterministic code</strong> operating on statutory tables and sourced benchmarks — never by a language model estimating numbers. ${PLATFORM_IDENTITY.zeroAiMathPolicy}</p>
 
-          <h2 class="text-xl font-bold text-[#102A2E] mt-6">3. Commercial Independence &amp; Editorial Neutrality</h2>
-          <p>LivWorthy maintains strict separation between editorial content, calculation engines, and commercial operations. Advertisers, sponsors, and affiliate partners possess zero input into algorithm weights, tax schedule formulations, or city affordability rankings. Calculations are deterministic and mathematically objective.</p>
+          <h2 class="text-xl font-bold text-[#102A2E] mt-6">3. Commercial independence &amp; sponsored content</h2>
+          <p>LivWorthy runs advertising (including Google AdSense) and may use disclosed affiliate links, as explained in <a href="/how-we-make-money" class="${link}">how we make money</a>. Advertisers and affiliate partners have no input into calculator logic, tax schedules, rankings or guide conclusions.</p>
+          <p><strong>Sponsored content rule:</strong> if LivWorthy ever publishes sponsored or paid content, it will be clearly labelled as sponsored at the top of the piece, kept separate from editorial guides, and it will not alter any figure, ranking or calculator result. Unlabelled paid placement is not accepted.</p>
 
-          <h2 class="text-xl font-bold text-[#102A2E] mt-6">4. Corrections &amp; Public Accountability</h2>
-          <p>Tax codes change continually through annual legislative procedures. We maintain an open, public <a href="/corrections" class="text-[#167D75] underline font-medium">Corrections Log</a> documenting all historical rule adjustments. Users and domain experts are encouraged to report statutory discrepancies via our interactive reporting tools.</p>
+          <h2 class="text-xl font-bold text-[#102A2E] mt-6">4. Corrections &amp; accountability</h2>
+          <p>Tax codes and rents change, and we make mistakes. Verified errors are corrected on the page and recorded in the public <a href="/corrections" class="${link}">corrections log</a>. Readers can report a discrepancy to <a href="mailto:corrections@livworthy.com" class="${link}">corrections@livworthy.com</a> or via the <a href="/contact" class="${link}">contact page</a>; please include the primary source for the corrected figure where you can.</p>
         </div>
+        ${trustLinks}
       </article>
     `,
   });
@@ -2431,8 +2544,8 @@ function createTransparencyPages(): SeoPage[] {
   pages.push({
     relativePath: 'data-policy/index.html',
     canonicalUrl: `${BASE_URL}/data-policy`,
-    title: 'Data & Privacy Policy (Zero PII) | LivWorthy',
-    description: 'LivWorthy data handling architecture: anonymous calculations, zero PII collection, and zero synthetic fallbacks.',
+    title: 'Data Policy | LivWorthy',
+    description: 'How LivWorthy handles calculator data, newsletter email, analytics and advertising cookies — aligned with the Privacy and Cookie Policies.',
     robots: 'index, follow',
     priority: 0.7,
     changefreq: 'monthly',
@@ -2441,26 +2554,33 @@ function createTransparencyPages(): SeoPage[] {
       '@type': 'WebPage',
       name: 'LivWorthy Data Policy',
       url: `${BASE_URL}/data-policy`,
+      publisher: { '@id': `${BASE_URL}/#organization` },
     },
     bodyContent: `
       <article class="max-w-4xl mx-auto px-4 py-8">
         <nav aria-label="Breadcrumb" class="text-sm text-slate-500 mb-6"><a href="/" class="hover:text-teal-700">Home</a> / <span class="text-slate-800 font-bold">Data Policy</span></nav>
-        <h1 class="text-3xl font-extrabold text-[#102A2E]">Data Policy &amp; Zero PII Architecture</h1>
+        <h1 class="text-3xl font-extrabold text-[#102A2E]">Data Policy</h1>
+        <p class="mt-2 text-xs text-slate-500">Last updated ${UPDATED}</p>
         <div class="mt-6 space-y-5 text-sm text-slate-700 leading-relaxed">
           <p>${PLATFORM_IDENTITY.privacyCommitment}</p>
-          
-          <h2 class="text-xl font-bold text-[#102A2E] mt-6">1. Ephemeral Client-Side Calculations</h2>
-          <p>LivWorthy calculation scenarios—including compensation figures, household profiles, target expenses, and savings targets—are executed ephemerally in your web browser. Scenario data is not saved to server databases or user profiles. We do not require account registration, passwords, or personal email addresses.</p>
+          <p>This page summarises how data flows through LivWorthy. The binding details are in the <a href="/privacy" class="${link}">Privacy Policy</a> and <a href="/cookie-policy" class="${link}">Cookie Policy</a>; if this summary and those policies ever differ, those policies govern.</p>
 
-          <h2 class="text-xl font-bold text-[#102A2E] mt-6">2. Zero Personal Identifiable Information (PII)</h2>
-          <p>Our systems do not collect, request, or retain Personally Identifiable Information (PII). We do not record Social Security Numbers, National Insurance Numbers, employer names, physical home addresses, or financial account balances. You can plan salary scenarios with complete personal anonymity.</p>
+          <h2 class="text-xl font-bold text-[#102A2E] mt-6">1. Calculator scenarios</h2>
+          <p>Salary figures, household profiles, target expenses and savings goals you enter into LivWorthy calculators are processed in your browser or ephemerally to produce a result. They are not saved to a user profile, and no account, password or email is required to calculate. Some tools (for example budget and retirement trackers) save your entries in your own browser storage so they are there when you return; that data stays on your device unless you export or delete it.</p>
 
-          <h2 class="text-xl font-bold text-[#102A2E] mt-6">3. Minor-Unit Integer Precision</h2>
-          <p>All internal monetary amounts are converted and calculated using integer minor units (e.g. cents, pence, fils, or yen) rather than standard IEEE-754 floating-point numbers. This architectural decision prevents rounding drift and ensures exact mathematical reproducibility across all supported global currencies.</p>
+          <h2 class="text-xl font-bold text-[#102A2E] mt-6">2. What we do collect</h2>
+          <ul class="list-disc pl-5 space-y-2">
+            <li><strong>Newsletter email:</strong> if you subscribe to the weekly newsletter, we store the email address you give us to send it, until you unsubscribe or ask us to delete it.</li>
+            <li><strong>Messages you send us:</strong> if you email a correction or enquiry, we keep that correspondence to handle it.</li>
+            <li><strong>Consent-based analytics and advertising data:</strong> with your consent, Google Analytics, Google AdSense and Microsoft Clarity may set cookies or similar identifiers, as detailed in the <a href="/cookie-policy" class="${link}">Cookie Policy</a>. You can refuse or withdraw consent at any time.</li>
+            <li><strong>Standard server logs:</strong> our hosting providers process IP addresses and browser details for security and delivery.</li>
+          </ul>
+          <p>We do not ask for or store government ID numbers, bank credentials, or payroll account connections.</p>
 
-          <h2 class="text-xl font-bold text-[#102A2E] mt-6">4. Open Evidentiary Provenance</h2>
-          <p>We maintain full transparency regarding the origin of all data points. Every metropolitan living cost indicator and tax rate bracket links to primary source documentation via our publicly accessible <a href="/sources" class="text-[#167D75] underline font-medium">Verified Evidence Registry</a>.</p>
+          <h2 class="text-xl font-bold text-[#102A2E] mt-6">3. Precision &amp; provenance</h2>
+          <p>Monetary amounts are calculated in integer minor units (cents, pence, fils) to prevent rounding drift. The origin of tax and living-cost data is documented in the <a href="/sources" class="${link}">verified sources registry</a>, and the method in the <a href="/methodology" class="${link}">methodology</a>.</p>
         </div>
+        ${trustLinks}
       </article>
     `,
   });
@@ -2470,7 +2590,7 @@ function createTransparencyPages(): SeoPage[] {
     relativePath: 'corrections/index.html',
     canonicalUrl: `${BASE_URL}/corrections`,
     title: 'Corrections Log & Data Feedback | LivWorthy',
-    description: 'Transparent log of statutory tax and cost of living updates, and procedures for reporting data discrepancies.',
+    description: 'Transparent log of statutory tax and cost of living updates, and how to report a data discrepancy to LivWorthy.',
     robots: 'index, follow',
     priority: 0.7,
     changefreq: 'monthly',
@@ -2479,19 +2599,21 @@ function createTransparencyPages(): SeoPage[] {
       '@type': 'WebPage',
       name: 'LivWorthy Corrections Policy and Log',
       url: `${BASE_URL}/corrections`,
+      publisher: { '@id': `${BASE_URL}/#organization` },
     },
     bodyContent: `
       <article class="max-w-4xl mx-auto px-4 py-8">
         <nav aria-label="Breadcrumb" class="text-sm text-slate-500 mb-6"><a href="/" class="hover:text-teal-700">Home</a> / <span class="text-slate-800 font-bold">Corrections</span></nav>
         <h1 class="text-3xl font-extrabold text-[#102A2E]">Corrections Log &amp; Data Feedback</h1>
-        <p class="mt-2 text-slate-600 leading-relaxed">We maintain an open, public record of statutory adjustments and algorithmic updates. If tax legislation changes or metropolitan benchmarks shift, we update our models and document the revisions here.</p>
+        <p class="mt-2 text-slate-600 leading-relaxed">LivWorthy was founded in 2025. This log records verified corrections and material data updates since then. When tax legislation changes or a benchmark shifts, we update the model, fix the affected pages, and document the change here.</p>
+        <p class="mt-2 text-xs text-slate-500">Last updated ${UPDATED}</p>
 
         <section class="mt-8 space-y-3">
-          <h2 class="text-xl font-bold text-[#102A2E]">Recent Verified Updates</h2>
+          <h2 class="text-xl font-bold text-[#102A2E]">Verified updates</h2>
           <div class="space-y-3">
             ${CORRECTIONS_LOG.map(
               (c) => `
-              <div class="p-4 bg-white border border-slate-200 rounded-xl space-y-1.5 shadow-xs">
+              <div class="p-4 bg-white border border-slate-200 space-y-1.5 shadow-xs">
                 <div class="flex items-center justify-between text-xs text-slate-500">
                   <span>${c.date} • <strong>${c.jurisdiction}</strong></span>
                   <span class="text-teal-700 font-semibold">${c.status}</span>
@@ -2504,13 +2626,14 @@ function createTransparencyPages(): SeoPage[] {
           </div>
         </section>
 
-        <section class="mt-8 p-6 bg-slate-50 rounded-2xl border border-slate-200">
-          <h2 class="text-lg font-bold text-slate-900 mb-2">Submit a Correction or Discrepancy</h2>
+        <section class="mt-8 p-6 bg-slate-50 border border-slate-200">
+          <h2 class="text-lg font-bold text-slate-900 mb-2">Submit a correction or discrepancy</h2>
           <p class="text-xs text-slate-600 leading-relaxed mb-4">
-            If you observe an updated statutory tax threshold, modified pension contribution rate, or shifting rental market trend that differs from our published models, please submit a report. We review government gazettes promptly and publish verified updates.
+            If you spot an updated statutory tax threshold, a changed contribution rate, or a rent benchmark that differs from our published models, email <a href="mailto:corrections@livworthy.com" class="${link}">corrections@livworthy.com</a> — ideally with a link to the primary source (official gazette, tax authority bulletin, or statistical release). You can also reach us through the <a href="/contact" class="${link}">contact page</a>. Verified corrections are applied to the affected pages and logged above.
           </p>
-          <a href="/methodology" class="inline-flex items-center text-xs font-bold text-[#167D75] hover:underline">Review Our Complete Calculation Methodology →</a>
+          <a href="/methodology" class="inline-flex items-center text-xs font-bold text-[#167D75] hover:underline">Review our calculation methodology →</a>
         </section>
+        ${trustLinks}
       </article>
     `,
   });
@@ -2520,7 +2643,7 @@ function createTransparencyPages(): SeoPage[] {
     relativePath: 'terms/index.html',
     canonicalUrl: `${BASE_URL}/terms`,
     title: 'Terms of Service & Financial Disclaimer | LivWorthy',
-    description: 'LivWorthy terms of service and YMYL financial disclaimer: calculations are estimates for educational planning, not formal tax or legal advice.',
+    description: 'LivWorthy terms of service and financial disclaimer: calculations are estimates for educational planning, not tax, legal or financial advice.',
     robots: 'index, follow',
     priority: 0.6,
     changefreq: 'monthly',
@@ -2529,31 +2652,43 @@ function createTransparencyPages(): SeoPage[] {
       '@type': 'WebPage',
       name: 'LivWorthy Terms & Disclaimer',
       url: `${BASE_URL}/terms`,
+      publisher: { '@id': `${BASE_URL}/#organization` },
     },
     bodyContent: `
       <article class="max-w-4xl mx-auto px-4 py-8">
         <nav aria-label="Breadcrumb" class="text-sm text-slate-500 mb-6"><a href="/" class="hover:text-teal-700">Home</a> / <span class="text-slate-800 font-bold">Terms</span></nav>
         <h1 class="text-3xl font-extrabold text-[#102A2E]">Terms of Service &amp; Financial Disclaimer</h1>
+        <p class="mt-2 text-xs text-slate-500">Effective and last updated ${UPDATED}</p>
         <div class="mt-6 space-y-5 text-sm text-slate-700 leading-relaxed">
-          <div class="p-5 bg-amber-50 border border-amber-200 rounded-2xl text-amber-950 text-xs sm:text-sm leading-relaxed font-medium space-y-2">
-            <h2 class="font-bold text-sm sm:text-base text-amber-900">Important Financial &amp; Legal YMYL Disclaimer</h2>
-            <p>
-              LivWorthy is an analytical, educational information platform designed to assist users in preliminary financial planning, relocation evaluations, and cross-border lifestyle comparisons.
-            </p>
-            <p>
-              Calculations, net salary estimates, tax liability figures, and living expense benchmarks provided on LivWorthy do <strong>NOT</strong> constitute certified public accounting (CPA) advice, licensed tax planning, legal counsel, or financial fiduciary advice. Individual tax liabilities depend on complex personal circumstances, itemized deductions, residency rules, and non-standard income sources. Always consult a licensed tax professional or certified financial advisor prior to executing employment contracts or relocation decisions.
-            </p>
+          <p>These terms govern your use of LivWorthy (livworthy.com), operated by LivWorthy, founded in 2025 and headquartered in New York, United States. By using the site you agree to these terms.</p>
+          <div class="p-5 bg-amber-50 border border-amber-200 text-amber-950 text-xs sm:text-sm leading-relaxed font-medium space-y-2">
+            <h2 class="font-bold text-sm sm:text-base text-amber-900">Important financial &amp; legal disclaimer</h2>
+            <p>LivWorthy is an educational information platform for preliminary financial planning, relocation evaluation and cross-border lifestyle comparison.</p>
+            <p>Calculations, net salary estimates, tax figures and living-cost benchmarks on LivWorthy do <strong>not</strong> constitute certified public accounting (CPA) advice, licensed tax planning, legal counsel, or regulated financial advice. Individual tax liabilities depend on personal circumstances, deductions, residency rules and non-standard income. Consult a licensed tax professional or qualified financial adviser before signing employment contracts or making relocation decisions.</p>
           </div>
 
-          <h2 id="permitted-use" class="text-xl font-bold text-[#102A2E] mt-6">1. Permitted Informational Use</h2>
-          <p>By accessing or using LivWorthy, you are granted a revocable, non-exclusive license to utilize our public calculation tools, empirical reports, and directory guides for personal, educational, and non-commercial planning purposes.</p>
+          <h2 class="text-xl font-bold text-[#102A2E] mt-6">1. Who may use LivWorthy</h2>
+          <p>You must be at least 18 years old, or the age of majority where you live, to use LivWorthy. If you are under that age, use the site only with a parent or guardian's involvement.</p>
 
-          <h2 class="text-xl font-bold text-[#102A2E] mt-6">2. Limitation of Liability</h2>
-          <p>While LivWorthy makes every effort to ensure accuracy by referencing statutory government tables and official statistical registries, all models and calculations are provided on an "as-is" and "as-available" basis without warranties of any kind. Under no circumstances shall LivWorthy Inc., its creators, or contributors be held liable for financial losses, employment disputes, or relocation outcomes arising from reliance on information presented on this site.</p>
+          <h2 class="text-xl font-bold text-[#102A2E] mt-6">2. Permitted use</h2>
+          <p>We grant you a revocable, non-exclusive licence to use our public calculators, reports and guides for personal, educational and non-commercial planning. You may share links to our pages and quote short excerpts with attribution and a link back.</p>
 
-          <h2 class="text-xl font-bold text-[#102A2E] mt-6">3. Intellectual Property</h2>
-          <p>All software architectures, interactive calculators, bespoke design tokens, and research compilations are the proprietary intellectual property of LivWorthy Inc. Automated scraping, wholesale reproduction, or reverse-engineering of our proprietary datasets for competing commercial products is strictly prohibited without prior written authorization.</p>
+          <h2 class="text-xl font-bold text-[#102A2E] mt-6">3. Advertising &amp; affiliate links</h2>
+          <p>LivWorthy carries advertising, including Google AdSense, and may include disclosed affiliate links; see <a href="/how-we-make-money" class="${link}">how we make money</a>, the <a href="/privacy" class="${link}">Privacy Policy</a> and the <a href="/cookie-policy" class="${link}">Cookie Policy</a>. Advertised or linked third-party products are provided by those third parties under their own terms; we do not endorse them and are not responsible for their content, pricing or fulfilment. Any sponsored content, if ever published, will be labelled as sponsored.</p>
+
+          <h2 class="text-xl font-bold text-[#102A2E] mt-6">4. Accuracy, availability &amp; liability</h2>
+          <p>We work to keep figures accurate and sourced (see <a href="/methodology" class="${link}">methodology</a> and <a href="/sources" class="${link}">sources</a>), but the site and its models are provided “as is” and “as available”, without warranties of any kind. To the maximum extent permitted by law, LivWorthy, its founder and contributors are not liable for financial losses, employment disputes or relocation outcomes arising from reliance on information on this site. Nothing in these terms limits liability that cannot be limited by law.</p>
+
+          <h2 class="text-xl font-bold text-[#102A2E] mt-6">5. Intellectual property</h2>
+          <p>The site's software, calculators, design and research compilations are the intellectual property of LivWorthy. Automated scraping, wholesale reproduction, or reverse-engineering of our datasets to build a competing commercial product is prohibited without prior written permission. Official statistics remain the property of their publishers and are linked or cited as such.</p>
+
+          <h2 class="text-xl font-bold text-[#102A2E] mt-6">6. Changes to these terms</h2>
+          <p>We may update these terms as the site evolves. The current version is the one on this page, with its effective date above; continued use after a change means you accept the updated terms. Material changes will be noted on this page.</p>
+
+          <h2 class="text-xl font-bold text-[#102A2E] mt-6">7. Governing law &amp; contact</h2>
+          <p>These terms are governed by the laws of the State of New York, United States, without regard to conflict-of-laws rules, reflecting LivWorthy's headquarters in New York. Questions about these terms: <a href="mailto:contact@livworthy.com" class="${link}">contact@livworthy.com</a> or the <a href="/contact" class="${link}">contact page</a>.</p>
         </div>
+        ${trustLinks}
       </article>
     `,
   });
@@ -2563,7 +2698,7 @@ function createTransparencyPages(): SeoPage[] {
     relativePath: 'privacy/index.html',
     canonicalUrl: `${BASE_URL}/privacy`,
     title: 'Privacy Policy | LivWorthy',
-    description: 'LivWorthy privacy policy: anonymous calculations, no user tracking, no PII stored.',
+    description: 'LivWorthy privacy policy: what we collect (newsletter email, consent-based analytics and advertising cookies incl. Google AdSense), your choices and rights, and how to opt out.',
     robots: 'index, follow',
     priority: 0.6,
     changefreq: 'monthly',
@@ -2572,37 +2707,147 @@ function createTransparencyPages(): SeoPage[] {
       '@type': 'WebPage',
       name: 'LivWorthy Privacy Policy',
       url: `${BASE_URL}/privacy`,
+      publisher: { '@id': `${BASE_URL}/#organization` },
     },
     bodyContent: `
       <article class="max-w-4xl mx-auto px-4 py-8">
         <nav aria-label="Breadcrumb" class="text-sm text-slate-500 mb-6"><a href="/" class="hover:text-teal-700">Home</a> / <span class="text-slate-800 font-bold">Privacy</span></nav>
         <h1 class="text-3xl font-extrabold text-[#102A2E]">Privacy Policy</h1>
+        <p class="mt-2 text-xs text-slate-500">Effective and last updated ${UPDATED}</p>
         <div class="mt-6 space-y-5 text-sm text-slate-700 leading-relaxed">
-          <p>LivWorthy ("we," "our," or "the Platform") is architected with a strict privacy-first foundation. We believe financial inquiries regarding salary worth, relocation affordability, and personal living budgets should be completely private and anonymous.</p>
-          
-          <h2 class="text-xl font-bold text-[#102A2E] mt-6">1. Information We Do NOT Collect</h2>
-          <p>Unlike traditional personal finance platforms, LivWorthy does not require user registration or account creation. We do NOT collect:</p>
-          <ul class="list-disc pl-5 space-y-1.5">
-            <li>Names, residential street addresses, or telephone numbers.</li>
-            <li>Government identification numbers, tax IDs, or Social Security numbers.</li>
-            <li>Bank credentials, credit card details, or payroll account connections.</li>
-            <li>Email addresses or mailing lists.</li>
+          <p>LivWorthy (“we”, “our”) is a salary and cost-of-living publication founded in 2025 and headquartered in New York, United States, operated by its founder Nick Rio. This policy explains what personal data we and our partners collect when you use livworthy.com, why, and the choices and rights you have. Questions: <a href="mailto:privacy@livworthy.com" class="${link}">privacy@livworthy.com</a>.</p>
+
+          <h2 class="text-xl font-bold text-[#102A2E] mt-6">1. What we collect directly</h2>
+          <ul class="list-disc pl-5 space-y-2">
+            <li><strong>Newsletter email:</strong> if you subscribe to our weekly newsletter, we collect and store the email address you provide, and use it only to send the newsletter. Every email includes an unsubscribe option; you can also ask us to delete your address at any time.</li>
+            <li><strong>Correspondence:</strong> if you email us (for example a correction or privacy request), we keep your message and address to handle it.</li>
+            <li><strong>Calculator inputs:</strong> figures you enter into calculators are processed in your browser or ephemerally to show a result. We do not save them to a user profile, and no account is required. Some tools save entries in your own browser storage (see the <a href="/cookie-policy" class="${link}">Cookie Policy</a>); that data stays on your device.</li>
+            <li><strong>Server logs:</strong> our hosting and security providers process standard log data such as IP address, browser type and pages requested, to deliver and protect the site.</li>
+          </ul>
+          <p>We do not ask for government ID numbers, bank credentials, or payment details, and we do not sell personal data.</p>
+
+          <h2 class="text-xl font-bold text-[#102A2E] mt-6">2. Cookies, analytics and advertising</h2>
+          <p>We and third-party vendors — including Google — use cookies and similar technologies (such as local storage and device identifiers) on LivWorthy. The <a href="/cookie-policy" class="${link}">Cookie Policy</a> lists the main cookies, their purposes and durations, and how to withdraw consent. In summary:</p>
+          <ul class="list-disc pl-5 space-y-2">
+            <li><strong>Essential storage</strong> remembers your language (the <span class="font-mono">lw-locale</span> cookie), your consent choice, and calculator preferences. This is needed for the site to work as you set it.</li>
+            <li><strong>Google Analytics 4 and Google Tag Manager</strong> measure aggregate traffic and how guides and calculators are used, under Google Consent Mode: analytics storage is denied by default until you consent. Google may process usage data as described in its own privacy policy.</li>
+            <li><strong>Microsoft Clarity</strong> provides pseudonymised, aggregated usage telemetry (such as heatmaps and session replay) to find usability problems. It loads only if you consent to analytics.</li>
+            <li><strong>Google AdSense and other advertising vendors:</strong> third-party vendors, including Google, use cookies to serve ads on LivWorthy based on your prior visits to this and other websites. Google's use of advertising cookies enables it and its partners to serve ads based on your visits to our site and/or other sites on the internet. Advertising storage and personalisation are denied by default until you consent where consent is required.</li>
           </ul>
 
-          <h2 class="text-xl font-bold text-[#102A2E] mt-6">2. Local Browser Storage Usage</h2>
-          <p>We use your browser's local storage (localStorage) exclusively to preserve your chosen UI preferences across browsing sessions—such as your preferred display currency, active city selection, and language locale. This preference data remains on your physical device and is never transmitted to an external analytics database.</p>
-
-          <h2 class="text-xl font-bold text-[#102A2E] mt-6">3. Third-Party Infrastructure &amp; Analytics</h2>
-          <p>To ensure global reliability, high-speed CDN caching, and platform sustainability, we utilize reputable infrastructure providers:</p>
-          <ul class="list-disc pl-5 space-y-1.5">
-            <li><strong>Cloudflare &amp; Vercel:</strong> Edge hosting, DDoS mitigation, and SSL/TLS encryption. Standard server access logs (IP addresses and browser user-agents) are processed for security purposes in accordance with industry security standards.</li>
-            <li><strong>Microsoft Clarity:</strong> Pseudonymized, aggregated usage telemetry to understand navigation flow and resolve user experience defects. Clarity is configured without keylogging or capturing personal input.</li>
-            <li><strong>Google AdSense:</strong> Contextual advertising supporting free access to our tools. Advertisers may use anonymous cookies to serve relevant ads in accordance with Google's advertising policies.</li>
+          <h2 class="text-xl font-bold text-[#102A2E] mt-6">3. Personalised vs non-personalised ads, and opting out</h2>
+          <p>Where you consent to advertising cookies, ads may be <strong>personalised</strong> using your browsing activity. If you do not consent, or you opt out, ads may still be shown but will be <strong>non-personalised</strong> — selected from the page content and general location rather than your browsing history. Non-personalised ads may still use cookies for purposes such as frequency capping and aggregated reporting.</p>
+          <ul class="list-disc pl-5 space-y-2">
+            <li>Opt out of personalised advertising from Google in <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" class="${link}">Google Ads Settings</a>.</li>
+            <li>Opt out of personalised advertising from many third-party vendors at <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" class="${link}">aboutads.info</a> (Digital Advertising Alliance) or, in Europe, <a href="https://www.youronlinechoices.eu/" target="_blank" rel="noopener noreferrer" class="${link}">youronlinechoices.eu</a>.</li>
+            <li>Change or withdraw your consent on this site at any time via “Cookie Preferences” in the footer, and block or delete cookies in your browser settings.</li>
           </ul>
 
-          <h2 class="text-xl font-bold text-[#102A2E] mt-6">4. Contact &amp; Privacy Inquiries</h2>
-          <p>If you have any questions regarding our zero-PII data architecture or privacy practices, please review our <a href="/data-policy" class="text-[#167D75] underline font-medium">Data Policy</a> or contact our technical team at <span class="font-mono text-[#102A2E]">privacy@livworthy.com</span>.</p>
+          <h2 class="text-xl font-bold text-[#102A2E] mt-6">4. Why we process data (legal bases)</h2>
+          <p>We process newsletter email with your consent; essential storage and server logs as necessary to provide and secure the site; and analytics and advertising cookies only with your consent where the law requires it (for example under GDPR/ePrivacy), or otherwise on the basis of legitimate interests in measuring and funding a free publication, balanced against your rights and your ability to opt out.</p>
+
+          <h2 class="text-xl font-bold text-[#102A2E] mt-6">5. Who receives data</h2>
+          <p>Data is shared only with the providers that run the site for us — hosting/CDN and security providers, our email/newsletter tooling, Google (Analytics, Tag Manager, AdSense), and Microsoft (Clarity) — each under its own privacy terms, and with authorities where legally required. Some providers process data in the United States and other countries; where required, transfers rely on the providers' standard contractual safeguards.</p>
+
+          <h2 class="text-xl font-bold text-[#102A2E] mt-6">6. Retention</h2>
+          <ul class="list-disc pl-5 space-y-2">
+            <li>Newsletter email: until you unsubscribe or ask for deletion.</li>
+            <li>Correspondence: for as long as needed to handle your message and keep a record of corrections and requests.</li>
+            <li>Cookies and local storage: for the durations in the <a href="/cookie-policy" class="${link}">Cookie Policy</a>, or until you delete them or withdraw consent.</li>
+            <li>Analytics data: retained by Google/Microsoft under their settings and policies, in aggregated or pseudonymised form.</li>
+            <li>Server logs: for the short periods our providers keep them for security and operations.</li>
+          </ul>
+
+          <h2 class="text-xl font-bold text-[#102A2E] mt-6">7. Your rights</h2>
+          <p>Depending on where you live — including under the GDPR/UK GDPR and US state privacy laws such as the CCPA/CPRA — you may have rights to access, correct, delete, restrict or object to processing of your personal data, to data portability, to withdraw consent at any time (without affecting earlier lawful processing), and to opt out of the “sale” or “sharing” of personal information for cross-context behavioural advertising. We do not sell personal data for money; advertising cookies may count as “sharing” under some state laws, and you can opt out via Cookie Preferences and the links in section 3.</p>
+          <p>To exercise any right, email <a href="mailto:privacy@livworthy.com" class="${link}">privacy@livworthy.com</a>. We may need to verify your identity before acting. You also have the right to complain to your local data protection authority.</p>
+
+          <h2 class="text-xl font-bold text-[#102A2E] mt-6">8. Children</h2>
+          <p>LivWorthy is intended for adults making salary and relocation decisions. We do not knowingly collect personal data from children under 13 (or the higher age of digital consent where you live). If you believe a child has given us personal data, contact <a href="mailto:privacy@livworthy.com" class="${link}">privacy@livworthy.com</a> and we will delete it.</p>
+
+          <h2 class="text-xl font-bold text-[#102A2E] mt-6">9. Security</h2>
+          <p>We use HTTPS and reputable infrastructure providers, and limit the personal data we hold in the first place. No system is perfectly secure; if a breach affecting your data occurs, we will notify you and regulators as the law requires.</p>
+
+          <h2 class="text-xl font-bold text-[#102A2E] mt-6">10. Changes &amp; contact</h2>
+          <p>We may update this policy as the site, our partners or the law changes. The current version is the one on this page with its effective date above; material changes will be noted here. Privacy questions and requests: <a href="mailto:privacy@livworthy.com" class="${link}">privacy@livworthy.com</a>, or see the <a href="/contact" class="${link}">contact page</a> and <a href="/data-policy" class="${link}">data policy</a>.</p>
         </div>
+        ${trustLinks}
+      </article>
+    `,
+  });
+
+  // /cookie-policy
+  pages.push({
+    relativePath: 'cookie-policy/index.html',
+    canonicalUrl: `${BASE_URL}/cookie-policy`,
+    title: 'Cookie Policy | LivWorthy',
+    description: 'Cookies and local storage used on LivWorthy — essential, Google Analytics, Google AdSense advertising and Microsoft Clarity — with purposes, durations and how to withdraw consent.',
+    robots: 'index, follow',
+    priority: 0.6,
+    changefreq: 'monthly',
+    structuredData: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'LivWorthy Cookie Policy',
+      url: `${BASE_URL}/cookie-policy`,
+      publisher: { '@id': `${BASE_URL}/#organization` },
+    },
+    bodyContent: `
+      <article class="max-w-4xl mx-auto px-4 py-8">
+        <nav aria-label="Breadcrumb" class="text-sm text-slate-500 mb-6"><a href="/" class="hover:text-teal-700">Home</a> / <span class="text-slate-800 font-bold">Cookie Policy</span></nav>
+        <h1 class="text-3xl font-extrabold text-[#102A2E]">Cookie Policy</h1>
+        <p class="mt-2 text-xs text-slate-500">Effective and last updated ${UPDATED}</p>
+        <div class="mt-6 space-y-5 text-sm text-slate-700 leading-relaxed">
+          <p>This policy explains the cookies and similar storage (including browser local storage) used on livworthy.com, what they do, how long they last, and how to change your mind. It sits alongside our <a href="/privacy" class="${link}">Privacy Policy</a>. Durations for third-party cookies are set by those providers and can change; the values below are the providers' standard durations at the date above.</p>
+
+          <h2 class="text-xl font-bold text-[#102A2E] mt-6">Essential (always on)</h2>
+          <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm border border-slate-200 bg-white">
+            <thead><tr class="bg-slate-50 text-left"><th class="p-2 border-b border-slate-200">Name</th><th class="p-2 border-b border-slate-200">Purpose</th><th class="p-2 border-b border-slate-200">Duration</th></tr></thead>
+            <tbody>
+              <tr><td class="p-2 font-mono">lw-locale</td><td class="p-2">Remembers your chosen language so pages open in it.</td><td class="p-2">1 year</td></tr>
+              <tr><td class="p-2 font-mono">livworthy_cookie_consent</td><td class="p-2">Local storage record of your cookie choices, so we do not ask on every page.</td><td class="p-2">Until you clear browser storage or change your choice</td></tr>
+              <tr><td class="p-2 font-mono">livworthy_preferred_locale</td><td class="p-2">Local storage copy of your language preference.</td><td class="p-2">Until cleared</td></tr>
+              <tr><td class="p-2 font-mono">livworthy_recent_scenarios, livworthy_budget_tracker_v1, livworthy_retirement_tracker_v1, livworthy_retire_abroad_v1</td><td class="p-2">Local storage for calculator bookmarks and tracker entries you choose to save on your own device.</td><td class="p-2">Until you delete them in the tool or clear browser storage</td></tr>
+            </tbody>
+          </table>
+          </div>
+
+          <h2 class="text-xl font-bold text-[#102A2E] mt-6">Analytics (only with your consent)</h2>
+          <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm border border-slate-200 bg-white">
+            <thead><tr class="bg-slate-50 text-left"><th class="p-2 border-b border-slate-200">Name</th><th class="p-2 border-b border-slate-200">Provider &amp; purpose</th><th class="p-2 border-b border-slate-200">Duration</th></tr></thead>
+            <tbody>
+              <tr><td class="p-2 font-mono">_ga</td><td class="p-2">Google Analytics 4 — distinguishes visitors to measure aggregate traffic.</td><td class="p-2">2 years</td></tr>
+              <tr><td class="p-2 font-mono">_ga_*</td><td class="p-2">Google Analytics 4 — persists session state for our measurement property.</td><td class="p-2">2 years</td></tr>
+              <tr><td class="p-2 font-mono">_clck, _clsk</td><td class="p-2">Microsoft Clarity — pseudonymised usage telemetry (heatmaps/session replay) to find usability problems.</td><td class="p-2">1 year / 1 day</td></tr>
+              <tr><td class="p-2 font-mono">CLID, ANONCHK, MR, MUID, SM</td><td class="p-2">Microsoft Clarity — identifiers that support the telemetry above.</td><td class="p-2">Session to about 13 months, per Microsoft</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <p>Google Tag Manager loads our measurement tags; analytics storage stays denied under Google Consent Mode until you consent.</p>
+
+          <h2 class="text-xl font-bold text-[#102A2E] mt-6">Advertising (only with your consent where required)</h2>
+          <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm border border-slate-200 bg-white">
+            <thead><tr class="bg-slate-50 text-left"><th class="p-2 border-b border-slate-200">Name</th><th class="p-2 border-b border-slate-200">Provider &amp; purpose</th><th class="p-2 border-b border-slate-200">Duration</th></tr></thead>
+            <tbody>
+              <tr><td class="p-2 font-mono">__gads, __gpi</td><td class="p-2">Google AdSense — ad delivery, frequency capping and, with consent, personalised advertising based on prior visits to this and other sites.</td><td class="p-2">About 13 months</td></tr>
+              <tr><td class="p-2 font-mono">IDE, DSID, NID, test_cookie</td><td class="p-2">Google advertising (DoubleClick/AdSense) — ad measurement, personalisation and checking cookie support.</td><td class="p-2">Session to about 13 months, per Google</td></tr>
+              <tr><td class="p-2 font-mono">_gcl_au</td><td class="p-2">Google — stores ad-click information for conversion measurement.</td><td class="p-2">90 days</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <p>Third-party vendors, including Google, may use these cookies to serve personalised ads based on your prior visits. Without consent, ads can still appear in non-personalised form. Opt out of Google personalised ads in <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" class="${link}">Google Ads Settings</a>, and of many other vendors at <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" class="${link}">aboutads.info</a>.</p>
+
+          <h2 class="text-xl font-bold text-[#102A2E] mt-6">Changing or withdrawing consent</h2>
+          <ul class="list-disc pl-5 space-y-2">
+            <li>Use “Cookie Preferences” in the footer of any page to reopen your choices and refuse or withdraw analytics/advertising consent. Withdrawing stops future consent-based storage; it does not delete cookies already set — delete those in your browser.</li>
+            <li>Block or delete cookies and local storage in your browser settings. Essential storage blocked by the browser may reset your language and consent choice on each visit.</li>
+            <li>Questions: <a href="mailto:privacy@livworthy.com" class="${link}">privacy@livworthy.com</a>. See also the <a href="/privacy" class="${link}">Privacy Policy</a> and <a href="/how-we-make-money" class="${link}">how we make money</a>.</li>
+          </ul>
+        </div>
+        ${trustLinks}
       </article>
     `,
   });
@@ -2611,8 +2856,8 @@ function createTransparencyPages(): SeoPage[] {
   pages.push({
     relativePath: 'contact/index.html',
     canonicalUrl: `${BASE_URL}/contact`,
-    title: 'Contact LivWorthy — Editorial, Technical & Data Inquiries',
-    description: 'Get in touch with the LivWorthy team. Contact our editorial desk, report data discrepancies, or submit inquiries.',
+    title: 'Contact LivWorthy — Editorial, Corrections & Privacy',
+    description: 'Contact LivWorthy: general enquiries, data corrections, editorial and press, and privacy requests. Founded 2025, headquartered in New York, United States.',
     robots: 'index, follow',
     priority: 0.7,
     changefreq: 'monthly',
@@ -2621,95 +2866,139 @@ function createTransparencyPages(): SeoPage[] {
       '@type': 'ContactPage',
       name: 'Contact LivWorthy',
       url: `${BASE_URL}/contact`,
-      description: 'Get in touch with the LivWorthy editorial and research team.',
+      description: 'Get in touch with LivWorthy.',
       mainEntity: {
         '@type': 'Organization',
+        '@id': `${BASE_URL}/#organization`,
         name: 'LivWorthy',
         alternateName: ALTERNATE_NAMES_LIGHT,
         knowsAbout: KNOWS_ABOUT_LIGHT,
         url: BASE_URL,
-        contactPoint: [
-          {
-            '@type': 'ContactPoint',
-            email: 'contact@livworthy.com',
-            contactType: 'customer support',
-          },
-          {
-            '@type': 'ContactPoint',
-            email: 'editorial@livworthy.com',
-            contactType: 'editorial',
-          },
-          {
-            '@type': 'ContactPoint',
-            email: 'corrections@livworthy.com',
-            contactType: 'data corrections',
-          },
-        ],
+        ...ORG_IDENTITY,
       },
     },
     bodyContent: `
       <article class="max-w-4xl mx-auto px-4 py-8">
         <nav aria-label="Breadcrumb" class="text-sm text-slate-500 mb-6"><a href="/" class="hover:text-teal-700">Home</a> / <span class="text-slate-800 font-bold">Contact</span></nav>
         <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight">Contact LivWorthy</h1>
-        <p class="mt-3 text-lg text-slate-700 leading-relaxed font-medium">Have a question about our methodology, spotted a data update in your jurisdiction, or want to connect with our editorial desk? Here is how to reach our team.</p>
+        <p class="mt-3 text-lg text-slate-700 leading-relaxed font-medium">LivWorthy is founded and edited by Nick Rio (founded 2025, headquartered in New York, United States). Email is the way to reach us — pick the address that matches your message.</p>
 
         <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="p-6 bg-slate-50 rounded-2xl border border-slate-200 space-y-3">
-            <h2 class="text-lg font-bold text-[#102A2E]">General Inquiries &amp; Support</h2>
-            <p class="text-sm text-slate-600 leading-relaxed">For general questions about using the platform, partnerships, or platform feedback:</p>
-            <p class="text-sm font-mono font-semibold text-[#167D75]">
-              <a href="mailto:contact@livworthy.com" class="hover:underline">contact@livworthy.com</a>
-            </p>
+          <div class="p-6 bg-slate-50 border border-slate-200 space-y-3">
+            <h2 class="text-lg font-bold text-[#102A2E]">General inquiries &amp; support</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">Questions about using the calculators and guides, partnerships, or feedback on the site:</p>
+            <p class="text-sm font-mono font-semibold text-[#167D75]"><a href="mailto:contact@livworthy.com" class="hover:underline">contact@livworthy.com</a></p>
           </div>
-
-          <div class="p-6 bg-slate-50 rounded-2xl border border-slate-200 space-y-3">
-            <h2 class="text-lg font-bold text-[#102A2E]">Data Corrections &amp; Source Updates</h2>
-            <p class="text-sm text-slate-600 leading-relaxed">If you notice an updated statutory tax table, revised rental market report, or census release:</p>
-            <p class="text-sm font-mono font-semibold text-[#167D75]">
-              <a href="mailto:corrections@livworthy.com" class="hover:underline">corrections@livworthy.com</a>
-            </p>
+          <div class="p-6 bg-slate-50 border border-slate-200 space-y-3">
+            <h2 class="text-lg font-bold text-[#102A2E]">Data corrections &amp; source updates</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">Spotted an updated tax table, rent benchmark or census release that differs from our figures? Send the primary source link if you can; verified fixes are logged in our <a href="/corrections" class="${link}">corrections log</a>.</p>
+            <p class="text-sm font-mono font-semibold text-[#167D75]"><a href="mailto:corrections@livworthy.com" class="hover:underline">corrections@livworthy.com</a></p>
           </div>
-
-          <div class="p-6 bg-slate-50 rounded-2xl border border-slate-200 space-y-3">
-            <h2 class="text-lg font-bold text-[#102A2E]">Editorial &amp; Press</h2>
-            <p class="text-sm text-slate-600 leading-relaxed">For journalists, researchers, and media professionals seeking quotes or empirical data analysis:</p>
-            <p class="text-sm font-mono font-semibold text-[#167D75]">
-              <a href="mailto:editorial@livworthy.com" class="hover:underline">editorial@livworthy.com</a>
-            </p>
+          <div class="p-6 bg-slate-50 border border-slate-200 space-y-3">
+            <h2 class="text-lg font-bold text-[#102A2E]">Editorial &amp; press</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">Journalists and researchers seeking comment or data analysis. Our standards are in the <a href="/editorial-policy" class="${link}">editorial policy</a>.</p>
+            <p class="text-sm font-mono font-semibold text-[#167D75]"><a href="mailto:editorial@livworthy.com" class="hover:underline">editorial@livworthy.com</a></p>
           </div>
-
-          <div class="p-6 bg-slate-50 rounded-2xl border border-slate-200 space-y-3">
-            <h2 class="text-lg font-bold text-[#102A2E]">Privacy &amp; Data Rights</h2>
-            <p class="text-sm text-slate-600 leading-relaxed">For inquiries regarding our zero-PII architecture, privacy standards, or technical governance:</p>
-            <p class="text-sm font-mono font-semibold text-[#167D75]">
-              <a href="mailto:privacy@livworthy.com" class="hover:underline">privacy@livworthy.com</a>
-            </p>
+          <div class="p-6 bg-slate-50 border border-slate-200 space-y-3">
+            <h2 class="text-lg font-bold text-[#102A2E]">Privacy &amp; data rights</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">Privacy questions and data-rights requests under our <a href="/privacy" class="${link}">Privacy Policy</a> and <a href="/cookie-policy" class="${link}">Cookie Policy</a>.</p>
+            <p class="text-sm font-mono font-semibold text-[#167D75]"><a href="mailto:privacy@livworthy.com" class="hover:underline">privacy@livworthy.com</a></p>
           </div>
         </div>
 
-        <section class="mt-10 p-6 bg-white rounded-2xl border border-slate-200 space-y-4 text-sm text-slate-700">
-          <h2 class="text-lg font-bold text-[#102A2E]">Data Correction Protocol &amp; Editorial Response Commitment</h2>
-          <p>We review incoming technical and editorial communications systematically. When submitting data corrections, please include direct links or citations to primary statutory documentation (such as official national tax gazettes, IRS bulletins, HMRC guidelines, CRA announcements, ATO schedules, or HUD fair market rent datasets).</p>
-          <p>Our quantitative research desk verifies every submitted discrepancy against statutory legislative baselines and aims to acknowledge and audit submissions within 2 business days. Approved corrections are logged publicly on our corrections registry.</p>
-          <div class="pt-2 flex flex-wrap gap-4 text-xs text-slate-500 font-mono">
-            <span>Desk Hours: Mon–Fri 09:00–18:00 UTC</span>
-            <span>•</span>
-            <span>PGP Verification Available on Request</span>
-          </div>
+        <section class="mt-10 p-6 bg-white border border-slate-200 space-y-4 text-sm text-slate-700">
+          <h2 class="text-lg font-bold text-[#102A2E]">Before you write</h2>
+          <p>For “how was this number calculated?” questions, the <a href="/methodology" class="${link}">methodology</a> and <a href="/sources" class="${link}">sources registry</a> usually answer fastest. For how advertising and affiliate links work here, see <a href="/how-we-make-money" class="${link}">how we make money</a>. We read everything sent to the addresses above; correction reports with a primary source link are the easiest for us to verify and act on.</p>
         </section>
-
-        <div class="mt-8 pt-6 border-t border-slate-200 flex flex-wrap gap-4 text-sm font-semibold text-teal-800">
-          <a href="/about" class="hover:underline">About LivWorthy →</a>
-          <a href="/methodology" class="hover:underline">Methodology →</a>
-          <a href="/editorial-policy" class="hover:underline">Editorial Policy →</a>
-          <a href="/corrections" class="hover:underline">Submit Data Correction →</a>
-        </div>
+        ${trustLinks}
       </article>
     `,
   });
 
   return pages;
 }
+
+const FEATURED_LOCALE_PREFIXES = new Set([
+  'en', 'es', 'fr', 'ar', 'de', 'pt', 'hi', 'ur', 'zh', 'ja', 'nl', 'fi', 'ko', 'tr',
+]);
+const FEATURED_CITY_IMAGES: Record<string, string> = {
+  nyc: '/guides/nyc-100k', 'new-york': '/guides/nyc-100k', london: '/guides/london-75k',
+  dubai: '/guides/dubai-300k', toronto: '/guides/toronto-100k', sydney: '/guides/sydney-120k',
+  berlin: '/guides/berlin-80k',
+};
+const FEATURED_COUNTRY_IMAGES: Record<string, string> = {
+  us: '/guides/nyc-100k', gb: '/guides/london-75k', uk: '/guides/london-75k',
+  ae: '/guides/dubai-300k', ca: '/guides/toronto-100k', au: '/guides/sydney-120k',
+  de: '/guides/berlin-80k',
+};
+
+function resolveFeaturedImage(pathname: string): FeaturedImage {
+  let path = pathname || '/';
+  const parts = path.split('/').filter(Boolean);
+  if (parts.length && FEATURED_LOCALE_PREFIXES.has(parts[0])) {
+    parts.shift();
+    path = '/' + parts.join('/');
+  }
+  if (path !== '/' && path.endsWith('/')) path = path.slice(0, -1);
+  const exact = FEATURED_IMAGES[path];
+  if (exact) return exact;
+  const seg = path.split('/').filter(Boolean);
+  const [first, second] = seg;
+  if (first === 'blog') return FEATURED_IMAGES['/blog'];
+  if (first === 'tools') return FEATURED_IMAGES['/tools'];
+  if (first === 'professions') return FEATURED_IMAGES['/professions'];
+  if (first === 'compare') return FEATURED_IMAGES['/salary-vs-city'];
+  if (first === 'reports') return FEATURED_IMAGES['/reports/salary-to-rent-index'];
+  if (first === 'guides' && second) {
+    const cityKey = Object.keys(FEATURED_CITY_IMAGES).find((k) => second.startsWith(k));
+    if (cityKey) return FEATURED_IMAGES[FEATURED_CITY_IMAGES[cityKey]];
+    return FEATURED_IMAGES['/'];
+  }
+  if (first === 'cities' && second) {
+    const hit = FEATURED_CITY_IMAGES[second];
+    return hit ? FEATURED_IMAGES[hit] : FEATURED_IMAGES['/'];
+  }
+  if (first === 'countries' && second) {
+    const hit = FEATURED_COUNTRY_IMAGES[second.toLowerCase()];
+    return hit ? FEATURED_IMAGES[hit] : FEATURED_IMAGES['/'];
+  }
+  if (first === 'states') return FEATURED_IMAGES['/jobs'];
+  // Section articles fall back to their section hub image.
+  if (first && second && FEATURED_IMAGES[`/${first}`]) return FEATURED_IMAGES[`/${first}`];
+  return FEATURED_IMAGES['/'];
+}
+
+
+// Static consent banner copy, localised (complete-local-language rule):
+// English trust/legal pages link /privacy + /cookie-policy; other locales
+// keep the same meaning and links in their own language.
+const CONSENT_BANNER_COPY: Record<string, { title: string; body: string; reject: string; accept: string; privacy: string; cookie: string }> = {
+  en: { title: 'Privacy &amp; Cookie Choices', body: 'Essential storage is used for calculations and language preferences. With your consent, we and partners such as Google also use analytics and advertising cookies — including cookies that can personalise ads — to measure traffic and fund the free tools. See our {privacy} and {cookie}.', reject: 'Reject Non-Essential', accept: 'Accept All', privacy: 'Privacy Policy', cookie: 'Cookie Policy' },
+  es: { title: 'Privacidad y cookies', body: 'El almacenamiento esencial se usa para los cálculos y el idioma. Con tu consentimiento, nosotros y socios como Google también usamos cookies de análisis y publicidad —incluidas cookies que pueden personalizar anuncios— para medir el tráfico y financiar las herramientas gratuitas. Consulta nuestra {privacy} y la {cookie}.', reject: 'Rechazar no esenciales', accept: 'Aceptar todo', privacy: 'Política de privacidad', cookie: 'Política de cookies' },
+  fr: { title: 'Confidentialité et cookies', body: 'Le stockage essentiel sert aux calculs et à la langue. Avec votre consentement, nous et des partenaires comme Google utilisons aussi des cookies d’analyse et de publicité — y compris des cookies pouvant personnaliser les annonces — pour mesurer le trafic et financer les outils gratuits. Voir notre {privacy} et la {cookie}.', reject: 'Refuser les non essentiels', accept: 'Tout accepter', privacy: 'Politique de confidentialité', cookie: 'Politique de cookies' },
+  ar: { title: 'الخصوصية وملفات تعريف الارتباط', body: 'يُستخدم التخزين الأساسي للحسابات وتفضيلات اللغة. وبموافقتك، نستخدم نحن وشركاء مثل Google أيضًا ملفات تعريف ارتباط للتحليلات والإعلانات — بما فيها ملفات قد تخصص الإعلانات — لقياس الزيارات وتمويل الأدوات المجانية. راجع {privacy} و{cookie}.', reject: 'رفض غير الأساسي', accept: 'قبول الكل', privacy: 'سياسة الخصوصية', cookie: 'سياسة ملفات تعريف الارتباط' },
+  de: { title: 'Datenschutz &amp; Cookies', body: 'Essentieller Speicher wird für Berechnungen und Spracheinstellungen verwendet. Mit Ihrer Einwilligung nutzen wir und Partner wie Google außerdem Analyse- und Werbe-Cookies — auch Cookies, die Werbung personalisieren können — um Traffic zu messen und die kostenlosen Tools zu finanzieren. Siehe unsere {privacy} und die {cookie}.', reject: 'Nicht-Essenzielle ablehnen', accept: 'Alle akzeptieren', privacy: 'Datenschutzerklärung', cookie: 'Cookie-Richtlinie' },
+  pt: { title: 'Privacidade e cookies', body: 'O armazenamento essencial é usado para cálculos e idioma. Com o seu consentimento, nós e parceiros como a Google também usamos cookies de análise e publicidade — incluindo cookies que podem personalizar anúncios — para medir o tráfego e financiar as ferramentas gratuitas. Veja a nossa {privacy} e a {cookie}.', reject: 'Rejeitar não essenciais', accept: 'Aceitar tudo', privacy: 'Política de privacidade', cookie: 'Política de cookies' },
+  hi: { title: 'गोपनीयता और कुकी विकल्प', body: 'आवश्यक स्टोरेज गणनाओं और भाषा पसंद के लिए उपयोग होता है। आपकी सहमति से, हम और Google जैसे साझेदार विश्लेषण और विज्ञापन कुकीज़ भी उपयोग करते हैं — उन कुकीज़ सहित जो विज्ञापन व्यक्तिगत बना सकती हैं — ट्रैफ़िक मापने और मुफ़्त टूल चलाने के लिए। हमारी {privacy} और {cookie} देखें।', reject: 'गैर-आवश्यक अस्वीकार करें', accept: 'सभी स्वीकार करें', privacy: 'गोपनीयता नीति', cookie: 'कुकी नीति' },
+  ur: { title: 'رازداری اور کوکی کے اختیارات', body: 'ضروری اسٹوریج حسابات اور زبان کی ترجیح کے لیے استعمال ہوتی ہے۔ آپ کی رضامندی سے، ہم اور Google جیسے شراکت دار تجزیات اور اشتہاری کوکیز بھی استعمال کرتے ہیں — ان کوکیز سمیت جو اشتہارات کو ذاتی بنا سکتی ہیں — ٹریفک ناپنے اور مفت ٹولز چلانے کے لیے۔ ہماری {privacy} اور {cookie} دیکھیں۔', reject: 'غیر ضروری مسترد کریں', accept: 'سب قبول کریں', privacy: 'رازداری کی پالیسی', cookie: 'کوکی پالیسی' },
+  zh: { title: '隐私与 Cookie 选择', body: '必要存储用于计算和语言偏好。经您同意，我们和 Google 等合作伙伴还会使用分析和广告 Cookie——包括可个性化广告的 Cookie——来衡量流量并支持免费工具。请查看我们的{privacy}和{cookie}。', reject: '拒绝非必要项', accept: '全部接受', privacy: '隐私政策', cookie: 'Cookie 政策' },
+  ja: { title: 'プライバシーと Cookie の選択', body: '必須ストレージは計算と言語設定に使われます。同意いただくと、当社と Google などのパートナーは、広告をパーソナライズできる Cookie を含む分析・広告 Cookie も使用し、トラフィック測定と無料ツールの維持に役立てます。{privacy}と{cookie}をご覧ください。', reject: '必須以外を拒否', accept: 'すべて同意', privacy: 'プライバシーポリシー', cookie: 'Cookie ポリシー' },
+  it: { title: 'Privacy e cookie', body: 'L’archiviazione essenziale serve per calcoli e lingua. Con il tuo consenso, noi e partner come Google usiamo anche cookie di analisi e pubblicità — inclusi cookie che possono personalizzare gli annunci — per misurare il traffico e finanziare gli strumenti gratuiti. Vedi la nostra {privacy} e la {cookie}.', reject: 'Rifiuta non essenziali', accept: 'Accetta tutto', privacy: 'Informativa sulla privacy', cookie: 'Informativa sui cookie' },
+  nl: { title: 'Privacy- en cookiekeuzes', body: 'Essentiële opslag wordt gebruikt voor berekeningen en taalvoorkeuren. Met uw toestemming gebruiken wij en partners zoals Google ook analyse- en advertentiecookies — inclusief cookies die advertenties kunnen personaliseren — om verkeer te meten en de gratis tools te financieren. Zie ons {privacy} en {cookie}.', reject: 'Niet-essentiële weigeren', accept: 'Alles accepteren', privacy: 'Privacybeleid', cookie: 'Cookiebeleid' },
+  fi: { title: 'Tietosuoja- ja evästevalinnat', body: 'Välttämätöntä tallennusta käytetään laskelmiin ja kieliasetuksiin. Suostumuksellasi me ja kumppanit kuten Google käytämme myös analytiikka- ja mainosevästeitä — myös evästeitä, jotka voivat personoida mainoksia — liikenteen mittaamiseen ja ilmaisten työkalujen rahoittamiseen. Katso {privacy} ja {cookie}.', reject: 'Hylkää ei-välttämättömät', accept: 'Hyväksy kaikki', privacy: 'Tietosuojakäytäntö', cookie: 'Evästekäytäntö' },
+  ko: { title: '개인정보 및 쿠키 선택', body: '필수 저장소는 계산과 언어 설정에 사용됩니다. 동의하시면 당사와 Google 같은 파트너는 광고를 맞춤 설정할 수 있는 쿠키를 포함해 분석 및 광고 쿠키도 사용하여 트래픽을 측정하고 무료 도구를 지원합니다. {privacy}와 {cookie}를 확인하세요.', reject: '비필수 거부', accept: '모두 수락', privacy: '개인정보 처리방침', cookie: '쿠키 정책' },
+  ru: { title: 'Конфиденциальность и файлы cookie', body: 'Необходимое хранилище используется для расчётов и языка. С вашего согласия мы и партнёры, такие как Google, также используем аналитические и рекламные файлы cookie — включая те, что могут персонализировать рекламу, — чтобы измерять трафик и финансировать бесплатные инструменты. См. нашу {privacy} и {cookie}.', reject: 'Отклонить необязательные', accept: 'Принять все', privacy: 'политику конфиденциальности', cookie: 'политику cookie' },
+  tr: { title: 'Gizlilik ve Çerez Seçimleri', body: 'Zorunlu depolama hesaplamalar ve dil tercihleri için kullanılır. Onayınızla biz ve Google gibi ortaklar, reklamları kişiselleştirebilen çerezler dahil analiz ve reklam çerezlerini de trafiği ölçmek ve ücretsiz araçları finanse etmek için kullanırız. {privacy} ve {cookie} sayfalarımıza bakın.', reject: 'Zorunlu olmayanları reddet', accept: 'Tümünü kabul et', privacy: 'Gizlilik Politikası', cookie: 'Çerez Politikası' },
+  pl: { title: 'Prywatność i pliki cookie', body: 'Niezbędne przechowywanie służy do obliczeń i ustawień języka. Za Twoją zgodą my i partnerzy tacy jak Google używamy też plików cookie analitycznych i reklamowych — w tym takich, które mogą personalizować reklamy — aby mierzyć ruch i finansować darmowe narzędzia. Zobacz naszą {privacy} i {cookie}.', reject: 'Odrzuć nieistotne', accept: 'Akceptuj wszystkie', privacy: 'Politykę prywatności', cookie: 'Politykę cookie' },
+  id: { title: 'Pilihan Privasi &amp; Cookie', body: 'Penyimpanan esensial digunakan untuk perhitungan dan bahasa. Dengan persetujuan Anda, kami dan mitra seperti Google juga menggunakan cookie analitik dan iklan — termasuk cookie yang dapat mempersonalisasi iklan — untuk mengukur lalu lintas dan mendanai alat gratis. Lihat {privacy} dan {cookie} kami.', reject: 'Tolak non-esensial', accept: 'Terima semua', privacy: 'Kebijakan Privasi', cookie: 'Kebijakan Cookie' },
+  vi: { title: 'Lựa chọn quyền riêng tư &amp; cookie', body: 'Bộ nhớ thiết yếu dùng cho tính toán và ngôn ngữ. Với sự đồng ý của bạn, chúng tôi và các đối tác như Google cũng dùng cookie phân tích và quảng cáo — gồm cookie có thể cá nhân hóa quảng cáo — để đo lưu lượng và tài trợ công cụ miễn phí. Xem {privacy} và {cookie} của chúng tôi.', reject: 'Từ chối không thiết yếu', accept: 'Chấp nhận tất cả', privacy: 'Chính sách quyền riêng tư', cookie: 'Chính sách cookie' },
+  bn: { title: 'গোপনীয়তা ও কুকি পছন্দ', body: 'প্রয়োজনীয় স্টোরেজ হিসাব ও ভাষার পছন্দের জন্য ব্যবহৃত হয়। আপনার সম্মতিতে, আমরা ও Google-এর মতো অংশীদাররা বিশ্লেষণ ও বিজ্ঞাপন কুকিও ব্যবহার করি — বিজ্ঞাপন ব্যক্তিগত করতে পারে এমন কুকিসহ — ট্র্যাফিক মাপতে ও বিনামূল্যের টুল চালাতে। আমাদের {privacy} ও {cookie} দেখুন।', reject: 'অপ্রয়োজনীয় প্রত্যাখ্যান', accept: 'সব গ্রহণ করুন', privacy: 'গোপনীয়তা নীতি', cookie: 'কুকি নীতি' },
+  pa: { title: 'ਪਰਦੇਦਾਰੀ ਅਤੇ ਕੂਕੀ ਚੋਣਾਂ', body: 'ਜ਼ਰੂਰੀ ਸਟੋਰੇਜ ਗਣਨਾਵਾਂ ਅਤੇ ਭਾਸ਼ਾ ਪਸੰਦ ਲਈ ਵਰਤੀ ਜਾਂਦੀ ਹੈ। ਤੁਹਾਡੀ ਸਹਿਮਤੀ ਨਾਲ, ਅਸੀਂ ਅਤੇ Google ਵਰਗੇ ਭਾਈਵਾਲ ਵਿਸ਼ਲੇਸ਼ਣ ਅਤੇ ਇਸ਼ਤਿਹਾਰ ਕੂਕੀਜ਼ ਵੀ ਵਰਤਦੇ ਹਾਂ — ਉਨ੍ਹਾਂ ਕੂਕੀਜ਼ ਸਮੇਤ ਜੋ ਇਸ਼ਤਿਹਾਰ ਨਿੱਜੀ ਬਣਾ ਸਕਦੀਆਂ ਹਨ — ਟ੍ਰੈਫਿਕ ਮਾਪਣ ਅਤੇ ਮੁਫ਼ਤ ਟੂਲ ਚਲਾਉਣ ਲਈ। ਸਾਡੀ {privacy} ਅਤੇ {cookie} ਵੇਖੋ।', reject: 'ਗੈਰ-ਜ਼ਰੂਰੀ ਰੱਦ ਕਰੋ', accept: 'ਸਭ ਸਵੀਕਾਰ ਕਰੋ', privacy: 'ਪਰਦੇਦਾਰੀ ਨੀਤੀ', cookie: 'ਕੂਕੀ ਨੀਤੀ' },
+  ms: { title: 'Pilihan Privasi &amp; Kuki', body: 'Storan penting digunakan untuk pengiraan dan bahasa. Dengan persetujuan anda, kami dan rakan kongsi seperti Google juga menggunakan kuki analitik dan pengiklanan — termasuk kuki yang boleh memperibadikan iklan — untuk mengukur trafik dan membiayai alat percuma. Lihat {privacy} dan {cookie} kami.', reject: 'Tolak bukan penting', accept: 'Terima semua', privacy: 'Dasar Privasi', cookie: 'Dasar Kuki' },
+  th: { title: 'ตัวเลือกความเป็นส่วนตัวและคุกกี้', body: 'พื้นที่จัดเก็บที่จำเป็นใช้สำหรับการคำนวณและภาษา เมื่อคุณยินยอม เราและพันธมิตรเช่น Google จะใช้คุกกี้วิเคราะห์และโฆษณาด้วย — รวมถึงคุกกี้ที่ปรับโฆษณาให้เหมาะกับคุณ — เพื่อวัดการเข้าชมและสนับสนุนเครื่องมือฟรี ดู{privacy}และ{cookie}ของเรา', reject: 'ปฏิเสธที่ไม่จำเป็น', accept: 'ยอมรับทั้งหมด', privacy: 'นโยบายความเป็นส่วนตัว', cookie: 'นโยบายคุกกี้' },
+  tl: { title: 'Mga Pagpipilian sa Privacy at Cookie', body: 'Ginagamit ang mahahalagang storage para sa kalkulasyon at wika. Sa iyong pahintulot, gumagamit din kami at mga partner tulad ng Google ng analytics at advertising cookies — kabilang ang cookies na maaaring mag-personalize ng ads — upang sukatin ang trapiko at pondohan ang libreng tools. Tingnan ang aming {privacy} at {cookie}.', reject: 'Tanggihan ang hindi mahalaga', accept: 'Tanggapin lahat', privacy: 'Patakaran sa Privacy', cookie: 'Patakaran sa Cookie' },
+  he: { title: 'פרטיות ועוגיות', body: 'אחסון חיוני משמש לחישובים ולהעדפות שפה. בהסכמתך, אנו ושותפים כמו Google משתמשים גם בעוגיות ניתוח ופרסום — כולל עוגיות שיכולות להתאים פרסומות אישית — כדי למדוד תנועה ולממן את הכלים החינמיים. ראו את {privacy} ואת {cookie}.', reject: 'דחה לא חיוני', accept: 'קבל הכול', privacy: 'מדיניות הפרטיות', cookie: 'מדיניות העוגיות' },
+};
 
 function renderPageHtml(
   template: string,
@@ -2848,11 +3137,35 @@ function renderPageHtml(
     /<meta\s+property="og:url"\s+content=".*?"\s*\/?>/i,
     () => `<meta property="og:url" content="${page.canonicalUrl}" />`
   );
-  const ogType = page.canonicalUrl.includes('/guides/') ? 'article' : 'website';
+  // Article pages: guides, blog posts, and any page whose structured data
+  // is an Article/BlogPosting with a publication date (section articles).
+  const sdNodes: any[] =
+    page.structuredData && Array.isArray(page.structuredData['@graph'])
+      ? page.structuredData['@graph']
+      : page.structuredData
+        ? [page.structuredData]
+        : [];
+  const articleNode = sdNodes.find(
+    (n) => n && (n['@type'] === 'Article' || n['@type'] === 'BlogPosting' || n['@type'] === 'TechArticle')
+  );
+  const isArticlePage =
+    page.canonicalUrl.includes('/guides/') ||
+    /\/blog\/[^/]+$/.test(currentUrl.pathname) ||
+    Boolean(articleNode && articleNode.datePublished);
+  const ogType = isArticlePage ? 'article' : 'website';
   html = html.replace(
     /<meta\s+property="og:type"\s+content=".*?"\s*\/?>/i,
     () => `<meta property="og:type" content="${ogType}" />`
   );
+  if (isArticlePage && articleNode?.datePublished) {
+    const published = String(articleNode.datePublished);
+    const modified = articleNode.dateModified ? String(articleNode.dateModified) : published;
+    html = html.replace(
+      /<meta\s+property="og:type"\s+content=".*?"\s*\/?>/i,
+      () =>
+        `<meta property="og:type" content="article" />\n    <meta property="article:published_time" content="${escapeHtml(published)}" />\n    <meta property="article:modified_time" content="${escapeHtml(modified)}" />`
+    );
+  }
 
   // Replace Twitter card metadata dynamically
   html = html.replace(
@@ -2865,16 +3178,21 @@ function renderPageHtml(
   );
 
   // Per-page featured image for Google Discover and social cards. A page
-  // may declare its own via page.featuredImage; otherwise the registry in
-  // src/data/featured-images.ts is consulted by canonical path. Pages with
-  // neither (including every noindex page) keep the template's default
-  // logo og:image untouched. Indexable pages pair this with the
+  // may declare its own via page.featuredImage; otherwise
+  // resolveFeaturedImage consults the registry in
+  // src/data/featured-images.ts and falls back by section (blog posts to
+  // the blog image, section articles to their hub, tools to the tools
+  // image, guides/cities/countries/states to the nearest city image, and
+  // everything else to the branded homepage skyline) — never the logo.
+  // Indexable pages pair this with the
   // max-image-preview:large robots meta emitted below, which is what lets
   // Discover render the large image card.
-  const featuredImage =
-    page.featuredImage ?? FEATURED_IMAGES[page.canonicalUrl.replace(BASE_URL, '') || '/'];
+  const featuredImage = page.featuredImage ?? resolveFeaturedImage(currentUrl.pathname);
   if (featuredImage) {
     const featuredUrl = `${BASE_URL}${featuredImage.src}`;
+    // Drop any template og:image dimensions/alt first so they never duplicate.
+    html = html.replace(/\s*<meta\s+property="og:image:(?:width|height|alt)"\s+content=".*?"\s*\/?>/gi, '');
+    html = html.replace(/\s*<meta\s+name="twitter:image:alt"\s+content=".*?"\s*\/?>/gi, '');
     html = html.replace(
       /<meta\s+property="og:image"\s+content=".*?"\s*\/?>/i,
       () => `<meta property="og:image" content="${featuredUrl}" />\n    <meta property="og:image:width" content="${featuredImage.width}" />\n    <meta property="og:image:height" content="${featuredImage.height}" />\n    <meta property="og:image:alt" content="${escapeHtml(featuredImage.alt)}" />`
@@ -2883,6 +3201,15 @@ function renderPageHtml(
       /<meta\s+name="twitter:image"\s+content=".*?"\s*\/?>/i,
       () => `<meta name="twitter:image" content="${featuredUrl}" />\n    <meta name="twitter:image:alt" content="${escapeHtml(featuredImage.alt)}" />`
     );
+    // Article/BlogPosting JSON-LD carries the same 1200x630 image.
+    if (articleNode && !articleNode.image) {
+      articleNode.image = {
+        '@type': 'ImageObject',
+        url: featuredUrl,
+        width: featuredImage.width,
+        height: featuredImage.height,
+      };
+    }
   }
 
   // Ensure Robots meta tag. Indexable pages also opt into large image
@@ -2917,6 +3244,10 @@ function renderPageHtml(
   // Inject lightweight, dependency-free cookie consent banner on non-React static pages
   // Ensures readers landing from Google Search on guides/cities can view choices and grant Consent Mode v2
   if (!isInteractivePage) {
+    const bannerCopy = CONSENT_BANNER_COPY[pageLang] || CONSENT_BANNER_COPY.en;
+    const bannerBody = bannerCopy.body
+      .replace('{privacy}', `<a href="/privacy" class="underline underline-offset-2 hover:text-emerald-300">${bannerCopy.privacy}</a>`)
+      .replace('{cookie}', `<a href="/cookie-policy" class="underline underline-offset-2 hover:text-emerald-300">${bannerCopy.cookie}</a>`);
     const staticConsentBanner = `
     <!-- Static Fallback Cookie Consent Banner for Prerendered Content Pages -->
     <div id="cookie-consent-banner" role="dialog" aria-live="polite" aria-label="Cookie and Privacy Preferences" class="fixed bottom-0 inset-x-0 z-50 p-4 sm:p-6 bg-slate-950/95 backdrop-blur-md border-t border-emerald-500/20 shadow-2xl text-slate-200 transition-all duration-300" style="display: none;">
@@ -2924,13 +3255,13 @@ function renderPageHtml(
         <div class="flex-1 space-y-1">
           <div class="flex items-center gap-2">
             <span class="w-2.5 h-2.5 rounded-none bg-emerald-400"></span>
-            <h2 class="text-sm font-bold text-white tracking-wide">Privacy &amp; Cookie Choices</h2>
+            <h2 class="text-sm font-bold text-white tracking-wide">${bannerCopy.title}</h2>
           </div>
-          <p class="text-xs text-slate-300">Essential storage used for calculations. Analytics optional under GDPR &amp; Consent Mode v2.</p>
+          <p class="text-xs text-slate-300">${bannerBody}</p>
         </div>
         <div class="flex flex-wrap items-center gap-2 sm:gap-3 shrink-0">
-          <button id="btn-cookie-reject-all" type="button" class="px-4 py-2 text-xs sm:text-sm font-semibold text-slate-300 bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 rounded-lg transition-colors cursor-pointer">Reject Non-Essential</button>
-          <button id="btn-cookie-accept-all" type="button" class="px-5 py-2 text-xs sm:text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-500 rounded-lg shadow-md transition-colors cursor-pointer">Accept All</button>
+          <button id="btn-cookie-reject-all" type="button" class="px-4 py-2 text-xs sm:text-sm font-semibold text-slate-300 bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 rounded-lg transition-colors cursor-pointer">${bannerCopy.reject}</button>
+          <button id="btn-cookie-accept-all" type="button" class="px-5 py-2 text-xs sm:text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-500 rounded-lg shadow-md transition-colors cursor-pointer">${bannerCopy.accept}</button>
         </div>
       </div>
     </div>
@@ -2972,6 +3303,14 @@ function renderPageHtml(
           if (banner) banner.style.display = 'none';
         }
 
+        document.addEventListener('click', function(e) {
+          var t = e.target;
+          var trigger = t && t.closest ? t.closest('[data-lw-cookie-preferences]') : null;
+          if (trigger) {
+            var b = document.getElementById('cookie-consent-banner');
+            if (b) { b.style.display = 'block'; b.scrollIntoView({ block: 'end' }); }
+          }
+        });
         var btnAccept = document.getElementById('btn-cookie-accept-all');
         if (btnAccept) btnAccept.addEventListener('click', function() { updateConsent(true, true); });
         var btnReject = document.getElementById('btn-cookie-reject-all');
@@ -3002,22 +3341,21 @@ function renderPageHtml(
     html = html.replace('</body>', () => `${band}\n  </body>`);
   }
 
-  // Footer Blog heading block on English static pages (Nick, 14 Dec 2026).
-  // Homepage prerender already carries it inside its footer; blog pages
-  // themselves and localised pages (complete-local-language rule) skip it.
+  // Shared static footer on English static pages: full trust/legal links
+  // merged with the footer Blog heading block (Nick, 14 Dec 2026) — one
+  // site footer, below the single newsletter band injected above. Blog
+  // pages get the footer too (newsletter above it); only the latest-posts
+  // list is omitted there. Localised pages skip it (complete-local-
+  // language rule); the homepage prerender carries its own full footer.
   const pagePath = currentUrl.pathname;
   if (
     !isInteractivePage &&
     pageLang === 'en' &&
-    !pagePath.startsWith('/blog') &&
-    !html.includes('id="lw-footer-blog"')
+    !html.includes('id="lw-static-footer"') &&
+    !html.includes('id="livworthy-footer"')
   ) {
-    const footerBlog = `
-    <footer class="bg-[#FFFFFF] border-t border-[#DCE3E0] mt-16 py-10 text-sm text-[#60706D]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">${renderFooterBlogHtml()}
-      </div>
-    </footer>`;
-    html = html.replace('</body>', () => `${footerBlog}\n  </body>`);
+    const footer = renderStaticFooterHtml(!pagePath.startsWith('/blog'));
+    html = html.replace('</body>', () => `${footer}\n  </body>`);
   }
 
   return html;
@@ -3052,6 +3390,97 @@ function renderFooterBlogHtml(): string {
             </ul>
             <a href="/blog" class="inline-flex items-center text-xs font-bold text-[#167D75] hover:underline min-h-[24px] py-1 mt-2">All blog posts →</a>
           </div>`;
+}
+
+
+/**
+ * Shared footer for English static pages: brand + trust/legal links +
+ * (optionally) the Blog heading block with latest posts, in ONE footer.
+ * Straight-edged, live colour palette only. The Cookie Preferences
+ * button reopens the static consent banner (withdrawal path).
+ */
+function renderStaticFooterHtml(includeBlog: boolean): string {
+  const col = 'font-bold text-xs uppercase tracking-[0.18em] text-[#102A2E] mb-4';
+  const li = (href: string, label: string) =>
+    `<li><a href="${href}" class="block min-h-[24px] py-1 text-sm text-[#60706D] hover:text-[#167D75] transition-colors">${label}</a></li>`;
+  return `
+    <footer id="lw-static-footer" class="bg-[#FFFFFF] border-t border-[#DCE3E0] mt-16 pt-12 pb-8 text-sm text-[#60706D]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] gap-10 lg:gap-12">
+          <div class="space-y-4">
+            <a href="/" class="inline-block" title="LivWorthy Home" aria-label="LivWorthy — Home">
+              <picture>
+                <source type="image/webp" srcset="/logo-300.webp 1x, /logo-600.webp 2x" />
+                <img src="/logo-300.png" srcset="/logo-300.png 1x, /logo-600.png 2x" alt="LivWorthy" width="108" height="36" class="h-9 w-auto object-contain" style="aspect-ratio: 3 / 1;" loading="lazy" decoding="async" />
+              </picture>
+            </a>
+            <p class="text-sm leading-relaxed text-[#60706D] max-w-sm">Know what your income is really worth. Salary-after-tax and cost-of-living calculators and guides, built on verified official sources.</p>
+            <p class="text-xs text-[#60706D]">Founded 2025 · Headquartered in New York, United States · Founder Nick Rio</p>
+          </div>
+          <nav aria-label="Sections">
+            <h3 class="${col}">Sections</h3>
+            <ul>
+              ${li('/salary-after-tax', 'Salary &amp; Take-Home')}
+              ${li('/cost-of-living', 'Cost of Living')}
+              ${li('/rent', 'Rent &amp; Housing')}
+              ${li('/jobs', 'Jobs &amp; Career')}
+              ${li('/business', 'Business')}
+              ${li('/tax', 'Tax')}
+              ${li('/professions', 'Profession Salaries')}
+              ${li('/life-stages', 'Money by Life Stage')}
+            </ul>
+          </nav>
+          <nav aria-label="Tools">
+            <h3 class="${col}">Tools</h3>
+            <ul>
+              ${li('/salary-after-tax', 'Salary After Tax')}
+              ${li('/tools/budget-calculator', 'Budget Calculator')}
+              ${li('/tools/rent-vs-buy-calculator', 'Rent vs Buy')}
+              ${li('/tools/tax-comparison-tool', 'Tax Comparison')}
+              ${li('/tools/currency-converter', 'Currency Converter')}
+              ${li('/tools/mortgage-calculator', 'Mortgage Calculator')}
+              ${li('/tools', 'All Calculators')}
+              ${li('/guides', 'City Salary Guides')}
+            </ul>
+          </nav>
+          <nav aria-label="Trust and legal">
+            <h3 class="${col}">Trust</h3>
+            <ul>
+              ${li('/about', 'About LivWorthy')}
+              ${li('/methodology', 'Calculation Methodology')}
+              ${li('/sources', 'Sources &amp; Evidence Registry')}
+              ${li('/editorial-policy', 'Editorial Policy')}
+              ${li('/corrections', 'Corrections')}
+              ${li('/how-we-make-money', 'How We Make Money')}
+              ${li('/privacy', 'Privacy Policy')}
+              ${li('/terms', 'Terms')}
+              ${li('/cookie-policy', 'Cookie Policy')}
+              ${li('/contact', 'Contact')}
+            </ul>
+          </nav>
+        </div>
+        ${includeBlog ? renderFooterBlogHtml() : ''}
+        <div class="border-t border-[#DCE3E0] mt-8 pt-6 flex flex-col gap-3 text-xs text-[#60706D]">
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-2">
+            <p>© ${new Date().getFullYear()} LivWorthy. All rights reserved.</p>
+            <p>Figures verified against official sources · 2027–28 data</p>
+          </div>
+          <nav aria-label="Legal and policy links" class="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-2">
+            <a href="/about" class="hover:underline hover:text-[#167D75]">About</a><span aria-hidden="true">·</span>
+            <a href="/methodology" class="hover:underline hover:text-[#167D75]">Methodology</a><span aria-hidden="true">·</span>
+            <a href="/sources" class="hover:underline hover:text-[#167D75]">Sources</a><span aria-hidden="true">·</span>
+            <a href="/editorial-policy" class="hover:underline hover:text-[#167D75]">Editorial Policy</a><span aria-hidden="true">·</span>
+            <a href="/corrections" class="hover:underline hover:text-[#167D75]">Corrections</a><span aria-hidden="true">·</span>
+            <a href="/how-we-make-money" class="hover:underline hover:text-[#167D75]">How We Make Money</a><span aria-hidden="true">·</span>
+            <a href="/privacy" class="hover:underline hover:text-[#167D75]">Privacy Policy</a><span aria-hidden="true">·</span>
+            <a href="/terms" class="hover:underline hover:text-[#167D75]">Terms</a><span aria-hidden="true">·</span>
+            <a href="/cookie-policy" class="hover:underline hover:text-[#167D75]">Cookie Policy</a><span aria-hidden="true">·</span>
+            <a href="/contact" class="hover:underline hover:text-[#167D75]">Contact</a><span aria-hidden="true">·</span>
+            <button type="button" data-lw-cookie-preferences class="hover:underline hover:text-[#167D75] text-xs text-[#60706D] cursor-pointer">Cookie Preferences</button>
+          </nav>
+        </div>
+      </div>
+    </footer>`;
 }
 
 function renderHomeNewsBlogHtml(): string {
@@ -3193,6 +3622,7 @@ ${items
     { canonicalUrl: `${BASE_URL}/corrections`, changefreq: 'monthly', priority: 0.7 },
     { canonicalUrl: `${BASE_URL}/terms`, changefreq: 'monthly', priority: 0.6 },
     { canonicalUrl: `${BASE_URL}/privacy`, changefreq: 'monthly', priority: 0.6 },
+    { canonicalUrl: `${BASE_URL}/cookie-policy`, changefreq: 'monthly', priority: 0.6 },
     { canonicalUrl: `${BASE_URL}/contact`, changefreq: 'monthly', priority: 0.7 },
   ];
 
@@ -3336,7 +3766,8 @@ ${PLATFORM_IDENTITY.coreDefinition}
 ## Algorithmic & Data Governance
 - **Zero-AI Financial Calculation Policy:** All financial calculations are executed by deterministic source code and verified statutory tax rules—never estimated by generative AI.
 - **Source Provenance:** Grounded in Tier-1 government tax authorities (IRS, HMRC, FTA, CRA, ATO), official statistical agencies (BLS, Eurostat, ONS), and institutional benchmarks (HUD FMR).
-- **Privacy-First:** Anonymous calculations without user accounts, tracking cookies, or collection of personally identifiable information.
+- **Privacy:** No account is required for calculations and scenarios run in the browser; an email is collected only for the weekly newsletter or when you write to us. With consent, analytics and advertising partners (Google Analytics/AdSense, Microsoft Clarity) may use cookies — see the Privacy Policy and Cookie Policy.
+- **Founded:** 2025, headquartered in New York, United States. Founder and editor: Nick Rio.
 
 ## Calculators
 - [Salary Worth Calculator](${BASE_URL}/salary-worth)
@@ -3409,6 +3840,8 @@ People combine these topics with the LivWorthy name when they search — each to
 - [Data Corrections & Feedback](${BASE_URL}/corrections)
 - [Terms & Financial Disclaimer](${BASE_URL}/terms)
 - [Privacy Policy](${BASE_URL}/privacy)
+- [Cookie Policy](${BASE_URL}/cookie-policy)
+- [Contact LivWorthy](${BASE_URL}/contact)
 - [About LivWorthy](${BASE_URL}/about)
 - [Countries Directory](${BASE_URL}/countries)
 - [Cities Directory](${BASE_URL}/cities)

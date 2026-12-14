@@ -164,8 +164,8 @@ export function runNycPhaseRegressionTests() {
   const nycBmk = CITY_COL_BENCHMARKS.nyc;
   assert(!!nycBmk.metadata, '10. NYC benchmark carries metadata breakdown');
   assert(
-    nycBmk.metadata?.housing?.observationPeriod === 'FY 2026 (eff. 2025-10-01)',
-    '10b. Housing metadata carries FY 2026 observation period'
+    nycBmk.metadata?.housing?.observationPeriod === 'FY 2027 (eff. 2026-10-01)',
+    '10b. Housing metadata carries FY 2027 observation period'
   );
   assert(
     nycBmk.metadata?.transit?.observationPeriod === 'Effective 2026-01-04',

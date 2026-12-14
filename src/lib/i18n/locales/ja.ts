@@ -182,7 +182,7 @@ export const jaDictionary: I18nDictionary = {
     monthlyUpdates: '毎月、あなたの都市の最新の給与と生活費データを受け取れます',
     emailUpdatesAriaLabel: '毎月の給与と生活費の更新を受け取るメールアドレス',
     subscribe: '登録する',
-    subscribed: '登録が完了しました！毎月の更新が受信トレイに届きます。',
+    subscribed: '登録が完了しました！毎週の更新が受信トレイに届きます。',
     invalidEmail: '有効なメールアドレスを入力してください。',
     subscribeFailed: '登録に失敗しました。もう一度お試しください。',
     followLivworthy: 'LivWorthyをフォロー',

@@ -25,14 +25,14 @@ export const COMPARISONS_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
     metaDescription:
       'Compare take-home pay, CRA taxes in Ontario vs BC, CMHC rental benchmarks, and purchasing power between Toronto and Vancouver for professionals and families.',
     directAnswer:
-      'Comparing a CA$100,000 gross salary across Canada’s two largest commercial metros reveals comparable purchasing power with distinct trade-offs: A single earner takes home CA$6,184 per month in Toronto (25.8% effective deductions) versus CA$6,281 in Vancouver (24.6%), giving Vancouver a CA$97/month provincial tax advantage. Vancouver rental housing carries a higher median premium (~CA$2,600/month for a 1-bedroom vs CA$2,382/month new condo lease in Toronto, TRREB Q3 2026), which more than cancels the tax edge: monthly discretionary cash flow lands about CA$50 apart (~CA$2,526 in Toronto vs ~CA$2,476 in Vancouver). Toronto provides deeper financial and corporate career density, while Vancouver offers immediate ocean and mountain access.',
+      'Comparing a CA$100,000 gross salary across Canada’s two largest commercial metros reveals comparable purchasing power with distinct trade-offs: A single earner takes home CA$6,184 per month in Toronto (25.8% effective deductions) versus CA$6,281 in Vancouver (24.6%), giving Vancouver a CA$97/month provincial tax advantage. Benchmark rent runs the other way on a different basis: Vancouver’s CA$2,075/month (CMHC Oct 2026 average for purpose-built units that changed tenants in the prior 12 months) sits below Toronto’s CA$2,382/month new condo lease (TRREB Q3 2026) — not like-for-like, since a new Vancouver condo lease can price well above the CMHC average. On the benchmark table below, monthly discretionary cash flow lands at ~CA$2,458 in Toronto vs ~CA$3,001 in Vancouver. Toronto provides deeper financial and corporate career density, while Vancouver offers immediate ocean and mountain access.',
     sections: [
       {
         id: 'verdict',
         h2: 'Executive Verdict: Toronto vs Vancouver',
         paragraphs: [
           'Choosing between Toronto and Vancouver is Canada’s classic relocation dilemma. Toronto functions as Canada’s financial engine, housing the Toronto Stock Exchange, major commercial banks, and corporate consulting powerhouses. Vancouver serves as Canada’s Asia-Pacific gateway and technology outpost, famous for outdoor recreation and mild maritime weather.',
-          'Financially, both cities rank among North America’s most expensive metropolitan areas. At an identical CA$100,000 income, British Columbia’s low first provincial bracket leaves about CA$97 a month more net pay in your pocket than Ontario, where the surtax and Health Premium stack on top. Vancouver’s tighter rental vacancy rates and higher rents counterbalance almost all of that tax advantage, making overall living costs virtually identical.',
+          'Financially, both cities rank among North America’s most expensive metropolitan areas. At an identical CA$100,000 income, British Columbia’s low first provincial bracket leaves about CA$97 a month more net pay in your pocket than Ontario, where the surtax and Health Premium stack on top. Vancouver’s tighter rental vacancy rates push prime new-lease rents well above its CMHC average benchmark, which can counterbalance that tax advantage in practice — the benchmark table below uses the CMHC average, so treat its Vancouver surplus as a best-case rent assumption.',
         ],
       },
       {
@@ -54,13 +54,13 @@ export const COMPARISONS_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
           rows: [
             ['Gross Monthly Salary', 'CA$8,333', 'CA$8,333', 'CA$0'],
             ['Net Take-Home Pay', 'CA$6,184', 'CA$6,281', '+CA$97 in Vancouver'],
-            ['Rent (1-Bed Benchmark)', 'CA$2,382', 'CA$2,600', '+CA$218 in Vancouver'],
+            ['Rent (1-Bed Benchmark)', 'CA$2,382', 'CA$2,075', '-CA$307 in Vancouver (different bases — see note)'],
             ['Utilities, Electric & Internet', 'CA$210', 'CA$180', '-CA$30 in Vancouver'],
             ['Groceries & Supermarket Essentials', 'CA$410', 'CA$430', '+CA$20 in Vancouver'],
             ['Dining Out, Social & Recreation', 'CA$390', 'CA$380', '-CA$10 in Vancouver'],
             ['Public Transit Pass (TTC vs TransLink)', 'CA$156', 'CA$105', '-CA$51 in Vancouver'],
             ['Healthcare & Personal Care', 'CA$110', 'CA$110', 'CA$0'],
-            ['Uncommitted Monthly Savings Buffer', 'CA$2,458', 'CA$2,476', '+CA$18 in Vancouver'],
+            ['Uncommitted Monthly Savings Buffer', 'CA$2,458', 'CA$3,001', '+CA$543 in Vancouver at benchmark rents'],
           ],
         },
       },
@@ -76,7 +76,7 @@ export const COMPARISONS_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'methodology',
         h2: 'Methodology and primary source data',
         paragraphs: [
-          'Calculations are deterministically derived using LivWorthy’s statutory tax engine using CRA 2026 federal, Ontario and British Columbia schedules (including CPP/EI, the Ontario surtax and Health Premium) and CMHC Rental Market Survey benchmarks for Toronto and Vancouver.',
+          'Calculations are deterministically derived using LivWorthy’s statutory tax engine using CRA 2026 federal, Ontario and British Columbia schedules (including CPP/EI, the Ontario surtax and Health Premium). Rent benchmarks are not like-for-like: Toronto is a TRREB Q3 2026 new condo lease (CA$2,382); Vancouver is CMHC’s Oct 2026 average for turned-over purpose-built units (CA$2,075), which understates a prime new Vancouver lease.',
         ],
       },
     ],
@@ -84,7 +84,7 @@ export const COMPARISONS_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
       {
         question: 'Is it cheaper to live in Toronto or Vancouver?',
         answer:
-          'Living costs are very similar. Vancouver has lower provincial income tax (about CA$97/month more take-home at CA$100K) and cheaper transit, but median rent is about CA$150/month higher. Overall, net discretionary savings at CA$100K differ by less than CA$25 per month.',
+          'On benchmark rents, Vancouver comes out ahead: lower provincial income tax (about CA$97/month more take-home at CA$100K) and a lower benchmark rent (CA$2,075 CMHC average vs CA$2,382 Toronto new condo lease). But the bases differ — a new Vancouver condo lease can price well above the CMHC average, which would narrow or erase the gap.',
       },
       {
         question: 'Is tax higher in Ontario or BC?',
@@ -129,7 +129,7 @@ export const COMPARISONS_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
     metaDescription:
       'Compare disposable income, ATO income tax, rental costs, and purchasing power between Sydney and Melbourne across professional salary tiers.',
     directAnswer:
-      'Comparing an AU$120,000 salary between Australia’s two largest metropolises shows a definitive cost-of-living advantage for Melbourne: While take-home pay is identical under Australia’s federal tax system (AU$7,590 per month / AU$91,080 annually), Sydney rental housing carries a substantial ~41% premium (AU$3,033/month median new 1-bedroom lease, NSW DCJ Apr-Jun 2026, vs AU$2,150/month in Melbourne). Consequently, a professional in Melbourne retains approximately AU$1,008 more in monthly uncommitted savings (AU$4,045 vs AU$3,037) at an identical gross salary.',
+      'Comparing an AU$120,000 salary between Australia’s two largest metropolises shows a definitive cost-of-living advantage for Melbourne: While take-home pay is identical under Australia’s federal tax system (AU$7,590 per month / AU$91,080 annually), Sydney rental housing carries a substantial ~35% premium (AU$3,033/month median new 1-bedroom bond, NSW DCJ Apr-Jun 2026, vs AU$2,253/month median new letting in Melbourne, Homes Victoria June quarter 2026). Consequently, a professional in Melbourne retains approximately AU$822 more in monthly uncommitted savings on the table below (AU$3,942 vs AU$3,120) at an identical gross salary.',
     sections: [
       {
         id: 'verdict',
@@ -158,13 +158,13 @@ export const COMPARISONS_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
           rows: [
             ['Gross Monthly Salary', 'AU$10,000', 'AU$10,000', 'AU$0'],
             ['Net Take-Home Pay (ATO Tax)', 'AU$7,590', 'AU$7,590', 'AU$0'],
-            ['Rent (1-Bed Benchmark)', 'AU$3,033', 'AU$2,150', '-AU$883 in Melbourne'],
+            ['Rent (1-Bed Benchmark)', 'AU$3,033', 'AU$2,253', '-AU$780 in Melbourne'],
             ['Utilities, Gas, Electricity & NBN', 'AU$230', 'AU$210', '-AU$20 in Melbourne'],
             ['Groceries & Supermarket Essentials', 'AU$440', 'AU$410', '-AU$30 in Melbourne'],
             ['Dining Out, Coffee & Entertainment', 'AU$480', 'AU$450', '-AU$30 in Melbourne'],
             ['Public Transit Pass (Opal vs myki)', 'AU$210', 'AU$180', '-AU$30 in Melbourne'],
             ['Private Health Insurance', 'AU$160', 'AU$145', '-AU$15 in Melbourne'],
-            ['Uncommitted Monthly Savings Buffer', 'AU$3,120', 'AU$4,045', '+AU$925 in Melbourne'],
+            ['Uncommitted Monthly Savings Buffer', 'AU$3,120', 'AU$3,942', '+AU$822 in Melbourne'],
           ],
         },
       },
@@ -180,7 +180,7 @@ export const COMPARISONS_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'methodology',
         h2: 'Methodology and primary source data',
         paragraphs: [
-          'Calculations are deterministically derived using LivWorthy’s statutory tax engine using ATO FY2026–27 resident schedules (Medicare Levy Surcharge excluded, assuming appropriate private hospital cover) and Australian Bureau of Statistics (ABS) rental and consumer price index data for Greater Sydney and Greater Melbourne.',
+          'Calculations are deterministically derived using LivWorthy’s statutory tax engine using ATO FY2026–27 resident schedules (Medicare Levy Surcharge excluded, assuming appropriate private hospital cover) NSW DCJ median new-bond rents for Greater Sydney (Apr-Jun 2026) and Homes Victoria median new-letting rents for metropolitan Melbourne (June quarter 2026).',
         ],
       },
     ],
@@ -188,7 +188,7 @@ export const COMPARISONS_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
       {
         question: 'Is Melbourne cheaper to live in than Sydney?',
         answer:
-          'Yes, Melbourne is noticeably cheaper than Sydney, primarily due to housing. Rental accommodation in Sydney commands a 20% to 25% premium over equivalent properties in Melbourne, allowing Melbourne earners to save AU$500 to AU$700 more each month.',
+          'Yes, Melbourne is noticeably cheaper than Sydney, primarily due to housing. Sydney’s benchmark 1-bedroom rent (AU$3,033 median new bond) commands about a 35% premium over Melbourne’s (AU$2,253 median new letting), allowing Melbourne earners to save roughly AU$800 more each month on the benchmark table.',
       },
       {
         question: 'Are taxes different between Sydney and Melbourne?',
@@ -233,7 +233,7 @@ export const COMPARISONS_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
     metaDescription:
       'Compare take-home pay, German statutory deductions, rental housing markets, and purchasing power between Berlin and Munich across professional salary tiers.',
     directAnswer:
-      'Comparing an €85,000 salary between Germany’s political-creative capital and its Bavarian industrial powerhouse reveals an immense disposable savings divergence: While statutory net take-home pay is identical under German federal tax law (~€4,223 per month / €50,675 annually under Steuerklasse I), Munich residential rents carry a massive ~87% premium (€1,600/month for a 1-bedroom vs €854/month warm for 50 m² existing stock in Berlin). Consequently, an earner on €85,000 in Berlin retains approximately €881 more in monthly uncommitted savings (€2,396 vs €1,515) than in Munich, making Berlin significantly more affordable.',
+      'Comparing an €85,000 salary between Germany’s political-creative capital and its Bavarian industrial powerhouse reveals an immense disposable savings divergence: While statutory net take-home pay is identical under German federal tax law (~€4,223 per month / €50,675 annually under Steuerklasse I), Munich derived warm rent carries a ~44% premium (€1,227/month for a 50 m² 1-bedroom vs €854/month warm for 50 m² existing stock in Berlin; both ImmoScout24 Q3 2026 asking rents plus Nebenkosten, derived). Consequently, an earner on €85,000 in Berlin retains approximately €82 more in monthly uncommitted savings on the table below (€2,210 vs €2,128) than in Munich — Berlin is more affordable on rent, but by far less than older modeled figures suggested.',
     sections: [
       {
         id: 'verdict',
@@ -262,13 +262,12 @@ export const COMPARISONS_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
           rows: [
             ['Gross Monthly Salary', '€7,083', '€7,083', '€0'],
             ['Net Take-Home Pay (Steuerklasse I)', '€4,223', '€4,223', '€0'],
-            ['Rent (1-Bed Warm Benchmark)', '€854', '€1,600', '+€746 in Munich'],
-            ['Nebenkosten (Heating, Water, Building)', '€210', '€240', '+€30 in Munich'],
+            ['Rent (1-Bed Warm Benchmark, incl. Nebenkosten)', '€854', '€1,227', '+€373 in Munich'],
             ['Electricity & High-Speed Internet', '€95', '€110', '+€15 in Munich'],
             ['Groceries & Supermarket Essentials', '€290', '€320', '+€30 in Munich'],
             ['Dining Out, Cafés & Nightlife', '€320', '€380', '+€60 in Munich'],
             ['Deutschlandticket Public Transit', '€58', '€58', '€0'],
-            ['Uncommitted Monthly Savings Buffer', '€2,000', '€1,515', '+€485 in Berlin'],
+            ['Uncommitted Monthly Savings Buffer', '€2,210', '€2,128', '+€82 in Berlin'],
           ],
         },
       },
@@ -284,7 +283,7 @@ export const COMPARISONS_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         id: 'methodology',
         h2: 'Methodology and primary source data',
         paragraphs: [
-          'Calculations are deterministically derived using LivWorthy’s statutory tax engine using the BMF Programmablaufplan 2026 wage-tax model (Steuerklasse I, no church tax) and Destatis, Berliner Mietspiegel, and Münchner Mietspiegel rental statistics.',
+          'Calculations are deterministically derived using LivWorthy’s statutory tax engine using the BMF Programmablaufplan 2026 wage-tax model (Steuerklasse I, no church tax) and derived warm rents from ImmoScout24 WohnBarometer Q3 2026 asking rents plus Nebenkosten for both cities (Berlin €13.23 + €3.83 = €17.06/m²; Munich €20.20 + €4.34 = €24.54/m², applied to 50 m²). Asking rents, not achieved; Mietspiegel figures are sitting-tenant rents and are not used here.',
         ],
       },
     ],
@@ -292,7 +291,7 @@ export const COMPARISONS_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
       {
         question: 'Is Munich much more expensive than Berlin?',
         answer:
-          'Yes, Munich is approximately 20% to 25% more expensive overall than Berlin, driven by residential rent (which is ~28% higher in Munich) and higher prices for dining and services.',
+          'Yes, Munich is more expensive than Berlin, driven by residential rent: derived warm rent for a 50 m² 1-bedroom is €1,227 in Munich vs €854 in Berlin (~44% higher, both Q3 2026 asking-based), plus higher prices for dining and services.',
       },
       {
         question: 'Are salaries higher in Munich than Berlin?',
@@ -381,7 +380,7 @@ export const COMPARISONS_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         h2: 'Housing and lifestyle comparison',
         paragraphs: [
           'In Singapore, private condominiums in prime central districts (River Valley, Tanjong Pagar) feature resort facilities (swimming pool, gym, BBQ pits) leasing from S$3,400 to S$4,200/month. The MRT transit system connects the entire island cleanly and cheaply.',
-          'In Dubai, residential towers in Downtown Dubai, DIFC, or Dubai Marina offer luxury amenities leasing between 75,000 and 110,000 AED/year (~6,250–9,200 AED/month). Car ownership is nearly essential due to summer desert temperatures exceeding 45°C (113°F).',
+          'In Dubai, the verified Ejari median rent in our flagship basket is AED 7,292 a month; prime districts such as Downtown Dubai, DIFC, or Dubai Marina typically cost more than that median. Car ownership is nearly essential due to summer desert temperatures exceeding 45°C (113°F).',
         ],
       },
       {

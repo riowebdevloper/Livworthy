@@ -58,7 +58,7 @@ export const CITY_COL_BENCHMARKS: Record<string, CityColBenchmark> = {
   // --- UNITED STATES ---
   nyc: {
     currency: 'USD',
-    rentBase: { studio: 2529, '1-bedroom': 2655, '2-bedroom': 2910, '3-bedroom': 3644 },
+    rentBase: { studio: 2593, '1-bedroom': 2729, '2-bedroom': 2971, '3-bedroom': 3760 },
     groceriesPerAdult: 440,
     groceriesPerChild: 280,
     diningPerAdult: 260,
@@ -74,14 +74,14 @@ export const CITY_COL_BENCHMARKS: Record<string, CityColBenchmark> = {
     lifestyleBasePerAdult: { essential: 110, moderate: 260, comfortable: 480 },
     childcarePerChild: 1450,
     sourceDate: '2026-01',
-    evidenceSourceId: 'us-hud-nyc-fmr-2026',
+    evidenceSourceId: 'us-hud-nyc-fmr-fy2027',
     metadata: {
       housing: {
         statisticType: 'fair_market_rent',
-        sourceId: 'us-hud-nyc-fmr-2026',
-        observationPeriod: 'FY 2026 (eff. 2025-10-01)',
-        lastVerifiedDate: '2026-10-05',
-        methodologyNote: 'HUD 40th percentile Fair Market Rent for New York, NY HUD Metro FMR Area.',
+        sourceId: 'us-hud-nyc-fmr-fy2027',
+        observationPeriod: 'FY 2027 (eff. 2026-10-01)',
+        lastVerifiedDate: '2026-12-14',
+        methodologyNote: 'HUD FY2027 Fair Market Rent, 40th percentile gross rent including utilities, New York, NY HUD Metro FMR Area: studio $2,593, 1-bedroom $2,729, 2-bedroom $2,971, 3-bedroom $3,760. Rent line refreshed 14 Dec 2026; other basket lines remain on the 2026-01 benchmark, so sourceDate is unchanged.',
         unit: 'monthly_gross_rent',
       },
       transit: {
@@ -138,7 +138,7 @@ export const CITY_COL_BENCHMARKS: Record<string, CityColBenchmark> = {
   },
   sf: {
     currency: 'USD',
-    rentBase: { studio: 2200, '1-bedroom': 2650, '2-bedroom': 3450, '3-bedroom': 4450 },
+    rentBase: { studio: 2574, '1-bedroom': 3003, '2-bedroom': 3697, '3-bedroom': 4832 },
     groceriesPerAdult: 420,
     groceriesPerChild: 260,
     diningPerAdult: 250,
@@ -155,10 +155,20 @@ export const CITY_COL_BENCHMARKS: Record<string, CityColBenchmark> = {
     childcarePerChild: 1600,
     sourceDate: '2024-12',
     evidenceSourceId: 'us-hud-sf-fmr-2024',
+    metadata: {
+      housing: {
+        statisticType: 'fair_market_rent',
+        sourceId: 'us-hud-sf-fmr-fy2027',
+        observationPeriod: 'FY 2027 (eff. 2026-10-01)',
+        lastVerifiedDate: '2026-12-14',
+        methodologyNote: 'HUD FY2027 Fair Market Rent, 40th percentile gross rent including utilities, San Francisco, CA HUD Metro FMR Area: studio $2,574, 1-bedroom $3,003, 2-bedroom $3,697, 3-bedroom $4,832. Rent line only: all other basket lines remain LivWorthy modeled planning estimates (benchmark dated 2024-12), so sourceDate is unchanged until the full basket is refreshed.',
+        unit: 'monthly_gross_rent',
+      },
+    },
   },
   la: {
     currency: 'USD',
-    rentBase: { studio: 1850, '1-bedroom': 2250, '2-bedroom': 2950, '3-bedroom': 3850 },
+    rentBase: { studio: 2151, '1-bedroom': 2402, '2-bedroom': 2964, '3-bedroom': 3760 },
     groceriesPerAdult: 390,
     groceriesPerChild: 240,
     diningPerAdult: 220,
@@ -175,10 +185,20 @@ export const CITY_COL_BENCHMARKS: Record<string, CityColBenchmark> = {
     childcarePerChild: 1350,
     sourceDate: '2024-12',
     evidenceSourceId: 'us-hud-la-fmr-2024',
+    metadata: {
+      housing: {
+        statisticType: 'fair_market_rent',
+        sourceId: 'us-hud-la-fmr-fy2027',
+        observationPeriod: 'FY 2027 (eff. 2026-10-01)',
+        lastVerifiedDate: '2026-12-14',
+        methodologyNote: 'HUD FY2027 Fair Market Rent, 40th percentile gross rent including utilities, Los Angeles-Long Beach-Glendale, CA HUD Metro FMR Area: studio $2,151, 1-bedroom $2,402, 2-bedroom $2,964, 3-bedroom $3,760. Rent line only: all other basket lines remain LivWorthy modeled planning estimates (benchmark dated 2024-12), so sourceDate is unchanged until the full basket is refreshed.',
+        unit: 'monthly_gross_rent',
+      },
+    },
   },
   seattle: {
     currency: 'USD',
-    rentBase: { studio: 1750, '1-bedroom': 2100, '2-bedroom': 2750, '3-bedroom': 3650 },
+    rentBase: { studio: 2091, '1-bedroom': 2180, '2-bedroom': 2549, '3-bedroom': 3324 },
     groceriesPerAdult: 400,
     groceriesPerChild: 250,
     diningPerAdult: 220,
@@ -195,10 +215,20 @@ export const CITY_COL_BENCHMARKS: Record<string, CityColBenchmark> = {
     childcarePerChild: 1400,
     sourceDate: '2024-12',
     evidenceSourceId: 'us-hud-seattle-fmr-2024',
+    metadata: {
+      housing: {
+        statisticType: 'fair_market_rent',
+        sourceId: 'us-hud-seattle-fmr-fy2027',
+        observationPeriod: 'FY 2027 (eff. 2026-10-01)',
+        lastVerifiedDate: '2026-12-14',
+        methodologyNote: 'HUD FY2027 Fair Market Rent, 40th percentile gross rent including utilities, Seattle-Bellevue, WA HUD Metro FMR Area: studio $2,091, 1-bedroom $2,180, 2-bedroom $2,549, 3-bedroom $3,324. Rent line only: all other basket lines remain LivWorthy modeled planning estimates (benchmark dated 2024-12), so sourceDate is unchanged until the full basket is refreshed.',
+        unit: 'monthly_gross_rent',
+      },
+    },
   },
   austin: {
     currency: 'USD',
-    rentBase: { studio: 1450, '1-bedroom': 1650, '2-bedroom': 2150, '3-bedroom': 2850 },
+    rentBase: { studio: 1447, '1-bedroom': 1530, '2-bedroom': 1817, '3-bedroom': 2292 },
     groceriesPerAdult: 360,
     groceriesPerChild: 220,
     diningPerAdult: 200,
@@ -215,10 +245,20 @@ export const CITY_COL_BENCHMARKS: Record<string, CityColBenchmark> = {
     childcarePerChild: 1100,
     sourceDate: '2024-12',
     evidenceSourceId: 'us-hud-austin-fmr-2024',
+    metadata: {
+      housing: {
+        statisticType: 'fair_market_rent',
+        sourceId: 'us-hud-austin-fmr-fy2027',
+        observationPeriod: 'FY 2027 (eff. 2026-10-01)',
+        lastVerifiedDate: '2026-12-14',
+        methodologyNote: 'HUD FY2027 Fair Market Rent, 40th percentile gross rent including utilities, Austin-Round Rock-San Marcos, TX MSA: studio $1,447, 1-bedroom $1,530, 2-bedroom $1,817, 3-bedroom $2,292. Rent line only: all other basket lines remain LivWorthy modeled planning estimates (benchmark dated 2024-12), so sourceDate is unchanged until the full basket is refreshed.',
+        unit: 'monthly_gross_rent',
+      },
+    },
   },
   chicago: {
     currency: 'USD',
-    rentBase: { studio: 1500, '1-bedroom': 1800, '2-bedroom': 2350, '3-bedroom': 3100 },
+    rentBase: { studio: 1678, '1-bedroom': 1780, '2-bedroom': 2011, '3-bedroom': 2586 },
     groceriesPerAdult: 370,
     groceriesPerChild: 230,
     diningPerAdult: 210,
@@ -235,10 +275,20 @@ export const CITY_COL_BENCHMARKS: Record<string, CityColBenchmark> = {
     childcarePerChild: 1250,
     sourceDate: '2024-12',
     evidenceSourceId: 'us-hud-chicago-fmr-2024',
+    metadata: {
+      housing: {
+        statisticType: 'fair_market_rent',
+        sourceId: 'us-hud-chicago-fmr-fy2027',
+        observationPeriod: 'FY 2027 (eff. 2026-10-01)',
+        lastVerifiedDate: '2026-12-14',
+        methodologyNote: 'HUD FY2027 Fair Market Rent, 40th percentile gross rent including utilities, Chicago-Joliet-Naperville, IL HUD Metro FMR Area: studio $1,678, 1-bedroom $1,780, 2-bedroom $2,011, 3-bedroom $2,586. Rent line only: all other basket lines remain LivWorthy modeled planning estimates (benchmark dated 2024-12), so sourceDate is unchanged until the full basket is refreshed.',
+        unit: 'monthly_gross_rent',
+      },
+    },
   },
   miami: {
     currency: 'USD',
-    rentBase: { studio: 1800, '1-bedroom': 2150, '2-bedroom': 2850, '3-bedroom': 3750 },
+    rentBase: { studio: 1953, '1-bedroom': 2121, '2-bedroom': 2564, '3-bedroom': 3277 },
     groceriesPerAdult: 380,
     groceriesPerChild: 240,
     diningPerAdult: 230,
@@ -255,10 +305,20 @@ export const CITY_COL_BENCHMARKS: Record<string, CityColBenchmark> = {
     childcarePerChild: 1150,
     sourceDate: '2024-12',
     evidenceSourceId: 'us-hud-miami-fmr-2024',
+    metadata: {
+      housing: {
+        statisticType: 'fair_market_rent',
+        sourceId: 'us-hud-miami-fmr-fy2027',
+        observationPeriod: 'FY 2027 (eff. 2026-10-01)',
+        lastVerifiedDate: '2026-12-14',
+        methodologyNote: 'HUD FY2027 Fair Market Rent, 40th percentile gross rent including utilities, Miami-Miami Beach-Kendall, FL HUD Metro FMR Area: studio $1,953, 1-bedroom $2,121, 2-bedroom $2,564, 3-bedroom $3,277. Rent line only: all other basket lines remain LivWorthy modeled planning estimates (benchmark dated 2024-12), so sourceDate is unchanged until the full basket is refreshed.',
+        unit: 'monthly_gross_rent',
+      },
+    },
   },
   boston: {
     currency: 'USD',
-    rentBase: { studio: 2100, '1-bedroom': 2500, '2-bedroom': 3250, '3-bedroom': 4200 },
+    rentBase: { studio: 2440, '1-bedroom': 2518, '2-bedroom': 3008, '3-bedroom': 3584 },
     groceriesPerAdult: 410,
     groceriesPerChild: 260,
     diningPerAdult: 240,
@@ -275,10 +335,20 @@ export const CITY_COL_BENCHMARKS: Record<string, CityColBenchmark> = {
     childcarePerChild: 1550,
     sourceDate: '2024-12',
     evidenceSourceId: 'us-hud-boston-fmr-2024',
+    metadata: {
+      housing: {
+        statisticType: 'fair_market_rent',
+        sourceId: 'us-hud-boston-fmr-fy2027',
+        observationPeriod: 'FY 2027 (eff. 2026-10-01)',
+        lastVerifiedDate: '2026-12-14',
+        methodologyNote: 'HUD FY2027 Fair Market Rent, 40th percentile gross rent including utilities, Boston-Cambridge-Quincy, MA-NH HUD Metro FMR Area: studio $2,440, 1-bedroom $2,518, 2-bedroom $3,008, 3-bedroom $3,584. Rent line only: all other basket lines remain LivWorthy modeled planning estimates (benchmark dated 2024-12), so sourceDate is unchanged until the full basket is refreshed.',
+        unit: 'monthly_gross_rent',
+      },
+    },
   },
   dc: {
     currency: 'USD',
-    rentBase: { studio: 1900, '1-bedroom': 2250, '2-bedroom': 2950, '3-bedroom': 3900 },
+    rentBase: { studio: 2111, '1-bedroom': 2204, '2-bedroom': 2438, '3-bedroom': 3107 },
     groceriesPerAdult: 400,
     groceriesPerChild: 250,
     diningPerAdult: 230,
@@ -295,6 +365,16 @@ export const CITY_COL_BENCHMARKS: Record<string, CityColBenchmark> = {
     childcarePerChild: 1450,
     sourceDate: '2024-12',
     evidenceSourceId: 'us-hud-dc-fmr-2024',
+    metadata: {
+      housing: {
+        statisticType: 'fair_market_rent',
+        sourceId: 'us-hud-dc-fmr-fy2027',
+        observationPeriod: 'FY 2027 (eff. 2026-10-01)',
+        lastVerifiedDate: '2026-12-14',
+        methodologyNote: 'HUD FY2027 Fair Market Rent, 40th percentile gross rent including utilities, Washington-Arlington-Alexandria, DC-VA-MD HUD Metro FMR Area: studio $2,111, 1-bedroom $2,204, 2-bedroom $2,438, 3-bedroom $3,107. Rent line only: all other basket lines remain LivWorthy modeled planning estimates (benchmark dated 2024-12), so sourceDate is unchanged until the full basket is refreshed.',
+        unit: 'monthly_gross_rent',
+      },
+    },
   },
 
   // --- UNITED KINGDOM ---
@@ -658,7 +738,7 @@ export const CITY_COL_BENCHMARKS: Record<string, CityColBenchmark> = {
   },
   vancouver: {
     currency: 'CAD',
-    rentBase: { studio: 2150, '1-bedroom': 2600, '2-bedroom': 3450, '3-bedroom': 4400 },
+    rentBase: { studio: 1833, '1-bedroom': 2075, '2-bedroom': 2687, '3-bedroom': 3587 },
     groceriesPerAdult: 430,
     groceriesPerChild: 270,
     diningPerAdult: 250,
@@ -675,6 +755,16 @@ export const CITY_COL_BENCHMARKS: Record<string, CityColBenchmark> = {
     childcarePerChild: 1350,
     sourceDate: '2024-12',
     evidenceSourceId: 'ca-statcan-vancouver-2024',
+    metadata: {
+      housing: {
+        statisticType: 'benchmark',
+        sourceId: 'ca-cmhc-vancouver-rental-2026-10',
+        observationPeriod: '2026-10',
+        lastVerifiedDate: '2026-12-14',
+        methodologyNote: 'CMHC Rental Market Report, October 2026: average rent for purpose-built rental units in the Vancouver CMA that changed tenants in the prior 12 months — studio CA$1,833, 1-bedroom CA$2,075, 2-bedroom CA$2,687, 3-bedroom CA$3,587. This is an average for turned-over purpose-built units, not a new condo-lease figure (Toronto\'s basis), so cross-city rent comparisons are not like-for-like. Rent line only: all other basket lines remain LivWorthy modeled planning estimates (benchmark dated 2024-12), so sourceDate is unchanged until the full basket is refreshed.',
+        unit: 'monthly',
+      },
+    },
   },
   calgary: {
     currency: 'CAD',
@@ -778,7 +868,7 @@ export const CITY_COL_BENCHMARKS: Record<string, CityColBenchmark> = {
   },
   melbourne: {
     currency: 'AUD',
-    rentBase: { studio: 1750, '1-bedroom': 2150, '2-bedroom': 2850, '3-bedroom': 3650 },
+    rentBase: { studio: 1750, '1-bedroom': 2253, '2-bedroom': 2687, '3-bedroom': 2947 },
     groceriesPerAdult: 390,
     groceriesPerChild: 240,
     diningPerAdult: 240,
@@ -795,6 +885,16 @@ export const CITY_COL_BENCHMARKS: Record<string, CityColBenchmark> = {
     childcarePerChild: 1550,
     sourceDate: '2024-12',
     evidenceSourceId: 'au-abs-melbourne-2024',
+    metadata: {
+      housing: {
+        statisticType: 'median',
+        sourceId: 'au-homes-victoria-rental-report-2026q2',
+        observationPeriod: '2026-04 to 2026-06',
+        lastVerifiedDate: '2026-12-14',
+        methodologyNote: 'Homes Victoria Rental Report, June quarter 2026: median rent for new lettings in metropolitan Melbourne — 1-bedroom A$520/week (A$2,253/mo), 2-bedroom A$620/week (A$2,687/mo), 3-bedroom A$680/week (A$2,947/mo), converted at weekly x 52/12. No studio series is used here; the studio A$1,750 remains a modeled estimate. Rent line only: all other basket lines remain LivWorthy modeled planning estimates (benchmark dated 2024-12), so sourceDate is unchanged until the full basket is refreshed.',
+        unit: 'monthly',
+      },
+    },
   },
 
   // --- GERMANY ---
@@ -878,11 +978,11 @@ export const CITY_COL_BENCHMARKS: Record<string, CityColBenchmark> = {
   },
   munich: {
     currency: 'EUR',
-    rentBase: { studio: 1250, '1-bedroom': 1600, '2-bedroom': 2250, '3-bedroom': 3100 },
+    rentBase: { studio: 736, '1-bedroom': 1227, '2-bedroom': 1718, '3-bedroom': 2209 },
     groceriesPerAdult: 340,
     groceriesPerChild: 210,
     diningPerAdult: 220,
-    baseUtilities: 260,
+    baseUtilities: 47, // electricity only; heating/hot water sit inside Nebenkosten/warm rent (Berlin-style), cut from 260 to avoid double-counting
     utilitiesPerExtraPerson: 50,
     internetMonthly: 42,
     mobilePerAdult: 25,
@@ -895,6 +995,24 @@ export const CITY_COL_BENCHMARKS: Record<string, CityColBenchmark> = {
     childcarePerChild: 550,
     sourceDate: '2024-12',
     evidenceSourceId: 'de-destatis-munich-2024',
+    metadata: {
+      housing: {
+        statisticType: 'modeled_estimate',
+        sourceId: 'de-immoscout24-munich-wohnbarometer-2026q3',
+        observationPeriod: '2026-Q3 asking rents',
+        lastVerifiedDate: '2026-12-14',
+        methodologyNote: 'Derived warm rent for a newcomer: ImmoScout24 WohnBarometer Q3 2026 Munich asking rent EUR 20.20/m2 cold plus Nebenkosten EUR 4.34/m2 = EUR 24.54/m2 warm, applied to 30/50/70/90 m2 (EUR 736/1,227/1,718/2,209). Asking rents, not achieved rents, and a per-m2 derivation, so this is a modeled estimate built from a Tier 2 source, not an official statistic. Because heating/hot water sit inside the Nebenkosten/warm rent, baseUtilities is cut to electricity-only (~EUR 47, Berlin-style) to avoid double-counting. All other basket lines remain LivWorthy modeled planning estimates (benchmark dated 2024-12), so sourceDate is unchanged until the full basket is refreshed.',
+        unit: 'monthly',
+      },
+      utilities: {
+        statisticType: 'benchmark',
+        sourceId: 'de-bdew-electricity-2026',
+        observationPeriod: '2026',
+        lastVerifiedDate: '2026-12-14',
+        methodologyNote: 'Electricity only, ~EUR 47/mo derived (1,500 kWh/yr single adult x BDEW Oct 2026 average 37.3 ct/kWh), Berlin-style. Heating/hot water are inside the Nebenkosten component of the derived warm rent above, not counted again here; cut from the previous EUR 260 modeled line to avoid double-counting.',
+        unit: 'monthly',
+      },
+    },
   },
 
   // --- FINLAND ---
@@ -1003,7 +1121,7 @@ export const CITY_COL_BENCHMARKS: Record<string, CityColBenchmark> = {
   // --- SPAIN ---
   madrid: {
     currency: 'EUR',
-    rentBase: { studio: 850, '1-bedroom': 1100, '2-bedroom': 1550, '3-bedroom': 2100 },
+    rentBase: { studio: 702, '1-bedroom': 1170, '2-bedroom': 1638, '3-bedroom': 2106 },
     groceriesPerAdult: 260,
     groceriesPerChild: 160,
     diningPerAdult: 170,
@@ -1020,6 +1138,16 @@ export const CITY_COL_BENCHMARKS: Record<string, CityColBenchmark> = {
     childcarePerChild: 450,
     sourceDate: '2024-12',
     evidenceSourceId: 'es-ine-madrid-2024',
+    metadata: {
+      housing: {
+        statisticType: 'modeled_estimate',
+        sourceId: 'es-idealista-madrid-rent-2026-09',
+        observationPeriod: '2026-09 asking rents',
+        lastVerifiedDate: '2026-12-14',
+        methodologyNote: 'Derived from idealista asking rents: Madrid average EUR 23.4/m2 (Sep 2026, via frankly.es district rent guide) applied to 30/50/70/90 m2 (EUR 702/1,170/1,638/2,106). Tier 2/derived: asking rents, not achieved rents, and a per-m2 average skewed by small units, so larger-unit figures likely overstate what a typical 2- or 3-bedroom actually asks. A modeled estimate built from a Tier 2 source, not an official statistic. All other basket lines remain LivWorthy modeled planning estimates (benchmark dated 2024-12), so sourceDate is unchanged until the full basket is refreshed.',
+        unit: 'monthly',
+      },
+    },
   },
   barcelona: {
     currency: 'EUR',

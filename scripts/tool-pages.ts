@@ -58,7 +58,7 @@ const CALC_JS = `
     return {months:months,interest:interest};
   }
   var CITIES=[
-    {name:'New York',cur:'$',gross:100000,ded:29.3,net:5894,rent:2655,save:1650},
+    {name:'New York',cur:'$',gross:100000,ded:29.3,net:5894,rent:2729,save:1573},
     {name:'London',cur:'\\u00A3',gross:75000,ded:27.9,net:4505,rent:1774,save:1461},
     {name:'Dubai',cur:'AED ',gross:300000,ded:0,net:25000,rent:7292,save:9108},
     {name:'Toronto',cur:'CA$',gross:100000,ded:25.8,net:6184,rent:2382,save:2056},
