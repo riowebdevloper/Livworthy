@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Check, Download, Share2 } from 'lucide-react';
 import { useI18n } from '../../context/I18nContext';
-import { EmailCaptureForm } from './EmailCaptureForm';
 
 interface ShareResultPanelProps {
   /** Calculator name shown on the share card (localized nav label). */
@@ -35,7 +34,6 @@ interface ShareResultPanelProps {
 export const ShareResultPanel: React.FC<ShareResultPanelProps> = ({
   toolLabel,
   cityName,
-  cityId,
   headline,
   cardLines,
   shareText,
@@ -161,9 +159,8 @@ export const ShareResultPanel: React.FC<ShareResultPanelProps> = ({
           </button>
         </div>
       </div>
-      <div className="mt-4 pt-4 border-t border-[#F7F8F5]">
-        <EmailCaptureForm cityId={cityId} source="calculator" variant="card" />
-      </div>
+      {/* Subscribe lives once per page in the newsletter band above the
+          footer (Nick, 14 Dec 2026) — not duplicated under results. */}
     </div>
   );
 };

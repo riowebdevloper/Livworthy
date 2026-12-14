@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { SalaryWorthView } from './components/calculator/SalaryWorthView';
 import { HomeEditorialShowcase } from './components/home/HomeEditorialShowcase';
 import { HomeNewsBlog } from './components/home/HomeNewsBlog';
-import { HomeLayoutSections } from './components/home/HomeLayoutSections';
+import { HomeLifeStages, HomeToolsGrid, HomeNewsletterBand } from './components/home/HomeLayoutSections';
 import { Header, ActiveTab } from './components/layout/Header';
 import { ShareDownloadSideButtons } from './components/system/ShareDownloadSideButtons';
 // Defer below-the-fold Footer to reduce initial JS payload
@@ -764,6 +764,9 @@ function AppContent() {
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
         {activeTab === 'salary-worth' && (
           <>
+            {/* Mockup order (Nick, 14 Dec 2026): life stages, hero calculator,
+                tools grid, news, blog, city guides — live colours unchanged. */}
+            <HomeLifeStages />
             <SalaryWorthView
               scenario={scenario}
               onUpdateScenario={handleUpdateScenario}
@@ -774,7 +777,7 @@ function AppContent() {
               onNavigateToCompare={() => handleSelectTab('compare')}
               onCalculationOutcome={handleSalaryWorthOutcome}
             />
-            <HomeLayoutSections />
+            <HomeToolsGrid />
             <HomeNewsBlog />
             <HomeEditorialShowcase />
           </>
@@ -875,6 +878,8 @@ function AppContent() {
             />
           </React.Suspense>
         )}
+        {/* The one subscribe form on the page — newsletter band above footer */}
+        <HomeNewsletterBand />
       </main>
 
       {/* Persistent Global Footer: Suspended so it does not block initial above-the-fold render */}

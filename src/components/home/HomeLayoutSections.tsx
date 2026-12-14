@@ -1,5 +1,7 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
+import { EmailCaptureForm } from '../calculator/EmailCaptureForm';
+import { useI18n } from '../../context/I18nContext';
 
 /**
  * Homepage structural blocks aligned to Nick's approved layout samples
@@ -58,57 +60,88 @@ const HOME_TOOLS = [
   { slug: 'tip-bill-split-calculator', name: 'Tip & Bill Split', text: 'Split the bill fairly, tip included.' },
 ];
 
+/** Life-stage entry cards — first block under the header (mockup order). */
+export const HomeLifeStages: React.FC = () => (
+  <section aria-label="Start from your life stage" className="mb-8 sm:mb-10">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {LIFE_STAGES.map((stage) => (
+        <a
+          key={stage.href}
+          href={stage.href}
+          className="block bg-white border border-[#DCE3E0] p-5 hover:border-[#167D75] transition-colors"
+          style={{ borderTop: `4px solid ${stage.bar}` }}
+        >
+          <h2 className="text-lg font-bold text-[#102A2E] leading-snug">{stage.title}</h2>
+          <p className="text-xs sm:text-sm text-[#60706D] mt-2 leading-relaxed">{stage.text}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+);
+
+/** Money Calculators grid — directly after the hero calculator (mockup order). */
+export const HomeToolsGrid: React.FC = () => (
+  <section aria-label="Money calculators" className="mt-12 sm:mt-16">
+    <div className="flex items-end justify-between gap-4 border-b-2 border-[#102A2E] pb-3">
+      <h2 className="text-xl sm:text-2xl font-extrabold text-[#102A2E] tracking-tight">
+        Money <span className="text-[#167D75]">Calculators</span>
+      </h2>
+      <a
+        href="/tools"
+        className="text-xs sm:text-sm font-bold text-[#167D75] hover:text-[#0D524D] hover:underline flex items-center gap-1 shrink-0"
+      >
+        All tools <ArrowRight className="w-3.5 h-3.5" />
+      </a>
+    </div>
+    <p className="text-sm text-[#60706D] mt-3 leading-relaxed">
+      Every section of finance has its own calculator — verified formulas, method explained on
+      each page.
+    </p>
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-5">
+      {HOME_TOOLS.map((tool) => (
+        <article
+          key={tool.slug}
+          className="bg-white border border-[#DCE3E0] p-5 hover:border-[#167D75] transition-colors"
+        >
+          <h3 className="text-base font-bold text-[#102A2E] leading-snug">
+            <a href={`/tools/${tool.slug}`} className="hover:text-[#167D75]">
+              {tool.name}
+            </a>
+          </h3>
+          <p className="text-xs sm:text-sm text-[#60706D] mt-2 leading-relaxed">{tool.text}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+);
+
+/**
+ * The ONE subscribe form per React page (Nick, 14 Dec 2026): newsletter band
+ * directly above the footer, mockup position, live palette. The duplicate
+ * forms under calculator results and inside the footer were removed.
+ */
+export const HomeNewsletterBand: React.FC = () => {
+  const { dict } = useI18n();
+  return (
+    <section
+      aria-label="LivWorthy newsletter"
+      className="mt-14 sm:mt-16 bg-[#167D75] text-white px-6 py-8 sm:px-10 sm:py-10 flex flex-col lg:flex-row lg:items-center gap-6"
+    >
+      <div className="max-w-xl">
+        <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight leading-snug">
+          {dict.growth.monthlyUpdates}
+        </h2>
+      </div>
+      <div className="lg:ml-auto w-full lg:w-auto">
+        <EmailCaptureForm source="footer" variant="band" />
+      </div>
+    </section>
+  );
+};
+
 export const HomeLayoutSections: React.FC = () => (
   <div className="space-y-12 sm:space-y-16 mt-12 sm:mt-16">
-    {/* Life-stage entry points — four cards, mockup structure */}
-    <section aria-label="Start from your life stage">
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {LIFE_STAGES.map((stage) => (
-          <a
-            key={stage.href}
-            href={stage.href}
-            className="block bg-white border border-[#DCE3E0] p-5 hover:border-[#167D75] transition-colors"
-            style={{ borderTop: `4px solid ${stage.bar}` }}
-          >
-            <h2 className="text-lg font-bold text-[#102A2E] leading-snug">{stage.title}</h2>
-            <p className="text-xs sm:text-sm text-[#60706D] mt-2 leading-relaxed">{stage.text}</p>
-          </a>
-        ))}
-      </div>
-    </section>
-
-    {/* Money Calculators grid — mockup structure, live palette */}
-    <section aria-label="Money calculators">
-      <div className="flex items-end justify-between gap-4 border-b-2 border-[#102A2E] pb-3">
-        <h2 className="text-xl sm:text-2xl font-extrabold text-[#102A2E] tracking-tight">
-          Money <span className="text-[#167D75]">Calculators</span>
-        </h2>
-        <a
-          href="/tools"
-          className="text-xs sm:text-sm font-bold text-[#167D75] hover:text-[#0D524D] hover:underline flex items-center gap-1 shrink-0"
-        >
-          All tools <ArrowRight className="w-3.5 h-3.5" />
-        </a>
-      </div>
-      <p className="text-sm text-[#60706D] mt-3 leading-relaxed">
-        Every section of finance has its own calculator — verified formulas, method explained on
-        each page.
-      </p>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-5">
-        {HOME_TOOLS.map((tool) => (
-          <article
-            key={tool.slug}
-            className="bg-white border border-[#DCE3E0] p-5 hover:border-[#167D75] transition-colors"
-          >
-            <h3 className="text-base font-bold text-[#102A2E] leading-snug">
-              <a href={`/tools/${tool.slug}`} className="hover:text-[#167D75]">
-                {tool.name}
-              </a>
-            </h3>
-            <p className="text-xs sm:text-sm text-[#60706D] mt-2 leading-relaxed">{tool.text}</p>
-          </article>
-        ))}
-      </div>
-    </section>
+    <HomeLifeStages />
+    <HomeToolsGrid />
   </div>
 );

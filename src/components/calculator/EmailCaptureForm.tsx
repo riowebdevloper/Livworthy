@@ -9,7 +9,7 @@ interface EmailCaptureFormProps {
   /** Where the form is shown: under a calculator result or in the footer. */
   source: 'calculator' | 'footer';
   /** Compact layout for the footer (no card chrome, inherits footer styling). */
-  variant?: 'card' | 'inline';
+  variant?: 'card' | 'inline' | 'band';
 }
 
 /**
@@ -49,7 +49,7 @@ export const EmailCaptureForm: React.FC<EmailCaptureFormProps> = ({
 
   if (status === 'done') {
     return (
-      <div className="flex items-center space-x-2 text-xs font-semibold text-[#0D625B] bg-[#DDF2EC] px-4 py-2.5 rounded-xl border border-[#167D75]/20">
+      <div className="flex items-center space-x-2 text-xs font-semibold text-[#0D625B] bg-[#DDF2EC] px-4 py-2.5 rounded-none border border-[#167D75]/20">
         <Check className="w-4 h-4 text-[#167D75] shrink-0" />
         <span>{dict.growth.subscribed}</span>
       </div>
@@ -66,12 +66,12 @@ export const EmailCaptureForm: React.FC<EmailCaptureFormProps> = ({
           onChange={(e) => setEmail(e.target.value)}
           placeholder="name@example.com"
           aria-label={dict.growth.emailUpdatesAriaLabel}
-          className="bg-white border border-[#DCE3E0] rounded-xl px-3.5 py-2 text-xs text-[#102A2E] placeholder-[#94A3B8] focus:outline-none focus:border-[#167D75] w-full sm:w-64"
+          className="bg-white border border-[#DCE3E0] rounded-none px-3.5 py-2 text-xs text-[#102A2E] placeholder-[#94A3B8] focus:outline-none focus:border-[#167D75] w-full sm:w-64"
         />
         <button
           type="submit"
           disabled={status === 'submitting'}
-          className="bg-[#102A2E] hover:bg-[#167D75] disabled:opacity-60 text-white text-xs font-semibold px-4 py-2 rounded-xl transition-colors shrink-0 cursor-pointer"
+          className="bg-[#102A2E] hover:bg-[#167D75] disabled:opacity-60 text-white text-xs font-semibold px-4 py-2 rounded-none transition-colors shrink-0 cursor-pointer"
         >
           {dict.growth.subscribe}
         </button>
@@ -81,6 +81,10 @@ export const EmailCaptureForm: React.FC<EmailCaptureFormProps> = ({
       )}
     </>
   );
+
+  if (variant === 'band') {
+    return <div className="w-full">{form}</div>;
+  }
 
   if (variant === 'inline') {
     return (

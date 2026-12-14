@@ -18,7 +18,7 @@ import { createSectionPages } from './section-pages';
 import { createToolPages } from './tool-pages';
 import { createProfessionPages } from './profession-pages';
 import { PROFESSIONS } from '../src/data/professions';
-import { createAdoptPages } from './adopt-pages';
+import { createAdoptPages, newsletterBlock } from './adopt-pages';
 import { TOOLS } from '../src/data/tools';
 import { shareDownloadUi } from './share-ui';
 import { ALTERNATE_NAMES_LIGHT, KNOWS_ABOUT_LIGHT, SCHEMA_COUNTS } from './schema-coverage';
@@ -349,7 +349,15 @@ export function runSeoGenerator() {
         </div>
       </header>
 
-      <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <section aria-label="Start from your life stage" class="mb-8">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <a href="/life-stages#student" class="block bg-white border border-[#DCE3E0] p-5" style="border-top:4px solid #167D75"><h2 class="text-lg font-bold text-[#102A2E]">Student</h2><p class="text-sm text-[#60706D] mt-2">Study costs, student budgets and part-time pay, city by city.</p></a>
+            <a href="/life-stages#first-job" class="block bg-white border border-[#DCE3E0] p-5" style="border-top:4px solid #102A2E"><h2 class="text-lg font-bold text-[#102A2E]">First Job</h2><p class="text-sm text-[#60706D] mt-2">Your first payslip explained — tax, rent and what you really keep.</p></a>
+            <a href="/life-stages#family" class="block bg-white border border-[#DCE3E0] p-5" style="border-top:4px solid #0D524D"><h2 class="text-lg font-bold text-[#102A2E]">Family</h2><p class="text-sm text-[#60706D] mt-2">Household budgets, childcare costs and one-income planning.</p></a>
+            <a href="/life-stages#retiree" class="block bg-white border border-[#DCE3E0] p-5" style="border-top:4px solid #60706D"><h2 class="text-lg font-bold text-[#102A2E]">Retiree</h2><p class="text-sm text-[#60706D] mt-2">Pensions, retirement income and where your money goes further.</p></a>
+          </div>
+        </section>
         <div id="salary-worth-view" class="space-y-8">
           <div class="bg-[#FFFFFF] rounded-2xl border border-[#DCE3E0] p-6 sm:p-8 shadow-xs relative">
             <div class="max-w-2xl">
@@ -737,7 +745,9 @@ export function runSeoGenerator() {
         </div>
       </main>
 
-      <footer id="livworthy-footer" data-testid="livworth-footer" class="bg-[#FFFFFF] border-t border-[#DCE3E0] mt-16 py-12 text-sm text-[#60706D]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">${newsletterBlock()}</div>
+
+      <footer id="livworthy-footer" data-testid="livworth-footer" class="bg-[#FFFFFF] border-t border-[#DCE3E0] mt-16 pt-12 pb-8 text-sm text-[#60706D]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
             <div class="space-y-4">
@@ -761,43 +771,35 @@ export function runSeoGenerator() {
             </div>
 
             <div>
-              <div class="font-bold text-xs uppercase tracking-wider text-[#102A2E] mb-3">Calculators & Directories</div>
+              <div class="font-bold text-xs uppercase tracking-[0.18em] text-[#102A2E] mb-4">Sections</div>
               <ul class="space-y-2 text-xs">
-                <li><a href="/salary-worth" class="hover:text-[#102A2E]">Is My Salary Enough?</a></li>
-                <li><a href="/salary-needed" class="hover:text-[#102A2E]">How Much Should I Earn?</a></li>
-                <li><a href="/salary-after-tax" class="hover:text-[#102A2E]">Salary After Tax</a></li>
-                <li><a href="/cost-of-living" class="hover:text-[#102A2E]">Cost of Living</a></li>
-                <li><a href="/compare" class="hover:text-[#102A2E]">Compare Cities</a></li>
-                <li><a href="/job-offers" class="hover:text-[#102A2E]">Compare Job Offers</a></li>
-                <li><a href="/budget-tracker" class="hover:text-[#102A2E]">Budget Tracker</a></li>
-                <li><a href="/retirement-tracker" class="hover:text-[#102A2E]">Retirement Tracker</a></li>
-                <li><a href="/retire-abroad" class="hover:text-[#102A2E]">Retire Abroad</a></li>
-                <li><a href="/reports" class="hover:text-[#102A2E] text-[#167D75] font-semibold">Empirical Research Reports →</a></li>
-                <li><a href="/countries" class="hover:text-[#102A2E]">Countries Directory</a></li>
-                <li><a href="/cities" class="hover:text-[#102A2E]">Cities Directory</a></li>
-                <li><a href="/guides" class="hover:text-[#102A2E]">Salary Guides Directory</a></li>
-                <li><a href="/states" class="hover:text-[#102A2E]">States &amp; Regions</a></li>
-                <li><a href="/archive" class="hover:text-[#102A2E]">Archive — Previous Years</a></li>
+                <li><a href="/salary-after-tax" class="block py-1 text-sm hover:text-[#167D75]">Salary &amp; Take-Home</a></li>
+                <li><a href="/cost-of-living" class="block py-1 text-sm hover:text-[#167D75]">Cost of Living</a></li>
+                <li><a href="/rent" class="block py-1 text-sm hover:text-[#167D75]">Rent &amp; Housing</a></li>
+                <li><a href="/jobs" class="block py-1 text-sm hover:text-[#167D75]">Jobs &amp; Career</a></li>
+                <li><a href="/business" class="block py-1 text-sm hover:text-[#167D75]">Business</a></li>
+                <li><a href="/tax" class="block py-1 text-sm hover:text-[#167D75]">Tax</a></li>
+                <li><a href="/professions" class="block py-1 text-sm hover:text-[#167D75]">Profession Salaries</a></li>
+                <li><a href="/life-stages" class="block py-1 text-sm hover:text-[#167D75]">Money by Life Stage</a></li>
               </ul>
             </div>
 
             <div>
-              <div class="font-bold text-xs uppercase tracking-wider text-[#102A2E] mb-3">City Salary Guides</div>
+              <div class="font-bold text-xs uppercase tracking-[0.18em] text-[#102A2E] mb-4">Tools</div>
               <ul class="space-y-1 text-xs">
-                <li><a href="/guides/nyc-100k" class="min-h-[24px] py-1 flex items-center hover:text-[#167D75]">Is $100k a Good Salary in NYC?</a></li>
-                <li><a href="/guides/nyc-150k" class="min-h-[24px] py-1 flex items-center hover:text-[#167D75]">Is $150k a Good Salary in NYC?</a></li>
-                <li><a href="/guides/london-75k" class="min-h-[24px] py-1 flex items-center hover:text-[#167D75]">Is £75k a Good Salary in London?</a></li>
-                <li><a href="/guides/sf-150k" class="min-h-[24px] py-1 flex items-center hover:text-[#167D75]">Is $150k a Good Salary in San Francisco?</a></li>
-                <li><a href="/guides/toronto-100k" class="min-h-[24px] py-1 flex items-center hover:text-[#167D75]">Is CA$100k a Good Salary in Toronto?</a></li>
-                <li><a href="/guides/sydney-120k" class="min-h-[24px] py-1 flex items-center hover:text-[#167D75]">Is A$120k a Good Salary in Sydney?</a></li>
-                <li><a href="/guides/dubai-300k" class="min-h-[24px] py-1 flex items-center hover:text-[#167D75]">Is 300k AED a Good Salary in Dubai?</a></li>
-                <li><a href="/guides/singapore-120k" class="min-h-[24px] py-1 flex items-center hover:text-[#167D75]">Is S$120k a Good Salary in Singapore?</a></li>
-                <li><a href="/guides/berlin-80k" class="min-h-[24px] py-1 flex items-center hover:text-[#167D75]">Is €80k a Good Salary in Berlin?</a></li>
+                <li><a href="/salary-after-tax" class="block py-1 text-sm hover:text-[#167D75]">Salary After Tax</a></li>
+                <li><a href="/tools/budget-calculator" class="block py-1 text-sm hover:text-[#167D75]">Budget Calculator</a></li>
+                <li><a href="/tools/rent-vs-buy-calculator" class="block py-1 text-sm hover:text-[#167D75]">Rent vs Buy</a></li>
+                <li><a href="/tools/tax-comparison-tool" class="block py-1 text-sm hover:text-[#167D75]">Tax Comparison</a></li>
+                <li><a href="/tools/currency-converter" class="block py-1 text-sm hover:text-[#167D75]">Currency Converter</a></li>
+                <li><a href="/tools/mortgage-calculator" class="block py-1 text-sm hover:text-[#167D75]">Mortgage Calculator</a></li>
+                <li><a href="/tools" class="block py-1 text-sm hover:text-[#167D75]">All Calculators</a></li>
+                <li><a href="/guides" class="block py-1 text-sm hover:text-[#167D75]">City Salary Guides</a></li>
               </ul>
             </div>
 
             <div>
-              <div class="font-bold text-xs uppercase tracking-wider text-[#102A2E] mb-3">Integrity & Governance</div>
+              <div class="font-bold text-xs uppercase tracking-[0.18em] text-[#102A2E] mb-4">Trust</div>
               <ul class="space-y-1 text-xs">
                 <li><a href="/methodology" class="min-h-[24px] py-1 flex items-center hover:text-[#102A2E] underline">Calculation Methodology</a></li>
                 <li><a href="/sources" class="min-h-[24px] py-1 flex items-center hover:text-[#102A2E] underline">Sources & Evidence Registry</a></li>
@@ -833,8 +835,27 @@ export function runSeoGenerator() {
             </div>
           </div>
 
-          <div class="border-t border-[#F7F8F5] pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-[#60706D] gap-3">
+          <div class="border-t border-[#DCE3E0] mt-8 pt-7">
+            <div class="flex flex-col lg:flex-row lg:items-center gap-4">
+              <h3 class="font-bold text-xs uppercase tracking-[0.18em] text-[#102A2E] shrink-0">Follow LivWorthy</h3>
+              <nav aria-label="Follow LivWorthy" class="flex flex-wrap items-center gap-2.5">
+                ${[
+                  ['YouTube','https://www.youtube.com/@livworthyglobal'],
+                  ['Instagram','https://www.instagram.com/livworthyglobal'],
+                  ['Facebook','https://www.facebook.com/profile.php?id=61595236532430'],
+                  ['Pinterest','https://www.pinterest.com/livworthyglobal/'],
+                  ['TikTok','https://www.tiktok.com/@livworthyglobal'],
+                  ['Reddit','https://www.reddit.com/user/livworthyglobal/'],
+                  ['Quora','https://www.quora.com/profile/Livworthyglobal'],
+                  ['X','https://x.com/JamesRio7y'],
+                ].map(([n,u]) => `<a href="${u}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3.5 py-2.5 bg-white hover:bg-[#DDF2EC] border border-[#DCE3E0] text-sm font-semibold text-[#102A2E]">${n}</a>`).join('')}
+              </nav>
+            </div>
+          </div>
+
+          <div class="border-t border-[#DCE3E0] mt-8 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-[#60706D] gap-3">
             <p>© ${new Date().getFullYear()} LivWorthy Inc. All rights reserved.</p>
+            <p>Figures verified against official sources · 2027–28 data</p>
             <nav aria-label="Legal and policy links" class="flex flex-wrap items-center justify-center sm:justify-end gap-x-2 sm:gap-x-3 gap-y-2 text-xs">
               <a href="/about" class="inline-flex items-center min-h-[40px] sm:min-h-0 py-2 sm:py-0 px-1.5 sm:px-0 hover:underline hover:text-[#167D75] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75] rounded">About</a>
               <span class="hidden sm:inline" aria-hidden="true">·</span>
@@ -2966,6 +2987,19 @@ function renderPageHtml(
   // section/tool/adopt pages already embed it in bodyContent.
   if (!isInteractivePage && !html.includes('id="lw-share-ui"')) {
     html = html.replace('</body>', () => `${shareDownloadUi(pageLang)}\n  </body>`);
+  }
+
+  // Exactly one subscribe form per English static page (Nick, 14 Dec 2026):
+  // pages whose body already embeds the newsletter block keep that one;
+  // the rest (tools, guides, blog) get the band injected above the footer.
+  if (
+    !isInteractivePage &&
+    pageLang === 'en' &&
+    currentUrl.pathname !== '/' &&
+    !html.includes('id="lw-newsletter-form"')
+  ) {
+    const band = `\n    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">${newsletterBlock()}</div>`;
+    html = html.replace('</body>', () => `${band}\n  </body>`);
   }
 
   // Footer Blog heading block on English static pages (Nick, 14 Dec 2026).
