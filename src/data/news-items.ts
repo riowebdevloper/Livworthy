@@ -25,6 +25,58 @@ export interface NewsItem {
 
 export const NEWS_ITEMS: NewsItem[] = [
   {
+    id: "social-security-cola-notices-december-2026-12-14",
+    headline: "Social Security COLA notices land this month — 3.6% raise, about $68.50 kept after Part B",
+    date: "2026-12-14",
+    summary:
+      "COLA notices for the 2027 increase are being mailed during December, SSA says, with most beneficiaries already able to see theirs in a my Social Security account. Benefits rise 3.6% in 2027: the average retired worker moves from $2,095 to $2,170 a month, SSI rises to $1,029 for an individual and $1,544 for a couple, and the taxable wage base rises to $192,300. Increased SSI and 3rd-of-the-month payments arrive early on 31 December 2026; everyone else is paid 13, 20 or 27 January 2027.",
+    salaryAngle:
+      "What it means for your salary: the headline raise is about $75 a month, but the standard Medicare Part B premium rises $6.50 to $209.40, so most retirees keep about $68.50 — $822 over the year. Workers earning above the old $184,500 wage base also pay up to $483.60 more Social Security tax in 2027.",
+    sourceName: "Social Security Administration (2027 COLA fact sheet)",
+    sourceUrl:
+      "https://www.ssa.gov/cola/factsheets/2027.html",
+    internalLink: { label: "Social Security COLA 2027: how much extra?", url: "/blog/social-security-cola-2027-how-much-extra" },
+  },
+  {
+    id: "uk-national-living-wage-1321-april-2027-2026-12-14",
+    headline: "UK National Living Wage rises to £13.21 in April 2027 — a 50p-an-hour raise",
+    date: "2026-12-14",
+    summary:
+      "The Government has accepted the Low Pay Commission's recommendations: from 1 April 2027 the National Living Wage for workers aged 21 and over rises 3.9% to £13.21 an hour, the 18–20 rate rises to £11.27, and the 16–17 and apprentice rates rise to £8.31. The Commission expects the rate to protect living standards in real terms across the period to April 2027.",
+    salaryAngle:
+      "What it means for your salary: 50p an hour is worth £18.75 a week on a 37.5-hour week — about £975 a year gross full-time. Against London rent of £1,774 a month for a typical one-bedroom, the raise helps the month without changing the rent math, so where you live still decides what the wage can carry.",
+    sourceName: "GOV.UK (Low Pay Commission recommendations)",
+    sourceUrl:
+      "https://www.gov.uk/government/news/lpc-recommendations-take-the-national-living-wage-to-1321",
+    internalLink: { label: "Guide: Living on £75K in London", url: "/guides/london-75k" },
+  },
+  {
+    id: "germany-minimum-wage-1460-january-2027-2026-12-14",
+    headline: "Germany's minimum wage rises to €14.60 on 1 January 2027",
+    date: "2026-12-14",
+    summary:
+      "Germany's statutory minimum wage increases from €13.90 to €14.60 gross an hour on 1 January 2027, the German Chamber of Commerce and Industry reminded employers on 12 December. The Minijob earnings limit rises with it, from €603 to an average of €633 a month. At 40 hours a week, the new floor pays about €2,531 a month gross.",
+    salaryAngle:
+      "What it means for your salary: the 70-cent rise is worth about €121 a month gross full-time. In Berlin, where a typical warm-rent 50m² home in existing stock runs about €854, a full-time minimum-wage salary still leaves rent claiming a large share of take-home pay — the raise narrows the squeeze rather than ending it.",
+    sourceName: "DIHK (German Chamber of Commerce and Industry)",
+    sourceUrl:
+      "https://www.dihk.de/en/service-portal/for-business-owners-and-entrepreneurs/minimum-wage-and-minijobs-update-payroll-from-january--194914",
+    internalLink: { label: "Guide: Living on €80K in Berlin", url: "/guides/berlin-80k" },
+  },
+  {
+    id: "dubai-new-lease-rents-fall-2026-12-14",
+    headline: "Dubai new-lease rents fall 9.1% — movers and negotiators win heading into 2027",
+    date: "2026-12-14",
+    summary:
+      "Tenants signing a new Dubai apartment lease between August and October 2026 paid a median 9.1% less than the same homes let for in 2025, and 73% of new leases signed below their previous rent, in a fäm Properties analysis of more than 35,000 registered tenancy contracts. Renewals held firmer, and freehold areas registered 384,954 rental contracts from January to November 2026, up 6.5% on 2025.",
+    salaryAngle:
+      "What it means for your salary: on an AED 25,000 tax-free monthly salary with Marina rent of AED 7,292, a 9% rent reduction is worth roughly AED 656 a month straight into savings. In this market, moving or negotiating at renewal beats quietly renewing — rent share, not salary size, is where the 2027 gain sits.",
+    sourceName: "fäm Properties analysis of Dubai Land Department contracts (via Cresco Real Estate)",
+    sourceUrl:
+      "https://crescorealestate.ae/dubai-rents-2026-new-tenants-pay-less-renewals-hold/",
+    internalLink: { label: "Is AED 25,000 a good salary in Dubai in 2027?", url: "/blog/is-aed-25000-a-good-salary-in-dubai-2027" },
+  },
+  {
     id: 'minimum-wage-january-1-2027-michigan-2026-12-13',
     headline: '16 states raise minimum pay on 1 January 2027 — Michigan jumps $1.27 to $15.00',
     date: '2026-12-13',

@@ -1117,7 +1117,258 @@ export const BLOG_POSTS: BlogPost[] = [
         "kind": "report"
       }
     ]
-  }
+  },
+{
+  "callout": {
+    "text": "The 2027 COLA is 3.6% — about $75 a month on the average $2,170 retired-worker check, about $68.50 kept after the $209.40 Part B premium — arriving 31 December 2026 for SSI and 3rd-of-the-month groups, and 13, 20 or 27 January 2027 for everyone else.",
+    "title": "The one-line version"
+  },
+  "category": "Retirement",
+  "date": "2026-12-14",
+  "description": "Social Security benefits rise 3.6% in 2027. The average retired worker goes from $2,095 to $2,170 a month, but Medicare Part B takes $6.50 of it back. Here is the net math, the SSI rates, the wage base and the January payment dates.",
+  "excerpt": "The 2027 COLA is 3.6%, worth about $75 a month on the average retirement check. After the Medicare Part B increase, most retirees keep about $68.50. Here is every number that changes in January, and what it means next to rent.",
+  "heroStats": [
+    {
+      "label": "2027 COLA",
+      "note": "Announced by SSA on 14 October 2026",
+      "value": "3.6%"
+    },
+    {
+      "label": "Average retired worker",
+      "note": "About $75 more a month, before Part B",
+      "value": "$2,095 → $2,170"
+    },
+    {
+      "label": "Medicare Part B premium",
+      "note": "Up $6.50 in 2027 (CMS)",
+      "value": "$209.40 / month"
+    },
+    {
+      "label": "Net raise most retirees keep",
+      "note": "$75 COLA minus the $6.50 Part B rise",
+      "value": "About $68.50 / month"
+    }
+  ],
+  "readingMinutes": 7,
+  "related": [
+    {
+      "href": "/salary-after-tax",
+      "kind": "calculator",
+      "label": "Salary After Tax Calculator"
+    },
+    {
+      "href": "/salary-needed",
+      "kind": "calculator",
+      "label": "Salary Needed Calculator"
+    },
+    {
+      "href": "/blog/gross-vs-net-salary-explained",
+      "kind": "guide",
+      "label": "Gross vs Net Salary Explained"
+    },
+    {
+      "href": "/reports/salary-to-rent-index",
+      "kind": "report",
+      "label": "Salary-to-Rent Index"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "The short answer",
+      "paragraphs": [
+        "Social Security benefits rise by [3.6 percent in 2027](https://www.ssa.gov/news/en/press/releases/2026-10-14.html), the Social Security Administration announced on 14 October 2026. For the average retired worker, SSA estimates the monthly benefit moves from [$2,095 to $2,170](https://www.ssa.gov/cola/factsheets/2027.html) — about $75 more a month, or $900 over the year, starting with the payment that arrives in January 2027.",
+        "That $75 is the gross raise, though, and gross is never the number you live on. Most retirees have their Medicare Part B premium deducted straight from the check, and CMS set the [2027 standard Part B premium at $209.40 a month, up $6.50](https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles) from $202.90. So the deposit most people actually see grows by about $68.50 a month — $822 over the year. Still real money, just not quite the headline.",
+        "This guide walks through the whole January change the way a household budget feels it: what your own check does at different sizes, what happens to SSI, what workers still earning need to know about the higher wage base and earnings limit, and the exact January payment dates. Every figure below is the official 2027 number, labelled with its year."
+      ]
+    },
+    {
+      "heading": "How the 3.6% is worked out — and who gets it",
+      "paragraphs": [
+        "The COLA is not a political decision. By law it follows the Consumer Price Index for Urban Wage Earners and Clerical Workers, the CPI-W, measured by the Bureau of Labor Statistics. SSA compares the average CPI-W in the third quarter of one year with the third quarter of the year before, and the percentage increase becomes the next year's adjustment. The [2027 COLA fact sheet](https://www.ssa.gov/cola/factsheets/2027.html) states it plainly: based on the CPI-W increase from the third quarter of 2025 through the third quarter of 2026, beneficiaries receive a 3.6 percent COLA for 2027.",
+        "It applies broadly. SSA says benefits for [76 million Americans increase by 3.6 percent in 2027](https://www.ssa.gov/news/en/cola/index.html) — nearly 72 million Social Security beneficiaries from January 2027, plus about 7.3 million people on Supplemental Security Income, whose increased payments begin with the 31 December 2026 payment. You do not apply for it and you do not need to call anyone: the adjustment is automatic, and your personal notice shows your exact new amount.",
+        "Those notices matter this month. SSA says [COLA notices are mailed during December](https://www.ssa.gov/faqs/en/questions/KA-01951.html) to people not enrolled in paperless notices, while most beneficiaries could already see theirs online in the Message Center of a my Social Security account created by 18 November 2026. If a letter or call this month asks you to pay a fee or share bank details to activate your raise, that is not SSA — the raise needs no activation at all."
+      ]
+    },
+    {
+      "bullets": [
+        "Average retired worker: $2,095 → $2,170 (+$75), about +$68.50 after the Part B rise",
+        "Aged couple, both receiving: $3,238 → $3,355 (+$117), about +$104 after two Part B premiums",
+        "All disabled workers: $1,642 → $1,701 (+$59), about +$52.50 after Part B",
+        "A $2,000 check: +$72 from the COLA, about +$65.50 after Part B",
+        "A $1,500 check: +$54 from the COLA, about +$47.50 after Part B"
+      ],
+      "heading": "What the raise looks like on real checks",
+      "paragraphs": [
+        "A percentage hides more than it reveals, so here is the same 3.6% at check sizes people actually receive. SSA's own estimates for January 2027 put [all retired workers at $2,095 before the COLA and $2,170 after it](https://www.ssa.gov/cola/factsheets/2027.html). An aged couple, both receiving benefits, moves from $3,238 to $3,355 — about $117 more a month between them. All disabled workers move from $1,642 to $1,701, about $59 more. The maximum benefit for a worker retiring at full retirement age in 2027 is $4,188 a month.",
+        "Now subtract Part B, because that is what your bank account does. The [standard premium rises $6.50 to $209.40](https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles), and the annual Part B deductible rises $9, to $292. On the average retired check, $75 minus $6.50 leaves about $68.50. On a $2,000 check, the COLA adds $72 and Part B takes back $6.50, so the deposit grows about $65.50. On a $1,500 check, it adds $54, leaving about $47.50 after Part B. A couple both on Medicare pays the premium twice, so their $117 becomes about $104 kept.",
+        "One honest caveat: these are averages and standard premiums. Higher-income beneficiaries pay income-related Part B surcharges on top of $209.40, and some people have tax withheld from benefits as well. Your notice, not any average, is the final word on your January deposit."
+      ]
+    },
+    {
+      "heading": "SSI in 2027: $1,029 for an individual, $1,544 for a couple",
+      "paragraphs": [
+        "Supplemental Security Income rises by the same 3.6%. The federal payment standard for 2027 is [$1,029 a month for an eligible individual and $1,544 for an eligible couple](https://www.ssa.gov/oact/COLA/SSI.html), up from $994 and $1,491. That is $35 more a month for an individual and $53 more for a couple at the maximum federal rate, before any state supplement and before countable income reduces the payment.",
+        "Timing is the detail people miss. Because 1 January 2027 is a federal holiday, the increased SSI payment for January arrives early, on [31 December 2026](https://www.ssa.gov/news/en/cola/index.html). Two SSI deposits landing in December is not a bonus and not an error — the second one is January's money arriving ahead of the holiday, and February's payment returns to the normal rhythm. Budget it as January income and the month works; spend it as a windfall and January runs short."
+      ]
+    },
+    {
+      "heading": "Still working? The wage base and earnings limit also move",
+      "paragraphs": [
+        "The COLA announcement carries two numbers that matter to people still earning. First, the maximum earnings subject to Social Security tax — the wage base — rises to [$192,300 in 2027, from $184,500](https://www.ssa.gov/news/en/press/releases/2026-10-14.html). Employees pay 6.2% Social Security tax up to that cap, so someone earning $192,300 or more pays up to $483.60 more in 2027 than in 2026; a self-employed person paying both halves pays up to $967.20 more. If you earn under $184,500, this change does not touch your paycheck at all.",
+        "Second, the retirement earnings test loosens. If you claim benefits before full retirement age and keep working, you can earn up to [$25,560 in 2027](https://www.ssa.gov/cola/factsheets/2027.html) — $2,130 a month — before SSA withholds $1 of benefits for every $2 above the limit. In the year you reach full retirement age, the limit is $67,920. Withheld benefits are not lost forever; SSA recalculates your benefit upward once you reach full retirement age. But for cash flow in 2027, knowing where the line sits is the difference between a planned month and a surprise.",
+        "If you are weighing a salary against these limits, run the take-home side properly: our [salary after tax calculator](/salary-after-tax) shows what a given wage actually deposits, and the [Salary Needed calculator](/salary-needed) works backwards from the life you want to fund. The COLA raises the benefit floor; your earnings decide everything above it."
+      ]
+    },
+    {
+      "heading": "January 2027 payment dates",
+      "paragraphs": [
+        "Most beneficiaries are paid on a Wednesday set by the birthday of the worker whose record the benefit is paid on. In January 2027 that means Wednesday 13 January if that birthday falls on the 1st to the 10th, Wednesday 20 January for the 11th to the 20th, and Wednesday 27 January for the 21st to the 31st. People paid on the 3rd of the month — generally those who started benefits before May 1997, or who receive both Social Security and SSI — get their January payment early on Thursday 31 December 2026, because 3 January is a Sunday and 1 January is a holiday. SSI for January also lands on 31 December 2026.",
+        "So the first deposit carrying the 3.6% raise arrives on 31 December 2026 for the 3rd-of-the-month and SSI groups, and on 13, 20 or 27 January 2027 for everyone else. If your January deposit looks unchanged, check which group you are in before assuming something went wrong — and compare it with the exact amount on your COLA notice."
+      ]
+    },
+    {
+      "heading": "The rent test: what $68.50 a month really buys",
+      "paragraphs": [
+        "Here is the LivWorthy question we ask of every raise: what does it do next to rent? The average retired worker's $2,170 gross benefit in 2027 stands against a US median one-bedroom asking rent of about [$1,400 a month](https://average-rent.com/rent-report/) — roughly 65% of the whole check before Part B, food or utilities. Nobody sensible calls that comfortable, and it is why so many retirees share housing, own outright, or keep some earnings coming in.",
+        "Against that rent, the net COLA gain of about $68.50 a month covers roughly 5% of a typical one-bedroom lease. It does not transform a retirement budget. What it does do is stop the budget shrinking: the COLA exists so that a benefit keeps its purchasing power when prices rise, and at 3.6% it is doing that job for 2027. The households that feel genuinely better off in January will mostly be the ones whose rent stayed flat while the check rose — which is why we track rent share, not just benefit size, in our [Salary-to-Rent Index](/reports/salary-to-rent-index).",
+        "If you are planning the years before retirement rather than living in them, the same discipline applies in reverse: judge every salary by what remains after tax and rent, as we set out in [gross vs net salary explained](/blog/gross-vs-net-salary-explained). A benefit, like a paycheck, is only ever worth what the month leaves of it."
+      ]
+    },
+    {
+      "heading": "Frequently asked questions",
+      "paragraphs": [
+        "How much is the Social Security COLA for 2027? It is 3.6%, announced by SSA on 14 October 2026 and based on the CPI-W increase from the third quarter of 2025 to the third quarter of 2026. The average retired worker's benefit rises from $2,095 to $2,170 a month, about $75 more before Medicare deductions.",
+        "How much extra will I actually keep after Medicare Part B? The standard Part B premium rises $6.50 to $209.40 in 2027, so the average retiree keeps about $68.50 of the $75 raise. On a $2,000 check the net gain is about $65.50; on a $1,500 check, about $47.50. Couples both on Medicare pay the premium twice.",
+        "When does the higher payment arrive? SSI and 3rd-of-the-month beneficiaries receive the increased January payment early, on 31 December 2026. Everyone else is paid on Wednesday 13, 20 or 27 January 2027, depending on the birthday of the worker whose record the benefit is paid on.",
+        "What are the 2027 SSI rates and wage base? The SSI federal payment standard is $1,029 a month for an individual and $1,544 for a couple in 2027. The Social Security taxable maximum rises to $192,300, and the earnings limit before full retirement age rises to $25,560."
+      ]
+    }
+  ],
+  "slug": "social-security-cola-2027-how-much-extra",
+  "title": "Social Security COLA 2027: The 3.6% Raise Is About $75 a Month — Here Is What You Actually Keep"
+},
+{
+  "callout": {
+    "text": "AED 25,000 a month in Dubai in 2027 arrives in full, Marina rent takes AED 7,292 (about 29%), everyday life roughly AED 8,600, and about AED 9,108 a month can still reach savings — a genuinely good salary, as long as package, cheques and lifestyle creep are priced in.",
+    "title": "The one-line version"
+  },
+  "category": "Cost of Living",
+  "date": "2026-12-14",
+  "description": "Yes — AED 25,000 a month in Dubai is AED 300,000 a year, fully tax-free. After AED 7,292 Marina rent and about AED 8,600 of everyday costs, roughly AED 9,108 a month can reach savings in 2027. Here is the honest monthly breakdown.",
+  "excerpt": "AED 25,000 a month lands in full — no income tax is withheld in Dubai. Rent takes about 29%, everyday life about 34%, and roughly AED 9,108 can still reach savings. Here is where the month goes, and where it can go wrong.",
+  "heroStats": [
+    {
+      "label": "Monthly salary (Dubai offer)",
+      "note": "AED 300,000 a year, 2027 framing",
+      "value": "AED 25,000 / month"
+    },
+    {
+      "label": "Personal income tax",
+      "note": "Nothing withheld from wages",
+      "value": "0%"
+    },
+    {
+      "label": "Typical Marina 1-bed rent",
+      "note": "Ejari median basis, about 29% of pay",
+      "value": "AED 7,292 / month"
+    },
+    {
+      "label": "Left for savings",
+      "note": "About 36% of everything you earn",
+      "value": "~AED 9,108 / month"
+    }
+  ],
+  "readingMinutes": 7,
+  "related": [
+    {
+      "href": "/salary-after-tax?city=dubai",
+      "kind": "calculator",
+      "label": "Dubai Salary After Tax Calculator"
+    },
+    {
+      "href": "/guides/dubai-300k",
+      "kind": "guide",
+      "label": "Guide: Living on AED 300K in Dubai"
+    },
+    {
+      "href": "/blog/is-aed-300k-salary-good-in-dubai",
+      "kind": "guide",
+      "label": "Is AED 300,000 a Good Salary in Dubai?"
+    },
+    {
+      "href": "/compare/dubai-vs-riyadh",
+      "kind": "report",
+      "label": "Dubai vs Riyadh Comparison"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "The short answer",
+      "paragraphs": [
+        "Yes. AED 25,000 a month is a good salary in Dubai in 2027 — a strong professional salary, and one of the few in the world that arrives exactly as written. The UAE charges no personal income tax on wages, so the full AED 25,000 lands in your account: AED 300,000 a year, with no smaller net figure hiding underneath it. If you have seen our annual version of this question, [is AED 300,000 a good salary in Dubai](/blog/is-aed-300k-salary-good-in-dubai), this is the same offer viewed the way rent and groceries actually bill you — by the month.",
+        "Here is the shape of that month for a single professional. Rent for a typical one-bedroom in Dubai Marina runs about AED 7,292, roughly 29% of pay. Everyday costs — food, transport, utilities, phone, a normal social life — take roughly AED 8,600 in our standard single-person basket. What survives is about AED 9,108 a month for savings, around 36% of everything you earn. Save that for three years and you have put aside roughly AED 327,888, before any investment returns. Very few taxed cities let a salaried employee do that.",
+        "But hold on, because this is exactly where Dubai offers mislead people. Tax-free describes the payslip, not the city. Rent is paid in large cheques, school fees are real, and a lifestyle upgrade can eat the entire advantage without trying. So let us walk the month properly — what lands, what rent takes, what everyday life costs, and the three ways this salary quietly stops being good."
+      ]
+    },
+    {
+      "heading": "Step one: the whole AED 25,000 actually lands",
+      "paragraphs": [
+        "In most cities we write about, step one is a subtraction. A $100,000 salary in New York City lands at $5,894 a month after 29.3% in deductions. A £75,000 salary in London arrives as £4,505 a month. The offer letter and the paycheck are different documents, and judging the offer by the letter is the classic mistake we unpack in [gross vs net salary explained](/blog/gross-vs-net-salary-explained).",
+        "Dubai skips that step entirely. There is no personal income tax withheld from an employee's wages; the [UAE Federal Tax Authority](https://tax.gov.ae/en/) administers VAT and corporate tax, but neither touches your payslip, and there is no personal tax return to file on employment income. AED 25,000 offered is AED 25,000 received, every month. That single fact is worth more than it sounds: a taxed-city salary has to be far larger on paper to deposit the same amount.",
+        "One clarifying aside, because it confuses people every year: tax-free salary does not mean tax-free life. You will pay VAT on much of what you buy, housing-related fees exist, and your employer may or may not cover things like health insurance, flights and schooling. Those package details are where two AED 25,000 offers stop being equal — an offer with housing and school fees covered is a different life from bare AED 25,000, even though the headline is identical. Always price the package, not just the number."
+      ]
+    },
+    {
+      "heading": "Step two: rent takes AED 7,292 — about 29% of pay",
+      "paragraphs": [
+        "If tax takes nothing, rent is the main claimant, as it is in every expensive city. A typical one-bedroom in Dubai Marina, the area most relocating professionals look at first, runs about AED 7,292 a month on the Ejari-registered median basis we use across LivWorthy — AED 87,504 a year. Dubai's [Land Department](https://dubailand.gov.ae/en/) publishes the official rental index behind registered tenancy contracts, and Marina sits at the premium end of the city. At 29% of take-home pay, that rent sits inside the old 30% rule, which almost no premium district in a taxed global city manages on a comparable salary.",
+        "Compare the rent share, because share is what breaks budgets. In New York, a typical one-bedroom at $2,655 takes about 45% of the $5,894 take-home on $100,000. In London, £1,774 of rent takes about 39% of the £4,505 take-home on £75,000. Dubai's 29% is why the savings line later in this article looks almost unfair. Our [Salary-to-Rent Index](/reports/salary-to-rent-index) measures this squeeze across major metros, and the pattern is consistent: the salary matters less than the share rent claims.",
+        "There is also genuinely good news for anyone signing or renewing a lease into 2027. New apartment leases signed between August and October 2026 came in at a [median 9.1% below the same homes' 2025 rents](https://crescorealestate.ae/dubai-rents-2026-new-tenants-pay-less-renewals-hold/), with 73% of new leases below their previous rent, in an analysis of more than 35,000 registered tenancy contracts. Renewals held firmer, which is precisely the point: in this market, moving or negotiating beats quietly renewing. On a Marina rent of AED 7,292, even a 9% reduction is worth roughly AED 656 a month — money that drops straight into the savings line. Treat that as an illustration of negotiating room, not a promise on any specific flat."
+      ]
+    },
+    {
+      "bullets": [
+        "Take-home: AED 25,000 a month (0% income tax withheld)",
+        "Marina one-bedroom rent: AED 7,292 a month, about 29% of pay",
+        "Everyday costs in the standard basket: roughly AED 8,600 a month (derived figure)",
+        "Left for savings: about AED 9,108 a month, roughly AED 109,296 a year",
+        "Three years at that rate: roughly AED 327,888 saved, before investment returns"
+      ],
+      "heading": "Step three: everyday life, and the AED 9,108 remainder",
+      "paragraphs": [
+        "Now the honest remainder. In the standard single-person basket behind our [full guide to living on AED 300K in Dubai](/guides/dubai-300k), everyday costs beyond rent — groceries and eating out, transport, utilities and cooling, phone, gym, the ordinary texture of a comfortable but not extravagant month — come to roughly AED 8,600. That figure is derived from the basket, not a price list: it is what remains between the AED 7,292 rent and the AED 9,108 savings line, and your own month will move around it depending on car ownership, dining habits and how often you fly home.",
+        "So the month reads like this: AED 25,000 in, AED 7,292 to rent (29%), roughly AED 8,600 to everything else (34%), AED 9,108 kept (36%). Over a year that is about AED 109,296 saved. Set that beside London, where £75,000 leaves about £1,461 a month after £1,774 rent and everyday costs, or New York, where $100,000 leaves roughly $1,647. Dubai is not winning because the salary is enormous. It is winning because nothing is deducted before the month starts and rent claims a smaller share of what arrives.",
+        "This is also why a smaller-looking Dubai offer can quietly beat a bigger-looking one elsewhere, the trap we decoded in [Dubai's tax-free salary is not cost-free](/blog/dubai-tax-free-salary-not-cost-free). Run any two offers through the same three steps — what lands, what rent takes, what remains — and the headline ranking often flips. Our [Dubai salary after tax calculator](/salary-after-tax?city=dubai) does the Dubai side instantly, and the [Salary Needed calculator](/salary-needed) works backwards from the lifestyle you want to the salary that funds it."
+      ]
+    },
+    {
+      "heading": "When AED 25,000 stops being good",
+      "paragraphs": [
+        "Three things can turn this salary ordinary, and none of them is tax. The first is household size. The AED 9,108 savings line assumes one person in a one-bedroom. Add a partner not working, a bigger home and school fees, and everyday costs climb fast: if non-rent spending rises to AED 12,000 a month, savings fall to about AED 5,708; at AED 15,000 of non-rent spending, about AED 2,708 remains. Still positive — which many family budgets in taxed cities cannot say — but no longer a wealth-building machine. For a family, the package details, especially schooling and housing allowances, matter as much as the AED 25,000 itself.",
+        "The second is the upfront cash rhythm of Dubai renting. Annual rent is commonly paid in a small number of large cheques rather than twelve monthly payments, so a Marina lease at AED 87,504 a year can mean writing cheques of roughly AED 21,876 a quarter, plus a deposit and fees before you move in. The monthly math in this article is sound, but your first quarter needs a cash buffer of several months' rent. People who arrive without that buffer feel poor on a good salary, purely because of timing.",
+        "The third is lifestyle creep, and Dubai is engineered for it. Brunch culture, a financed car, a premium tower upgrade: each is affordable alone, and together they can absorb the entire AED 9,108. The salary's advantage is a savings rate, and a savings rate only exists if you protect it — ideally by moving the savings out on payday, before the city gets its vote. If the Gulf is your shortlist, it is also worth seeing how the same zero-tax play runs with lower rents in our [Dubai vs Riyadh comparison](/compare/dubai-vs-riyadh)."
+      ]
+    },
+    {
+      "heading": "So, is it a good salary in 2027?",
+      "paragraphs": [
+        "For a single professional: yes, clearly. AED 25,000 arrives whole, Marina rent claims about 29% of it, and roughly AED 9,108 a month can reach savings without living like a monk — in a rental market where new leases have recently signed below last year's rents. For a couple with one income, it is comfortable with a thinner savings line. For a family paying school fees from bare salary, it works, but the package around the salary decides whether it builds wealth or merely funds a nice life.",
+        "Before you sign, run your own version of the three steps: confirm what the package covers beyond the AED 25,000, price the rent you would actually accept rather than the Marina default, and decide the savings amount you will move on payday. If that remainder survives contact with your real life, this is a good salary. In Dubai, unusually, the offer letter is not lying to you — the only question is what the city talks you into spending."
+      ]
+    },
+    {
+      "heading": "Frequently asked questions",
+      "paragraphs": [
+        "Is AED 25,000 a month a good salary in Dubai in 2027? Yes. It is AED 300,000 a year with no personal income tax withheld, so the full AED 25,000 lands monthly. After typical Marina rent of AED 7,292 and roughly AED 8,600 of everyday costs, about AED 9,108 a month can reach savings for a single professional.",
+        "How much of AED 25,000 goes on rent in Dubai? A typical one-bedroom in Dubai Marina at AED 7,292 a month is about 29% of the salary — inside the 30% rule. Cheaper districts cut that share further, and new leases in late 2026 signed at a median 9.1% below the same homes' 2025 rents, so negotiating or moving can improve the line.",
+        "Is the AED 25,000 really tax-free? Yes, for employment income: the UAE does not withhold personal income tax from wages, and there is no personal tax return on salary. You still pay VAT on purchases and housing-related fees, and package items like insurance or schooling depend on your employer.",
+        "Can a family live on AED 25,000 a month in Dubai? Yes, but the savings rate depends on rent size and school fees. If non-rent spending reaches AED 12,000 a month, about AED 5,708 remains after Marina-level rent; at AED 15,000 of non-rent spending, about AED 2,708 remains. Housing and education allowances in the package change the answer more than small salary differences do."
+      ]
+    }
+  ],
+  "slug": "is-aed-25000-a-good-salary-in-dubai-2027",
+  "title": "Is AED 25,000 a Month a Good Salary in Dubai in 2027? The Monthly Math"
+}
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
