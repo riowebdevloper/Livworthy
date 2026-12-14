@@ -18,7 +18,7 @@ const fmtDate = (iso: string) =>
  * updates content without touching this component.
  */
 export const HomeNewsBlog: React.FC = () => {
-  const news = NEWS_ITEMS.slice(0, 3);
+  const news = NEWS_ITEMS.slice(0, 5);
   const posts = [...BLOG_POSTS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
 
   return (
