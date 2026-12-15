@@ -53,6 +53,29 @@ function renderInline(text: string): string {
   );
 }
 
+/**
+ * Readability rule (Nick, 15 Dec 2026): content must feel light, never a
+ * wall of text. Long stored paragraphs are split at sentence boundaries
+ * into short rendered paragraphs (2-3 lines on mobile). Figures, links
+ * and wording are unchanged — only paragraph breaks are added.
+ */
+function splitParagraph(para: string): string[] {
+  if (para.length <= 380) return [para];
+  const sentences = para.match(/[^.!?]+[.!?]+["']?\s*/g) ?? [para];
+  const chunks: string[] = [];
+  let current = '';
+  for (const sentence of sentences) {
+    if (current && (current + sentence).length > 340) {
+      chunks.push(current.trim());
+      current = sentence;
+    } else {
+      current += sentence;
+    }
+  }
+  if (current.trim()) chunks.push(current.trim());
+  return chunks.length > 0 ? chunks : [para];
+}
+
 function formatDate(iso: string): string {
   const d = new Date(`${iso}T00:00:00Z`);
   return d.toLocaleDateString('en-US', {
@@ -315,7 +338,7 @@ function createSectionHubPage(baseUrl: string, section: ContentSection): SeoPage
             <span>•</span>
             <span>Verified figures, sourced at every claim</span>
             <span>•</span>
-            <span>By LivWorthy • Last updated December 12, 2026</span>
+            <span>By LivWorthy • Last updated ${sorted[0] ? formatDate(sorted[0].date) : 'December 12, 2026'}</span>
           </div>
           <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight">${escapeHtml(section.heading)}</h1>
           ${section.intro
@@ -551,29 +574,29 @@ function createSectionArticlePage(
             : ''
         }
 
-        <nav aria-label="Table of contents" class="lw-mobile-toc bg-[#FFFFFF] border border-[#DCE3E0] p-6 mb-12">
-          <h2 class="text-sm font-bold text-[#102A2E] mb-3">In this guide</h2>
-          <ol class="list-decimal pl-5 space-y-1 text-sm">
-            ${article.sections
-              .map(
-                (sec, i) =>
-                  `<li><a href="#${ids[i]}" class="text-[#167D75] font-medium hover:underline">${escapeHtml(sec.heading)}</a></li>`,
-              )
-              .join('')}
-          </ol>
-        </nav>
+        ${
+          FEATURED_IMAGES[`/${section.slug}/${article.slug}`]
+            ? `<figure class="mb-12"><img src="${featured.src}" alt="${escapeHtml(featured.alt)}" width="1200" height="630" loading="lazy" decoding="async" class="w-full h-auto border border-[#DCE3E0]" /><figcaption class="mt-2 text-xs text-[#60706D]">${escapeHtml(featured.alt)}</figcaption></figure>`
+            : ''
+        }
+
 
         ${article.sections
           .map(
             (sec, i) => `
         <section class="mb-8">
           <h2 id="${ids[i]}" class="text-2xl font-bold text-[#102A2E] mb-3">${escapeHtml(sec.heading)}</h2>
-          ${sec.paragraphs.map((para) => `<p class="text-[15px] text-[#334D4A] leading-relaxed mb-3">${renderInline(para)}</p>`).join('')}
+          ${sec.paragraphs.flatMap(splitParagraph).map((para) => `<p class="text-base sm:text-[15px] text-[#334D4A] leading-[1.75] mb-4">${renderInline(para)}</p>`).join('')}
           ${
             sec.bullets && sec.bullets.length > 0
               ? `<ul class="list-disc pl-6 space-y-2 text-[15px] text-[#334D4A] leading-relaxed mb-3">${sec.bullets
                   .map((b) => `<li>${renderInline(b)}</li>`)
                   .join('')}</ul>`
+              : ''
+          }
+          ${
+            sec.table
+              ? `<div class="overflow-x-auto mb-4"><table class="w-full text-sm border border-[#DCE3E0] bg-white"><thead><tr>${sec.table.headers.map((h) => `<th class="text-left font-bold text-[#102A2E] border-b border-[#DCE3E0] px-4 py-3">${escapeHtml(h)}</th>`).join('')}</tr></thead><tbody>${sec.table.rows.map((row) => `<tr>${row.map((c) => `<td class="text-[#334D4A] border-b border-[#DCE3E0] px-4 py-3">${renderInline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
               : ''
           }
         </section>`,

@@ -29,6 +29,8 @@ export interface BlogSection {
   heading: string;
   paragraphs: string[];
   bullets?: string[];
+  /** Comparison table (article template): scrolls cleanly on mobile. */
+  table?: { headers: string[]; rows: string[][] };
 }
 
 export interface BlogRelatedLink {

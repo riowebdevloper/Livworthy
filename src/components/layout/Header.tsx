@@ -44,6 +44,7 @@ const SECTION_NAV = {
     { href: '/education', label: 'Education Money' },
     { href: '/banking', label: 'Banking & Money Tools' },
     { href: '/money-tips', label: 'Money Tips & Hacks' },
+    { href: '/earn-money-online', label: 'Earn Money Online' },
   ],
 };
 

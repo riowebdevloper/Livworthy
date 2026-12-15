@@ -9,7 +9,7 @@ A global income and living intelligence platform that helps people understand wh
 - **Salary Needed:** Deterministic inverse solver computing gross compensation needed to sustain defined living standards and savings goals.
 - **Cost of Living:** Metro-level benchmarks for housing, food, transit, healthcare, and utilities across 39 commercial markets.
 - **City Comparison:** Cross-border purchasing-power and lifestyle equivalence modeling with real-time FX snapshot tracking.
-- **Schema Coverage:** LivWorthy's 42766 schema coverage entries (529 alternateName brand variants, 42237 knowsAbout topics) are divided by topic across the site — tool topics on tool pages, city topics on city pages, guide/blog/section/profession/state/localised topics on their own pages — so each page's structured data matches its subject and no page is heavy. The homepage carries only the light 46-entry brand/entity identity schema (core brand variants and core topics).
+- **Schema Coverage:** LivWorthy's 42774 schema coverage entries (529 alternateName brand variants, 42245 knowsAbout topics) are divided by topic across the site — tool topics on tool pages, city topics on city pages, guide/blog/section/profession/state/localised topics on their own pages — so each page's structured data matches its subject and no page is heavy. The homepage carries only the light 46-entry brand/entity identity schema (core brand variants and core topics).
 - **Job Offer Evaluator:** Multi-currency total compensation evaluator separating cash earnings from non-cash benefits.
 
 ## Algorithmic & Data Governance
@@ -145,6 +145,14 @@ A global income and living intelligence platform that helps people understand wh
   - [The W-4 Refund Trap in 2027: Get Your Own Money Monthly, Not Yearly](https://www.livworthy.com/money-tips/tax-withholding-w4-refund-trap-2027)
   - [Avoid Bank Fees in 2027: The Overdraft Settings That Cost $35 a Tap](https://www.livworthy.com/money-tips/avoid-bank-fees-overdraft-2027)
   - [Cut Your Commute Cost in 2027: What a Mile Really Costs Your Salary](https://www.livworthy.com/money-tips/cut-commute-cost-2027)
+- [Earn Money Online](https://www.livworthy.com/earn-money-online) — Legitimate ways to earn money online in 2027 — freelancing, remote jobs, content creation, digital products, e-commerce, online tutoring, affiliate and AI-tool work — each with realistic sourced earnings ranges, platform fees, tax angle and scam warnings. No get-rich-quick promises.
+  - [How to Start Freelancing in 2027: The Realistic First-Year Math](https://www.livworthy.com/earn-money-online/start-freelancing-first-year-math-2027)
+  - [Remote Job Salary Reality 2027: Scarce Postings, Real Pay, Rent Math](https://www.livworthy.com/earn-money-online/remote-job-salary-reality-2027)
+  - [Content Creator Income Reality 2027: What Views Actually Pay](https://www.livworthy.com/earn-money-online/content-creator-income-reality-2027)
+  - [Sell Digital Products in 2027: Etsy vs Gumroad vs KDP Fee Math](https://www.livworthy.com/earn-money-online/sell-digital-products-fees-math-2027)
+  - [Online Tutoring Pay in 2027: Rates After Platform Fees, Honestly](https://www.livworthy.com/earn-money-online/online-tutoring-pay-after-fees-2027)
+  - [Affiliate Marketing & AI-Tool Income 2027: Commissions, Honestly](https://www.livworthy.com/earn-money-online/affiliate-marketing-ai-tools-income-2027)
+  - [Side-Hustle Tax & Platform Fees 2027: What You Actually Keep](https://www.livworthy.com/earn-money-online/side-hustle-tax-platform-fees-2027)
 
 ## Profession Salaries After Tax
 - [All Profession Salaries](https://www.livworthy.com/professions) — BLS median pay by profession, converted to take-home, rent share and what is left across 10 verified US states.

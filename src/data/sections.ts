@@ -40,6 +40,7 @@ import { HEALTH_ARTICLES } from './section-articles/health';
 import { EDUCATION_ARTICLES } from './section-articles/education';
 import { BANKING_ARTICLES } from './section-articles/banking';
 import { MONEY_TIPS_ARTICLES } from './section-articles/money-tips';
+import { EARN_MONEY_ONLINE_ARTICLES } from './section-articles/earn-money-online';
 
 export interface SectionStat {
   label: string;
@@ -51,6 +52,8 @@ export interface SectionArticleSection {
   heading: string;
   paragraphs: string[];
   bullets?: string[];
+  /** Comparison table (article template): scrolls cleanly on mobile. */
+  table?: { headers: string[]; rows: string[][] };
 }
 
 export interface SectionRelatedLink {
@@ -422,6 +425,34 @@ export const CONTENT_SECTIONS: ContentSection[] = [
       { label: 'Credit Card Minimum Payment Trap', href: '/debt/credit-card-minimum-payment-trap-avalanche-vs-snowball-2027', note: 'Debt — avalanche vs snowball payoff math' },
       { label: 'Sinking Funds and High-Yield Savings', href: '/saving/sinking-funds-and-high-yield-savings-2027', note: 'Saving — give annual bills their own line' },
       { label: '2027 Tax Brackets and Your January Paycheck', href: '/tax/2027-tax-brackets-january-paycheck', note: 'Tax — what changes in your first 2027 paycheck' },
+    ],
+  },
+  {
+    slug: 'earn-money-online',
+    navLabel: 'Earn Money Online',
+    heading: 'Earn money online: legitimate routes, realistic pay, honest math',
+    title: 'Earn Money Online 2027 — Freelancing, Remote Jobs, Creator & Digital Income | LivWorthy',
+    description:
+      'Legitimate ways to earn money online in 2027 — freelancing, remote jobs, content creation, digital products, e-commerce, online tutoring, affiliate and AI-tool work — each with realistic sourced earnings ranges, platform fees, tax angle and scam warnings. No get-rich-quick promises.',
+    intro: [
+      'Every "earn money online" list promises the same thing and hides the same numbers: what people typically earn, what platforms take, what tax takes, and how long first payment really takes. This pillar shows all four. The median US side hustle earns $200 a month; freelancers typically charge $20-$75 an hour; a million YouTube views is worth about $2,300 at median rates. Those are the honest starting points — and each guide below shows how people climb from the median toward real income.',
+      'Only legitimate routes live here: freelancing, remote jobs, content creation, digital products and e-commerce, online tutoring, affiliate marketing and AI-tool based work. No survey or task-app thin content, no guaranteed income, no fake screenshots. Every earnings figure is a sourced range labelled as such, every guide covers skill, time and startup cost, platform fees, the tax angle, step-by-step method, who it suits, and the scam red flags to walk away from. Existing jobs and business-ideas guides are linked below rather than duplicated.',
+    ],
+    covers: [
+      'Freelancing and AI-tool services: rates, fees and first-year math',
+      'Remote jobs: scarce postings, real pay and the rent equation',
+      'Creator, affiliate and digital-product income: percentages, not promises',
+      'Online tutoring and e-commerce: what platforms take before you are paid',
+      'Side-hustle tax and platform fees: what you actually keep',
+    ],
+    articles: EARN_MONEY_ONLINE_ARTICLES,
+    crossLinks: [
+      { label: 'AI-Safe Jobs AI Can\'t Cover in 2027', href: '/jobs/ai-safe-jobs-ai-cannot-cover-2027', note: 'Jobs — hands-on roles ranked by pay after rent' },
+      { label: 'Fastest-Growing Jobs 2027: Pay and Rent', href: '/jobs/fastest-growing-jobs-2027-pay-and-rent', note: 'Jobs — BLS growth tested against tax and rent' },
+      { label: 'Low-Cost Business Ideas You Can Start With a Laptop', href: '/business-ideas/low-cost-business-ideas-2027-laptop', note: 'Business Ideas — startup cost and time to first income' },
+      { label: 'Business Ideas by Budget 2027', href: '/business-ideas/business-ideas-by-budget-2027', note: 'Business Ideas — under $500, $5,000 and $50,000' },
+      { label: 'Negotiate a Salary Raise in 2027', href: '/money-tips/negotiate-salary-raise-2027', note: 'Money Tips — earning more from the job you have' },
+      { label: 'Profession Salaries After Tax', href: '/professions', note: 'Professions — BLS pay converted to take-home and rent math' },
     ],
   },
 ];

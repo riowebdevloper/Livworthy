@@ -26,3 +26,16 @@ take-home figures for each guide. No other numbers appear.
 | blog-index.jpg | Original LivWorthy design (solid brand navy, typographic) — no photography | — | — |
 | blog-gross-vs-net-salary.jpg | Original LivWorthy design (solid brand navy, typographic) — no photography | — | — |
 | report-salary-to-rent-index.jpg | Original LivWorthy design (solid brand navy, typographic) — no photography | — | — |
+
+## Earn Money Online + Money Tips batch (15 December 2026)
+
+Relatable real-life human situations (Nick's connective-image standard):
+freelancer at a home desk, remote worker on a sofa, creator filming at home,
+couple packing online orders, tutor on a video call, phone shopping at home,
+tax paperwork with a calculator, family grocery shopping, commuter platform,
+ATM use, bills at a desk. Photography under the **Pexels License**
+(https://www.pexels.com/license/ — free to use, no attribution required),
+downloaded fresh from images.pexels.com, composited with a solid LivWorthy
+panel in current live colours (no text over the photo), re-encoded at
+1200x630 — EXIF/XMP metadata stripped in the process. Files: earn-*.jpg,
+money-*.jpg in this folder.
