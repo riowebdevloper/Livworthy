@@ -4,6 +4,7 @@ import { BLOG_POSTS } from '../src/data/blog-posts';
 import { PROFESSIONS } from '../src/data/professions';
 import type { SeoPage } from './seo-generators-content';
 import { shareDownloadUi } from './share-ui';
+import { wrapInArticleLayout } from './article-rails';
 
 /**
  * Features adopted from top-tier finance sites (user decision 12 Dec 2026),
@@ -54,10 +55,8 @@ export function newsletterBlock(): string {
         </section>`;
 }
 
-function shell(title: string, crumb: string, inner: string, updated: string = UPDATED): string {
-  return `
-    <div class="min-h-screen bg-[#F7F8F5]">
-      <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+function shell(title: string, crumb: string, inner: string, updated: string = UPDATED, path = '/'): string {
+  return wrapInArticleLayout(path, `
         <nav aria-label="Breadcrumb" class="text-xs text-[#60706D] mb-6">
           <a href="/" class="hover:text-[#167D75]">Home</a> /
           <span class="text-[#102A2E] font-semibold">${escapeHtml(crumb)}</span>
@@ -82,10 +81,7 @@ function shell(title: string, crumb: string, inner: string, updated: string = UP
           </div>
         </section>
         ${newsletterBlock()}
-      </main>
-    </div>
-    ${shareDownloadUi()}
-  `;
+  `) + shareDownloadUi();
 }
 
 const GLOSSARY: { term: string; def: string; href: string; label: string }[] = [
@@ -169,7 +165,7 @@ function glossaryPage(baseUrl: string): SeoPage {
     description:
       'Plain-English definitions of salary, tax, rent, debt, investing and relocation terms, each linked to the LivWorthy guide or calculator that uses it.',
     robots: 'index, follow',
-    bodyContent: shell('Finance glossary: money terms in plain English', 'Finance Glossary', inner),
+    bodyContent: shell('Finance glossary: money terms in plain English', 'Finance Glossary', inner, UPDATED, '/glossary'),
     structuredData: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -254,7 +250,7 @@ function searchPage(baseUrl: string): SeoPage {
     title: 'Search LivWorthy — Guides, Calculators, Cities | LivWorthy',
     description: 'Search every LivWorthy section, guide, calculator and blog post.',
     robots: 'noindex, follow',
-    bodyContent: shell('Search LivWorthy', 'Search', inner),
+    bodyContent: shell('Search LivWorthy', 'Search', inner, UPDATED, '/search'),
     structuredData: {
       '@context': 'https://schema.org',
       '@type': 'WebPage',
@@ -291,7 +287,7 @@ function howWeMakeMoneyPage(baseUrl: string): SeoPage {
     description:
       'How LivWorthy earns money through advertising and disclosed affiliate links, and why no advertiser can change a figure, ranking or calculator result.',
     robots: 'index, follow',
-    bodyContent: shell('How LivWorthy makes money', 'How We Make Money', inner, HOW_WE_MAKE_MONEY_UPDATED),
+    bodyContent: shell('How LivWorthy makes money', 'How We Make Money', inner, HOW_WE_MAKE_MONEY_UPDATED, '/how-we-make-money'),
     structuredData: {
       '@context': 'https://schema.org',
       '@type': 'WebPage',
@@ -360,7 +356,7 @@ function rankingsPage(baseUrl: string): SeoPage {
     description:
       'New York, London, Dubai, Toronto, Sydney and Berlin ranked by the share of take-home pay saved each month, on verified 2026 computations and sourced rents, framed for 2027.',
     robots: 'index, follow',
-    bodyContent: shell('Best cities to save money in 2027', 'Rankings', inner),
+    bodyContent: shell('Best cities to save money in 2027', 'Rankings', inner, UPDATED, '/rankings/best-cities-to-save-2027'),
     structuredData: {
       '@context': 'https://schema.org',
       '@graph': [

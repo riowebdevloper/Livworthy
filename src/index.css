@@ -133,3 +133,96 @@
   }
 }
 
+
+/* Shared light animation language (Nick, 15 Dec 2026) — same rules as
+   the static-page assets in scripts/site-chrome.ts so homepage,
+   calculators and articles feel like one website. Content is visible
+   immediately; nothing waits on JS. Reduced motion disables it. */
+html {
+  scroll-behavior: smooth;
+}
+a,
+button,
+summary {
+  transition:
+    color 0.18s ease,
+    background-color 0.18s ease,
+    border-color 0.18s ease;
+}
+#livworthy-header {
+  transition: box-shadow 0.25s ease;
+  animation: lw-header-shadow linear both;
+  animation-timeline: scroll();
+  animation-range: 0 120px;
+}
+@keyframes lw-header-shadow {
+  to {
+    box-shadow: 0 6px 24px rgba(16, 42, 46, 0.1);
+  }
+}
+@media (hover: hover) {
+  article[class~='bg-[#FFFFFF]'] {
+    transition:
+      transform 0.22s ease,
+      box-shadow 0.22s ease,
+      border-color 0.22s ease;
+  }
+  article[class~='bg-[#FFFFFF]']:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(16, 42, 46, 0.08);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Homepage hero + section motion (same language as static pages). */
+@keyframes lw-hero-in {
+  from {
+    opacity: 0.6;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+main > section:first-of-type h1 {
+  animation: lw-hero-in 0.55s ease both;
+}
+main > section {
+  animation: lw-section-in linear both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 35%;
+}
+@keyframes lw-section-in {
+  from {
+    opacity: 0.35;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+tbody tr {
+  animation: lw-row-in linear both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 30%;
+}
+@keyframes lw-row-in {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 1;
+  }
+}

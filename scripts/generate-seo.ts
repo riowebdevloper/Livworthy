@@ -21,6 +21,12 @@ import { createToolPages } from './tool-pages';
 import { createProfessionPages } from './profession-pages';
 import { PROFESSIONS } from '../src/data/professions';
 import { createAdoptPages, newsletterBlock } from './adopt-pages';
+import {
+  renderStaticHeaderHtml,
+  renderLocalizedFooterHtml,
+  renderAnimationAssets,
+} from './site-chrome';
+import { wrapInArticleLayout } from './article-rails';
 import { TOOLS } from '../src/data/tools';
 import { shareDownloadUi } from './share-ui';
 import { ALTERNATE_NAMES_LIGHT, KNOWS_ABOUT_LIGHT, SCHEMA_COUNTS } from './schema-coverage';
@@ -2934,6 +2940,31 @@ function createTransparencyPages(): SeoPage[] {
     `,
   });
 
+  // Trust/info pages in the blog/article layout (Nick, 15 Dec 2026):
+  // same container, breadcrumb/heading style and desktop side rails as
+  // articles, so they don't feel like a separate part of the website.
+  // Content, figures and links are untouched — layout only.
+  for (const page of pages) {
+    const path = page.canonicalUrl.replace(BASE_URL, '');
+    let centre = page.bodyContent
+      .replace(/<article class="max-w-4xl mx-auto px-4 py-8">/, '')
+      .replace(/<\/article>\s*$/, '')
+      .replace(
+        'class="text-sm text-slate-500 mb-6"',
+        'class="text-xs text-[#60706D] mb-6"',
+      )
+      .replace(/class="hover:text-teal-700"/g, 'class="hover:text-[#167D75]"')
+      .replace(
+        'class="text-slate-800 font-bold"',
+        'class="text-[#102A2E] font-semibold"',
+      );
+    centre = centre.replace(
+      /(<h1 class="text-3xl sm:text-4xl font-extrabold)/,
+      `<div class="flex flex-wrap items-center gap-2 mb-3"><span class="inline-flex items-center px-3 py-1 bg-[#E8F3F1] border border-[#BCE1DC] text-xs font-semibold text-[#167D75]">Trust &amp; Transparency</span></div>\n        $1`,
+    );
+    page.bodyContent = wrapInArticleLayout(path, centre);
+  }
+
   return pages;
 }
 
@@ -3257,12 +3288,44 @@ function renderPageHtml(
 
   // Inject semantic crawlable HTML into <div id="root">
   if (page.bodyContent) {
+    let body = page.bodyContent;
+    if (isInteractivePage && !body.includes('id="livworthy-footer"')) {
+      // Interactive prerenders carried only a small placeholder footer
+      // (or none) until React mounted. Swap in the full homepage
+      // footer inside #root — React replaces root children on mount,
+      // so there is never a duplicate, and pre-JS/no-JS visitors see
+      // the same footer as everywhere else.
+      body = body.replace(
+        /<footer class="bg-white border-t[^>]*>[\s\S]*?<\/footer>/,
+        ''
+      );
+      body +=
+        pageLang === 'en'
+          ? renderStaticFooterHtml(true)
+          : renderLocalizedFooterHtml(pageLang);
+      if (!body.includes('id="livworthy-header"')) {
+        body = renderStaticHeaderHtml(pageLang) + body;
+      }
+    }
+    page.bodyContent = body;
     if (html.includes('<div id="root">')) {
       html = html.replace(
         /<div id="root">[\s\S]*?<\/div>/,
         () => `<div id="root">${page.bodyContent}</div>`
       );
     }
+  }
+
+  // Shared site header/nav on every static page (Nick, 15 Dec 2026):
+  // the React shell renders Header only on interactive routes, so
+  // blog/guide/founder/authors/trust pages shipped with no top header
+  // or sections and felt like a separate document. Inject the static
+  // equivalent at the source so no page type is left without it.
+  if (!isInteractivePage && !html.includes('id="livworthy-header"')) {
+    html = html.replace(
+      '<div id="root">',
+      () => `<div id="root">${renderStaticHeaderHtml(pageLang)}`
+    );
   }
 
   // Inject lightweight, dependency-free cookie consent banner on non-React static pages
@@ -3374,12 +3437,22 @@ function renderPageHtml(
   const pagePath = currentUrl.pathname;
   if (
     !isInteractivePage &&
-    pageLang === 'en' &&
     !html.includes('id="lw-static-footer"') &&
     !html.includes('id="livworthy-footer"')
   ) {
-    const footer = renderStaticFooterHtml(!pagePath.startsWith('/blog'));
+    // Localised pages get the same footer structure with dictionary
+    // labels (complete-local-language rule) instead of no footer.
+    const footer =
+      pageLang === 'en'
+        ? renderStaticFooterHtml(!pagePath.startsWith('/blog'))
+        : renderLocalizedFooterHtml(pageLang);
     html = html.replace('</body>', () => `${footer}\n  </body>`);
+  }
+
+  // Shared light animation language on static pages (Nick, 15 Dec
+  // 2026); homepage/React pages get the same rules from src/index.css.
+  if (!isInteractivePage && !html.includes('id="lw-motion"')) {
+    html = html.replace('</body>', () => `${renderAnimationAssets()}\n  </body>`);
   }
 
   return html;

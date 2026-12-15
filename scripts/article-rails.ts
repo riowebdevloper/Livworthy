@@ -1,4 +1,5 @@
 import { NEWS_ITEMS } from '../src/data/news-items';
+import { BLOG_POSTS } from '../src/data/blog-posts';
 
 /**
  * Article side rails (Nick-approved mockup v2, 14 Dec 2026) — desktop only.
@@ -189,7 +190,7 @@ export function articleRailsAssets(): string {
         padding: 0 1rem;
       }
       .lw-article-centre { min-width: 0; max-width: 45rem; width: 100%; margin: 0 auto; }
-      .lw-article-centre h2[id] { scroll-margin-top: 6rem; }
+      .lw-article-centre h2[id] { scroll-margin-top: 8.5rem; }
       .lw-rail { display: none; }
       .lw-mobile-toc { display: block; }
       @media (min-width: 64rem) {
@@ -204,9 +205,10 @@ export function articleRailsAssets(): string {
         .lw-rail {
           display: block;
           position: sticky;
-          top: 1.5rem;
+          /* Below the sticky site header (logo row + nav row). */
+          top: 7.5rem;
           align-self: start;
-          max-height: calc(100vh - 3rem);
+          max-height: calc(100vh - 8.5rem);
           overflow-y: auto;
           padding: 2.5rem 0 1rem;
           scrollbar-width: thin;
@@ -288,4 +290,77 @@ export function articleRailsAssets(): string {
         });
       })();
     </script>`;
+}
+
+/** Latest blog posts as right-rail related-article links. */
+export function latestBlogLinks(cap = 5): RailLink[] {
+  return [...BLOG_POSTS]
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, cap)
+    .map((p) => ({
+      label: p.title,
+      href: `/blog/${p.slug}`,
+      meta: `${p.category} • ${formatDate(p.date)}`,
+    }));
+}
+
+/**
+ * Wrap centre-column HTML in the blog/article layout (left Contents +
+ * Calculators + Guides rail, centre, right Related + Latest news rail)
+ * so founder/authors/trust/info pages read as part of the same website
+ * as blog articles (Nick, 15 Dec 2026). Contents entries are derived
+ * from the centre column's <h2>s, which gain kebab-case ids in place;
+ * newsletter/rail headings are excluded. Content itself is untouched.
+ */
+export function wrapInArticleLayout(path: string, centreHtml: string): string {
+  const headings: { label: string; attrs: string; inner: string }[] = [];
+  const withIds = centreHtml.replace(
+    /<h2(\s[^>]*)?>([\s\S]*?)<\/h2>/g,
+    (match, attrs: string | undefined, inner: string) => {
+      const label = inner
+        .replace(/<[^>]+>/g, '')
+        .replace(/&amp;/g, '&')
+        .replace(/\s+/g, ' ')
+        .trim();
+      // Skip the newsletter band heading — not article contents.
+      if (!label || /one email a week/i.test(label)) return match;
+      headings.push({ label, attrs: attrs ?? '', inner });
+      return match;
+    },
+  );
+  const ids = headingIds(headings.map((h) => h.label));
+  let i = 0;
+  const centre = withIds.replace(
+    /<h2(\s[^>]*)?>([\s\S]*?)<\/h2>/g,
+    (match, attrs: string | undefined, inner: string) => {
+      const label = inner
+        .replace(/<[^>]+>/g, '')
+        .replace(/&amp;/g, '&')
+        .replace(/\s+/g, ' ')
+        .trim();
+      if (!label || /one email a week/i.test(label)) return match;
+      const id = ids[i++];
+      if (attrs && /\sid=/.test(attrs)) return match;
+      return `<h2${attrs ?? ''} id="${id}">${inner}</h2>`;
+    },
+  );
+  const contents = headings.map((h, idx) => ({ id: ids[idx], label: h.label }));
+  return `
+    <div class="min-h-screen bg-[#F7F8F5]">
+      <div class="lw-article-layout">
+      ${renderLeftRail({
+        contents,
+        calculators: DEFAULT_CALCULATORS,
+        guides: DEFAULT_GUIDES,
+      })}
+      <article class="lw-article-centre py-10 sm:py-12">
+        ${centre}
+      </article>
+      ${renderRightRail({
+        related: latestBlogLinks(),
+        news: latestNewsLinks(path),
+      })}
+      </div>
+      ${articleRailsAssets()}
+    </div>`;
 }

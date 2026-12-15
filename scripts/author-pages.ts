@@ -9,6 +9,7 @@ import { CONTENT_SECTIONS } from '../src/data/sections';
 import { BLOG_POSTS } from '../src/data/blog-posts';
 import type { SeoPage } from './seo-generators-content';
 import { newsletterBlock } from './adopt-pages';
+import { wrapInArticleLayout } from './article-rails';
 
 /**
  * Editorial-team author pages (/authors, /authors/<slug>) and the shared
@@ -157,14 +158,13 @@ export function createAuthorPages(baseUrl: string): SeoPage[] {
         },
       ],
     },
-    bodyContent: `
-    <div class="min-h-screen bg-[#F7F8F5]">
-      <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+    bodyContent: wrapInArticleLayout('/authors', `
         <nav aria-label="Breadcrumb" class="text-xs text-[#60706D] mb-6">
           <a href="/" class="hover:text-[#167D75]">Home</a> /
           <span class="text-[#102A2E] font-semibold">Editorial Team</span>
         </nav>
         <header class="mb-10">
+          <div class="flex flex-wrap items-center gap-2 mb-3"><span class="inline-flex items-center px-3 py-1 bg-[#E8F3F1] border border-[#BCE1DC] text-xs font-semibold text-[#167D75]">Editorial Team</span></div>
           <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight">The LivWorthy Editorial Team</h1>
           <p class="mt-3 text-base text-[#60706D] max-w-3xl leading-relaxed">Our guides and articles are written by coverage area, so the person writing about your paycheck is the one who follows paychecks. Every piece is reviewed by <strong class="text-[#102A2E]">${EDITOR.name}</strong>, LivWorthy's ${EDITOR.role.toLowerCase()}, and every figure is sourced at the exact claim — see our <a href="/editorial-policy" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2 hover:decoration-[#167D75]">editorial policy</a>.</p>
         </header>
@@ -192,8 +192,7 @@ export function createAuthorPages(baseUrl: string): SeoPage[] {
           <p class="text-sm text-[#60706D] leading-relaxed">Nick founded LivWorthy in 2025 and is the named editor responsible for everything published here — figures, corrections and the calculators behind the guides. How content is researched, checked and corrected is set out in the <a href="/editorial-policy" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2 hover:decoration-[#167D75]">editorial policy</a>; who runs the site is on the <a href="/about" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2 hover:decoration-[#167D75]">about page</a>.</p>
         </section>
         <div class="mt-12">${newsletterBlock()}</div>
-      </main>
-    </div>`,
+    `),
   });
 
   // /authors/<slug>
@@ -246,9 +245,7 @@ export function createAuthorPages(baseUrl: string): SeoPage[] {
           },
         ],
       },
-      bodyContent: `
-    <div class="min-h-screen bg-[#F7F8F5]">
-      <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+      bodyContent: wrapInArticleLayout(`/authors/${author.id}`, `
         <nav aria-label="Breadcrumb" class="text-xs text-[#60706D] mb-6">
           <a href="/" class="hover:text-[#167D75]">Home</a> /
           <a href="/authors" class="hover:text-[#167D75]">Editorial Team</a> /
@@ -299,8 +296,7 @@ export function createAuthorPages(baseUrl: string): SeoPage[] {
           </div>
         </section>
         <div class="mt-12">${newsletterBlock()}</div>
-      </main>
-    </div>`,
+    `),
     });
   }
 
@@ -364,9 +360,7 @@ export function createFounderPage(baseUrl: string): SeoPage {
         },
       ],
     },
-    bodyContent: `
-    <div class="min-h-screen bg-[#F7F8F5]">
-      <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+    bodyContent: wrapInArticleLayout('/founder', `
         <nav aria-label="Breadcrumb" class="text-xs text-[#60706D] mb-6">
           <a href="/" class="hover:text-[#167D75]">Home</a> /
           <span class="text-[#102A2E] font-semibold">Founder</span>
@@ -426,7 +420,6 @@ export function createFounderPage(baseUrl: string): SeoPage {
           </div>
         </section>
         <div class="mt-12">${newsletterBlock()}</div>
-      </main>
-    </div>`,
+    `),
   };
 }
