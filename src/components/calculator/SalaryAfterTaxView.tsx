@@ -65,7 +65,8 @@ export const SalaryAfterTaxView: React.FC<SalaryAfterTaxViewProps> = ({
 
     setIsCalculating(true);
     setCalcError(null);
-    setTaxResult(null);
+    // Keep the previous result on screen while recalculating: the
+    // result area must never vanish or jump (Nick, 15 Dec 2026).
 
     const timer = setTimeout(async () => {
       try {
@@ -102,7 +103,7 @@ export const SalaryAfterTaxView: React.FC<SalaryAfterTaxViewProps> = ({
       } finally {
         setIsCalculating(false);
       }
-    }, 150);
+    }, 60);
 
     return () => {
       clearTimeout(timer);
@@ -417,7 +418,19 @@ export const SalaryAfterTaxView: React.FC<SalaryAfterTaxViewProps> = ({
         </div>
       )}
 
-      {/* Result Cards */}
+      {/* Result Cards — space reserved from first paint so the page
+          never shows an empty pale area or jumps (Nick, 15 Dec 2026) */}
+      {!taxResult && !calcError && (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6" aria-hidden="true">
+          {[dict.salaryAfterTax.netTakeHome, dict.results.taxesAndDeductions, dict.results.estimatedLivingCosts].map((label) => (
+            <div key={label} className="bg-[#FFFFFF] rounded-2xl border border-[#DCE3E0] p-4 sm:p-6 shadow-xs min-h-[168px]">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#60706D]">{label}</span>
+              <div className="mt-8 h-9 w-3/4 bg-[#DDF2EC] animate-pulse" />
+              <div className="mt-3 h-3 w-1/2 bg-[#EEF2F0] animate-pulse" />
+            </div>
+          ))}
+        </div>
+      )}
       {taxResult && (isUnavailable ? (
         <div className="bg-[#FFFFFF] rounded-2xl border border-amber-200 p-4 sm:p-8 shadow-xs">
           <div className="flex items-start space-x-3">
@@ -450,7 +463,7 @@ export const SalaryAfterTaxView: React.FC<SalaryAfterTaxViewProps> = ({
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className={`grid grid-cols-1 md:grid-cols-3 gap-6 transition-opacity duration-300 ${isCalculating ? 'opacity-70' : 'opacity-100'}`}>
           <div className="bg-[#FFFFFF] rounded-2xl border border-[#DCE3E0] p-4 sm:p-6 shadow-xs flex flex-col justify-between">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-[#60706D]">
@@ -519,6 +532,23 @@ export const SalaryAfterTaxView: React.FC<SalaryAfterTaxViewProps> = ({
           </div>
         </div>
       ))}
+
+      {/* Take-home share bar: animates on every result change */}
+      {taxResult && !isUnavailable && (
+        <div className="bg-[#FFFFFF] rounded-2xl border border-[#DCE3E0] p-4 sm:p-6 shadow-xs">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#60706D] mb-2">
+            {dict.salaryAfterTax.netTakeHome} vs {dict.salaryAfterTax.totalDeductions}
+          </p>
+          <div className="flex w-full overflow-hidden rounded-md" style={{ height: 26 }} role="img" aria-label={`${dict.salaryAfterTax.netTakeHome} ${Math.round((1 - taxResult.effectiveTaxRate) * 1000) / 10}%, ${dict.salaryAfterTax.totalDeductions} ${Math.round(taxResult.effectiveTaxRate * 1000) / 10}%`}>
+            <div className="bg-[#167D75]" style={{ width: `${(1 - taxResult.effectiveTaxRate) * 100}%`, transition: 'width .65s cubic-bezier(.22,.8,.32,1)' }} />
+            <div className="bg-[#102A2E]" style={{ width: `${taxResult.effectiveTaxRate * 100}%`, transition: 'width .65s cubic-bezier(.22,.8,.32,1)' }} />
+          </div>
+          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs sm:text-sm text-[#334D4A]">
+            <span><strong className="text-[#102A2E]">{netDisplay}</strong> {dict.salaryAfterTax.netTakeHome} · {Math.round((1 - taxResult.effectiveTaxRate) * 1000) / 10}%</span>
+            <span><strong className="text-[#102A2E]">{taxDisplay}</strong> {dict.salaryAfterTax.totalDeductions} · {Math.round(taxResult.effectiveTaxRate * 1000) / 10}%</span>
+          </div>
+        </div>
+      )}
 
       {/* Itemized Deductions Table */}
       {taxResult && !isUnavailable && (

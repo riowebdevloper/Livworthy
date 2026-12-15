@@ -106,7 +106,7 @@ export const HomeNewsBlog: React.FC = () => {
               key={post.slug}
               className="bg-white border border-[#DCE3E0] flex flex-col hover:border-[#167D75] transition-all overflow-hidden"
             >
-              {(() => { const im = FEATURED_IMAGES[`/blog/${post.slug}`] ?? FEATURED_IMAGES['/blog']; return (<a href={`/blog/${post.slug}`} aria-hidden="true" tabIndex={-1}><picture><source type="image/webp" srcSet={im.src.replace(/\.jpg$/, '-768.webp')} /><img src={im.src} alt="" width={768} height={403} loading="lazy" decoding="async" className="lw-card-media" /></picture></a>); })()}
+              {(() => { const im = FEATURED_IMAGES[`/blog/${post.slug}`] ?? FEATURED_IMAGES['/blog']; return (<a href={`/blog/${post.slug}`} aria-hidden="true" tabIndex={-1}><picture><source type="image/webp" srcSet={im.src.replace(/\.jpg$/, '-768.webp')} /><img src={im.src} alt="" width={768} height={403} loading="eager" decoding="async" className="lw-card-media" /></picture></a>); })()}
               <div className="p-4 flex flex-col flex-1">
               <div>
                 <div className="flex items-center justify-between text-xs font-semibold text-[#60706D] mb-3">

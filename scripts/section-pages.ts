@@ -120,7 +120,7 @@ function relatedToolsBlock(section: ContentSection): string {
   return `
         <section class="mt-12 bg-[#FFFFFF] border border-[#DCE3E0] p-6">
           <h2 class="text-lg font-bold text-[#102A2E] mb-1">Also see — calculators for this topic</h2>
-          <p class="text-sm text-[#60706D] mb-4">Ye bhi dekh lo: run your own numbers, formula shown on every tool page.</p>
+          <p class="text-sm text-[#60706D] mb-4">Run your own numbers — the formula is shown on every tool page.</p>
           <div class="lw-fluid-grid lw-fluid-grid--lg">
             ${tools
               .map(

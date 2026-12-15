@@ -401,7 +401,7 @@ function createToolPage(baseUrl: string, tool: ToolDef): SeoPage {
 
         <section id="also-see" class="bg-[#FFFFFF] border border-[#DCE3E0] p-6 mb-10">
           <h2 class="text-lg font-bold text-[#102A2E] mb-1">Also see — guides behind these numbers</h2>
-          <p class="text-sm text-[#60706D] mb-4">Ye bhi dekh lo: the ${escapeHtml(tool.sectionLabel)} guides and related pages that explain the inputs.</p>
+          <p class="text-sm text-[#60706D] mb-4">Also see: the ${escapeHtml(tool.sectionLabel)} guides and related pages that explain the inputs.</p>
           <div class="flex flex-wrap gap-2 text-sm">
             ${tool.relatedGuides.map((g, i) => linkBtn(g.href, g.label, i === 0)).join('')}
             ${section ? linkBtn(`/${section.slug}`, `All ${section.navLabel} guides`) : ''}

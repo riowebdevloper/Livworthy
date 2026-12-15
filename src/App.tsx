@@ -11,6 +11,36 @@ const Footer = React.lazy(() =>
 );
 
 // Defer secondary calculator views so initial bundle only loads SalaryWorthView
+
+/** Filled first-paint skeleton for calculator routes: headline, input
+ *  and result-card shapes are visible immediately — never a blank
+ *  pale area with only a spinner (Nick, 15 Dec 2026). */
+const CalculatorSkeleton: React.FC<{ title: string }> = ({ title }) => (
+  <div aria-hidden="true" className="space-y-8">
+    <div className="bg-white rounded-2xl border border-[#DCE3E0] p-4 sm:p-8 shadow-xs">
+      <span className="text-xs font-bold uppercase tracking-wider text-[#167D75]">LivWorthy</span>
+      <h2 className="text-2xl sm:text-3xl font-extrabold text-[#102A2E] mt-1 tracking-tight">{title}</h2>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6 pt-6 border-t border-[#F7F8F5]">
+        {[0, 1, 2, 3].map((i) => (
+          <div key={i}>
+            <div className="h-3 w-24 bg-[#EEF2F0] animate-pulse mb-2" />
+            <div className="h-[52px] bg-[#F7F8F5] border border-[#DCE3E0] animate-pulse" />
+          </div>
+        ))}
+      </div>
+    </div>
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {[0, 1, 2].map((i) => (
+        <div key={i} className="bg-white rounded-2xl border border-[#DCE3E0] p-4 sm:p-6 shadow-xs min-h-[168px]">
+          <div className="h-3 w-28 bg-[#EEF2F0] animate-pulse" />
+          <div className="mt-8 h-9 w-3/4 bg-[#DDF2EC] animate-pulse" />
+          <div className="mt-3 h-3 w-1/2 bg-[#EEF2F0] animate-pulse" />
+        </div>
+      ))}
+    </div>
+  </div>
+);
+
 const SalaryNeededView = React.lazy(() =>
   import('./components/calculator/SalaryNeededView').then((m) => ({ default: m.SalaryNeededView }))
 );
@@ -796,7 +826,7 @@ function AppContent() {
         )}
 
         {activeTab === 'salary-after-tax' && (
-          <React.Suspense fallback={<div className="min-h-[400px] flex items-center justify-center"><div className="w-6 h-6 border-2 border-[#167D75] border-t-transparent rounded-none animate-spin"></div></div>}>
+          <React.Suspense fallback={<CalculatorSkeleton title={dict.nav.tabSalaryAfterTax} />}>
             <SalaryAfterTaxView
               initialCityId={scenario.location.id}
               onSwitchToSalaryWorthWithSalary={handleSwitchToSalaryWorthWithSalary}

@@ -15,6 +15,57 @@ function escapeHtml(str?: string): string {
     .replace(/'/g, '&#039;');
 }
 
+/**
+ * Animated rent-vs-essentials-vs-left split bar for monthly budget
+ * tables (Nick, 15 Dec 2026 verification: city guide had only a
+ * static table, no bar). Rendered only when the table is a true
+ * budget split: a 100% net row plus rows whose % shares sum to
+ * ~100. Figures come straight from the table cells — the bar never
+ * invents or changes a number. Segments animate via .lw-split-seg
+ * in the shared motion assets; without JS the bar is fully drawn.
+ */
+function renderBudgetSplitBar(table: { headers: string[]; rows: (string | number)[][] }): string {
+  const pct = (cell: string) => {
+    const m = String(cell).match(/([\d.]+)\s*%/);
+    return m ? parseFloat(m[1]) : NaN;
+  };
+  const amount = (cell: string) => {
+    const m = String(cell).replace(/,/g, '').match(/([\d.]+)/);
+    return m ? parseFloat(m[1]) : NaN;
+  };
+  const rows = table.rows
+    .map((r) => ({ label: String(r[0] ?? ''), amtCell: String(r[1] ?? ''), share: pct(String(r[2] ?? '')), amt: amount(String(r[1] ?? '')) }))
+    .filter((r) => Number.isFinite(r.share) && Number.isFinite(r.amt));
+  const net = rows.find((r) => r.share >= 99.5 && /net|take-home/i.test(r.label));
+  if (!net) return '';
+  const parts = rows.filter((r) => r !== net);
+  const sum = parts.reduce((a, r) => a + r.share, 0);
+  if (parts.length < 3 || sum < 97 || sum > 103) return '';
+  const rent = parts.find((r) => /rent/i.test(r.label));
+  const left = parts.find((r) => /saving|left|discretionary|buffer/i.test(r.label));
+  if (!rent || !left) return '';
+  const other = parts.filter((r) => r !== rent && r !== left);
+  const otherShare = other.reduce((a, r) => a + r.share, 0);
+  const otherAmt = other.reduce((a, r) => a + r.amt, 0);
+  const symbol = (net.amtCell.match(/^[^\d]*/) || [''])[0].trim();
+  const fmt = (n: number) => `${symbol}${Math.round(n).toLocaleString('en-US')}`;
+  const segs = [
+    { label: 'Rent', amt: rent.amtCell, share: rent.share, color: '#102A2E' },
+    { label: 'Other living costs', amt: fmt(otherAmt), share: Math.round(otherShare * 10) / 10, color: '#60706D' },
+    { label: 'Left to save', amt: left.amtCell, share: left.share, color: '#167D75' },
+  ];
+  return `
+                <div class="mt-4 bg-white border border-[#DCE3E0] rounded-xl p-4" role="img" aria-label="Where the monthly net pay goes: ${segs.map((s) => `${s.label} ${escapeHtml(s.amt)} (${s.share}%)`).join(', ')}">
+                  <p class="text-xs font-bold uppercase tracking-wider text-[#60706D] mb-2">Where the ${escapeHtml(net.amtCell)} net pay goes</p>
+                  <div class="lw-split-bar flex w-full overflow-hidden rounded-md" style="height:26px">
+                    ${segs.map((s, i) => `<div class="lw-split-seg" style="width:${s.share}%;background:${s.color};animation-delay:${i * 180}ms"></div>`).join('')}
+                  </div>
+                  <div class="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-xs sm:text-sm text-[#334D4A]">
+                    ${segs.map((s) => `<span class="inline-flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded-sm" style="background:${s.color}"></span><strong class="text-[#102A2E]">${s.label} ${escapeHtml(s.amt)}</strong> · ${s.share}%</span>`).join('')}
+                  </div>
+                </div>`;
+}
+
 const TRUSTED_OFFICIAL_DOMAINS = [
   'irs.gov',
   'ssa.gov',
@@ -935,7 +986,7 @@ export class SeoPageRenderer {
               }
               ${
                 sec.table
-                  ? `
+                  ? `${renderBudgetSplitBar(sec.table)}
                 <div class="overflow-x-auto mt-4">
                   <table class="w-full text-left text-xs sm:text-sm border-collapse border border-[#DCE3E0] rounded-xl overflow-hidden">
                     <thead>

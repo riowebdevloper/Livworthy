@@ -44,24 +44,24 @@ const LIFE_STAGES = [
 ];
 
 const HOME_TOOLS = [
-  { slug: 'budget-calculator', name: 'Budget Calculator', text: 'Split your pay with the 50/30/20 rule or your own.' },
-  { slug: 'savings-goal-calculator', name: 'Savings Goal', text: 'How long until you reach your target amount.' },
-  { slug: 'emergency-fund-calculator', name: 'Emergency Fund', text: 'How much safety net your household needs.' },
-  { slug: 'compound-interest-calculator', name: 'Compound Interest', text: 'Watch small monthly savings grow over time.' },
-  { slug: 'retirement-calculator', name: 'Retirement', text: 'What you need, and whether you are on track.' },
-  { slug: 'loan-emi-calculator', name: 'Loan / EMI', text: 'Monthly payment and total cost of any loan.' },
-  { slug: 'mortgage-calculator', name: 'Mortgage', text: 'Home loan payments, deposit and interest.' },
-  { slug: 'rent-vs-buy-calculator', name: 'Rent vs Buy', text: 'Which one leaves you better off, and when.' },
-  { slug: 'debt-payoff-calculator', name: 'Debt Payoff', text: 'Clear debts fastest, cheapest first.' },
-  { slug: 'credit-card-payoff-calculator', name: 'Credit Card Payoff', text: 'What minimum payments really cost.' },
-  { slug: 'tax-comparison-tool', name: 'Tax Comparison', text: 'Where tax is lowest, country by country.' },
-  { slug: 'salary-vs-city-fit', name: 'Salary-vs-City Fit', text: 'Does this salary work in that city?' },
-  { slug: 'relocation-cost-calculator', name: 'Relocation Cost', text: 'The true cost of moving for a new job.' },
-  { slug: 'currency-converter', name: 'Currency Converter', text: 'Convert pay across currencies, source shown.' },
-  { slug: 'education-cost-calculator', name: 'Education Cost', text: 'Study costs by country and city.' },
-  { slug: 'wedding-cost-planner', name: 'Wedding Cost Planner', text: 'Plan the event against your real salary.' },
-  { slug: 'freelance-rate-calculator', name: 'Freelance Rate', text: 'The hourly rate that replaces a salary.' },
-  { slug: 'tip-bill-split-calculator', name: 'Tip & Bill Split', text: 'Split the bill fairly, tip included.' },
+  { slug: 'budget-calculator', name: 'Budget Calculator', text: 'Split your pay with the 50/30/20 rule or your own.', img: 'money-grocery', key: '50/30/20', keySub: 'needs · wants · saving split' },
+  { slug: 'savings-goal-calculator', name: 'Savings Goal', text: 'How long until you reach your target amount.', img: 'money-subscription', key: 'Save monthly', keySub: 'small amounts, dated target' },
+  { slug: 'emergency-fund-calculator', name: 'Emergency Fund', text: 'How much safety net your household needs.', img: 'money-utilities', key: '3–6 months', keySub: 'of essential costs covered' },
+  { slug: 'compound-interest-calculator', name: 'Compound Interest', text: 'Watch small monthly savings grow over time.', img: 'earn-digital-products', key: 'Growth compounds', keySub: 'time does the heavy lifting' },
+  { slug: 'retirement-calculator', name: 'Retirement', text: 'What you need, and whether you are on track.', img: 'guide-berlin-80k', key: 'Retire on time', keySub: 'check if you are on track' },
+  { slug: 'loan-emi-calculator', name: 'Loan / EMI', text: 'Monthly payment and total cost of any loan.', img: 'money-bank-fees', key: 'True loan cost', keySub: 'payment + total interest' },
+  { slug: 'mortgage-calculator', name: 'Mortgage', text: 'Home loan payments, deposit and interest.', img: 'guide-new-york-100k', key: 'Home loan math', keySub: 'deposit, payment, interest' },
+  { slug: 'rent-vs-buy-calculator', name: 'Rent vs Buy', text: 'Which one leaves you better off, and when.', img: 'guide-london-75k', key: 'Rent or buy?', keySub: 'break-even year shown' },
+  { slug: 'debt-payoff-calculator', name: 'Debt Payoff', text: 'Clear debts fastest, cheapest first.', img: 'money-bank-fees', key: 'Debt-free date', keySub: 'cheapest payoff order first' },
+  { slug: 'credit-card-payoff-calculator', name: 'Credit Card Payoff', text: 'What minimum payments really cost.', img: 'money-subscription', key: 'Minimum-payment trap', keySub: 'see the real interest cost' },
+  { slug: 'tax-comparison-tool', name: 'Tax Comparison', text: 'Where tax is lowest, country by country.', img: 'money-withholding', key: 'Tax by country', keySub: 'same salary, different keep' },
+  { slug: 'salary-vs-city-fit', name: 'Salary-vs-City Fit', text: 'Does this salary work in that city?', img: 'guide-toronto-100k', key: 'Salary vs rent', keySub: 'does the offer actually work?' },
+  { slug: 'relocation-cost-calculator', name: 'Relocation Cost', text: 'The true cost of moving for a new job.', img: 'money-commute', key: 'Moving costs', keySub: 'the true first-year total' },
+  { slug: 'currency-converter', name: 'Currency Converter', text: 'Convert pay across currencies, source shown.', img: 'earn-remote-job', key: 'Pay across borders', keySub: 'rate and source shown' },
+  { slug: 'education-cost-calculator', name: 'Education Cost', text: 'Study costs by country and city.', img: 'earn-tutoring', key: 'Study costs', keySub: 'by country and city' },
+  { slug: 'wedding-cost-planner', name: 'Wedding Cost Planner', text: 'Plan the event against your real salary.', img: 'money-grocery', key: 'Plan vs salary', keySub: 'event budget that fits pay' },
+  { slug: 'freelance-rate-calculator', name: 'Freelance Rate', text: 'The hourly rate that replaces a salary.', img: 'earn-freelancing', key: '$20–$75/hr', keySub: 'typical freelance range' },
+  { slug: 'tip-bill-split-calculator', name: 'Tip & Bill Split', text: 'Split the bill fairly, tip included.', img: 'money-grocery', key: 'Fair split', keySub: 'tip included, no awkward math' },
 ];
 
 /** Life-stage entry cards — first block under the header (mockup order). */
@@ -106,8 +106,15 @@ export const HomeToolsGrid: React.FC = () => (
       {HOME_TOOLS.map((tool) => (
         <article
           key={tool.slug}
-          className="bg-white border border-[#DCE3E0] p-4 hover:border-[#167D75] transition-colors"
+          className="bg-white border border-[#DCE3E0] hover:border-[#167D75] transition-colors overflow-hidden"
         >
+          <a href={`/tools/${tool.slug}`} aria-hidden="true" tabIndex={-1}>
+            <picture>
+              <source type="image/webp" srcSet={`/images/featured/${tool.img}-768.webp`} />
+              <img src={`/images/featured/${tool.img}.jpg`} alt="" width={768} height={403} loading="lazy" decoding="async" className="lw-card-media" />
+            </picture>
+          </a>
+          <div className="p-4">
           <span className="text-[11px] font-bold uppercase tracking-wider text-[#167D75]">Calculator</span>
           <h3 className="text-base font-bold text-[#102A2E] leading-snug">
             <a href={`/tools/${tool.slug}`} className="hover:text-[#167D75]">
@@ -115,7 +122,12 @@ export const HomeToolsGrid: React.FC = () => (
             </a>
           </h3>
           <p className="text-xs sm:text-sm text-[#60706D] mt-1.5 leading-relaxed">{tool.text}</p>
+          <p className="mt-3 pt-3 border-t border-[#EEF2F0]">
+            <span className="block text-lg font-extrabold text-[#167D75] leading-tight">{tool.key}</span>
+            <span className="block text-[11px] font-semibold text-[#60706D]">{tool.keySub}</span>
+          </p>
           <a href={`/tools/${tool.slug}`} className="inline-block mt-3 text-xs font-bold text-[#167D75] hover:underline">Open calculator →</a>
+          </div>
         </article>
       ))}
     </div>

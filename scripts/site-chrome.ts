@@ -291,14 +291,18 @@ export function renderAnimationAssets(): string {
           box-shadow: 0 10px 28px rgba(16,42,46,.08);
         }
       }
-      .lw-reveal { opacity: 0; transform: translateY(22px); }
-      .lw-hero-in { animation: lw-hero-in .7s ease both; }
-      @keyframes lw-hero-in { from { opacity: .25; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+      .lw-reveal { opacity: 0; transform: translateY(34px); }
+      .lw-hero-in { animation: lw-hero-in .8s cubic-bezier(.22,.8,.32,1) both; }
+      @keyframes lw-hero-in { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
       #lw-result-bar { transition: transform .45s ease; }
       .lw-reveal.lw-in {
         opacity: 1; transform: none;
-        transition: opacity .7s cubic-bezier(.22,.8,.32,1), transform .7s cubic-bezier(.22,.8,.32,1);
+        transition: opacity .85s cubic-bezier(.22,.8,.32,1), transform .85s cubic-bezier(.22,.8,.32,1);
       }
+      /* Budget split bar (city guides): segments grow left-to-right
+         in sequence when scrolled into view. No-JS = fully drawn. */
+      .lw-split-seg { transform-origin: left center; }
+      .lw-split-bar.lw-in .lw-split-seg { animation: lw-bar-grow 1.1s cubic-bezier(.22,.8,.32,1) both; }
       #lw-tool-result { transition: opacity .25s ease, transform .25s ease; }
       .lw-num-in { animation: lw-num-in .6s ease both; }
       @keyframes lw-num-in { from { opacity: .35; transform: translateY(4px); } to { opacity: 1; transform: none; } }
@@ -369,13 +373,14 @@ export function renderAnimationAssets(): string {
         }, { threshold: 0.3 });
         document.querySelectorAll('[style*="width:"]').forEach(function (el) {
           if (/width:\s*[0-9.]+%/.test(el.getAttribute('style') || '')) {
-            el.classList.add('lw-bar'); barIo.observe(el);
+            if (!el.classList.contains('lw-split-seg')) { el.classList.add('lw-bar'); barIo.observe(el); }
           }
         });
+        document.querySelectorAll('.lw-split-bar').forEach(function (el) { barIo.observe(el); });
         var seen = new Set();
         var targets = [];
         document.querySelectorAll(
-          '.lw-article-centre > section, .lw-article-centre > header, main section, main article, .lw-rail-box'
+          '.lw-article-centre section, .lw-fluid-grid > article, .lw-fluid-grid > a, main section, .lw-rail-box'
         ).forEach(function (el) {
           if (seen.has(el)) return;
           seen.add(el);
@@ -391,9 +396,10 @@ export function renderAnimationAssets(): string {
               io.unobserve(entry.target);
             }
           });
-        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
-        targets.forEach(function (el, i) {
-          el.style.transitionDelay = (i % 4) * 90 + 'ms';
+        }, { rootMargin: '0px 0px -12% 0px', threshold: 0.05 });
+        targets.forEach(function (el) {
+          var sibs = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+          el.style.transitionDelay = (Math.max(0, sibs) % 6) * 110 + 'ms';
           el.classList.add('lw-reveal');
           io.observe(el);
         });

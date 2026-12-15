@@ -3453,9 +3453,11 @@ function renderPageHtml(
   // Founder photo is above the fold: preload it so first paint is
   // never blank (Nick delivery check, 15 Dec 2026).
   if (pagePath === '/founder' && !html.includes('nick-rio-founder-320.webp" as="image"')) {
+    // Early in <head>, before schema/scripts, so the photo request
+    // starts immediately on cold load (Nick, 15 Dec 2026).
     html = html.replace(
-      '</head>',
-      () => '    <link rel="preload" as="image" type="image/webp" href="/images/authors/nick-rio-founder-320.webp" imagesrcset="/images/authors/nick-rio-founder-320.webp 320w, /images/authors/nick-rio-founder.webp 640w" imagesizes="160px" fetchpriority="high" />\n  </head>',
+      /(<meta name="viewport"[^>]*>)/,
+      (m) => `${m}\n    <link rel="preload" as="image" type="image/webp" href="/images/authors/nick-rio-founder-320.webp" imagesrcset="/images/authors/nick-rio-founder-320.webp 320w, /images/authors/nick-rio-founder.webp 640w" imagesizes="160px" fetchpriority="high" />`,
     );
   }
 
