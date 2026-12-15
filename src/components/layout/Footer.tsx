@@ -48,8 +48,8 @@ const SOCIAL_LINKS: SocialLink[] = [
 // "Guides by Topic" menu) — homepage declutter, Nick 15 Dec 2026:
 // sections are side/footer, not a card wall in the homepage main flow.
 const SECTION_LINKS = [
-  { href: '/salary-after-tax', label: 'Salary & Take-Home' },
-  { href: '/cost-of-living', label: 'Cost of Living' },
+  { href: '/salary', label: 'Salary & Take-Home' },
+  { href: '/salary-vs-city', label: 'Cost of Living' },
   { href: '/rent', label: 'Rent & Housing' },
   { href: '/jobs', label: 'Jobs & Career' },
   { href: '/business', label: 'Business' },

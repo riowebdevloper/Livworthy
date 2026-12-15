@@ -115,6 +115,10 @@ export const FEATURED_IMAGES: Record<string, FeaturedImage> = {
     'report-salary-to-rent-index.jpg',
     'The LivWorthy Salary-to-Rent Ratio Index — rent and housing guides: how much rent your salary can really carry'
   ),
+  '/salary': img('blog-gross-vs-net-salary.jpg', 'Gross vs net salary — LivWorthy salary and take-home pay guides: what your salary actually becomes after tax and rent'),
+  '/salary/how-much-of-your-salary-you-actually-keep-2027': img('blog-gross-vs-net-salary.jpg', 'Gross vs net salary — how much of your salary you actually keep after tax and rent'),
+  '/salary/reading-your-payslip-where-the-money-goes-2027': img('money-withholding.jpg', 'A woman doing paperwork with a calculator at home — reading your payslip, where the money goes'),
+  '/salary/hourly-pay-to-salary-what-your-rate-really-means-2027': img('money-raise.jpg', 'Colleagues talking around a table at work — hourly pay to salary, what your rate really means a month'),
   '/tax': img(
     'blog-gross-vs-net-salary.jpg',
     'Gross vs net salary — LivWorthy tax comparisons: where you keep the most of what you earn'

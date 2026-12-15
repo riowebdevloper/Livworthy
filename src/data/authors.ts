@@ -85,6 +85,7 @@ export function getAuthor(id: AuthorId): EditorialAuthor {
 
 /** Section slug -> byline. Money Tips rotates (handled separately). */
 const SECTION_AUTHOR: Record<string, AuthorId> = {
+  salary: 'sarah-mitchell',
   tax: 'sarah-mitchell',
   debt: 'sarah-mitchell',
   retirement: 'sarah-mitchell',

@@ -24,6 +24,7 @@ const SECTION_NAV = {
     { href: '/tools', label: 'Calculators & Tools' },
     { href: '/glossary', label: 'Finance Glossary' },
     { href: '/search', label: 'Search LivWorthy' },
+    { href: '/salary', label: 'Salary & Take-Home' },
     { href: '/business', label: 'Business Guides' },
     { href: '/business-ideas', label: 'Business Ideas' },
     { href: '/jobs', label: 'Jobs & Career' },
@@ -53,7 +54,7 @@ const SECTION_NAV = {
 
 
 const SECTION_BAND_LINKS: [string, string][] = [
-  ['/salary-after-tax', 'Salary & Take-Home'],
+  ['/salary', 'Salary & Take-Home'],
   ['/salary-vs-city', 'Cost of Living'],
   ['/rent', 'Rent & Housing'],
   ['/jobs', 'Jobs & Career'],
@@ -428,11 +429,15 @@ export const Header: React.FC<HeaderProps> = ({
               className="flex items-center gap-0.5 overflow-x-auto lg:flex-wrap lg:overflow-visible py-1 overscroll-x-contain touch-pan-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
               {locale === 'en' ? (
-                SECTION_BAND_LINKS.map(([href, label], i) => (
-                  <a key={href} href={href} className={`${siteNavLinkClass} ${i === 0 ? 'bg-[#167D75] text-white font-semibold' : ''}`}>
+                SECTION_BAND_LINKS.map(([href, label]) => {
+                  const path = typeof window !== 'undefined' ? window.location.pathname : '/';
+                  const isActive = path === href || path.startsWith(`${href}/`);
+                  return (
+                  <a key={href} href={href} aria-current={isActive ? 'page' : undefined} className={`${siteNavLinkClass} ${isActive ? 'bg-[#167D75] text-white font-semibold' : ''}`}>
                     <span>{label}</span>
                   </a>
-                ))
+                  );
+                })
               ) : (
                 <>
                   <a href="/methodology" className={siteNavLinkClass}><span>{t.navHowItWorks}</span></a>

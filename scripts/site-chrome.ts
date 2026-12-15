@@ -32,6 +32,7 @@ const SECTION_LINKS: [string, string][] = [
   ['/tools', 'Calculators & Tools'],
   ['/glossary', 'Finance Glossary'],
   ['/search', 'Search LivWorthy'],
+  ['/salary', 'Salary & Take-Home'],
   ['/business', 'Business Guides'],
   ['/business-ideas', 'Business Ideas'],
   ['/jobs', 'Jobs & Career'],
@@ -101,19 +102,18 @@ export function socialIconUse(name: string, className = 'w-4 h-4 shrink-0'): str
  * language menu), boxed site-nav chips row, calculator tabs row.
  * Localised pages keep the same rows with dictionary labels only.
  */
-export function renderStaticHeaderHtml(lang = 'en'): string {
+export function renderStaticHeaderHtml(lang = 'en', currentPath = '/'): string {
   const dict = getDictionary(lang);
   const nav = dict.nav as unknown as Record<string, string>;
   const isEn = lang === 'en';
   const home = isEn ? '/' : `/${lang}`;
-  const tabHref = (slug: string) =>
-    slug === 'salary-worth' ? home : isEn ? `/${slug}` : `/${lang}/${slug}`;
+  const tabHref = (slug: string) => (isEn ? `/${slug}` : `/${lang}/${slug}`);
 
   const bandLink =
     'inline-flex items-center gap-1 whitespace-nowrap shrink-0 px-2.5 py-1.5 text-[13px] font-medium text-white/90 hover:text-white hover:bg-white/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DDF2EC]';
 
   const sectionBand: [string, string][] = [
-    ['/salary-after-tax', 'Salary & Take-Home'],
+    ['/salary', 'Salary & Take-Home'],
     ['/salary-vs-city', 'Cost of Living'],
     ['/rent', 'Rent & Housing'],
     ['/jobs', 'Jobs & Career'],
@@ -209,7 +209,7 @@ export function renderStaticHeaderHtml(lang = 'en'): string {
         <div class="max-w-7xl mx-auto px-2 min-[400px]:px-3 sm:px-6 lg:px-8 w-full">
           <nav aria-label="Site" class="flex items-center gap-0.5 overflow-x-auto lg:flex-wrap lg:overflow-visible py-1 overscroll-x-contain touch-pan-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             ${isEn
-              ? sectionBand.map(([href, label], i) => `<a href="${href}" class="${bandLink}${i === 0 ? ' bg-[#167D75] text-white font-semibold' : ''}"><span>${escapeHtml(label)}</span></a>`).join('\n            ')
+              ? sectionBand.map(([href, label]) => { const isActive = currentPath === href || currentPath.startsWith(`${href}/`); return `<a href="${href}"${isActive ? ' aria-current="page"' : ''} class="${bandLink}${isActive ? ' bg-[#167D75] text-white font-semibold' : ''}"><span>${escapeHtml(label)}</span></a>`; }).join('\n            ')
               : siteLinks.map(([href, label]) => `<a href="${href}" class="${bandLink}"><span>${escapeHtml(label ?? href)}</span></a>`).join('\n            ')}
             ${sectionsMenu}
           </nav>

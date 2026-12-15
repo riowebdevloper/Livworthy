@@ -6,6 +6,26 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.livworthy.com/salary</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.livworthy.com/salary/how-much-of-your-salary-you-actually-keep-2027</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.livworthy.com/salary/reading-your-payslip-where-the-money-goes-2027</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.livworthy.com/salary/hourly-pay-to-salary-what-your-rate-really-means-2027</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.livworthy.com/business</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>

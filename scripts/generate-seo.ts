@@ -690,7 +690,7 @@ export function runSeoGenerator() {
             <div>
               <div class="font-bold text-xs uppercase tracking-[0.18em] text-[#102A2E] mb-4">Sections</div>
               <ul class="space-y-2 text-xs">
-                <li><a href="/salary-after-tax" class="block py-1 text-sm hover:text-[#167D75]">Salary &amp; Take-Home</a></li>
+                <li><a href="/salary" class="block py-1 text-sm hover:text-[#167D75]">Salary &amp; Take-Home</a></li>
                 <li><a href="/cost-of-living" class="block py-1 text-sm hover:text-[#167D75]">Cost of Living</a></li>
                 <li><a href="/rent" class="block py-1 text-sm hover:text-[#167D75]">Rent &amp; Housing</a></li>
                 <li><a href="/jobs" class="block py-1 text-sm hover:text-[#167D75]">Jobs &amp; Career</a></li>
@@ -3207,7 +3207,7 @@ function renderPageHtml(
           ? renderStaticFooterHtml(true)
           : renderLocalizedFooterHtml(pageLang);
       if (!body.includes('id="livworthy-header"')) {
-        body = renderStaticHeaderHtml(pageLang) + body;
+        body = renderStaticHeaderHtml(pageLang, currentUrl.pathname) + body;
       }
     }
     page.bodyContent = body;
@@ -3227,7 +3227,7 @@ function renderPageHtml(
   if (!isInteractivePage && !html.includes('id="livworthy-header"')) {
     html = html.replace(
       '<div id="root">',
-      () => `<div id="root">${renderStaticHeaderHtml(pageLang)}`
+      () => `<div id="root">${renderStaticHeaderHtml(pageLang, currentUrl.pathname)}`
     );
   }
 
@@ -3437,7 +3437,7 @@ function renderStaticFooterHtml(includeBlog: boolean): string {
           <nav aria-label="Sections">
             <h3 class="${col}">Sections</h3>
             <ul>
-              ${li('/salary-after-tax', 'Salary &amp; Take-Home')}
+              ${li('/salary', 'Salary &amp; Take-Home')}
               ${li('/cost-of-living', 'Cost of Living')}
               ${li('/rent', 'Rent &amp; Housing')}
               ${li('/jobs', 'Jobs &amp; Career')}

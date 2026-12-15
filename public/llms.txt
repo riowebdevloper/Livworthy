@@ -9,7 +9,7 @@ A global income and living intelligence platform that helps people understand wh
 - **Salary Needed:** Deterministic inverse solver computing gross compensation needed to sustain defined living standards and savings goals.
 - **Cost of Living:** Metro-level benchmarks for housing, food, transit, healthcare, and utilities across 39 commercial markets.
 - **City Comparison:** Cross-border purchasing-power and lifestyle equivalence modeling with real-time FX snapshot tracking.
-- **Schema Coverage:** LivWorthy's 42774 schema coverage entries (529 alternateName brand variants, 42245 knowsAbout topics) are divided by topic across the site — tool topics on tool pages, city topics on city pages, guide/blog/section/profession/state/localised topics on their own pages — so each page's structured data matches its subject and no page is heavy. The homepage carries only the light 46-entry brand/entity identity schema (core brand variants and core topics).
+- **Schema Coverage:** LivWorthy's 42782 schema coverage entries (529 alternateName brand variants, 42253 knowsAbout topics) are divided by topic across the site — tool topics on tool pages, city topics on city pages, guide/blog/section/profession/state/localised topics on their own pages — so each page's structured data matches its subject and no page is heavy. The homepage carries only the light 46-entry brand/entity identity schema (core brand variants and core topics).
 - **Job Offer Evaluator:** Multi-currency total compensation evaluator separating cash earnings from non-cash benefits.
 
 ## Algorithmic & Data Governance
@@ -83,6 +83,10 @@ A global income and living intelligence platform that helps people understand wh
 - [Life Stages](https://www.livworthy.com/life-stages) — Student, First Job, Family and Retiree entry points into every LivWorthy section.
 
 ## Business, Jobs, Rent & Tax Sections
+- [Salary & Take-Home](https://www.livworthy.com/salary) — Salary and take-home pay guides for 2027: gross vs net, reading your payslip, hourly pay converted honestly, and verified take-home figures for New York, London, Dubai, Toronto, Sydney and Berlin.
+  - [How Much of Your Salary Do You Actually Keep in 2027?](https://www.livworthy.com/salary/how-much-of-your-salary-you-actually-keep-2027)
+  - [Reading Your Payslip in 2027: Where the Money Actually Goes](https://www.livworthy.com/salary/reading-your-payslip-where-the-money-goes-2027)
+  - [Hourly Pay to Salary in 2027: What Your Rate Really Means a Month](https://www.livworthy.com/salary/hourly-pay-to-salary-what-your-rate-really-means-2027)
 - [Business](https://www.livworthy.com/business) — Which business is best in which city or country in 2027 — setup, tax and rent compared with verified figures, so you can see what a business actually leaves you.
   - [Best Business to Start in Dubai vs London in 2027: Tax, Setup and What You Keep](https://www.livworthy.com/business/best-business-to-start-dubai-vs-london-2027)
   - [Starting a Business in Texas vs California in 2027: State Tax, Rent and What You Keep](https://www.livworthy.com/business/starting-a-business-texas-vs-california-2027)

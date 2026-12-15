@@ -23,6 +23,7 @@
  * - Clean straight layout — no circle/round elements anywhere.
  */
 
+import { SALARY_ARTICLES } from './section-articles/salary';
 import { BUSINESS_ARTICLES } from './section-articles/business';
 import { BUSINESS_IDEAS_ARTICLES } from './section-articles/business-ideas';
 import { JOBS_ARTICLES } from './section-articles/jobs';
@@ -109,6 +110,36 @@ export interface ContentSection {
 }
 
 export const CONTENT_SECTIONS: ContentSection[] = [
+  {
+    slug: 'salary',
+    navLabel: 'Salary & Take-Home',
+    heading: 'Salary & take-home pay: what your salary actually becomes',
+    title: 'Salary & Take-Home Pay Guides 2027 — What You Keep After Tax and Rent | LivWorthy',
+    description:
+      'Salary and take-home pay guides for 2027: gross vs net, reading your payslip, hourly pay converted honestly, and verified take-home figures for New York, London, Dubai, Toronto, Sydney and Berlin.',
+    intro: [
+      'Your salary is three different numbers wearing one name. There is the gross headline on the offer letter, the take-home pay that actually lands after tax and contributions, and what is left once rent and everyday costs have taken their share. This section works through all three, in that order, with verified figures — $100,000 in New York landing as $5,894 a month, £75,000 in London as £4,505, AED 300,000 in Dubai as a full AED 25,000 with 0% salary tax.',
+      'Start with the guides below, then run your own offer through the salary after tax calculator. Existing salary guides from across LivWorthy — gross vs net, city salary verdicts, hourly pay, tax comparisons — are linked here rather than duplicated, so this hub is the one place that answers the only question that matters: what do I actually keep?',
+    ],
+    covers: [
+      'Gross vs net salary: what your offer letter is not telling you',
+      'Reading your payslip: tax, social contributions, pension and net pay',
+      'Hourly pay converted to real monthly take-home, unpaid time included',
+      'Verified take-home pay by city, then rent and what is left saved',
+      'Is this salary good in this city? Honest monthly math, city by city',
+    ],
+    articles: SALARY_ARTICLES,
+    crossLinks: [
+      { label: 'Gross vs Net Salary, Explained', href: '/blog/gross-vs-net-salary-explained', note: 'Blog — the offer-letter number versus the bank-account number' },
+      { label: 'Is £75,000 a Good Salary in London?', href: '/blog/is-75000-good-salary-london', note: 'Blog — £4,505 a month net, £1,774 rent, £1,461 left' },
+      { label: 'Is AED 300,000 a Good Salary in Dubai?', href: '/blog/is-aed-300k-salary-good-in-dubai', note: 'Blog — 0% tax, AED 25,000 a month, honest monthly math' },
+      { label: 'Is $100,000 a Good Salary in Toronto?', href: '/blog/is-100000-good-salary-in-toronto', note: 'Blog — CA$6,184 a month net after 25.8% deductions' },
+      { label: 'Lowest Income Tax Countries, Ranked by What You Keep', href: '/tax/lowest-income-tax-countries-2027-what-you-keep', note: 'Tax — why Berlin keeps a bigger share than New York' },
+      { label: 'What Salary Do You Need in Each City?', href: '/salary-vs-city/what-salary-do-you-need-in-each-city-2027', note: 'Salary vs City — comfortable-single math, worked backwards' },
+      { label: 'Negotiate a Salary Raise in 2027', href: '/money-tips/negotiate-salary-raise-2027', note: 'Money Tips — beat the 3.1% merit budget with a script' },
+      { label: 'Profession Salaries After Tax', href: '/professions', note: 'Professions — BLS pay converted to take-home and rent math' },
+    ],
+  },
   {
     slug: 'business',
     navLabel: 'Business',

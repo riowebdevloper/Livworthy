@@ -411,8 +411,8 @@ function createSectionHubPage(baseUrl: string, section: ContentSection): SeoPage
           section.crossLinks && section.crossLinks.length > 0
             ? `
         <section class="mt-12 bg-[#FFFFFF] border border-[#DCE3E0] p-6">
-          <h2 class="text-lg font-bold text-[#102A2E] mb-1">More money-saving guides from across LivWorthy</h2>
-          <p class="text-sm text-[#60706D] mb-4">The best tips already living in our budgeting, rent, tax, banking, debt and saving sections — linked here, not duplicated.</p>
+          <h2 class="text-lg font-bold text-[#102A2E] mb-1">More guides from across LivWorthy</h2>
+          <p class="text-sm text-[#60706D] mb-4">The best related guides already living in other LivWorthy sections — linked here, not duplicated.</p>
           <div class="lw-fluid-grid lw-fluid-grid--lg">
             ${section.crossLinks
               .map(
