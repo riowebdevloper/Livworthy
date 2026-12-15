@@ -25,8 +25,9 @@ import {
   renderStaticHeaderHtml,
   renderLocalizedFooterHtml,
   renderAnimationAssets,
+  socialIconUse,
 } from './site-chrome';
-import { wrapInArticleLayout } from './article-rails';
+import { wrapInArticleLayout, wrapArticleBody } from './article-rails';
 import { TOOLS } from '../src/data/tools';
 import { shareDownloadUi } from './share-ui';
 import { ALTERNATE_NAMES_LIGHT, KNOWS_ABOUT_LIGHT, SCHEMA_COUNTS } from './schema-coverage';
@@ -746,13 +747,13 @@ export function runSeoGenerator() {
 
           <section class="mt-8">
             <h2 class="text-xl font-bold text-[#102A2E] mb-4">Core Financial Intelligence Capabilities</h2>
-            <ul class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-slate-700">
-              <li class="p-4 bg-white rounded-lg border border-slate-200"><strong>Salary Worth:</strong> Evaluate actual disposable income and savings capacity after statutory taxes, rent, and household necessities.</li>
-              <li class="p-4 bg-white rounded-lg border border-slate-200"><strong>Salary After Tax:</strong> Authoritative statutory net income calculation accounting for federal, regional/state, local taxes, and mandatory social security contributions.</li>
-              <li class="p-4 bg-white rounded-lg border border-slate-200"><strong>Salary Needed:</strong> Solve backwards from target lifestyle or savings goals to determine the gross compensation required.</li>
-              <li class="p-4 bg-white rounded-lg border border-slate-200"><strong>Cost of Living:</strong> City-level living cost benchmarks across housing, groceries, transit, healthcare, and utilities.</li>
-              <li class="p-4 bg-white rounded-lg border border-slate-200"><strong>City Comparison:</strong> Cross-border financial equivalency modeling with real-time FX snapshot tracking.</li>
-              <li class="p-4 bg-white rounded-lg border border-slate-200"><strong>Job Offer Value:</strong> Multi-currency total compensation evaluator separating cash earnings from non-cash benefits.</li>
+            <ul class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-[#334D4A]">
+              <li class="p-4 bg-white rounded-lg border border-[#DCE3E0]"><strong>Salary Worth:</strong> Evaluate actual disposable income and savings capacity after statutory taxes, rent, and household necessities.</li>
+              <li class="p-4 bg-white rounded-lg border border-[#DCE3E0]"><strong>Salary After Tax:</strong> Authoritative statutory net income calculation accounting for federal, regional/state, local taxes, and mandatory social security contributions.</li>
+              <li class="p-4 bg-white rounded-lg border border-[#DCE3E0]"><strong>Salary Needed:</strong> Solve backwards from target lifestyle or savings goals to determine the gross compensation required.</li>
+              <li class="p-4 bg-white rounded-lg border border-[#DCE3E0]"><strong>Cost of Living:</strong> City-level living cost benchmarks across housing, groceries, transit, healthcare, and utilities.</li>
+              <li class="p-4 bg-white rounded-lg border border-[#DCE3E0]"><strong>City Comparison:</strong> Cross-border financial equivalency modeling with real-time FX snapshot tracking.</li>
+              <li class="p-4 bg-white rounded-lg border border-[#DCE3E0]"><strong>Job Offer Value:</strong> Multi-currency total compensation evaluator separating cash earnings from non-cash benefits.</li>
             </ul>
           </section>
 
@@ -762,7 +763,7 @@ export function runSeoGenerator() {
               ${Object.values(COUNTRIES)
                 .map(
                   (c) =>
-                    `<a href="/countries/${c.id.toLowerCase()}" class="p-2 bg-slate-50 hover:bg-slate-100 rounded text-teal-800 font-medium">${c.name} (${c.verificationStatus})</a>`
+                    `<a href="/countries/${c.id.toLowerCase()}" class="p-2 bg-[#F7F8F5] hover:bg-[#EEF2F0] rounded text-[#0D524D] font-medium">${c.name} (${c.verificationStatus})</a>`
                 )
                 .join('')}
             </div>
@@ -770,10 +771,10 @@ export function runSeoGenerator() {
 
           ${renderHomeNewsBlogHtml()}
 
-          <section class="mt-8 p-6 bg-slate-50 rounded-2xl border border-slate-200">
+          <section class="mt-8 p-6 bg-[#F7F8F5] rounded-2xl border border-[#DCE3E0]">
             <h2 class="text-xl font-bold text-[#102A2E] mb-2">Algorithmic & Data Integrity Charter</h2>
-            <p class="text-sm text-slate-700 leading-relaxed mb-4">${PLATFORM_IDENTITY.zeroAiMathPolicy}</p>
-            <div class="flex flex-wrap gap-4 text-xs font-semibold text-teal-800">
+            <p class="text-sm text-[#334D4A] leading-relaxed mb-4">${PLATFORM_IDENTITY.zeroAiMathPolicy}</p>
+            <div class="flex flex-wrap gap-4 text-xs font-semibold text-[#0D524D]">
               <a href="/about" class="hover:underline">About LivWorthy →</a>
               <a href="/methodology" class="hover:underline">Calculation Methodology →</a>
               <a href="/sources" class="hover:underline">Verified Sources Registry →</a>
@@ -863,21 +864,21 @@ export function runSeoGenerator() {
           <div class="border-t border-[#F7F8F5] pt-6 pb-6">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <span class="font-bold text-xs uppercase tracking-wider text-[#102A2E]">Popular City Income Hubs</span>
-              <span class="text-[11px] text-slate-600 font-medium">Explore city salary benchmarks</span>
+              <span class="text-[11px] text-[#60706D] font-medium">Explore city salary benchmarks</span>
             </div>
             <div class="flex flex-wrap gap-2 text-xs">
-              <a href="/cities/nyc" class="px-2.5 py-1.5 min-h-[36px] sm:min-h-0 bg-slate-50 hover:bg-[#DDF2EC] hover:text-[#0D524D] rounded border border-slate-200 text-slate-700 flex items-center">New York City (US)</a>
-              <a href="/cities/sf" class="px-2.5 py-1.5 min-h-[36px] sm:min-h-0 bg-slate-50 hover:bg-[#DDF2EC] hover:text-[#0D524D] rounded border border-slate-200 text-slate-700 flex items-center">San Francisco (US)</a>
-              <a href="/cities/london" class="px-2.5 py-1.5 min-h-[36px] sm:min-h-0 bg-slate-50 hover:bg-[#DDF2EC] hover:text-[#0D524D] rounded border border-slate-200 text-slate-700 flex items-center">London (UK)</a>
-              <a href="/cities/dubai" class="px-2.5 py-1.5 min-h-[36px] sm:min-h-0 bg-slate-50 hover:bg-[#DDF2EC] hover:text-[#0D524D] rounded border border-slate-200 text-slate-700 flex items-center">Dubai (UAE)</a>
-              <a href="/cities/toronto" class="px-2.5 py-1.5 min-h-[36px] sm:min-h-0 bg-slate-50 hover:bg-[#DDF2EC] hover:text-[#0D524D] rounded border border-slate-200 text-slate-700 flex items-center">Toronto (Canada)</a>
-              <a href="/cities/sydney" class="px-2.5 py-1.5 min-h-[36px] sm:min-h-0 bg-slate-50 hover:bg-[#DDF2EC] hover:text-[#0D524D] rounded border border-slate-200 text-slate-700 flex items-center">Sydney (Australia)</a>
-              <a href="/cities/berlin" class="px-2.5 py-1.5 min-h-[36px] sm:min-h-0 bg-slate-50 hover:bg-[#DDF2EC] hover:text-[#0D524D] rounded border border-slate-200 text-slate-700 flex items-center">Berlin (Germany)</a>
-              <a href="/cities/singapore" class="px-2.5 py-1.5 min-h-[36px] sm:min-h-0 bg-slate-50 hover:bg-[#DDF2EC] hover:text-[#0D524D] rounded border border-slate-200 text-slate-700 flex items-center">Singapore (Singapore)</a>
-              <a href="/cities/tokyo" class="px-2.5 py-1.5 min-h-[36px] sm:min-h-0 bg-slate-50 hover:bg-[#DDF2EC] hover:text-[#0D524D] rounded border border-slate-200 text-slate-700 flex items-center">Tokyo (Japan)</a>
-              <a href="/cities/zurich" class="px-2.5 py-1.5 min-h-[36px] sm:min-h-0 bg-slate-50 hover:bg-[#DDF2EC] hover:text-[#0D524D] rounded border border-slate-200 text-slate-700 flex items-center">Zurich (Switzerland)</a>
-              <a href="/cities/dublin" class="px-2.5 py-1.5 min-h-[36px] sm:min-h-0 bg-slate-50 hover:bg-[#DDF2EC] hover:text-[#0D524D] rounded border border-slate-200 text-slate-700 flex items-center">Dublin (Ireland)</a>
-              <a href="/cities/mumbai" class="px-2.5 py-1.5 min-h-[36px] sm:min-h-0 bg-slate-50 hover:bg-[#DDF2EC] hover:text-[#0D524D] rounded border border-slate-200 text-slate-700 flex items-center">Mumbai (India)</a>
+              <a href="/cities/nyc" class="px-2.5 py-1.5 min-h-[36px] sm:min-h-0 bg-[#F7F8F5] hover:bg-[#DDF2EC] hover:text-[#0D524D] rounded border border-[#DCE3E0] text-[#334D4A] flex items-center">New York City (US)</a>
+              <a href="/cities/sf" class="px-2.5 py-1.5 min-h-[36px] sm:min-h-0 bg-[#F7F8F5] hover:bg-[#DDF2EC] hover:text-[#0D524D] rounded border border-[#DCE3E0] text-[#334D4A] flex items-center">San Francisco (US)</a>
+              <a href="/cities/london" class="px-2.5 py-1.5 min-h-[36px] sm:min-h-0 bg-[#F7F8F5] hover:bg-[#DDF2EC] hover:text-[#0D524D] rounded border border-[#DCE3E0] text-[#334D4A] flex items-center">London (UK)</a>
+              <a href="/cities/dubai" class="px-2.5 py-1.5 min-h-[36px] sm:min-h-0 bg-[#F7F8F5] hover:bg-[#DDF2EC] hover:text-[#0D524D] rounded border border-[#DCE3E0] text-[#334D4A] flex items-center">Dubai (UAE)</a>
+              <a href="/cities/toronto" class="px-2.5 py-1.5 min-h-[36px] sm:min-h-0 bg-[#F7F8F5] hover:bg-[#DDF2EC] hover:text-[#0D524D] rounded border border-[#DCE3E0] text-[#334D4A] flex items-center">Toronto (Canada)</a>
+              <a href="/cities/sydney" class="px-2.5 py-1.5 min-h-[36px] sm:min-h-0 bg-[#F7F8F5] hover:bg-[#DDF2EC] hover:text-[#0D524D] rounded border border-[#DCE3E0] text-[#334D4A] flex items-center">Sydney (Australia)</a>
+              <a href="/cities/berlin" class="px-2.5 py-1.5 min-h-[36px] sm:min-h-0 bg-[#F7F8F5] hover:bg-[#DDF2EC] hover:text-[#0D524D] rounded border border-[#DCE3E0] text-[#334D4A] flex items-center">Berlin (Germany)</a>
+              <a href="/cities/singapore" class="px-2.5 py-1.5 min-h-[36px] sm:min-h-0 bg-[#F7F8F5] hover:bg-[#DDF2EC] hover:text-[#0D524D] rounded border border-[#DCE3E0] text-[#334D4A] flex items-center">Singapore (Singapore)</a>
+              <a href="/cities/tokyo" class="px-2.5 py-1.5 min-h-[36px] sm:min-h-0 bg-[#F7F8F5] hover:bg-[#DDF2EC] hover:text-[#0D524D] rounded border border-[#DCE3E0] text-[#334D4A] flex items-center">Tokyo (Japan)</a>
+              <a href="/cities/zurich" class="px-2.5 py-1.5 min-h-[36px] sm:min-h-0 bg-[#F7F8F5] hover:bg-[#DDF2EC] hover:text-[#0D524D] rounded border border-[#DCE3E0] text-[#334D4A] flex items-center">Zurich (Switzerland)</a>
+              <a href="/cities/dublin" class="px-2.5 py-1.5 min-h-[36px] sm:min-h-0 bg-[#F7F8F5] hover:bg-[#DDF2EC] hover:text-[#0D524D] rounded border border-[#DCE3E0] text-[#334D4A] flex items-center">Dublin (Ireland)</a>
+              <a href="/cities/mumbai" class="px-2.5 py-1.5 min-h-[36px] sm:min-h-0 bg-[#F7F8F5] hover:bg-[#DDF2EC] hover:text-[#0D524D] rounded border border-[#DCE3E0] text-[#334D4A] flex items-center">Mumbai (India)</a>
             </div>
           </div>
 
@@ -1044,30 +1045,30 @@ export function runSeoGenerator() {
     };
 
     const countryBody = `
-      <article class="max-w-5xl mx-auto px-4 py-8">
-        <nav aria-label="Breadcrumb" class="text-sm text-slate-500 mb-6"><a href="/" class="hover:text-teal-700">Home</a> / <span class="text-slate-800 font-bold">${country.name}</span></nav>
+      <article class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+        <nav aria-label="Breadcrumb" class="text-sm text-[#60706D] mb-6"><a href="/" class="hover:text-[#167D75]">Home</a> / <span class="text-[#1B3A3F] font-bold">${country.name}</span></nav>
         <h1 class="text-3xl font-extrabold text-[#102A2E]">${country.name} ${hasTax ? 'Income, Tax & Living Intelligence' : 'Cost of Living & City Intelligence'}</h1>
-        <p class="mt-2 text-slate-600 leading-relaxed">${hasTax
+        <p class="mt-2 text-[#60706D] leading-relaxed">${hasTax
           ? `Comprehensive statutory salary calculations, progressive income tax schedules (Tax Year ${cap.taxYear || LATEST_STATUTORY_TAX_YEAR}), mandatory social contributions, cost of living indices, and major metropolitan benchmarks across ${country.name}.`
           : `Cost of living benchmarks, fair-market housing indicators, and metropolitan expenditure data for ${country.name}. Statutory tax calculations for this jurisdiction are currently under verification against official tax authority tables.`}</p>
         
         <div class="mt-4 flex flex-wrap items-center gap-2">
-          <span class="inline-flex items-center gap-2 px-3 py-1 bg-teal-50 border border-teal-200 text-teal-800 text-xs font-semibold rounded-none">
+          <span class="inline-flex items-center gap-2 px-3 py-1 bg-[#E8F3F1] border border-[#BCE1DC] text-[#0D524D] text-xs font-semibold rounded-none">
             Status: ${hasTax ? `${country.verificationStatus} STATUTORY ADAPTER (${cap.taxYear || LATEST_STATUTORY_TAX_YEAR})` : 'COST OF LIVING BENCHMARKS ACTIVE'}
           </span>
-          <span class="inline-flex items-center px-3 py-1 bg-slate-100 border border-slate-200 text-slate-700 text-xs font-medium rounded-none">
+          <span class="inline-flex items-center px-3 py-1 bg-[#EEF2F0] border border-[#DCE3E0] text-[#334D4A] text-xs font-medium rounded-none">
             National Currency: <strong>${country.defaultCurrency || 'Local'}</strong>
           </span>
         </div>
-        ${country.notes ? `<p class="mt-3 text-sm text-slate-500 italic bg-amber-50/60 p-3 rounded-lg border border-amber-200/50">${country.notes}</p>` : ''}
+        ${country.notes ? `<p class="mt-3 text-sm text-[#60706D] italic bg-amber-50/60 p-3 rounded-lg border border-amber-200/50">${country.notes}</p>` : ''}
 
         ${hasBespokeCountry ? renderCountryEditorialHtml(country.id) : `
         <section class="mt-8 space-y-3">
           <h2 class="text-xl font-bold text-[#102A2E]">Statutory Income Tax &amp; Social Contribution Architecture</h2>
-          <p class="text-sm text-slate-700 leading-relaxed">
+          <p class="text-sm text-[#334D4A] leading-relaxed">
             In ${country.name}, gross employment compensation is subject to statutory payroll withholdings and progressive tax brackets. Net spendable take-home pay is determined deterministically after applying applicable national tax thresholds, mandatory pension or retirement systems, public healthcare or social security contributions, and statutory standard deductions.
           </p>
-          <p class="text-sm text-slate-700 leading-relaxed">
+          <p class="text-sm text-[#334D4A] leading-relaxed">
             ${hasTax
               ? `LivWorthy models the current verified tax year (${cap.taxYear || LATEST_STATUTORY_TAX_YEAR}) for ${country.name} under standard single-filer employment rules without bespoke deductions. All tax bracket cutoffs and social insurance contribution ceilings are sourced directly from primary revenue authority gazettes.`
               : `Statutory income taxation schedules for ${country.name} are currently undergoing empirical audit by the LivWorthy research team. Living costs, currency conversions, and purchasing-power indices remain fully active.`}
@@ -1079,10 +1080,10 @@ export function runSeoGenerator() {
           <h2 class="text-xl font-bold text-[#102A2E] mb-3">Major Cities in ${country.name}</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
             ${countryCities.map((ct) => `
-              <a href="/cities/${ct.id}" class="p-4 bg-white border border-slate-200 rounded-lg hover:border-teal-500 transition-colors shadow-sm block group">
-                <span class="font-bold text-slate-900 group-hover:text-teal-700 block">${ct.name}</span>
-                <span class="text-xs text-slate-500 block mt-1">${ct.metroAreaName || ct.name}</span>
-                <span class="text-xs text-teal-700 font-medium block mt-2">Currency: ${ct.currency} • COL Index: ${ct.colIndexBase100NYC} (NYC=100)</span>
+              <a href="/cities/${ct.id}" class="p-4 bg-white border border-[#DCE3E0] rounded-lg hover:border-[#167D75] transition-colors shadow-sm block group">
+                <span class="font-bold text-[#102A2E] group-hover:text-[#167D75] block">${ct.name}</span>
+                <span class="text-xs text-[#60706D] block mt-1">${ct.metroAreaName || ct.name}</span>
+                <span class="text-xs text-[#167D75] font-medium block mt-2">Currency: ${ct.currency} • COL Index: ${ct.colIndexBase100NYC} (NYC=100)</span>
               </a>
             `).join('')}
           </div>
@@ -1091,7 +1092,7 @@ export function runSeoGenerator() {
         ${!hasBespokeCountry ? `
         <section class="mt-8 space-y-3">
           <h2 class="text-xl font-bold text-[#102A2E]">Cost of Living &amp; Housing Expenditure Overview</h2>
-          <p class="text-sm text-slate-700 leading-relaxed">
+          <p class="text-sm text-[#334D4A] leading-relaxed">
             Metropolitan cost of living in ${country.name} varies significantly between high-density economic centers and regional areas. Residential rental housing forms the largest recurring expenditure category, followed by grocery market baskets, public transportation, and private utilities. LivWorthy standardizes local living costs against the New York City baseline (NYC = 100), enabling accurate cross-border purchasing-power comparisons.
           </p>
         </section>
@@ -1101,22 +1102,22 @@ export function runSeoGenerator() {
         <section class="mt-8">
           <h2 class="text-xl font-bold text-[#102A2E] mb-3">States &amp; Regions in ${country.name}</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-            ${states.map((st) => `<a href="/states/${st.slug}" class="p-4 bg-white border border-slate-200 rounded-lg hover:border-teal-500 transition-colors shadow-sm block group"><span class="font-bold text-slate-900 group-hover:text-teal-700 block">${st.stateName}</span><span class="text-xs text-slate-500 block mt-1">Salary after tax, rent &amp; what's left</span></a>`).join('')}
+            ${states.map((st) => `<a href="/states/${st.slug}" class="p-4 bg-white border border-[#DCE3E0] rounded-lg hover:border-[#167D75] transition-colors shadow-sm block group"><span class="font-bold text-[#102A2E] group-hover:text-[#167D75] block">${st.stateName}</span><span class="text-xs text-[#60706D] block mt-1">Salary after tax, rent &amp; what's left</span></a>`).join('')}
           </div>
         </section>` : ''; })()}
 
         <section class="mt-8">
           <h2 class="text-xl font-bold text-[#102A2E] mb-3">Calculators &amp; Decision Intelligence for ${country.name}</h2>
           <div class="flex flex-wrap gap-2 text-sm">
-            <a href="/salary-worth" class="px-4 py-2 bg-teal-700 text-white rounded font-medium hover:bg-teal-800">Calculate Salary Worth</a>
-            <a href="/salary-after-tax" class="px-4 py-2 bg-slate-100 text-slate-800 rounded font-medium hover:bg-slate-200">Salary After Tax</a>
-            <a href="/salary-needed" class="px-4 py-2 bg-slate-100 text-slate-800 rounded font-medium hover:bg-slate-200">Salary Needed</a>
-            <a href="/cost-of-living" class="px-4 py-2 bg-slate-100 text-slate-800 rounded font-medium hover:bg-slate-200">Cost of Living</a>
-            <a href="/compare" class="px-4 py-2 bg-slate-100 text-slate-800 rounded font-medium hover:bg-slate-200">Compare With Another City</a>
+            <a href="/salary-worth" class="px-4 py-2 bg-[#167D75] text-white rounded font-medium hover:bg-[#0D524D]">Calculate Salary Worth</a>
+            <a href="/salary-after-tax" class="px-4 py-2 bg-[#EEF2F0] text-[#1B3A3F] rounded font-medium hover:bg-[#DCE3E0]">Salary After Tax</a>
+            <a href="/salary-needed" class="px-4 py-2 bg-[#EEF2F0] text-[#1B3A3F] rounded font-medium hover:bg-[#DCE3E0]">Salary Needed</a>
+            <a href="/cost-of-living" class="px-4 py-2 bg-[#EEF2F0] text-[#1B3A3F] rounded font-medium hover:bg-[#DCE3E0]">Cost of Living</a>
+            <a href="/compare" class="px-4 py-2 bg-[#EEF2F0] text-[#1B3A3F] rounded font-medium hover:bg-[#DCE3E0]">Compare With Another City</a>
           </div>
         </section>
 
-        <section class="mt-8 pt-6 border-t border-slate-200 flex flex-wrap gap-4 text-xs font-semibold text-teal-800">
+        <section class="mt-8 pt-6 border-t border-[#DCE3E0] flex flex-wrap gap-4 text-xs font-semibold text-[#0D524D]">
           <a href="/methodology" class="hover:underline">Calculation Methodology →</a>
           <a href="/sources" class="hover:underline">Evidence Registry &amp; Primary Sources →</a>
           <a href="/editorial-policy" class="hover:underline">Editorial &amp; Verification Policy →</a>
@@ -1176,44 +1177,44 @@ export function runSeoGenerator() {
     };
 
     const cityBody = `
-      <article class="max-w-5xl mx-auto px-4 py-8">
-        <nav aria-label="Breadcrumb" class="text-sm text-slate-500 mb-6 flex flex-wrap items-center gap-1.5">
-          <a href="/" class="hover:text-teal-700 font-medium">Home</a>
+      <article class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+        <nav aria-label="Breadcrumb" class="text-sm text-[#60706D] mb-6 flex flex-wrap items-center gap-1.5">
+          <a href="/" class="hover:text-[#167D75] font-medium">Home</a>
           <span>/</span>
-          <a href="/countries/${city.countryId.toLowerCase()}" class="hover:text-teal-700 font-medium">${country ? country.name : city.countryId}</a>
-          ${region ? `<span>/</span><a href="${VERIFIED_STATE_EDITORIAL[region.id] ? `/states/${VERIFIED_STATE_EDITORIAL[region.id].slug}` : `/cities/${city.id}`}" class="hover:text-teal-700 font-medium">${region.name}</a>` : ''}
+          <a href="/countries/${city.countryId.toLowerCase()}" class="hover:text-[#167D75] font-medium">${country ? country.name : city.countryId}</a>
+          ${region ? `<span>/</span><a href="${VERIFIED_STATE_EDITORIAL[region.id] ? `/states/${VERIFIED_STATE_EDITORIAL[region.id].slug}` : `/cities/${city.id}`}" class="hover:text-[#167D75] font-medium">${region.name}</a>` : ''}
           <span>/</span>
-          <span class="text-slate-800 font-bold">${city.name}</span>
+          <span class="text-[#1B3A3F] font-bold">${city.name}</span>
         </nav>
         <h1 class="text-3xl font-extrabold text-[#102A2E]">${city.name} ${hasTax ? 'Income, Tax & Cost of Living Intelligence' : 'Cost of Living & City Intelligence'}</h1>
-        <p class="mt-2 text-slate-600 leading-relaxed">${hasTax
+        <p class="mt-2 text-[#60706D] leading-relaxed">${hasTax
           ? `Authoritative financial living analysis for ${city.name} (${country ? country.name : city.countryId}). Primary economic metro area: ${city.metroAreaName}. Verified statutory tax schedule: Tax Year ${cap.taxYear || LATEST_STATUTORY_TAX_YEAR}.`
           : `Metropolitan cost of living, rental housing benchmarks, and consumer price analysis for ${city.name} (${country ? country.name : city.countryId}). Metro area: ${city.metroAreaName}.`}</p>
         
         <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mt-6">
-          <div class="p-4 bg-white border border-slate-200 rounded-lg">
-            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Currency</span>
-            <div class="text-xl font-bold text-slate-900 mt-1">${city.currency}</div>
+          <div class="p-4 bg-white border border-[#DCE3E0] rounded-lg">
+            <span class="text-xs font-semibold text-[#60706D] uppercase tracking-wide">Currency</span>
+            <div class="text-xl font-bold text-[#102A2E] mt-1">${city.currency}</div>
           </div>
-          <div class="p-4 bg-white border border-slate-200 rounded-lg">
-            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">COL Index (NYC = 100)</span>
-            <div class="text-xl font-bold text-slate-900 mt-1">${city.colIndexBase100NYC}</div>
+          <div class="p-4 bg-white border border-[#DCE3E0] rounded-lg">
+            <span class="text-xs font-semibold text-[#60706D] uppercase tracking-wide">COL Index (NYC = 100)</span>
+            <div class="text-xl font-bold text-[#102A2E] mt-1">${city.colIndexBase100NYC}</div>
           </div>
-          <div class="p-4 bg-white border border-slate-200 rounded-lg">
-            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Verification Status</span>
-            <div class="text-xl font-bold text-teal-700 mt-1">${hasTax ? city.verificationStatus : 'COL AVAILABLE'}</div>
+          <div class="p-4 bg-white border border-[#DCE3E0] rounded-lg">
+            <span class="text-xs font-semibold text-[#60706D] uppercase tracking-wide">Verification Status</span>
+            <div class="text-xl font-bold text-[#167D75] mt-1">${hasTax ? city.verificationStatus : 'COL AVAILABLE'}</div>
           </div>
-          <div class="p-4 bg-white border border-slate-200 rounded-lg">
-            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Data Provenance</span>
-            <div class="text-xl font-bold ${city.id === 'nyc' ? 'text-teal-700' : isProvisional ? 'text-amber-700' : 'text-slate-800'} mt-1">${city.id === 'nyc' ? 'OBSERVED' : isProvisional ? 'LIMITED' : 'DERIVED'}</div>
-            <span class="text-[10px] text-slate-500">${city.id === 'nyc' ? 'Statutory & Observed Baseline' : isProvisional ? 'Provisional / Limited Data' : 'Spatial Benchmark Model'}</span>
+          <div class="p-4 bg-white border border-[#DCE3E0] rounded-lg">
+            <span class="text-xs font-semibold text-[#60706D] uppercase tracking-wide">Data Provenance</span>
+            <div class="text-xl font-bold ${city.id === 'nyc' ? 'text-[#167D75]' : isProvisional ? 'text-amber-700' : 'text-[#1B3A3F]'} mt-1">${city.id === 'nyc' ? 'OBSERVED' : isProvisional ? 'LIMITED' : 'DERIVED'}</div>
+            <span class="text-[10px] text-[#60706D]">${city.id === 'nyc' ? 'Statutory & Observed Baseline' : isProvisional ? 'Provisional / Limited Data' : 'Spatial Benchmark Model'}</span>
           </div>
         </div>
 
         ${hasBespokeCity ? renderCityEditorialHtml(city.id) : `
         <section class="mt-8 space-y-3">
           <h2 class="text-xl font-bold text-[#102A2E]">Metropolitan Earnings &amp; Take-Home Pay Analysis</h2>
-          <p class="text-sm text-slate-700 leading-relaxed">
+          <p class="text-sm text-[#334D4A] leading-relaxed">
             Evaluating a salary offer in ${city.name} requires separating nominal gross compensation from spendable net income. Residents in ${city.name} are subject to ${hasTax ? `applicable national, regional, and municipal tax withholdings under Tax Year ${cap.taxYear || LATEST_STATUTORY_TAX_YEAR} rules` : 'statutory payroll deductions'}. 
             Mandatory social contributions, statutory health insurance, and standard deduction thresholds directly impact take-home pay, typically creating effective deduction rates between 15% and 42% depending on income brackets.
           </p>
@@ -1221,14 +1222,14 @@ export function runSeoGenerator() {
 
         <section class="mt-8 space-y-3">
           <h2 class="text-xl font-bold text-[#102A2E]">Residential Housing &amp; Essential Living Costs</h2>
-          <p class="text-sm text-slate-700 leading-relaxed">
+          <p class="text-sm text-[#334D4A] leading-relaxed">
             Housing represents the single largest monthly budget component in ${city.name}. Median fair-market rent for a typical 1-bedroom apartment in central economic districts reflects local housing supply dynamics and commercial vitality. Essential non-housing expenses—comprising grocery market baskets, public mass transit, electricity, heating, water, and broadband communications—scale according to the local cost of living index (${city.colIndexBase100NYC} relative to NYC).
           </p>
         </section>
 
         <section class="mt-8 space-y-3">
           <h2 class="text-xl font-bold text-[#102A2E]">Purchasing Power &amp; Disposable Savings Potential</h2>
-          <p class="text-sm text-slate-700 leading-relaxed">
+          <p class="text-sm text-[#334D4A] leading-relaxed">
             LivWorthy calculates discretionary surplus by subtracting total statutory taxes and itemized living costs from stated compensation. In ${city.name}, achieving a comfortable lifestyle buffer requires sufficient gross income to cover rental obligations within the recommended 30% housing burden ratio while preserving an uncommitted cash buffer for long-term investments and emergency savings.
           </p>
         </section>
@@ -1237,11 +1238,11 @@ export function runSeoGenerator() {
         <section class="mt-8">
           <h2 class="text-xl font-bold text-[#102A2E] mb-3">Calculators &amp; Decision Tools for ${city.name}</h2>
           <div class="flex flex-wrap gap-2 text-sm">
-            <a href="/salary-worth" class="px-4 py-2 bg-teal-700 text-white rounded font-medium hover:bg-teal-800">Calculate Salary Worth</a>
-            <a href="/salary-after-tax" class="px-4 py-2 bg-slate-100 text-slate-800 rounded font-medium hover:bg-slate-200">Salary After Tax</a>
-            <a href="/salary-needed" class="px-4 py-2 bg-slate-100 text-slate-800 rounded font-medium hover:bg-slate-200">Salary Needed</a>
-            <a href="/cost-of-living" class="px-4 py-2 bg-slate-100 text-slate-800 rounded font-medium hover:bg-slate-200">Cost of Living</a>
-            <a href="/compare" class="px-4 py-2 bg-slate-100 text-slate-800 rounded font-medium hover:bg-slate-200">Compare With Another City</a>
+            <a href="/salary-worth" class="px-4 py-2 bg-[#167D75] text-white rounded font-medium hover:bg-[#0D524D]">Calculate Salary Worth</a>
+            <a href="/salary-after-tax" class="px-4 py-2 bg-[#EEF2F0] text-[#1B3A3F] rounded font-medium hover:bg-[#DCE3E0]">Salary After Tax</a>
+            <a href="/salary-needed" class="px-4 py-2 bg-[#EEF2F0] text-[#1B3A3F] rounded font-medium hover:bg-[#DCE3E0]">Salary Needed</a>
+            <a href="/cost-of-living" class="px-4 py-2 bg-[#EEF2F0] text-[#1B3A3F] rounded font-medium hover:bg-[#DCE3E0]">Cost of Living</a>
+            <a href="/compare" class="px-4 py-2 bg-[#EEF2F0] text-[#1B3A3F] rounded font-medium hover:bg-[#DCE3E0]">Compare With Another City</a>
           </div>
         </section>
 
@@ -1252,14 +1253,14 @@ export function runSeoGenerator() {
               ${CITY_CLUSTER_LINKS[city.id].map(link => `
                 <a href="${link.url}" class="p-4 bg-white border border-[#DCE3E0] rounded-xl hover:border-[#167D75] hover:shadow-xs transition-all block group">
                   <span class="text-[10px] font-bold uppercase tracking-wider text-[#167D75]">${link.badge}</span>
-                  <div class="font-bold text-slate-900 group-hover:text-[#167D75] transition-colors mt-0.5">${escapeHtml(link.title)} →</div>
+                  <div class="font-bold text-[#102A2E] group-hover:text-[#167D75] transition-colors mt-0.5">${escapeHtml(link.title)} →</div>
                 </a>
               `).join('')}
             </div>
           </section>
         ` : ''}
 
-        <section class="mt-8 pt-6 border-t border-slate-200 flex flex-wrap gap-4 text-xs font-semibold text-teal-800">
+        <section class="mt-8 pt-6 border-t border-[#DCE3E0] flex flex-wrap gap-4 text-xs font-semibold text-[#0D524D]">
           <a href="/methodology" class="hover:underline">Calculation Methodology →</a>
           <a href="/sources" class="hover:underline">Evidence Registry &amp; Primary Sources →</a>
           <a href="/editorial-policy" class="hover:underline">Editorial &amp; Verification Policy →</a>
@@ -1278,7 +1279,7 @@ export function runSeoGenerator() {
         ? `Authoritative living costs, statutory income tax schedules (${cap.taxYear || LATEST_STATUTORY_TAX_YEAR}), and salary benchmarks for ${city.name} (${country ? country.name : city.countryId}).`
         : `Metropolitan living costs, fair-market rent benchmarks, and consumer expenditure indices for ${city.name} (${country ? country.name : city.countryId}).`,
       robots: (hasBespokeCity && !isProvisional) ? 'index, follow' : 'noindex, follow',
-      bodyContent: cityBody,
+      bodyContent: wrapArticleBody(`/cities/${city.id}`, cityBody),
       structuredData: cityStructuredData,
       changefreq: 'weekly',
       priority: city.verificationStatus === 'VERIFIED' ? 0.9 : 0.7,
@@ -1315,27 +1316,28 @@ export function runSeoGenerator() {
       ],
     };
     const stateBody = `
-      <article class="max-w-5xl mx-auto px-4 py-8">
-        <nav aria-label="Breadcrumb" class="text-sm text-slate-500 mb-6 flex flex-wrap items-center gap-1.5">
-          <a href="/" class="hover:text-teal-700 font-medium">Home</a><span>/</span>
-          <a href="/countries/${st.countryId.toLowerCase()}" class="hover:text-teal-700 font-medium">${st.countryName}</a><span>/</span>
-          <span class="text-slate-800 font-bold">${st.stateName}</span>
+      <article class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+        <nav aria-label="Breadcrumb" class="text-sm text-[#60706D] mb-6 flex flex-wrap items-center gap-1.5">
+          <a href="/" class="hover:text-[#167D75] font-medium">Home</a><span>/</span>
+          <a href="/countries/${st.countryId.toLowerCase()}" class="hover:text-[#167D75] font-medium">${st.countryName}</a><span>/</span>
+          <span class="text-[#1B3A3F] font-bold">${st.stateName}</span>
         </nav>
+        <div class="flex flex-wrap items-center gap-2 mb-3"><span class="inline-flex items-center px-3 py-1 bg-[#E8F3F1] border border-[#BCE1DC] text-xs font-semibold text-[#167D75]">State Salary Guide</span><span class="text-xs text-[#60706D]">By LivWorthy · Reviewed by Nick Rio, Founder &amp; Editor</span></div>
         <h1 class="text-3xl font-extrabold text-[#102A2E]">Salary After Tax in ${st.stateName} (${st.tax.taxYear})</h1>
-        <p class="mt-2 text-slate-600 leading-relaxed">A $${ex.gross.toLocaleString('en-US')} salary in ${st.stateName} takes home about $${Math.round(ex.netMonthly).toLocaleString('en-US')} a month — $${ex.netBiweekly.toFixed(2)} per biweekly paycheck — and after the ${st.topMetro.name} one-bedroom rent benchmark, about $${Math.round(ex.leftAfterRentMonthly).toLocaleString('en-US')} a month is left. Here is the full trace, with sources.</p>
+        <p class="mt-2 text-[#60706D] leading-relaxed">A $${ex.gross.toLocaleString('en-US')} salary in ${st.stateName} takes home about $${Math.round(ex.netMonthly).toLocaleString('en-US')} a month — $${ex.netBiweekly.toFixed(2)} per biweekly paycheck — and after the ${st.topMetro.name} one-bedroom rent benchmark, about $${Math.round(ex.leftAfterRentMonthly).toLocaleString('en-US')} a month is left. Here is the full trace, with sources.</p>
         ${renderStateEditorialHtml(st)}
-        ${stateCities.length ? `<section class="mt-8"><h2 class="text-xl font-bold text-[#102A2E] mb-3">Cities in ${st.stateName}</h2><div class="flex flex-wrap gap-2">${stateCities.map((ct) => `<a href="/cities/${ct.id}" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-medium text-sm transition-colors">${ct.name}</a>`).join('')}</div></section>` : ''}
+        ${stateCities.length ? `<section class="mt-8"><h2 class="text-xl font-bold text-[#102A2E] mb-3">Cities in ${st.stateName}</h2><div class="flex flex-wrap gap-2">${stateCities.map((ct) => `<a href="/cities/${ct.id}" class="px-4 py-2 bg-[#EEF2F0] hover:bg-[#DCE3E0] text-[#1B3A3F] font-medium text-sm transition-colors">${ct.name}</a>`).join('')}</div></section>` : ''}
         <section class="mt-8">
           <h2 class="text-xl font-bold text-[#102A2E] mb-3">Calculators for ${st.stateName}</h2>
           <div class="flex flex-wrap gap-2 text-sm">
-            <a href="/salary-after-tax" class="px-4 py-2 bg-teal-700 text-white rounded font-medium hover:bg-teal-800">Salary After Tax</a>
-            <a href="/salary-worth" class="px-4 py-2 bg-slate-100 text-slate-800 rounded font-medium hover:bg-slate-200">Is My Salary Enough?</a>
-            <a href="/salary-needed" class="px-4 py-2 bg-slate-100 text-slate-800 rounded font-medium hover:bg-slate-200">Salary Needed</a>
-            <a href="/cost-of-living" class="px-4 py-2 bg-slate-100 text-slate-800 rounded font-medium hover:bg-slate-200">Cost of Living</a>
-            <a href="/compare" class="px-4 py-2 bg-slate-100 text-slate-800 rounded font-medium hover:bg-slate-200">Compare Cities</a>
+            <a href="/salary-after-tax" class="px-4 py-2 bg-[#167D75] text-white rounded font-medium hover:bg-[#0D524D]">Salary After Tax</a>
+            <a href="/salary-worth" class="px-4 py-2 bg-[#EEF2F0] text-[#1B3A3F] rounded font-medium hover:bg-[#DCE3E0]">Is My Salary Enough?</a>
+            <a href="/salary-needed" class="px-4 py-2 bg-[#EEF2F0] text-[#1B3A3F] rounded font-medium hover:bg-[#DCE3E0]">Salary Needed</a>
+            <a href="/cost-of-living" class="px-4 py-2 bg-[#EEF2F0] text-[#1B3A3F] rounded font-medium hover:bg-[#DCE3E0]">Cost of Living</a>
+            <a href="/compare" class="px-4 py-2 bg-[#EEF2F0] text-[#1B3A3F] rounded font-medium hover:bg-[#DCE3E0]">Compare Cities</a>
           </div>
         </section>
-        <section class="mt-8 pt-6 border-t border-slate-200 flex flex-wrap gap-4 text-xs font-semibold text-teal-800">
+        <section class="mt-8 pt-6 border-t border-[#DCE3E0] flex flex-wrap gap-4 text-xs font-semibold text-[#0D524D]">
           <a href="/states" class="hover:underline">All States &amp; Regions →</a>
           <a href="/methodology" class="hover:underline">Calculation Methodology →</a>
           <a href="/sources" class="hover:underline">Evidence Registry &amp; Primary Sources →</a>
@@ -1349,7 +1351,7 @@ export function runSeoGenerator() {
       title: `Salary After Tax in ${st.stateName} (${st.tax.taxYear}): Take-Home Pay, Rent & What's Left | LivWorthy`,
       description: `What $${ex.gross.toLocaleString('en-US')} really leaves you in ${st.stateName}: ${st.tax.taxYear} state tax traced line by line, biweekly take-home of $${ex.netBiweekly.toFixed(2)}, ${st.topMetro.name} rent, and monthly savings potential.`,
       robots: gate.pass ? 'index, follow' : 'noindex, follow',
-      bodyContent: stateBody,
+      bodyContent: wrapArticleBody(`/states/${st.slug}`, stateBody),
       structuredData: stateStructuredData,
       changefreq: 'weekly',
       priority: 0.8,
@@ -1373,7 +1375,7 @@ export function runSeoGenerator() {
         title: rendered.title,
         description: rendered.description,
         robots: rendered.robots,
-        bodyContent: rendered.bodyContent,
+        bodyContent: wrapArticleBody(rendered.canonicalUrl.replace(BASE_URL, ''), rendered.bodyContent),
         structuredData: rendered.structuredData,
         changefreq: rendered.changefreq,
         priority: rendered.priority,
@@ -1396,43 +1398,43 @@ export function runSeoGenerator() {
     };
 
     const compBody = `
-      <article class="max-w-5xl mx-auto px-4 py-8">
-        <nav aria-label="Breadcrumb" class="text-sm text-slate-500 mb-6 flex items-center gap-1.5 flex-wrap">
-          <a href="/" class="hover:text-teal-700 font-medium">Home</a>
+      <article class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+        <nav aria-label="Breadcrumb" class="text-sm text-[#60706D] mb-6 flex items-center gap-1.5 flex-wrap">
+          <a href="/" class="hover:text-[#167D75] font-medium">Home</a>
           <span>/</span>
-          <a href="/compare" class="hover:text-teal-700 font-medium">City Comparisons</a>
+          <a href="/compare" class="hover:text-[#167D75] font-medium">City Comparisons</a>
           <span>/</span>
-          <span class="text-slate-800 font-bold">${cityA.name} vs ${cityB.name}</span>
+          <span class="text-[#1B3A3F] font-bold">${cityA.name} vs ${cityB.name}</span>
         </nav>
         <h1 class="text-3xl font-extrabold text-[#102A2E]">${cityA.name} vs ${cityB.name} Salary &amp; Cost of Living Comparison</h1>
-        <p class="mt-2 text-slate-600">Cross-border financial living analysis comparing disposable income, statutory taxes, and purchasing power between ${cityA.name} and ${cityB.name}.</p>
+        <p class="mt-2 text-[#60706D]">Cross-border financial living analysis comparing disposable income, statutory taxes, and purchasing power between ${cityA.name} and ${cityB.name}.</p>
         
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
-          <a href="/cities/${cityA.id}" class="p-5 bg-white border border-slate-200 rounded-xl hover:border-teal-600 transition-colors block group">
-            <h2 class="text-lg font-bold text-slate-900 group-hover:text-teal-700 transition-colors">${cityA.name} →</h2>
-            <p class="text-xs text-slate-500 mt-0.5">${cityA.metroAreaName}</p>
+          <a href="/cities/${cityA.id}" class="p-5 bg-white border border-[#DCE3E0] rounded-xl hover:border-[#167D75] transition-colors block group">
+            <h2 class="text-lg font-bold text-[#102A2E] group-hover:text-[#167D75] transition-colors">${cityA.name} →</h2>
+            <p class="text-xs text-[#60706D] mt-0.5">${cityA.metroAreaName}</p>
             <div class="mt-3 text-sm space-y-1">
               <div>Currency: <strong>${cityA.currency}</strong></div>
               <div>COL Index: <strong>${cityA.colIndexBase100NYC}</strong> (NYC=100)</div>
-              <div>Tax Status: <span class="text-teal-700 font-semibold">${cityA.verificationStatus}</span></div>
+              <div>Tax Status: <span class="text-[#167D75] font-semibold">${cityA.verificationStatus}</span></div>
             </div>
           </a>
-          <a href="/cities/${cityB.id}" class="p-5 bg-white border border-slate-200 rounded-xl hover:border-teal-600 transition-colors block group">
-            <h2 class="text-lg font-bold text-slate-900 group-hover:text-teal-700 transition-colors">${cityB.name} →</h2>
-            <p class="text-xs text-slate-500 mt-0.5">${cityB.metroAreaName}</p>
+          <a href="/cities/${cityB.id}" class="p-5 bg-white border border-[#DCE3E0] rounded-xl hover:border-[#167D75] transition-colors block group">
+            <h2 class="text-lg font-bold text-[#102A2E] group-hover:text-[#167D75] transition-colors">${cityB.name} →</h2>
+            <p class="text-xs text-[#60706D] mt-0.5">${cityB.metroAreaName}</p>
             <div class="mt-3 text-sm space-y-1">
               <div>Currency: <strong>${cityB.currency}</strong></div>
               <div>COL Index: <strong>${cityB.colIndexBase100NYC}</strong> (NYC=100)</div>
-              <div>Tax Status: <span class="text-teal-700 font-semibold">${cityB.verificationStatus}</span></div>
+              <div>Tax Status: <span class="text-[#167D75] font-semibold">${cityB.verificationStatus}</span></div>
             </div>
           </a>
         </div>
 
         <div class="mt-8 flex items-center gap-4 flex-wrap">
-          <a href="/compare/${comp.slug}" class="px-5 py-2.5 bg-teal-700 text-white font-bold text-sm rounded-xl hover:bg-teal-800 inline-block shadow-sm">
+          <a href="/compare/${comp.slug}" class="px-5 py-2.5 bg-[#167D75] text-white font-bold text-sm rounded-xl hover:bg-[#0D524D] inline-block shadow-sm">
             Launch Live Interactive Comparison
           </a>
-          <a href="/compare" class="text-sm font-semibold text-teal-700 hover:underline">
+          <a href="/compare" class="text-sm font-semibold text-[#167D75] hover:underline">
             ← View All City Comparisons
           </a>
         </div>
@@ -1462,7 +1464,7 @@ export function runSeoGenerator() {
         title: rendered.title,
         description: rendered.description,
         robots: rendered.robots,
-        bodyContent: rendered.bodyContent,
+        bodyContent: wrapArticleBody(rendered.canonicalUrl.replace(BASE_URL, ''), rendered.bodyContent),
         structuredData: rendered.structuredData,
         changefreq: rendered.changefreq,
         priority: rendered.priority,
@@ -1505,18 +1507,18 @@ export function runSeoGenerator() {
 
     const guideBody = `
       <article class="max-w-4xl mx-auto px-4 py-8">
-        <nav aria-label="Breadcrumb" class="text-sm text-slate-500 mb-6 flex flex-wrap items-center gap-1.5">
-          <a href="/" class="hover:text-teal-700 font-medium">Home</a>
+        <nav aria-label="Breadcrumb" class="text-sm text-[#60706D] mb-6 flex flex-wrap items-center gap-1.5">
+          <a href="/" class="hover:text-[#167D75] font-medium">Home</a>
           <span>/</span>
-          <a href="/countries/${country.id.toLowerCase()}" class="hover:text-teal-700 font-medium">${country.name}</a>
+          <a href="/countries/${country.id.toLowerCase()}" class="hover:text-[#167D75] font-medium">${country.name}</a>
           <span>/</span>
-          ${region ? `<a href="/cities/${city.id}" class="hover:text-teal-700 font-medium">${region.name}</a><span>/</span>` : ''}
-          <a href="/cities/${city.id}" class="hover:text-teal-700 font-medium">${city.name}</a>
+          ${region ? `<a href="/cities/${city.id}" class="hover:text-[#167D75] font-medium">${region.name}</a><span>/</span>` : ''}
+          <a href="/cities/${city.id}" class="hover:text-[#167D75] font-medium">${city.name}</a>
           <span>/</span>
-          <span class="text-slate-800 font-bold">${g.title}</span>
+          <span class="text-[#1B3A3F] font-bold">${g.title}</span>
         </nav>
 
-        <div class="inline-flex items-center gap-2 px-3 py-1 bg-teal-50 border border-teal-200 text-teal-800 text-xs font-semibold rounded-none mb-3">
+        <div class="inline-flex items-center gap-2 px-3 py-1 bg-[#E8F3F1] border border-[#BCE1DC] text-[#0D524D] text-xs font-semibold rounded-none mb-3">
           <span>${country.name}</span> • ${region ? `<span>${region.name}</span> • ` : ''}<span>${city.name}</span> • <span>${cap.hasDedicatedTaxAdapter ? `Verified Statutory Benchmark (Tax Year ${cap.taxYear || LATEST_STATUTORY_TAX_YEAR})` : 'Cost of Living & Purchasing Power Benchmark (Tax Under Verification)'}</span>
         </div>
 
@@ -1524,43 +1526,43 @@ export function runSeoGenerator() {
           ${g.title}
         </h1>
 
-        <p class="mt-2 text-slate-600 text-sm leading-relaxed">
+        <p class="mt-2 text-[#60706D] text-sm leading-relaxed">
           Comprehensive income intelligence analyzing take-home pay, statutory deductions, baseline housing costs, and uncommitted disposable savings in ${city.name}.
         </p>
 
         <!-- AEO Direct Answer Block -->
-        <section aria-label="Direct Financial Answer & Verdict" class="mt-6 p-6 sm:p-7 bg-white border-l-4 border-l-teal-600 border border-slate-200 rounded-2xl shadow-xs space-y-4">
-          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
-            <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Quick answer</span>
-            <span class="text-xs text-slate-500">${cap.hasDedicatedTaxAdapter ? `Tax Year ${cap.taxYear || LATEST_STATUTORY_TAX_YEAR} / Deterministic Statutory Model` : 'Cost of Living Benchmark / Statutory Tax Schedules Under Verification'}</span>
+        <section aria-label="Direct Financial Answer & Verdict" class="mt-6 p-6 sm:p-7 bg-white border-l-4 border-l-[#167D75] border border-[#DCE3E0] rounded-2xl shadow-xs space-y-4">
+          <div class="flex items-center justify-between border-b border-[#EEF2F0] pb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#167D75]">Quick answer</span>
+            <span class="text-xs text-[#60706D]">${cap.hasDedicatedTaxAdapter ? `Tax Year ${cap.taxYear || LATEST_STATUTORY_TAX_YEAR} / Deterministic Statutory Model` : 'Cost of Living Benchmark / Statutory Tax Schedules Under Verification'}</span>
           </div>
-          <p class="text-base text-slate-900 leading-relaxed font-semibold">
+          <p class="text-base text-[#102A2E] leading-relaxed font-semibold">
             ${g.headlineSummary}
           </p>
-          <p class="text-sm text-slate-700 leading-relaxed">
+          <p class="text-sm text-[#334D4A] leading-relaxed">
             ${g.lifestyleContext}
           </p>
-          <div class="pt-2 text-xs text-slate-500 border-t border-slate-100">
+          <div class="pt-2 text-xs text-[#60706D] border-t border-[#EEF2F0]">
             Market Context: ${g.benchmarkContext}
           </div>
         </section>
 
         <!-- Semantic HTML Fact Table for Search & AI Engines -->
         <section aria-label="Component Breakdown Table" class="mt-8">
-          <h2 class="text-lg font-bold text-slate-900 mb-3">Benchmark Summary Table (${g.currency} ${g.salaryMajor.toLocaleString()} in ${city.name})</h2>
+          <h2 class="text-lg font-bold text-[#102A2E] mb-3">Benchmark Summary Table (${g.currency} ${g.salaryMajor.toLocaleString()} in ${city.name})</h2>
           <div class="overflow-x-auto">
-            <table class="w-full text-left text-xs border-collapse border border-slate-200 rounded-lg overflow-hidden">
+            <table class="w-full text-left text-xs border-collapse border border-[#DCE3E0] rounded-lg overflow-hidden">
               <thead>
-                <tr class="bg-slate-100 text-slate-800 font-bold">
-                  <th class="p-3 border-b border-slate-200">Financial Metric</th>
-                  <th class="p-3 border-b border-slate-200">Amount</th>
-                  <th class="p-3 border-b border-slate-200">Classification</th>
+                <tr class="bg-[#EEF2F0] text-[#1B3A3F] font-bold">
+                  <th class="p-3 border-b border-[#DCE3E0]">Financial Metric</th>
+                  <th class="p-3 border-b border-[#DCE3E0]">Amount</th>
+                  <th class="p-3 border-b border-[#DCE3E0]">Classification</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-slate-100 bg-white text-slate-700">
+              <tbody class="divide-y divide-[#EEF2F0] bg-white text-[#334D4A]">
                 <tr>
                   <td class="p-3 font-semibold">Gross Annual Salary</td>
-                  <td class="p-3 font-bold text-slate-900">${g.currency} ${g.salaryMajor.toLocaleString()}</td>
+                  <td class="p-3 font-bold text-[#102A2E]">${g.currency} ${g.salaryMajor.toLocaleString()}</td>
                   <td class="p-3">Scenario Input</td>
                 </tr>
                 <tr>
@@ -1575,7 +1577,7 @@ export function runSeoGenerator() {
                 </tr>
                 <tr>
                   <td class="p-3 font-semibold">Statutory Deductions Status</td>
-                  <td class="p-3 text-teal-800 font-semibold">${cap.hasDedicatedTaxAdapter ? country.verificationStatus : 'UNDER VERIFICATION'}</td>
+                  <td class="p-3 text-[#0D524D] font-semibold">${cap.hasDedicatedTaxAdapter ? country.verificationStatus : 'UNDER VERIFICATION'}</td>
                   <td class="p-3">${cap.hasDedicatedTaxAdapter ? 'Official Schedule' : 'Research Phase'}</td>
                 </tr>
               </tbody>
@@ -1584,13 +1586,13 @@ export function runSeoGenerator() {
         </section>
 
         <div class="mt-8 flex flex-wrap items-center gap-3">
-          <a href="/?city=${city.id}&salary=${g.salaryMajor}&tab=nyc-100k-guide&guide=${g.slug}" rel="nofollow" class="px-5 py-2.5 bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm rounded-xl shadow-xs transition-colors">
+          <a href="/?city=${city.id}&salary=${g.salaryMajor}&tab=nyc-100k-guide&guide=${g.slug}" rel="nofollow" class="px-5 py-2.5 bg-[#167D75] hover:bg-[#0D524D] text-white font-bold text-sm rounded-xl shadow-xs transition-colors">
             Launch Live Interactive Scenario (${g.currency} ${g.salaryMajor.toLocaleString()})
           </a>
-          <a href="/cities/${city.id}" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-medium text-sm rounded-xl transition-colors">
+          <a href="/cities/${city.id}" class="px-4 py-2.5 bg-[#EEF2F0] hover:bg-[#DCE3E0] text-[#1B3A3F] font-medium text-sm rounded-xl transition-colors">
             Explore All ${city.name} Calculators
           </a>
-          <a href="/methodology" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-medium text-sm rounded-xl transition-colors">
+          <a href="/methodology" class="px-4 py-2.5 bg-[#EEF2F0] hover:bg-[#DCE3E0] text-[#1B3A3F] font-medium text-sm rounded-xl transition-colors">
             Methodology
           </a>
         </div>
@@ -1629,7 +1631,7 @@ export function runSeoGenerator() {
       title: rendered.title,
       description: rendered.description,
       robots: rendered.robots,
-      bodyContent: rendered.bodyContent,
+      bodyContent: wrapArticleBody(rendered.canonicalUrl.replace(BASE_URL, ''), rendered.bodyContent),
       structuredData: rendered.structuredData,
       changefreq: rendered.changefreq,
       priority: rendered.priority,
@@ -1908,7 +1910,7 @@ function createDirectoryPages(): SeoPage[] {
                 </div>
               </div>
               <div class="pt-3 border-t border-[#F7F8F5] flex items-center justify-between">
-                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-none ${hasTax ? 'bg-[#DDF2EC] text-[#0D524D]' : 'bg-slate-100 text-slate-700'}">
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-none ${hasTax ? 'bg-[#DDF2EC] text-[#0D524D]' : 'bg-[#EEF2F0] text-[#334D4A]'}">
                   ${hasTax ? `Verified Tax (${cap.taxYear || LATEST_STATUTORY_TAX_YEAR})` : 'Cost of Living'}
                 </span>
                 <span class="text-xs font-bold text-[#167D75] group-hover:translate-x-0.5 transition-transform">View →</span>
@@ -2024,7 +2026,7 @@ function createDirectoryPages(): SeoPage[] {
           State income tax changes what the same salary leaves you — and rent decides what is actually left. Each state page traces a worked example line by line from official tax parameters, shows the biweekly paycheck, and subtracts a sourced rent benchmark. New states are added in verified batches; a state appears here only when its figures pass our quality gate.
         </p>
         <p class="text-base text-[#60706D] mt-3 leading-relaxed">
-          The spread is wider than most people expect. Arizona taxes income at a flat 2.5% after a federal-aligned standard deduction, while Virginia's top 5.75% rate starts at just $17,000 of taxable income. Pennsylvania's headline 3.07% looks gentle until Philadelphia's 3.735% resident wage tax lands on top. Colorado replaced its flat tax with graduated brackets in 2027; North Carolina cut its flat rate to 3.49%; Georgia's scheduled cuts depend on revenue tests. None of that is visible in a gross salary offer — which is why every state page here starts from the same $75,000 example, applies 2027 federal parameters, and shows exactly what survives. Compare any two states side by side, then run your own offer through the <a href="/salary-after-tax" class="underline decoration-slate-300 underline-offset-2 hover:text-teal-700">salary-after-tax calculator</a> and check the <a href="/cities" class="underline decoration-slate-300 underline-offset-2 hover:text-teal-700">city pages</a> for the metro you are actually moving to.
+          The spread is wider than most people expect. Arizona taxes income at a flat 2.5% after a federal-aligned standard deduction, while Virginia's top 5.75% rate starts at just $17,000 of taxable income. Pennsylvania's headline 3.07% looks gentle until Philadelphia's 3.735% resident wage tax lands on top. Colorado replaced its flat tax with graduated brackets in 2027; North Carolina cut its flat rate to 3.49%; Georgia's scheduled cuts depend on revenue tests. None of that is visible in a gross salary offer — which is why every state page here starts from the same $75,000 example, applies 2027 federal parameters, and shows exactly what survives. Compare any two states side by side, then run your own offer through the <a href="/salary-after-tax" class="underline decoration-[#C7D8D4] underline-offset-2 hover:text-[#167D75]">salary-after-tax calculator</a> and check the <a href="/cities" class="underline decoration-[#C7D8D4] underline-offset-2 hover:text-[#167D75]">city pages</a> for the metro you are actually moving to.
         </p>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
@@ -2071,7 +2073,7 @@ function createDirectoryPages(): SeoPage[] {
         <span class="text-xs font-bold uppercase tracking-wider text-[#167D75]">Previous Years</span>
         <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] mt-1 tracking-tight">LivWorthy Data Archive</h1>
         <p class="text-base text-[#60706D] mt-3 leading-relaxed">
-          LivWorthy now publishes on a 2027-28 basis: current tax rules, current rents, and the salary you would actually keep. This archive keeps the previous years' guides and figures available, clearly labeled by year, so anyone checking an older number can see exactly what it was and when it applied. Nothing here is deleted; it is simply no longer the current figure. For today's numbers start from the <a href="/salary-after-tax" class="underline decoration-slate-300 underline-offset-2 hover:text-teal-700">salary-after-tax calculator</a>, the <a href="/states" class="underline decoration-slate-300 underline-offset-2 hover:text-teal-700">state pages</a>, or the <a href="/cities" class="underline decoration-slate-300 underline-offset-2 hover:text-teal-700">city directory</a>.
+          LivWorthy now publishes on a 2027-28 basis: current tax rules, current rents, and the salary you would actually keep. This archive keeps the previous years' guides and figures available, clearly labeled by year, so anyone checking an older number can see exactly what it was and when it applied. Nothing here is deleted; it is simply no longer the current figure. For today's numbers start from the <a href="/salary-after-tax" class="underline decoration-[#C7D8D4] underline-offset-2 hover:text-[#167D75]">salary-after-tax calculator</a>, the <a href="/states" class="underline decoration-[#C7D8D4] underline-offset-2 hover:text-[#167D75]">state pages</a>, or the <a href="/cities" class="underline decoration-[#C7D8D4] underline-offset-2 hover:text-[#167D75]">city directory</a>.
         </p>
       </div>
       <section class="mb-10">
@@ -2089,7 +2091,7 @@ function createDirectoryPages(): SeoPage[] {
       <section>
         <h2 class="text-xl font-extrabold text-[#102A2E] mb-3">How to read archived figures</h2>
         <p class="text-sm text-[#60706D] leading-relaxed max-w-3xl">
-          Tax parameters apply to the tax year named on each page. Rents carry an observation period — the month or quarter the source measured. If you are comparing an archived figure with a current one, compare like with like: same salary, same household, same city. Our <a href="/blog/gross-vs-net-salary-explained" class="underline decoration-slate-300 underline-offset-2 hover:text-teal-700">gross vs net explainer</a> and the <a href="/guides" class="underline decoration-slate-300 underline-offset-2 hover:text-teal-700">current guides directory</a> are the fastest way back to 2027-28 numbers.
+          Tax parameters apply to the tax year named on each page. Rents carry an observation period — the month or quarter the source measured. If you are comparing an archived figure with a current one, compare like with like: same salary, same household, same city. Our <a href="/blog/gross-vs-net-salary-explained" class="underline decoration-[#C7D8D4] underline-offset-2 hover:text-[#167D75]">gross vs net explainer</a> and the <a href="/guides" class="underline decoration-[#C7D8D4] underline-offset-2 hover:text-[#167D75]">current guides directory</a> are the fastest way back to 2027-28 numbers.
         </p>
       </section>
     </article>
@@ -2281,7 +2283,7 @@ function createTransparencyPages(): SeoPage[] {
   const UPDATED = 'December 14, 2026';
   const link = 'text-[#167D75] underline font-medium';
   const trustLinks = `
-        <div class="mt-10 pt-6 border-t border-slate-200 flex flex-wrap gap-4 text-sm font-semibold text-teal-800">
+        <div class="mt-10 pt-6 border-t border-[#DCE3E0] flex flex-wrap gap-4 text-sm font-semibold text-[#0D524D]">
           <a href="/about" class="hover:underline">About LivWorthy →</a>
           <a href="/founder" class="hover:underline">Founder — Nick Rio →</a>
           <a href="/authors" class="hover:underline">Editorial Team →</a>
@@ -2329,35 +2331,35 @@ function createTransparencyPages(): SeoPage[] {
     },
     bodyContent: `
       <article class="max-w-4xl mx-auto px-4 py-8">
-        <nav aria-label="Breadcrumb" class="text-sm text-slate-500 mb-6"><a href="/" class="hover:text-teal-700">Home</a> / <span class="text-slate-800 font-bold">About</span></nav>
+        <nav aria-label="Breadcrumb" class="text-sm text-[#60706D] mb-6"><a href="/" class="hover:text-[#167D75]">Home</a> / <span class="text-[#1B3A3F] font-bold">About</span></nav>
         <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight">About LivWorthy</h1>
-        <p class="mt-3 text-lg text-slate-700 leading-relaxed font-medium">${PLATFORM_IDENTITY.coreDefinition}</p>
-        <p class="mt-2 text-xs text-slate-500">Last updated ${UPDATED}</p>
+        <p class="mt-3 text-lg text-[#334D4A] leading-relaxed font-medium">${PLATFORM_IDENTITY.coreDefinition}</p>
+        <p class="mt-2 text-xs text-[#60706D]">Last updated ${UPDATED}</p>
 
-        <section class="mt-8 p-6 bg-slate-50 border border-slate-200 space-y-3">
+        <section class="mt-8 p-6 bg-[#F7F8F5] border border-[#DCE3E0] space-y-3">
           <h2 class="text-xl font-bold text-[#102A2E]">Who runs LivWorthy</h2>
-          <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-slate-700">
+          <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-[#334D4A]">
             <div><dt class="font-bold text-[#102A2E]">Founder &amp; editor</dt><dd class="mt-1"><a href="/founder" class="${link}">Nick Rio</a></dd></div>
             <div><dt class="font-bold text-[#102A2E]">Founded</dt><dd class="mt-1">2025</dd></div>
             <div><dt class="font-bold text-[#102A2E]">Headquarters</dt><dd class="mt-1">New York, United States</dd></div>
             <div><dt class="font-bold text-[#102A2E]">Contact</dt><dd class="mt-1"><a href="mailto:contact@livworthy.com" class="${link}">contact@livworthy.com</a> · <a href="/contact" class="${link}">all contact options</a></dd></div>
           </dl>
-          <p class="text-sm text-slate-700 leading-relaxed">LivWorthy is an independent publication founded and edited by Nick Rio. Editorial decisions, calculator data and corrections are his responsibility; the named editor for everything on this site is Nick Rio.</p>
+          <p class="text-sm text-[#334D4A] leading-relaxed">LivWorthy is an independent publication founded and edited by Nick Rio. Editorial decisions, calculator data and corrections are his responsibility; the named editor for everything on this site is Nick Rio.</p>
         </section>
 
-        <section class="mt-8 space-y-4 text-sm text-slate-700 leading-relaxed">
+        <section class="mt-8 space-y-4 text-sm text-[#334D4A] leading-relaxed">
           <h2 class="text-xl font-bold text-[#102A2E]">The editorial team</h2>
           <p>Guides and articles carry a named byline from the LivWorthy Editorial Team, assigned by coverage area: <a href="/authors/sarah-mitchell" class="${link}">Sarah Mitchell</a> covers salary, tax and paychecks; <a href="/authors/emily-carter" class="${link}">Emily Carter</a> covers rent, cost of living and family money; <a href="/authors/daniel-brooks" class="${link}">Daniel Brooks</a> covers jobs, careers and earning money online; <a href="/authors/james-carter" class="${link}">James Carter</a> covers business, banking and investing basics; and <a href="/authors/michael-reed" class="${link}">Michael Reed</a> covers travel, relocation and city guides. Money Tips &amp; Hacks rotates across the team. Every article is reviewed by Nick Rio, founder and editor, before it publishes. Meet the team and see everything each author has written on the <a href="/authors" class="${link}">editorial team page</a>.</p>
         </section>
 
-        <section class="mt-8 space-y-4 text-sm text-slate-700 leading-relaxed">
+        <section class="mt-8 space-y-4 text-sm text-[#334D4A] leading-relaxed">
           <h2 class="text-xl font-bold text-[#102A2E]">What LivWorthy does</h2>
           <p>Gross compensation numbers are deceptive. A nominal $120,000 salary in one jurisdiction can produce a very different life compared with €80,000 or £75,000 elsewhere once statutory payroll withholdings, progressive regional income taxes, mandatory social insurance, and city-specific rent are accounted for. LivWorthy answers the question underneath every job offer and relocation: what is this income really worth, in this place?</p>
           <p>The site combines three things. First, <a href="/tools" class="${link}">calculators</a> — salary after tax, salary needed, cost of living, city comparison, rent affordability, budgeting and more — that run deterministic engines on official statutory tables. Second, city, country, state and profession guides that put a specific salary in a specific place and show the full monthly math. Third, everyday-money sections covering rent, jobs, tax, business, saving, debt, family, health, education and travel, plus a <a href="/blog" class="${link}">blog</a> and verified news on tax and rent changes.</p>
           <p>${PLATFORM_IDENTITY.mission}</p>
         </section>
 
-        <section class="mt-8 space-y-4 text-sm text-slate-700 leading-relaxed">
+        <section class="mt-8 space-y-4 text-sm text-[#334D4A] leading-relaxed">
           <h2 class="text-xl font-bold text-[#102A2E]">Editorial approach</h2>
           <p>Every figure we publish carries its year and a source link at the exact claim. Current guides target 2027–28; 2026 and earlier figures appear only where they are labelled as the computation vintage or in the <a href="/archive" class="${link}">Archive</a>. Where a cost-of-living basket is a LivWorthy modelled estimate rather than a directly sourced statistic, it is labelled as an estimate. Where we cannot verify a figure, we do not publish it as fact.</p>
           <p>Calculations are never produced by a language model: tax and living-cost math runs in deterministic code, and AI assistance in research and drafting is disclosed and human-reviewed under our <a href="/editorial-policy" class="${link}">editorial policy</a>. Errors, when found, are fixed and recorded in the public <a href="/corrections" class="${link}">corrections log</a>. How the site earns money — advertising and disclosed affiliate links — and why advertisers cannot influence figures is explained in <a href="/how-we-make-money" class="${link}">how we make money</a>.</p>
@@ -2365,7 +2367,7 @@ function createTransparencyPages(): SeoPage[] {
 
         <section class="mt-8 space-y-3">
           <h2 class="text-xl font-bold text-[#102A2E]">Algorithmic principles</h2>
-          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-2">
+          <ul class="list-disc pl-5 text-sm text-[#334D4A] space-y-2">
             <li><strong>Deterministic calculations:</strong> ${PLATFORM_IDENTITY.zeroAiMathPolicy}</li>
             <li><strong>Minor-unit integer arithmetic:</strong> currency is handled in integer minor units (cents, pence, fils) to avoid floating-point errors.</li>
             <li><strong>No account needed:</strong> calculators work without registration; scenarios run in your browser. What we do collect — newsletter email, and consent-based analytics and advertising cookies — is set out in the <a href="/privacy" class="${link}">Privacy Policy</a>.</li>
@@ -2395,31 +2397,31 @@ function createTransparencyPages(): SeoPage[] {
     },
     bodyContent: `
       <article class="max-w-4xl mx-auto px-4 py-8">
-        <nav aria-label="Breadcrumb" class="text-sm text-slate-500 mb-6"><a href="/" class="hover:text-teal-700">Home</a> / <span class="text-slate-800 font-bold">Methodology</span></nav>
+        <nav aria-label="Breadcrumb" class="text-sm text-[#60706D] mb-6"><a href="/" class="hover:text-[#167D75]">Home</a> / <span class="text-[#1B3A3F] font-bold">Methodology</span></nav>
         <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E]">Calculation Methodology &amp; Standards</h1>
-        <p class="mt-2 text-slate-600">Deterministic, reproducible, and verifiable financial living intelligence.</p>
-        <p class="mt-2 text-xs text-slate-500">Maintained by Nick Rio, founder and editor · Last updated ${UPDATED}</p>
+        <p class="mt-2 text-[#60706D]">Deterministic, reproducible, and verifiable financial living intelligence.</p>
+        <p class="mt-2 text-xs text-[#60706D]">Maintained by Nick Rio, founder and editor · Last updated ${UPDATED}</p>
 
-        <section class="mt-8 p-6 bg-teal-50 border border-teal-200 space-y-2">
-          <h2 class="text-lg font-bold text-teal-900">Deterministic calculation rule</h2>
-          <p class="text-sm text-teal-950 leading-relaxed">${PLATFORM_IDENTITY.zeroAiMathPolicy}</p>
+        <section class="mt-8 p-6 bg-[#E8F3F1] border border-[#BCE1DC] space-y-2">
+          <h2 class="text-lg font-bold text-[#0D524D]">Deterministic calculation rule</h2>
+          <p class="text-sm text-[#0D524D] leading-relaxed">${PLATFORM_IDENTITY.zeroAiMathPolicy}</p>
         </section>
 
-        <section class="mt-8 space-y-4 text-sm text-slate-700 leading-relaxed">
+        <section class="mt-8 space-y-4 text-sm text-[#334D4A] leading-relaxed">
           <h2 class="text-xl font-bold text-[#102A2E]">The calculation pipeline</h2>
-          <div class="p-4 bg-white border border-slate-200 font-mono text-xs text-slate-800 space-y-1">
+          <div class="p-4 bg-white border border-[#DCE3E0] font-mono text-xs text-[#1B3A3F] space-y-1">
             <div>Gross Cash Compensation</div>
-            <div class="text-teal-700">  ↓ Statutory Tax Engine (Federal + Regional/State + Municipal + Social Contributions)</div>
+            <div class="text-[#167D75]">  ↓ Statutory Tax Engine (Federal + Regional/State + Municipal + Social Contributions)</div>
             <div>Statutory Net Take-Home Pay</div>
-            <div class="text-teal-700">  ↓ Housing Benchmark (sourced median / fair-market rent for the city)</div>
+            <div class="text-[#167D75]">  ↓ Housing Benchmark (sourced median / fair-market rent for the city)</div>
             <div>Net Income After Shelter</div>
-            <div class="text-teal-700">  ↓ Essential Living Costs Basket (food, transport, bills, health, essentials)</div>
-            <div class="font-bold text-teal-800">Uncommitted Disposable Cash &amp; Savings Capacity</div>
+            <div class="text-[#167D75]">  ↓ Essential Living Costs Basket (food, transport, bills, health, essentials)</div>
+            <div class="font-bold text-[#0D524D]">Uncommitted Disposable Cash &amp; Savings Capacity</div>
           </div>
           <p>To answer “what salary do I need to live in London or New York?”, LivWorthy also runs the pipeline backwards: a bounded inverse solver finds the gross salary that covers target housing, living costs and a desired savings amount through the same progressive tax brackets.</p>
         </section>
 
-        <section class="mt-8 space-y-3 text-sm text-slate-700 leading-relaxed">
+        <section class="mt-8 space-y-3 text-sm text-[#334D4A] leading-relaxed">
           <h2 class="text-xl font-bold text-[#102A2E]">Assumptions</h2>
           <ul class="list-disc pl-5 space-y-2">
             <li><strong>Standard cases:</strong> worked examples assume a single filer taking the standard deduction or personal allowance, employed (not self-employed), resident for tax in the stated place, unless the page says otherwise.</li>
@@ -2429,7 +2431,7 @@ function createTransparencyPages(): SeoPage[] {
           </ul>
         </section>
 
-        <section class="mt-8 space-y-3 text-sm text-slate-700 leading-relaxed">
+        <section class="mt-8 space-y-3 text-sm text-[#334D4A] leading-relaxed">
           <h2 class="text-xl font-bold text-[#102A2E]">Limitations</h2>
           <ul class="list-disc pl-5 space-y-2">
             <li>Results are estimates for planning, not personal tax, legal or financial advice; individual deductions, residency rules, visa status and employer schemes change outcomes.</li>
@@ -2439,7 +2441,7 @@ function createTransparencyPages(): SeoPage[] {
           </ul>
         </section>
 
-        <section class="mt-8 space-y-3 text-sm text-slate-700 leading-relaxed">
+        <section class="mt-8 space-y-3 text-sm text-[#334D4A] leading-relaxed">
           <h2 class="text-xl font-bold text-[#102A2E]">Data years and update cadence</h2>
           <p>Current guides and calculators target <strong>2027–28</strong>, and every figure is labelled with its year. Where a computation uses the latest verified statutory tables (for example 2026 rates applied to 2027 planning), the page states that vintage explicitly. Figures for 2026 and earlier live only in the labelled <a href="/archive" class="${link}">Archive</a> or as clearly dated historical context.</p>
           <p>Tax schedules are reviewed when authorities publish new tables and at least annually for each supported jurisdiction; rent and cost benchmarks are refreshed as new official releases land; flagship city data is re-verified in batches. Corrections between scheduled reviews are made as soon as a discrepancy is verified and recorded in the <a href="/corrections" class="${link}">corrections log</a>.</p>
@@ -2452,9 +2454,9 @@ function createTransparencyPages(): SeoPage[] {
             ${CORE_GLOSSARY.slice(0, 6)
               .map(
                 (g) => `
-                <div class="p-3 bg-slate-50 border border-slate-200 text-xs">
-                  <h3 class="font-bold text-slate-900">${g.term}</h3>
-                  <p class="text-slate-600 mt-1">${g.shortDefinition}</p>
+                <div class="p-3 bg-[#F7F8F5] border border-[#DCE3E0] text-xs">
+                  <h3 class="font-bold text-[#102A2E]">${g.term}</h3>
+                  <p class="text-[#60706D] mt-1">${g.shortDefinition}</p>
                 </div>
               `
               )
@@ -2484,24 +2486,24 @@ function createTransparencyPages(): SeoPage[] {
     },
     bodyContent: `
       <article class="max-w-4xl mx-auto px-4 py-8">
-        <nav aria-label="Breadcrumb" class="text-sm text-slate-500 mb-6"><a href="/" class="hover:text-teal-700">Home</a> / <span class="text-slate-800 font-bold">Sources</span></nav>
+        <nav aria-label="Breadcrumb" class="text-sm text-[#60706D] mb-6"><a href="/" class="hover:text-[#167D75]">Home</a> / <span class="text-[#1B3A3F] font-bold">Sources</span></nav>
         <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E]">Verified Sources &amp; Evidence Registry</h1>
-        <p class="mt-2 text-slate-600">Every calculation is traceable to authoritative government and statistical publications. Individual guides also link the exact source at the exact figure.</p>
-        <p class="mt-2 text-xs text-slate-500">Last updated ${UPDATED}</p>
+        <p class="mt-2 text-[#60706D]">Every calculation is traceable to authoritative government and statistical publications. Individual guides also link the exact source at the exact figure.</p>
+        <p class="mt-2 text-xs text-[#60706D]">Last updated ${UPDATED}</p>
         <section class="mt-8 space-y-4">
           <h2 class="text-xl font-bold text-[#102A2E]">Authoritative data sources</h2>
           <div class="grid grid-cols-1 gap-4">
             ${AUTHORITATIVE_SOURCES.map(
               (s) => `
-              <div class="p-4 bg-white border border-slate-200 space-y-2 shadow-xs">
+              <div class="p-4 bg-white border border-[#DCE3E0] space-y-2 shadow-xs">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <h3 class="font-bold text-slate-900 text-sm">${s.name}</h3>
-                  <span class="px-2 py-0.5 bg-teal-50 text-teal-800 text-xs font-semibold">${s.tier}</span>
+                  <h3 class="font-bold text-[#102A2E] text-sm">${s.name}</h3>
+                  <span class="px-2 py-0.5 bg-[#E8F3F1] text-[#0D524D] text-xs font-semibold">${s.tier}</span>
                 </div>
-                <p class="text-xs text-slate-600">${s.description}</p>
-                <div class="flex flex-wrap items-center justify-between text-xs text-slate-500 pt-2 border-t border-slate-100">
+                <p class="text-xs text-[#60706D]">${s.description}</p>
+                <div class="flex flex-wrap items-center justify-between text-xs text-[#60706D] pt-2 border-t border-[#EEF2F0]">
                   <span>Jurisdiction: <strong>${s.jurisdiction}</strong></span>
-                  <a href="${s.officialUrl}" target="_blank" rel="noopener noreferrer" class="text-teal-700 hover:underline font-medium">Official Publication ↗</a>
+                  <a href="${s.officialUrl}" target="_blank" rel="noopener noreferrer" class="text-[#167D75] hover:underline font-medium">Official Publication ↗</a>
                 </div>
               </div>
             `
@@ -2531,10 +2533,10 @@ function createTransparencyPages(): SeoPage[] {
     },
     bodyContent: `
       <article class="max-w-4xl mx-auto px-4 py-8">
-        <nav aria-label="Breadcrumb" class="text-sm text-slate-500 mb-6"><a href="/" class="hover:text-teal-700">Home</a> / <span class="text-slate-800 font-bold">Editorial Policy</span></nav>
+        <nav aria-label="Breadcrumb" class="text-sm text-[#60706D] mb-6"><a href="/" class="hover:text-[#167D75]">Home</a> / <span class="text-[#1B3A3F] font-bold">Editorial Policy</span></nav>
         <h1 class="text-3xl font-extrabold text-[#102A2E]">Editorial &amp; Information Quality Policy</h1>
-        <p class="mt-2 text-xs text-slate-500">Editor: Nick Rio, founder · Last updated ${UPDATED}</p>
-        <div class="mt-6 space-y-5 text-sm text-slate-700 leading-relaxed">
+        <p class="mt-2 text-xs text-[#60706D]">Editor: Nick Rio, founder · Last updated ${UPDATED}</p>
+        <div class="mt-6 space-y-5 text-sm text-[#334D4A] leading-relaxed">
           <p>LivWorthy publishes salary, tax and cost-of-living intelligence. The named editor responsible for this policy and for what appears on the site is <strong>Nick Rio</strong>, the founder. This page explains how content is researched, checked and corrected, how AI tools are used, and where advertising stops.</p>
 
           <h2 class="text-xl font-bold text-[#102A2E] mt-6">1. Evidentiary hierarchy &amp; primary sourcing</h2>
@@ -2583,10 +2585,10 @@ function createTransparencyPages(): SeoPage[] {
     },
     bodyContent: `
       <article class="max-w-4xl mx-auto px-4 py-8">
-        <nav aria-label="Breadcrumb" class="text-sm text-slate-500 mb-6"><a href="/" class="hover:text-teal-700">Home</a> / <span class="text-slate-800 font-bold">Data Policy</span></nav>
+        <nav aria-label="Breadcrumb" class="text-sm text-[#60706D] mb-6"><a href="/" class="hover:text-[#167D75]">Home</a> / <span class="text-[#1B3A3F] font-bold">Data Policy</span></nav>
         <h1 class="text-3xl font-extrabold text-[#102A2E]">Data Policy</h1>
-        <p class="mt-2 text-xs text-slate-500">Last updated ${UPDATED}</p>
-        <div class="mt-6 space-y-5 text-sm text-slate-700 leading-relaxed">
+        <p class="mt-2 text-xs text-[#60706D]">Last updated ${UPDATED}</p>
+        <div class="mt-6 space-y-5 text-sm text-[#334D4A] leading-relaxed">
           <p>${PLATFORM_IDENTITY.privacyCommitment}</p>
           <p>This page summarises how data flows through LivWorthy. The binding details are in the <a href="/privacy" class="${link}">Privacy Policy</a> and <a href="/cookie-policy" class="${link}">Cookie Policy</a>; if this summary and those policies ever differ, those policies govern.</p>
 
@@ -2628,32 +2630,32 @@ function createTransparencyPages(): SeoPage[] {
     },
     bodyContent: `
       <article class="max-w-4xl mx-auto px-4 py-8">
-        <nav aria-label="Breadcrumb" class="text-sm text-slate-500 mb-6"><a href="/" class="hover:text-teal-700">Home</a> / <span class="text-slate-800 font-bold">Corrections</span></nav>
+        <nav aria-label="Breadcrumb" class="text-sm text-[#60706D] mb-6"><a href="/" class="hover:text-[#167D75]">Home</a> / <span class="text-[#1B3A3F] font-bold">Corrections</span></nav>
         <h1 class="text-3xl font-extrabold text-[#102A2E]">Corrections Log &amp; Data Feedback</h1>
-        <p class="mt-2 text-slate-600 leading-relaxed">LivWorthy was founded in 2025. This log records verified corrections and material data updates since then. When tax legislation changes or a benchmark shifts, we update the model, fix the affected pages, and document the change here.</p>
-        <p class="mt-2 text-xs text-slate-500">Last updated ${UPDATED}</p>
+        <p class="mt-2 text-[#60706D] leading-relaxed">LivWorthy was founded in 2025. This log records verified corrections and material data updates since then. When tax legislation changes or a benchmark shifts, we update the model, fix the affected pages, and document the change here.</p>
+        <p class="mt-2 text-xs text-[#60706D]">Last updated ${UPDATED}</p>
 
         <section class="mt-8 space-y-3">
           <h2 class="text-xl font-bold text-[#102A2E]">Verified updates</h2>
           <div class="space-y-3">
             ${CORRECTIONS_LOG.map(
               (c) => `
-              <div class="p-4 bg-white border border-slate-200 space-y-1.5 shadow-xs">
-                <div class="flex items-center justify-between text-xs text-slate-500">
+              <div class="p-4 bg-white border border-[#DCE3E0] space-y-1.5 shadow-xs">
+                <div class="flex items-center justify-between text-xs text-[#60706D]">
                   <span>${c.date} • <strong>${c.jurisdiction}</strong></span>
-                  <span class="text-teal-700 font-semibold">${c.status}</span>
+                  <span class="text-[#167D75] font-semibold">${c.status}</span>
                 </div>
-                <p class="text-xs text-slate-800 font-medium">${c.summary}</p>
-                <p class="text-[11px] text-slate-500">Source: ${c.sourceReference}</p>
+                <p class="text-xs text-[#1B3A3F] font-medium">${c.summary}</p>
+                <p class="text-[11px] text-[#60706D]">Source: ${c.sourceReference}</p>
               </div>
             `
             ).join('')}
           </div>
         </section>
 
-        <section class="mt-8 p-6 bg-slate-50 border border-slate-200">
-          <h2 class="text-lg font-bold text-slate-900 mb-2">Submit a correction or discrepancy</h2>
-          <p class="text-xs text-slate-600 leading-relaxed mb-4">
+        <section class="mt-8 p-6 bg-[#F7F8F5] border border-[#DCE3E0]">
+          <h2 class="text-lg font-bold text-[#102A2E] mb-2">Submit a correction or discrepancy</h2>
+          <p class="text-xs text-[#60706D] leading-relaxed mb-4">
             If you spot an updated statutory tax threshold, a changed contribution rate, or a rent benchmark that differs from our published models, email <a href="mailto:corrections@livworthy.com" class="${link}">corrections@livworthy.com</a> — ideally with a link to the primary source (official gazette, tax authority bulletin, or statistical release). You can also reach us through the <a href="/contact" class="${link}">contact page</a>. Verified corrections are applied to the affected pages and logged above.
           </p>
           <a href="/methodology" class="inline-flex items-center text-xs font-bold text-[#167D75] hover:underline">Review our calculation methodology →</a>
@@ -2681,10 +2683,10 @@ function createTransparencyPages(): SeoPage[] {
     },
     bodyContent: `
       <article class="max-w-4xl mx-auto px-4 py-8">
-        <nav aria-label="Breadcrumb" class="text-sm text-slate-500 mb-6"><a href="/" class="hover:text-teal-700">Home</a> / <span class="text-slate-800 font-bold">Terms</span></nav>
+        <nav aria-label="Breadcrumb" class="text-sm text-[#60706D] mb-6"><a href="/" class="hover:text-[#167D75]">Home</a> / <span class="text-[#1B3A3F] font-bold">Terms</span></nav>
         <h1 class="text-3xl font-extrabold text-[#102A2E]">Terms of Service &amp; Financial Disclaimer</h1>
-        <p class="mt-2 text-xs text-slate-500">Effective and last updated ${UPDATED}</p>
-        <div class="mt-6 space-y-5 text-sm text-slate-700 leading-relaxed">
+        <p class="mt-2 text-xs text-[#60706D]">Effective and last updated ${UPDATED}</p>
+        <div class="mt-6 space-y-5 text-sm text-[#334D4A] leading-relaxed">
           <p>These terms govern your use of LivWorthy (livworthy.com), operated by LivWorthy, founded in 2025 and headquartered in New York, United States. By using the site you agree to these terms.</p>
           <div class="p-5 bg-amber-50 border border-amber-200 text-amber-950 text-xs sm:text-sm leading-relaxed font-medium space-y-2">
             <h2 class="font-bold text-sm sm:text-base text-amber-900">Important financial &amp; legal disclaimer</h2>
@@ -2736,10 +2738,10 @@ function createTransparencyPages(): SeoPage[] {
     },
     bodyContent: `
       <article class="max-w-4xl mx-auto px-4 py-8">
-        <nav aria-label="Breadcrumb" class="text-sm text-slate-500 mb-6"><a href="/" class="hover:text-teal-700">Home</a> / <span class="text-slate-800 font-bold">Privacy</span></nav>
+        <nav aria-label="Breadcrumb" class="text-sm text-[#60706D] mb-6"><a href="/" class="hover:text-[#167D75]">Home</a> / <span class="text-[#1B3A3F] font-bold">Privacy</span></nav>
         <h1 class="text-3xl font-extrabold text-[#102A2E]">Privacy Policy</h1>
-        <p class="mt-2 text-xs text-slate-500">Effective and last updated ${UPDATED}</p>
-        <div class="mt-6 space-y-5 text-sm text-slate-700 leading-relaxed">
+        <p class="mt-2 text-xs text-[#60706D]">Effective and last updated ${UPDATED}</p>
+        <div class="mt-6 space-y-5 text-sm text-[#334D4A] leading-relaxed">
           <p>LivWorthy (“we”, “our”) is a salary and cost-of-living publication founded in 2025 and headquartered in New York, United States, operated by its founder Nick Rio. This policy explains what personal data we and our partners collect when you use livworthy.com, why, and the choices and rights you have. Questions: <a href="mailto:privacy@livworthy.com" class="${link}">privacy@livworthy.com</a>.</p>
 
           <h2 class="text-xl font-bold text-[#102A2E] mt-6">1. What we collect directly</h2>
@@ -2819,16 +2821,16 @@ function createTransparencyPages(): SeoPage[] {
     },
     bodyContent: `
       <article class="max-w-4xl mx-auto px-4 py-8">
-        <nav aria-label="Breadcrumb" class="text-sm text-slate-500 mb-6"><a href="/" class="hover:text-teal-700">Home</a> / <span class="text-slate-800 font-bold">Cookie Policy</span></nav>
+        <nav aria-label="Breadcrumb" class="text-sm text-[#60706D] mb-6"><a href="/" class="hover:text-[#167D75]">Home</a> / <span class="text-[#1B3A3F] font-bold">Cookie Policy</span></nav>
         <h1 class="text-3xl font-extrabold text-[#102A2E]">Cookie Policy</h1>
-        <p class="mt-2 text-xs text-slate-500">Effective and last updated ${UPDATED}</p>
-        <div class="mt-6 space-y-5 text-sm text-slate-700 leading-relaxed">
+        <p class="mt-2 text-xs text-[#60706D]">Effective and last updated ${UPDATED}</p>
+        <div class="mt-6 space-y-5 text-sm text-[#334D4A] leading-relaxed">
           <p>This policy explains the cookies and similar storage (including browser local storage) used on livworthy.com, what they do, how long they last, and how to change your mind. It sits alongside our <a href="/privacy" class="${link}">Privacy Policy</a>. Durations for third-party cookies are set by those providers and can change; the values below are the providers' standard durations at the date above.</p>
 
           <h2 class="text-xl font-bold text-[#102A2E] mt-6">Essential (always on)</h2>
           <div class="overflow-x-auto">
-          <table class="w-full text-xs sm:text-sm border border-slate-200 bg-white">
-            <thead><tr class="bg-slate-50 text-left"><th class="p-2 border-b border-slate-200">Name</th><th class="p-2 border-b border-slate-200">Purpose</th><th class="p-2 border-b border-slate-200">Duration</th></tr></thead>
+          <table class="w-full text-xs sm:text-sm border border-[#DCE3E0] bg-white">
+            <thead><tr class="bg-[#F7F8F5] text-left"><th class="p-2 border-b border-[#DCE3E0]">Name</th><th class="p-2 border-b border-[#DCE3E0]">Purpose</th><th class="p-2 border-b border-[#DCE3E0]">Duration</th></tr></thead>
             <tbody>
               <tr><td class="p-2 font-mono">lw-locale</td><td class="p-2">Remembers your chosen language so pages open in it.</td><td class="p-2">1 year</td></tr>
               <tr><td class="p-2 font-mono">livworthy_cookie_consent</td><td class="p-2">Local storage record of your cookie choices, so we do not ask on every page.</td><td class="p-2">Until you clear browser storage or change your choice</td></tr>
@@ -2840,8 +2842,8 @@ function createTransparencyPages(): SeoPage[] {
 
           <h2 class="text-xl font-bold text-[#102A2E] mt-6">Analytics (only with your consent)</h2>
           <div class="overflow-x-auto">
-          <table class="w-full text-xs sm:text-sm border border-slate-200 bg-white">
-            <thead><tr class="bg-slate-50 text-left"><th class="p-2 border-b border-slate-200">Name</th><th class="p-2 border-b border-slate-200">Provider &amp; purpose</th><th class="p-2 border-b border-slate-200">Duration</th></tr></thead>
+          <table class="w-full text-xs sm:text-sm border border-[#DCE3E0] bg-white">
+            <thead><tr class="bg-[#F7F8F5] text-left"><th class="p-2 border-b border-[#DCE3E0]">Name</th><th class="p-2 border-b border-[#DCE3E0]">Provider &amp; purpose</th><th class="p-2 border-b border-[#DCE3E0]">Duration</th></tr></thead>
             <tbody>
               <tr><td class="p-2 font-mono">_ga</td><td class="p-2">Google Analytics 4 — distinguishes visitors to measure aggregate traffic.</td><td class="p-2">2 years</td></tr>
               <tr><td class="p-2 font-mono">_ga_*</td><td class="p-2">Google Analytics 4 — persists session state for our measurement property.</td><td class="p-2">2 years</td></tr>
@@ -2854,8 +2856,8 @@ function createTransparencyPages(): SeoPage[] {
 
           <h2 class="text-xl font-bold text-[#102A2E] mt-6">Advertising (only with your consent where required)</h2>
           <div class="overflow-x-auto">
-          <table class="w-full text-xs sm:text-sm border border-slate-200 bg-white">
-            <thead><tr class="bg-slate-50 text-left"><th class="p-2 border-b border-slate-200">Name</th><th class="p-2 border-b border-slate-200">Provider &amp; purpose</th><th class="p-2 border-b border-slate-200">Duration</th></tr></thead>
+          <table class="w-full text-xs sm:text-sm border border-[#DCE3E0] bg-white">
+            <thead><tr class="bg-[#F7F8F5] text-left"><th class="p-2 border-b border-[#DCE3E0]">Name</th><th class="p-2 border-b border-[#DCE3E0]">Provider &amp; purpose</th><th class="p-2 border-b border-[#DCE3E0]">Duration</th></tr></thead>
             <tbody>
               <tr><td class="p-2 font-mono">__gads, __gpi</td><td class="p-2">Google AdSense — ad delivery, frequency capping and, with consent, personalised advertising based on prior visits to this and other sites.</td><td class="p-2">About 13 months</td></tr>
               <tr><td class="p-2 font-mono">IDE, DSID, NID, test_cookie</td><td class="p-2">Google advertising (DoubleClick/AdSense) — ad measurement, personalisation and checking cookie support.</td><td class="p-2">Session to about 13 months, per Google</td></tr>
@@ -2904,34 +2906,34 @@ function createTransparencyPages(): SeoPage[] {
     },
     bodyContent: `
       <article class="max-w-4xl mx-auto px-4 py-8">
-        <nav aria-label="Breadcrumb" class="text-sm text-slate-500 mb-6"><a href="/" class="hover:text-teal-700">Home</a> / <span class="text-slate-800 font-bold">Contact</span></nav>
+        <nav aria-label="Breadcrumb" class="text-sm text-[#60706D] mb-6"><a href="/" class="hover:text-[#167D75]">Home</a> / <span class="text-[#1B3A3F] font-bold">Contact</span></nav>
         <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight">Contact LivWorthy</h1>
-        <p class="mt-3 text-lg text-slate-700 leading-relaxed font-medium">LivWorthy is founded and edited by Nick Rio (founded 2025, headquartered in New York, United States). Email is the way to reach us — pick the address that matches your message.</p>
+        <p class="mt-3 text-lg text-[#334D4A] leading-relaxed font-medium">LivWorthy is founded and edited by Nick Rio (founded 2025, headquartered in New York, United States). Email is the way to reach us — pick the address that matches your message.</p>
 
         <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="p-6 bg-slate-50 border border-slate-200 space-y-3">
+          <div class="p-6 bg-[#F7F8F5] border border-[#DCE3E0] space-y-3">
             <h2 class="text-lg font-bold text-[#102A2E]">General inquiries &amp; support</h2>
-            <p class="text-sm text-slate-600 leading-relaxed">Questions about using the calculators and guides, partnerships, or feedback on the site:</p>
+            <p class="text-sm text-[#60706D] leading-relaxed">Questions about using the calculators and guides, partnerships, or feedback on the site:</p>
             <p class="text-sm font-mono font-semibold text-[#167D75]"><a href="mailto:contact@livworthy.com" class="hover:underline">contact@livworthy.com</a></p>
           </div>
-          <div class="p-6 bg-slate-50 border border-slate-200 space-y-3">
+          <div class="p-6 bg-[#F7F8F5] border border-[#DCE3E0] space-y-3">
             <h2 class="text-lg font-bold text-[#102A2E]">Data corrections &amp; source updates</h2>
-            <p class="text-sm text-slate-600 leading-relaxed">Spotted an updated tax table, rent benchmark or census release that differs from our figures? Send the primary source link if you can; verified fixes are logged in our <a href="/corrections" class="${link}">corrections log</a>.</p>
+            <p class="text-sm text-[#60706D] leading-relaxed">Spotted an updated tax table, rent benchmark or census release that differs from our figures? Send the primary source link if you can; verified fixes are logged in our <a href="/corrections" class="${link}">corrections log</a>.</p>
             <p class="text-sm font-mono font-semibold text-[#167D75]"><a href="mailto:corrections@livworthy.com" class="hover:underline">corrections@livworthy.com</a></p>
           </div>
-          <div class="p-6 bg-slate-50 border border-slate-200 space-y-3">
+          <div class="p-6 bg-[#F7F8F5] border border-[#DCE3E0] space-y-3">
             <h2 class="text-lg font-bold text-[#102A2E]">Editorial &amp; press</h2>
-            <p class="text-sm text-slate-600 leading-relaxed">Journalists and researchers seeking comment or data analysis. Our standards are in the <a href="/editorial-policy" class="${link}">editorial policy</a>.</p>
+            <p class="text-sm text-[#60706D] leading-relaxed">Journalists and researchers seeking comment or data analysis. Our standards are in the <a href="/editorial-policy" class="${link}">editorial policy</a>.</p>
             <p class="text-sm font-mono font-semibold text-[#167D75]"><a href="mailto:editorial@livworthy.com" class="hover:underline">editorial@livworthy.com</a></p>
           </div>
-          <div class="p-6 bg-slate-50 border border-slate-200 space-y-3">
+          <div class="p-6 bg-[#F7F8F5] border border-[#DCE3E0] space-y-3">
             <h2 class="text-lg font-bold text-[#102A2E]">Privacy &amp; data rights</h2>
-            <p class="text-sm text-slate-600 leading-relaxed">Privacy questions and data-rights requests under our <a href="/privacy" class="${link}">Privacy Policy</a> and <a href="/cookie-policy" class="${link}">Cookie Policy</a>.</p>
+            <p class="text-sm text-[#60706D] leading-relaxed">Privacy questions and data-rights requests under our <a href="/privacy" class="${link}">Privacy Policy</a> and <a href="/cookie-policy" class="${link}">Cookie Policy</a>.</p>
             <p class="text-sm font-mono font-semibold text-[#167D75]"><a href="mailto:privacy@livworthy.com" class="hover:underline">privacy@livworthy.com</a></p>
           </div>
         </div>
 
-        <section class="mt-10 p-6 bg-white border border-slate-200 space-y-4 text-sm text-slate-700">
+        <section class="mt-10 p-6 bg-white border border-[#DCE3E0] space-y-4 text-sm text-[#334D4A]">
           <h2 class="text-lg font-bold text-[#102A2E]">Before you write</h2>
           <p>For “how was this number calculated?” questions, the <a href="/methodology" class="${link}">methodology</a> and <a href="/sources" class="${link}">sources registry</a> usually answer fastest. For how advertising and affiliate links work here, see <a href="/how-we-make-money" class="${link}">how we make money</a>. We read everything sent to the addresses above; correction reports with a primary source link are the easiest for us to verify and act on.</p>
         </section>
@@ -2950,12 +2952,12 @@ function createTransparencyPages(): SeoPage[] {
       .replace(/<article class="max-w-4xl mx-auto px-4 py-8">/, '')
       .replace(/<\/article>\s*$/, '')
       .replace(
-        'class="text-sm text-slate-500 mb-6"',
+        'class="text-sm text-[#60706D] mb-6"',
         'class="text-xs text-[#60706D] mb-6"',
       )
-      .replace(/class="hover:text-teal-700"/g, 'class="hover:text-[#167D75]"')
+      .replace(/class="hover:text-[#167D75]"/g, 'class="hover:text-[#167D75]"')
       .replace(
-        'class="text-slate-800 font-bold"',
+        'class="text-[#1B3A3F] font-bold"',
         'class="text-[#102A2E] font-semibold"',
       );
     centre = centre.replace(
@@ -3333,22 +3335,22 @@ function renderPageHtml(
   if (!isInteractivePage) {
     const bannerCopy = CONSENT_BANNER_COPY[pageLang] || CONSENT_BANNER_COPY.en;
     const bannerBody = bannerCopy.body
-      .replace('{privacy}', `<a href="/privacy" class="underline underline-offset-2 hover:text-emerald-300">${bannerCopy.privacy}</a>`)
-      .replace('{cookie}', `<a href="/cookie-policy" class="underline underline-offset-2 hover:text-emerald-300">${bannerCopy.cookie}</a>`);
+      .replace('{privacy}', `<a href="/privacy" class="underline underline-offset-2 hover:text-[#7FB8B1]">${bannerCopy.privacy}</a>`)
+      .replace('{cookie}', `<a href="/cookie-policy" class="underline underline-offset-2 hover:text-[#7FB8B1]">${bannerCopy.cookie}</a>`);
     const staticConsentBanner = `
     <!-- Static Fallback Cookie Consent Banner for Prerendered Content Pages -->
-    <div id="cookie-consent-banner" role="dialog" aria-live="polite" aria-label="Cookie and Privacy Preferences" class="fixed bottom-0 inset-x-0 z-50 p-4 sm:p-6 bg-slate-950/95 backdrop-blur-md border-t border-emerald-500/20 shadow-2xl text-slate-200 transition-all duration-300" style="display: none;">
-      <div class="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div id="cookie-consent-banner" role="dialog" aria-live="polite" aria-label="Cookie and Privacy Preferences" class="fixed bottom-0 inset-x-0 z-50 p-4 sm:p-6 bg-[#102A2E]/95 backdrop-blur-md border-t border-[#167D75]/20 shadow-2xl text-[#DCE3E0] transition-all duration-300" style="display: none;">
+      <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div class="flex-1 space-y-1">
           <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-none bg-emerald-400"></span>
+            <span class="w-2.5 h-2.5 rounded-none bg-[#3E9A91]"></span>
             <h2 class="text-sm font-bold text-white tracking-wide">${bannerCopy.title}</h2>
           </div>
-          <p class="text-xs text-slate-300">${bannerBody}</p>
+          <p class="text-xs text-[#C7D8D4]">${bannerBody}</p>
         </div>
         <div class="flex flex-wrap items-center gap-2 sm:gap-3 shrink-0">
-          <button id="btn-cookie-reject-all" type="button" class="px-4 py-2 text-xs sm:text-sm font-semibold text-slate-300 bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 rounded-lg transition-colors cursor-pointer">${bannerCopy.reject}</button>
-          <button id="btn-cookie-accept-all" type="button" class="px-5 py-2 text-xs sm:text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-500 rounded-lg shadow-md transition-colors cursor-pointer">${bannerCopy.accept}</button>
+          <button id="btn-cookie-reject-all" type="button" class="px-4 py-2 text-xs sm:text-sm font-semibold text-[#C7D8D4] bg-[#1B3A3F]/80 hover:bg-[#334D4A]/80 border border-[#334D4A] rounded-lg transition-colors cursor-pointer">${bannerCopy.reject}</button>
+          <button id="btn-cookie-accept-all" type="button" class="px-5 py-2 text-xs sm:text-sm font-semibold text-white bg-[#167D75] hover:bg-[#167D75] rounded-lg shadow-md transition-colors cursor-pointer">${bannerCopy.accept}</button>
         </div>
       </div>
     </div>
@@ -3420,11 +3422,10 @@ function renderPageHtml(
   // the rest (tools, guides, blog) get the band injected above the footer.
   if (
     !isInteractivePage &&
-    pageLang === 'en' &&
     currentUrl.pathname !== '/' &&
     !html.includes('id="lw-newsletter-form"')
   ) {
-    const band = `\n    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">${newsletterBlock()}</div>`;
+    const band = `\n    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">${newsletterBlock(pageLang)}</div>`;
     html = html.replace('</body>', () => `${band}\n  </body>`);
   }
 
@@ -3475,9 +3476,9 @@ function escapeHtml(str: string): string {
 function renderFooterBlogHtml(): string {
   const posts = [...BLOG_POSTS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
   return `
-          <div id="lw-footer-blog" class="border-t border-[#F7F8F5] pt-6 pb-6">
-            <h3 class="font-bold text-xs uppercase tracking-wider text-[#102A2E] mb-3"><a href="/blog" class="hover:text-[#167D75] transition-colors">Blog</a></h3>
-            <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-1 text-xs">
+          <div id="lw-footer-blog" class="border-t border-[#DCE3E0] mt-10 pt-8 pb-2">
+            <h3 class="font-bold text-xs uppercase tracking-[0.18em] text-[#102A2E] mb-4"><a href="/blog" class="hover:text-[#167D75] transition-colors">Blog</a></h3>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-1 text-sm">
               ${posts
                 .map(
                   (p) =>
@@ -3485,7 +3486,7 @@ function renderFooterBlogHtml(): string {
                 )
                 .join('\n              ')}
             </ul>
-            <a href="/blog" class="inline-flex items-center text-xs font-bold text-[#167D75] hover:underline min-h-[24px] py-1 mt-2">All blog posts →</a>
+            <a href="/blog" class="inline-flex items-center text-sm font-bold text-[#167D75] hover:underline min-h-[24px] py-1 mt-2">All blog posts →</a>
           </div>`;
 }
 
@@ -3553,10 +3554,28 @@ function renderStaticFooterHtml(includeBlog: boolean): string {
               ${li('/terms', 'Terms')}
               ${li('/cookie-policy', 'Cookie Policy')}
               ${li('/contact', 'Contact')}
+              ${li('/founder', 'Founder — Nick Rio')}
+              ${li('/authors', 'Editorial Team')}
+              ${li('/glossary', 'Finance Glossary')}
+              ${li('/archive', 'Archive — Previous Years')}
             </ul>
           </nav>
         </div>
         ${includeBlog ? renderFooterBlogHtml() : ''}
+        <div class="border-t border-[#DCE3E0] mt-8 pt-6">
+          <h3 class="font-bold text-xs uppercase tracking-[0.18em] text-[#102A2E] mb-3">Popular City Income Hubs</h3>
+          <div class="flex flex-wrap gap-2 text-xs">
+            ${[['nyc','New York City','US'],['sf','San Francisco','US'],['london','London','UK'],['dubai','Dubai','UAE'],['toronto','Toronto','Canada'],['sydney','Sydney','Australia'],['berlin','Berlin','Germany'],['singapore','Singapore','Singapore'],['tokyo','Tokyo','Japan'],['zurich','Zurich','Switzerland'],['dublin','Dublin','Ireland'],['mumbai','Mumbai','India']].map(([id,name,country]) => `<a href="/cities/${id}" class="px-2.5 py-1.5 min-h-[36px] sm:min-h-0 bg-[#F7F8F5] hover:bg-[#DDF2EC] hover:text-[#0D524D] rounded-md border border-[#DCE3E0] text-[#334D4A] transition-colors flex items-center"><span>${name}</span><span class="text-[11px] text-[#60706D] ml-1">(${country})</span></a>`).join('')}
+          </div>
+        </div>
+        <div class="border-t border-[#DCE3E0] mt-8 pt-7">
+          <div class="flex flex-col gap-4 lg:flex-row lg:items-center">
+            <h3 class="font-bold text-xs uppercase tracking-[0.18em] leading-none text-[#102A2E] shrink-0">Follow LivWorthy</h3>
+            <nav aria-label="Follow LivWorthy" class="flex flex-wrap items-center gap-2.5">
+              ${[['YouTube','https://www.youtube.com/@livworthyglobal'],['Instagram','https://www.instagram.com/livworthyglobal'],['Facebook','https://www.facebook.com/profile.php?id=61595236532430'],['Pinterest','https://www.pinterest.com/livworthyglobal/'],['TikTok','https://www.tiktok.com/@livworthyglobal'],['Reddit','https://www.reddit.com/user/livworthyglobal/'],['Quora','https://www.quora.com/profile/Livworthyglobal'],['X','https://x.com/JamesRio7y']].map(([n,u]) => `<a href="${u}" target="_blank" rel="noopener noreferrer" aria-label="LivWorthy on ${n} (opens in a new tab)" title="${n}" class="inline-flex items-center gap-2 px-3.5 py-2.5 bg-white hover:bg-[#DDF2EC] border border-[#DCE3E0] rounded-lg text-sm font-semibold text-[#102A2E] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]">${socialIconUse(n)}<span>${n}</span></a>`).join('')}
+            </nav>
+          </div>
+        </div>
         <div class="border-t border-[#DCE3E0] mt-8 pt-6 flex flex-col gap-3 text-xs text-[#60706D]">
           <div class="flex flex-col sm:flex-row items-center justify-between gap-2">
             <p>© ${new Date().getFullYear()} LivWorthy. All rights reserved.</p>

@@ -369,7 +369,7 @@ export const SalaryWorthView: React.FC<SalaryWorthViewProps> = ({
                 <span className="text-xs font-semibold text-[#102A2E] block mb-1.5">
                   {dict.calculator.householdType}
                 </span>
-                <React.Suspense fallback={<div className="h-9 animate-pulse bg-slate-100 rounded-lg" />}>
+                <React.Suspense fallback={<div className="h-9 animate-pulse bg-[#EEF2F0] rounded-lg" />}>
                   <AssumptionPills
                     household={scenario.household}
                     actualRentOverridden={actualRentMajor !== undefined}
@@ -586,12 +586,12 @@ export const SalaryWorthView: React.FC<SalaryWorthViewProps> = ({
           {(showTaxBreakdown || showColBreakdown) && (
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {showTaxBreakdown && (
-                <React.Suspense fallback={<div className="h-64 animate-pulse bg-slate-100 rounded-xl" />}>
+                <React.Suspense fallback={<div className="h-64 animate-pulse bg-[#EEF2F0] rounded-xl" />}>
                   <TaxBreakdownCard tax={outcome.tax} onOpenEvidence={onOpenEvidence} />
                 </React.Suspense>
               )}
               {showColBreakdown && (
-                <React.Suspense fallback={<div className="h-64 animate-pulse bg-slate-100 rounded-xl" />}>
+                <React.Suspense fallback={<div className="h-64 animate-pulse bg-[#EEF2F0] rounded-xl" />}>
                   <LivingCostBreakdownCard
                     col={outcome.costOfLiving}
                     actualRentMajor={actualRentMajor}

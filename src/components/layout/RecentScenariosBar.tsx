@@ -53,7 +53,7 @@ export const RecentScenariosBar: React.FC<RecentScenariosBarProps> = ({ onSelect
                   href={sc.url}
                   onClick={(e) => handleClick(e, sc.url)}
                   aria-label={sc.title}
-                  className="text-xs font-medium text-[#102A2E] bg-[#F7F8F5] hover:bg-teal-50 hover:text-[#167D75] border border-[#DCE3E0] hover:border-teal-300 px-2.5 py-1 rounded-lg transition-colors inline-flex items-center gap-1 shrink-0 focus:outline-none focus:ring-2 focus:ring-[#167D75]"
+                  className="text-xs font-medium text-[#102A2E] bg-[#F7F8F5] hover:bg-[#E8F3F1] hover:text-[#167D75] border border-[#DCE3E0] hover:border-[#7FB8B1] px-2.5 py-1 rounded-lg transition-colors inline-flex items-center gap-1 shrink-0 focus:outline-none focus:ring-2 focus:ring-[#167D75]"
                 >
                   <span>{sc.title}</span>
                   <ArrowRight className="w-2.5 h-2.5 text-[#60706D]" aria-hidden="true" />

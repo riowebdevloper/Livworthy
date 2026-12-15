@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { BookOpen, ShieldCheck, Scale, ArrowLeftRight, Calculator, DollarSign, Home, Globe, Compass, CheckCircle2, Wallet, TrendingUp, Globe2 } from 'lucide-react';
+import { Globe } from 'lucide-react';
 import type { SimpleIcon } from 'simple-icons';
 import { siYoutube, siInstagram, siFacebook, siPinterest, siTiktok, siReddit, siQuora, siX } from 'simple-icons';
 import { LivWorthLogo } from '../ui/LivWorthBrand';
@@ -45,6 +45,9 @@ const SECTION_NAV = {
     { href: '/banking', label: 'Banking & Money Tools' },
     { href: '/money-tips', label: 'Money Tips & Hacks' },
     { href: '/earn-money-online', label: 'Earn Money Online' },
+    { href: '/blog', label: 'Blog' },
+    { href: '/authors', label: 'Editorial Team' },
+    { href: '/founder', label: 'Founder — Nick Rio' },
   ],
 };
 
@@ -148,7 +151,7 @@ export const Header: React.FC<HeaderProps> = ({
   }, [activeTab, checkScroll]);
 
   const siteNavLinkClass =
-    'inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 px-2.5 py-1.5 text-xs sm:text-sm font-medium text-[#334D4A] hover:text-[#102A2E] border border-[#DCE3E0] hover:bg-[#F7F8F5] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]';
+    'inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 px-2.5 py-1.5 text-xs sm:text-sm font-medium text-[#334D4A] hover:text-[#102A2E] border border-[#DCE3E0] rounded-md hover:bg-[#F7F8F5] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]';
 
   return (
     <header id="livworthy-header" data-testid="livworth-header" className="bg-[#FFFFFF] border-b border-[#DCE3E0] sticky top-0 z-40 w-full overflow-x-clip">
@@ -180,7 +183,7 @@ export const Header: React.FC<HeaderProps> = ({
                   rel="noopener noreferrer"
                   aria-label={link.ariaLabel}
                   title={link.name}
-                  className={`${link.visibilityClass} items-center justify-center h-8 w-8 sm:h-9 sm:w-9 shrink-0 border border-[#DCE3E0] bg-white hover:bg-[#DDF2EC] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]`}
+                  className={`${link.visibilityClass} items-center justify-center h-8 w-8 sm:h-9 sm:w-9 shrink-0 border border-[#DCE3E0] rounded-md bg-white hover:bg-[#DDF2EC] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]`}
                 >
                   <BrandIcon brand={link.brand} className="w-4 h-4 sm:w-[18px] sm:h-[18px] shrink-0" />
                   <span className="sr-only">{link.name}</span>
@@ -194,7 +197,7 @@ export const Header: React.FC<HeaderProps> = ({
                 type="button"
                 id="lang-selector-btn"
                 onClick={() => setIsLangMenuOpen(!isLangMenuOpen)}
-                className="inline-flex items-center gap-1 px-2.5 py-2 text-xs font-semibold border border-[#DCE3E0] bg-[#FFFFFF] hover:bg-[#F7F8F5] text-[#102A2E] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]"
+                className="inline-flex items-center gap-1 px-2.5 py-2 text-xs font-semibold border border-[#DCE3E0] rounded-md bg-[#FFFFFF] hover:bg-[#F7F8F5] text-[#102A2E] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]"
                 aria-label={dict.accessibility.languageSuggestionAriaLabel}
                 aria-haspopup="true"
                 aria-expanded={isLangMenuOpen}
@@ -208,7 +211,7 @@ export const Header: React.FC<HeaderProps> = ({
                 <div
                   id="lang-dropdown"
                   role="menu"
-                  className="absolute right-0 mt-1.5 w-44 bg-white border border-[#DCE3E0] shadow-xl py-1 z-50 animate-in fade-in zoom-in-95 duration-100 max-h-72 overflow-y-auto"
+                  className="absolute right-0 mt-1.5 w-44 bg-white border border-[#DCE3E0] rounded-xl shadow-xl py-1 z-50 animate-in fade-in zoom-in-95 duration-100 max-h-72 overflow-y-auto"
                 >
                   {TIER_1_LOCALES.map((loc) => {
                     const cfg = SUPPORTED_LOCALES[loc];
@@ -266,19 +269,15 @@ export const Header: React.FC<HeaderProps> = ({
             className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto py-2 overscroll-x-contain touch-pan-x [scrollbar-width:thin] [scrollbar-color:#DCE3E0_transparent] [&::-webkit-scrollbar]:h-1 [&::-webkit-scrollbar-thumb]:bg-[#DCE3E0] hover:[&::-webkit-scrollbar-thumb]:bg-[#167D75]"
           >
             <a id="nav-how-it-works" href="/methodology" className={siteNavLinkClass} aria-label={dict.accessibility.navHowItWorksAriaLabel}>
-              <BookOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>{t.navHowItWorks}</span>
             </a>
             <a id="nav-sources" href="/sources" className={siteNavLinkClass} aria-label={dict.accessibility.navSourcesAriaLabel}>
-              <ShieldCheck className="w-3.5 h-3.5 text-[#167D75] shrink-0" aria-hidden="true" />
               <span>{t.navSources}</span>
             </a>
             <a id="nav-coverage" href="/coverage" className={siteNavLinkClass} aria-label={dict.accessibility.navCoverageAriaLabel}>
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#167D75] shrink-0" aria-hidden="true" />
               <span>{t.navCoverage}</span>
             </a>
             <a id="nav-relocation" href="/relocation" className={siteNavLinkClass} aria-label={dict.accessibility.navRelocationAriaLabel}>
-              <Compass className="w-3.5 h-3.5 text-[#167D75] shrink-0" aria-hidden="true" />
               <span>{t.navRelocation}</span>
             </a>
             <a id="nav-reports" href="/reports" className={siteNavLinkClass} aria-label={dict.nav.reports}>
@@ -309,7 +308,7 @@ export const Header: React.FC<HeaderProps> = ({
             <div
               id="sections-dropdown"
               role="menu"
-              className="absolute right-0 top-full w-56 max-w-[calc(100vw-1rem)] max-h-[70vh] overflow-y-auto bg-white border border-[#DCE3E0] shadow-xl py-1 z-50"
+              className="absolute right-0 top-full w-56 max-w-[calc(100vw-1rem)] max-h-[70vh] overflow-y-auto bg-white border border-[#DCE3E0] rounded-xl shadow-xl py-1 z-50"
             >
               {SECTION_NAV.items.map((item) => (
                 <a
@@ -356,123 +355,115 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               id="tab-salary-worth"
               onClick={() => onSelectTab('salary-worth')}
-              className={`px-3 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors flex items-center space-x-1.5 shrink-0 ${
+              className={`px-3 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap rounded-md transition-colors flex items-center space-x-1.5 shrink-0 ${
                 activeTab === 'salary-worth'
                   ? 'bg-[#102A2E] text-white shadow-sm'
                   : 'bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]'
               }`}
             >
-              <Calculator className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span>{locale === 'en' ? 'Is My Salary Enough?' : t.tabSalaryWorth}</span>
+              <span>{t.tabSalaryWorth}</span>
             </button>
 
             <button
               id="tab-salary-needed"
               onClick={() => onSelectTab('salary-needed')}
-              className={`px-3 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors flex items-center space-x-1.5 shrink-0 ${
+              className={`px-3 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap rounded-md transition-colors flex items-center space-x-1.5 shrink-0 ${
                 activeTab === 'salary-needed'
                   ? 'bg-[#102A2E] text-white shadow-sm'
                   : 'bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]'
               }`}
             >
-              <DollarSign className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span>{locale === 'en' ? 'How Much Should I Earn?' : t.tabSalaryNeeded}</span>
+              <span>{t.tabSalaryNeeded}</span>
             </button>
 
             <button
               id="tab-salary-after-tax"
               onClick={() => onSelectTab('salary-after-tax')}
-              className={`px-3 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors flex items-center space-x-1.5 shrink-0 ${
+              className={`px-3 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap rounded-md transition-colors flex items-center space-x-1.5 shrink-0 ${
                 activeTab === 'salary-after-tax'
                   ? 'bg-[#102A2E] text-white shadow-sm'
                   : 'bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]'
               }`}
             >
-              <span>{locale === 'en' ? 'Salary After Tax' : t.tabSalaryAfterTax}</span>
+              <span>{t.tabSalaryAfterTax}</span>
             </button>
 
             <button
               id="tab-cost-of-living"
               onClick={() => onSelectTab('cost-of-living')}
-              className={`px-3 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors flex items-center space-x-1.5 shrink-0 ${
+              className={`px-3 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap rounded-md transition-colors flex items-center space-x-1.5 shrink-0 ${
                 activeTab === 'cost-of-living'
                   ? 'bg-[#102A2E] text-white shadow-sm'
                   : 'bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]'
               }`}
             >
-              <Home className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span>{locale === 'en' ? 'Living Costs' : t.tabCostOfLiving}</span>
+              <span>{t.tabCostOfLiving}</span>
             </button>
 
             <button
               id="tab-compare"
               onClick={() => onSelectTab('compare')}
-              className={`px-3 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors flex items-center space-x-1.5 shrink-0 ${
+              className={`px-3 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap rounded-md transition-colors flex items-center space-x-1.5 shrink-0 ${
                 activeTab === 'compare'
                   ? 'bg-[#102A2E] text-white shadow-sm'
                   : 'bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]'
               }`}
             >
-              <ArrowLeftRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span>{locale === 'en' ? 'Compare Cities' : t.tabCompare}</span>
+              <span>{t.tabCompare}</span>
             </button>
 
             <button
               id="tab-job-offers"
               onClick={() => onSelectTab('job-offers')}
-              className={`px-3 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors flex items-center space-x-1.5 shrink-0 ${
+              className={`px-3 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap rounded-md transition-colors flex items-center space-x-1.5 shrink-0 ${
                 activeTab === 'job-offers'
                   ? 'bg-[#102A2E] text-white shadow-sm'
                   : 'bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]'
               }`}
             >
-              <Scale className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span>{locale === 'en' ? 'Compare Job Offers' : t.tabJobOffers}</span>
+              <span>{t.tabJobOffers}</span>
             </button>
 
             <button
               id="tab-budget-tracker"
               onClick={() => onSelectTab('budget-tracker')}
-              className={`px-3 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors flex items-center space-x-1.5 shrink-0 ${
+              className={`px-3 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap rounded-md transition-colors flex items-center space-x-1.5 shrink-0 ${
                 activeTab === 'budget-tracker'
                   ? 'bg-[#102A2E] text-white shadow-sm'
                   : 'bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]'
               }`}
             >
-              <Wallet className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>{dict.nav.tabBudgetTracker}</span>
             </button>
 
             <button
               id="tab-retirement-tracker"
               onClick={() => onSelectTab('retirement-tracker')}
-              className={`px-3 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors flex items-center space-x-1.5 shrink-0 ${
+              className={`px-3 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap rounded-md transition-colors flex items-center space-x-1.5 shrink-0 ${
                 activeTab === 'retirement-tracker'
                   ? 'bg-[#102A2E] text-white shadow-sm'
                   : 'bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]'
               }`}
             >
-              <TrendingUp className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>{dict.nav.tabRetirementTracker}</span>
             </button>
 
             <button
               id="tab-retire-abroad"
               onClick={() => onSelectTab('retire-abroad')}
-              className={`px-3 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors flex items-center space-x-1.5 shrink-0 ${
+              className={`px-3 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap rounded-md transition-colors flex items-center space-x-1.5 shrink-0 ${
                 activeTab === 'retire-abroad'
                   ? 'bg-[#102A2E] text-white shadow-sm'
                   : 'bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]'
               }`}
             >
-              <Globe2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>{dict.nav.tabRetireAbroad}</span>
             </button>
 
             <button
               id="tab-nyc-100k-guide"
               onClick={() => onSelectTab('nyc-100k-guide')}
-              className={`px-3 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors border shrink-0 ${
+              className={`px-3 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap rounded-md transition-colors border shrink-0 ${
                 activeTab === 'nyc-100k-guide'
                   ? 'border-[#167D75] bg-[#DDF2EC] text-[#102A2E] font-semibold'
                   : 'border-dashed border-[#DCE3E0] bg-white text-[#167D75] hover:bg-[#F7F8F5]'

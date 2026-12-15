@@ -176,6 +176,8 @@ export const Footer: React.FC<FooterProps> = ({
             <a href="/terms" className={linkClass}>{dict.footer.terms}</a>
             <a href="/cookie-policy" className={linkClass}> {'Cookie Policy'}</a>
             <a href="/contact" className={linkClass}>Contact</a>
+            <a href="/founder" className={linkClass}>{'Founder — Nick Rio'}</a>
+            <a href="/authors" className={linkClass}>{'Editorial Team'}</a>
             <a href="/glossary" className={linkClass}> {'Finance Glossary'}</a>
             <a href="/archive" className={linkClass}> {'Archive — Previous Years'}</a>
           </nav>
@@ -233,7 +235,7 @@ export const Footer: React.FC<FooterProps> = ({
                     }
                     scrollToTop();
                   }}
-                  className="px-2.5 py-1.5 min-h-[36px] sm:min-h-0 bg-[#F7F8F5] hover:bg-[#DDF2EC] hover:text-[#0D524D] border border-[#DCE3E0] text-[#334D4A] transition-colors flex items-center"
+                  className="px-2.5 py-1.5 min-h-[36px] sm:min-h-0 bg-[#F7F8F5] hover:bg-[#DDF2EC] hover:text-[#0D524D] rounded-md border border-[#DCE3E0] text-[#334D4A] transition-colors flex items-center"
                   title={`${cityName}, ${countryName}`}
                 >
                   <span>{cityName}</span>
@@ -259,7 +261,7 @@ export const Footer: React.FC<FooterProps> = ({
                   rel="noopener noreferrer"
                   aria-label={link.ariaLabel}
                   title={link.name}
-                  className="inline-flex items-center gap-2 px-3.5 py-2.5 bg-white hover:bg-[#DDF2EC] border border-[#DCE3E0] text-sm font-semibold text-[#102A2E] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]"
+                  className="inline-flex items-center gap-2 px-3.5 py-2.5 bg-white hover:bg-[#DDF2EC] border border-[#DCE3E0] rounded-lg text-sm font-semibold text-[#102A2E] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]"
                 >
                   <BrandIcon brand={link.brand} className="w-4 h-4 shrink-0" />
                   <span>{link.name}</span>

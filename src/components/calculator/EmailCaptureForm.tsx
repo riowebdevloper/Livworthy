@@ -49,7 +49,7 @@ export const EmailCaptureForm: React.FC<EmailCaptureFormProps> = ({
 
   if (status === 'done') {
     return (
-      <div className="flex items-center space-x-2 text-xs font-semibold text-[#0D625B] bg-[#DDF2EC] px-4 py-2.5 rounded-none border border-[#167D75]/20">
+      <div className="flex items-center space-x-2 text-xs font-semibold text-[#0D625B] bg-[#DDF2EC] px-4 py-2.5 rounded-lg border border-[#167D75]/20">
         <Check className="w-4 h-4 text-[#167D75] shrink-0" />
         <span>{dict.growth.subscribed}</span>
       </div>
@@ -64,14 +64,14 @@ export const EmailCaptureForm: React.FC<EmailCaptureFormProps> = ({
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder="name@example.com"
+          placeholder="you@example.com"
           aria-label={dict.growth.emailUpdatesAriaLabel}
-          className="bg-white border border-[#DCE3E0] rounded-none px-3.5 py-2 text-xs text-[#102A2E] placeholder-[#94A3B8] focus:outline-none focus:border-[#167D75] w-full sm:w-64"
+          className="bg-white border border-[#BCE1DC] rounded-lg px-3 py-2 text-base text-[#102A2E] placeholder-[#60706D] focus:outline-none focus:border-[#167D75] w-full sm:w-72"
         />
         <button
           type="submit"
           disabled={status === 'submitting'}
-          className="bg-[#102A2E] hover:bg-[#167D75] disabled:opacity-60 text-white text-xs font-semibold px-4 py-2 rounded-none transition-colors shrink-0 cursor-pointer"
+          className="bg-[#167D75] hover:bg-[#0D524D] disabled:opacity-60 text-white text-base font-bold px-5 py-2 rounded-lg transition-colors shrink-0 cursor-pointer"
         >
           {dict.growth.subscribe}
         </button>

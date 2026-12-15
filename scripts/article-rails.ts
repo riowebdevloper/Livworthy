@@ -190,7 +190,7 @@ export function articleRailsAssets(): string {
         padding: 0 1rem;
       }
       .lw-article-centre { min-width: 0; max-width: 45rem; width: 100%; margin: 0 auto; }
-      .lw-article-centre h2[id] { scroll-margin-top: 8.5rem; }
+      .lw-article-centre h2[id] { scroll-margin-top: 13rem; }
       .lw-rail { display: none; }
       .lw-mobile-toc { display: block; }
       @media (min-width: 64rem) {
@@ -206,9 +206,9 @@ export function articleRailsAssets(): string {
           display: block;
           position: sticky;
           /* Below the sticky site header (logo row + nav row). */
-          top: 7.5rem;
+          top: 12.25rem;
           align-self: start;
-          max-height: calc(100vh - 8.5rem);
+          max-height: calc(100vh - 13rem);
           overflow-y: auto;
           padding: 2.5rem 0 1rem;
           scrollbar-width: thin;
@@ -224,6 +224,7 @@ export function articleRailsAssets(): string {
         background: #FFFFFF;
         border: 1px solid #DCE3E0;
         padding: 1.125rem;
+        border-radius: 0.75rem;
         margin-bottom: 1.25rem;
       }
       .lw-rail-heading {
@@ -323,7 +324,7 @@ export function wrapInArticleLayout(path: string, centreHtml: string): string {
         .replace(/\s+/g, ' ')
         .trim();
       // Skip the newsletter band heading — not article contents.
-      if (!label || /one email a week/i.test(label)) return match;
+      if (!label || /one email a week|get updated salary/i.test(label)) return match;
       headings.push({ label, attrs: attrs ?? '', inner });
       return match;
     },
@@ -338,7 +339,7 @@ export function wrapInArticleLayout(path: string, centreHtml: string): string {
         .replace(/&amp;/g, '&')
         .replace(/\s+/g, ' ')
         .trim();
-      if (!label || /one email a week/i.test(label)) return match;
+      if (!label || /one email a week|get updated salary/i.test(label)) return match;
       const id = ids[i++];
       if (attrs && /\sid=/.test(attrs)) return match;
       return `<h2${attrs ?? ''} id="${id}">${inner}</h2>`;
@@ -363,4 +364,19 @@ export function wrapInArticleLayout(path: string, centreHtml: string): string {
       </div>
       ${articleRailsAssets()}
     </div>`;
+}
+
+/**
+ * Wrap an existing generator body (city/state/guide/profession pages
+ * that shipped as a lone narrow <article>/<main> column) in the same
+ * article layout as blog/guides: left Contents+Calculators+Guides,
+ * centre, right Related+Latest news (Nick, 15 Dec 2026 consistency
+ * audit). Outer wrapper tags are stripped; content is untouched.
+ */
+export function wrapArticleBody(path: string, body: string): string {
+  const centre = body
+    .replace(/^\s*<div class="min-h-screen[^"]*">\s*/, '')
+    .replace(/^\s*<(?:article|main) class="[^"]*">\s*/, '')
+    .replace(/\s*<\/(?:article|main)>\s*(?:<\/div>)?\s*$/, '');
+  return wrapInArticleLayout(path, centre);
 }

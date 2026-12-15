@@ -150,7 +150,7 @@ function renderEvidenceSection(sourceIds: string[]): string {
           <div class="p-4 sm:p-5 bg-white border border-[#DCE3E0] rounded-xl shadow-2xs hover:border-[#167D75] transition-colors flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2 mb-2">
-                <span class="text-xs font-bold uppercase tracking-wider text-[#167D75] bg-teal-50 border border-teal-200 px-2 py-0.5 rounded">
+                <span class="text-xs font-bold uppercase tracking-wider text-[#167D75] bg-[#E8F3F1] border border-[#BCE1DC] px-2 py-0.5 rounded">
                   ${escapeHtml(s.jurisdiction)}
                 </span>
                 <span class="text-xs text-[#60706D] font-mono">
@@ -343,8 +343,8 @@ export class SeoPageRenderer {
               <span class="text-xs font-medium text-[#60706D] block">Gross Annual Salary</span>
               <span class="text-xl sm:text-2xl font-black text-[#102A2E] mt-1 block">${currency} ${computed.grossMajor.toLocaleString()}</span>
             </div>
-            <div class="p-4 bg-teal-50/50 rounded-xl border border-teal-200">
-              <span class="text-xs font-medium text-teal-800 block">Monthly Take-Home</span>
+            <div class="p-4 bg-[#E8F3F1]/50 rounded-xl border border-[#BCE1DC]">
+              <span class="text-xs font-medium text-[#0D524D] block">Monthly Take-Home</span>
               <span class="text-xl sm:text-2xl font-black text-[#167D75] mt-1 block">${currency} ${computed.takeHomeMonthlyMajor.toLocaleString()}</span>
               <span class="text-[11px] text-[#60706D] mt-0.5 block">${currency} ${computed.takeHomeAnnualMajor.toLocaleString()}/yr</span>
             </div>
@@ -353,9 +353,9 @@ export class SeoPageRenderer {
               <span class="text-xl sm:text-2xl font-black text-[#102A2E] mt-1 block">${computed.effectiveTaxRate.toFixed(1)}%</span>
               <span class="text-[11px] text-[#60706D] mt-0.5 block">${currency} ${computed.totalTaxMajor.toLocaleString()} total</span>
             </div>
-            <div class="p-4 bg-emerald-50/50 rounded-xl border border-emerald-200">
-              <span class="text-xs font-medium text-emerald-800 block">Monthly Surplus Savings</span>
-              <span class="text-xl sm:text-2xl font-black text-emerald-700 mt-1 block">${currency} ${computed.savingsMonthlyMajor.toLocaleString()}</span>
+            <div class="p-4 bg-[#E8F3F1]/50 rounded-xl border border-[#BCE1DC]">
+              <span class="text-xs font-medium text-[#0D524D] block">Monthly Surplus Savings</span>
+              <span class="text-xl sm:text-2xl font-black text-[#167D75] mt-1 block">${currency} ${computed.savingsMonthlyMajor.toLocaleString()}</span>
               <span class="text-[11px] text-[#60706D] mt-0.5 block">${computed.savingsRatePercentage.toFixed(1)}% savings rate</span>
             </div>
           </div>
@@ -395,11 +395,11 @@ export class SeoPageRenderer {
                   <td class="p-3 font-semibold text-[#102A2E]">${currency} ${((computed.livingCostsMonthlyMajor - computed.housingMonthlyMajor) * 12).toLocaleString()}</td>
                   <td class="p-3">${(((computed.livingCostsMonthlyMajor - computed.housingMonthlyMajor) * 12 / computed.grossMajor) * 100).toFixed(1)}%</td>
                 </tr>
-                <tr class="bg-emerald-50/30 font-bold">
-                  <td class="p-3 text-emerald-900">Uncommitted Discretionary Cash Flow</td>
-                  <td class="p-3 text-emerald-700">${currency} ${computed.savingsMonthlyMajor.toLocaleString()}</td>
-                  <td class="p-3 text-emerald-700">${currency} ${(computed.savingsMonthlyMajor * 12).toLocaleString()}</td>
-                  <td class="p-3 text-emerald-900">${computed.savingsRatePercentage.toFixed(1)}%</td>
+                <tr class="bg-[#E8F3F1]/30 font-bold">
+                  <td class="p-3 text-[#0D524D]">Uncommitted Discretionary Cash Flow</td>
+                  <td class="p-3 text-[#167D75]">${currency} ${computed.savingsMonthlyMajor.toLocaleString()}</td>
+                  <td class="p-3 text-[#167D75]">${currency} ${(computed.savingsMonthlyMajor * 12).toLocaleString()}</td>
+                  <td class="p-3 text-[#0D524D]">${computed.savingsRatePercentage.toFixed(1)}%</td>
                 </tr>
               </tbody>
             </table>
@@ -470,8 +470,8 @@ export class SeoPageRenderer {
               </div>
 
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 mb-6">
-                <div class="p-3.5 bg-teal-50/70 border border-teal-200 rounded-xl">
-                  <span class="text-[11px] font-bold uppercase tracking-wider text-teal-900 block">Monthly Take-Home</span>
+                <div class="p-3.5 bg-[#E8F3F1]/70 border border-[#BCE1DC] rounded-xl">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-[#0D524D] block">Monthly Take-Home</span>
                   <span class="text-xl sm:text-2xl font-black text-[#167D75] mt-1 block">$${defNetMonthly.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                   <span class="text-[11px] text-[#60706D] mt-0.5 block">$${defNetAnnual.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}/yr</span>
                 </div>
@@ -546,12 +546,12 @@ export class SeoPageRenderer {
                       <td class="p-3 text-rose-700">$${(defTotalTax / 12).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
                       <td class="p-3 text-rose-700">${defRate.toFixed(1)}%</td>
                     </tr>
-                    <tr class="bg-teal-50/50 font-bold text-[#167D75]">
+                    <tr class="bg-[#E8F3F1]/50 font-bold text-[#167D75]">
                       <td class="p-3">Net Take-Home Pay</td>
-                      <td class="p-3 text-teal-800">Gross salary minus all statutory taxes</td>
+                      <td class="p-3 text-[#0D524D]">Gross salary minus all statutory taxes</td>
                       <td class="p-3 text-xl">$${defNetAnnual.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
                       <td class="p-3 text-xl">$${defNetMonthly.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
-                      <td class="p-3 text-teal-800">${(100 - defRate).toFixed(1)}%</td>
+                      <td class="p-3 text-[#0D524D]">${(100 - defRate).toFixed(1)}%</td>
                     </tr>
                   </tbody>
                 </table>
@@ -590,7 +590,7 @@ export class SeoPageRenderer {
                 ${computed.tiers
                   .map(
                     (t) => `
-                  <tr class="hover:bg-teal-50/30 transition-colors">
+                  <tr class="hover:bg-[#E8F3F1]/30 transition-colors">
                     <td class="p-3 font-bold text-[#102A2E]">${currency} ${t.grossMajor.toLocaleString()}</td>
                     <td class="p-3">${currency} ${t.federalTaxMajor.toLocaleString()}</td>
                     <td class="p-3">${currency} ${t.socialContributionsMajor.toLocaleString()}</td>
@@ -634,11 +634,11 @@ export class SeoPageRenderer {
                 Monthly Expenses: <strong>${currency} ${computed.singleExpensesMonthlyMajor.toLocaleString()}</strong>
               </div>
             </div>
-            <div class="p-5 bg-teal-50/50 border border-teal-200 rounded-xl">
-              <span class="text-xs font-bold uppercase text-teal-800">Couple Household</span>
+            <div class="p-5 bg-[#E8F3F1]/50 border border-[#BCE1DC] rounded-xl">
+              <span class="text-xs font-bold uppercase text-[#0D524D]">Couple Household</span>
               <div class="text-2xl font-black text-[#167D75] mt-2">${currency} ${computed.coupleRequiredGrossMajor.toLocaleString()}</div>
               <p class="text-xs text-[#60706D] mt-1">Required combined gross for shared 1-bed &amp; ${currency} 1,500/mo savings.</p>
-              <div class="mt-3 pt-3 border-t border-teal-200 text-xs">
+              <div class="mt-3 pt-3 border-t border-[#BCE1DC] text-xs">
                 Monthly Expenses: <strong>${currency} ${computed.coupleExpensesMonthlyMajor.toLocaleString()}</strong>
               </div>
             </div>
@@ -717,7 +717,7 @@ export class SeoPageRenderer {
                   <td class="p-3">${currency} ${getCategoryTotal(computed.couple, 'healthcare').toLocaleString()}</td>
                   <td class="p-3">${currency} ${getCategoryTotal(computed.family, 'healthcare').toLocaleString()}</td>
                 </tr>
-                <tr class="bg-teal-50/40 font-bold">
+                <tr class="bg-[#E8F3F1]/40 font-bold">
                   <td class="p-3 text-[#167D75]">Total Monthly Living Expenses</td>
                   <td class="p-3 text-[#167D75]">${currency} ${Math.round(computed.single.monthlyTotal.amountMinor / 100).toLocaleString()}</td>
                   <td class="p-3 text-[#167D75]">${currency} ${Math.round(computed.couple.monthlyTotal.amountMinor / 100).toLocaleString()}</td>
@@ -751,17 +751,17 @@ export class SeoPageRenderer {
                 <div>Currency: <strong>${computed.currencyA}</strong></div>
                 <div>Monthly Take-Home: <strong>${computed.currencyA} ${Math.round(res.outcomeA.takeHomeMonthly.amountMinor / 100).toLocaleString()}</strong></div>
                 <div>Monthly Living Costs: <strong>${computed.currencyA} ${Math.round(res.outcomeA.livingCostsMonthly.amountMinor / 100).toLocaleString()}</strong></div>
-                <div>Monthly Surplus: <strong class="text-emerald-700">${computed.currencyA} ${Math.round(res.outcomeA.savingsCapacityMonthly.amountMinor / 100).toLocaleString()}</strong></div>
+                <div>Monthly Surplus: <strong class="text-[#167D75]">${computed.currencyA} ${Math.round(res.outcomeA.savingsCapacityMonthly.amountMinor / 100).toLocaleString()}</strong></div>
               </div>
             </div>
 
-            <div class="p-5 bg-teal-50/50 border border-teal-200 rounded-xl">
-              <span class="text-xs font-bold uppercase text-teal-800">${escapeHtml(computed.cityBName)}</span>
+            <div class="p-5 bg-[#E8F3F1]/50 border border-[#BCE1DC] rounded-xl">
+              <span class="text-xs font-bold uppercase text-[#0D524D]">${escapeHtml(computed.cityBName)}</span>
               <div class="mt-2 text-sm space-y-1">
                 <div>Currency: <strong>${computed.currencyB}</strong></div>
                 <div>Monthly Take-Home: <strong>${computed.currencyB} ${Math.round(res.outcomeB.takeHomeMonthly.amountMinor / 100).toLocaleString()}</strong></div>
                 <div>Monthly Living Costs: <strong>${computed.currencyB} ${Math.round(res.outcomeB.livingCostsMonthly.amountMinor / 100).toLocaleString()}</strong></div>
-                <div>Monthly Surplus: <strong class="text-emerald-700">${computed.currencyB} ${Math.round(res.outcomeB.savingsCapacityMonthly.amountMinor / 100).toLocaleString()}</strong></div>
+                <div>Monthly Surplus: <strong class="text-[#167D75]">${computed.currencyB} ${Math.round(res.outcomeB.savingsCapacityMonthly.amountMinor / 100).toLocaleString()}</strong></div>
               </div>
             </div>
           </div>
@@ -789,7 +789,7 @@ export class SeoPageRenderer {
         </nav>
 
         <!-- Topic Badge -->
-        <div class="inline-flex items-center gap-2 px-3 py-1 bg-teal-50 border border-teal-200 text-teal-800 text-xs font-semibold rounded-none mb-3">
+        <div class="inline-flex items-center gap-2 px-3 py-1 bg-[#E8F3F1] border border-[#BCE1DC] text-[#0D524D] text-xs font-semibold rounded-none mb-3">
           <span>${escapeHtml(page.primaryKeyword)}</span> • <span>2026 estimate</span>
         </div>
 
@@ -842,14 +842,14 @@ export class SeoPageRenderer {
 
                 return `
         <section aria-label="Interactive Scenario Calculator" class="mt-6 p-5 sm:p-6 bg-[#102A2E] text-white rounded-2xl shadow-sm">
-          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-slate-700">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-[#334D4A]">
             <div>
               <div class="flex items-center gap-2">
-                <span class="w-2 h-2 rounded-none bg-emerald-400"></span>
-                <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Interactive Scenario Calculator</span>
+                <span class="w-2 h-2 rounded-none bg-[#3E9A91]"></span>
+                <span class="text-xs font-bold uppercase tracking-wider text-[#3E9A91]">Interactive Scenario Calculator</span>
               </div>
               <h3 class="text-lg font-bold text-white mt-1">Test Your Own Numbers for ${escapeHtml(cityName)}</h3>
-              <p class="text-xs text-slate-300 mt-0.5">Customize your actual rent, pre-tax deductions, household size, or compare with other cities in real time.</p>
+              <p class="text-xs text-[#C7D8D4] mt-0.5">Customize your actual rent, pre-tax deductions, household size, or compare with other cities in real time.</p>
             </div>
             <a href="/salary-worth?city=${escapeHtml(page.cityId)}" class="px-5 py-2.5 bg-[#167D75] hover:bg-[#136660] text-white font-bold text-xs rounded-xl transition-colors whitespace-nowrap shadow-xs self-start sm:self-center">
               Open Interactive Calculator →
@@ -857,25 +857,25 @@ export class SeoPageRenderer {
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
-            <a href="${salaryTaxUrl}" class="p-3.5 bg-slate-800/80 hover:bg-slate-800 border border-slate-700 hover:border-teal-500/50 rounded-xl transition-all group block">
-              <div class="text-[10px] font-bold uppercase tracking-wider text-teal-300">1. Take-Home Pay</div>
-              <div class="text-xs font-bold text-white group-hover:text-teal-200 mt-1">${escapeHtml(cityName)} Tax Calculator →</div>
-              <p class="text-[11px] text-slate-400 mt-0.5 leading-snug">${escapeHtml(taxDeductionsDesc)}</p>
+            <a href="${salaryTaxUrl}" class="p-3.5 bg-[#1B3A3F]/80 hover:bg-[#1B3A3F] border border-[#334D4A] hover:border-[#167D75]/50 rounded-xl transition-all group block">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-[#7FB8B1]">1. Take-Home Pay</div>
+              <div class="text-xs font-bold text-white group-hover:text-[#BCE1DC] mt-1">${escapeHtml(cityName)} Tax Calculator →</div>
+              <p class="text-[11px] text-[#9FB8B2] mt-0.5 leading-snug">${escapeHtml(taxDeductionsDesc)}</p>
             </a>
-            <a href="${compareUrl}" class="p-3.5 bg-slate-800/80 hover:bg-slate-800 border border-slate-700 hover:border-teal-500/50 rounded-xl transition-all group block">
-              <div class="text-[10px] font-bold uppercase tracking-wider text-teal-300">2. City Comparison</div>
-              <div class="text-xs font-bold text-white group-hover:text-teal-200 mt-1">Compare Relocation Options →</div>
-              <p class="text-[11px] text-slate-400 mt-0.5 leading-snug">See how ${escapeHtml(cityName)} take-home cash compares against other major capitals.</p>
+            <a href="${compareUrl}" class="p-3.5 bg-[#1B3A3F]/80 hover:bg-[#1B3A3F] border border-[#334D4A] hover:border-[#167D75]/50 rounded-xl transition-all group block">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-[#7FB8B1]">2. City Comparison</div>
+              <div class="text-xs font-bold text-white group-hover:text-[#BCE1DC] mt-1">Compare Relocation Options →</div>
+              <p class="text-[11px] text-[#9FB8B2] mt-0.5 leading-snug">See how ${escapeHtml(cityName)} take-home cash compares against other major capitals.</p>
             </a>
-            <a href="${salaryNeededUrl}" class="p-3.5 bg-slate-800/80 hover:bg-slate-800 border border-slate-700 hover:border-teal-500/50 rounded-xl transition-all group block">
-              <div class="text-[10px] font-bold uppercase tracking-wider text-teal-300">3. Income Target</div>
-              <div class="text-xs font-bold text-white group-hover:text-teal-200 mt-1">Salary Needed Calculator →</div>
-              <p class="text-[11px] text-slate-400 mt-0.5 leading-snug">Reverse-calculate the gross income needed to hit your target savings rate.</p>
+            <a href="${salaryNeededUrl}" class="p-3.5 bg-[#1B3A3F]/80 hover:bg-[#1B3A3F] border border-[#334D4A] hover:border-[#167D75]/50 rounded-xl transition-all group block">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-[#7FB8B1]">3. Income Target</div>
+              <div class="text-xs font-bold text-white group-hover:text-[#BCE1DC] mt-1">Salary Needed Calculator →</div>
+              <p class="text-[11px] text-[#9FB8B2] mt-0.5 leading-snug">Reverse-calculate the gross income needed to hit your target savings rate.</p>
             </a>
-            <a href="${costOfLivingUrl}" class="p-3.5 bg-slate-800/80 hover:bg-slate-800 border border-slate-700 hover:border-teal-500/50 rounded-xl transition-all group block">
-              <div class="text-[10px] font-bold uppercase tracking-wider text-teal-300">4. Cost Breakdown</div>
-              <div class="text-xs font-bold text-white group-hover:text-teal-200 mt-1">${escapeHtml(cityName)} Cost of Living →</div>
-              <p class="text-[11px] text-slate-400 mt-0.5 leading-snug">Detailed itemized costs for fair market rent, transit, groceries, and utilities.</p>
+            <a href="${costOfLivingUrl}" class="p-3.5 bg-[#1B3A3F]/80 hover:bg-[#1B3A3F] border border-[#334D4A] hover:border-[#167D75]/50 rounded-xl transition-all group block">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-[#7FB8B1]">4. Cost Breakdown</div>
+              <div class="text-xs font-bold text-white group-hover:text-[#BCE1DC] mt-1">${escapeHtml(cityName)} Cost of Living →</div>
+              <p class="text-[11px] text-[#9FB8B2] mt-0.5 leading-snug">Detailed itemized costs for fair market rent, transit, groceries, and utilities.</p>
             </a>
           </div>
         </section>
@@ -885,7 +885,7 @@ export class SeoPageRenderer {
         <div class="mt-6 p-5 bg-[#102A2E] text-white rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
           <div>
             <h3 class="text-base font-bold text-white">Interactive Scenario Calculator</h3>
-            <p class="text-xs text-slate-300 mt-0.5">Customize your household size, rent override, and tax deductions in real time.</p>
+            <p class="text-xs text-[#C7D8D4] mt-0.5">Customize your household size, rent override, and tax deductions in real time.</p>
           </div>
           <a href="${
             page.pageType === 'salary-needed'

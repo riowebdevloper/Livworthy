@@ -98,7 +98,7 @@ export function createLocalizedLongFormPages(baseUrl: string): LocalizedSeoPage[
               url: canonical,
               inLanguage: intl,
             },
-        bodyContent: `<article class="max-w-5xl mx-auto px-4 py-10" dir="${dir}">${body}</article>`,
+        bodyContent: `<main><article class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12" dir="${dir}"><nav aria-label="Breadcrumb" class="text-xs text-[#60706D] mb-6 flex flex-wrap items-center gap-1.5"><a href="/${loc}" class="hover:text-[#167D75]">${esc(t.common.home)}</a><span>/</span><span class="text-[#102A2E] font-semibold">${esc(title)}</span></nav>${body}</article></main>`,
       });
     };
 
@@ -208,15 +208,15 @@ export function createLocalizedLongFormPages(baseUrl: string): LocalizedSeoPage[
         const editorialHtml = renderCountryEditorialHtml(c.id);
         const body = `
           <h1 class="text-3xl font-extrabold text-[#102A2E]">${esc(title)}</h1>
-          <p class="mt-3 text-slate-600 leading-relaxed">${esc(intro)}</p>
+          <p class="mt-3 text-[#60706D] leading-relaxed">${esc(intro)}</p>
           <div class="mt-6 flex flex-wrap gap-3">
-            <span class="p-3 bg-white border border-slate-200 rounded-xl font-bold text-slate-800">${esc(c.id)}</span>
-            <span class="p-3 bg-white border border-slate-200 rounded-xl font-bold text-slate-800">${esc(c.defaultCurrency)}</span>
+            <span class="p-3 bg-white border border-[#DCE3E0] rounded-xl font-bold text-[#1B3A3F]">${esc(c.id)}</span>
+            <span class="p-3 bg-white border border-[#DCE3E0] rounded-xl font-bold text-[#1B3A3F]">${esc(c.defaultCurrency)}</span>
           </div>
           ${editorialHtml}
           <h2 class="mt-8 text-xl font-bold text-[#102A2E]">${esc(copy.majorCitiesHeading)}</h2>
           ${grid(cities.map((x) => link(`/${loc}/cities/${x.id}`, x.name)))}
-          <section class="mt-8 pt-6 border-t border-slate-200 flex flex-wrap gap-4 text-xs font-semibold text-teal-800">
+          <section class="mt-8 pt-6 border-t border-[#DCE3E0] flex flex-wrap gap-4 text-xs font-semibold text-[#0D524D]">
             <a href="/methodology" class="hover:underline">Calculation Methodology →</a>
             <a href="/sources" class="hover:underline">Evidence Registry &amp; Primary Sources →</a>
           </section>
@@ -227,24 +227,24 @@ export function createLocalizedLongFormPages(baseUrl: string): LocalizedSeoPage[
         const locC = LOCALIZED_COUNTRIES[c.id][loc];
         const body = `
           <h1 class="text-3xl font-extrabold text-[#102A2E]">${esc(locC.seoTitle || title)}</h1>
-          <p class="mt-3 text-slate-700 leading-relaxed">${esc(locC.intro)}</p>
+          <p class="mt-3 text-[#334D4A] leading-relaxed">${esc(locC.intro)}</p>
           <div class="mt-6 flex flex-wrap gap-3">
-            <span class="p-3 bg-white border border-slate-200 rounded-xl font-bold text-slate-800">${esc(c.id)}</span>
-            <span class="p-3 bg-white border border-slate-200 rounded-xl font-bold text-slate-800">${esc(c.defaultCurrency)}</span>
+            <span class="p-3 bg-white border border-[#DCE3E0] rounded-xl font-bold text-[#1B3A3F]">${esc(c.id)}</span>
+            <span class="p-3 bg-white border border-[#DCE3E0] rounded-xl font-bold text-[#1B3A3F]">${esc(c.defaultCurrency)}</span>
           </div>
           <section class="mt-8 space-y-3">
             <h2 class="text-xl font-bold text-[#102A2E]">${esc(copy.salaryTaxationHeading || 'Salary & Taxation')}</h2>
-            <p class="text-sm text-slate-700 leading-relaxed">${esc(locC.salaryContext)}</p>
-            <p class="text-sm text-slate-700 leading-relaxed">${esc(locC.taxationExplanation)}</p>
+            <p class="text-sm text-[#334D4A] leading-relaxed">${esc(locC.salaryContext)}</p>
+            <p class="text-sm text-[#334D4A] leading-relaxed">${esc(locC.taxationExplanation)}</p>
           </section>
           <section class="mt-8 space-y-3">
             <h2 class="text-xl font-bold text-[#102A2E]">${esc(copy.costHousingHeading || 'Cost of Living & Housing')}</h2>
-            <p class="text-sm text-slate-700 leading-relaxed">${esc(locC.costContext)}</p>
-            <p class="text-sm text-slate-700 leading-relaxed">${esc(locC.mobilityContext)}</p>
+            <p class="text-sm text-[#334D4A] leading-relaxed">${esc(locC.costContext)}</p>
+            <p class="text-sm text-[#334D4A] leading-relaxed">${esc(locC.mobilityContext)}</p>
           </section>
           <h2 class="mt-8 text-xl font-bold text-[#102A2E]">${esc(copy.majorCitiesHeading)}</h2>
           ${grid(cities.map((x) => link(`/${loc}/cities/${x.id}`, x.name)))}
-          <section class="mt-8 pt-6 border-t border-slate-200 flex flex-wrap gap-4 text-xs font-semibold text-teal-800">
+          <section class="mt-8 pt-6 border-t border-[#DCE3E0] flex flex-wrap gap-4 text-xs font-semibold text-[#0D524D]">
             <a href="/methodology" class="hover:underline">${esc(t.common.methodology)} →</a>
             <a href="/sources" class="hover:underline">${esc(t.common.evidence)} →</a>
           </section>
@@ -279,16 +279,16 @@ export function createLocalizedLongFormPages(baseUrl: string): LocalizedSeoPage[
         const editorialHtml = renderCityEditorialHtml(c.id);
         const body = `
           <h1 class="text-3xl font-extrabold text-[#102A2E]">${esc(title)}</h1>
-          <p class="mt-3 text-slate-600 leading-relaxed">${esc(intro)}</p>
+          <p class="mt-3 text-[#60706D] leading-relaxed">${esc(intro)}</p>
           <div class="mt-6 flex flex-wrap gap-3">
-            <span class="p-3 bg-white border border-slate-200 rounded-xl font-bold text-slate-800">${esc(country)}</span>
-            <span class="p-3 bg-white border border-slate-200 rounded-xl font-bold text-slate-800">${esc(c.currency)}</span>
-            <span class="p-3 bg-white border border-slate-200 rounded-xl font-bold text-slate-800">COL Index: ${esc(c.colIndexBase100NYC)}</span>
+            <span class="p-3 bg-white border border-[#DCE3E0] rounded-xl font-bold text-[#1B3A3F]">${esc(country)}</span>
+            <span class="p-3 bg-white border border-[#DCE3E0] rounded-xl font-bold text-[#1B3A3F]">${esc(c.currency)}</span>
+            <span class="p-3 bg-white border border-[#DCE3E0] rounded-xl font-bold text-[#1B3A3F]">COL Index: ${esc(c.colIndexBase100NYC)}</span>
           </div>
           ${editorialHtml}
           <h2 class="mt-8 text-xl font-bold text-[#102A2E]">${esc(copy.toolsHeading)}</h2>
           ${grid([link(`/${loc}/salary-worth`, t.nav.tabSalaryWorth), link(`/${loc}/cost-of-living`, t.nav.tabCostOfLiving), link(`/${loc}/compare`, t.nav.tabCompare)])}
-          <section class="mt-8 pt-6 border-t border-slate-200 flex flex-wrap gap-4 text-xs font-semibold text-teal-800">
+          <section class="mt-8 pt-6 border-t border-[#DCE3E0] flex flex-wrap gap-4 text-xs font-semibold text-[#0D524D]">
             <a href="/methodology" class="hover:underline">Calculation Methodology →</a>
             <a href="/sources" class="hover:underline">Evidence Registry &amp; Primary Sources →</a>
           </section>
@@ -299,27 +299,27 @@ export function createLocalizedLongFormPages(baseUrl: string): LocalizedSeoPage[
         const locCity = LOCALIZED_CITIES[c.id][loc];
         const body = `
           <h1 class="text-3xl font-extrabold text-[#102A2E]">${esc(locCity.seoTitle || title)}</h1>
-          <p class="mt-3 text-slate-700 leading-relaxed">${esc(locCity.intro)}</p>
+          <p class="mt-3 text-[#334D4A] leading-relaxed">${esc(locCity.intro)}</p>
           <div class="mt-6 flex flex-wrap gap-3">
-            <span class="p-3 bg-white border border-slate-200 rounded-xl font-bold text-slate-800">${esc(country)}</span>
-            <span class="p-3 bg-white border border-slate-200 rounded-xl font-bold text-slate-800">${esc(c.currency)}</span>
-            <span class="p-3 bg-white border border-slate-200 rounded-xl font-bold text-slate-800">COL Index: ${esc(c.colIndexBase100NYC)}</span>
+            <span class="p-3 bg-white border border-[#DCE3E0] rounded-xl font-bold text-[#1B3A3F]">${esc(country)}</span>
+            <span class="p-3 bg-white border border-[#DCE3E0] rounded-xl font-bold text-[#1B3A3F]">${esc(c.currency)}</span>
+            <span class="p-3 bg-white border border-[#DCE3E0] rounded-xl font-bold text-[#1B3A3F]">COL Index: ${esc(c.colIndexBase100NYC)}</span>
           </div>
           <section class="mt-8 space-y-3">
             <h2 class="text-xl font-bold text-[#102A2E]">${esc(copy.earningsHeading || 'Earnings & Take-Home Pay')}</h2>
-            <p class="text-sm text-slate-700 leading-relaxed">${esc(locCity.salaryContext)}</p>
+            <p class="text-sm text-[#334D4A] leading-relaxed">${esc(locCity.salaryContext)}</p>
           </section>
           <section class="mt-8 space-y-3">
             <h2 class="text-xl font-bold text-[#102A2E]">${esc(copy.housingCostsHeading || 'Housing & Living Costs')}</h2>
-            <p class="text-sm text-slate-700 leading-relaxed">${esc(locCity.housingContext)}</p>
+            <p class="text-sm text-[#334D4A] leading-relaxed">${esc(locCity.housingContext)}</p>
           </section>
           <section class="mt-8 space-y-3">
             <h2 class="text-xl font-bold text-[#102A2E]">${esc(copy.taxationDeductionsHeading || 'Taxation & Statutory Deductions')}</h2>
-            <p class="text-sm text-slate-700 leading-relaxed">${esc(locCity.taxContext)}</p>
+            <p class="text-sm text-[#334D4A] leading-relaxed">${esc(locCity.taxContext)}</p>
           </section>
           <h2 class="mt-8 text-xl font-bold text-[#102A2E]">${esc(copy.toolsHeading)}</h2>
           ${grid([link(`/${loc}/salary-worth`, t.nav.tabSalaryWorth), link(`/${loc}/cost-of-living`, t.nav.tabCostOfLiving), link(`/${loc}/compare`, t.nav.tabCompare)])}
-          <section class="mt-8 pt-6 border-t border-slate-200 flex flex-wrap gap-4 text-xs font-semibold text-teal-800">
+          <section class="mt-8 pt-6 border-t border-[#DCE3E0] flex flex-wrap gap-4 text-xs font-semibold text-[#0D524D]">
             <a href="/methodology" class="hover:underline">${esc(t.common.methodology)} →</a>
             <a href="/sources" class="hover:underline">${esc(t.common.evidence)} →</a>
           </section>
@@ -358,31 +358,31 @@ export function createLocalizedLongFormPages(baseUrl: string): LocalizedSeoPage[
           <div class="mt-4 p-5 bg-[#E8F3F1] border border-[#BCE1DC] rounded-xl text-sm font-semibold text-[#102A2E] leading-relaxed">
             ${esc(locG.directAnswer)}
           </div>
-          <p class="mt-4 text-slate-700 leading-relaxed">${esc(locG.intro)}</p>
+          <p class="mt-4 text-[#334D4A] leading-relaxed">${esc(locG.intro)}</p>
           ${locG.sections && locG.sections.length > 0 ? locG.sections.map((s) => `
           <section class="mt-6 space-y-2">
             <h2 class="text-lg font-bold text-[#102A2E]">${esc(s.heading)}</h2>
-            ${s.paragraphs.map((p) => `<p class="text-sm text-slate-700 leading-relaxed">${esc(p)}</p>`).join('')}
+            ${s.paragraphs.map((p) => `<p class="text-sm text-[#334D4A] leading-relaxed">${esc(p)}</p>`).join('')}
           </section>
           `).join('') : `
           <section class="mt-6 space-y-2">
             <h2 class="text-lg font-bold text-[#102A2E]">${esc(copy.breakdownHeading || 'Breakdown')}</h2>
-            <p class="text-sm text-slate-700 leading-relaxed">${esc(locG.breakdownNarrative)}</p>
+            <p class="text-sm text-[#334D4A] leading-relaxed">${esc(locG.breakdownNarrative)}</p>
           </section>
           `}
           ${locG.recommendation ? `
           <section class="mt-6 space-y-2">
             <h2 class="text-lg font-bold text-[#102A2E]">${esc(locG.recommendationHeading || copy.recommendationHeading || 'Recommendation')}</h2>
-            <p class="text-sm text-slate-700 leading-relaxed">${esc(locG.recommendation)}</p>
+            <p class="text-sm text-[#334D4A] leading-relaxed">${esc(locG.recommendation)}</p>
           </section>
           ` : ''}
           ${locG.faq && locG.faq.length > 0 ? `
             <section class="mt-6 space-y-3">
               <h2 class="text-lg font-bold text-[#102A2E]">${esc(locG.faqHeading || copy.faqHeading || 'Frequently Asked Questions')}</h2>
               ${locG.faq.map((f) => `
-                <div class="p-4 bg-white border border-slate-200 rounded-xl">
-                  <h3 class="font-bold text-sm text-slate-900">${esc(f.question)}</h3>
-                  <p class="text-xs text-slate-600 mt-1">${esc(f.answer)}</p>
+                <div class="p-4 bg-white border border-[#DCE3E0] rounded-xl">
+                  <h3 class="font-bold text-sm text-[#102A2E]">${esc(f.question)}</h3>
+                  <p class="text-xs text-[#60706D] mt-1">${esc(f.answer)}</p>
                 </div>
               `).join('')}
             </section>
@@ -390,7 +390,7 @@ export function createLocalizedLongFormPages(baseUrl: string): LocalizedSeoPage[
           ${locG.sources && locG.sources.length > 0 ? `
             <section class="mt-6 space-y-2">
               <h2 class="text-lg font-bold text-[#102A2E]">${esc(locG.sourcesHeading || copy.sourcesHeading || 'Sources')}</h2>
-              <ul class="space-y-1 text-sm text-teal-800">
+              <ul class="space-y-1 text-sm text-[#0D524D]">
                 ${locG.sources.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" class="hover:underline">${esc(s.name)}</a></li>`).join('')}
               </ul>
             </section>
@@ -398,7 +398,7 @@ export function createLocalizedLongFormPages(baseUrl: string): LocalizedSeoPage[
           ${locG.relatedLinks && locG.relatedLinks.length > 0
             ? grid(locG.relatedLinks.map((l) => link(l.href, l.label)))
             : `<div class="mt-8">${link(`/${loc}/salary-worth`, t.nav.tabSalaryWorth)}</div>`}
-          <section class="mt-8 pt-6 border-t border-slate-200 flex flex-wrap gap-4 text-xs font-semibold text-teal-800">
+          <section class="mt-8 pt-6 border-t border-[#DCE3E0] flex flex-wrap gap-4 text-xs font-semibold text-[#0D524D]">
             <a href="/methodology" class="hover:underline">${esc(t.common.methodology)} →</a>
             <a href="/sources" class="hover:underline">${esc(t.common.evidence)} →</a>
           </section>
@@ -415,14 +415,14 @@ export function createLocalizedLongFormPages(baseUrl: string): LocalizedSeoPage[
           </div>
           <section class="mt-6 space-y-2">
             <h2 class="text-lg font-bold text-[#102A2E]">Take-home pay and budget breakdown</h2>
-            <p class="text-sm text-slate-700 leading-relaxed">${esc(g.lifestyleContext)}</p>
+            <p class="text-sm text-[#334D4A] leading-relaxed">${esc(g.lifestyleContext)}</p>
           </section>
           <section class="mt-6 space-y-2">
             <h2 class="text-lg font-bold text-[#102A2E]">How this salary compares</h2>
-            <p class="text-sm text-slate-700 leading-relaxed">${esc(g.benchmarkContext)}</p>
+            <p class="text-sm text-[#334D4A] leading-relaxed">${esc(g.benchmarkContext)}</p>
           </section>
           <div class="mt-8">${link(`/${loc}/salary-worth`, t.nav.tabSalaryWorth)}</div>
-          <section class="mt-8 pt-6 border-t border-slate-200 flex flex-wrap gap-4 text-xs font-semibold text-teal-800">
+          <section class="mt-8 pt-6 border-t border-[#DCE3E0] flex flex-wrap gap-4 text-xs font-semibold text-[#0D524D]">
             <a href="/methodology" class="hover:underline">${esc(t.common.methodology)} →</a>
             <a href="/sources" class="hover:underline">${esc(t.common.evidence)} →</a>
           </section>
@@ -465,13 +465,13 @@ export function createLocalizedLongFormPages(baseUrl: string): LocalizedSeoPage[
       const intro = formatLongForm(copy.relocationIntro, { from: a.name, to: b.name });
       const body = `
         <h1 class="text-3xl font-extrabold text-[#102A2E]">${esc(title)}</h1>
-        <p class="mt-3 text-slate-700 leading-relaxed">${esc(intro)}</p>
+        <p class="mt-3 text-[#334D4A] leading-relaxed">${esc(intro)}</p>
         ${grid([
-          `<div class="p-4 border rounded-xl bg-white"><strong>${esc(a.name)}</strong><span class="block text-sm text-slate-600 mt-1">${esc(a.currency)} · COL Index: ${esc(a.colIndexBase100NYC)}</span></div>`,
-          `<div class="p-4 border rounded-xl bg-white"><strong>${esc(b.name)}</strong><span class="block text-sm text-slate-600 mt-1">${esc(b.currency)} · COL Index: ${esc(b.colIndexBase100NYC)}</span></div>`,
+          `<div class="p-4 border rounded-xl bg-white"><strong>${esc(a.name)}</strong><span class="block text-sm text-[#60706D] mt-1">${esc(a.currency)} · COL Index: ${esc(a.colIndexBase100NYC)}</span></div>`,
+          `<div class="p-4 border rounded-xl bg-white"><strong>${esc(b.name)}</strong><span class="block text-sm text-[#60706D] mt-1">${esc(b.currency)} · COL Index: ${esc(b.colIndexBase100NYC)}</span></div>`,
         ])}
         <div class="mt-8">${link(`/${loc}/compare`, t.nav.tabCompare)}</div>
-        <p class="mt-6 text-sm text-slate-500">${esc(copy.evidenceNote)}</p>
+        <p class="mt-6 text-sm text-[#60706D]">${esc(copy.evidenceNote)}</p>
       `;
       // Relocation corridors indexable only on primary root English; localized duplicates noindexed
       add(`relocation/${r.slug}`, title, intro, body, 'Article', 'weekly', 0.75, 'noindex, follow');
@@ -483,10 +483,10 @@ export function createLocalizedLongFormPages(baseUrl: string): LocalizedSeoPage[
       const updated = new Intl.DateTimeFormat(intl, { dateStyle: 'medium' }).format(new Date(`${r.lastUpdated}T00:00:00Z`));
       const body = `
         <h1 class="text-3xl font-extrabold text-[#102A2E]">${esc(title)}</h1>
-        <p class="mt-3 text-slate-700 leading-relaxed">${esc(copy.reportIntro)}</p>
-        <div class="mt-6 p-4 border border-slate-200 rounded-xl bg-white text-sm font-semibold text-slate-800">${esc(updated)}</div>
+        <p class="mt-3 text-[#334D4A] leading-relaxed">${esc(copy.reportIntro)}</p>
+        <div class="mt-6 p-4 border border-[#DCE3E0] rounded-xl bg-white text-sm font-semibold text-[#1B3A3F]">${esc(updated)}</div>
         <h2 class="mt-8 text-xl font-bold text-[#102A2E]">${esc(t.common.evidence)}</h2>
-        <ul class="mt-3 space-y-2 text-sm text-teal-800">${r.primarySources.map((s) => `<li><a href="${s.url}" rel="noopener noreferrer" class="hover:underline">${esc(s.name)}</a></li>`).join('')}</ul>
+        <ul class="mt-3 space-y-2 text-sm text-[#0D524D]">${r.primarySources.map((s) => `<li><a href="${s.url}" rel="noopener noreferrer" class="hover:underline">${esc(s.name)}</a></li>`).join('')}</ul>
       `;
       // Reports indexable on primary root English; localized stubs noindexed
       add(r.slug, title, copy.reportIntro, body, 'Dataset', 'monthly', 0.82, 'noindex, follow');

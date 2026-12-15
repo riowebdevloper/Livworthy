@@ -43,7 +43,7 @@ function formatDate(iso: string): string {
  * his own photo is approved.
  */
 export function authorAvatar(author: EditorialAuthor, size = 'w-11 h-11'): string {
-  return `<picture class="shrink-0"><source type="image/webp" srcset="/images/authors/${author.id}-160.webp 160w, /images/authors/${author.id}.webp 320w" sizes="64px" /><img src="/images/authors/${author.id}.jpg" alt="${escapeHtml(author.name)}, LivWorthy Editorial Team" width="320" height="320" loading="lazy" decoding="async" class="${size} border border-[#DCE3E0] object-cover" /></picture>`;
+  return `<picture class="shrink-0"><source type="image/webp" srcset="/images/authors/${author.id}-160.webp 160w, /images/authors/${author.id}.webp 320w" sizes="64px" /><img src="/images/authors/${author.id}.jpg" alt="${escapeHtml(author.name)}, LivWorthy Editorial Team" width="320" height="320" loading="lazy" decoding="async" class="${size} border border-[#DCE3E0] rounded-lg object-cover" /></picture>`;
 }
 
 /**
@@ -180,13 +180,13 @@ export function createAuthorPages(baseUrl: string): SeoPage[] {
               </div>
             </div>
             <p class="text-sm text-[#60706D] leading-relaxed">${escapeHtml(a.bio)}</p>
-            <p class="mt-4 text-xs font-medium text-[#879895]">${byAuthor.get(a.id)!.length} articles · <a href="/authors/${a.id}" class="text-[#167D75] font-semibold hover:underline">See all →</a></p>
+            <p class="mt-4 text-xs font-medium text-[#60706D]">${byAuthor.get(a.id)!.length} articles · <a href="/authors/${a.id}" class="text-[#167D75] font-semibold hover:underline">See all →</a></p>
           </article>`,
           ).join('')}
         </div>
         <section class="mt-12 bg-[#FFFFFF] border border-[#DCE3E0] p-6">
           <div class="flex items-center gap-4 mb-3">
-            <img src="/images/authors/nick-rio-founder-320.webp" alt="Nick Rio, Founder and Editor of LivWorthy" width="320" height="320" loading="lazy" decoding="async" class="w-16 h-16 shrink-0 border border-[#DCE3E0] object-cover" />
+            <img src="/images/authors/nick-rio-founder-320.webp" alt="Nick Rio, Founder and Editor of LivWorthy" width="320" height="320" loading="lazy" decoding="async" class="w-16 h-16 shrink-0 border border-[#DCE3E0] rounded-lg object-cover" />
             <h2 class="text-lg font-bold text-[#102A2E]">Reviewed by <a href="/founder" class="hover:text-[#167D75] hover:underline">${EDITOR.name}</a>, ${EDITOR.role}</h2>
           </div>
           <p class="text-sm text-[#60706D] leading-relaxed">Nick founded LivWorthy in 2025 and is the named editor responsible for everything published here — figures, corrections and the calculators behind the guides. How content is researched, checked and corrected is set out in the <a href="/editorial-policy" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2 hover:decoration-[#167D75]">editorial policy</a>; who runs the site is on the <a href="/about" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2 hover:decoration-[#167D75]">about page</a>.</p>
@@ -276,7 +276,7 @@ export function createAuthorPages(baseUrl: string): SeoPage[] {
                 <p class="text-sm text-[#60706D] leading-relaxed">${escapeHtml(a.excerpt)}</p>
               </div>
               <div class="mt-5 pt-4 border-t border-[#E8ECE9] flex items-center justify-between text-xs font-medium">
-                <span class="text-[#879895]">${formatDate(a.date)}</span>
+                <span class="text-[#60706D]">${formatDate(a.date)}</span>
                 <a href="${a.href}" class="text-[#167D75] font-semibold hover:underline">Read →</a>
               </div>
             </article>`,
@@ -290,7 +290,7 @@ export function createAuthorPages(baseUrl: string): SeoPage[] {
             ${AUTHORS.filter((a) => a.id !== author.id)
               .map(
                 (a) =>
-                  `<a href="/authors/${a.id}" class="px-4 py-2 bg-slate-100 text-slate-800 font-medium hover:bg-slate-200">${escapeHtml(a.name)} — ${escapeHtml(a.coverage)}</a>`,
+                  `<a href="/authors/${a.id}" class="px-4 py-2 bg-[#EEF2F0] text-[#1B3A3F] font-medium hover:bg-[#DCE3E0]">${escapeHtml(a.name)} — ${escapeHtml(a.coverage)}</a>`,
               )
               .join('')}
           </div>
@@ -367,7 +367,7 @@ export function createFounderPage(baseUrl: string): SeoPage {
         </nav>
         <header class="mb-10 bg-[#FFFFFF] border border-[#DCE3E0] p-6 sm:p-8">
           <div class="flex items-center gap-4">
-            <picture class="shrink-0"><source type="image/webp" srcset="/images/authors/nick-rio-founder-320.webp 320w, /images/authors/nick-rio-founder.webp 640w" sizes="160px" /><img src="/images/authors/nick-rio-founder.jpg" alt="Nick Rio, Founder and Editor of LivWorthy" width="640" height="640" fetchpriority="high" decoding="async" class="w-32 h-32 sm:w-40 sm:h-40 border border-[#DCE3E0] object-cover" /></picture>
+            <picture class="shrink-0"><source type="image/webp" srcset="/images/authors/nick-rio-founder-320.webp 320w, /images/authors/nick-rio-founder.webp 640w" sizes="160px" /><img src="/images/authors/nick-rio-founder.jpg" alt="Nick Rio, Founder and Editor of LivWorthy" width="640" height="640" fetchpriority="high" decoding="async" class="w-32 h-32 sm:w-40 sm:h-40 border border-[#DCE3E0] rounded-xl object-cover" /></picture>
             <div>
               <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight">${EDITOR.name}</h1>
               <p class="text-sm font-semibold text-[#167D75] uppercase tracking-wide mt-1">${EDITOR.role}, LivWorthy</p>
@@ -401,7 +401,7 @@ export function createFounderPage(baseUrl: string): SeoPage {
                   <p class="text-xs font-semibold text-[#167D75] uppercase tracking-wide mt-0.5">${escapeHtml(a.coverage)}</p>
                 </div>
               </div>
-              <p class="text-xs font-medium text-[#879895]">${byAuthor.get(a.id)!.length} articles · <a href="/authors/${a.id}" class="text-[#167D75] font-semibold hover:underline">See all →</a></p>
+              <p class="text-xs font-medium text-[#60706D]">${byAuthor.get(a.id)!.length} articles · <a href="/authors/${a.id}" class="text-[#167D75] font-semibold hover:underline">See all →</a></p>
             </article>`,
             ).join('')}
           </div>
@@ -414,7 +414,7 @@ export function createFounderPage(baseUrl: string): SeoPage {
             ${socials
               .map(
                 ([n, u]) =>
-                  `<a href="${u}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-slate-100 text-slate-800 font-medium hover:bg-slate-200">${n}</a>`,
+                  `<a href="${u}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-[#EEF2F0] text-[#1B3A3F] font-medium hover:bg-[#DCE3E0]">${n}</a>`,
               )
               .join('')}
           </div>

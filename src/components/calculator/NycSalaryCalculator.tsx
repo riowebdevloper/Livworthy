@@ -138,8 +138,8 @@ export const NycSalaryCalculator: React.FC<NycSalaryCalculatorProps> = ({
 
       {/* Top Results Metric Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 mb-6">
-        <div className="p-3.5 bg-teal-50/70 border border-teal-200 rounded-xl">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-teal-900 block">
+        <div className="p-3.5 bg-[#E8F3F1]/70 border border-[#BCE1DC] rounded-xl">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#0D524D] block">
             Monthly Take-Home
           </span>
           <span className="text-xl sm:text-2xl font-black text-[#167D75] mt-1 block">
@@ -240,12 +240,12 @@ export const NycSalaryCalculator: React.FC<NycSalaryCalculatorProps> = ({
               <td className="p-3 text-rose-700">${(result.totalTaxMajor / 12).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
               <td className="p-3 text-rose-700">{result.effectiveRate.toFixed(1)}%</td>
             </tr>
-            <tr className="bg-teal-50/50 font-bold text-[#167D75]">
+            <tr className="bg-[#E8F3F1]/50 font-bold text-[#167D75]">
               <td className="p-3">{dict.salaryAfterTax.netTakeHome}</td>
-              <td className="p-3 text-teal-800">{dict.salaryAfterTax.subheadline}</td>
+              <td className="p-3 text-[#0D524D]">{dict.salaryAfterTax.subheadline}</td>
               <td className="p-3 text-xl">${result.netAnnualMajor.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
               <td className="p-3 text-xl">${result.netMonthlyMajor.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
-              <td className="p-3 text-teal-800">{(100 - result.effectiveRate).toFixed(1)}%</td>
+              <td className="p-3 text-[#0D524D]">{(100 - result.effectiveRate).toFixed(1)}%</td>
             </tr>
           </tbody>
         </table>

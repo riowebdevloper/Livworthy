@@ -104,11 +104,11 @@ function otherSectionsNav(current: ContentSection): string {
             ${others
               .map(
                 (s) =>
-                  `<a href="/${s.slug}" class="px-4 py-2 bg-slate-100 text-slate-800 font-medium hover:bg-slate-200">${escapeHtml(s.navLabel)}</a>`,
+                  `<a href="/${s.slug}" class="px-4 py-2 bg-[#EEF2F0] text-[#1B3A3F] font-medium hover:bg-[#DCE3E0]">${escapeHtml(s.navLabel)}</a>`,
               )
               .join('')}
-            <a href="/blog" class="px-4 py-2 bg-slate-100 text-slate-800 font-medium hover:bg-slate-200">Blog</a>
-            <a href="/salary-after-tax" class="px-4 py-2 bg-teal-700 text-white font-medium hover:bg-teal-800">Salary After Tax Calculator</a>
+            <a href="/blog" class="px-4 py-2 bg-[#EEF2F0] text-[#1B3A3F] font-medium hover:bg-[#DCE3E0]">Blog</a>
+            <a href="/salary-after-tax" class="px-4 py-2 bg-[#167D75] text-white font-medium hover:bg-[#0D524D]">Salary After Tax Calculator</a>
           </div>
         </section>`;
 }
@@ -250,7 +250,7 @@ function createLifeStagesPage(baseUrl: string): SeoPage {
               ${stage.links
                 .map(
                   (l, i) =>
-                    `<a href="${l.href}" class="px-4 py-2 ${i === 0 ? 'bg-teal-700 text-white hover:bg-teal-800' : 'bg-slate-100 text-slate-800 hover:bg-slate-200'} font-medium">${escapeHtml(l.label)}</a>`,
+                    `<a href="${l.href}" class="px-4 py-2 ${i === 0 ? 'bg-[#167D75] text-white hover:bg-[#0D524D]' : 'bg-[#EEF2F0] text-[#1B3A3F] hover:bg-[#DCE3E0]'} font-medium">${escapeHtml(l.label)}</a>`,
                 )
                 .join('')}
             </div>
@@ -263,10 +263,10 @@ function createLifeStagesPage(baseUrl: string): SeoPage {
           <div class="flex flex-wrap gap-2 text-sm">
             ${CONTENT_SECTIONS.map(
               (s) =>
-                `<a href="/${s.slug}" class="px-4 py-2 bg-slate-100 text-slate-800 font-medium hover:bg-slate-200">${escapeHtml(s.navLabel)}</a>`,
+                `<a href="/${s.slug}" class="px-4 py-2 bg-[#EEF2F0] text-[#1B3A3F] font-medium hover:bg-[#DCE3E0]">${escapeHtml(s.navLabel)}</a>`,
             ).join('')}
-            <a href="/blog" class="px-4 py-2 bg-slate-100 text-slate-800 font-medium hover:bg-slate-200">Blog</a>
-            <a href="/tools" class="px-4 py-2 bg-teal-700 text-white font-medium hover:bg-teal-800">All Calculators</a>
+            <a href="/blog" class="px-4 py-2 bg-[#EEF2F0] text-[#1B3A3F] font-medium hover:bg-[#DCE3E0]">Blog</a>
+            <a href="/tools" class="px-4 py-2 bg-[#167D75] text-white font-medium hover:bg-[#0D524D]">All Calculators</a>
           </div>
         </section>
       </main>
@@ -342,12 +342,9 @@ function createSectionHubPage(baseUrl: string, section: ContentSection): SeoPage
         </nav>
 
         <header class="mb-10">
-          <div class="inline-flex items-center space-x-2 px-3 py-1 bg-[#E8F3F1] border border-[#BCE1DC] text-xs font-semibold text-[#167D75] mb-3">
-            <span>LivWorthy ${escapeHtml(section.navLabel)}</span>
-            <span>•</span>
-            <span>Verified figures, sourced at every claim</span>
-            <span>•</span>
-            <span>By LivWorthy • Last updated ${sorted[0] ? formatDate(sorted[0].date) : 'December 12, 2026'}</span>
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="inline-flex items-center px-3 py-1 bg-[#E8F3F1] border border-[#BCE1DC] text-xs font-semibold text-[#167D75]">${escapeHtml(section.navLabel)}</span>
+            <span class="text-xs text-[#60706D]">Verified figures, sourced at every claim · By LivWorthy · Last updated ${sorted[0] ? formatDate(sorted[0].date) : 'December 12, 2026'}</span>
           </div>
           <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight">${escapeHtml(section.heading)}</h1>
           ${section.intro
@@ -384,7 +381,7 @@ function createSectionHubPage(baseUrl: string, section: ContentSection): SeoPage
                 <p class="text-sm text-[#60706D] leading-relaxed mb-4">${escapeHtml(a.excerpt)}</p>
               </div>
               <div class="mt-6 pt-4 border-t border-[#E8ECE9] flex items-center justify-between text-xs font-medium">
-                <span class="text-[#879895]">By ${escapeHtml(authorForSectionArticle(section.slug, a.slug, a.authorId).name)} • ${formatDate(a.date)} • ${a.readingMinutes} min read</span>
+                <span class="text-[#60706D]">By ${escapeHtml(authorForSectionArticle(section.slug, a.slug, a.authorId).name)} • ${formatDate(a.date)} • ${a.readingMinutes} min read</span>
                 <a href="/${section.slug}/${a.slug}" class="text-[#167D75] font-semibold hover:underline inline-flex items-center space-x-1">
                   <span>Read guide</span>
                   <span>→</span>
@@ -424,10 +421,10 @@ function createSectionHubPage(baseUrl: string, section: ContentSection): SeoPage
             with your take-home pay, then see what that salary needs to cover where you live.
           </p>
           <div class="flex flex-wrap gap-2 text-sm">
-            <a href="/salary-after-tax" class="px-4 py-2 bg-teal-700 text-white font-medium hover:bg-teal-800">Salary After Tax Calculator</a>
-            <a href="/salary-needed" class="px-4 py-2 bg-slate-100 text-slate-800 font-medium hover:bg-slate-200">Salary Needed Calculator</a>
-            <a href="/cost-of-living" class="px-4 py-2 bg-slate-100 text-slate-800 font-medium hover:bg-slate-200">Cost of Living Calculator</a>
-            <a href="/guides" class="px-4 py-2 bg-slate-100 text-slate-800 font-medium hover:bg-slate-200">City Salary Guides</a>
+            <a href="/salary-after-tax" class="px-4 py-2 bg-[#167D75] text-white font-medium hover:bg-[#0D524D]">Salary After Tax Calculator</a>
+            <a href="/salary-needed" class="px-4 py-2 bg-[#EEF2F0] text-[#1B3A3F] font-medium hover:bg-[#DCE3E0]">Salary Needed Calculator</a>
+            <a href="/cost-of-living" class="px-4 py-2 bg-[#EEF2F0] text-[#1B3A3F] font-medium hover:bg-[#DCE3E0]">Cost of Living Calculator</a>
+            <a href="/guides" class="px-4 py-2 bg-[#EEF2F0] text-[#1B3A3F] font-medium hover:bg-[#DCE3E0]">City Salary Guides</a>
           </div>
         </section>
 
@@ -555,7 +552,7 @@ function createSectionArticlePage(
         <header class="mb-10">
           <div class="flex flex-wrap items-center gap-2 mb-3">
             <span class="inline-flex items-center px-3 py-1 bg-[#E8F3F1] border border-[#BCE1DC] text-xs font-semibold text-[#167D75]">${escapeHtml(article.category)}</span>
-            <span class="text-xs text-[#879895]">Published ${formatDate(article.date)} • Last updated ${formatDate(article.date)} • ${article.readingMinutes} min read</span>
+            <span class="text-xs text-[#60706D]">Published ${formatDate(article.date)} • Last updated ${formatDate(article.date)} • ${article.readingMinutes} min read</span>
           </div>
           <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight">${escapeHtml(article.title)}</h1>
           <p class="mt-3 text-base text-[#60706D] leading-relaxed">${escapeHtml(article.excerpt)}</p>
@@ -572,7 +569,7 @@ function createSectionArticlePage(
           <div class="bg-[#FFFFFF] border border-[#DCE3E0] p-5">
             <div class="text-[11px] font-bold text-[#60706D] tracking-wide uppercase">${escapeHtml(s.label)}</div>
             <div class="text-xl font-extrabold text-[#102A2E] mt-1">${escapeHtml(s.value)}</div>
-            ${s.note ? `<div class="text-xs text-[#879895] mt-1">${escapeHtml(s.note)}</div>` : ''}
+            ${s.note ? `<div class="text-xs text-[#60706D] mt-1">${escapeHtml(s.note)}</div>` : ''}
           </div>`,
             )
             .join('')}
@@ -630,8 +627,8 @@ function createSectionArticlePage(
                 (r, i) =>
                   `<a href="${r.href}" class="px-4 py-2 ${
                     i === 0
-                      ? 'bg-teal-700 text-white hover:bg-teal-800'
-                      : 'bg-slate-100 text-slate-800 hover:bg-slate-200'
+                      ? 'bg-[#167D75] text-white hover:bg-[#0D524D]'
+                      : 'bg-[#EEF2F0] text-[#1B3A3F] hover:bg-[#DCE3E0]'
                   } font-medium">${escapeHtml(r.label)}</a>`,
               )
               .join('')}
@@ -640,7 +637,7 @@ function createSectionArticlePage(
             : ''
         }
 
-        <footer class="mt-12 pt-6 border-t border-slate-200 flex flex-wrap gap-4 text-xs font-semibold text-teal-800">
+        <footer class="mt-12 pt-6 border-t border-[#DCE3E0] flex flex-wrap gap-4 text-xs font-semibold text-[#0D524D]">
           <a href="/${section.slug}" class="hover:underline">← All ${escapeHtml(section.navLabel)} guides</a>
           <a href="/methodology" class="hover:underline">Calculation Methodology →</a>
           <a href="/sources" class="hover:underline">Evidence Registry &amp; Primary Sources →</a>

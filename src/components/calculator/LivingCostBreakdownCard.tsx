@@ -117,7 +117,7 @@ export const LivingCostBreakdownCard: React.FC<LivingCostBreakdownCardProps> = (
           col.dataFreshness === 'STALE'
             ? 'border-red-200 bg-red-50 text-red-900'
             : col.dataFreshness === 'UNKNOWN'
-              ? 'border-slate-200 bg-slate-50 text-slate-900'
+              ? 'border-[#DCE3E0] bg-[#F7F8F5] text-[#102A2E]'
               : 'border-amber-200 bg-amber-50 text-amber-900'
         }`}>
           <div className="flex items-start gap-2">

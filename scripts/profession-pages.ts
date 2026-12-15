@@ -1,4 +1,5 @@
 import { PROFESSIONS, ProfessionProfile } from '../src/data/professions';
+import { wrapArticleBody } from './article-rails';
 import type { SeoPage } from './seo-generators-content';
 import { shareDownloadUi } from './share-ui';
 import { newsletterBlock } from './adopt-pages';
@@ -170,7 +171,7 @@ function createProfessionHubPage(baseUrl: string, p: ProfessionProfile): SeoPage
         <header class="mb-10">
           <div class="flex flex-wrap items-center gap-2 mb-3">
             <span class="inline-flex items-center px-3 py-1 bg-[#E8F3F1] border border-[#BCE1DC] text-xs font-semibold text-[#167D75]">Profession Salary Guide</span>
-            <span class="text-xs text-[#879895]">By LivWorthy • Sources last checked ${escapeHtml(p.sourcesLastChecked)}</span>
+            <span class="text-xs text-[#60706D]">By LivWorthy • Sources last checked ${escapeHtml(p.sourcesLastChecked)}</span>
           </div>
           <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight">${escapeHtml(p.name)} salary after tax: what the median really leaves you</h1>
           <p class="mt-4 text-base text-[#334D4A] leading-relaxed">
@@ -188,22 +189,22 @@ function createProfessionHubPage(baseUrl: string, p: ProfessionProfile): SeoPage
           <div class="bg-[#FFFFFF] border border-[#DCE3E0] p-5">
             <div class="text-[11px] font-bold text-[#60706D] tracking-wide uppercase">Median pay (${escapeHtml(p.wageVintage)})</div>
             <div class="text-xl font-extrabold text-[#102A2E] mt-1">${usd(p.medianAnnual)} / year</div>
-            <div class="text-xs text-[#879895] mt-1">BLS OEWS, SOC ${escapeHtml(p.soc)}</div>
+            <div class="text-xs text-[#60706D] mt-1">BLS OEWS, SOC ${escapeHtml(p.soc)}</div>
           </div>
           <div class="bg-[#FFFFFF] border border-[#DCE3E0] p-5">
             <div class="text-[11px] font-bold text-[#60706D] tracking-wide uppercase">Middle half earn</div>
             <div class="text-xl font-extrabold text-[#102A2E] mt-1">${usd(p.p25Annual)}–${usd(p.p75Annual)}</div>
-            <div class="text-xs text-[#879895] mt-1">25th–75th percentile, BLS OEWS ${escapeHtml(p.wageVintage)}</div>
+            <div class="text-xs text-[#60706D] mt-1">25th–75th percentile, BLS OEWS ${escapeHtml(p.wageVintage)}</div>
           </div>
           <div class="bg-[#FFFFFF] border border-[#DCE3E0] p-5">
             <div class="text-[11px] font-bold text-[#60706D] tracking-wide uppercase">Take-home on the median</div>
             <div class="text-xl font-extrabold text-[#102A2E] mt-1">${usd(netMin)}–${usd(netMax)} / mo</div>
-            <div class="text-xs text-[#879895] mt-1">Single filer, ${US_FEDERAL_EXAMPLE.taxYear} federal + state tax, 10 verified states</div>
+            <div class="text-xs text-[#60706D] mt-1">Single filer, ${US_FEDERAL_EXAMPLE.taxYear} federal + state tax, 10 verified states</div>
           </div>
           <div class="bg-[#FFFFFF] border border-[#DCE3E0] p-5">
             <div class="text-[11px] font-bold text-[#60706D] tracking-wide uppercase">Best of the 10 states</div>
             <div class="text-xl font-extrabold text-[#102A2E] mt-1">${escapeHtml(best.stateName)}: ${usd(best.left)} left</div>
-            <div class="text-xs text-[#879895] mt-1">After ${escapeHtml(best.metro)} rent benchmark of ${usd(best.rent)}/mo</div>
+            <div class="text-xs text-[#60706D] mt-1">After ${escapeHtml(best.metro)} rent benchmark of ${usd(best.rent)}/mo</div>
           </div>
         </section>
 
@@ -227,7 +228,7 @@ function createProfessionHubPage(baseUrl: string, p: ProfessionProfile): SeoPage
               </thead>
               <tbody>
                 <tr class="border-t border-[#E8ECE9]"><td class="px-4 py-2 text-[#334D4A]">25th percentile (lower quarter)</td><td class="px-4 py-2 text-right font-semibold">${usd(p.p25Annual)}</td><td class="px-4 py-2 text-right">${usd(p.p25Annual / 12)}</td></tr>
-                <tr class="border-t border-[#E8ECE9] bg-slate-50"><td class="px-4 py-2 text-[#334D4A]"><strong>Median (typical)</strong></td><td class="px-4 py-2 text-right font-semibold">${usd(p.medianAnnual)}</td><td class="px-4 py-2 text-right">${usd(p.medianAnnual / 12)}</td></tr>
+                <tr class="border-t border-[#E8ECE9] bg-[#F7F8F5]"><td class="px-4 py-2 text-[#334D4A]"><strong>Median (typical)</strong></td><td class="px-4 py-2 text-right font-semibold">${usd(p.medianAnnual)}</td><td class="px-4 py-2 text-right">${usd(p.medianAnnual / 12)}</td></tr>
                 <tr class="border-t border-[#E8ECE9]"><td class="px-4 py-2 text-[#334D4A]">75th percentile (upper quarter)</td><td class="px-4 py-2 text-right font-semibold">${usd(p.p75Annual)}</td><td class="px-4 py-2 text-right">${usd(p.p75Annual / 12)}</td></tr>
               </tbody>
             </table>
@@ -264,8 +265,8 @@ function createProfessionHubPage(baseUrl: string, p: ProfessionProfile): SeoPage
                 ${cuts
                   .map(
                     (c, i) => `
-                <tr class="border-t border-[#E8ECE9] ${i % 2 ? 'bg-slate-50' : ''}">
-                  <td class="px-4 py-2 text-[#334D4A]"><a href="/states/${c.slug}" class="text-[#167D75] font-medium hover:underline">${escapeHtml(c.stateName)}</a> <span class="text-[#879895]">(${escapeHtml(c.metro)})</span></td>
+                <tr class="border-t border-[#E8ECE9] ${i % 2 ? 'bg-[#F7F8F5]' : ''}">
+                  <td class="px-4 py-2 text-[#334D4A]"><a href="/states/${c.slug}" class="text-[#167D75] font-medium hover:underline">${escapeHtml(c.stateName)}</a> <span class="text-[#60706D]">(${escapeHtml(c.metro)})</span></td>
                   <td class="px-4 py-2 text-right font-semibold">${usd(c.netMonthly)}</td>
                   <td class="px-4 py-2 text-right">${usd(c.rent)}</td>
                   <td class="px-4 py-2 text-right">${c.rentSharePct.toFixed(0)}%</td>
@@ -313,23 +314,22 @@ function createProfessionHubPage(baseUrl: string, p: ProfessionProfile): SeoPage
           <h2 class="text-lg font-bold text-[#102A2E] mb-1">Also see — ye bhi dekh lo</h2>
           <p class="text-sm text-[#60706D] mb-4">Run your own offer through the calculators, then compare professions and cities.</p>
           <div class="flex flex-wrap gap-2 text-sm">
-            <a href="/salary-after-tax" class="px-4 py-2 bg-teal-700 text-white font-medium hover:bg-teal-800">Salary After Tax Calculator</a>
-            <a href="/salary-needed" class="px-4 py-2 bg-slate-100 text-slate-800 font-medium hover:bg-slate-200">Salary Needed Calculator</a>
-            <a href="/tools/salary-vs-city-fit" class="px-4 py-2 bg-slate-100 text-slate-800 font-medium hover:bg-slate-200">Salary vs City Fit Tool</a>
-            <a href="/jobs" class="px-4 py-2 bg-slate-100 text-slate-800 font-medium hover:bg-slate-200">Jobs &amp; Career Guides</a>
-            <a href="/professions" class="px-4 py-2 bg-slate-100 text-slate-800 font-medium hover:bg-slate-200">All Profession Salaries</a>
+            <a href="/salary-after-tax" class="px-4 py-2 bg-[#167D75] text-white font-medium hover:bg-[#0D524D]">Salary After Tax Calculator</a>
+            <a href="/salary-needed" class="px-4 py-2 bg-[#EEF2F0] text-[#1B3A3F] font-medium hover:bg-[#DCE3E0]">Salary Needed Calculator</a>
+            <a href="/tools/salary-vs-city-fit" class="px-4 py-2 bg-[#EEF2F0] text-[#1B3A3F] font-medium hover:bg-[#DCE3E0]">Salary vs City Fit Tool</a>
+            <a href="/jobs" class="px-4 py-2 bg-[#EEF2F0] text-[#1B3A3F] font-medium hover:bg-[#DCE3E0]">Jobs &amp; Career Guides</a>
+            <a href="/professions" class="px-4 py-2 bg-[#EEF2F0] text-[#1B3A3F] font-medium hover:bg-[#DCE3E0]">All Profession Salaries</a>
             ${related
               .map(
                 (r) =>
-                  `<a href="/professions/${r.slug}" class="px-4 py-2 bg-slate-100 text-slate-800 font-medium hover:bg-slate-200">${escapeHtml(r.name)} Salary</a>`,
+                  `<a href="/professions/${r.slug}" class="px-4 py-2 bg-[#EEF2F0] text-[#1B3A3F] font-medium hover:bg-[#DCE3E0]">${escapeHtml(r.name)} Salary</a>`,
               )
               .join('')}
           </div>
         </section>
 
-        <div class="mb-12">${newsletterBlock()}</div>
 
-        <footer class="pt-6 border-t border-slate-200 flex flex-wrap gap-4 text-xs font-semibold text-teal-800">
+        <footer class="pt-6 border-t border-[#DCE3E0] flex flex-wrap gap-4 text-xs font-semibold text-[#0D524D]">
           <a href="/professions" class="hover:underline">← All profession salaries</a>
           <a href="/methodology" class="hover:underline">Calculation Methodology →</a>
           <a href="/sources" class="hover:underline">Evidence Registry &amp; Primary Sources →</a>
@@ -337,7 +337,6 @@ function createProfessionHubPage(baseUrl: string, p: ProfessionProfile): SeoPage
         </footer>
       </main>
     </div>
-    ${shareDownloadUi()}
   `;
 
   return {
@@ -346,7 +345,7 @@ function createProfessionHubPage(baseUrl: string, p: ProfessionProfile): SeoPage
     title,
     description,
     robots: 'index, follow',
-    bodyContent: body,
+    bodyContent: wrapArticleBody(`/professions/${p.slug}`, body) + shareDownloadUi(),
     structuredData,
     changefreq: 'monthly',
     priority: 0.8,
@@ -435,10 +434,10 @@ function createProfessionsIndexPage(baseUrl: string): SeoPage {
         <section class="mt-12 bg-[#FFFFFF] border border-[#DCE3E0] p-6">
           <h2 class="text-lg font-bold text-[#102A2E] mb-3">Prefer your own numbers?</h2>
           <div class="flex flex-wrap gap-2 text-sm">
-            <a href="/salary-after-tax" class="px-4 py-2 bg-teal-700 text-white font-medium hover:bg-teal-800">Salary After Tax Calculator</a>
-            <a href="/jobs" class="px-4 py-2 bg-slate-100 text-slate-800 font-medium hover:bg-slate-200">Jobs &amp; Career Guides</a>
-            <a href="/salary-vs-city" class="px-4 py-2 bg-slate-100 text-slate-800 font-medium hover:bg-slate-200">Salary vs City</a>
-            <a href="/states" class="px-4 py-2 bg-slate-100 text-slate-800 font-medium hover:bg-slate-200">US States After Tax</a>
+            <a href="/salary-after-tax" class="px-4 py-2 bg-[#167D75] text-white font-medium hover:bg-[#0D524D]">Salary After Tax Calculator</a>
+            <a href="/jobs" class="px-4 py-2 bg-[#EEF2F0] text-[#1B3A3F] font-medium hover:bg-[#DCE3E0]">Jobs &amp; Career Guides</a>
+            <a href="/salary-vs-city" class="px-4 py-2 bg-[#EEF2F0] text-[#1B3A3F] font-medium hover:bg-[#DCE3E0]">Salary vs City</a>
+            <a href="/states" class="px-4 py-2 bg-[#EEF2F0] text-[#1B3A3F] font-medium hover:bg-[#DCE3E0]">US States After Tax</a>
           </div>
         </section>
         <div class="mt-12">${newsletterBlock()}</div>

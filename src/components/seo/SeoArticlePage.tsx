@@ -190,7 +190,7 @@ export const SeoArticlePage: React.FC<SeoArticlePageProps> = ({
           <button
             type="button"
             onClick={onNavigateHome}
-            className="hover:text-[#167D75] font-medium transition-colors cursor-pointer flex items-center px-1.5 py-0.5 rounded hover:bg-slate-100"
+            className="hover:text-[#167D75] font-medium transition-colors cursor-pointer flex items-center px-1.5 py-0.5 rounded hover:bg-[#EEF2F0]"
             title={dict.accessibility.navigateHomeTitle}
           >
             <Home className="w-3.5 h-3.5 mr-1 text-[#167D75]" />
@@ -202,7 +202,7 @@ export const SeoArticlePage: React.FC<SeoArticlePageProps> = ({
           <button
             type="button"
             onClick={() => handleCountryFilterSelect(country.id)}
-            className="hover:text-[#167D75] font-medium transition-colors cursor-pointer px-1.5 py-0.5 rounded hover:bg-slate-100"
+            className="hover:text-[#167D75] font-medium transition-colors cursor-pointer px-1.5 py-0.5 rounded hover:bg-[#EEF2F0]"
             title={country.name}
           >
             <span>{country.name}</span>
@@ -220,7 +220,7 @@ export const SeoArticlePage: React.FC<SeoArticlePageProps> = ({
                     handleCountryFilterSelect(country.id);
                   }
                 }}
-                className="hover:text-[#167D75] font-medium transition-colors cursor-pointer px-1.5 py-0.5 rounded hover:bg-slate-100"
+                className="hover:text-[#167D75] font-medium transition-colors cursor-pointer px-1.5 py-0.5 rounded hover:bg-[#EEF2F0]"
                 title={region.name}
               >
                 <span>{region.name}</span>
@@ -233,7 +233,7 @@ export const SeoArticlePage: React.FC<SeoArticlePageProps> = ({
           <button
             type="button"
             onClick={() => onNavigateCity(city.id)}
-            className="hover:text-[#167D75] font-medium transition-colors cursor-pointer px-1.5 py-0.5 rounded hover:bg-slate-100"
+            className="hover:text-[#167D75] font-medium transition-colors cursor-pointer px-1.5 py-0.5 rounded hover:bg-[#EEF2F0]"
             title={city.name}
           >
             <span>{city.name}</span>
@@ -270,14 +270,14 @@ export const SeoArticlePage: React.FC<SeoArticlePageProps> = ({
         </div>
 
         {/* Country Filter Pills */}
-        <div className="flex flex-wrap gap-1.5 pt-1 border-t border-slate-100">
+        <div className="flex flex-wrap gap-1.5 pt-1 border-t border-[#EEF2F0]">
           <button
             type="button"
             onClick={() => setSelectedCountryFilter('ALL')}
             className={`px-2.5 py-1 rounded-none text-xs font-semibold transition-colors cursor-pointer ${
               selectedCountryFilter === 'ALL'
                 ? 'bg-[#102A2E] text-white shadow-2xs'
-                : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                : 'bg-[#EEF2F0] hover:bg-[#DCE3E0] text-[#334D4A]'
             }`}
           >
             All Countries ({POPULAR_GUIDES_LIST.length})
@@ -294,7 +294,7 @@ export const SeoArticlePage: React.FC<SeoArticlePageProps> = ({
                 className={`px-2.5 py-1 rounded-none text-xs font-medium transition-colors cursor-pointer ${
                   isSelected
                     ? 'bg-[#167D75] text-white shadow-2xs'
-                    : 'bg-slate-100 hover:bg-[#DDF2EC] hover:text-[#0D524D] text-slate-700'
+                    : 'bg-[#EEF2F0] hover:bg-[#DDF2EC] hover:text-[#0D524D] text-[#334D4A]'
                 }`}
               >
                 {cName} ({count})
@@ -315,7 +315,7 @@ export const SeoArticlePage: React.FC<SeoArticlePageProps> = ({
                 className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer flex items-center space-x-1 ${
                   isCurrent
                     ? 'bg-[#167D75] text-white shadow-xs font-bold ring-2 ring-[#167D75]/20'
-                    : 'bg-slate-50 hover:bg-[#DDF2EC] hover:text-[#0D524D] border border-slate-200 text-slate-700'
+                    : 'bg-[#F7F8F5] hover:bg-[#DDF2EC] hover:text-[#0D524D] border border-[#DCE3E0] text-[#334D4A]'
                 }`}
                 title={g.title}
               >
@@ -377,7 +377,7 @@ export const SeoArticlePage: React.FC<SeoArticlePageProps> = ({
           <button
             type="button"
             onClick={onOpenCustomizer}
-            className="inline-flex items-center text-xs font-semibold px-3 py-1.5 rounded-lg border border-[#DCE3E0] bg-white hover:bg-slate-50 text-[#102A2E] transition-colors cursor-pointer"
+            className="inline-flex items-center text-xs font-semibold px-3 py-1.5 rounded-lg border border-[#DCE3E0] bg-white hover:bg-[#F7F8F5] text-[#102A2E] transition-colors cursor-pointer"
           >
             Customize Household & Tax Profile
           </button>
@@ -425,7 +425,7 @@ export const SeoArticlePage: React.FC<SeoArticlePageProps> = ({
       <div className="bg-[#102A2E] text-white p-6 sm:p-8 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
         <div>
           <h3 className="text-lg font-bold">{dict.nav.relocation}</h3>
-          <p className="text-xs text-slate-300 mt-1">
+          <p className="text-xs text-[#C7D8D4] mt-1">
             {dict.compare.subheadline}
           </p>
         </div>
@@ -479,7 +479,7 @@ export const SeoArticlePage: React.FC<SeoArticlePageProps> = ({
                     <span className="text-[10px] font-bold uppercase tracking-wider text-[#167D75] block">
                       {guideCity.name}, {guideCountry}
                     </span>
-                    <span className="text-[10px] text-slate-600 font-medium">
+                    <span className="text-[10px] text-[#60706D] font-medium">
                       {g.currency}
                     </span>
                   </div>
@@ -487,8 +487,8 @@ export const SeoArticlePage: React.FC<SeoArticlePageProps> = ({
                     {g.title}
                   </span>
                 </div>
-                <div className="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-                  <span className="font-semibold text-slate-700">Gross: {g.currency} {g.salaryMajor.toLocaleString()}</span>
+                <div className="mt-3 pt-2 border-t border-[#EEF2F0] flex items-center justify-between text-xs text-[#60706D]">
+                  <span className="font-semibold text-[#334D4A]">Gross: {g.currency} {g.salaryMajor.toLocaleString()}</span>
                   <ArrowRight className="w-3.5 h-3.5 text-[#167D75] opacity-0 group-hover:opacity-100 transition-opacity" />
                 </div>
               </button>

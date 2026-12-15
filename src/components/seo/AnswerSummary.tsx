@@ -38,9 +38,9 @@ export const AnswerSummary: React.FC<AnswerSummaryProps> = ({
   if (!outcome) {
     return (
       <section className="p-6 bg-white border border-[#DCE3E0] rounded-2xl animate-pulse">
-        <div className="h-5 bg-slate-200 rounded w-1/3 mb-4"></div>
-        <div className="h-4 bg-slate-200 rounded w-full mb-2"></div>
-        <div className="h-4 bg-slate-200 rounded w-5/6"></div>
+        <div className="h-5 bg-[#DCE3E0] rounded w-1/3 mb-4"></div>
+        <div className="h-4 bg-[#DCE3E0] rounded w-full mb-2"></div>
+        <div className="h-4 bg-[#DCE3E0] rounded w-5/6"></div>
       </section>
     );
   }
@@ -84,20 +84,20 @@ export const AnswerSummary: React.FC<AnswerSummaryProps> = ({
       className="p-6 sm:p-7 bg-white border-l-4 border-l-[#167D75] border border-[#DCE3E0] rounded-2xl shadow-xs space-y-5"
     >
       {/* 1. Clear Question Anchor */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EEF2F0] pb-3">
         <div className="flex items-center space-x-2">
           <span className="px-2 py-0.5 bg-[#DDF2EC] text-[#0D524D] text-[11px] font-bold uppercase tracking-wider rounded">
             Quick answer
           </span>
-          <span className="text-xs text-slate-500 font-medium">Question:</span>
+          <span className="text-xs text-[#60706D] font-medium">Question:</span>
         </div>
-        <div className="text-xs text-slate-500 flex items-center space-x-2">
+        <div className="text-xs text-[#60706D] flex items-center space-x-2">
           <span className="flex items-center gap-1">
             <Calendar className="w-3.5 h-3.5 text-[#167D75]" />
             Tax Year: <strong>{taxYear}</strong>
           </span>
           <span>•</span>
-          <span className="text-teal-700 font-semibold">
+          <span className="text-[#167D75] font-semibold">
             {outcome.tax.status === 'TAX_CALCULATION_UNAVAILABLE'
               ? 'Tax Schedule Under Verification'
               : taxRuleVersion}
@@ -116,7 +116,7 @@ export const AnswerSummary: React.FC<AnswerSummaryProps> = ({
             <p>
               <strong>{headlineSummary}</strong> {`For a ${grossFormatted} gross salary in ${cityName}, statutory personal income tax schedules are currently undergoing official verification. In accordance with LivWorthy's Data Integrity Charter, net take-home pay is not approximated or estimated without verified statutory schedules.`}
             </p>
-            <p className="text-slate-700 text-xs sm:text-sm">
+            <p className="text-[#334D4A] text-xs sm:text-sm">
               {`Local baseline rent benchmarks are estimated at ${rentMonthlyFormatted}/month (${rentAnnualFormatted}/year) and essential household necessities at ${livingCostsMonthlyFormatted}/month (${livingCostsAnnualFormatted}/year). Uncommitted savings capacity will be determined once official statutory tax brackets are verified.`}
             </p>
           </>
@@ -125,13 +125,13 @@ export const AnswerSummary: React.FC<AnswerSummaryProps> = ({
             <p>
               <strong>{headlineSummary}</strong> {`A ${grossFormatted} gross salary in ${cityName} produces an estimated ${netAnnualFormatted} in annual statutory take-home pay (approximately ${netMonthlyFormatted}/month) under ${taxYear} statutory schedules (an effective deduction rate of ${effectiveRate}%).`}
             </p>
-            <p className="text-slate-700 text-xs sm:text-sm">
+            <p className="text-[#334D4A] text-xs sm:text-sm">
               {`After accounting for an assumed baseline rent of ${rentMonthlyFormatted}/month (${rentAnnualFormatted}/year) and essential household necessities of ${livingCostsMonthlyFormatted}/month, approximately ${disposableMonthlyFormatted}/month (${disposableAnnualFormatted}/year) remains as uncommitted disposable savings capacity.`}
             </p>
           </>
         )}
         {lifestyleContext && (
-          <p className="text-xs text-slate-600 italic pt-1">
+          <p className="text-xs text-[#60706D] italic pt-1">
             {lifestyleContext}
           </p>
         )}
@@ -139,23 +139,23 @@ export const AnswerSummary: React.FC<AnswerSummaryProps> = ({
 
       {/* 3. Machine-Readable Semantic Fact Table */}
       <div className="overflow-x-auto pt-2">
-        <table className="w-full text-left text-xs border-collapse border border-slate-200 rounded-xl overflow-hidden">
+        <table className="w-full text-left text-xs border-collapse border border-[#DCE3E0] rounded-xl overflow-hidden">
           <thead>
-            <tr className="bg-slate-50 text-slate-700 font-bold border-b border-slate-200">
+            <tr className="bg-[#F7F8F5] text-[#334D4A] font-bold border-b border-[#DCE3E0]">
               <th className="py-2.5 px-3">{dict.common.action}</th>
               <th className="py-2.5 px-3">{dict.common.annual}</th>
               <th className="py-2.5 px-3">{dict.common.monthly}</th>
               <th className="py-2.5 px-3">{dict.common.evidence}</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100 text-slate-800">
+          <tbody className="divide-y divide-[#EEF2F0] text-[#1B3A3F]">
             <tr>
               <td className="py-2 px-3 font-semibold text-[#102A2E]">{dict.calculator.annualSalary}</td>
               <td className="py-2 px-3 font-bold text-[#102A2E]">{grossFormatted}</td>
-              <td className="py-2 px-3 font-medium text-slate-600">{currency} {Math.round(grossSalaryMajor / 12).toLocaleString()}</td>
-              <td className="py-2 px-3 text-[11px] text-slate-500">{dict.common.action}</td>
+              <td className="py-2 px-3 font-medium text-[#60706D]">{currency} {Math.round(grossSalaryMajor / 12).toLocaleString()}</td>
+              <td className="py-2 px-3 text-[11px] text-[#60706D]">{dict.common.action}</td>
             </tr>
-            <tr className="bg-slate-50/50">
+            <tr className="bg-[#F7F8F5]/50">
               <td className="py-2 px-3 font-semibold text-[#102A2E]">{dict.salaryAfterTax.totalDeductions}</td>
               <td className="py-2 px-3 font-semibold text-rose-700">
                 {outcome.tax.status === 'TAX_CALCULATION_UNAVAILABLE' ? '—' : `-${totalTaxFormatted}`}
@@ -163,7 +163,7 @@ export const AnswerSummary: React.FC<AnswerSummaryProps> = ({
               <td className="py-2 px-3 text-rose-700 font-medium">
                 {outcome.tax.status === 'TAX_CALCULATION_UNAVAILABLE' ? '—' : `-${totalTaxMonthlyFormatted}`}
               </td>
-              <td className="py-2 px-3 text-[11px] text-teal-800 font-semibold">
+              <td className="py-2 px-3 text-[11px] text-[#0D524D] font-semibold">
                 {dict.common.verifiedTaxBaseline}
               </td>
             </tr>
@@ -175,23 +175,23 @@ export const AnswerSummary: React.FC<AnswerSummaryProps> = ({
               <td className="py-2 px-3 font-bold text-[#167D75]">
                 {outcome.tax.status === 'TAX_CALCULATION_UNAVAILABLE' ? '—' : netMonthlyFormatted}
               </td>
-              <td className="py-2 px-3 text-[11px] text-teal-800 font-semibold">
+              <td className="py-2 px-3 text-[11px] text-[#0D524D] font-semibold">
                 {dict.salaryAfterTax.headline}
               </td>
             </tr>
-            <tr className="bg-slate-50/50">
+            <tr className="bg-[#F7F8F5]/50">
               <td className="py-2 px-3 font-semibold text-[#102A2E]">{dict.costOfLiving.housingRent}</td>
-              <td className="py-2 px-3 text-slate-700">{outcome.costOfLiving.status === 'UNAVAILABLE' ? '—' : `-${rentAnnualFormatted}`}</td>
-              <td className="py-2 px-3 text-slate-700 font-medium">{outcome.costOfLiving.status === 'UNAVAILABLE' ? '—' : `-${rentMonthlyFormatted}`}</td>
-              <td className="py-2 px-3 text-[11px] text-slate-500">{dict.costOfLiving.housingRent}</td>
+              <td className="py-2 px-3 text-[#334D4A]">{outcome.costOfLiving.status === 'UNAVAILABLE' ? '—' : `-${rentAnnualFormatted}`}</td>
+              <td className="py-2 px-3 text-[#334D4A] font-medium">{outcome.costOfLiving.status === 'UNAVAILABLE' ? '—' : `-${rentMonthlyFormatted}`}</td>
+              <td className="py-2 px-3 text-[11px] text-[#60706D]">{dict.costOfLiving.housingRent}</td>
             </tr>
             <tr>
               <td className="py-2 px-3 font-semibold text-[#102A2E]">{dict.costOfLiving.totalMonthlyLiving}</td>
-              <td className="py-2 px-3 text-slate-700">{outcome.costOfLiving.status === 'UNAVAILABLE' ? '—' : `-${livingCostsAnnualFormatted}`}</td>
-              <td className="py-2 px-3 text-slate-700 font-medium">{outcome.costOfLiving.status === 'UNAVAILABLE' ? '—' : `-${livingCostsMonthlyFormatted}`}</td>
-              <td className="py-2 px-3 text-[11px] text-slate-500">{dict.costOfLiving.subheadline}</td>
+              <td className="py-2 px-3 text-[#334D4A]">{outcome.costOfLiving.status === 'UNAVAILABLE' ? '—' : `-${livingCostsAnnualFormatted}`}</td>
+              <td className="py-2 px-3 text-[#334D4A] font-medium">{outcome.costOfLiving.status === 'UNAVAILABLE' ? '—' : `-${livingCostsMonthlyFormatted}`}</td>
+              <td className="py-2 px-3 text-[11px] text-[#60706D]">{dict.costOfLiving.subheadline}</td>
             </tr>
-            <tr className="bg-[#DDF2EC]/40 font-bold border-t-2 border-teal-600">
+            <tr className="bg-[#DDF2EC]/40 font-bold border-t-2 border-[#167D75]">
               <td className="py-2.5 px-3 text-[#0D524D]">{dict.salaryNeeded.targetSavings}</td>
               <td className="py-2.5 px-3 text-[#0D524D]">
                 {outcome.tax.status === 'TAX_CALCULATION_UNAVAILABLE' ? '—' : disposableAnnualFormatted}
@@ -208,9 +208,9 @@ export const AnswerSummary: React.FC<AnswerSummaryProps> = ({
       </div>
 
       {/* 4. Trust, Source Provenance & Disclaimers Footer */}
-      <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
+      <div className="pt-3 border-t border-[#EEF2F0] flex flex-wrap items-center justify-between gap-3 text-xs text-[#60706D]">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1 font-semibold text-slate-700">
+          <span className="inline-flex items-center gap-1 font-semibold text-[#334D4A]">
             <ShieldCheck className="w-4 h-4 text-[#167D75]" />
             {dict.reports.modelBadge}
           </span>
@@ -241,7 +241,7 @@ export const AnswerSummary: React.FC<AnswerSummaryProps> = ({
             <button
               type="button"
               onClick={onReportCorrection}
-              className="text-slate-500 hover:text-slate-800 hover:underline cursor-pointer"
+              className="text-[#60706D] hover:text-[#1B3A3F] hover:underline cursor-pointer"
             >
               {dict.common.diagnostics}
             </button>

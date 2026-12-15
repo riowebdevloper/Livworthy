@@ -5,6 +5,7 @@ import { PROFESSIONS } from '../src/data/professions';
 import type { SeoPage } from './seo-generators-content';
 import { shareDownloadUi } from './share-ui';
 import { wrapInArticleLayout } from './article-rails';
+import { getDictionary } from '../src/lib/i18n';
 
 /**
  * Features adopted from top-tier finance sites (user decision 12 Dec 2026),
@@ -26,18 +27,27 @@ function escapeHtml(str: string): string {
 }
 
 const linkBtn = (href: string, label: string, primary = false) =>
-  `<a href="${href}" class="px-4 py-2 ${primary ? 'bg-teal-700 text-white hover:bg-teal-800' : 'bg-slate-100 text-slate-800 hover:bg-slate-200'} font-medium">${escapeHtml(label)}</a>`;
+  `<a href="${href}" class="px-4 py-2 ${primary ? 'bg-[#167D75] text-white hover:bg-[#0D524D]' : 'bg-[#EEF2F0] text-[#1B3A3F] hover:bg-[#DCE3E0]'} font-medium">${escapeHtml(label)}</a>`;
 
-export function newsletterBlock(): string {
+export function newsletterBlock(lang: string = 'en'): string {
+  // Same band on every page incl. localised (complete-local-language
+  // rule: dictionary strings only, never English copy on local pages).
+  const g = lang === 'en' ? null : getDictionary(lang as never).growth;
+  const heading = g ? escapeHtml(g.monthlyUpdates) : 'Get updated salary &amp; cost-of-living data for your city every month';
+  const sub = g ? '' : '<p class="text-sm text-[#BCE1DC] leading-relaxed mb-4">Verified figures with sources — new city data, tax changes and the guides people are actually searching for. No spam, unsubscribe anytime.</p>';
+  const emailLabel = g ? escapeHtml(g.emailUpdatesAriaLabel) : 'Email address';
+  const subscribeLabel = g ? escapeHtml(g.subscribe) : 'Subscribe';
+  const doneMsg = g ? escapeHtml(g.subscribed) : 'Subscribed — welcome to LivWorthy.';
+  const failMsg = g ? escapeHtml(g.subscribeFailed) : 'Something went wrong. Please try again.';
   return `
-        <section class="bg-[#102A2E] text-white p-6" aria-label="LivWorthy newsletter">
-          <h2 class="text-lg font-bold mb-1">One email a week: salary, rent and money numbers that changed</h2>
-          <p class="text-sm text-[#BCE1DC] leading-relaxed mb-4">Verified figures with sources — new city data, tax changes and the guides people are actually searching for. No spam, unsubscribe anytime.</p>
-          <form id="lw-newsletter-form" class="flex flex-col sm:flex-row gap-2">
-            <label class="sr-only" for="lw-newsletter-email">Email address</label>
+        <section class="bg-[#102A2E] text-white rounded-xl px-6 py-8 sm:px-10 sm:py-10" aria-label="LivWorthy newsletter">
+          <h2 class="text-white text-xl sm:text-2xl font-extrabold tracking-tight leading-snug mb-1">${heading}</h2>
+          ${sub}
+          <form id="lw-newsletter-form" class="flex flex-col sm:flex-row gap-2 mt-4">
+            <label class="sr-only" for="lw-newsletter-email">${emailLabel}</label>
             <input id="lw-newsletter-email" type="email" required placeholder="you@example.com"
-              class="flex-1 border border-[#BCE1DC] bg-white text-[#102A2E] px-3 py-2 text-base focus:outline-none focus:border-[#167D75]" />
-            <button type="submit" class="px-5 py-2 bg-[#167D75] text-white font-bold hover:bg-[#0D524D]">Subscribe</button>
+              class="flex-1 border border-[#BCE1DC] rounded-lg bg-white text-[#102A2E] px-3 py-2 text-base focus:outline-none focus:border-[#167D75]" />
+            <button type="submit" class="px-5 py-2 bg-[#167D75] text-white font-bold rounded-lg hover:bg-[#0D524D] transition-colors">${subscribeLabel}</button>
           </form>
           <p id="lw-newsletter-status" class="text-sm mt-2 min-h-[20px]" aria-live="polite"></p>
           <script>
@@ -45,11 +55,11 @@ export function newsletterBlock(): string {
             f.addEventListener('submit',function(e){e.preventDefault();
               var email=document.getElementById('lw-newsletter-email').value;
               var status=document.getElementById('lw-newsletter-status');
-              status.textContent='Subscribing…';
+              status.textContent='…';
               fetch('/api/newsletter/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},
-                body:JSON.stringify({email:email,source:'footer',locale:'en'})})
-              .then(function(r){status.textContent=r.ok?'Subscribed — welcome to LivWorthy.':'Something went wrong. Please try again.';if(r.ok)f.reset();})
-              .catch(function(){status.textContent='Something went wrong. Please try again.';});
+                body:JSON.stringify({email:email,source:'footer',locale:'${lang}'})})
+              .then(function(r){status.textContent=r.ok?'${doneMsg}':'${failMsg}';if(r.ok)f.reset();})
+              .catch(function(){status.textContent='${failMsg}';});
             });})();
           </script>
         </section>`;
@@ -64,7 +74,7 @@ function shell(title: string, crumb: string, inner: string, updated: string = UP
         <header class="mb-10">
           <div class="flex flex-wrap items-center gap-2 mb-3">
             <span class="inline-flex items-center px-3 py-1 bg-[#E8F3F1] border border-[#BCE1DC] text-xs font-semibold text-[#167D75]">LivWorthy</span>
-            <span class="text-xs text-[#879895]">By LivWorthy • Last updated ${updated}</span>
+            <span class="text-xs text-[#60706D]">By LivWorthy • Last updated ${updated}</span>
           </div>
           <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight">${escapeHtml(title)}</h1>
         </header>

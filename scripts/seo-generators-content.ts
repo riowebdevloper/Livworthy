@@ -61,7 +61,7 @@ export function createRelocationPages(baseUrl: string): SeoPage[] {
   };
 
   const hubBody = `
-    <article class="max-w-6xl mx-auto px-4 py-8">
+    <article class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
       <nav aria-label="Breadcrumb" class="text-sm text-[#60706D] mb-6">
         <a href="/" class="hover:text-[#167D75]">Home</a> / <span class="text-[#102A2E] font-bold">Relocation Intelligence</span>
       </nav>
@@ -568,7 +568,7 @@ export function createCoveragePage(baseUrl: string): SeoPage {
   };
 
   const bodyContent = `
-    <article class="max-w-5xl mx-auto px-4 py-8">
+    <article class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
       <nav aria-label="Breadcrumb" class="text-sm text-[#60706D] mb-6">
         <a href="/" class="hover:text-[#167D75]">Home</a> / <span class="text-[#102A2E] font-bold">Coverage Transparency</span>
       </nav>
@@ -673,7 +673,7 @@ export function createCoveragePage(baseUrl: string): SeoPage {
       <section class="mb-10">
         <div class="flex items-center justify-between mb-4">
           <h2 class="text-xl font-bold text-[#102A2E]">Research &amp; Cost of Living Markets (${unsupportedCountries.length})</h2>
-          <span class="text-xs px-2.5 py-0.5 rounded-none bg-slate-100 text-slate-700 font-medium border border-slate-200">COL Active / Tax Pending</span>
+          <span class="text-xs px-2.5 py-0.5 rounded-none bg-[#EEF2F0] text-[#334D4A] font-medium border border-[#DCE3E0]">COL Active / Tax Pending</span>
         </div>
         <p class="text-xs text-[#60706D] mb-4 leading-relaxed">
           These international commercial markets are monitored for fair-market rent, grocery prices, and metropolitan living costs. Dedicated statutory tax calculation engines are undergoing rigorous verification before release.
@@ -685,7 +685,7 @@ export function createCoveragePage(baseUrl: string): SeoPage {
             <div class="p-3 bg-white border border-[#DCE3E0] rounded-lg text-xs">
               <div class="font-bold text-[#102A2E]">${escapeHtml(c.name)}</div>
               <div class="text-[11px] text-[#60706D] font-mono">${c.defaultCurrency}</div>
-              <div class="text-[10px] text-slate-500 mt-1">Tax: Research Phase</div>
+              <div class="text-[10px] text-[#60706D] mt-1">Tax: Research Phase</div>
             </div>
           `
             )
@@ -1062,7 +1062,7 @@ export function createEmpiricalReportsPages(baseUrl: string): {
 
   const hubBody = `
     <div class="min-h-screen bg-[#F7F8F5]">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
         <nav aria-label="Breadcrumb" class="text-xs text-[#60706D] mb-6">
           <a href="/" class="hover:text-[#167D75]">Home</a> /
           <span class="text-[#102A2E] font-semibold">Research Reports</span>
@@ -1096,7 +1096,7 @@ export function createEmpiricalReportsPages(baseUrl: string): {
                 </div>
               </div>
               <div class="mt-6 pt-4 border-t border-[#E8ECE9] flex items-center justify-between text-xs font-medium">
-                <span class="text-[#879895]">Updated: ${r.lastUpdated}</span>
+                <span class="text-[#60706D]">Updated: ${r.lastUpdated}</span>
                 <a href="/${r.slug}" class="text-[#167D75] font-semibold hover:underline inline-flex items-center space-x-1">
                   <span>View Full Report</span>
                   <span>→</span>
@@ -1200,7 +1200,7 @@ export function createEmpiricalReportsPages(baseUrl: string): {
 
     const reportBody = `
       <div class="min-h-screen bg-[#F7F8F5]">
-        <article class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <article class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
           <nav aria-label="Breadcrumb" class="text-xs text-[#60706D] mb-6">
             <a href="/" class="hover:text-[#167D75]">Home</a> /
             <a href="/reports" class="hover:text-[#167D75]">Research Reports</a> /
@@ -1210,8 +1210,8 @@ export function createEmpiricalReportsPages(baseUrl: string): {
           <header class="mb-8 bg-[#FFFFFF] border border-[#DCE3E0] rounded-2xl p-6 sm:p-8 shadow-xs">
             <div class="flex flex-wrap items-center gap-2 mb-3">
               <span class="px-2.5 py-0.5 bg-[#E8F3F1] border border-[#BCE1DC] rounded-md text-[11px] font-semibold text-[#167D75]">Empirical Dataset</span>
-              <span class="text-xs text-[#879895]">• Published: ${report.publishedDate}</span>
-              <span class="text-xs text-[#879895]">• Last Reviewed: ${report.lastUpdated}</span>
+              <span class="text-xs text-[#60706D]">• Published: ${report.publishedDate}</span>
+              <span class="text-xs text-[#60706D]">• Last Reviewed: ${report.lastUpdated}</span>
             </div>
             <h1 class="text-2xl sm:text-3xl font-extrabold text-[#102A2E] tracking-tight">${escapeHtml(report.title)}</h1>
             <p class="mt-3 text-sm sm:text-base text-[#60706D] leading-relaxed">${escapeHtml(report.subtitle)}</p>
@@ -1238,7 +1238,7 @@ export function createEmpiricalReportsPages(baseUrl: string): {
           <section class="mb-10 bg-[#FFFFFF] border border-[#DCE3E0] rounded-2xl shadow-xs overflow-hidden">
             <div class="px-6 py-4 border-b border-[#DCE3E0] flex items-center justify-between">
               <h2 class="text-base font-bold text-[#102A2E]">Empirical Benchmark Matrix</h2>
-              <span class="text-xs text-[#879895]">Verified 2026 Statutory Baseline</span>
+              <span class="text-xs text-[#60706D]">Verified 2026 Statutory Baseline</span>
             </div>
             <div class="overflow-x-auto">
               <table class="min-w-full divide-y divide-[#E8ECE9] text-xs">
@@ -1292,7 +1292,7 @@ export function createEmpiricalReportsPages(baseUrl: string): {
               <a href="/compare" class="hover:underline">Bilateral City Comparison →</a>
               <a href="/coverage" class="hover:underline">View 39 Supported Markets →</a>
             </div>
-            <span class="text-[#879895]">© 2026 LivWorthy</span>
+            <span class="text-[#60706D]">© 2026 LivWorthy</span>
           </footer>
         </article>
       </div>

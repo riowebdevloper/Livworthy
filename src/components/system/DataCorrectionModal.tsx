@@ -111,7 +111,7 @@ export const DataCorrectionModal: React.FC<DataCorrectionModalProps> = ({
               </div>
               <div className="space-y-1">
                 <h3 className="text-sm font-bold text-[#102A2E]">{dict.common.copied}</h3>
-                <p className="text-xs text-slate-600 max-w-sm mx-auto">
+                <p className="text-xs text-[#60706D] max-w-sm mx-auto">
                   {dict.accessibility.evidenceProvenanceDesc}
                 </p>
               </div>
@@ -125,7 +125,7 @@ export const DataCorrectionModal: React.FC<DataCorrectionModalProps> = ({
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="p-3 bg-[#F7F8F5] rounded-xl border border-[#DCE3E0] flex items-start space-x-2 text-[11px] text-slate-700">
+              <div className="p-3 bg-[#F7F8F5] rounded-xl border border-[#DCE3E0] flex items-start space-x-2 text-[11px] text-[#334D4A]">
                 <AlertCircle className="w-4 h-4 text-[#167D75] shrink-0 mt-0.5" />
                 <span>
                   {dict.accessibility.evidenceStatutoryDisclaimer}
@@ -133,14 +133,14 @@ export const DataCorrectionModal: React.FC<DataCorrectionModalProps> = ({
               </div>
 
               <div>
-                <label htmlFor="correction-topic" className="block font-semibold text-slate-900 mb-1">
+                <label htmlFor="correction-topic" className="block font-semibold text-[#102A2E] mb-1">
                   {dict.common.action}
                 </label>
                 <select
                   id="correction-topic"
                   value={topic}
                   onChange={(e) => setTopic(e.target.value as any)}
-                  className="w-full px-3 py-2 border border-[#DCE3E0] rounded-lg text-xs bg-white text-slate-800 focus:outline-none focus:border-[#167D75]"
+                  className="w-full px-3 py-2 border border-[#DCE3E0] rounded-lg text-xs bg-white text-[#1B3A3F] focus:outline-none focus:border-[#167D75]"
                 >
                   <option value="TAX_RULES">{dict.salaryAfterTax.headline}</option>
                   <option value="HOUSING_COL">{dict.costOfLiving.housingRent}</option>
@@ -151,7 +151,7 @@ export const DataCorrectionModal: React.FC<DataCorrectionModalProps> = ({
               </div>
 
               <div>
-                <label htmlFor="correction-jurisdiction" className="block font-semibold text-slate-900 mb-1">
+                <label htmlFor="correction-jurisdiction" className="block font-semibold text-[#102A2E] mb-1">
                   Jurisdiction / City / Country
                 </label>
                 <input
@@ -160,12 +160,12 @@ export const DataCorrectionModal: React.FC<DataCorrectionModalProps> = ({
                   placeholder="US, UK, DE, FR, JP..."
                   value={jurisdiction}
                   onChange={(e) => setJurisdiction(e.target.value)}
-                  className="w-full px-3 py-2 border border-[#DCE3E0] rounded-lg text-xs bg-white text-slate-800 focus:outline-none focus:border-[#167D75]"
+                  className="w-full px-3 py-2 border border-[#DCE3E0] rounded-lg text-xs bg-white text-[#1B3A3F] focus:outline-none focus:border-[#167D75]"
                 />
               </div>
 
               <div>
-                <label htmlFor="correction-description" className="block font-semibold text-slate-900 mb-1">
+                <label htmlFor="correction-description" className="block font-semibold text-[#102A2E] mb-1">
                   Specific Observation or Anomaly <span className="text-red-500">*</span>
                 </label>
                 <textarea
@@ -175,12 +175,12 @@ export const DataCorrectionModal: React.FC<DataCorrectionModalProps> = ({
                   placeholder={dict.accessibility.correctionDescriptionPlaceholder}
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full px-3 py-2 border border-[#DCE3E0] rounded-lg text-xs bg-white text-slate-800 focus:outline-none focus:border-[#167D75]"
+                  className="w-full px-3 py-2 border border-[#DCE3E0] rounded-lg text-xs bg-white text-[#1B3A3F] focus:outline-none focus:border-[#167D75]"
                 />
               </div>
 
               <div>
-                <label htmlFor="correction-source" className="block font-semibold text-slate-900 mb-1">
+                <label htmlFor="correction-source" className="block font-semibold text-[#102A2E] mb-1">
                   Authoritative Reference / Official Source URL (Optional)
                 </label>
                 <input
@@ -189,12 +189,12 @@ export const DataCorrectionModal: React.FC<DataCorrectionModalProps> = ({
                   placeholder="https://..."
                   value={sourceUrl}
                   onChange={(e) => setSourceUrl(e.target.value)}
-                  className="w-full px-3 py-2 border border-[#DCE3E0] rounded-lg text-xs bg-white text-slate-800 focus:outline-none focus:border-[#167D75]"
+                  className="w-full px-3 py-2 border border-[#DCE3E0] rounded-lg text-xs bg-white text-[#1B3A3F] focus:outline-none focus:border-[#167D75]"
                 />
               </div>
 
               <div>
-                <label htmlFor="correction-email" className="block font-semibold text-slate-900 mb-1">
+                <label htmlFor="correction-email" className="block font-semibold text-[#102A2E] mb-1">
                   Your Email (Optional, only for follow-up verification)
                 </label>
                 <input
@@ -203,7 +203,7 @@ export const DataCorrectionModal: React.FC<DataCorrectionModalProps> = ({
                   placeholder="name@example.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-3 py-2 border border-[#DCE3E0] rounded-lg text-xs bg-white text-slate-800 focus:outline-none focus:border-[#167D75]"
+                  className="w-full px-3 py-2 border border-[#DCE3E0] rounded-lg text-xs bg-white text-[#1B3A3F] focus:outline-none focus:border-[#167D75]"
                 />
               </div>
 
@@ -211,7 +211,7 @@ export const DataCorrectionModal: React.FC<DataCorrectionModalProps> = ({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-3.5 py-2 border border-[#DCE3E0] text-slate-700 rounded-lg hover:bg-slate-50 transition-colors cursor-pointer"
+                  className="px-3.5 py-2 border border-[#DCE3E0] text-[#334D4A] rounded-lg hover:bg-[#F7F8F5] transition-colors cursor-pointer"
                 >
                   {dict.common.close}
                 </button>

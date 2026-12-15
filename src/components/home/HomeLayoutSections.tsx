@@ -125,12 +125,15 @@ export const HomeNewsletterBand: React.FC = () => {
   return (
     <section
       aria-label="LivWorthy newsletter"
-      className="mt-14 sm:mt-16 bg-[#167D75] text-white px-6 py-8 sm:px-10 sm:py-10 flex flex-col lg:flex-row lg:items-center gap-6"
+      className="mt-14 sm:mt-16 bg-[#102A2E] text-white rounded-xl px-6 py-8 sm:px-10 sm:py-10 flex flex-col lg:flex-row lg:items-center gap-6"
     >
       <div className="max-w-xl">
         <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight leading-snug">
           {dict.growth.monthlyUpdates}
         </h2>
+        <p className="text-sm text-[#BCE1DC] leading-relaxed mt-2">
+          Verified figures with sources — new city data, tax changes and the guides people are actually searching for. No spam, unsubscribe anytime.
+        </p>
       </div>
       <div className="lg:ml-auto w-full lg:w-auto">
         <EmailCaptureForm source="footer" variant="band" />

@@ -208,7 +208,7 @@ export const SystemDiagnosticsModal: React.FC<SystemDiagnosticsModalProps> = ({
                   <span
                     className={`text-xs font-semibold px-2.5 py-1 rounded-none flex items-center space-x-1 ${
                       diagnostics?.database?.isProductionPostgres
-                        ? 'bg-emerald-100 text-emerald-800'
+                        ? 'bg-[#DDF2EC] text-[#0D524D]'
                         : 'bg-amber-100 text-amber-800'
                     }`}
                   >
@@ -266,7 +266,7 @@ export const SystemDiagnosticsModal: React.FC<SystemDiagnosticsModalProps> = ({
                       </p>
                     </div>
                   </div>
-                  <span className="text-xs font-semibold px-2.5 py-1 rounded-none bg-emerald-100 text-emerald-800 flex items-center space-x-1">
+                  <span className="text-xs font-semibold px-2.5 py-1 rounded-none bg-[#DDF2EC] text-[#0D524D] flex items-center space-x-1">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>Status: {diagnostics?.fx?.status}</span>
                   </span>
@@ -296,20 +296,20 @@ export const SystemDiagnosticsModal: React.FC<SystemDiagnosticsModalProps> = ({
                 </div>
 
                 <div className="grid grid-cols-3 gap-3 text-center text-xs">
-                  <div className="bg-emerald-50 border border-emerald-200 p-3 rounded-lg">
-                    <div className="font-bold text-emerald-900 text-base">{diagnostics?.vitalsP75?.p75Lcp}s</div>
-                    <div className="text-emerald-700 font-semibold mt-0.5">LCP (p75)</div>
-                    <div className="text-[10px] text-emerald-600">Target &lt; 2.5s</div>
+                  <div className="bg-[#E8F3F1] border border-[#BCE1DC] p-3 rounded-lg">
+                    <div className="font-bold text-[#0D524D] text-base">{diagnostics?.vitalsP75?.p75Lcp}s</div>
+                    <div className="text-[#167D75] font-semibold mt-0.5">LCP (p75)</div>
+                    <div className="text-[10px] text-[#167D75]">Target &lt; 2.5s</div>
                   </div>
-                  <div className="bg-emerald-50 border border-emerald-200 p-3 rounded-lg">
-                    <div className="font-bold text-emerald-900 text-base">{diagnostics?.vitalsP75?.p75Cls}</div>
-                    <div className="text-emerald-700 font-semibold mt-0.5">CLS (p75)</div>
-                    <div className="text-[10px] text-emerald-600">Target &lt; 0.1</div>
+                  <div className="bg-[#E8F3F1] border border-[#BCE1DC] p-3 rounded-lg">
+                    <div className="font-bold text-[#0D524D] text-base">{diagnostics?.vitalsP75?.p75Cls}</div>
+                    <div className="text-[#167D75] font-semibold mt-0.5">CLS (p75)</div>
+                    <div className="text-[10px] text-[#167D75]">Target &lt; 0.1</div>
                   </div>
-                  <div className="bg-emerald-50 border border-emerald-200 p-3 rounded-lg">
-                    <div className="font-bold text-emerald-900 text-base">{diagnostics?.vitalsP75?.p75Inp}ms</div>
-                    <div className="text-emerald-700 font-semibold mt-0.5">INP (p75)</div>
-                    <div className="text-[10px] text-emerald-600">Target &lt; 200ms</div>
+                  <div className="bg-[#E8F3F1] border border-[#BCE1DC] p-3 rounded-lg">
+                    <div className="font-bold text-[#0D524D] text-base">{diagnostics?.vitalsP75?.p75Inp}ms</div>
+                    <div className="text-[#167D75] font-semibold mt-0.5">INP (p75)</div>
+                    <div className="text-[10px] text-[#167D75]">Target &lt; 200ms</div>
                   </div>
                 </div>
               </div>
@@ -356,7 +356,7 @@ export const SystemDiagnosticsModal: React.FC<SystemDiagnosticsModalProps> = ({
                       </span>
                     </div>
                     <div className="text-[11px] text-[#60706D]">{country.authority}</div>
-                    <div className="flex items-center space-x-1 text-[10px] text-emerald-700 font-medium pt-1">
+                    <div className="flex items-center space-x-1 text-[10px] text-[#167D75] font-medium pt-1">
                       <CheckCircle2 className="w-3 h-3" />
                       <span>Statutory Engine Active</span>
                     </div>
@@ -381,17 +381,17 @@ export const SystemDiagnosticsModal: React.FC<SystemDiagnosticsModalProps> = ({
                 <div className="bg-[#FFFFFF] p-3 rounded border border-[#DCE3E0]">
                   <div className="text-[#60706D]">Admin Authentication</div>
                   <div className="font-bold text-[#102A2E] mt-0.5">PBKDF2-SHA512 + Salt</div>
-                  <div className="text-[10px] text-emerald-700">100,000 Iterations</div>
+                  <div className="text-[10px] text-[#167D75]">100,000 Iterations</div>
                 </div>
                 <div className="bg-[#FFFFFF] p-3 rounded border border-[#DCE3E0]">
                   <div className="text-[#60706D]">Timing-Safe Verification</div>
                   <div className="font-bold text-[#102A2E] mt-0.5">crypto.timingSafeEqual</div>
-                  <div className="text-[10px] text-emerald-700">Side-Channel Protected</div>
+                  <div className="text-[10px] text-[#167D75]">Side-Channel Protected</div>
                 </div>
                 <div className="bg-[#FFFFFF] p-3 rounded border border-[#DCE3E0]">
                   <div className="text-[#60706D]">MFA / TOTP Standard</div>
                   <div className="font-bold text-[#102A2E] mt-0.5">RFC 6238 (30s step)</div>
-                  <div className="text-[10px] text-emerald-700">HMAC-SHA1 6-Digit</div>
+                  <div className="text-[10px] text-[#167D75]">HMAC-SHA1 6-Digit</div>
                 </div>
               </div>
 

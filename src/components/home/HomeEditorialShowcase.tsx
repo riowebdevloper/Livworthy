@@ -228,12 +228,12 @@ export const HomeEditorialShowcase: React.FC = () => {
       </section>
 
       {/* Algorithmic & Data Integrity Charter */}
-      <section className="p-5 bg-slate-50 rounded-xl border border-slate-200">
+      <section className="p-5 bg-[#F7F8F5] rounded-xl border border-[#DCE3E0]">
         <h2 className="text-xl font-bold text-[#102A2E] mb-2">Algorithmic & Data Integrity Charter</h2>
-        <p className="text-sm text-slate-700 leading-relaxed mb-4">
+        <p className="text-sm text-[#334D4A] leading-relaxed mb-4">
           All financial outputs across LivWorthy are computed deterministically from verified statutory schedules (IRS, HMRC, CRA, ATO, Destatis) and official consumer price indices. We maintain a strict Zero-AI Math Policy: machine learning is never used to guess, estimate, or hallucinate tax liabilities or cost calculations.
         </p>
-        <div className="flex flex-wrap gap-4 text-xs font-semibold text-teal-800">
+        <div className="flex flex-wrap gap-4 text-xs font-semibold text-[#0D524D]">
           <a href="/about" className="hover:underline">About LivWorthy →</a>
           <a href="/methodology" className="hover:underline">Calculation Methodology →</a>
           <a href="/sources" className="hover:underline">Verified Sources Registry →</a>

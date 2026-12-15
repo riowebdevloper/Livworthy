@@ -322,7 +322,7 @@ export const RetireAbroadView: React.FC = () => {
       );
     }
     return (
-      <span className="inline-block px-2 py-0.5 rounded-none bg-slate-100 text-slate-600 text-[10px] font-semibold">
+      <span className="inline-block px-2 py-0.5 rounded-none bg-[#EEF2F0] text-[#60706D] text-[10px] font-semibold">
         {t.retireAbroad.originUnavailableBadge}
       </span>
     );
@@ -337,7 +337,7 @@ export const RetireAbroadView: React.FC = () => {
             className={`px-2 py-0.5 rounded-none text-[10px] font-semibold ${
               dim.status === 'verified'
                 ? 'bg-[#DDF2EC] text-[#0D524D]'
-                : 'bg-slate-200 text-slate-700'
+                : 'bg-[#DCE3E0] text-[#334D4A]'
             }`}
           >
             {dim.status === 'verified' ? t.common.verifiedSource : t.common.unavailableValue}
@@ -372,7 +372,7 @@ export const RetireAbroadView: React.FC = () => {
         ? 'bg-amber-50 border-amber-300 text-amber-900'
         : result.verdict === 'shortfall'
           ? 'bg-rose-50 border-rose-300 text-rose-900'
-          : 'bg-slate-100 border-slate-300 text-slate-800';
+          : 'bg-[#EEF2F0] border-[#C7D8D4] text-[#1B3A3F]';
 
   const verdictText =
     result.verdict === 'surplus'

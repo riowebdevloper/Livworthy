@@ -33,7 +33,7 @@ function renderInline(text: string): string {
 }
 
 const linkBtn = (href: string, label: string, primary = false) =>
-  `<a href="${href}" class="px-4 py-2 ${primary ? 'bg-teal-700 text-white hover:bg-teal-800' : 'bg-slate-100 text-slate-800 hover:bg-slate-200'} font-medium">${escapeHtml(label)}</a>`;
+  `<a href="${href}" class="px-4 py-2 ${primary ? 'bg-[#167D75] text-white hover:bg-[#0D524D]' : 'bg-[#EEF2F0] text-[#1B3A3F] hover:bg-[#DCE3E0]'} font-medium">${escapeHtml(label)}</a>`;
 
 /** Inline calculator engine. Formulas keyed by ToolDef.formula. */
 const CALC_JS = `
@@ -306,11 +306,11 @@ function renderField(tool: ToolDef, fld: ToolDef['fields'][number]): string {
   const isMoney = (MONEY_FIELDS[tool.formula] ?? []).includes(fld.id);
   const cityCurrency = tool.formula === 'salaryCityFit' && isMoney;
   const suffix = cityCurrency
-    ? ` <span class="text-[#879895] font-medium">(<span data-city-cur>$</span>)</span>`
+    ? ` <span class="text-[#60706D] font-medium">(<span data-city-cur>$</span>)</span>`
     : isMoney && tool.formula !== 'salaryCityFit'
-      ? ` <span class="text-[#879895] font-medium">(<span data-cur-label>USD</span>)</span>`
+      ? ` <span class="text-[#60706D] font-medium">(<span data-cur-label>USD</span>)</span>`
       : fld.suffix
-        ? ` <span class="text-[#879895] font-medium">(${escapeHtml(fld.suffix)})</span>`
+        ? ` <span class="text-[#60706D] font-medium">(${escapeHtml(fld.suffix)})</span>`
         : '';
   const label = `<span class="block text-sm font-semibold text-[#102A2E] mb-1">${escapeHtml(fld.label)}${suffix}</span>`;
   if (fld.id === 'cityIndex' || fld.id === 'fromIndex' || fld.id === 'toIndex') {
@@ -360,7 +360,7 @@ function createToolPage(baseUrl: string, tool: ToolDef): SeoPage {
         <header class="mb-8">
           <div class="flex flex-wrap items-center gap-2 mb-3">
             <span class="inline-flex items-center px-3 py-1 bg-[#E8F3F1] border border-[#BCE1DC] text-xs font-semibold text-[#167D75]">${escapeHtml(tool.sectionLabel)}</span>
-            <span class="text-xs text-[#879895]">By LivWorthy • Last updated ${UPDATED} • Formula shown below</span>
+            <span class="text-xs text-[#60706D]">By LivWorthy • Last updated ${UPDATED} • Formula shown below</span>
           </div>
           <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight">${escapeHtml(tool.name)}</h1>
           <p class="mt-3 text-base text-[#60706D] leading-relaxed max-w-3xl">${escapeHtml(tool.description)}</p>
@@ -476,7 +476,7 @@ function createToolPage(baseUrl: string, tool: ToolDef): SeoPage {
           </div>
         </section>
 
-        <footer class="pt-6 border-t border-slate-200 flex flex-wrap gap-4 text-xs font-semibold text-teal-800">
+        <footer class="pt-6 border-t border-[#DCE3E0] flex flex-wrap gap-4 text-xs font-semibold text-[#0D524D]">
           <a href="/methodology" class="hover:underline">Calculation Methodology →</a>
           <a href="/sources" class="hover:underline">Evidence Registry &amp; Primary Sources →</a>
           <a href="/editorial-policy" class="hover:underline">Editorial &amp; Verification Policy →</a>

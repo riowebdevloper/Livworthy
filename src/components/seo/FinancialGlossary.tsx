@@ -41,29 +41,29 @@ export const FinancialGlossary: React.FC<FinancialGlossaryProps> = ({
         <button
           type="button"
           aria-label={isExpanded ? t('common.close') : t('common.action')}
-          className="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors"
+          className="p-1.5 rounded-lg text-[#60706D] hover:text-[#102A2E] hover:bg-[#EEF2F0] transition-colors"
         >
           {isExpanded ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
         </button>
       </div>
 
       {isExpanded && (
-        <div className="pt-4 border-t border-slate-100 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+        <div className="pt-4 border-t border-[#EEF2F0] grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
           {displayedTerms.map((item: GlossaryTerm) => (
             <article
               key={item.term}
-              className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2"
+              className="p-4 bg-[#F7F8F5] rounded-xl border border-[#DCE3E0] space-y-2"
             >
               <h4 className="font-bold text-sm text-[#102A2E]">{item.term}</h4>
-              <p className="font-medium text-slate-800">{item.shortDefinition}</p>
-              <p className="text-slate-600 leading-relaxed">{item.detailedExplanation}</p>
+              <p className="font-medium text-[#1B3A3F]">{item.shortDefinition}</p>
+              <p className="text-[#60706D] leading-relaxed">{item.detailedExplanation}</p>
               {item.mathematicalExpression && (
-                <div className="p-2 bg-white rounded border border-slate-200 font-mono text-[11px] text-teal-800">
+                <div className="p-2 bg-white rounded border border-[#DCE3E0] font-mono text-[11px] text-[#0D524D]">
                   {item.mathematicalExpression}
                 </div>
               )}
-              <div className="text-[10px] text-slate-500 pt-1 border-t border-slate-200/60">
-                Governing Standard: <span className="font-semibold text-slate-700">{item.governingStandard}</span>
+              <div className="text-[10px] text-[#60706D] pt-1 border-t border-[#DCE3E0]/60">
+                Governing Standard: <span className="font-semibold text-[#334D4A]">{item.governingStandard}</span>
               </div>
             </article>
           ))}

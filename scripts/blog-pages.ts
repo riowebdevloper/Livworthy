@@ -158,7 +158,7 @@ export function createBlogPages(baseUrl: string): SeoPage[] {
                 <p class="text-sm text-[#60706D] leading-relaxed mb-4">${escapeHtml(p.excerpt)}</p>
               </div>
               <div class="mt-6 pt-4 border-t border-[#E8ECE9] flex items-center justify-between text-xs font-medium">
-                <span class="text-[#879895]">By ${escapeHtml(authorForBlogPost(p.category, p.slug, p.authorId).name)} • ${formatDate(p.date)} • ${p.readingMinutes} min read</span>
+                <span class="text-[#60706D]">By ${escapeHtml(authorForBlogPost(p.category, p.slug, p.authorId).name)} • ${formatDate(p.date)} • ${p.readingMinutes} min read</span>
                 <a href="/blog/${p.slug}" class="text-[#167D75] font-semibold hover:underline inline-flex items-center space-x-1">
                   <span>Read article</span>
                   <span>→</span>
@@ -177,9 +177,9 @@ export function createBlogPages(baseUrl: string): SeoPage[] {
             your take-home pay, then see what that salary needs to cover where you live.
           </p>
           <div class="flex flex-wrap gap-2 text-sm">
-            <a href="/salary-after-tax" class="px-4 py-2 bg-teal-700 text-white font-medium hover:bg-teal-800">Salary After Tax Calculator</a>
-            <a href="/guides" class="px-4 py-2 bg-slate-100 text-slate-800 font-medium hover:bg-slate-200">City Salary Guides</a>
-            <a href="/reports" class="px-4 py-2 bg-slate-100 text-slate-800 font-medium hover:bg-slate-200">Research Reports</a>
+            <a href="/salary-after-tax" class="px-4 py-2 bg-[#167D75] text-white font-medium hover:bg-[#0D524D]">Salary After Tax Calculator</a>
+            <a href="/guides" class="px-4 py-2 bg-[#EEF2F0] text-[#1B3A3F] font-medium hover:bg-[#DCE3E0]">City Salary Guides</a>
+            <a href="/reports" class="px-4 py-2 bg-[#EEF2F0] text-[#1B3A3F] font-medium hover:bg-[#DCE3E0]">Research Reports</a>
           </div>
         </section>
       </main>
@@ -295,7 +295,7 @@ function createBlogPostPage(baseUrl: string, post: BlogPost, sorted: BlogPost[])
         <header class="mb-10">
           <div class="flex flex-wrap items-center gap-2 mb-3">
             <span class="inline-flex items-center px-3 py-1 bg-[#E8F3F1] border border-[#BCE1DC] text-xs font-semibold text-[#167D75]">${escapeHtml(post.category)}</span>
-            <span class="text-xs text-[#879895]">${formatDate(post.date)} • ${post.readingMinutes} min read</span>
+            <span class="text-xs text-[#60706D]">${formatDate(post.date)} • ${post.readingMinutes} min read</span>
           </div>
           <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight">${escapeHtml(post.title)}</h1>
           <p class="mt-3 text-base text-[#60706D] leading-relaxed">${escapeHtml(post.excerpt)}</p>
@@ -312,7 +312,7 @@ function createBlogPostPage(baseUrl: string, post: BlogPost, sorted: BlogPost[])
           <div class="bg-[#FFFFFF] border border-[#DCE3E0] p-5">
             <div class="text-[11px] font-bold text-[#60706D] tracking-wide uppercase">${escapeHtml(s.label)}</div>
             <div class="text-xl font-extrabold text-[#102A2E] mt-1">${escapeHtml(s.value)}</div>
-            ${s.note ? `<div class="text-xs text-[#879895] mt-1">${escapeHtml(s.note)}</div>` : ''}
+            ${s.note ? `<div class="text-xs text-[#60706D] mt-1">${escapeHtml(s.note)}</div>` : ''}
           </div>`
             )
             .join('')}
@@ -369,8 +369,8 @@ function createBlogPostPage(baseUrl: string, post: BlogPost, sorted: BlogPost[])
                 (r, i) =>
                   `<a href="${r.href}" class="px-4 py-2 ${
                     i === 0
-                      ? 'bg-teal-700 text-white hover:bg-teal-800'
-                      : 'bg-slate-100 text-slate-800 hover:bg-slate-200'
+                      ? 'bg-[#167D75] text-white hover:bg-[#0D524D]'
+                      : 'bg-[#EEF2F0] text-[#1B3A3F] hover:bg-[#DCE3E0]'
                   } font-medium">${escapeHtml(r.label)}</a>`
               )
               .join('')}
@@ -379,7 +379,7 @@ function createBlogPostPage(baseUrl: string, post: BlogPost, sorted: BlogPost[])
             : ''
         }
 
-        <footer class="pt-6 border-t border-slate-200 flex flex-wrap gap-4 text-xs font-semibold text-teal-800">
+        <footer class="pt-6 border-t border-[#DCE3E0] flex flex-wrap gap-4 text-xs font-semibold text-[#0D524D]">
           <a href="/blog" class="hover:underline">← All blog articles</a>
           <a href="/methodology" class="hover:underline">Calculation Methodology →</a>
           <a href="/sources" class="hover:underline">Evidence Registry &amp; Primary Sources →</a>
