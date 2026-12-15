@@ -787,8 +787,11 @@ function AppContent() {
       {/* Floating SHARE side button (mobile only) — every React app page */}
       <ShareDownloadSideButtons />
 
-      {/* Privacy-Safe Recently Viewed Scenarios Drawer / Bar */}
-      <RecentScenariosBar onSelectScenario={handleSelectScenarioUrl} />
+      {/* Recently viewed strip — side utility on calculator tabs only;
+          homepage main flow stays the approved sections (Nick, 15 Dec 2026) */}
+      {activeTab !== 'salary-worth' && (
+        <RecentScenariosBar onSelectScenario={handleSelectScenarioUrl} />
+      )}
 
       {/* Main Dynamic Calculator Workspace */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">

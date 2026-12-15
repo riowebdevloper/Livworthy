@@ -1,125 +1,17 @@
 import React from 'react';
-import { FileText, BookOpen, ShieldCheck, ArrowRight, ExternalLink } from 'lucide-react';
-import { useI18n } from '../../context/I18nContext';
+import { ArrowRight } from 'lucide-react';
 
+/**
+ * Homepage city guides — the last block of the approved homepage order
+ * (life stages, hero calculator, Money Calculators, News, Blog, city
+ * guides). Declutter (Nick, 15 Dec 2026): Featured Empirical Benchmark
+ * Reports moved to the header Reports nav + footer Trust link, and the
+ * Algorithmic & Data Integrity Charter moved to the footer Trust/legal
+ * links (About, Methodology, Sources, Editorial/Data Policy, Corrections).
+ */
 export const HomeEditorialShowcase: React.FC = () => {
-  const { dict } = useI18n();
-
   return (
-    <div className="space-y-14 mt-14 pt-10 border-t border-[#DCE3E0]">
-      {/* Featured Empirical Research & Benchmark Studies (AdSense E-E-A-T Quality Centerpiece) */}
-      <section>
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
-          <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-[#167D75]">
-              Original Research & Economics
-            </span>
-            <h2 className="text-xl sm:text-2xl font-extrabold text-[#102A2E] mt-1 tracking-tight">
-              Featured Empirical Benchmark Reports
-            </h2>
-          </div>
-          <a
-            href="/reports"
-            className="text-xs sm:text-sm font-semibold text-[#167D75] hover:text-[#0D524D] hover:underline flex items-center space-x-1"
-          >
-            <span>Explore all 5 empirical research datasets & methodology</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </a>
-        </div>
-
-        <div className="lw-fluid-grid">
-          {/* Report A */}
-          <article className="bg-white rounded-xl border border-[#DCE3E0] p-5 flex flex-col justify-between hover:border-[#167D75] transition-all">
-            <div>
-              <div className="flex items-center justify-between text-xs font-semibold text-[#60706D] mb-3">
-                <span className="bg-[#DDF2EC] text-[#0D625B] px-2.5 py-1 uppercase tracking-wider font-bold">
-                  Empirical Index
-                </span>
-                <time dateTime="2026-10-15">Updated Q4 2026</time>
-              </div>
-              <h3 className="text-lg font-bold text-[#102A2E] leading-snug">
-                <a href="/reports/global-salary-worth-index" className="hover:text-[#167D75]">
-                  2026 Global Salary Worth Index: 39-Market Purchasing Power Analysis
-                </a>
-              </h3>
-              <p className="text-xs sm:text-sm text-[#60706D] mt-3 leading-relaxed">
-                Empirical benchmark analyzing net retained disposable cash across 65 metropolitan economies. Evaluates statutory tax drag, fair-market housing burden, and discretionary purchasing power using official 2026 tax schedules.
-              </p>
-            </div>
-            <div className="mt-6 pt-4 border-t border-[#F7F8F5] flex items-center justify-between">
-              <span className="text-xs font-medium text-[#102A2E]">65 Global Metros Audited</span>
-              <a
-                href="/reports/global-salary-worth-index"
-                className="text-xs font-bold text-[#167D75] hover:underline flex items-center space-x-1"
-              >
-                <span>Read Study</span>
-                <ArrowRight className="w-3 h-3" />
-              </a>
-            </div>
-          </article>
-
-          {/* Report B */}
-          <article className="bg-white rounded-xl border border-[#DCE3E0] p-5 flex flex-col justify-between hover:border-[#167D75] transition-all">
-            <div>
-              <div className="flex items-center justify-between text-xs font-semibold text-[#60706D] mb-3">
-                <span className="bg-[#DDF2EC] text-[#0D625B] px-2.5 py-1 uppercase tracking-wider font-bold">
-                  Equivalency Study
-                </span>
-                <time dateTime="2026-10-18">Updated Q4 2026</time>
-              </div>
-              <h3 className="text-lg font-bold text-[#102A2E] leading-snug">
-                <a href="/reports/purchasing-power-comparison" className="hover:text-[#167D75]">
-                  Cross-Border Living Cost & Purchasing Power Parity (PPP) Report
-                </a>
-              </h3>
-              <p className="text-xs sm:text-sm text-[#60706D] mt-3 leading-relaxed">
-                Bilateral economic equivalency modeling standard of living across North America, Europe, Asia-Pacific, and the Middle East. Compares actual lifestyle equivalence versus headline FX exchange rates.
-              </p>
-            </div>
-            <div className="mt-6 pt-4 border-t border-[#F7F8F5] flex items-center justify-between">
-              <span className="text-xs font-medium text-[#102A2E]">Deterministic PPP Model</span>
-              <a
-                href="/reports/purchasing-power-comparison"
-                className="text-xs font-bold text-[#167D75] hover:underline flex items-center space-x-1"
-              >
-                <span>Read Study</span>
-                <ArrowRight className="w-3 h-3" />
-              </a>
-            </div>
-          </article>
-
-          {/* Report C */}
-          <article className="bg-white rounded-xl border border-[#DCE3E0] p-5 flex flex-col justify-between hover:border-[#167D75] transition-all">
-            <div>
-              <div className="flex items-center justify-between text-xs font-semibold text-[#60706D] mb-3">
-                <span className="bg-[#DDF2EC] text-[#0D625B] px-2.5 py-1 uppercase tracking-wider font-bold">
-                  Housing Benchmark
-                </span>
-                <time dateTime="2026-10-22">Updated Q4 2026</time>
-              </div>
-              <h3 className="text-lg font-bold text-[#102A2E] leading-snug">
-                <a href="/reports/salary-to-rent-index" className="hover:text-[#167D75]">
-                  The 2026 Global Metropolitan Salary-to-Rent Ratio Index
-                </a>
-              </h3>
-              <p className="text-xs sm:text-sm text-[#60706D] mt-3 leading-relaxed">
-                Empirical housing affordability audit measuring single-earner and dual-earner rent-to-gross percentages. Evaluates median local wages against HUD Fair Market Rents and international tenancy data.
-              </p>
-            </div>
-            <div className="mt-6 pt-4 border-t border-[#F7F8F5] flex items-center justify-between">
-              <span className="text-xs font-medium text-[#102A2E]">Rental Burden Audit</span>
-              <a
-                href="/reports/salary-to-rent-index"
-                className="text-xs font-bold text-[#167D75] hover:underline flex items-center space-x-1"
-              >
-                <span>Read Study</span>
-                <ArrowRight className="w-3 h-3" />
-              </a>
-            </div>
-          </article>
-        </div>
-      </section>
-
+    <div className="mt-14 pt-10 border-t border-[#DCE3E0]">
       {/* Featured Flagship City Salary & Living Analysis Guides */}
       <section>
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
@@ -227,21 +119,6 @@ export const HomeEditorialShowcase: React.FC = () => {
         </div>
       </section>
 
-      {/* Algorithmic & Data Integrity Charter */}
-      <section className="p-5 bg-[#F7F8F5] rounded-xl border border-[#DCE3E0]">
-        <h2 className="text-xl font-bold text-[#102A2E] mb-2">Algorithmic & Data Integrity Charter</h2>
-        <p className="text-sm text-[#334D4A] leading-relaxed mb-4">
-          All financial outputs across LivWorthy are computed deterministically from verified statutory schedules (IRS, HMRC, CRA, ATO, Destatis) and official consumer price indices. We maintain a strict Zero-AI Math Policy: machine learning is never used to guess, estimate, or hallucinate tax liabilities or cost calculations.
-        </p>
-        <div className="flex flex-wrap gap-4 text-xs font-semibold text-[#0D524D]">
-          <a href="/about" className="hover:underline">About LivWorthy →</a>
-          <a href="/methodology" className="hover:underline">Calculation Methodology →</a>
-          <a href="/sources" className="hover:underline">Verified Sources Registry →</a>
-          <a href="/editorial-policy" className="hover:underline">Editorial Policy →</a>
-          <a href="/data-policy" className="hover:underline">Data Policy →</a>
-          <a href="/corrections" className="hover:underline">Corrections & Feedback →</a>
-        </div>
-      </section>
     </div>
   );
 };

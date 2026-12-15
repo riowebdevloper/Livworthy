@@ -542,13 +542,8 @@ export function runSeoGenerator() {
             </div>
           </div>
 
-          <div class="bg-[#FFFFFF] rounded-2xl border border-[#DCE3E0] p-4 sm:p-5 shadow-xs">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-              <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-[#60706D] block">Detailed Financial Intelligence</span>
-                <p class="text-xs text-[#60706D] mt-0.5">Explore statutory tax brackets, itemized living costs, and methodology</p>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap items-center gap-2">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
                 <button id="btn-toggle-tax-breakdown" type="button" class="inline-flex items-center justify-center space-x-1.5 text-xs font-semibold px-3 py-2 sm:py-1.5 rounded-lg border border-[#DCE3E0] text-[#102A2E] hover:bg-[#F7F8F5]">
                   <span>See tax breakdown</span>
                 </button>
@@ -561,90 +556,8 @@ export function runSeoGenerator() {
                 <button id="btn-open-evidence" type="button" class="inline-flex items-center justify-center space-x-1.5 text-xs font-semibold px-3 py-2 sm:py-1.5 rounded-lg border border-[#DCE3E0] text-[#102A2E] hover:bg-[#F7F8F5]">
                   <span>View data sources</span>
                 </button>
-              </div>
             </div>
           </div>
-
-          <!-- Featured Empirical Research & Benchmark Studies (AdSense E-E-A-T Quality Centerpiece) -->
-          <section class="mt-10">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
-              <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-[#167D75]">Original Research & Economics</span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-[#102A2E] mt-1 tracking-tight">Featured Empirical Benchmark Reports</h2>
-              </div>
-              <a href="/reports" class="text-xs sm:text-sm font-semibold text-[#167D75] hover:text-[#0D524D] hover:underline flex items-center">
-                Explore all 5 empirical research datasets & methodology →
-              </a>
-            </div>
-
-            <div class="lw-fluid-grid">
-              <!-- Report A -->
-              <article class="bg-white rounded-2xl border border-[#DCE3E0] p-6 shadow-xs flex flex-col justify-between hover:border-[#167D75] transition-all">
-                <div>
-                  <div class="flex items-center justify-between text-xs font-semibold text-[#60706D] mb-3">
-                    <span class="bg-[#DDF2EC] text-[#0D625B] px-2.5 py-1 rounded-none uppercase tracking-wider font-bold">Empirical Index</span>
-                    <time datetime="2026-10-15">Updated Q4 2026</time>
-                  </div>
-                  <h3 class="text-lg font-bold text-[#102A2E] leading-snug">
-                    <a href="/reports/global-salary-worth-index" class="hover:text-[#167D75]">
-                      2026 Global Salary Worth Index: 39-Market Purchasing Power Analysis
-                    </a>
-                  </h3>
-                  <p class="text-xs sm:text-sm text-[#60706D] mt-3 leading-relaxed">
-                    Empirical benchmark analyzing net retained disposable cash across 65 metropolitan economies. Evaluates statutory tax drag, fair-market housing burden, and discretionary purchasing power using official 2026 tax schedules.
-                  </p>
-                </div>
-                <div class="mt-6 pt-4 border-t border-[#F7F8F5] flex items-center justify-between">
-                  <span class="text-xs font-medium text-[#102A2E]">65 Global Metros Audited</span>
-                  <a href="/reports/global-salary-worth-index" class="text-xs font-bold text-[#167D75] hover:underline">Read Study →</a>
-                </div>
-              </article>
-
-              <!-- Report B -->
-              <article class="bg-white rounded-2xl border border-[#DCE3E0] p-6 shadow-xs flex flex-col justify-between hover:border-[#167D75] transition-all">
-                <div>
-                  <div class="flex items-center justify-between text-xs font-semibold text-[#60706D] mb-3">
-                    <span class="bg-[#DDF2EC] text-[#0D625B] px-2.5 py-1 rounded-none uppercase tracking-wider font-bold">Equivalency Study</span>
-                    <time datetime="2026-10-18">Updated Q4 2026</time>
-                  </div>
-                  <h3 class="text-lg font-bold text-[#102A2E] leading-snug">
-                    <a href="/reports/purchasing-power-comparison" class="hover:text-[#167D75]">
-                      Cross-Border Living Cost & Purchasing Power Parity (PPP) Report
-                    </a>
-                  </h3>
-                  <p class="text-xs sm:text-sm text-[#60706D] mt-3 leading-relaxed">
-                    Bilateral economic equivalency modeling standard of living across North America, Europe, Asia-Pacific, and the Middle East. Compares actual lifestyle equivalence versus headline FX exchange rates.
-                  </p>
-                </div>
-                <div class="mt-6 pt-4 border-t border-[#F7F8F5] flex items-center justify-between">
-                  <span class="text-xs font-medium text-[#102A2E]">Deterministic PPP Model</span>
-                  <a href="/reports/purchasing-power-comparison" class="text-xs font-bold text-[#167D75] hover:underline">Read Study →</a>
-                </div>
-              </article>
-
-              <!-- Report C -->
-              <article class="bg-white rounded-2xl border border-[#DCE3E0] p-6 shadow-xs flex flex-col justify-between hover:border-[#167D75] transition-all">
-                <div>
-                  <div class="flex items-center justify-between text-xs font-semibold text-[#60706D] mb-3">
-                    <span class="bg-[#DDF2EC] text-[#0D625B] px-2.5 py-1 rounded-none uppercase tracking-wider font-bold">Housing Benchmark</span>
-                    <time datetime="2026-10-22">Updated Q4 2026</time>
-                  </div>
-                  <h3 class="text-lg font-bold text-[#102A2E] leading-snug">
-                    <a href="/reports/salary-to-rent-index" class="hover:text-[#167D75]">
-                      The 2026 Global Metropolitan Salary-to-Rent Ratio Index
-                    </a>
-                  </h3>
-                  <p class="text-xs sm:text-sm text-[#60706D] mt-3 leading-relaxed">
-                    Empirical housing affordability audit measuring single-earner and dual-earner rent-to-gross percentages. Evaluates median local wages against HUD Fair Market Rents and international tenancy data.
-                  </p>
-                </div>
-                <div class="mt-6 pt-4 border-t border-[#F7F8F5] flex items-center justify-between">
-                  <span class="text-xs font-medium text-[#102A2E]">Rental Burden Audit</span>
-                  <a href="/reports/salary-to-rent-index" class="text-xs font-bold text-[#167D75] hover:underline">Read Study →</a>
-                </div>
-              </article>
-            </div>
-          </section>
 
           <!-- Featured Flagship City Salary & Living Analysis Guides -->
           <section class="mt-10">
@@ -745,44 +658,8 @@ export function runSeoGenerator() {
             </div>
           </section>
 
-          <section class="mt-8">
-            <h2 class="text-xl font-bold text-[#102A2E] mb-4">Core Financial Intelligence Capabilities</h2>
-            <ul class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-[#334D4A]">
-              <li class="p-4 bg-white rounded-lg border border-[#DCE3E0]"><strong>Salary Worth:</strong> Evaluate actual disposable income and savings capacity after statutory taxes, rent, and household necessities.</li>
-              <li class="p-4 bg-white rounded-lg border border-[#DCE3E0]"><strong>Salary After Tax:</strong> Authoritative statutory net income calculation accounting for federal, regional/state, local taxes, and mandatory social security contributions.</li>
-              <li class="p-4 bg-white rounded-lg border border-[#DCE3E0]"><strong>Salary Needed:</strong> Solve backwards from target lifestyle or savings goals to determine the gross compensation required.</li>
-              <li class="p-4 bg-white rounded-lg border border-[#DCE3E0]"><strong>Cost of Living:</strong> City-level living cost benchmarks across housing, groceries, transit, healthcare, and utilities.</li>
-              <li class="p-4 bg-white rounded-lg border border-[#DCE3E0]"><strong>City Comparison:</strong> Cross-border financial equivalency modeling with real-time FX snapshot tracking.</li>
-              <li class="p-4 bg-white rounded-lg border border-[#DCE3E0]"><strong>Job Offer Value:</strong> Multi-currency total compensation evaluator separating cash earnings from non-cash benefits.</li>
-            </ul>
-          </section>
-
-          <section class="mt-8">
-            <h2 class="text-xl font-bold text-[#102A2E] mb-4">Supported Commercial Markets</h2>
-            <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2 text-sm">
-              ${Object.values(COUNTRIES)
-                .map(
-                  (c) =>
-                    `<a href="/countries/${c.id.toLowerCase()}" class="p-2 bg-[#F7F8F5] hover:bg-[#EEF2F0] rounded text-[#0D524D] font-medium">${c.name} (${c.verificationStatus})</a>`
-                )
-                .join('')}
-            </div>
-          </section>
-
           ${renderHomeNewsBlogHtml()}
 
-          <section class="mt-8 p-6 bg-[#F7F8F5] rounded-2xl border border-[#DCE3E0]">
-            <h2 class="text-xl font-bold text-[#102A2E] mb-2">Algorithmic & Data Integrity Charter</h2>
-            <p class="text-sm text-[#334D4A] leading-relaxed mb-4">${PLATFORM_IDENTITY.zeroAiMathPolicy}</p>
-            <div class="flex flex-wrap gap-4 text-xs font-semibold text-[#0D524D]">
-              <a href="/about" class="hover:underline">About LivWorthy →</a>
-              <a href="/methodology" class="hover:underline">Calculation Methodology →</a>
-              <a href="/sources" class="hover:underline">Verified Sources Registry →</a>
-              <a href="/editorial-policy" class="hover:underline">Editorial Policy →</a>
-              <a href="/data-policy" class="hover:underline">Data Policy →</a>
-              <a href="/corrections" class="hover:underline">Corrections & Feedback →</a>
-            </div>
-          </section>
         </div>
       </main>
 
@@ -819,7 +696,21 @@ export function runSeoGenerator() {
                 <li><a href="/rent" class="block py-1 text-sm hover:text-[#167D75]">Rent &amp; Housing</a></li>
                 <li><a href="/jobs" class="block py-1 text-sm hover:text-[#167D75]">Jobs &amp; Career</a></li>
                 <li><a href="/business" class="block py-1 text-sm hover:text-[#167D75]">Business</a></li>
+                <li><a href="/business-ideas" class="block py-1 text-sm hover:text-[#167D75]">Business Ideas</a></li>
                 <li><a href="/tax" class="block py-1 text-sm hover:text-[#167D75]">Tax</a></li>
+                <li><a href="/salary-vs-city" class="block py-1 text-sm hover:text-[#167D75]">Salary vs City</a></li>
+                <li><a href="/budgeting" class="block py-1 text-sm hover:text-[#167D75]">Everyday Money &amp; Budgeting</a></li>
+                <li><a href="/saving" class="block py-1 text-sm hover:text-[#167D75]">Saving &amp; Emergency Fund</a></li>
+                <li><a href="/debt" class="block py-1 text-sm hover:text-[#167D75]">Debt, Loans &amp; Credit</a></li>
+                <li><a href="/investing" class="block py-1 text-sm hover:text-[#167D75]">Investing Basics</a></li>
+                <li><a href="/retirement" class="block py-1 text-sm hover:text-[#167D75]">Retirement &amp; Pension</a></li>
+                <li><a href="/family" class="block py-1 text-sm hover:text-[#167D75]">Family &amp; Household Money</a></li>
+                <li><a href="/travel" class="block py-1 text-sm hover:text-[#167D75]">Travel &amp; Relocation Money</a></li>
+                <li><a href="/health" class="block py-1 text-sm hover:text-[#167D75]">Health &amp; Insurance Money</a></li>
+                <li><a href="/education" class="block py-1 text-sm hover:text-[#167D75]">Education Money</a></li>
+                <li><a href="/banking" class="block py-1 text-sm hover:text-[#167D75]">Banking &amp; Money Tools</a></li>
+                <li><a href="/money-tips" class="block py-1 text-sm hover:text-[#167D75]">Money Tips &amp; Hacks</a></li>
+                <li><a href="/earn-money-online" class="block py-1 text-sm hover:text-[#167D75]">Earn Money Online</a></li>
                 <li><a href="/professions" class="block py-1 text-sm hover:text-[#167D75]">Profession Salaries</a></li>
                 <li><a href="/life-stages" class="block py-1 text-sm hover:text-[#167D75]">Money by Life Stage</a></li>
               </ul>
@@ -855,6 +746,9 @@ export function runSeoGenerator() {
                 <li><a href="/terms" class="min-h-[44px] sm:min-h-[24px] py-2 sm:py-1 flex items-center hover:text-[#102A2E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75] rounded">Terms</a></li>
                 <li><a href="/cookie-policy" class="min-h-[44px] sm:min-h-[24px] py-2 sm:py-1 flex items-center hover:text-[#102A2E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75] rounded">Cookie Policy</a></li>
                 <li><a href="/contact" class="min-h-[44px] sm:min-h-[24px] py-2 sm:py-1 flex items-center hover:text-[#102A2E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75] rounded">Contact</a></li>
+                <li><a href="/reports" class="min-h-[44px] sm:min-h-[24px] py-2 sm:py-1 flex items-center hover:text-[#102A2E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75] rounded">Empirical Reports</a></li>
+                <li><a href="/glossary" class="min-h-[44px] sm:min-h-[24px] py-2 sm:py-1 flex items-center hover:text-[#102A2E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75] rounded">Finance Glossary</a></li>
+                <li><a href="/search" class="min-h-[44px] sm:min-h-[24px] py-2 sm:py-1 flex items-center hover:text-[#102A2E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75] rounded">Search LivWorthy</a></li>
               </ul>
             </div>
           </div>
@@ -3534,7 +3428,21 @@ function renderStaticFooterHtml(includeBlog: boolean): string {
               ${li('/rent', 'Rent &amp; Housing')}
               ${li('/jobs', 'Jobs &amp; Career')}
               ${li('/business', 'Business')}
+              ${li('/business-ideas', 'Business Ideas')}
               ${li('/tax', 'Tax')}
+              ${li('/salary-vs-city', 'Salary vs City')}
+              ${li('/budgeting', 'Everyday Money &amp; Budgeting')}
+              ${li('/saving', 'Saving &amp; Emergency Fund')}
+              ${li('/debt', 'Debt, Loans &amp; Credit')}
+              ${li('/investing', 'Investing Basics')}
+              ${li('/retirement', 'Retirement &amp; Pension')}
+              ${li('/family', 'Family &amp; Household Money')}
+              ${li('/travel', 'Travel &amp; Relocation Money')}
+              ${li('/health', 'Health &amp; Insurance Money')}
+              ${li('/education', 'Education Money')}
+              ${li('/banking', 'Banking &amp; Money Tools')}
+              ${li('/money-tips', 'Money Tips &amp; Hacks')}
+              ${li('/earn-money-online', 'Earn Money Online')}
               ${li('/professions', 'Profession Salaries')}
               ${li('/life-stages', 'Money by Life Stage')}
             </ul>
@@ -3567,7 +3475,9 @@ function renderStaticFooterHtml(includeBlog: boolean): string {
               ${li('/contact', 'Contact')}
               ${li('/founder', 'Founder — Nick Rio')}
               ${li('/authors', 'Editorial Team')}
+              ${li('/reports', 'Empirical Reports')}
               ${li('/glossary', 'Finance Glossary')}
+              ${li('/search', 'Search LivWorthy')}
               ${li('/archive', 'Archive — Previous Years')}
             </ul>
           </nav>

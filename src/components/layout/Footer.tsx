@@ -44,13 +44,30 @@ const SOCIAL_LINKS: SocialLink[] = [
 // then BLOG heading block, Follow social row, bottom bar. Structure from the
 // approved mockup; colour grading is the current live minimal/clean palette
 // only — no mockup navy/teal/gold.
+// Every content section lives here in the footer (and the header
+// "Guides by Topic" menu) — homepage declutter, Nick 15 Dec 2026:
+// sections are side/footer, not a card wall in the homepage main flow.
 const SECTION_LINKS = [
   { href: '/salary-after-tax', label: 'Salary & Take-Home' },
   { href: '/cost-of-living', label: 'Cost of Living' },
   { href: '/rent', label: 'Rent & Housing' },
   { href: '/jobs', label: 'Jobs & Career' },
   { href: '/business', label: 'Business' },
+  { href: '/business-ideas', label: 'Business Ideas' },
   { href: '/tax', label: 'Tax' },
+  { href: '/salary-vs-city', label: 'Salary vs City' },
+  { href: '/budgeting', label: 'Everyday Money & Budgeting' },
+  { href: '/saving', label: 'Saving & Emergency Fund' },
+  { href: '/debt', label: 'Debt, Loans & Credit' },
+  { href: '/investing', label: 'Investing Basics' },
+  { href: '/retirement', label: 'Retirement & Pension' },
+  { href: '/family', label: 'Family & Household Money' },
+  { href: '/travel', label: 'Travel & Relocation Money' },
+  { href: '/health', label: 'Health & Insurance Money' },
+  { href: '/education', label: 'Education Money' },
+  { href: '/banking', label: 'Banking & Money Tools' },
+  { href: '/money-tips', label: 'Money Tips & Hacks' },
+  { href: '/earn-money-online', label: 'Earn Money Online' },
   { href: '/professions', label: 'Profession Salaries' },
   { href: '/life-stages', label: 'Money by Life Stage' },
 ];
@@ -178,7 +195,9 @@ export const Footer: React.FC<FooterProps> = ({
             <a href="/contact" className={linkClass}>Contact</a>
             <a href="/founder" className={linkClass}>{'Founder — Nick Rio'}</a>
             <a href="/authors" className={linkClass}>{'Editorial Team'}</a>
+            <a href="/reports" className={linkClass}> {'Empirical Reports'}</a>
             <a href="/glossary" className={linkClass}> {'Finance Glossary'}</a>
+            <a href="/search" className={linkClass}> {'Search LivWorthy'}</a>
             <a href="/archive" className={linkClass}> {'Archive — Previous Years'}</a>
           </nav>
         </div>

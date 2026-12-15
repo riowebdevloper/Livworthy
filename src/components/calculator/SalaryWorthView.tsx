@@ -21,7 +21,6 @@ import { HouseholdProfile } from '../../types/col';
 import { LivWorthCalculationOutcome, LivWorthScenario } from '../../types/scenario';
 import { CurrencyInput } from '../ui/CurrencyInput';
 import { ResultSummaryCard } from './ResultSummaryCard';
-import { ShareResultPanel } from './ShareResultPanel';
 import { useI18n } from '../../context/I18nContext';
 
 // Defer non-critical cards to reduce initial JavaScript parse and transfer size
@@ -470,37 +469,11 @@ export const SalaryWorthView: React.FC<SalaryWorthViewProps> = ({
             onOpenEvidence={onOpenEvidence}
           />
 
-          <ShareResultPanel
-            toolLabel={dict.nav.tabSalaryWorth}
-            cityName={outcome.scenario.location.name}
-            cityId={outcome.scenario.location.id}
-            headline={`${formatMoney(outcome.takeHomeMonthly, { hideDecimals: true })}/mo net`}
-            cardLines={[
-              `${dict.results.annualGross}: ${formatMoney(outcome.grossAnnual, { hideDecimals: true })}/yr`,
-              `${dict.results.annualTakeHome}: ${formatMoney(outcome.takeHomeAnnual, { hideDecimals: true })}/yr`,
-              `${dict.results.savingsCapacity}: ${formatMoney(outcome.savingsCapacityMonthly, { hideDecimals: true })}/mo`,
-            ]}
-            shareText={`In ${outcome.scenario.location.name}, a gross salary of ${formatMoney(outcome.grossAnnual, { hideDecimals: true })} yields ${formatMoney(outcome.takeHomeAnnual, { hideDecimals: true })}/year net take-home pay. Calculated on LivWorthy:`}
-            shareParams={{
-              city: outcome.scenario.location.id,
-              salary: String(Math.round(toMajor(outcome.grossAnnual))),
-              takehome: String(Math.round(toMajor(outcome.takeHomeAnnual))),
-            }}
-          />
-
-          {/* Progressive Disclosure Action Bar */}
-          <div className="bg-[#FFFFFF] rounded-2xl border border-[#DCE3E0] p-4 sm:p-5 shadow-xs">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-              <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-[#60706D] block">
-                  Detailed Financial Intelligence
-                </span>
-                <p className="text-xs text-[#60706D] mt-0.5">
-                  Explore statutory tax brackets, itemized living costs, and methodology
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap items-center gap-2">
+          {/* Declutter (Nick, 15 Dec 2026): breakdown/methodology actions
+              stay one quiet row under the result — no big technical card
+              in the homepage main flow. */}
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
                 <button
                   id="btn-toggle-tax-breakdown"
                   type="button"
@@ -556,7 +529,6 @@ export const SalaryWorthView: React.FC<SalaryWorthViewProps> = ({
                   <ShieldCheck className="w-3.5 h-3.5 text-[#167D75]" />
                   <span>{dict.common.evidence}</span>
                 </button>
-              </div>
             </div>
 
             {/* Expandable "How was this calculated?" explanation box */}
