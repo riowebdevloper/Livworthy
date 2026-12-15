@@ -297,6 +297,8 @@ export function renderAnimationAssets(): string {
         transition: opacity .55s ease, transform .55s ease;
       }
       #lw-tool-result { transition: opacity .25s ease, transform .25s ease; }
+      .lw-num-in { animation: lw-num-in .6s ease both; }
+      @keyframes lw-num-in { from { opacity: .35; transform: translateY(4px); } to { opacity: 1; transform: none; } }
       .lw-bar { transform-origin: left center; }
       .lw-bar.lw-in { animation: lw-bar-grow .8s ease both; }
       @keyframes lw-bar-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
@@ -332,37 +334,20 @@ export function renderAnimationAssets(): string {
             timer = setTimeout(function () { result.classList.remove('lw-result-pulse'); }, 180);
           }).observe(result, { childList: true, characterData: true, subtree: true });
         }
-        // Key-number callout count-up: animate the numeric part only,
-        // preserving currency prefix, commas, decimals and suffix.
-        function countUp(el) {
-          var text = el.textContent.trim();
-          var m = text.match(/^([^0-9-]*)(-?[0-9][0-9,]*(?:\.[0-9]+)?)(.*)$/);
-          if (!m) return;
-          var target = parseFloat(m[2].replace(/,/g, ''));
-          if (!isFinite(target) || target === 0) return;
-          var decimals = (m[2].split('.')[1] || '').length;
-          var start = null;
-          function frame(ts) {
-            if (!start) start = ts;
-            var p = Math.min(1, (ts - start) / 900);
-            var eased = 1 - Math.pow(1 - p, 3);
-            var val = target * eased;
-            el.textContent = m[1] + val.toLocaleString('en-US', {
-              minimumFractionDigits: decimals, maximumFractionDigits: decimals
-            }) + m[3];
-            if (p < 1) requestAnimationFrame(frame);
-            else el.textContent = text;
-          }
-          requestAnimationFrame(frame);
-        }
+        // Key-number callouts: gentle fade/slide only. The final
+        // figure is rendered in HTML and never changes during the
+        // animation — no wrong number ever flashes (Nick, 15 Dec 2026).
         if (!('IntersectionObserver' in window)) return;
-        var countIo = new IntersectionObserver(function (entries) {
+        var numIo = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
-            if (entry.isIntersecting) { countUp(entry.target); countIo.unobserve(entry.target); }
+            if (entry.isIntersecting) {
+              entry.target.classList.add('lw-num-in');
+              numIo.unobserve(entry.target);
+            }
           });
         }, { threshold: 0.4 });
         document.querySelectorAll('.lw-article-centre .text-xl.font-extrabold, .lw-article-centre .text-2xl.font-extrabold')
-          .forEach(function (el) { if (/[0-9]/.test(el.textContent)) countIo.observe(el); });
+          .forEach(function (el) { if (/[0-9]/.test(el.textContent)) numIo.observe(el); });
         var barIo = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
             if (entry.isIntersecting) { entry.target.classList.add('lw-in'); barIo.unobserve(entry.target); }

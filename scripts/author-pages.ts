@@ -367,7 +367,7 @@ export function createFounderPage(baseUrl: string): SeoPage {
         </nav>
         <header class="mb-10 bg-[#FFFFFF] border border-[#DCE3E0] p-6 sm:p-8">
           <div class="flex items-center gap-4">
-            <picture class="shrink-0"><source type="image/webp" srcset="/images/authors/nick-rio-founder-320.webp 320w, /images/authors/nick-rio-founder.webp 640w" sizes="160px" /><img src="/images/authors/nick-rio-founder.jpg" alt="Nick Rio, Founder and Editor of LivWorthy" width="640" height="640" fetchpriority="high" decoding="async" class="w-32 h-32 sm:w-40 sm:h-40 border border-[#DCE3E0] rounded-xl object-cover" /></picture>
+            <picture class="shrink-0"><source type="image/webp" srcset="/images/authors/nick-rio-founder-320.webp 320w, /images/authors/nick-rio-founder.webp 640w" sizes="160px" /><img src="/images/authors/nick-rio-founder.jpg" alt="Nick Rio, Founder and Editor of LivWorthy" width="640" height="640" loading="eager" fetchpriority="high" decoding="async" class="w-32 h-32 sm:w-40 sm:h-40 border border-[#DCE3E0] rounded-xl object-cover" /></picture>
             <div>
               <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight">${EDITOR.name}</h1>
               <p class="text-sm font-semibold text-[#167D75] uppercase tracking-wide mt-1">${EDITOR.role}, LivWorthy</p>

@@ -286,6 +286,11 @@
       ],
       "destination": "https://www.livworthy.com/$1",
       "permanent": true
+    },
+    {
+      "source": "/blog/uk-christmas-seasonal-workers-pay-2027",
+      "destination": "/blog/uk-christmas-seasonal-workers-check-your-pay-2027",
+      "permanent": true
     }
   ],
   "rewrites": [

@@ -76,7 +76,7 @@ export const BLOG_POSTS: BlogPost[] = [
       { label: 'Gross salary (NYC offer)', value: '$100,000 / year', note: 'The number on the offer letter' },
       { label: 'Total deductions', value: '29.3%', note: 'Tax + social contributions' },
       { label: 'Net take-home', value: '$5,894 / month', note: 'The number you actually live on' },
-      { label: 'Left after rent', value: '~$1,647 / month', note: 'After typical rent of ~$2,655' },
+      { label: 'Left after rent', value: '~$1,573 / month', note: 'After typical rent of ~$2,729' },
     ],
     sections: [
       {
@@ -91,7 +91,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: 'A real example: $100,000 in New York City',
         paragraphs: [
           'Take a concrete case: a $100,000 gross salary in New York City. Run it through the actual deduction rules and the total taken out comes to about 29.3% — [federal income tax](https://www.irs.gov/filing/federal-income-tax-rates-and-brackets), [New York State tax](https://www.tax.ny.gov/pdf/publications/withholding/nys50_t_nys.pdf), New York City tax, plus [Social Security and Medicare contributions](https://www.ssa.gov/oact/progdata/taxRates.html). What survives is a net take-home of $5,894 a month.',
-          'Now put that net pay up against real life in the city. A [typical one-bedroom rent](https://www.huduser.gov/portal/datasets/fmr.html) runs to roughly $2,655 a month, which comes straight off the top of that $5,894. After rent and the rest of everyday living costs, a careful budget on this salary leaves around $1,647 a month that can actually go to savings. That is a perfectly workable life — but it is a very different picture from the one "$100K in New York" paints in your head when you first read the offer.',
+          'Now put that net pay up against real life in the city. A [typical one-bedroom rent](https://www.huduser.gov/portal/datasets/fmr.html) runs to roughly $2,729 (HUD FY2027 Fair Market Rent) a month, which comes straight off the top of that $5,894. After rent and the rest of everyday living costs, a careful budget on this salary leaves around $1,573 a month that can actually go to savings. That is a perfectly workable life — but it is a very different picture from the one "$100K in New York" paints in your head when you first read the offer.',
           'None of this means the offer is bad. It means the offer letter is an incomplete document. It tells you what the job pays; it says nothing about what the job leaves you.',
         ],
       },
@@ -110,7 +110,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: 'Why the same gross feels rich in one city and tight in another',
         paragraphs: [
           'Here is the part offer letters really hide: the value of a salary is set by two things, and the letter only shows one of them. The first is deductions, which change with the tax rules of the place you live — some jurisdictions take a large share and fund extensive public services with it, others take almost nothing and leave you to buy those services yourself.',
-          'The second is what the net has to cover, and rent dominates it. In the New York example above, rent alone swallows about 45% of take-home pay — our [2026 Salary-to-Rent Index](/reports/salary-to-rent-index) measures exactly this squeeze across the world\'s major metros. Move the same salary to a city where a comparable home costs half as much, and the identical paycheck suddenly leaves room to save, travel and breathe — without the job itself changing at all.',
+          'The second is what the net has to cover, and rent dominates it. In the New York example above, rent alone swallows about 46% of take-home pay — our [2026 Salary-to-Rent Index](/reports/salary-to-rent-index) measures exactly this squeeze across the world\'s major metros. Move the same salary to a city where a comparable home costs half as much, and the identical paycheck suddenly leaves room to save, travel and breathe — without the job itself changing at all.',
           'This is why "Is $100K a good salary?" has no honest answer without a city attached to it. The salary is only half the equation. The city is the other half.',
         ],
       },
@@ -144,7 +144,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readingMinutes: 6,
     heroStats: [
       { label: 'Salary needed (single, NYC)', value: '≈ $89,300 / year', note: 'Gross, to cover the standard basket' },
-      { label: 'Typical 1-bed rent', value: '$2,655 / month', note: 'The biggest line in the basket' },
+      { label: 'Typical 1-bed rent', value: '$2,729 / month', note: 'The biggest line in the basket' },
       { label: 'Take-home on $100K', value: '$5,894 / month', note: 'After 29.3% total deductions' },
       { label: 'The 40x rule', value: '$4,200 rent → $168,000', note: 'Gross salary a landlord asks for' },
     ],
@@ -160,9 +160,9 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'Step one: start with the rent',
         paragraphs: [
-          'Start with the biggest line in the basket, because in New York it isn\'t close. A typical one-bedroom rents for about $2,655 a month — in line with the US Department of Housing and Urban Development\'s [Fair Market Rent figures](https://www.huduser.gov/portal/datasets/fmr.html) for the city, and the rent we use across our New York worked examples.',
-          'To feel what that rent does, hold it against a real paycheck. On a $100,000 salary, take-home pay in NYC is $5,894 a month. The rent alone takes $2,655 of it — about 45%. Before groceries, before transit, before a single dollar of fun, almost half the month\'s money is already spoken for.',
-          'After rent, that leaves about $3,252 of the $5,894 for everything else — food, transport, utilities, your phone, your life. And here is the honest part: in a careful budget, roughly $1,647 of that survives to the end of the month as savings. The rest is simply what living in this city costs, month after month.',
+          'Start with the biggest line in the basket, because in New York it isn\'t close. A typical one-bedroom rents for about $2,729 a month — in line with the US Department of Housing and Urban Development\'s [Fair Market Rent figures](https://www.huduser.gov/portal/datasets/fmr.html) for the city, and the rent we use across our New York worked examples.',
+          'To feel what that rent does, hold it against a real paycheck. On a $100,000 salary, take-home pay in NYC is $5,894 a month. The rent alone takes $2,729 of it — about 46%. Before groceries, before transit, before a single dollar of fun, almost half the month\'s money is already spoken for.',
+          'After rent, that leaves about $3,165 of the $5,894 for everything else — food, transport, utilities, your phone, your life. And here is the honest part: in a careful budget, roughly $1,573 of that survives to the end of the month as savings. The rest is simply what living in this city costs, month after month.',
           'That\'s the shape of the basket the salary has to cover. Our [2026 Salary-to-Rent Index](/reports/salary-to-rent-index) measures this same squeeze across the world\'s major metros, and New York sits near the top of it — which is exactly why the gross salary needed here surprises people.',
         ],
       },
@@ -172,7 +172,7 @@ export const BLOG_POSTS: BlogPost[] = [
           'Here\'s where most salary-needed articles quietly cheat. They take the monthly costs, multiply by twelve, and call the result the salary you need. In New York that shortcut is wrong by tens of thousands of dollars, because rent is paid out of net pay — and net is what survives one of the heaviest deduction stacks in the country.',
           'On $100,000 in NYC, total deductions come to 29.3% of gross. The stack has four layers: [federal income tax](https://www.irs.gov/filing/federal-income-tax-rates-and-brackets), [New York State tax](https://www.tax.ny.gov/pdf/publications/withholding/nys50_t_nys.pdf), New York City\'s own resident income tax, and [Social Security and Medicare contributions](https://www.ssa.gov/oact/progdata/taxRates.html). Very few American cities add a city tax on top of a state tax. New York does, and it\'s a big reason the same salary feels smaller here than almost anywhere else in the US.',
           'So the salary-needed question has to run backwards. Fix the basket first — the rent, the everyday costs, a normal month. Then ask what gross salary, after the city takes its roughly three-in-ten cut, actually leaves that basket covered. Run it with the real deduction rules instead of a guessed percentage, and for the standard New York basket the answer lands at approximately $89,300 gross.',
-          'And the $100,000 example shows you where that line sits in real life. At $100K you\'re past it — the basket is covered and about $1,647 a month still reaches savings. That\'s why $100K works in New York without ever feeling generous. We walk that full example line by line in our [guide to living on $100K in NYC](/guides/nyc-100k).',
+          'And the $100,000 example shows you where that line sits in real life. At $100K you\'re past it — the basket is covered and about $1,573 a month still reaches savings. That\'s why $100K works in New York without ever feeling generous. We walk that full example line by line in our [guide to living on $100K in NYC](/guides/nyc-100k).',
         ],
       },
       {
@@ -184,7 +184,7 @@ export const BLOG_POSTS: BlogPost[] = [
         bullets: [
           'A $4,200-a-month apartment — an ordinary Manhattan rent, not a penthouse — needs a salary of about $168,000 before most landlords will take the application seriously.',
           'A $100,000 salary, divided by 40, caps you at $2,500 a month in rent.',
-          'And a typical one-bedroom, at about $2,655, sits just above that $2,500 line.',
+          'And a typical one-bedroom, at about $2,729, sits just above that $2,500 line.',
         ],
       },
       {
@@ -215,10 +215,10 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'Frequently asked questions',
         paragraphs: [
-          'How much rent can I afford on a $100K salary in NYC? By the landlords\' 40x rule, up to $2,500 a month. The catch is that a typical one-bedroom runs about $2,655 — roughly 45% of the $5,894 monthly take-home — so plenty of $100K earners end up slightly above the rule, or looking outside Manhattan.',
+          'How much rent can I afford on a $100K salary in NYC? By the landlords\' 40x rule, up to $2,500 a month. The catch is that a typical one-bedroom runs about $2,729 — roughly 46% of the $5,894 monthly take-home — so plenty of $100K earners end up slightly above the rule, or looking outside Manhattan.',
           'What is the 40x rule in NYC renting? It\'s the screening rule most New York landlords use: your gross annual salary must be at least 40 times the monthly rent. A $4,200 rent therefore needs a salary of about $168,000. It\'s a landlord\'s rule of thumb, not a law — and it\'s calculated on gross pay, even though rent is paid out of net.',
-          'How much can I save a month on $100K in NYC? Around $1,647 a month, once the $5,894 take-home has covered the $2,655 rent and everyday living costs. Rent is the swing factor in the whole budget: every $200 less in rent is roughly $200 more that can be saved.',
-          'Can I live alone on a $100K salary in NYC? Yes. After the $2,655 rent, about $3,252 of the $5,894 take-home remains for everything else. That\'s tight for Manhattan, but genuinely workable across much of Brooklyn and Queens — living alone is doable on $100K; it\'s the savings rate, not survival, that the rent squeezes.',
+          'How much can I save a month on $100K in NYC? Around $1,573 a month, once the $5,894 take-home has covered the $2,729 rent and everyday living costs. Rent is the swing factor in the whole budget: every $200 less in rent is roughly $200 more that can be saved.',
+          'Can I live alone on a $100K salary in NYC? Yes. After the $2,729 rent, about $3,165 of the $5,894 take-home remains for everything else. That\'s tight for Manhattan, but genuinely workable across much of Brooklyn and Queens — living alone is doable on $100K; it\'s the savings rate, not survival, that the rent squeezes.',
         ],
       },
     ],
@@ -270,7 +270,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: 'Step two: the rent — where Dubai actually takes its cut',
         paragraphs: [
           'So if tax takes nothing, what does? Rent, mostly — the same villain as every other expensive city, just with a smaller appetite here. A typical one-bedroom in Dubai Marina, one of the most popular areas for relocating professionals, runs about AED 7,292 a month. Dubai\'s own [Land Department](https://dubailand.gov.ae/en/) publishes the official rental index for the city, and Marina sits firmly at the premium end of it.',
-          'Now do the share math, because this is where Dubai quietly wins. AED 7,292 out of AED 25,000 is about 29% of take-home pay. Compare that with the cities people usually weigh against Dubai: in New York, a typical rent eats about 45% of take-home, and in London roughly 39%. Our [2026 Salary-to-Rent Index](/reports/salary-to-rent-index) measures this squeeze across the world\'s major metros, and it is the single best predictor of whether a salary feels comfortable or tight. Under 30% is the textbook comfort zone — and on AED 300,000, even a Marina address keeps you inside it.',
+          'Now do the share math, because this is where Dubai quietly wins. AED 7,292 out of AED 25,000 is about 29% of take-home pay. Compare that with the cities people usually weigh against Dubai: in New York, a typical rent eats about 46% of take-home, and in London roughly 39%. Our [2026 Salary-to-Rent Index](/reports/salary-to-rent-index) measures this squeeze across the world\'s major metros, and it is the single best predictor of whether a salary feels comfortable or tight. Under 30% is the textbook comfort zone — and on AED 300,000, even a Marina address keeps you inside it.',
           'After rent, AED 17,800 of the month remains. That is the money your actual life has to fit into: groceries, transport, utilities, eating out, travel, all of it.',
         ],
       },
@@ -285,7 +285,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'How does AED 300K compare with London or New York?',
         paragraphs: [
-          'This is where people usually reach for an exchange rate, and honestly, the exchange rate is the least useful tool here. What matters is not what AED 300,000 converts to — it is what share of your pay you get to keep. On that measure, the comparison is not close: roughly 37% of pay saved in Dubai, against a rent line alone that takes 39–45% of take-home in London and New York before savings even enter the conversation.',
+          'This is where people usually reach for an exchange rate, and honestly, the exchange rate is the least useful tool here. What matters is not what AED 300,000 converts to — it is what share of your pay you get to keep. On that measure, the comparison is not close: roughly 37% of pay saved in Dubai, against a rent line alone that takes 39–46% of take-home in London and New York before savings even enter the conversation.',
           'That is also why a smaller-looking Dubai offer can quietly beat a bigger-looking one elsewhere. We decoded exactly this trap in our relocation offer video this week — the bigger headline number is not always the bigger life. If you are weighing two offers right now, run both through the same three steps: what lands in the account, what rent takes, what remains. Our [Dubai salary after tax calculator](/salary-after-tax?city=dubai) does the Dubai side instantly, and the [Salary Needed calculator](/salary-needed) works the question backwards from the lifestyle you want.',
           'One more comparison worth a look if the Gulf is your shortlist: Riyadh runs the same zero-tax play with even lower rents. We put the two side by side in [Dubai vs Riyadh](/compare/dubai-vs-riyadh), and the savings gap between them surprises almost everyone.',
         ],
@@ -442,7 +442,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: 'Step two: the rent — Toronto\'s real tax',
         paragraphs: [
           'Here is the line that runs the whole budget. A new one-bedroom condo lease in Toronto runs about CA$2,382 a month (TRREB, Q3 2026) — existing purpose-built tenants average far less, CA$1,750 per CMHC (Oct 2026), but a newcomer signing today faces the new-lease figure. Set CA$2,382 against CA$6,184 of take-home pay and rent alone takes about 39% of everything you earn after tax.',
-          'That is above the 30% rule of thumb financial advisers like to quote, and it is worth being honest about that. But here is the part people miss: 40% is actually gentler than the cities Toronto usually gets compared with. In New York, a typical rent eats about 45% of take-home pay on a $100,000 salary. In London, on £75,000, it is roughly 39%. Our [2026 Salary-to-Rent Index](/reports/salary-to-rent-index) measures this squeeze across the world\'s major metros, and Toronto, for all its rent headlines, is not the worst offender on it.',
+          'That is above the 30% rule of thumb financial advisers like to quote, and it is worth being honest about that. But here is the part people miss: 40% is actually gentler than the cities Toronto usually gets compared with. In New York, a typical rent eats about 46% of take-home pay on a $100,000 salary. In London, on £75,000, it is roughly 39%. Our [2026 Salary-to-Rent Index](/reports/salary-to-rent-index) measures this squeeze across the world\'s major metros, and Toronto, for all its rent headlines, is not the worst offender on it.',
           'After rent, CA$3,734 of the month remains. That is the money your actual life has to fit into — groceries, transit, bills, eating out, all of it.',
         ],
       },
@@ -457,7 +457,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'How does Toronto compare with New York?',
         paragraphs: [
-          'This is the comparison that actually decides relocations, because so many Toronto professionals weigh a move south. And here the exchange rate is the least useful tool — what matters is what share of your pay survives the month. In New York, $100,000 pays $5,894 a month after a 29.3% deduction stack, and a typical $2,655 rent takes about 45% of it, leaving roughly $1,647 a month for savings. In Toronto, the deduction stack is lighter at 25.8%, rent takes about 39%, and about 33% of take-home pay reaches savings.',
+          'This is the comparison that actually decides relocations, because so many Toronto professionals weigh a move south. And here the exchange rate is the least useful tool — what matters is what share of your pay survives the month. In New York, $100,000 pays $5,894 a month after a 29.3% deduction stack, and a typical $2,729 rent takes about 46% of it, leaving roughly $1,573 a month for savings. In Toronto, the deduction stack is lighter at 25.8%, rent takes about 39%, and about 33% of take-home pay reaches savings.',
           'In other words, the Toronto salary keeps more of itself. That surprises people, because the Canadian dollar headline looks smaller once converted — but you do not spend converted money, you spend the money in the city you live in. We put the two side by side in [New York vs Toronto](/compare/new-york-vs-toronto), and the savings-share gap is the whole story.',
           'If you are weighing Toronto against another city right now, run both offers through the same three steps: what lands in the account, what rent takes, what remains. Our [Toronto salary after tax calculator](/salary-after-tax?city=toronto) does the Toronto side instantly, and the [Salary Needed calculator](/salary-needed) works the question backwards from the lifestyle you want.',
         ],
@@ -553,7 +553,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'What it looks like on real flagship salaries',
         paragraphs: [
-          'Index percentages can feel abstract, so here is the same squeeze on the concrete salaries we verify line by line. In New York, $100,000 pays $5,894 a month after 29.3% in deductions. A typical one-bedroom at $2,655 takes about 45% of that, and after everyday costs roughly $1,650 a month is left for savings. Better than the index figure — because $100K is above the illustrative salary we benchmark — but still nowhere near 30%.',
+          'Index percentages can feel abstract, so here is the same squeeze on the concrete salaries we verify line by line. In New York, $100,000 pays $5,894 a month after 29.3% in deductions. A typical one-bedroom at $2,729 takes about 46% of that, and after everyday costs roughly $1,573 a month is left for savings. Better than the index figure — because $100K is above the illustrative salary we benchmark — but still nowhere near 30%.',
           'London tells a similar story. On £75,000, take-home pay is £4,505 a month; a typical £1,774 rent (ONS average, Oct 2026) takes about 39% of it, leaving around £1,461 a month to save, as we show in [our London £75K guide](/guides/london-75k). Toronto is gentler: CA$100,000 pays CA$6,184 a month, rent of CA$2,382 (new condo lease, TRREB Q3 2026) takes about 39%, and about CA$2,056 survives to savings — the math from [yesterday\'s Toronto breakdown](/blog/is-100000-good-salary-in-toronto).',
           'And then there is Dubai, the outlier that proves the tax point. AED 300,000 a year is AED 25,000 a month with zero income tax deducted. A typical Marina one-bedroom at AED 7,292 takes only about 29% of it, and roughly AED 9,108 a month reaches savings, as our [Dubai AED 300K guide](/guides/dubai-300k) walks through. Same professional life, completely different rent share — because the salary arrives whole.',
         ],
@@ -572,7 +572,7 @@ export const BLOG_POSTS: BlogPost[] = [
           'How much of my salary should go to rent? The long-standing rule of thumb is no more than 30% of income, and we would apply it to take-home pay, not gross. In practice, our 2026 index finds typical one-bedroom rents taking 27% of take-home pay in Berlin, 30% in Austin, 36% in Dubai, 48% in Toronto, 50% in London and 57% in New York City — so in most major metros, 40–50% is the current reality.',
           'Is it bad if rent is half my salary? It is a warning sign, not a personal failure. Above 50% of take-home pay, very little room remains for savings after essentials. In our index, London (50%) and New York (57%) sit in that zone, with Toronto (48%), Sydney (49%) and Paris (49%) just below it at illustrative professional salaries.',
           'Which city is kindest to renters? Of the ten cities we measured, Berlin (27%), Austin (30%) and Zurich (32%) keep rent closest to the 30% rule. Dubai benefits from zero income tax: on AED 300,000 a year, take-home pay is the full AED 25,000 a month, so a typical AED 7,292 rent is only about 29% of it.',
-          'Should I calculate rent as a share of gross or net salary? Net, always. Rent is paid from money that actually lands in your account. On $100,000 in New York, for example, take-home pay is $5,894 a month after 29.3% deductions, so a $2,655 rent is about 45% of real income — far above what the gross figure suggests.',
+          'Should I calculate rent as a share of gross or net salary? Net, always. Rent is paid from money that actually lands in your account. On $100,000 in New York, for example, take-home pay is $5,894 a month after 29.3% deductions, so a $2,729 rent is about 46% of real income — far above what the gross figure suggests.',
         ],
       },
     ],
@@ -750,7 +750,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: 'Step two: rent takes only about a fifth',
         paragraphs: [
           'Here is where Berlin turns the tables. A typical warm rent — heating and utilities included — for a modest existing-stock flat of around 50 square metres runs about €854 a month. Berlin\'s official rent index, the Mietspiegel, is the reference behind figures like this, and [Destatis, Germany\'s federal statistics office](https://www.destatis.de/EN/Themes/Labour/Earnings/Earnings-Earnings-Differences/Tables/liste-average-gross-monthly-earnings.html), tracks the earnings side of the same equation.',
-          '€854 out of €4,004 take-home pay is about 21% — comfortably inside the old 30% comfort rule that almost no major city manages any more. Our [Salary-to-Rent Index](/reports/salary-to-rent-index) puts New York at 57% of take-home pay and London at 50% at illustrative professional salaries; even on our flagship examples, London\'s £1,774 average rent takes about 39% of take-home and New York\'s $2,655 about 45%. Berlin rent is not cheap in absolute terms, and new-build asking rents run higher. But measured against the salary that actually lands, it is the lightest rent burden of any flagship city we track.',
+          '€854 out of €4,004 take-home pay is about 21% — comfortably inside the old 30% comfort rule that almost no major city manages any more. Our [Salary-to-Rent Index](/reports/salary-to-rent-index) puts New York at 57% of take-home pay and London at 50% at illustrative professional salaries; even on our flagship examples, London\'s £1,774 average rent takes about 39% of take-home and New York\'s $2,729 about 46%. Berlin rent is not cheap in absolute terms, and new-build asking rents run higher. But measured against the salary that actually lands, it is the lightest rent burden of any flagship city we track.',
           'That single line changes everything downstream. After rent, €3,150 of the month remains — money your actual life, and your savings, get to share.',
         ],
       },
@@ -759,7 +759,7 @@ export const BLOG_POSTS: BlogPost[] = [
         paragraphs: [
           'Now the remainder. On the standard single-person basket we use across our city guides — groceries, transport, eating out, the ordinary texture of a comfortable but not extravagant life — everyday costs come to about €1,084 a month. That figure is a modelled basket, not a receipt; your version will differ. The structure is what matters.',
           '€4,004 in, €854 to rent, €1,084 to everyday life, and €2,066 left for savings. Read that again: on €80,000 in Berlin, a single person can save about 52% of take-home pay — €24,792 over a year. That is not a frugal-living stunt. It is what falls out of the arithmetic when rent takes a fifth of pay instead of a half.',
-          'Compare shares, not converted currencies, because an exchange rate tells you nothing about the life a salary buys. In London on £75,000, about £1,461 a month reaches savings — roughly 32% of take-home. In New York on $100,000, about $1,660, roughly 28%. Even in Dubai, where AED 300,000 arrives tax-free at AED 25,000 a month, Marina rent and everyday costs leave about AED 9,108 — roughly 37%. Berlin\'s 52% beats all three, despite the heaviest payslip of the group. The tax line is not the savings line. Rent is.',
+          'Compare shares, not converted currencies, because an exchange rate tells you nothing about the life a salary buys. In London on £75,000, about £1,461 a month reaches savings — roughly 32% of take-home. In New York on $100,000, about $1,573, roughly 28%. Even in Dubai, where AED 300,000 arrives tax-free at AED 25,000 a month, Marina rent and everyday costs leave about AED 9,108 — roughly 37%. Berlin\'s 52% beats all three, despite the heaviest payslip of the group. The tax line is not the savings line. Rent is.',
         ],
       },
       {
@@ -810,7 +810,7 @@ export const BLOG_POSTS: BlogPost[] = [
       { label: '$25 an hour, full-time', value: '$52,000 a year', note: '2,080 hours, before tax' },
       { label: 'Federal floor today', value: '$7.25 an hour', note: 'Unchanged since 2009 · $15,080 a year' },
       { label: 'The gap', value: '+$36,920 a year', note: 'Gross, before deductions' },
-      { label: 'Rent budget at 30%', value: '$1,300 a month', note: 'Typical NYC 1-bed rent: $2,655' },
+      { label: 'Rent budget at 30%', value: '$1,300 a month', note: 'Typical NYC 1-bed rent: $2,729' },
     ],
     sections: [
       {
@@ -841,7 +841,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: 'What rent can $52,000 carry?',
         paragraphs: [
           'The oldest rule in personal finance says keep rent at or below 30% of gross income. On $52,000, 30% is $15,600 a year — a rent budget of $1,300 a month. We explain where that rule helps and where it misleads in our guide to [how much of your salary should go to rent](/blog/how-much-of-your-salary-should-go-to-rent), but as a first screen it is useful: $1,300 a month is a real apartment in many American cities, and a fantasy in a few famous ones.',
-          'New York is the honest stress test. A typical one-bedroom there rents for about $2,655 a month — more than double the $1,300 budget, and about 61% of the gross monthly pay at $25 an hour, before tax has even been deducted. Even a $100,000 salary in New York, landing at $5,894 a month, sees that same rent take 45.0% of take-home pay. Our [Salary-to-Rent Index](/reports/salary-to-rent-index) shows the same pattern city by city: in the most expensive markets, rent share, not the wage alone, is what breaks the month.',
+          'New York is the honest stress test. A typical one-bedroom there rents for about $2,729 a month — more than double the $1,300 budget, and about 63% of the gross monthly pay at $25 an hour, before tax has even been deducted. Even a $100,000 salary in New York, landing at $5,894 a month, sees that same rent take 46.3% of take-home pay. Our [Salary-to-Rent Index](/reports/salary-to-rent-index) shows the same pattern city by city: in the most expensive markets, rent share, not the wage alone, is what breaks the month.',
           'Flip it around and the picture brightens. In a city where a decent one-bedroom rents near $1,300, a $52,000 salary starts to look like a genuinely workable life: rent inside the rule, room for groceries, transport and bills, and something left to save. That is the real story of this bill. It would not make Manhattan affordable on minimum wage. It would make a large part of the country affordable on it — which, for a wage floor, is rather the point.',
         ],
       },
@@ -858,7 +858,7 @@ export const BLOG_POSTS: BlogPost[] = [
         paragraphs: [
           'How much is $25 an hour a year? Full-time at forty hours a week for fifty-two weeks, $25 an hour is $52,000 a year before tax — about $4,333 a month gross, $2,000 per two-week paycheck. Fewer hours means proportionally less: thirty hours a week pays $39,000 a year.',
           'Is the $25 minimum wage law in 2027? No. The Working Families Living Wage Act was introduced in Congress on 9 December 2026 and is a proposal, not law. It would phase the federal minimum from $7.25 — unchanged since 2009 — to $15 within six months of enactment and $25 within twenty-four months, with tipped wages at $7.34 and youth wages at $14.66. Your state minimum wage is what applies until anything passes.',
-          'How much rent can I afford on $52,000? Using the 30% rule on gross pay, about $1,300 a month. Judge it against take-home pay for a stricter test: run $52,000 through the salary after tax calculator for your state, and keep rent near a third of what actually lands. A typical New York one-bedroom at $2,655 a month sits far above that budget.',
+          'How much rent can I afford on $52,000? Using the 30% rule on gross pay, about $1,300 a month. Judge it against take-home pay for a stricter test: run $52,000 through the salary after tax calculator for your state, and keep rent near a third of what actually lands. A typical New York one-bedroom at $2,729 a month sits far above that budget.',
           'How does $25 an hour compare with the current federal minimum? The current floor, $7.25 an hour, pays $15,080 a year full-time. The proposed $25 pays $52,000 — a gross difference of $36,920 a year. That gap is the whole debate: whether a full-time wage floor should cover a normal life in a normal city.',
         ],
       },
@@ -1016,8 +1016,8 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     "slug": "is-100000-a-good-salary-in-2027",
     "title": "Is $100,000 a Good Salary in 2027? Take-Home Pay, Rent and the Honest Answer",
-    "description": "$100,000 in 2027 takes home $79,461 a year in a no-state-tax state, but $5,894 a month in New York City against $2,655 rent. With the new IRS figures, here is when six figures is genuinely good — and when it is not.",
-    "excerpt": "Six figures still sounds like arrival. In 2027 it lands at $6,622 a month where there is no state income tax — and $5,894 a month in New York City, where rent takes 45% of it. The city decides the answer.",
+    "description": "$100,000 in 2027 takes home $79,461 a year in a no-state-tax state, but $5,894 a month in New York City against $2,729 rent. With the new IRS figures, here is when six figures is genuinely good — and when it is not.",
+    "excerpt": "Six figures still sounds like arrival. In 2027 it lands at $6,622 a month where there is no state income tax — and $5,894 a month in New York City, where rent takes 46% of it. The city decides the answer.",
     "date": "2026-12-13",
     "category": "Salary Basics",
     "readingMinutes": 7,
@@ -1039,7 +1039,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         "label": "Typical NYC 1-bed rent",
-        "value": "$2,655 a month",
+        "value": "$2,729 a month",
         "note": "45.0% of that take-home pay"
       }
     ],
@@ -1047,7 +1047,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         "heading": "The short answer",
         "paragraphs": [
-          "Yes, $100,000 is a good salary in 2027 — in most of the country. In a state with no income tax, a single filer keeps $79,461 of it, which is $6,622 a month. Against a typical one-bedroom rent, that leaves real room to save, travel and breathe. In New York City, the same salary lands at $5,894 a month and a typical one-bedroom takes $2,655 of it, and suddenly six figures feels like treading water. Same job, same headline number, two different lives.",
+          "Yes, $100,000 is a good salary in 2027 — in most of the country. In a state with no income tax, a single filer keeps $79,461 of it, which is $6,622 a month. Against a typical one-bedroom rent, that leaves real room to save, travel and breathe. In New York City, the same salary lands at $5,894 a month and a typical one-bedroom takes $2,729 of it, and suddenly six figures feels like treading water. Same job, same headline number, two different lives.",
           "That is the honest shape of this question, and it is why LivWorthy never answers it from the gross figure alone. A salary is good or not depending on three things: what survives tax, what rent claims, and what is left after the ordinary costs of a month. This guide runs $100,000 through all three using the official 2027 tax figures, so you can judge an offer, a move or a raise by the receipt rather than the press release."
         ]
       },
@@ -1070,21 +1070,21 @@ export const BLOG_POSTS: BlogPost[] = [
         "heading": "The rent test decides it",
         "paragraphs": [
           "Start with the national picture. The median asking rent for a one-bedroom home in the United States was [$1,400 a month in December 2026](https://easyrental.ai/market/reports/2026-12), flat against November across more than 1.75 million listings, while a broader tracker put the overall median asking rent at [$1,699 a month](https://average-rent.com/rent-report/). Against $6,622 a month in take-home pay, a $1,400 rent is about 21% — comfortably inside the old 30% rule, with room for bills, food, transport and saving. In that setting, $100,000 is unambiguously a good salary.",
-          "New York is the stress test. A typical one-bedroom there rents for about $2,655 a month, which is 45.0% of the $5,894 monthly take-home — far above the 30% rule, which on $100,000 gross would allow $2,500 a month. After rent and the ordinary essentials of a month — food, transport, bills, insurance — our New York basket leaves roughly $1,660 a month. That is not poverty, and plenty of people would gladly take it. But it is not the financial freedom the phrase six figures promises, either. Our [Salary-to-Rent Index](/reports/salary-to-rent-index) shows the same pattern across major metros: rent share, not salary size, breaks the month.",
-          "So the practical rule is simple. If your rent sits near or below about $2,000 a month, $100,000 in 2027 gives you a strong, saveable life in most states. If rent pushes toward $2,655 and beyond, the salary still works, but it works like a much smaller salary somewhere cheaper — and a raise, a roommate or a different city each change the answer more than another few thousand on the offer letter."
+          "New York is the stress test. A typical one-bedroom there rents for about $2,729 a month, which is 46.3% of the $5,894 monthly take-home — far above the 30% rule, which on $100,000 gross would allow $2,500 a month. After rent and the ordinary essentials of a month — food, transport, bills, insurance — our New York basket leaves roughly $1,573 a month. That is not poverty, and plenty of people would gladly take it. But it is not the financial freedom the phrase six figures promises, either. Our [Salary-to-Rent Index](/reports/salary-to-rent-index) shows the same pattern across major metros: rent share, not salary size, breaks the month.",
+          "So the practical rule is simple. If your rent sits near or below about $2,000 a month, $100,000 in 2027 gives you a strong, saveable life in most states. If rent pushes toward $2,729 and beyond, the salary still works, but it works like a much smaller salary somewhere cheaper — and a raise, a roommate or a different city each change the answer more than another few thousand on the offer letter."
         ]
       },
       {
         "heading": "Saving on $100,000 in 2027",
         "paragraphs": [
-          "The 2027 retirement limits give this salary real saving power, if rent allows it. The IRS announced on 12 November 2026 that the [401(k) employee contribution limit rises to $25,500 for 2027](https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500), up $1,000 from 2026, while the IRA limit stays at $7,500. On a $100,000 salary, maxing a 401(k) means deferring a quarter of gross pay — possible where rent is $1,400, painful where rent is $2,655, which is the rent test showing up again in a different costume.",
-          "You do not need to max anything for $100,000 to count as good. A steadier benchmark: after rent and essentials, can you save a consistent slice every month without white-knuckling? In the no-tax-state, median-rent version of this salary, the answer is easily yes. In the New York version, with about $1,660 left after rent and essentials, saving is possible but competes directly with enjoying the city you are paying so much to live in. That tension, not the tax bill, is what people mean when they say $100,000 does not feel like $100,000 anymore."
+          "The 2027 retirement limits give this salary real saving power, if rent allows it. The IRS announced on 12 November 2026 that the [401(k) employee contribution limit rises to $25,500 for 2027](https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500), up $1,000 from 2026, while the IRA limit stays at $7,500. On a $100,000 salary, maxing a 401(k) means deferring a quarter of gross pay — possible where rent is $1,400, painful where rent is $2,729, which is the rent test showing up again in a different costume.",
+          "You do not need to max anything for $100,000 to count as good. A steadier benchmark: after rent and essentials, can you save a consistent slice every month without white-knuckling? In the no-tax-state, median-rent version of this salary, the answer is easily yes. In the New York version, with about $1,573 left after rent and essentials, saving is possible but competes directly with enjoying the city you are paying so much to live in. That tension, not the tax bill, is what people mean when they say $100,000 does not feel like $100,000 anymore."
         ]
       },
       {
         "heading": "So, is it a good salary?",
         "paragraphs": [
-          "For a single person in a median-rent city: yes, clearly. You keep $6,622 a month in a no-state-tax state, rent takes about a fifth of it, and the 2027 tax adjustments add roughly $280 a year back against 2026. For a single person in New York City: it is a workable, respectable salary that rent keeps on a short leash — $5,894 in, $2,655 straight out to a landlord, about $1,660 left after essentials. For a household supporting children on one income, or carrying large debt payments, the same $100,000 stretches much thinner everywhere, and the rent line decides even more.",
+          "For a single person in a median-rent city: yes, clearly. You keep $6,622 a month in a no-state-tax state, rent takes about a fifth of it, and the 2027 tax adjustments add roughly $280 a year back against 2026. For a single person in New York City: it is a workable, respectable salary that rent keeps on a short leash — $5,894 in, $2,729 straight out to a landlord, about $1,573 left after essentials. For a household supporting children on one income, or carrying large debt payments, the same $100,000 stretches much thinner everywhere, and the rent line decides even more.",
           "Before you judge any $100,000 offer, run three numbers: take-home in that state, using the [salary after tax calculator](/salary-after-tax); the real rent for the home you would actually accept; and what remains after essentials, which the [Salary Needed calculator](/salary-needed) works backwards from city by city. If the remainder lets you save every month, it is a good salary. If it does not, the problem is the pairing of salary and city — and that is fixable in ways a headline number is not."
         ]
       },
@@ -1092,15 +1092,15 @@ export const BLOG_POSTS: BlogPost[] = [
         "heading": "Frequently asked questions",
         "paragraphs": [
           "How much is $100,000 a year after tax in 2027? For a single filer in a state with no income tax, about $79,461 a year — $6,622 a month — after roughly $12,890 of federal income tax and $7,650 of Social Security and Medicare, using the 2027 standard deduction of $16,600. State and city taxes reduce it further; in New York City it lands at $5,894 a month.",
-          "Is $100,000 a good salary in New York City in 2027? It is workable but tight for a solo renter. Take-home pay is $5,894 a month, a typical one-bedroom rents for about $2,655 — 45.0% of take-home — and after rent and ordinary essentials roughly $1,660 a month remains. Sharing housing changes the picture more than a small raise does.",
-          "How much rent can I afford on $100,000? The 30% rule on gross pay allows $2,500 a month. A stricter, take-home-based test: keep rent near a third of what lands. That is about $2,200 a month in a no-state-tax state and about $1,965 in New York City — both below New York's typical $2,655 one-bedroom rent, which is why the city feels expensive even on six figures.",
+          "Is $100,000 a good salary in New York City in 2027? It is workable but tight for a solo renter. Take-home pay is $5,894 a month, a typical one-bedroom rents for about $2,729 — 46.3% of take-home — and after rent and ordinary essentials roughly $1,573 a month remains. Sharing housing changes the picture more than a small raise does.",
+          "How much rent can I afford on $100,000? The 30% rule on gross pay allows $2,500 a month. A stricter, take-home-based test: keep rent near a third of what lands. That is about $2,200 a month in a no-state-tax state and about $1,965 in New York City — both below New York's typical $2,729 one-bedroom rent, which is why the city feels expensive even on six figures.",
           "What changed for a $100,000 salary in 2027? The IRS raised the single standard deduction to $16,600 and moved bracket thresholds up with inflation under Revenue Procedure 2026-35, so the same salary keeps roughly $280 a year more than under 2026 rules in a no-state-tax state. The 401(k) limit also rises to $25,500 for 2027."
         ]
       }
     ],
     "callout": {
       "title": "The one-line version",
-      "text": "$100,000 in 2027 keeps $79,461 a year where there is no state income tax — a genuinely good salary at median rent — but lands at $5,894 a month in New York City against $2,655 rent, where it merely works."
+      "text": "$100,000 in 2027 keeps $79,461 a year where there is no state income tax — a genuinely good salary at median rent — but lands at $5,894 a month in New York City against $2,729 rent, where it merely works."
     },
     "related": [
       {
@@ -1329,7 +1329,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "heading": "Step two: rent takes AED 7,292 — about 29% of pay",
       "paragraphs": [
         "If tax takes nothing, rent is the main claimant, as it is in every expensive city. A typical one-bedroom in Dubai Marina, the area most relocating professionals look at first, runs about AED 7,292 a month on the Ejari-registered median basis we use across LivWorthy — AED 87,504 a year. Dubai's [Land Department](https://dubailand.gov.ae/en/) publishes the official rental index behind registered tenancy contracts, and Marina sits at the premium end of the city. At 29% of take-home pay, that rent sits inside the old 30% rule, which almost no premium district in a taxed global city manages on a comparable salary.",
-        "Compare the rent share, because share is what breaks budgets. In New York, a typical one-bedroom at $2,655 takes about 45% of the $5,894 take-home on $100,000. In London, £1,774 of rent takes about 39% of the £4,505 take-home on £75,000. Dubai's 29% is why the savings line later in this article looks almost unfair. Our [Salary-to-Rent Index](/reports/salary-to-rent-index) measures this squeeze across major metros, and the pattern is consistent: the salary matters less than the share rent claims.",
+        "Compare the rent share, because share is what breaks budgets. In New York, a typical one-bedroom at $2,729 takes about 46% of the $5,894 take-home on $100,000. In London, £1,774 of rent takes about 39% of the £4,505 take-home on £75,000. Dubai's 29% is why the savings line later in this article looks almost unfair. Our [Salary-to-Rent Index](/reports/salary-to-rent-index) measures this squeeze across major metros, and the pattern is consistent: the salary matters less than the share rent claims.",
         "There is also genuinely good news for anyone signing or renewing a lease into 2027. New apartment leases signed between August and October 2026 came in at a [median 9.1% below the same homes' 2025 rents](https://crescorealestate.ae/dubai-rents-2026-new-tenants-pay-less-renewals-hold/), with 73% of new leases below their previous rent, in an analysis of more than 35,000 registered tenancy contracts. Renewals held firmer, which is precisely the point: in this market, moving or negotiating beats quietly renewing. On a Marina rent of AED 7,292, even a 9% reduction is worth roughly AED 656 a month — money that drops straight into the savings line. Treat that as an illustration of negotiating room, not a promise on any specific flat."
       ]
     },
@@ -1344,7 +1344,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "heading": "Step three: everyday life, and the AED 9,108 remainder",
       "paragraphs": [
         "Now the honest remainder. In the standard single-person basket behind our [full guide to living on AED 300K in Dubai](/guides/dubai-300k), everyday costs beyond rent — groceries and eating out, transport, utilities and cooling, phone, gym, the ordinary texture of a comfortable but not extravagant month — come to roughly AED 8,600. That figure is derived from the basket, not a price list: it is what remains between the AED 7,292 rent and the AED 9,108 savings line, and your own month will move around it depending on car ownership, dining habits and how often you fly home.",
-        "So the month reads like this: AED 25,000 in, AED 7,292 to rent (29%), roughly AED 8,600 to everything else (34%), AED 9,108 kept (36%). Over a year that is about AED 109,296 saved. Set that beside London, where £75,000 leaves about £1,461 a month after £1,774 rent and everyday costs, or New York, where $100,000 leaves roughly $1,647. Dubai is not winning because the salary is enormous. It is winning because nothing is deducted before the month starts and rent claims a smaller share of what arrives.",
+        "So the month reads like this: AED 25,000 in, AED 7,292 to rent (29%), roughly AED 8,600 to everything else (34%), AED 9,108 kept (36%). Over a year that is about AED 109,296 saved. Set that beside London, where £75,000 leaves about £1,461 a month after £1,774 rent and everyday costs, or New York, where $100,000 leaves roughly $1,573. Dubai is not winning because the salary is enormous. It is winning because nothing is deducted before the month starts and rent claims a smaller share of what arrives.",
         "This is also why a smaller-looking Dubai offer can quietly beat a bigger-looking one elsewhere, the trap we decoded in [Dubai's tax-free salary is not cost-free](/blog/dubai-tax-free-salary-not-cost-free). Run any two offers through the same three steps — what lands, what rent takes, what remains — and the headline ranking often flips. Our [Dubai salary after tax calculator](/salary-after-tax?city=dubai) does the Dubai side instantly, and the [Salary Needed calculator](/salary-needed) works backwards from the lifestyle you want to the salary that funds it."
       ]
     },

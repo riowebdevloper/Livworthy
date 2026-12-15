@@ -790,7 +790,7 @@ export class SeoPageRenderer {
 
         <!-- Topic Badge -->
         <div class="inline-flex items-center gap-2 px-3 py-1 bg-[#E8F3F1] border border-[#BCE1DC] text-[#0D524D] text-xs font-semibold rounded-none mb-3">
-          <span>${escapeHtml(page.primaryKeyword)}</span> • <span>2026 estimate</span>
+          <span>${escapeHtml(page.primaryKeyword)}</span> • <span>2027–28 estimate</span>
         </div>
 
         <h1 class="text-2xl sm:text-3xl font-extrabold text-[#102A2E] tracking-tight leading-tight">
@@ -805,7 +805,7 @@ export class SeoPageRenderer {
         <div class="direct-answer mt-6 p-6 bg-white border-l-4 border-l-[#167D75] border border-[#DCE3E0] rounded-2xl shadow-xs space-y-2">
           <div class="flex items-center justify-between border-b border-[#F7F8F5] pb-2">
             <span class="text-xs font-bold uppercase tracking-wider text-[#167D75]">Quick answer</span>
-            <span class="text-xs text-[#60706D]">2026 estimate</span>
+            <span class="text-xs text-[#60706D]">2027–28 estimate</span>
           </div>
           <p class="text-base sm:text-[17px] text-[#102A2E] leading-relaxed font-semibold">
             <strong>Short answer:</strong> ${renderFormattedContent(page.directAnswer, evidenceSourceIds)}

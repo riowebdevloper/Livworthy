@@ -161,7 +161,7 @@ export const NEWS_ITEMS: NewsItem[] = [
     summary:
       'The IRS published the 2027 inflation adjustments in Revenue Procedure 2026-35: the single standard deduction rises to $16,600 and bracket thresholds move up with inflation. A single filer earning $100,000 in a state with no income tax takes home $79,461 in 2027 — $6,622 a month, about $280 a year more than under 2026 rules. The 401(k) contribution limit also rises to $25,500.',
     salaryAngle:
-      'What it means for your salary: the same $100,000 offer quietly pays a little more in 2027 without any raise. But where you earn it still matters far more — in New York City that salary lands at $5,894 a month against typical one-bedroom rent of $2,655.',
+      'What it means for your salary: the same $100,000 offer quietly pays a little more in 2027 without any raise. But where you earn it still matters far more — in New York City that salary lands at $5,894 a month against typical one-bedroom rent of $2,729.',
     sourceName: 'Internal Revenue Service (Rev. Proc. 2026-35)',
     sourceUrl:
       'https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts',

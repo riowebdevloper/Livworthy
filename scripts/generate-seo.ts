@@ -3432,8 +3432,8 @@ function renderPageHtml(
   // Shared static footer on English static pages: full trust/legal links
   // merged with the footer Blog heading block (Nick, 14 Dec 2026) — one
   // site footer, below the single newsletter band injected above. Blog
-  // pages get the footer too (newsletter above it); only the latest-posts
-  // list is omitted there. Localised pages skip it (complete-local-
+  // pages get the identical footer too, BLOG latest-6 block included
+  // (Nick, 15 Dec 2026: blog footer must match every other page).
   // language rule); the homepage prerender carries its own full footer.
   const pagePath = currentUrl.pathname;
   if (
@@ -3445,9 +3445,18 @@ function renderPageHtml(
     // labels (complete-local-language rule) instead of no footer.
     const footer =
       pageLang === 'en'
-        ? renderStaticFooterHtml(!pagePath.startsWith('/blog'))
+        ? renderStaticFooterHtml(true)
         : renderLocalizedFooterHtml(pageLang);
     html = html.replace('</body>', () => `${footer}\n  </body>`);
+  }
+
+  // Founder photo is above the fold: preload it so first paint is
+  // never blank (Nick delivery check, 15 Dec 2026).
+  if (pagePath === '/founder' && !html.includes('nick-rio-founder-320.webp" as="image"')) {
+    html = html.replace(
+      '</head>',
+      () => '    <link rel="preload" as="image" type="image/webp" href="/images/authors/nick-rio-founder-320.webp" imagesrcset="/images/authors/nick-rio-founder-320.webp 320w, /images/authors/nick-rio-founder.webp 640w" imagesizes="160px" fetchpriority="high" />\n  </head>',
+    );
   }
 
   // Shared light animation language on static pages (Nick, 15 Dec
