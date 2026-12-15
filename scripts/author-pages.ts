@@ -1,0 +1,297 @@
+import {
+  AUTHORS,
+  EDITOR,
+  EditorialAuthor,
+  authorForBlogPost,
+  authorForSectionArticle,
+} from '../src/data/authors';
+import { CONTENT_SECTIONS } from '../src/data/sections';
+import { BLOG_POSTS } from '../src/data/blog-posts';
+import type { SeoPage } from './seo-generators-content';
+import { newsletterBlock } from './adopt-pages';
+
+/**
+ * Editorial-team author pages (/authors, /authors/<slug>) and the shared
+ * byline block used on section guides and blog posts (Nick, 15 Dec 2026).
+ * Bios state coverage area + editorial role only — no invented degrees,
+ * experience, credentials or photos. Avatars are straight-edged initials.
+ */
+
+function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function formatDate(iso: string): string {
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+
+/** Straight-edged initials avatar — no circles, no fake photos. */
+export function authorAvatar(author: EditorialAuthor, size = 'w-11 h-11 text-sm'): string {
+  return `<span aria-hidden="true" class="${size} shrink-0 inline-flex items-center justify-center bg-[#167D75] text-white font-bold tracking-wide">${author.initials}</span>`;
+}
+
+/**
+ * Byline block for article headers:
+ * "By [Name], LivWorthy Editorial Team · Reviewed by Nick Rio, Founder & Editor"
+ */
+export function bylineHtml(author: EditorialAuthor): string {
+  return `<div class="flex items-center gap-3 mt-5">
+            ${authorAvatar(author)}
+            <div class="text-sm leading-snug">
+              <span class="block text-[#102A2E]">By <a href="/authors/${author.id}" class="font-bold hover:text-[#167D75] hover:underline">${escapeHtml(author.name)}</a>, LivWorthy Editorial Team</span>
+              <span class="block text-xs text-[#60706D] mt-0.5">${escapeHtml(author.coverage)} · Reviewed by ${EDITOR.name}, ${EDITOR.role}</span>
+            </div>
+          </div>`;
+}
+
+/** Schema author Person + editor for Article/BlogPosting nodes. */
+export function authorSchema(baseUrl: string, author: EditorialAuthor) {
+  return {
+    author: {
+      '@type': 'Person',
+      '@id': `${baseUrl}/authors/${author.id}#person`,
+      name: author.name,
+      url: `${baseUrl}/authors/${author.id}`,
+      jobTitle: 'LivWorthy Editorial Team',
+      worksFor: { '@id': `${baseUrl}/#organization` },
+      knowsAbout: author.topics,
+    },
+    editor: {
+      '@type': 'Person',
+      name: EDITOR.name,
+      jobTitle: EDITOR.role,
+      worksFor: { '@id': `${baseUrl}/#organization` },
+    },
+  };
+}
+
+interface AuthorArticle {
+  title: string;
+  href: string;
+  category: string;
+  date: string;
+  excerpt: string;
+}
+
+/** Every section guide + blog post assigned to each author, newest first. */
+export function articlesByAuthor(): Map<string, AuthorArticle[]> {
+  const map = new Map<string, AuthorArticle[]>(AUTHORS.map((a) => [a.id, []]));
+  for (const section of CONTENT_SECTIONS) {
+    for (const article of section.articles) {
+      const author = authorForSectionArticle(section.slug, article.slug, article.authorId);
+      map.get(author.id)!.push({
+        title: article.title,
+        href: `/${section.slug}/${article.slug}`,
+        category: section.navLabel,
+        date: article.date,
+        excerpt: article.excerpt,
+      });
+    }
+  }
+  for (const post of BLOG_POSTS) {
+    const author = authorForBlogPost(post.category, post.slug, post.authorId);
+    map.get(author.id)!.push({
+      title: post.title,
+      href: `/blog/${post.slug}`,
+      category: `Blog · ${post.category}`,
+      date: post.date,
+      excerpt: post.excerpt,
+    });
+  }
+  for (const list of map.values()) list.sort((a, b) => b.date.localeCompare(a.date));
+  return map;
+}
+
+export function createAuthorPages(baseUrl: string): SeoPage[] {
+  const pages: SeoPage[] = [];
+  const byAuthor = articlesByAuthor();
+
+  // /authors index
+  pages.push({
+    relativePath: 'authors/index.html',
+    canonicalUrl: `${baseUrl}/authors`,
+    title: 'LivWorthy Editorial Team — Our Authors | LivWorthy',
+    description:
+      'Meet the LivWorthy Editorial Team: who covers salary and tax, rent and cost of living, jobs and earning online, business and banking, and travel and relocation — reviewed by founder Nick Rio.',
+    robots: 'index, follow',
+    changefreq: 'monthly',
+    priority: 0.6,
+    structuredData: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
+            { '@type': 'ListItem', position: 2, name: 'Editorial Team', item: `${baseUrl}/authors` },
+          ],
+        },
+        {
+          '@type': 'CollectionPage',
+          '@id': `${baseUrl}/authors#collection`,
+          name: 'LivWorthy Editorial Team',
+          url: `${baseUrl}/authors`,
+          publisher: { '@id': `${baseUrl}/#organization` },
+          hasPart: AUTHORS.map((a) => ({
+            '@type': 'ProfilePage',
+            name: a.name,
+            url: `${baseUrl}/authors/${a.id}`,
+          })),
+        },
+      ],
+    },
+    bodyContent: `
+    <div class="min-h-screen bg-[#F7F8F5]">
+      <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+        <nav aria-label="Breadcrumb" class="text-xs text-[#60706D] mb-6">
+          <a href="/" class="hover:text-[#167D75]">Home</a> /
+          <span class="text-[#102A2E] font-semibold">Editorial Team</span>
+        </nav>
+        <header class="mb-10">
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight">The LivWorthy Editorial Team</h1>
+          <p class="mt-3 text-base text-[#60706D] max-w-3xl leading-relaxed">Our guides and articles are written by coverage area, so the person writing about your paycheck is the one who follows paychecks. Every piece is reviewed by <strong class="text-[#102A2E]">${EDITOR.name}</strong>, LivWorthy's ${EDITOR.role.toLowerCase()}, and every figure is sourced at the exact claim — see our <a href="/editorial-policy" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2 hover:decoration-[#167D75]">editorial policy</a>.</p>
+        </header>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          ${AUTHORS.map(
+            (a) => `
+          <article class="bg-[#FFFFFF] border border-[#DCE3E0] p-6 hover:border-[#167D75] transition-colors">
+            <div class="flex items-center gap-3 mb-3">
+              ${authorAvatar(a, 'w-12 h-12 text-base')}
+              <div>
+                <h2 class="text-lg font-bold text-[#102A2E] leading-tight"><a href="/authors/${a.id}" class="hover:text-[#167D75]">${escapeHtml(a.name)}</a></h2>
+                <p class="text-xs font-semibold text-[#167D75] uppercase tracking-wide mt-0.5">${escapeHtml(a.coverage)}</p>
+              </div>
+            </div>
+            <p class="text-sm text-[#60706D] leading-relaxed">${escapeHtml(a.bio)}</p>
+            <p class="mt-4 text-xs font-medium text-[#879895]">${byAuthor.get(a.id)!.length} articles · <a href="/authors/${a.id}" class="text-[#167D75] font-semibold hover:underline">See all →</a></p>
+          </article>`,
+          ).join('')}
+        </div>
+        <section class="mt-12 bg-[#FFFFFF] border border-[#DCE3E0] p-6">
+          <h2 class="text-lg font-bold text-[#102A2E] mb-2">Reviewed by ${EDITOR.name}, ${EDITOR.role}</h2>
+          <p class="text-sm text-[#60706D] leading-relaxed">Nick founded LivWorthy in 2025 and is the named editor responsible for everything published here — figures, corrections and the calculators behind the guides. How content is researched, checked and corrected is set out in the <a href="/editorial-policy" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2 hover:decoration-[#167D75]">editorial policy</a>; who runs the site is on the <a href="/about" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2 hover:decoration-[#167D75]">about page</a>.</p>
+        </section>
+        <div class="mt-12">${newsletterBlock()}</div>
+      </main>
+    </div>`,
+  });
+
+  // /authors/<slug>
+  for (const author of AUTHORS) {
+    const articles = byAuthor.get(author.id)!;
+    const url = `${baseUrl}/authors/${author.id}`;
+    pages.push({
+      relativePath: `authors/${author.id}/index.html`,
+      canonicalUrl: url,
+      title: `${author.name} — ${author.coverage} | LivWorthy Editorial Team`,
+      description: `${author.bio} Articles reviewed by ${EDITOR.name}, ${EDITOR.role} of LivWorthy.`,
+      robots: 'index, follow',
+      changefreq: 'weekly',
+      priority: 0.6,
+      structuredData: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
+              { '@type': 'ListItem', position: 2, name: 'Editorial Team', item: `${baseUrl}/authors` },
+              { '@type': 'ListItem', position: 3, name: author.name, item: url },
+            ],
+          },
+          {
+            '@type': 'ProfilePage',
+            '@id': `${url}#profile`,
+            url,
+            mainEntity: {
+              '@type': 'Person',
+              '@id': `${url}#person`,
+              name: author.name,
+              url,
+              description: author.bio,
+              jobTitle: 'LivWorthy Editorial Team',
+              worksFor: { '@id': `${baseUrl}/#organization` },
+              knowsAbout: author.topics,
+            },
+          },
+          {
+            '@type': 'ItemList',
+            name: `Articles by ${author.name}`,
+            itemListElement: articles.map((a, i) => ({
+              '@type': 'ListItem',
+              position: i + 1,
+              name: a.title,
+              url: `${baseUrl}${a.href}`,
+            })),
+          },
+        ],
+      },
+      bodyContent: `
+    <div class="min-h-screen bg-[#F7F8F5]">
+      <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+        <nav aria-label="Breadcrumb" class="text-xs text-[#60706D] mb-6">
+          <a href="/" class="hover:text-[#167D75]">Home</a> /
+          <a href="/authors" class="hover:text-[#167D75]">Editorial Team</a> /
+          <span class="text-[#102A2E] font-semibold">${escapeHtml(author.name)}</span>
+        </nav>
+        <header class="mb-10 bg-[#FFFFFF] border border-[#DCE3E0] p-6 sm:p-8">
+          <div class="flex items-center gap-4">
+            ${authorAvatar(author, 'w-16 h-16 text-xl')}
+            <div>
+              <h1 class="text-3xl font-extrabold text-[#102A2E] tracking-tight">${escapeHtml(author.name)}</h1>
+              <p class="text-sm font-semibold text-[#167D75] uppercase tracking-wide mt-1">${escapeHtml(author.coverage)}</p>
+              <p class="text-xs text-[#60706D] mt-1">LivWorthy Editorial Team · Reviewed by ${EDITOR.name}, ${EDITOR.role}</p>
+            </div>
+          </div>
+          <p class="mt-5 text-base text-[#334D4A] leading-relaxed max-w-3xl">${escapeHtml(author.bio)}</p>
+          <p class="mt-3 text-sm text-[#60706D] leading-relaxed max-w-3xl">Every figure in these articles carries its year and a source link at the exact claim. How we research and check content is in our <a href="/editorial-policy" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2 hover:decoration-[#167D75]">editorial policy</a>.</p>
+        </header>
+        <section>
+          <h2 class="text-xl font-bold text-[#102A2E] mb-5">Articles by ${escapeHtml(author.name)} (${articles.length})</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            ${articles
+              .map(
+                (a) => `
+            <article class="bg-[#FFFFFF] border border-[#DCE3E0] p-6 hover:border-[#167D75] transition-colors flex flex-col justify-between">
+              <div>
+                <span class="text-[11px] font-bold text-[#167D75] tracking-wide uppercase">${escapeHtml(a.category)}</span>
+                <h3 class="text-lg font-bold text-[#102A2E] mt-1 mb-2 hover:text-[#167D75]"><a href="${a.href}">${escapeHtml(a.title)}</a></h3>
+                <p class="text-sm text-[#60706D] leading-relaxed">${escapeHtml(a.excerpt)}</p>
+              </div>
+              <div class="mt-5 pt-4 border-t border-[#E8ECE9] flex items-center justify-between text-xs font-medium">
+                <span class="text-[#879895]">${formatDate(a.date)}</span>
+                <a href="${a.href}" class="text-[#167D75] font-semibold hover:underline">Read →</a>
+              </div>
+            </article>`,
+              )
+              .join('')}
+          </div>
+        </section>
+        <section class="mt-12 bg-[#FFFFFF] border border-[#DCE3E0] p-6">
+          <h2 class="text-lg font-bold text-[#102A2E] mb-3">More from the editorial team</h2>
+          <div class="flex flex-wrap gap-2 text-sm">
+            ${AUTHORS.filter((a) => a.id !== author.id)
+              .map(
+                (a) =>
+                  `<a href="/authors/${a.id}" class="px-4 py-2 bg-slate-100 text-slate-800 font-medium hover:bg-slate-200">${escapeHtml(a.name)} — ${escapeHtml(a.coverage)}</a>`,
+              )
+              .join('')}
+          </div>
+        </section>
+        <div class="mt-12">${newsletterBlock()}</div>
+      </main>
+    </div>`,
+    });
+  }
+
+  return pages;
+}

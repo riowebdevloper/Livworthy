@@ -1,4 +1,6 @@
 import { BLOG_POSTS, BlogPost } from '../src/data/blog-posts';
+import { authorForBlogPost } from '../src/data/authors';
+import { authorSchema, bylineHtml } from './author-pages';
 import { FEATURED_IMAGES } from '../src/data/featured-images';
 import type { SeoPage } from './seo-generators-content';
 import {
@@ -156,7 +158,7 @@ export function createBlogPages(baseUrl: string): SeoPage[] {
                 <p class="text-sm text-[#60706D] leading-relaxed mb-4">${escapeHtml(p.excerpt)}</p>
               </div>
               <div class="mt-6 pt-4 border-t border-[#E8ECE9] flex items-center justify-between text-xs font-medium">
-                <span class="text-[#879895]">${formatDate(p.date)} • ${p.readingMinutes} min read</span>
+                <span class="text-[#879895]">By ${escapeHtml(authorForBlogPost(p.category, p.slug, p.authorId).name)} • ${formatDate(p.date)} • ${p.readingMinutes} min read</span>
                 <a href="/blog/${p.slug}" class="text-[#167D75] font-semibold hover:underline inline-flex items-center space-x-1">
                   <span>Read article</span>
                   <span>→</span>
@@ -207,6 +209,7 @@ export function createBlogPages(baseUrl: string): SeoPage[] {
 
 function createBlogPostPage(baseUrl: string, post: BlogPost, sorted: BlogPost[]): SeoPage {
   const postUrl = `${baseUrl}/blog/${post.slug}`;
+  const author = authorForBlogPost(post.category, post.slug, post.authorId);
   const featured = FEATURED_IMAGES[`/blog/${post.slug}`] ?? FEATURED_IMAGES['/blog'];
 
   const structuredData = {
@@ -235,12 +238,7 @@ function createBlogPostPage(baseUrl: string, post: BlogPost, sorted: BlogPost[])
           height: featured.height,
         },
         articleSection: post.category,
-        author: {
-          '@type': 'Organization',
-          '@id': `${baseUrl}/#organization`,
-          name: 'LivWorthy',
-          url: baseUrl,
-        },
+        ...authorSchema(baseUrl, author),
         publisher: {
           '@type': 'Organization',
           '@id': `${baseUrl}/#organization`,
@@ -297,10 +295,11 @@ function createBlogPostPage(baseUrl: string, post: BlogPost, sorted: BlogPost[])
         <header class="mb-10">
           <div class="flex flex-wrap items-center gap-2 mb-3">
             <span class="inline-flex items-center px-3 py-1 bg-[#E8F3F1] border border-[#BCE1DC] text-xs font-semibold text-[#167D75]">${escapeHtml(post.category)}</span>
-            <span class="text-xs text-[#879895]">${formatDate(post.date)} • ${post.readingMinutes} min read • LivWorthy</span>
+            <span class="text-xs text-[#879895]">${formatDate(post.date)} • ${post.readingMinutes} min read</span>
           </div>
           <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight">${escapeHtml(post.title)}</h1>
           <p class="mt-3 text-base text-[#60706D] leading-relaxed">${escapeHtml(post.excerpt)}</p>
+          ${bylineHtml(author)}
         </header>
 
         ${

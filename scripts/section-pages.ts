@@ -5,6 +5,8 @@ import { shareDownloadUi } from './share-ui';
 import { newsletterBlock } from './adopt-pages';
 import { FEATURED_IMAGES } from '../src/data/featured-images';
 import { BLOG_POSTS } from '../src/data/blog-posts';
+import { authorForSectionArticle } from '../src/data/authors';
+import { authorSchema, bylineHtml } from './author-pages';
 import {
   articleRailsAssets,
   capLinks,
@@ -382,7 +384,7 @@ function createSectionHubPage(baseUrl: string, section: ContentSection): SeoPage
                 <p class="text-sm text-[#60706D] leading-relaxed mb-4">${escapeHtml(a.excerpt)}</p>
               </div>
               <div class="mt-6 pt-4 border-t border-[#E8ECE9] flex items-center justify-between text-xs font-medium">
-                <span class="text-[#879895]">${formatDate(a.date)} • ${a.readingMinutes} min read</span>
+                <span class="text-[#879895]">By ${escapeHtml(authorForSectionArticle(section.slug, a.slug, a.authorId).name)} • ${formatDate(a.date)} • ${a.readingMinutes} min read</span>
                 <a href="/${section.slug}/${a.slug}" class="text-[#167D75] font-semibold hover:underline inline-flex items-center space-x-1">
                   <span>Read guide</span>
                   <span>→</span>
@@ -456,6 +458,7 @@ function createSectionArticlePage(
   article: SectionArticle,
 ): SeoPage {
   const articleUrl = `${baseUrl}/${section.slug}/${article.slug}`;
+  const author = authorForSectionArticle(section.slug, article.slug, article.authorId);
   const featured =
     FEATURED_IMAGES[`/${section.slug}/${article.slug}`] ??
     FEATURED_IMAGES[`/${section.slug}`] ??
@@ -487,12 +490,7 @@ function createSectionArticlePage(
           height: featured.height,
         },
         articleSection: section.navLabel,
-        author: {
-          '@type': 'Organization',
-          '@id': `${baseUrl}/#organization`,
-          name: 'LivWorthy',
-          url: baseUrl,
-        },
+        ...authorSchema(baseUrl, author),
         publisher: {
           '@type': 'Organization',
           '@id': `${baseUrl}/#organization`,
@@ -557,10 +555,11 @@ function createSectionArticlePage(
         <header class="mb-10">
           <div class="flex flex-wrap items-center gap-2 mb-3">
             <span class="inline-flex items-center px-3 py-1 bg-[#E8F3F1] border border-[#BCE1DC] text-xs font-semibold text-[#167D75]">${escapeHtml(article.category)}</span>
-            <span class="text-xs text-[#879895]">By LivWorthy • Published ${formatDate(article.date)} • Last updated ${formatDate(article.date)} • ${article.readingMinutes} min read</span>
+            <span class="text-xs text-[#879895]">Published ${formatDate(article.date)} • Last updated ${formatDate(article.date)} • ${article.readingMinutes} min read</span>
           </div>
           <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight">${escapeHtml(article.title)}</h1>
           <p class="mt-3 text-base text-[#60706D] leading-relaxed">${escapeHtml(article.excerpt)}</p>
+          ${bylineHtml(author)}
         </header>
 
         ${

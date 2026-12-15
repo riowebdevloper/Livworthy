@@ -15,6 +15,8 @@ import { SeoPageRenderer } from '../src/lib/seo-renderer';
 import { createBlogPages } from './blog-pages';
 import { BLOG_POSTS } from '../src/data/blog-posts';
 import { createSectionPages } from './section-pages';
+import { createAuthorPages } from './author-pages';
+import { AUTHORS } from '../src/data/authors';
 import { createToolPages } from './tool-pages';
 import { createProfessionPages } from './profession-pages';
 import { PROFESSIONS } from '../src/data/professions';
@@ -980,6 +982,10 @@ export function runSeoGenerator() {
   // 2i. Content sections (/business, /jobs, /rent, /tax + guides) —
   // English root only, data-driven from src/data/sections.ts (12 Dec 2026).
   pages.push(...createSectionPages(BASE_URL));
+
+  // 2i-bis. Editorial-team author pages (/authors, /authors/<slug>) —
+  // bylines rotate by topic; bios state coverage + role only (15 Dec 2026).
+  pages.push(...createAuthorPages(BASE_URL));
 
   // 2j. Calculator tools (/tools + /tools/<slug>), glossary, search,
   // rankings and how-we-make-money (12 Dec 2026 expansion).
@@ -2329,6 +2335,11 @@ function createTransparencyPages(): SeoPage[] {
         </section>
 
         <section class="mt-8 space-y-4 text-sm text-slate-700 leading-relaxed">
+          <h2 class="text-xl font-bold text-[#102A2E]">The editorial team</h2>
+          <p>Guides and articles carry a named byline from the LivWorthy Editorial Team, assigned by coverage area: <a href="/authors/sarah-mitchell" class="${link}">Sarah Mitchell</a> covers salary, tax and paychecks; <a href="/authors/emily-carter" class="${link}">Emily Carter</a> covers rent, cost of living and family money; <a href="/authors/daniel-brooks" class="${link}">Daniel Brooks</a> covers jobs, careers and earning money online; <a href="/authors/james-carter" class="${link}">James Carter</a> covers business, banking and investing basics; and <a href="/authors/michael-reed" class="${link}">Michael Reed</a> covers travel, relocation and city guides. Money Tips &amp; Hacks rotates across the team. Every article is reviewed by Nick Rio, founder and editor, before it publishes. Meet the team and see everything each author has written on the <a href="/authors" class="${link}">editorial team page</a>.</p>
+        </section>
+
+        <section class="mt-8 space-y-4 text-sm text-slate-700 leading-relaxed">
           <h2 class="text-xl font-bold text-[#102A2E]">What LivWorthy does</h2>
           <p>Gross compensation numbers are deceptive. A nominal $120,000 salary in one jurisdiction can produce a very different life compared with €80,000 or £75,000 elsewhere once statutory payroll withholdings, progressive regional income taxes, mandatory social insurance, and city-specific rent are accounted for. LivWorthy answers the question underneath every job offer and relocation: what is this income really worth, in this place?</p>
           <p>The site combines three things. First, <a href="/tools" class="${link}">calculators</a> — salary after tax, salary needed, cost of living, city comparison, rent affordability, budgeting and more — that run deterministic engines on official statutory tables. Second, city, country, state and profession guides that put a specific salary in a specific place and show the full monthly math. Third, everyday-money sections covering rent, jobs, tax, business, saving, debt, family, health, education and travel, plus a <a href="/blog" class="${link}">blog</a> and verified news on tax and rent changes.</p>
@@ -2528,11 +2539,14 @@ function createTransparencyPages(): SeoPage[] {
           <p>LivWorthy uses AI tools to assist with research and drafting: gathering candidate sources, structuring articles, and producing first drafts. AI output is never published unchecked. Figures in AI-assisted drafts are verified against the primary sources above before publication, and a human editorial review by the founder, Nick Rio, is required before content goes live.</p>
           <p>Calculations are a hard exception: <strong>all calculator math is performed by deterministic code</strong> operating on statutory tables and sourced benchmarks — never by a language model estimating numbers. ${PLATFORM_IDENTITY.zeroAiMathPolicy}</p>
 
-          <h2 class="text-xl font-bold text-[#102A2E] mt-6">3. Commercial independence &amp; sponsored content</h2>
+          <h2 class="text-xl font-bold text-[#102A2E] mt-6">3. Bylines, the editorial team &amp; review</h2>
+          <p>Articles carry a named byline from the <a href="/authors" class="${link}">LivWorthy Editorial Team</a>, assigned by coverage area — salary and tax, rent and cost of living, jobs and earning online, business and banking, travel and relocation — with Money Tips &amp; Hacks rotating across the team. Author bios state coverage area and editorial role only; we do not attach invented degrees, years of experience or credentials to a byline. Whatever the byline, the review step is the same: figures are checked against the primary sources above and the piece is reviewed by the founder and editor, Nick Rio, before publication. The named editor accountable for corrections remains Nick Rio.</p>
+
+          <h2 class="text-xl font-bold text-[#102A2E] mt-6">4. Commercial independence &amp; sponsored content</h2>
           <p>LivWorthy runs advertising (including Google AdSense) and may use disclosed affiliate links, as explained in <a href="/how-we-make-money" class="${link}">how we make money</a>. Advertisers and affiliate partners have no input into calculator logic, tax schedules, rankings or guide conclusions.</p>
           <p><strong>Sponsored content rule:</strong> if LivWorthy ever publishes sponsored or paid content, it will be clearly labelled as sponsored at the top of the piece, kept separate from editorial guides, and it will not alter any figure, ranking or calculator result. Unlabelled paid placement is not accepted.</p>
 
-          <h2 class="text-xl font-bold text-[#102A2E] mt-6">4. Corrections &amp; accountability</h2>
+          <h2 class="text-xl font-bold text-[#102A2E] mt-6">5. Corrections &amp; accountability</h2>
           <p>Tax codes and rents change, and we make mistakes. Verified errors are corrected on the page and recorded in the public <a href="/corrections" class="${link}">corrections log</a>. Readers can report a discrepancy to <a href="mailto:corrections@livworthy.com" class="${link}">corrections@livworthy.com</a> or via the <a href="/contact" class="${link}">contact page</a>; please include the primary source for the corrected figure where you can.</p>
         </div>
         ${trustLinks}
@@ -3629,6 +3643,12 @@ ${items
     { canonicalUrl: `${BASE_URL}/privacy`, changefreq: 'monthly', priority: 0.6 },
     { canonicalUrl: `${BASE_URL}/cookie-policy`, changefreq: 'monthly', priority: 0.6 },
     { canonicalUrl: `${BASE_URL}/contact`, changefreq: 'monthly', priority: 0.7 },
+    { canonicalUrl: `${BASE_URL}/authors`, changefreq: 'monthly', priority: 0.6 },
+    ...AUTHORS.map((a) => ({
+      canonicalUrl: `${BASE_URL}/authors/${a.id}`,
+      changefreq: 'weekly',
+      priority: 0.6,
+    })),
   ];
 
   const uniqueMainUrls = Array.from(new Map(mainUrls.map((u) => [u.canonicalUrl, u])).values());

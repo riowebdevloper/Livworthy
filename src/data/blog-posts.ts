@@ -41,6 +41,11 @@ export interface BlogRelatedLink {
 
 export interface BlogPost {
   slug: string;
+  /**
+   * Optional byline override (src/data/authors.ts). Leave unset: the
+   * author is assigned automatically by category (Money Tips rotates).
+   */
+  authorId?: import('./authors').AuthorId;
   title: string;
   /** Meta description for the post page. */
   description: string;

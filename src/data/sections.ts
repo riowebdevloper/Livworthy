@@ -64,6 +64,11 @@ export interface SectionRelatedLink {
 
 export interface SectionArticle {
   slug: string;
+  /**
+   * Optional byline override (src/data/authors.ts). Leave unset: the
+   * author is assigned automatically by section (Money Tips rotates).
+   */
+  authorId?: import('./authors').AuthorId;
   title: string;
   /** Meta description for the article page. */
   description: string;
