@@ -42,7 +42,7 @@ function formatDate(iso: string): string {
  * his own photo is approved.
  */
 export function authorAvatar(author: EditorialAuthor, size = 'w-11 h-11'): string {
-  return `<img src="/images/authors/${author.id}.svg" alt="Illustrated avatar of ${escapeHtml(author.name)}" width="200" height="200" loading="lazy" decoding="async" class="${size} shrink-0 border border-[#DCE3E0] object-cover" />`;
+  return `<picture class="shrink-0"><source type="image/webp" srcset="/images/authors/${author.id}-160.webp 160w, /images/authors/${author.id}.webp 320w" sizes="64px" /><img src="/images/authors/${author.id}.jpg" alt="${escapeHtml(author.name)}, LivWorthy Editorial Team" width="320" height="320" loading="lazy" decoding="async" class="${size} border border-[#DCE3E0] object-cover" /></picture>`;
 }
 
 /**
@@ -185,7 +185,10 @@ export function createAuthorPages(baseUrl: string): SeoPage[] {
           ).join('')}
         </div>
         <section class="mt-12 bg-[#FFFFFF] border border-[#DCE3E0] p-6">
-          <h2 class="text-lg font-bold text-[#102A2E] mb-2">Reviewed by ${EDITOR.name}, ${EDITOR.role}</h2>
+          <div class="flex items-center gap-4 mb-3">
+            <img src="/images/authors/nick-rio-founder-320.webp" alt="Nick Rio, Founder and Editor of LivWorthy" width="320" height="320" loading="lazy" decoding="async" class="w-16 h-16 shrink-0 border border-[#DCE3E0] object-cover" />
+            <h2 class="text-lg font-bold text-[#102A2E]">Reviewed by <a href="/founder" class="hover:text-[#167D75] hover:underline">${EDITOR.name}</a>, ${EDITOR.role}</h2>
+          </div>
           <p class="text-sm text-[#60706D] leading-relaxed">Nick founded LivWorthy in 2025 and is the named editor responsible for everything published here — figures, corrections and the calculators behind the guides. How content is researched, checked and corrected is set out in the <a href="/editorial-policy" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2 hover:decoration-[#167D75]">editorial policy</a>; who runs the site is on the <a href="/about" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2 hover:decoration-[#167D75]">about page</a>.</p>
         </section>
         <div class="mt-12">${newsletterBlock()}</div>
@@ -351,6 +354,7 @@ export function createFounderPage(baseUrl: string): SeoPage {
             jobTitle: EDITOR.role,
             description:
               'Founder and editor of LivWorthy, a salary and cost-of-living publication founded in 2025 and headquartered in New York, United States.',
+            image: `${baseUrl}/images/authors/nick-rio-founder.jpg`,
             worksFor: { '@id': `${baseUrl}/#organization` },
             founderOf: { '@id': `${baseUrl}/#organization` },
             email: 'contact@livworthy.com',
@@ -369,7 +373,7 @@ export function createFounderPage(baseUrl: string): SeoPage {
         </nav>
         <header class="mb-10 bg-[#FFFFFF] border border-[#DCE3E0] p-6 sm:p-8">
           <div class="flex items-center gap-4">
-            <span aria-hidden="true" class="w-20 h-20 shrink-0 inline-flex items-center justify-center bg-[#102A2E] text-white text-2xl font-bold tracking-wide">NR</span>
+            <picture class="shrink-0"><source type="image/webp" srcset="/images/authors/nick-rio-founder-320.webp 320w, /images/authors/nick-rio-founder.webp 640w" sizes="160px" /><img src="/images/authors/nick-rio-founder.jpg" alt="Nick Rio, Founder and Editor of LivWorthy" width="640" height="640" fetchpriority="high" decoding="async" class="w-32 h-32 sm:w-40 sm:h-40 border border-[#DCE3E0] object-cover" /></picture>
             <div>
               <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight">${EDITOR.name}</h1>
               <p class="text-sm font-semibold text-[#167D75] uppercase tracking-wide mt-1">${EDITOR.role}, LivWorthy</p>
