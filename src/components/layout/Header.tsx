@@ -1,7 +1,5 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { Globe, ChevronDown } from 'lucide-react';
-import type { SimpleIcon } from 'simple-icons';
-import { siYoutube, siInstagram, siFacebook, siPinterest, siTiktok, siReddit, siQuora, siX } from 'simple-icons';
 import { LivWorthLogo } from '../ui/LivWorthBrand';
 import { SupportedLocale, SUPPORTED_LOCALES, TIER_1_LOCALES, TRANSLATIONS, getDictionary } from '../../lib/i18n';
 import { LanguageModal } from './LanguageModal';
@@ -51,33 +49,30 @@ const SECTION_NAV = {
   ],
 };
 
-interface HeaderSocialLink {
-  name: string;
-  url: string;
-  ariaLabel: string;
-  brand: SimpleIcon;
-  /** Responsive visibility: core four always show; the rest join as width allows. */
-  visibilityClass: string;
-}
 
-/** Official brand glyph (simple-icons path) in the brand's own colour. */
-const BrandIcon: React.FC<{ brand: SimpleIcon; className?: string }> = ({ brand, className }) => (
-  <svg viewBox="0 0 24 24" fill={`#${brand.hex}`} className={className} aria-hidden="true" focusable="false">
-    <path d={brand.path} />
-  </svg>
-);
 
-// Same 8 LivWorthy profiles as the Footer Follow block. X is the founder's
-// worker-persona account for LivWorthy (@JamesRio7y), confirmed 4 Dec 2026.
-const HEADER_SOCIAL_LINKS: HeaderSocialLink[] = [
-  { name: 'YouTube', url: 'https://www.youtube.com/@livworthyglobal', ariaLabel: 'LivWorthy on YouTube (opens in a new tab)', brand: siYoutube, visibilityClass: 'flex' },
-  { name: 'Instagram', url: 'https://www.instagram.com/livworthyglobal', ariaLabel: 'LivWorthy on Instagram (opens in a new tab)', brand: siInstagram, visibilityClass: 'flex' },
-  { name: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61595236532430', ariaLabel: 'LivWorthy on Facebook (opens in a new tab)', brand: siFacebook, visibilityClass: 'flex' },
-  { name: 'Pinterest', url: 'https://www.pinterest.com/livworthyglobal/', ariaLabel: 'LivWorthy on Pinterest (opens in a new tab)', brand: siPinterest, visibilityClass: 'flex' },
-  { name: 'TikTok', url: 'https://www.tiktok.com/@livworthyglobal', ariaLabel: 'LivWorthy on TikTok (opens in a new tab)', brand: siTiktok, visibilityClass: 'hidden min-[480px]:flex' },
-  { name: 'Reddit', url: 'https://www.reddit.com/user/livworthyglobal/', ariaLabel: 'LivWorthy on Reddit (opens in a new tab)', brand: siReddit, visibilityClass: 'hidden sm:flex' },
-  { name: 'Quora', url: 'https://www.quora.com/profile/Livworthyglobal', ariaLabel: 'LivWorthy on Quora (opens in a new tab)', brand: siQuora, visibilityClass: 'hidden sm:flex' },
-  { name: 'X', url: 'https://x.com/JamesRio7y', ariaLabel: 'LivWorthy on X (opens in a new tab)', brand: siX, visibilityClass: 'hidden sm:flex' },
+
+const SECTION_BAND_LINKS: [string, string][] = [
+  ['/salary-after-tax', 'Salary & Take-Home'],
+  ['/salary-vs-city', 'Cost of Living'],
+  ['/rent', 'Rent & Housing'],
+  ['/jobs', 'Jobs & Career'],
+  ['/business', 'Business'],
+  ['/tax', 'Tax'],
+  ['/budgeting', 'Everyday Money'],
+  ['/saving', 'Saving'],
+  ['/debt', 'Debt & Credit'],
+  ['/investing', 'Investing'],
+  ['/retirement', 'Retirement'],
+  ['/family', 'Family Money'],
+  ['/travel', 'Travel Money'],
+  ['/health', 'Health & Insurance'],
+  ['/education', 'Education'],
+  ['/banking', 'Banking & Tools'],
+  ['/money-tips', 'Money Tips & Hacks'],
+  ['/earn-money-online', 'Earn Money Online'],
+  ['/guides', 'City Guides'],
+  ['/blog', 'Blog'],
 ];
 
 interface HeaderProps {
@@ -106,6 +101,9 @@ export const Header: React.FC<HeaderProps> = ({
   const sectionsMenuRef = useRef<HTMLDivElement | null>(null);
 
   const t = TRANSLATIONS[locale] || TRANSLATIONS.en;
+  const searchLabel = 'Search LivWorthy';
+  const searchPlaceholder = 'Search salary, city, tax, rent, jobs...';
+  const searchButton = 'Search';
   const dict = getDictionary(locale);
 
   const checkScroll = useCallback(() => {
@@ -151,62 +149,57 @@ export const Header: React.FC<HeaderProps> = ({
   }, [activeTab, checkScroll]);
 
   const siteNavLinkClass =
-    'inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 px-2.5 py-1.5 text-xs sm:text-sm font-medium text-[#334D4A] hover:text-[#102A2E] border border-[#DCE3E0] rounded-md hover:bg-[#F7F8F5] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]';
+    'inline-flex items-center gap-1 whitespace-nowrap shrink-0 px-2.5 py-1.5 text-[13px] font-medium text-white/90 hover:text-white hover:bg-white/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DDF2EC]';
 
   return (
-    <header id="livworthy-header" data-testid="livworth-header" className="bg-[#FFFFFF] border-b border-[#DCE3E0] sticky top-0 z-40 w-full overflow-x-clip">
-      <div className="max-w-7xl mx-auto px-2 min-[400px]:px-3 sm:px-6 lg:px-8 w-full">
-        {/* Brand row: big logo left; Follow (social) + language selector right */}
-        <div className="flex items-center justify-between gap-2 sm:gap-4 py-2.5 sm:py-3">
-          {/* Brand Logo — keyboard-accessible anchor to homepage */}
-          <a
-            href="/"
-            id="header-logo-link"
-            className="flex items-center group shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75] focus-visible:ring-offset-2"
-            aria-label={dict.accessibility.logoHomeAriaLabel}
-            title={dict.accessibility.logoHomeTitle}
-          >
-            <LivWorthLogo size="lg" className="[&_img]:h-9 [&_img]:min-[400px]:h-10 [&_img]:sm:h-14" />
-          </a>
-
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0 ml-auto">
-            {/* Follow LivWorthy — compact social row (full block stays in Footer) */}
-            <nav aria-label={dict.growth.followLivworthy} className="flex items-center gap-1 sm:gap-1.5">
-              <span className="hidden lg:block text-[11px] font-bold uppercase tracking-wider text-[#60706D] mr-1">
-                {dict.growth.followLivworthy}
-              </span>
-              {HEADER_SOCIAL_LINKS.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={link.ariaLabel}
-                  title={link.name}
-                  className={`${link.visibilityClass} items-center justify-center h-8 w-8 sm:h-9 sm:w-9 shrink-0 border border-[#DCE3E0] rounded-md bg-white hover:bg-[#DDF2EC] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]`}
-                >
-                  <BrandIcon brand={link.brand} className="w-4 h-4 sm:w-[18px] sm:h-[18px] shrink-0" />
-                  <span className="sr-only">{link.name}</span>
-                </a>
-              ))}
-            </nav>
-
-            {/* Language Selector Dropdown — stays in the header brand row */}
-            <div className="relative shrink-0" ref={langMenuRef}>
+    <header id="livworthy-header" data-testid="livworth-header" className="sticky top-0 z-40 w-full overflow-x-clip shadow-sm">
+      {/* Shown-layout header (Nick, 15 Dec 2026): dark brand band with logo,
+          search and 2027-28 data badge, then a teal section-nav band of plain
+          text links — structure from the approved layout, live palette. */}
+      <div className="bg-[#102A2E]">
+        <div className="max-w-7xl mx-auto px-2 min-[400px]:px-3 sm:px-6 lg:px-8 w-full">
+          <div className="flex items-center gap-2 sm:gap-4 py-2.5 sm:py-3">
+            <a
+              href="/"
+              id="header-logo-link"
+              className="flex items-center shrink-0 bg-white px-2 py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DDF2EC]"
+              aria-label={dict.accessibility.logoHomeAriaLabel}
+              title={dict.accessibility.logoHomeTitle}
+            >
+              <LivWorthLogo size="lg" className="[&_img]:h-8 [&_img]:min-[400px]:h-9 [&_img]:sm:h-11" />
+            </a>
+            {locale === 'en' && (
+              <form action="/search" method="get" role="search" className="hidden md:flex flex-1 max-w-xl ml-auto">
+                <label htmlFor="header-search" className="sr-only">{searchLabel}</label>
+                <input
+                  id="header-search"
+                  name="q"
+                  type="search"
+                  placeholder={searchPlaceholder}
+                  className="flex-1 min-w-0 bg-white/10 border border-white/25 text-white placeholder:text-white/60 text-sm px-3 py-2 focus:outline-none focus:border-[#DDF2EC]"
+                />
+                <button type="submit" className="shrink-0 bg-[#167D75] hover:bg-[#0D524D] text-white text-sm font-semibold px-4 py-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DDF2EC]">
+                  {searchButton}
+                </button>
+              </form>
+            )}
+            <span className="hidden lg:inline-flex shrink-0 ml-auto md:ml-0 border border-[#DDF2EC]/60 text-[#DDF2EC] text-[11px] font-bold tracking-widest px-2.5 py-1.5">
+              2027–28 DATA
+            </span>
+            <div className="relative shrink-0 ml-auto md:ml-0" ref={langMenuRef}>
               <button
                 type="button"
                 id="lang-selector-btn"
                 onClick={() => setIsLangMenuOpen(!isLangMenuOpen)}
-                className="inline-flex items-center gap-1 px-2.5 py-2 text-xs font-semibold border border-[#DCE3E0] rounded-md bg-[#FFFFFF] hover:bg-[#F7F8F5] text-[#102A2E] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]"
+                className="inline-flex items-center gap-1 px-2.5 py-2 text-xs font-semibold border border-white/25 bg-white/10 hover:bg-white/20 text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DDF2EC]"
                 aria-label={dict.accessibility.languageSuggestionAriaLabel}
                 aria-haspopup="true"
                 aria-expanded={isLangMenuOpen}
               >
-                <Globe className="w-4 h-4 text-[#167D75] shrink-0" aria-hidden="true" />
+                <Globe className="w-4 h-4 text-[#DDF2EC] shrink-0" aria-hidden="true" />
                 <span className="uppercase">{locale}</span>
-                <ChevronDown className="w-3.5 h-3.5 text-[#60706D] shrink-0" aria-hidden="true" />
+                <ChevronDown className="w-3.5 h-3.5 text-white/70 shrink-0" aria-hidden="true" />
               </button>
-
               {isLangMenuOpen && (
                 <div
                   id="lang-dropdown"
@@ -258,72 +251,94 @@ export const Header: React.FC<HeaderProps> = ({
               onClose={() => setIsLanguageModalOpen(false)}
             />
           </div>
-        </div>
-
-        {/* Site navigation row below the brand row — horizontally scrollable on mobile.
-            The Guides-by-Topic panel is a sibling of the scroll container so it is
-            never clipped by overflow-x-auto; sectionsMenuRef wraps both for outside-click. */}
-        <div className="relative border-t border-[#EEF2F0]" ref={sectionsMenuRef}>
-          <nav
-            aria-label={dict.accessibility.siteNavigationAriaLabel}
-            className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto lg:flex-wrap lg:overflow-visible py-2 overscroll-x-contain touch-pan-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          >
-            <a id="nav-how-it-works" href="/methodology" className={siteNavLinkClass} aria-label={dict.accessibility.navHowItWorksAriaLabel}>
-              <span>{t.navHowItWorks}</span>
-            </a>
-            <a id="nav-sources" href="/sources" className={siteNavLinkClass} aria-label={dict.accessibility.navSourcesAriaLabel}>
-              <span>{t.navSources}</span>
-            </a>
-            <a id="nav-coverage" href="/coverage" className={siteNavLinkClass} aria-label={dict.accessibility.navCoverageAriaLabel}>
-              <span>{t.navCoverage}</span>
-            </a>
-            <a id="nav-relocation" href="/relocation" className={siteNavLinkClass} aria-label={dict.accessibility.navRelocationAriaLabel}>
-              <span>{t.navRelocation}</span>
-            </a>
-            <a id="nav-reports" href="/reports" className={siteNavLinkClass} aria-label={dict.nav.reports}>
-              <span>{dict.nav.reports}</span>
-            </a>
-            <a id="nav-guides" href="/guides" className={siteNavLinkClass} aria-label={dict.nav.guides}>
-              <span>{dict.nav.guides}</span>
-            </a>
-            <a id="nav-blog" href="/blog" className={siteNavLinkClass} aria-label={dict.nav.blog}>
-              <span>{dict.nav.blog}</span>
-            </a>
-            {/* Content sections dropdown: Business / Jobs / Rent / Tax ... */}
-            <button
-              type="button"
-              id="nav-sections-btn"
-              onClick={() => setIsSectionsMenuOpen(!isSectionsMenuOpen)}
-              className={siteNavLinkClass}
-              aria-label={SECTION_NAV.aria}
-              aria-haspopup="true"
-              aria-expanded={isSectionsMenuOpen}
-            >
-              <span>{SECTION_NAV.button}</span>
-              <ChevronDown className="w-3.5 h-3.5 text-[#60706D] shrink-0" aria-hidden="true" />
-            </button>
-          </nav>
-
-          {isSectionsMenuOpen && (
-            <div
-              id="sections-dropdown"
-              role="menu"
-              className="absolute right-0 top-full w-56 max-w-[calc(100vw-1rem)] max-h-[70vh] overflow-y-auto bg-white border border-[#DCE3E0] rounded-xl shadow-xl py-1 z-50"
-            >
-              {SECTION_NAV.items.map((item) => (
-                <a
-                  key={item.href}
-                  role="menuitem"
-                  href={item.href}
-                  className="block px-3 py-2 text-xs sm:text-sm text-[#334D4A] hover:bg-[#F7F8F5] hover:text-[#102A2E] transition-colors"
-                >
-                  {item.label}
-                </a>
-              ))}
-            </div>
+          {locale === 'en' && (
+            <form action="/search" method="get" role="search" className="flex md:hidden pb-2.5">
+              <label htmlFor="header-search-mobile" className="sr-only">{searchLabel}</label>
+              <input
+                id="header-search-mobile"
+                name="q"
+                type="search"
+                placeholder={searchPlaceholder}
+                className="flex-1 min-w-0 bg-white/10 border border-white/25 text-white placeholder:text-white/60 text-sm px-3 py-2 focus:outline-none focus:border-[#DDF2EC]"
+              />
+              <button type="submit" className="shrink-0 bg-[#167D75] text-white text-sm font-semibold px-4 py-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DDF2EC]">
+                {searchButton}
+              </button>
+            </form>
           )}
         </div>
+      </div>
 
+      {/* Section nav band — plain text links like the shown layout */}
+      <div className="bg-[#0D524D]">
+        <div className="max-w-7xl mx-auto px-2 min-[400px]:px-3 sm:px-6 lg:px-8 w-full">
+          <div className="relative" ref={sectionsMenuRef}>
+            <nav
+              aria-label={dict.accessibility.siteNavigationAriaLabel}
+              className="flex items-center gap-0.5 overflow-x-auto lg:flex-wrap lg:overflow-visible py-1 overscroll-x-contain touch-pan-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              {locale === 'en' ? (
+                SECTION_BAND_LINKS.map(([href, label], i) => (
+                  <a key={href} href={href} className={`${siteNavLinkClass} ${i === 0 ? 'bg-[#167D75] text-white font-semibold' : ''}`}>
+                    <span>{label}</span>
+                  </a>
+                ))
+              ) : (
+                <>
+                  <a href="/methodology" className={siteNavLinkClass}><span>{t.navHowItWorks}</span></a>
+                  <a href="/sources" className={siteNavLinkClass}><span>{t.navSources}</span></a>
+                  <a href="/coverage" className={siteNavLinkClass}><span>{t.navCoverage}</span></a>
+                  <a href="/relocation" className={siteNavLinkClass}><span>{t.navRelocation}</span></a>
+                  <a href="/reports" className={siteNavLinkClass}><span>{dict.nav.reports}</span></a>
+                  <a href="/guides" className={siteNavLinkClass}><span>{dict.nav.guides}</span></a>
+                  <a href="/blog" className={siteNavLinkClass}><span>{dict.nav.blog}</span></a>
+                </>
+              )}
+              {locale === 'en' && (
+                <button
+                  type="button"
+                  id="nav-sections-btn"
+                  onClick={() => setIsSectionsMenuOpen(!isSectionsMenuOpen)}
+                  className={siteNavLinkClass}
+                  aria-label={SECTION_NAV.aria}
+                  aria-haspopup="true"
+                  aria-expanded={isSectionsMenuOpen}
+                >
+                  <span>{SECTION_NAV.button}</span>
+                  <ChevronDown className="w-3.5 h-3.5 text-white/70 shrink-0" aria-hidden="true" />
+                </button>
+              )}
+            </nav>
+            {isSectionsMenuOpen && locale === 'en' && (
+              <div
+                id="sections-dropdown"
+                role="menu"
+                className="absolute right-0 top-full w-56 max-w-[calc(100vw-1rem)] max-h-[70vh] overflow-y-auto bg-white border border-[#DCE3E0] rounded-xl shadow-xl py-1 z-50"
+              >
+                <a role="menuitem" href="/methodology" className="block px-3 py-2 text-xs sm:text-sm text-[#334D4A] hover:bg-[#F7F8F5] hover:text-[#102A2E] transition-colors">{t.navHowItWorks}</a>
+                <a role="menuitem" href="/sources" className="block px-3 py-2 text-xs sm:text-sm text-[#334D4A] hover:bg-[#F7F8F5] hover:text-[#102A2E] transition-colors">{t.navSources}</a>
+                <a role="menuitem" href="/coverage" className="block px-3 py-2 text-xs sm:text-sm text-[#334D4A] hover:bg-[#F7F8F5] hover:text-[#102A2E] transition-colors">{t.navCoverage}</a>
+                <a role="menuitem" href="/relocation" className="block px-3 py-2 text-xs sm:text-sm text-[#334D4A] hover:bg-[#F7F8F5] hover:text-[#102A2E] transition-colors">{t.navRelocation}</a>
+                <a role="menuitem" href="/reports" className="block px-3 py-2 text-xs sm:text-sm text-[#334D4A] hover:bg-[#F7F8F5] hover:text-[#102A2E] transition-colors">{dict.nav.reports}</a>
+                {SECTION_NAV.items.map((item) => (
+                  <a
+                    key={item.href}
+                    role="menuitem"
+                    href={item.href}
+                    className="block px-3 py-2 text-xs sm:text-sm text-[#334D4A] hover:bg-[#F7F8F5] hover:text-[#102A2E] transition-colors"
+                  >
+                    {item.label}
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Calculator modes — slim light strip below the header bands */}
+      <div className="bg-white border-b border-[#DCE3E0]">
+        <div className="max-w-7xl mx-auto px-2 min-[400px]:px-3 sm:px-6 lg:px-8 w-full">
         {/* Calculator Navigation Tabs Bar with visual horizontal scroll affordances */}
         <div className="relative border-t border-[#EEF2F0] bg-white group w-full overflow-hidden">
           {/* Left scroll affordance gradient */}
@@ -472,6 +487,7 @@ export const Header: React.FC<HeaderProps> = ({
               <span>{t.tabGuides}</span>
             </button>
           </nav>
+        </div>
         </div>
       </div>
     </header>

@@ -48,7 +48,7 @@ export const HomeNewsBlog: React.FC = () => {
           {news.map((item, i) => (
             <article
               key={item.id}
-              className={`lw-card bg-white border border-[#DCE3E0] p-4 flex-col hover:border-[#167D75] hover:-translate-y-0.5 transition-all ${!showAllNews && i >= 2 ? 'hidden sm:flex' : 'flex'}`}
+              className={`lw-card bg-white border border-[#DCE3E0] p-4 flex-col min-w-0 overflow-hidden hover:border-[#167D75] hover:-translate-y-0.5 transition-all ${!showAllNews && i >= 2 ? 'hidden sm:flex' : 'flex'}`}
             >
               <time dateTime={item.date} className="text-[11px] font-semibold text-[#60706D]">
                 {fmtDate(item.date)}
@@ -72,9 +72,9 @@ export const HomeNewsBlog: React.FC = () => {
                   href={item.sourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[11px] text-[#60706D] hover:text-[#167D75] hover:underline flex items-center space-x-1 min-w-0 max-w-full"
+                  className="text-[11px] text-[#60706D] hover:text-[#167D75] hover:underline flex items-center space-x-1 min-w-0 max-w-full overflow-hidden"
                 >
-                  <span className="truncate">Source: {item.sourceName}</span>
+                  <span className="truncate min-w-0">Source: {item.sourceName}</span>
                   <ExternalLink className="w-3 h-3" />
                 </a>
               </div>

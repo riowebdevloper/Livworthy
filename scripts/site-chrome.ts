@@ -104,16 +104,36 @@ export function socialIconUse(name: string, className = 'w-4 h-4 shrink-0'): str
 export function renderStaticHeaderHtml(lang = 'en'): string {
   const dict = getDictionary(lang);
   const nav = dict.nav as unknown as Record<string, string>;
-  const growth = dict.growth as unknown as Record<string, string>;
   const isEn = lang === 'en';
   const home = isEn ? '/' : `/${lang}`;
   const tabHref = (slug: string) =>
     slug === 'salary-worth' ? home : isEn ? `/${slug}` : `/${lang}/${slug}`;
 
-  const chip =
-    'inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 px-2.5 py-1.5 text-xs sm:text-sm font-medium text-[#334D4A] hover:text-[#102A2E] border border-[#DCE3E0] rounded-md hover:bg-[#F7F8F5] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]';
-  const scrollRow =
-    'flex items-center gap-1.5 sm:gap-2 overflow-x-auto lg:flex-wrap lg:overflow-visible py-2 overscroll-x-contain touch-pan-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden';
+  const bandLink =
+    'inline-flex items-center gap-1 whitespace-nowrap shrink-0 px-2.5 py-1.5 text-[13px] font-medium text-white/90 hover:text-white hover:bg-white/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DDF2EC]';
+
+  const sectionBand: [string, string][] = [
+    ['/salary-after-tax', 'Salary & Take-Home'],
+    ['/salary-vs-city', 'Cost of Living'],
+    ['/rent', 'Rent & Housing'],
+    ['/jobs', 'Jobs & Career'],
+    ['/business', 'Business'],
+    ['/tax', 'Tax'],
+    ['/budgeting', 'Everyday Money'],
+    ['/saving', 'Saving'],
+    ['/debt', 'Debt & Credit'],
+    ['/investing', 'Investing'],
+    ['/retirement', 'Retirement'],
+    ['/family', 'Family Money'],
+    ['/travel', 'Travel Money'],
+    ['/health', 'Health & Insurance'],
+    ['/education', 'Education'],
+    ['/banking', 'Banking & Tools'],
+    ['/money-tips', 'Money Tips & Hacks'],
+    ['/earn-money-online', 'Earn Money Online'],
+    ['/guides', 'City Guides'],
+    ['/blog', 'Blog'],
+  ];
 
   const siteLinks: [string, string][] = [
     ['/methodology', nav.howItWorks],
@@ -127,75 +147,83 @@ export function renderStaticHeaderHtml(lang = 'en'): string {
 
   const sectionsMenu = isEn
     ? `
-          <details class="relative shrink-0">
-            <summary class="${chip} list-none cursor-pointer [&::-webkit-details-marker]:hidden"><span>Guides by Topic</span><svg class="w-3.5 h-3.5 text-[#60706D] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-            <div class="absolute right-0 top-full z-50 mt-1.5 w-72 max-w-[calc(100vw-1rem)] max-h-[70vh] overflow-y-auto bg-[#FFFFFF] border border-[#DCE3E0] rounded-xl shadow-xl py-1">
-              ${SECTION_LINKS.map(
-                ([href, label]) =>
-                  `<a href="${href}" class="block px-3 py-2 text-xs sm:text-sm text-[#334D4A] hover:bg-[#F7F8F5] hover:text-[#102A2E] transition-colors">${escapeHtml(label)}</a>`,
-              ).join('\n              ')}
-            </div>
-          </details>`
+              <details class="relative shrink-0">
+                <summary class="${bandLink} list-none cursor-pointer [&::-webkit-details-marker]:hidden"><span>Guides by Topic</span><svg class="w-3.5 h-3.5 text-white/70 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+                <div class="absolute right-0 top-full z-50 mt-1.5 w-72 max-w-[calc(100vw-1rem)] max-h-[70vh] overflow-y-auto bg-[#FFFFFF] border border-[#DCE3E0] rounded-xl shadow-xl py-1">
+                  ${siteLinks.slice(0, 5).map(([href, label]) => `<a href="${href}" class="block px-3 py-2 text-xs sm:text-sm text-[#334D4A] hover:bg-[#F7F8F5] hover:text-[#102A2E] transition-colors">${escapeHtml(label ?? href)}</a>`).join('\n                  ')}
+                  ${SECTION_LINKS.map(
+                    ([href, label]) =>
+                      `<a href="${href}" class="block px-3 py-2 text-xs sm:text-sm text-[#334D4A] hover:bg-[#F7F8F5] hover:text-[#102A2E] transition-colors">${escapeHtml(label)}</a>`,
+                  ).join('\n                  ')}
+                </div>
+              </details>`
     : '';
 
   const langMenu = `
             <details class="relative shrink-0">
-              <summary class="inline-flex items-center gap-1 px-2.5 py-2 text-xs font-semibold border border-[#DCE3E0] rounded-md bg-[#FFFFFF] hover:bg-[#F7F8F5] text-[#102A2E] transition-colors cursor-pointer list-none [&::-webkit-details-marker]:hidden" aria-label="Language">
-                <svg class="w-4 h-4 text-[#167D75] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+              <summary class="inline-flex items-center gap-1 px-2.5 py-2 text-xs font-semibold border border-white/25 bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer list-none [&::-webkit-details-marker]:hidden" aria-label="Language">
+                <svg class="w-4 h-4 text-[#DDF2EC] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
                 <span class="uppercase">${escapeHtml(lang)}</span>
-                <svg class="w-3.5 h-3.5 text-[#60706D] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                <svg class="w-3.5 h-3.5 text-white/70 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
               </summary>
               <div class="absolute right-0 mt-1.5 w-44 max-h-72 overflow-y-auto bg-white border border-[#DCE3E0] rounded-xl shadow-xl py-1 z-50">
                 ${TIER_1_LOCALES.map((loc) => {
                   const cfg = SUPPORTED_LOCALES[loc];
                   const href = loc === 'en' ? '/' : `/${loc}`;
                   const current = loc === lang;
-                  return `<a href="${href}" class="flex items-center justify-between px-3 py-1.5 text-xs hover:bg-[#F7F8F5] transition-colors ${current ? 'bg-[#DDF2EC] text-[#102A2E] font-bold' : 'text-[#334D4A]'}"><span>${cfg.flag} ${escapeHtml(cfg.nativeName)}</span>${current ? '<span class="text-[#167D75] font-bold">✓</span>' : ''}</a>`;
+                  return `<a href="${href}" class="flex items-center justify-between px-3 py-1.5 text-xs hover:bg-[#F7F8F5] transition-colors ${current ? 'bg-[#DDF2EC] text-[#102A2E] font-bold' : 'text-[#334D4A]'}"><span>${cfg.flag} ${escapeHtml(cfg.nativeName)}</span>${current ? '<span class="text-[#167D75] font-bold">\u2713</span>' : ''}</a>`;
                 }).join('\n                ')}
               </div>
             </details>`;
 
+  const searchForm = (id: string, cls: string) => `
+              <form action="/search" method="get" role="search" class="${cls}">
+                <label for="${id}" class="sr-only">Search LivWorthy</label>
+                <input id="${id}" name="q" type="search" placeholder="Search salary, city, tax, rent, jobs..." class="flex-1 min-w-0 bg-white/10 border border-white/25 text-white placeholder:text-white/60 text-sm px-3 py-2 focus:outline-none focus:border-[#DDF2EC]" />
+                <button type="submit" class="shrink-0 bg-[#167D75] hover:bg-[#0D524D] text-white text-sm font-semibold px-4 py-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DDF2EC]">Search</button>
+              </form>`;
+
   return `
-    <header id="livworthy-header" class="bg-[#FFFFFF] border-b border-[#DCE3E0] sticky top-0 z-40 w-full overflow-x-clip">
+    <header id="livworthy-header" class="sticky top-0 z-40 w-full overflow-x-clip shadow-sm">
       ${socialSprite()}
-      <div class="max-w-7xl mx-auto px-2 min-[400px]:px-3 sm:px-6 lg:px-8 w-full">
-        <div class="flex items-center justify-between gap-2 sm:gap-4 py-2.5 sm:py-3">
-          <a href="${home}" class="flex items-center shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75] focus-visible:ring-offset-2" aria-label="LivWorthy — Home" title="LivWorthy - Home">
-            <picture>
-              <source type="image/webp" srcset="/logo-300.webp 1x, /logo-600.webp 2x" />
-              <img src="/logo-300.png" srcset="/logo-300.png 1x, /logo-600.png 2x" alt="LivWorthy" width="168" height="56" class="h-9 min-[400px]:h-10 sm:h-14 w-auto object-contain" style="aspect-ratio: 3 / 1;" fetchpriority="high" decoding="async" />
-            </picture>
-          </a>
-          <div class="flex items-center gap-2 sm:gap-3 shrink-0 ml-auto">
-            <nav aria-label="${escapeHtml(growth.followLivworthy ?? 'Follow LivWorthy')}" class="flex items-center gap-1 sm:gap-1.5">
-              <span class="hidden lg:block text-[11px] font-bold uppercase tracking-wider text-[#60706D] mr-1">${escapeHtml(growth.followLivworthy ?? 'Follow LivWorthy')}</span>
-              ${SOCIAL_LINKS.map(
-                (l) =>
-                  `<a href="${l.url}" target="_blank" rel="noopener noreferrer" aria-label="LivWorthy on ${l.name} (opens in a new tab)" title="${l.name}" class="${l.visibility} items-center justify-center h-8 w-8 sm:h-9 sm:w-9 shrink-0 border border-[#DCE3E0] rounded-md bg-white hover:bg-[#DDF2EC] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]">${socialIconUse(l.name, 'w-4 h-4 sm:w-[18px] sm:h-[18px] shrink-0')}<span class="sr-only">${l.name}</span></a>`,
-              ).join('\n              ')}
-            </nav>
-            ${langMenu}
+      <div class="bg-[#102A2E]">
+        <div class="max-w-7xl mx-auto px-2 min-[400px]:px-3 sm:px-6 lg:px-8 w-full">
+          <div class="flex items-center gap-2 sm:gap-4 py-2.5 sm:py-3">
+            <a href="${home}" class="flex items-center shrink-0 bg-white px-2 py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DDF2EC]" aria-label="LivWorthy \u2014 Home" title="LivWorthy - Home">
+              <picture>
+                <source type="image/webp" srcset="/logo-300.webp 1x, /logo-600.webp 2x" />
+                <img src="/logo-300.png" srcset="/logo-300.png 1x, /logo-600.png 2x" alt="LivWorthy" width="168" height="56" class="h-8 min-[400px]:h-9 sm:h-11 w-auto object-contain" style="aspect-ratio: 3 / 1;" fetchpriority="high" decoding="async" />
+              </picture>
+            </a>
+            ${isEn ? searchForm('header-search', 'hidden md:flex flex-1 max-w-xl ml-auto') : ''}
+            <span class="hidden lg:inline-flex shrink-0 ml-auto md:ml-0 border border-[#DDF2EC]/60 text-[#DDF2EC] text-[11px] font-bold tracking-widest px-2.5 py-1.5">2027\u201328${isEn ? ' DATA' : ''}</span>
+            <div class="shrink-0 ml-auto md:ml-0">${langMenu}</div>
           </div>
+          ${isEn ? searchForm('header-search-mobile', 'flex md:hidden pb-2.5') : ''}
         </div>
-        <div class="relative border-t border-[#EEF2F0]">
-          <div class="flex items-center gap-1.5 sm:gap-2">
-            <nav aria-label="Site" class="${scrollRow} min-w-0 flex-1 lg:flex-none">
-              ${siteLinks
-                .map(([href, label]) => `<a href="${href}" class="${chip}">${escapeHtml(label ?? href)}</a>`)
-                .join('\n              ')}
-            </nav>
+      </div>
+      <div class="bg-[#0D524D]">
+        <div class="max-w-7xl mx-auto px-2 min-[400px]:px-3 sm:px-6 lg:px-8 w-full">
+          <nav aria-label="Site" class="flex items-center gap-0.5 overflow-x-auto lg:flex-wrap lg:overflow-visible py-1 overscroll-x-contain touch-pan-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            ${isEn
+              ? sectionBand.map(([href, label], i) => `<a href="${href}" class="${bandLink}${i === 0 ? ' bg-[#167D75] text-white font-semibold' : ''}"><span>${escapeHtml(label)}</span></a>`).join('\n            ')
+              : siteLinks.map(([href, label]) => `<a href="${href}" class="${bandLink}"><span>${escapeHtml(label ?? href)}</span></a>`).join('\n            ')}
             ${sectionsMenu}
-          </div>
-        </div>
-        <div class="relative border-t border-[#EEF2F0] bg-white w-full overflow-hidden">
-          <div class="pointer-events-none absolute right-0 top-0 bottom-0 w-8 lg:hidden bg-gradient-to-l from-white via-white/80 to-transparent z-10 flex items-center justify-end pr-1 text-[#60706D]" aria-hidden="true"><span class="text-[10px] bg-white/90 px-1 shadow-xs border border-[#DCE3E0] rounded-sm">›</span></div>
-          <nav aria-label="Calculators" class="flex gap-1 sm:gap-1.5 overflow-x-auto lg:flex-wrap lg:overflow-visible py-2 overscroll-x-contain touch-pan-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            ${TAB_LINKS.map(
-              ([key, slug]) =>
-                `<a href="${tabHref(slug)}" class="px-2 py-1.5 text-xs font-medium whitespace-nowrap rounded-md transition-colors flex items-center space-x-1.5 shrink-0 bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]"><span>${escapeHtml(nav[key] ?? slug)}</span></a>`,
-            ).join('\n            ')}
-            ${isEn ? `<a href="/guides/nyc-100k" class="px-2 py-1.5 text-xs font-medium whitespace-nowrap rounded-md transition-colors border border-dashed border-[#DCE3E0] bg-white text-[#167D75] hover:bg-[#F7F8F5] shrink-0"><span>${escapeHtml(nav.tabGuides ?? 'City Salary Intelligence Guides →')}</span></a>` : ''}
           </nav>
+        </div>
+      </div>
+      <div class="bg-white border-b border-[#DCE3E0]">
+        <div class="max-w-7xl mx-auto px-2 min-[400px]:px-3 sm:px-6 lg:px-8 w-full">
+          <div class="relative w-full overflow-hidden">
+            <div class="pointer-events-none absolute right-0 top-0 bottom-0 w-8 lg:hidden bg-gradient-to-l from-white via-white/80 to-transparent z-10 flex items-center justify-end pr-1 text-[#60706D]" aria-hidden="true"><span class="text-[10px] bg-white/90 px-1 shadow-xs border border-[#DCE3E0] rounded-sm">\u203a</span></div>
+            <nav aria-label="Calculators" class="flex gap-1 sm:gap-1.5 overflow-x-auto lg:flex-wrap lg:overflow-visible py-2 overscroll-x-contain touch-pan-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              ${TAB_LINKS.map(
+                ([key, slug]) =>
+                  `<a href="${tabHref(slug)}" class="px-2 py-1.5 text-xs font-medium whitespace-nowrap rounded-md transition-colors flex items-center space-x-1.5 shrink-0 bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]"><span>${escapeHtml(nav[key] ?? slug)}</span></a>`,
+              ).join('\n              ')}
+              ${isEn ? `<a href="/guides/nyc-100k" class="px-2 py-1.5 text-xs font-medium whitespace-nowrap rounded-md transition-colors border border-dashed border-[#DCE3E0] bg-white text-[#167D75] hover:bg-[#F7F8F5] shrink-0"><span>${escapeHtml(nav.tabGuides ?? 'City Salary Intelligence Guides \u2192')}</span></a>` : ''}
+            </nav>
+          </div>
         </div>
       </div>
     </header>`;
