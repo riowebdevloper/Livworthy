@@ -61,7 +61,13 @@ function renderInline(text: string): string {
  */
 function splitParagraph(para: string): string[] {
   if (para.length <= 380) return [para];
-  const sentences = para.match(/[^.!?]+[.!?]+["']?\s*/g) ?? [para];
+  // Protect markdown links so sentence splitting never breaks a URL.
+  const links: string[] = [];
+  const protectedPara = para.replace(/\[[^\]]+\]\([^)]+\)/g, (m) => {
+    links.push(m);
+    return `\u0001${links.length - 1}\u0002`;
+  });
+  const sentences = protectedPara.match(/[^.!?]+[.!?]+["']?\s*/g) ?? [protectedPara];
   const chunks: string[] = [];
   let current = '';
   for (const sentence of sentences) {
@@ -73,7 +79,8 @@ function splitParagraph(para: string): string[] {
     }
   }
   if (current.trim()) chunks.push(current.trim());
-  return chunks.length > 0 ? chunks : [para];
+  const restored = chunks.map((c) => c.replace(/\u0001(\d+)\u0002/g, (_m, i) => links[Number(i)]));
+  return restored.length > 0 ? restored : [para];
 }
 
 function formatDate(iso: string): string {
