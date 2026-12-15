@@ -4,6 +4,9 @@ interface BrandProps {
   className?: string;
   size?: 'sm' | 'md' | 'lg' | 'xl';
   showTagline?: boolean;
+  /** 'light' = transparent white/teal logo for the dark header band
+      (no white plate, Nick 15 Dec 2026). Default dark logo on light. */
+  variant?: 'dark' | 'light';
 }
 
 /**
@@ -52,7 +55,9 @@ export const LivWorthyAppIcon: React.FC<{ size?: number; className?: string }> =
 export const LivWorthyLogo: React.FC<BrandProps> = ({
   className = '',
   size = 'md',
+  variant = 'dark',
 }) => {
+  const base = variant === 'light' ? '/logo-light' : '/logo';
   // Height classes scaled for crisp desktop & mobile viewports
   const heights = {
     sm: 'h-7 sm:h-9',
@@ -75,11 +80,11 @@ export const LivWorthyLogo: React.FC<BrandProps> = ({
       <picture>
         <source
           type="image/webp"
-          srcSet="/logo-300.webp 1x, /logo-600.webp 2x"
+          srcSet={`${base}-300.webp 1x, ${base}-600.webp 2x`}
         />
         <img
-          src="/logo-300.png"
-          srcSet="/logo-300.png 1x, /logo-600.png 2x"
+          src={`${base}-300.png`}
+          srcSet={`${base}-300.png 1x, ${base}-600.png 2x`}
           alt="LivWorthy"
           width={dim.width}
           height={dim.height}

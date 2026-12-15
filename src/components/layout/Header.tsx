@@ -75,6 +75,168 @@ const SECTION_BAND_LINKS: [string, string][] = [
   ['/blog', 'Blog'],
 ];
 
+type SuggestEntry = [title: string, href: string, kind: string, keywords: string];
+
+let suggestIndexPromise: Promise<SuggestEntry[]> | null = null;
+function loadSuggestIndex(): Promise<SuggestEntry[]> {
+  if (!suggestIndexPromise) {
+    suggestIndexPromise = fetch('/search-suggest.json')
+      .then((r) => (r.ok ? r.json() : []))
+      .catch(() => []);
+  }
+  return suggestIndexPromise;
+}
+
+function scoreSuggestion(entry: SuggestEntry, q: string, tokens: string[]): number {
+  const title = entry[0].toLowerCase();
+  const hay = `${title} ${entry[2].toLowerCase()} ${entry[3].toLowerCase()}`;
+  if (!tokens.every((t) => hay.includes(t))) return -1;
+  let score = 10 + (entry[2] === 'City Guide' ? 15 : entry[2] === 'Calculator' ? 10 : entry[2] === 'Section' ? 5 : 0);
+  if (title.startsWith(q)) score += 100;
+  else if (title.includes(q)) score += 60;
+  const words = title.split(/[^a-z0-9]+/);
+  for (const t of tokens) if (words.some((w) => w.startsWith(t))) score += 25;
+  return score;
+}
+
+/**
+ * Header search with live suggestions (Nick, 15 Dec 2026). Index is
+ * fetched lazily on first focus from /search-suggest.json (built by
+ * scripts/search-index.ts); static pages mirror this behaviour with
+ * a small inline script in scripts/site-chrome.ts.
+ */
+const HeaderSearchBox: React.FC<{
+  id: string;
+  className: string;
+  label: string;
+  placeholder: string;
+  buttonLabel: string;
+}> = ({ id, className, label, placeholder, buttonLabel }) => {
+  const [value, setValue] = useState('');
+  const [items, setItems] = useState<SuggestEntry[]>([]);
+  const [active, setActive] = useState(-1);
+  const [open, setOpen] = useState(false);
+  const formRef = useRef<HTMLFormElement | null>(null);
+
+  const update = useCallback((raw: string) => {
+    const q = raw.toLowerCase().trim();
+    if (q.length < 2) {
+      setItems([]);
+      setOpen(false);
+      setActive(-1);
+      return;
+    }
+    loadSuggestIndex().then((index) => {
+      const tokens = q.split(/\s+/);
+      const hits = index
+        .map((e) => [scoreSuggestion(e, q, tokens), e] as const)
+        .filter(([sc]) => sc > 0)
+        .sort((a, b) => b[0] - a[0])
+        .slice(0, 8)
+        .map(([, e]) => e);
+      setItems(hits);
+      setOpen(hits.length > 0);
+      setActive(-1);
+    });
+  }, []);
+
+  useEffect(() => {
+    const onOutside = (e: MouseEvent) => {
+      if (formRef.current && !formRef.current.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener('mousedown', onOutside);
+    return () => document.removeEventListener('mousedown', onOutside);
+  }, []);
+
+  const count = items.length + 1; // + "see all results" row
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (!open) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      setActive((a) =>
+        e.key === 'ArrowDown' ? (a + 1) % count : (a - 1 + count) % count,
+      );
+    } else if (e.key === 'Enter' && active >= 0) {
+      e.preventDefault();
+      window.location.href =
+        active < items.length
+          ? items[active][1]
+          : `/search?q=${encodeURIComponent(value.trim())}`;
+    } else if (e.key === 'Escape') {
+      setOpen(false);
+      setActive(-1);
+    }
+  };
+
+  return (
+    <form action="/search" method="get" role="search" className={className} ref={formRef}>
+      <label htmlFor={id} className="sr-only">{label}</label>
+      <div className="relative flex-1 min-w-0">
+        <input
+          id={id}
+          name="q"
+          type="search"
+          value={value}
+          placeholder={placeholder}
+          autoComplete="off"
+          role="combobox"
+          aria-expanded={open}
+          aria-controls={`${id}-suggest`}
+          aria-autocomplete="list"
+          aria-activedescendant={open && active >= 0 ? `${id}-suggest-${active}` : undefined}
+          onFocus={() => update(value)}
+          onChange={(e) => {
+            setValue(e.target.value);
+            update(e.target.value);
+          }}
+          onKeyDown={onKeyDown}
+          className="w-full min-w-0 bg-white/10 border border-white/25 text-white placeholder:text-white/60 text-sm px-3 py-2 focus:outline-none focus:border-[#DDF2EC]"
+        />
+        {open && (
+          <div
+            id={`${id}-suggest`}
+            role="listbox"
+            aria-label={label}
+            className="absolute left-0 right-0 top-[calc(100%+4px)] z-[60] bg-white border border-[#DCE3E0] shadow-[0_14px_34px_rgba(16,42,46,0.18)] max-h-[min(70vh,420px)] overflow-y-auto text-left min-w-[min(92vw,420px)]"
+          >
+            {items.map((entry, i) => (
+              <a
+                key={entry[1]}
+                id={`${id}-suggest-${i}`}
+                href={entry[1]}
+                role="option"
+                aria-selected={i === active}
+                onMouseDown={(e) => {
+                  e.preventDefault();
+                  window.location.href = entry[1];
+                }}
+                onMouseEnter={() => setActive(i)}
+                className={`flex items-baseline gap-2 px-3 py-[9px] text-sm leading-snug text-[#102A2E] no-underline ${i === active ? 'bg-[#DDF2EC]' : ''}`}
+              >
+                <span>{entry[0]}</span>
+                <span className="ml-auto shrink-0 text-[10px] font-bold tracking-[0.08em] uppercase text-[#167D75]">
+                  {entry[2]}
+                </span>
+              </a>
+            ))}
+            <a
+              id={`${id}-suggest-${items.length}`}
+              href={`/search?q=${encodeURIComponent(value.trim())}`}
+              onMouseEnter={() => setActive(items.length)}
+              className={`block px-3 py-[9px] text-[13px] font-semibold text-[#0D524D] border-t border-[#DCE3E0] no-underline ${active === items.length ? 'bg-[#DDF2EC]' : 'bg-[#F7F8F5]'}`}
+            >
+              See all results for &ldquo;{value.trim()}&rdquo; &rarr;
+            </a>
+          </div>
+        )}
+      </div>
+      <button type="submit" className="shrink-0 bg-[#167D75] hover:bg-[#0D524D] text-white text-sm font-semibold px-4 py-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DDF2EC]">
+        {buttonLabel}
+      </button>
+    </form>
+  );
+};
+
 interface HeaderProps {
   activeTab: ActiveTab;
   onSelectTab: (tab: ActiveTab) => void;
@@ -162,26 +324,20 @@ export const Header: React.FC<HeaderProps> = ({
             <a
               href="/"
               id="header-logo-link"
-              className="flex items-center shrink-0 bg-white px-2 py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DDF2EC]"
+              className="flex items-center shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DDF2EC]"
               aria-label={dict.accessibility.logoHomeAriaLabel}
               title={dict.accessibility.logoHomeTitle}
             >
-              <LivWorthLogo size="lg" className="[&_img]:h-8 [&_img]:min-[400px]:h-9 [&_img]:sm:h-11" />
+              <LivWorthLogo size="lg" variant="light" className="[&_img]:h-8 [&_img]:min-[400px]:h-9 [&_img]:sm:h-11" />
             </a>
             {locale === 'en' && (
-              <form action="/search" method="get" role="search" className="hidden md:flex flex-1 max-w-xl ml-auto">
-                <label htmlFor="header-search" className="sr-only">{searchLabel}</label>
-                <input
-                  id="header-search"
-                  name="q"
-                  type="search"
-                  placeholder={searchPlaceholder}
-                  className="flex-1 min-w-0 bg-white/10 border border-white/25 text-white placeholder:text-white/60 text-sm px-3 py-2 focus:outline-none focus:border-[#DDF2EC]"
-                />
-                <button type="submit" className="shrink-0 bg-[#167D75] hover:bg-[#0D524D] text-white text-sm font-semibold px-4 py-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DDF2EC]">
-                  {searchButton}
-                </button>
-              </form>
+              <HeaderSearchBox
+                id="header-search"
+                className="hidden md:flex flex-1 max-w-xl ml-auto"
+                label={searchLabel}
+                placeholder={searchPlaceholder}
+                buttonLabel={searchButton}
+              />
             )}
             <span className="hidden lg:inline-flex shrink-0 ml-auto md:ml-0 border border-[#DDF2EC]/60 text-[#DDF2EC] text-[11px] font-bold tracking-widest px-2.5 py-1.5">
               2027–28 DATA
@@ -252,19 +408,13 @@ export const Header: React.FC<HeaderProps> = ({
             />
           </div>
           {locale === 'en' && (
-            <form action="/search" method="get" role="search" className="flex md:hidden pb-2.5">
-              <label htmlFor="header-search-mobile" className="sr-only">{searchLabel}</label>
-              <input
-                id="header-search-mobile"
-                name="q"
-                type="search"
-                placeholder={searchPlaceholder}
-                className="flex-1 min-w-0 bg-white/10 border border-white/25 text-white placeholder:text-white/60 text-sm px-3 py-2 focus:outline-none focus:border-[#DDF2EC]"
-              />
-              <button type="submit" className="shrink-0 bg-[#167D75] text-white text-sm font-semibold px-4 py-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DDF2EC]">
-                {searchButton}
-              </button>
-            </form>
+            <HeaderSearchBox
+              id="header-search-mobile"
+              className="flex md:hidden pb-2.5"
+              label={searchLabel}
+              placeholder={searchPlaceholder}
+              buttonLabel={searchButton}
+            />
           )}
         </div>
       </div>

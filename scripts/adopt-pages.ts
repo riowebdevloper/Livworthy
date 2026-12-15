@@ -1,11 +1,8 @@
-import { CONTENT_SECTIONS } from '../src/data/sections';
-import { TOOLS } from '../src/data/tools';
-import { BLOG_POSTS } from '../src/data/blog-posts';
-import { PROFESSIONS } from '../src/data/professions';
 import type { SeoPage } from './seo-generators-content';
 import { shareDownloadUi } from './share-ui';
 import { wrapInArticleLayout } from './article-rails';
 import { getDictionary } from '../src/lib/i18n';
+import { buildSearchIndex } from './search-index';
 
 /**
  * Features adopted from top-tier finance sites (user decision 12 Dec 2026),
@@ -207,22 +204,7 @@ function glossaryPage(baseUrl: string): SeoPage {
 
 function searchPage(baseUrl: string): SeoPage {
   const url = `${baseUrl}/search`;
-  const index = [
-    ...CONTENT_SECTIONS.map((s) => ({ title: s.navLabel, href: `/${s.slug}`, kind: 'Section', text: s.description })),
-    ...CONTENT_SECTIONS.flatMap((s) =>
-      s.articles.map((a) => ({ title: a.title, href: `/${s.slug}/${a.slug}`, kind: s.navLabel, text: a.excerpt })),
-    ),
-    ...TOOLS.map((t) => ({ title: t.name, href: `/tools/${t.slug}`, kind: 'Calculator', text: t.description })),
-    ...BLOG_POSTS.map((p) => ({ title: p.title, href: `/blog/${p.slug}`, kind: 'Blog', text: p.excerpt })),
-    { title: 'Salary After Tax Calculator', href: '/salary-after-tax', kind: 'Calculator', text: 'Take-home pay by country and city' },
-    { title: 'Salary Needed Calculator', href: '/salary-needed', kind: 'Calculator', text: 'Gross salary a city demands' },
-    { title: 'Cost of Living Calculator', href: '/cost-of-living', kind: 'Calculator', text: 'City cost baskets compared' },
-    { title: 'Money by Life Stage', href: '/life-stages', kind: 'Section', text: 'Student, first job, family, retiree money' },
-    { title: 'Finance Glossary', href: '/glossary', kind: 'Guide', text: 'Money terms in plain English' },
-    { title: 'Profession Salaries After Tax', href: '/professions', kind: 'Section', text: 'BLS median pay by profession, take-home and rent by state' },
-    ...PROFESSIONS.map((p) => ({ title: `${p.name} Salary After Tax`, href: `/professions/${p.slug}`, kind: 'Profession', text: p.hook })),
-    { title: 'Best Cities to Save in 2027', href: '/rankings/best-cities-to-save-2027', kind: 'Ranking', text: 'Flagship cities ranked by savings share' },
-  ];
+  const index = buildSearchIndex().map(([title, href, kind, text]) => ({ title, href, kind, text }));
   const inner = `
         <p class="text-base text-[#60706D] leading-relaxed mb-6">
           Search every LivWorthy section, guide, calculator and blog post. Try “rent”, “Dubai”,

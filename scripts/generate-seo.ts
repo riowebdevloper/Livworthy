@@ -21,10 +21,12 @@ import { createToolPages } from './tool-pages';
 import { createProfessionPages } from './profession-pages';
 import { PROFESSIONS } from '../src/data/professions';
 import { createAdoptPages, newsletterBlock } from './adopt-pages';
+import { buildSearchIndex } from './search-index';
 import {
   renderStaticHeaderHtml,
   renderLocalizedFooterHtml,
   renderAnimationAssets,
+  renderSearchSuggestAssets,
   socialIconUse,
 } from './site-chrome';
 import { wrapInArticleLayout, wrapArticleBody } from './article-rails';
@@ -1740,6 +1742,14 @@ export function runSeoGenerator() {
   // 8. Ensure robots.txt, llms.txt & ads.txt
   writeStaticFiles(distDir, publicDir);
 
+  // Header search autocomplete index (Nick, 15 Dec 2026): compact
+  // JSON fetched lazily on first search focus, never in page weight.
+  fs.writeFileSync(
+    path.join(distDir, 'search-suggest.json'),
+    JSON.stringify(buildSearchIndex()),
+    'utf-8',
+  );
+
   // 9. Content Gap Report
   runContentGapReport();
 }
@@ -3356,6 +3366,13 @@ function renderPageHtml(
   // 2026); homepage/React pages get the same rules from src/index.css.
   if (!isInteractivePage && !html.includes('id="lw-motion"')) {
     html = html.replace('</body>', () => `${renderAnimationAssets()}\n  </body>`);
+  }
+
+  // Header search suggestions on static English pages (the header
+  // search box only renders for en); React pages implement the same
+  // behaviour in Header.tsx against the same /search-suggest.json.
+  if (!isInteractivePage && pageLang === 'en' && !html.includes('id="lw-suggest"')) {
+    html = html.replace('</body>', () => `${renderSearchSuggestAssets()}\n  </body>`);
   }
 
   return html;

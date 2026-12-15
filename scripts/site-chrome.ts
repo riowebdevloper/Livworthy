@@ -177,9 +177,12 @@ export function renderStaticHeaderHtml(lang = 'en'): string {
             </details>`;
 
   const searchForm = (id: string, cls: string) => `
-              <form action="/search" method="get" role="search" class="${cls}">
+              <form action="/search" method="get" role="search" class="${cls}" data-lw-search>
                 <label for="${id}" class="sr-only">Search LivWorthy</label>
-                <input id="${id}" name="q" type="search" placeholder="Search salary, city, tax, rent, jobs..." class="flex-1 min-w-0 bg-white/10 border border-white/25 text-white placeholder:text-white/60 text-sm px-3 py-2 focus:outline-none focus:border-[#DDF2EC]" />
+                <div class="relative flex-1 min-w-0">
+                  <input id="${id}" name="q" type="search" placeholder="Search salary, city, tax, rent, jobs..." autocomplete="off" role="combobox" aria-expanded="false" aria-controls="${id}-suggest" aria-autocomplete="list" class="w-full min-w-0 bg-white/10 border border-white/25 text-white placeholder:text-white/60 text-sm px-3 py-2 focus:outline-none focus:border-[#DDF2EC]" />
+                  <div id="${id}-suggest" role="listbox" aria-label="Search suggestions" class="lw-suggest-box" hidden></div>
+                </div>
                 <button type="submit" class="shrink-0 bg-[#167D75] hover:bg-[#0D524D] text-white text-sm font-semibold px-4 py-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DDF2EC]">Search</button>
               </form>`;
 
@@ -189,10 +192,10 @@ export function renderStaticHeaderHtml(lang = 'en'): string {
       <div class="bg-[#102A2E]">
         <div class="max-w-7xl mx-auto px-2 min-[400px]:px-3 sm:px-6 lg:px-8 w-full">
           <div class="flex items-center gap-2 sm:gap-4 py-2.5 sm:py-3">
-            <a href="${home}" class="flex items-center shrink-0 bg-white px-2 py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DDF2EC]" aria-label="LivWorthy \u2014 Home" title="LivWorthy - Home">
+            <a href="${home}" class="flex items-center shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DDF2EC]" aria-label="LivWorthy \u2014 Home" title="LivWorthy - Home">
               <picture>
-                <source type="image/webp" srcset="/logo-300.webp 1x, /logo-600.webp 2x" />
-                <img src="/logo-300.png" srcset="/logo-300.png 1x, /logo-600.png 2x" alt="LivWorthy" width="168" height="56" class="h-8 min-[400px]:h-9 sm:h-11 w-auto object-contain" style="aspect-ratio: 3 / 1;" fetchpriority="high" decoding="async" />
+                <source type="image/webp" srcset="/logo-light-300.webp 1x, /logo-light-600.webp 2x" />
+                <img src="/logo-light-300.png" srcset="/logo-light-300.png 1x, /logo-light-600.png 2x" alt="LivWorthy" width="168" height="56" class="h-8 min-[400px]:h-9 sm:h-11 w-auto object-contain" style="aspect-ratio: 3 / 1;" fetchpriority="high" decoding="async" />
               </picture>
             </a>
             ${isEn ? searchForm('header-search', 'hidden md:flex flex-1 max-w-xl ml-auto') : ''}
@@ -430,6 +433,128 @@ export function renderAnimationAssets(): string {
           el.style.transitionDelay = (Math.max(0, sibs) % 6) * 110 + 'ms';
           el.classList.add('lw-reveal');
           io.observe(el);
+        });
+      })();
+    </script>`;
+}
+
+/**
+ * Header search autocomplete (Nick, 15 Dec 2026: typing in the
+ * header search showed no suggestions). One small inline script;
+ * the index (/search-suggest.json, built from scripts/search-index.ts)
+ * is fetched lazily on first focus so static pages stay light.
+ * Keyboard: up/down cycle, Enter opens the highlighted suggestion
+ * (or submits the form), Esc closes. React pages mirror this in
+ * Header.tsx against the same JSON.
+ */
+export function renderSearchSuggestAssets(): string {
+  return `
+    <style id="lw-suggest">
+      .lw-suggest-box { position:absolute; left:0; right:0; top:calc(100% + 4px); z-index:60;
+        background:#FFFFFF; border:1px solid #DCE3E0; box-shadow:0 14px 34px rgba(16,42,46,.18);
+        max-height:min(70vh, 420px); overflow-y:auto; text-align:left; min-width:min(92vw, 420px); }
+      .lw-suggest-item { display:flex; align-items:baseline; gap:8px; padding:9px 12px;
+        color:#102A2E; font-size:14px; line-height:1.35; text-decoration:none; cursor:pointer; }
+      .lw-suggest-item .lw-suggest-kind { margin-left:auto; flex-shrink:0; font-size:10px;
+        font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#167D75; }
+      .lw-suggest-item.lw-active, .lw-suggest-item:hover { background:#DDF2EC; }
+      .lw-suggest-all { display:block; padding:9px 12px; font-size:13px; font-weight:600;
+        color:#0D524D; background:#F7F8F5; border-top:1px solid #DCE3E0; text-decoration:none; }
+      .lw-suggest-all:hover, .lw-suggest-all.lw-active { background:#DDF2EC; }
+    </style>
+    <script>
+      (function () {
+        var forms = document.querySelectorAll('form[data-lw-search]');
+        if (!forms.length) return;
+        var index = null, loading = false, waiters = [];
+        function load(cb) {
+          if (index) return cb();
+          waiters.push(cb);
+          if (loading) return;
+          loading = true;
+          fetch('/search-suggest.json').then(function (r) { return r.json(); })
+            .then(function (data) { index = data; })
+            .catch(function () { index = []; })
+            .then(function () { waiters.splice(0).forEach(function (f) { f(); }); });
+        }
+        function score(entry, q, tokens) {
+          var title = entry[0].toLowerCase();
+          var hay = title + ' ' + entry[2].toLowerCase() + ' ' + entry[3].toLowerCase();
+          for (var i = 0; i < tokens.length; i++) if (hay.indexOf(tokens[i]) < 0) return -1;
+          var s = 10 + (entry[2] === 'City Guide' ? 15 : entry[2] === 'Calculator' ? 10 : entry[2] === 'Section' ? 5 : 0);
+          if (title.indexOf(q) === 0) s += 100;
+          else if (title.indexOf(q) > -1) s += 60;
+          tokens.forEach(function (t) {
+            if (title.split(/[^a-z0-9]+/).some(function (w) { return w.indexOf(t) === 0; })) s += 25;
+          });
+          return s;
+        }
+        forms.forEach(function (form) {
+          var input = form.querySelector('input[type="search"]');
+          var box = form.querySelector('.lw-suggest-box');
+          if (!input || !box) return;
+          var items = [], active = -1;
+          function close() {
+            box.hidden = true; box.innerHTML = ''; items = []; active = -1;
+            input.setAttribute('aria-expanded', 'false');
+            input.removeAttribute('aria-activedescendant');
+          }
+          function paint() {
+            Array.prototype.forEach.call(box.children, function (el, i) {
+              el.classList.toggle('lw-active', i === active);
+              if (i === active) input.setAttribute('aria-activedescendant', el.id);
+            });
+          }
+          function render() {
+            var q = input.value.toLowerCase().trim();
+            if (!index || q.length < 2) return close();
+            var tokens = q.split(/\\s+/);
+            items = index.map(function (e) { return [score(e, q, tokens), e]; })
+              .filter(function (p) { return p[0] > 0; })
+              .sort(function (a, b) { return b[0] - a[0]; })
+              .slice(0, 8).map(function (p) { return p[1]; });
+            if (!items.length) return close();
+            box.innerHTML = '';
+            items.forEach(function (e, i) {
+              var a = document.createElement('a');
+              a.href = e[1]; a.className = 'lw-suggest-item'; a.id = box.id + '-' + i;
+              a.setAttribute('role', 'option');
+              var t = document.createElement('span'); t.textContent = e[0];
+              var k = document.createElement('span'); k.className = 'lw-suggest-kind'; k.textContent = e[2];
+              a.appendChild(t); a.appendChild(k);
+              a.addEventListener('mousedown', function (ev) { ev.preventDefault(); window.location.href = e[1]; });
+              box.appendChild(a);
+            });
+            var all = document.createElement('a');
+            all.className = 'lw-suggest-all'; all.id = box.id + '-all';
+            all.href = '/search?q=' + encodeURIComponent(input.value.trim());
+            all.textContent = 'See all results for \\u201c' + input.value.trim() + '\\u201d \\u2192';
+            box.appendChild(all);
+            active = -1;
+            box.hidden = false;
+            input.setAttribute('aria-expanded', 'true');
+          }
+          input.addEventListener('focus', function () { load(render); });
+          input.addEventListener('input', function () { load(render); });
+          input.addEventListener('keydown', function (ev) {
+            if (box.hidden) return;
+            var count = box.children.length;
+            if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
+              ev.preventDefault();
+              active = ev.key === 'ArrowDown'
+                ? (active + 1) % count
+                : (active - 1 + count) % count;
+              paint();
+            } else if (ev.key === 'Enter' && active >= 0) {
+              ev.preventDefault();
+              window.location.href = box.children[active].getAttribute('href');
+            } else if (ev.key === 'Escape') {
+              close();
+            }
+          });
+          document.addEventListener('mousedown', function (ev) {
+            if (!form.contains(ev.target)) close();
+          });
         });
       })();
     </script>`;
