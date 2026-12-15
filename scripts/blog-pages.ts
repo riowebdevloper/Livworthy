@@ -123,7 +123,7 @@ export function createBlogPages(baseUrl: string): SeoPage[] {
           <span class="text-[#102A2E] font-semibold">Blog</span>
         </nav>
 
-        <header class="mb-10">
+        <header class="mb-8 grid lg:grid-cols-[minmax(0,1fr)_19rem] gap-6 items-start"><div>
           <div class="inline-flex items-center space-x-2 px-3 py-1 bg-[#E8F3F1] border border-[#BCE1DC] text-xs font-semibold text-[#167D75] mb-3">
             <span>The LivWorthy Blog</span>
             <span>•</span>
@@ -143,13 +143,25 @@ export function createBlogPages(baseUrl: string): SeoPage[] {
             ask us: how much tax will I really pay, how much rent can this salary carry, and what would the
             same offer be worth in another city?
           </p>
+          </div>
+          <aside class="bg-[#102A2E] text-white p-5">
+            <div class="text-[11px] font-bold tracking-wide uppercase text-[#BCE1DC]">On the blog</div>
+            <div class="grid grid-cols-3 lg:grid-cols-1 gap-4 mt-3">
+              <div><div class="text-2xl font-extrabold">${sorted.length}</div><div class="text-xs text-[#BCE1DC]">articles</div></div>
+              <div><div class="text-2xl font-extrabold">2027–28</div><div class="text-xs text-[#BCE1DC]">figures, year-labelled</div></div>
+              <div><div class="text-base font-extrabold leading-snug">${sorted[0] ? formatDate(sorted[0].date) : ''}</div><div class="text-xs text-[#BCE1DC]">latest article</div></div>
+            </div>
+            <a href="/salary-after-tax" class="inline-block mt-4 px-4 py-2 bg-[#167D75] text-white text-sm font-semibold hover:bg-[#0D524D]">Check your take-home →</a>
+          </aside>
         </header>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           ${sorted
             .map(
               (p) => `
-            <article class="bg-[#FFFFFF] border border-[#DCE3E0] p-6 shadow-xs hover:border-[#167D75] transition-colors flex flex-col justify-between">
+            <article class="bg-[#FFFFFF] border border-[#DCE3E0] shadow-xs hover:border-[#167D75] transition-colors flex flex-col overflow-hidden">
+              ${(() => { const im = FEATURED_IMAGES[`/blog/${p.slug}`] ?? FEATURED_IMAGES['/blog']; return `<a href="/blog/${p.slug}" aria-hidden="true" tabindex="-1"><picture><source type="image/webp" srcset="${im.src.replace(/\.jpg$/, '-768.webp')}" /><img src="${im.src}" alt="" width="768" height="403" loading="lazy" decoding="async" class="lw-card-media" /></picture></a>`; })()}
+              <div class="p-5 flex flex-col flex-1">
               <div>
                 <span class="text-[11px] font-bold text-[#167D75] tracking-wide uppercase">${escapeHtml(p.category)}</span>
                 <h2 class="text-xl font-bold text-[#102A2E] mt-1 mb-3 hover:text-[#167D75]">
@@ -163,6 +175,7 @@ export function createBlogPages(baseUrl: string): SeoPage[] {
                   <span>Read article</span>
                   <span>→</span>
                 </a>
+              </div>
               </div>
             </article>
           `
@@ -285,7 +298,7 @@ function createBlogPostPage(baseUrl: string, post: BlogPost, sorted: BlogPost[])
         calculators,
         guides,
       })}
-      <article class="lw-article-centre py-10 sm:py-12">
+      <article class="lw-article-centre py-7 sm:py-8">
         <nav aria-label="Breadcrumb" class="text-xs text-[#60706D] mb-6">
           <a href="/" class="hover:text-[#167D75]">Home</a> /
           <a href="/blog" class="hover:text-[#167D75]">Blog</a> /
@@ -305,7 +318,7 @@ function createBlogPostPage(baseUrl: string, post: BlogPost, sorted: BlogPost[])
         ${
           post.heroStats.length > 0
             ? `
-        <section aria-label="Key figures" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
+        <section aria-label="Key figures" class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
           ${post.heroStats
             .map(
               (s) => `
@@ -322,7 +335,7 @@ function createBlogPostPage(baseUrl: string, post: BlogPost, sorted: BlogPost[])
 
         ${
           FEATURED_IMAGES[`/blog/${post.slug}`]
-            ? `<figure class="mb-12"><picture><source type="image/webp" srcset="${featured.src.replace(/\.jpg$/, '-768.webp')} 768w, ${featured.src.replace(/\.jpg$/, '.webp')} 1200w" sizes="(max-width: 768px) 100vw, 768px" /><img src="${featured.src}" alt="${escapeHtml(featured.alt)}" width="1200" height="630" loading="lazy" decoding="async" class="w-full h-auto border border-[#DCE3E0]" /></picture><figcaption class="mt-2 text-xs text-[#60706D]">${escapeHtml(featured.alt)}</figcaption></figure>`
+            ? `<figure class="mb-8"><picture><source type="image/webp" srcset="${featured.src.replace(/\.jpg$/, '-768.webp')} 768w, ${featured.src.replace(/\.jpg$/, '.webp')} 1200w" sizes="(max-width: 768px) 100vw, 768px" /><img src="${featured.src}" alt="${escapeHtml(featured.alt)}" width="1200" height="630" loading="lazy" decoding="async" class="w-full h-auto border border-[#DCE3E0]" /></picture><figcaption class="mt-2 text-xs text-[#60706D]">${escapeHtml(featured.alt)}</figcaption></figure>`
             : ''
         }
 

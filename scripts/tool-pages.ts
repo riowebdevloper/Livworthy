@@ -368,17 +368,15 @@ function createToolPage(baseUrl: string, tool: ToolDef): SeoPage {
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
         <div class="lg:col-span-2 min-w-0">
-        <nav aria-label="On this page" class="bg-[#FFFFFF] border border-[#DCE3E0] border-l-4 border-l-[#167D75] p-5 mb-10">
-          <div class="text-[11px] font-bold tracking-wide uppercase text-[#167D75] mb-3">On this page</div>
-          <ul class="space-y-2 text-sm font-medium">
-            <li><a href="#calculator" class="text-[#102A2E] hover:text-[#167D75]">The calculator</a></li>
-            <li><a href="#how-it-works" class="text-[#102A2E] hover:text-[#167D75]">How this calculator works</a></li>
-            <li><a href="#also-see" class="text-[#102A2E] hover:text-[#167D75]">Guides behind these numbers</a></li>
-            <li><a href="#related-calculators" class="text-[#102A2E] hover:text-[#167D75]">Related calculators</a></li>
-          </ul>
+        <nav aria-label="On this page" class="bg-[#FFFFFF] border border-[#DCE3E0] border-l-4 border-l-[#167D75] px-4 py-3 mb-5 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <span class="text-[11px] font-bold tracking-wide uppercase text-[#167D75]">On this page</span>
+          <a href="#calculator" class="text-sm font-medium text-[#102A2E] hover:text-[#167D75]">The calculator</a>
+          <a href="#how-it-works" class="text-sm font-medium text-[#102A2E] hover:text-[#167D75]">How it works</a>
+          <a href="#also-see" class="text-sm font-medium text-[#102A2E] hover:text-[#167D75]">Guides behind these numbers</a>
+          <a href="#related-calculators" class="text-sm font-medium text-[#102A2E] hover:text-[#167D75]">Related calculators</a>
         </nav>
 
-        <section id="calculator" aria-label="Calculator" class="bg-[#FFFFFF] border border-[#DCE3E0] p-6 mb-10">
+        <section id="calculator" aria-label="Calculator" class="bg-[#FFFFFF] border border-[#DCE3E0] p-5 mb-8">
           <form id="lw-tool-form" data-formula="${tool.formula}">
             ${currencyBar}
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -386,8 +384,9 @@ function createToolPage(baseUrl: string, tool: ToolDef): SeoPage {
             </div>
             ${currencyNote}
           </form>
-          <div class="mt-6 bg-[#102A2E] text-white p-6">
+          <div class="mt-5 bg-[#102A2E] text-white p-5">
             <div class="text-[11px] font-bold tracking-wide uppercase text-[#BCE1DC] mb-2">Your result</div>
+            <div class="h-1.5 bg-[#1B3A3F] mb-3 overflow-hidden"><div id="lw-result-bar" class="h-full w-full bg-[#167D75] origin-left" style="transform:scaleX(1)"></div></div>
             <div id="lw-tool-result" data-lw-result class="text-base font-semibold leading-relaxed whitespace-pre-line">Calculating…</div>
           </div>
           <p class="mt-3 text-xs text-[#60706D]">On mobile, use the SHARE button on the side to send this page.</p>
@@ -469,7 +468,7 @@ function createToolPage(baseUrl: string, tool: ToolDef): SeoPage {
                 (g) => `
             <article class="bg-[#FFFFFF] border border-[#DCE3E0] p-5 hover:border-[#167D75] transition-colors">
               <span class="text-[11px] font-bold text-[#167D75] uppercase tracking-wider">${escapeHtml(tool.sectionLabel)}</span>
-              <h3 class="text-base font-bold text-[#102A2E] mt-1 leading-snug"><a href="${g.href}" class="hover:text-[#167D75]">${escapeHtml(g.label)}</a></h3>
+              <h3 class="text-base font-bold text-[#102A2E] mt-1 leading-snug"><a href="${g.href}" class="hover:text-[#167D75]">${escapeHtml(g.label)}</a></h3><p class="text-xs text-[#60706D] mt-2 leading-relaxed">Verified figures, worked example and the steps behind the numbers.</p><a href="${g.href}" class="inline-block mt-3 text-xs font-bold text-[#167D75] hover:underline">Read guide →</a>
             </article>`,
               )
               .join('')}

@@ -341,7 +341,8 @@ function createSectionHubPage(baseUrl: string, section: ContentSection): SeoPage
           <span class="text-[#102A2E] font-semibold">${escapeHtml(section.navLabel)}</span>
         </nav>
 
-        <header class="mb-10">
+        <header class="mb-8 grid lg:grid-cols-[minmax(0,1fr)_19rem] gap-6 items-start">
+          <div>
           <div class="flex flex-wrap items-center gap-2 mb-3">
             <span class="inline-flex items-center px-3 py-1 bg-[#E8F3F1] border border-[#BCE1DC] text-xs font-semibold text-[#167D75]">${escapeHtml(section.navLabel)}</span>
             <span class="text-xs text-[#60706D]">Verified figures, sourced at every claim · By LivWorthy · Last updated ${sorted[0] ? formatDate(sorted[0].date) : 'December 12, 2026'}</span>
@@ -353,11 +354,21 @@ function createSectionHubPage(baseUrl: string, section: ContentSection): SeoPage
                 `<p class="mt-3 text-base text-[#60706D] max-w-3xl leading-relaxed">${renderInline(para)}</p>`,
             )
             .join('')}
+          </div>
+          <aside class="bg-[#102A2E] text-white p-5">
+            <div class="text-[11px] font-bold tracking-wide uppercase text-[#BCE1DC]">In this section</div>
+            <div class="grid grid-cols-3 lg:grid-cols-1 gap-4 mt-3">
+              <div><div class="text-2xl font-extrabold">${sorted.length}</div><div class="text-xs text-[#BCE1DC]">sourced guides</div></div>
+              <div><div class="text-2xl font-extrabold">${section.covers.length}</div><div class="text-xs text-[#BCE1DC]">topics covered</div></div>
+              <div><div class="text-base font-extrabold leading-snug">${sorted[0] ? formatDate(sorted[0].date) : ''}</div><div class="text-xs text-[#BCE1DC]">latest update</div></div>
+            </div>
+            <a href="/salary-after-tax" class="inline-block mt-4 px-4 py-2 bg-[#167D75] text-white text-sm font-semibold hover:bg-[#0D524D]">Run your own numbers →</a>
+          </aside>
         </header>
 
-        <section class="mb-12 bg-[#FFFFFF] border border-[#DCE3E0] p-6">
+        <section class="mb-10 bg-[#FFFFFF] border border-[#DCE3E0] p-6">
           <h2 class="text-lg font-bold text-[#102A2E] mb-3">What this section covers</h2>
-          <ul class="list-disc pl-6 space-y-2 text-[15px] text-[#334D4A] leading-relaxed">
+          <ul class="grid sm:grid-cols-2 gap-x-8 gap-y-2 list-disc pl-6 text-[15px] text-[#334D4A] leading-relaxed">
             ${section.covers.map((c) => `<li>${escapeHtml(c)}</li>`).join('')}
           </ul>
           <p class="mt-4 text-sm text-[#60706D] leading-relaxed">
@@ -368,11 +379,13 @@ function createSectionHubPage(baseUrl: string, section: ContentSection): SeoPage
           </p>
         </section>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
           ${sorted
             .map(
               (a) => `
-            <article class="bg-[#FFFFFF] border border-[#DCE3E0] p-6 shadow-xs hover:border-[#167D75] transition-colors flex flex-col justify-between">
+            <article class="bg-[#FFFFFF] border border-[#DCE3E0] shadow-xs hover:border-[#167D75] transition-colors flex flex-col overflow-hidden">
+              ${(() => { const im = FEATURED_IMAGES[`/${section.slug}/${a.slug}`] ?? FEATURED_IMAGES[`/${section.slug}`]; return im ? `<a href="/${section.slug}/${a.slug}" aria-hidden="true" tabindex="-1"><picture><source type="image/webp" srcset="${im.src.replace(/\.jpg$/, '-768.webp')}" /><img src="${im.src}" alt="" width="768" height="403" loading="lazy" decoding="async" class="lw-card-media" /></picture></a>` : ''; })()}
+              <div class="p-5 flex flex-col flex-1">
               <div>
                 <span class="text-[11px] font-bold text-[#167D75] tracking-wide uppercase">${escapeHtml(a.category)}</span>
                 <h2 class="text-xl font-bold text-[#102A2E] mt-1 mb-3 hover:text-[#167D75]">
@@ -386,6 +399,7 @@ function createSectionHubPage(baseUrl: string, section: ContentSection): SeoPage
                   <span>Read guide</span>
                   <span>→</span>
                 </a>
+              </div>
               </div>
             </article>
           `,
@@ -542,7 +556,7 @@ function createSectionArticlePage(
         calculators,
         guides,
       })}
-      <article class="lw-article-centre py-10 sm:py-12">
+      <article class="lw-article-centre py-7 sm:py-8">
         <nav aria-label="Breadcrumb" class="text-xs text-[#60706D] mb-6">
           <a href="/" class="hover:text-[#167D75]">Home</a> /
           <a href="/${section.slug}" class="hover:text-[#167D75]">${escapeHtml(section.navLabel)}</a> /
@@ -562,7 +576,7 @@ function createSectionArticlePage(
         ${
           article.heroStats.length > 0
             ? `
-        <section aria-label="Key figures" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
+        <section aria-label="Key figures" class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
           ${article.heroStats
             .map(
               (s) => `
@@ -579,7 +593,7 @@ function createSectionArticlePage(
 
         ${
           FEATURED_IMAGES[`/${section.slug}/${article.slug}`]
-            ? `<figure class="mb-12"><picture><source type="image/webp" srcset="${featured.src.replace(/\.jpg$/, '-768.webp')} 768w, ${featured.src.replace(/\.jpg$/, '.webp')} 1200w" sizes="(max-width: 768px) 100vw, 768px" /><img src="${featured.src}" alt="${escapeHtml(featured.alt)}" width="1200" height="630" loading="lazy" decoding="async" class="w-full h-auto border border-[#DCE3E0]" /></picture><figcaption class="mt-2 text-xs text-[#60706D]">${escapeHtml(featured.alt)}</figcaption></figure>`
+            ? `<figure class="mb-8"><picture><source type="image/webp" srcset="${featured.src.replace(/\.jpg$/, '-768.webp')} 768w, ${featured.src.replace(/\.jpg$/, '.webp')} 1200w" sizes="(max-width: 768px) 100vw, 768px" /><img src="${featured.src}" alt="${escapeHtml(featured.alt)}" width="1200" height="630" loading="lazy" decoding="async" class="w-full h-auto border border-[#DCE3E0]" /></picture><figcaption class="mt-2 text-xs text-[#60706D]">${escapeHtml(featured.alt)}</figcaption></figure>`
             : ''
         }
 

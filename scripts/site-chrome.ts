@@ -287,20 +287,23 @@ export function renderAnimationAssets(): string {
       }
       @media (hover: hover) {
         article[class~="bg-[#FFFFFF]"]:hover {
-          transform: translateY(-2px);
+          transform: translateY(-3px);
           box-shadow: 0 10px 28px rgba(16,42,46,.08);
         }
       }
-      .lw-reveal { opacity: 0; transform: translateY(14px); }
+      .lw-reveal { opacity: 0; transform: translateY(22px); }
+      .lw-hero-in { animation: lw-hero-in .7s ease both; }
+      @keyframes lw-hero-in { from { opacity: .25; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+      #lw-result-bar { transition: transform .45s ease; }
       .lw-reveal.lw-in {
         opacity: 1; transform: none;
-        transition: opacity .55s ease, transform .55s ease;
+        transition: opacity .7s cubic-bezier(.22,.8,.32,1), transform .7s cubic-bezier(.22,.8,.32,1);
       }
       #lw-tool-result { transition: opacity .25s ease, transform .25s ease; }
       .lw-num-in { animation: lw-num-in .6s ease both; }
       @keyframes lw-num-in { from { opacity: .35; transform: translateY(4px); } to { opacity: 1; transform: none; } }
       .lw-bar { transform-origin: left center; }
-      .lw-bar.lw-in { animation: lw-bar-grow .8s ease both; }
+      .lw-bar.lw-in { animation: lw-bar-grow 1s cubic-bezier(.22,.8,.32,1) both; }
       @keyframes lw-bar-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
       tbody tr { animation: lw-row-in linear both; animation-timeline: view(); animation-range: entry 0% entry 30%; }
       @keyframes lw-row-in { from { opacity: .25; } to { opacity: 1; } }
@@ -325,13 +328,24 @@ export function renderAnimationAssets(): string {
           window.addEventListener('scroll', onScroll, { passive: true });
           onScroll();
         }
+        var hero = document.querySelector('main h1, .lw-article-centre h1');
+        if (hero) hero.classList.add('lw-hero-in');
         var result = document.getElementById('lw-tool-result');
+        var resultBar = document.getElementById('lw-result-bar');
         if (result && 'MutationObserver' in window) {
           var timer = null;
           new MutationObserver(function () {
             result.classList.add('lw-result-pulse');
+            if (resultBar) {
+              resultBar.style.transition = 'none';
+              resultBar.style.transform = 'scaleX(0.15)';
+              requestAnimationFrame(function () {
+                resultBar.style.transition = 'transform .45s ease';
+                resultBar.style.transform = 'scaleX(1)';
+              });
+            }
             clearTimeout(timer);
-            timer = setTimeout(function () { result.classList.remove('lw-result-pulse'); }, 180);
+            timer = setTimeout(function () { result.classList.remove('lw-result-pulse'); }, 220);
           }).observe(result, { childList: true, characterData: true, subtree: true });
         }
         // Key-number callouts: gentle fade/slide only. The final
@@ -379,7 +393,7 @@ export function renderAnimationAssets(): string {
           });
         }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
         targets.forEach(function (el, i) {
-          el.style.transitionDelay = (i % 3) * 60 + 'ms';
+          el.style.transitionDelay = (i % 4) * 90 + 'ms';
           el.classList.add('lw-reveal');
           io.observe(el);
         });

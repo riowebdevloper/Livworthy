@@ -3,6 +3,7 @@ import { ArrowRight, ExternalLink, Newspaper, BookOpen } from 'lucide-react';
 import { NEWS_ITEMS } from '../../data/news-items';
 import { BLOG_POSTS } from '../../data/blog-posts';
 import { CONTENT_SECTIONS } from '../../data/sections';
+import { FEATURED_IMAGES } from '../../data/featured-images';
 
 const fmtDate = (iso: string) =>
   new Date(iso + 'T00:00:00Z').toLocaleDateString('en-US', {
@@ -103,8 +104,10 @@ export const HomeNewsBlog: React.FC = () => {
           {posts.map((post) => (
             <article
               key={post.slug}
-              className="bg-white border border-[#DCE3E0] p-5 flex flex-col justify-between hover:border-[#167D75] transition-all"
+              className="bg-white border border-[#DCE3E0] flex flex-col hover:border-[#167D75] transition-all overflow-hidden"
             >
+              {(() => { const im = FEATURED_IMAGES[`/blog/${post.slug}`] ?? FEATURED_IMAGES['/blog']; return (<a href={`/blog/${post.slug}`} aria-hidden="true" tabIndex={-1}><picture><source type="image/webp" srcSet={im.src.replace(/\.jpg$/, '-768.webp')} /><img src={im.src} alt="" width={768} height={403} loading="lazy" decoding="async" className="lw-card-media" /></picture></a>); })()}
+              <div className="p-4 flex flex-col flex-1">
               <div>
                 <div className="flex items-center justify-between text-xs font-semibold text-[#60706D] mb-3">
                   <span className="bg-[#DDF2EC] text-[#0D625B] px-2.5 py-1 uppercase tracking-wider font-bold">
@@ -128,6 +131,7 @@ export const HomeNewsBlog: React.FC = () => {
                   <span>Read guide</span>
                   <ArrowRight className="w-3 h-3" />
                 </a>
+              </div>
               </div>
             </article>
           ))}
@@ -176,9 +180,10 @@ export const HomeNewsBlog: React.FC = () => {
                     {section.navLabel}
                   </a>
                 </h3>
-                <p className="text-xs sm:text-sm text-[#60706D] mt-3 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#60706D] mt-2 leading-relaxed">
                   {section.description}
                 </p>
+                <span className="inline-block mt-3 px-2 py-1 bg-[#DDF2EC] text-[11px] font-bold text-[#0D524D]">{section.articles.length} sourced guides</span>
               </div>
               <div className="mt-6 pt-4 border-t border-[#F7F8F5]">
                 <a

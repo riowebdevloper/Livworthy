@@ -185,7 +185,7 @@ function createProfessionHubPage(baseUrl: string, p: ProfessionProfile): SeoPage
           ${p.intro.map((para) => `<p class="mt-3 text-[15px] text-[#334D4A] leading-relaxed">${renderInline(para)}</p>`).join('')}
         </header>
 
-        <section aria-label="Key figures" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
+        <section aria-label="Key figures" class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
           <div class="bg-[#FFFFFF] border border-[#DCE3E0] p-5">
             <div class="text-[11px] font-bold text-[#60706D] tracking-wide uppercase">Median pay (${escapeHtml(p.wageVintage)})</div>
             <div class="text-xl font-extrabold text-[#102A2E] mt-1">${usd(p.medianAnnual)} / year</div>

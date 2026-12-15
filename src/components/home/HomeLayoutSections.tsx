@@ -17,24 +17,28 @@ const LIFE_STAGES = [
     href: '/life-stages#student',
     title: 'Student',
     text: 'Study costs, student budgets and part-time pay, city by city.',
+    key: 'Start: education cost + budget',
     bar: '#167D75',
   },
   {
     href: '/life-stages#first-job',
     title: 'First Job',
     text: 'Your first payslip explained — tax, rent and what you really keep.',
+    key: 'Start: take-home pay check',
     bar: '#102A2E',
   },
   {
     href: '/life-stages#family',
     title: 'Family',
     text: 'Household budgets, childcare costs and one-income planning.',
+    key: 'Start: family budget planner',
     bar: '#0D524D',
   },
   {
     href: '/life-stages#retiree',
     title: 'Retiree',
     text: 'Pensions, retirement income and where your money goes further.',
+    key: 'Start: retirement income check',
     bar: '#60706D',
   },
 ];
@@ -68,11 +72,12 @@ export const HomeLifeStages: React.FC = () => (
         <a
           key={stage.href}
           href={stage.href}
-          className="block bg-white border border-[#DCE3E0] p-5 hover:border-[#167D75] transition-colors"
+          className="block bg-white border border-[#DCE3E0] p-4 hover:border-[#167D75] transition-colors"
           style={{ borderTop: `4px solid ${stage.bar}` }}
         >
           <h2 className="text-lg font-bold text-[#102A2E] leading-snug">{stage.title}</h2>
-          <p className="text-xs sm:text-sm text-[#60706D] mt-2 leading-relaxed">{stage.text}</p>
+          <p className="text-xs sm:text-sm text-[#60706D] mt-1.5 leading-relaxed">{stage.text}</p>
+          <span className="block mt-3 pt-3 border-t border-[#EEF2F0] text-xs font-bold text-[#167D75]">{stage.key} →</span>
         </a>
       ))}
     </div>
@@ -101,14 +106,16 @@ export const HomeToolsGrid: React.FC = () => (
       {HOME_TOOLS.map((tool) => (
         <article
           key={tool.slug}
-          className="bg-white border border-[#DCE3E0] p-5 hover:border-[#167D75] transition-colors"
+          className="bg-white border border-[#DCE3E0] p-4 hover:border-[#167D75] transition-colors"
         >
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#167D75]">Calculator</span>
           <h3 className="text-base font-bold text-[#102A2E] leading-snug">
             <a href={`/tools/${tool.slug}`} className="hover:text-[#167D75]">
               {tool.name}
             </a>
           </h3>
-          <p className="text-xs sm:text-sm text-[#60706D] mt-2 leading-relaxed">{tool.text}</p>
+          <p className="text-xs sm:text-sm text-[#60706D] mt-1.5 leading-relaxed">{tool.text}</p>
+          <a href={`/tools/${tool.slug}`} className="inline-block mt-3 text-xs font-bold text-[#167D75] hover:underline">Open calculator →</a>
         </article>
       ))}
     </div>

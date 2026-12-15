@@ -185,18 +185,18 @@ export function articleRailsAssets(): string {
       .lw-article-layout {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
-        max-width: 80rem;
+        max-width: 82rem;
         margin: 0 auto;
         padding: 0 1rem;
       }
-      .lw-article-centre { min-width: 0; max-width: 45rem; width: 100%; margin: 0 auto; }
+      .lw-article-centre { min-width: 0; max-width: 46rem; width: 100%; margin: 0 auto; }
       .lw-article-centre h2[id] { scroll-margin-top: 13rem; }
       .lw-rail { display: none; }
       .lw-mobile-toc { display: block; }
       @media (min-width: 64rem) {
         .lw-article-layout {
-          grid-template-columns: 13.5rem minmax(0, 45rem) 15rem;
-          gap: 2rem;
+          grid-template-columns: 13.5rem minmax(0, 46rem) 15.5rem;
+          gap: 1.5rem;
           justify-content: center;
           padding: 0 2rem;
         }
@@ -210,22 +210,22 @@ export function articleRailsAssets(): string {
           align-self: start;
           max-height: calc(100vh - 13rem);
           overflow-y: auto;
-          padding: 2.5rem 0 1rem;
+          padding: 1.75rem 0 1rem;
           scrollbar-width: thin;
         }
       }
       @media (min-width: 80rem) {
         .lw-article-layout {
-          grid-template-columns: 14.5rem minmax(0, 45rem) 16.5rem;
-          gap: 2.5rem;
+          grid-template-columns: 14.5rem minmax(0, 46rem) 16.5rem;
+          gap: 1.75rem;
         }
       }
       .lw-rail-box {
         background: #FFFFFF;
         border: 1px solid #DCE3E0;
-        padding: 1.125rem;
+        padding: 0.95rem 1rem;
         border-radius: 0.75rem;
-        margin-bottom: 1.25rem;
+        margin-bottom: 0.9rem;
       }
       .lw-rail-heading {
         font-size: 0.6875rem;
@@ -239,11 +239,11 @@ export function articleRailsAssets(): string {
       .lw-rail-list li { margin: 0; }
       .lw-rail-list a {
         display: block;
-        font-size: 0.84375rem;
+        font-size: 0.875rem;
         line-height: 1.45;
         color: #334D4A;
         text-decoration: none;
-        padding: 0.3125rem 0.5rem;
+        padding: 0.375rem 0.5rem;
         margin: 0 -0.5rem;
         border-left: 3px solid transparent;
       }
@@ -354,7 +354,7 @@ export function wrapInArticleLayout(path: string, centreHtml: string): string {
         calculators: DEFAULT_CALCULATORS,
         guides: DEFAULT_GUIDES,
       })}
-      <article class="lw-article-centre py-10 sm:py-12">
+      <article class="lw-article-centre py-7 sm:py-8">
         ${centre}
       </article>
       ${renderRightRail({
