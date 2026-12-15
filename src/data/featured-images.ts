@@ -174,4 +174,6 @@ export const FEATURED_IMAGES: Record<string, FeaturedImage> = {
   '/money-tips/tax-withholding-w4-refund-trap-2027': img('money-withholding.jpg', 'A woman doing paperwork with a calculator at home — tax withholding and the W-4 refund trap'),
   '/money-tips/avoid-bank-fees-overdraft-2027': img('money-bank-fees.jpg', 'A man using an ATM — avoid bank fees and overdraft traps in 2027'),
   '/money-tips/cut-commute-cost-2027': img('money-commute.jpg', 'Commuters waiting on a train platform in the morning — cut your commute cost in 2027'),
+  '/blog/uk-christmas-seasonal-workers-check-your-pay-2027': img('money-withholding.jpg', 'A seasonal worker checking payslip paperwork with a calculator at home — UK Christmas workers, check your pay: £12.71 an hour now, £13.21 from April 2027'),
+  '/blog/keep-christmas-off-your-credit-card-paycheck-hack-2027': img('money-grocery.jpg', 'A family shopping together with a cart before Christmas — keep Christmas off your credit card and save about $394 in interest'),
 };

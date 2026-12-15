@@ -1370,6 +1370,349 @@ export const BLOG_POSTS: BlogPost[] = [
   ],
   "slug": "is-aed-25000-a-good-salary-in-dubai-2027",
   "title": "Is AED 25,000 a Month a Good Salary in Dubai in 2027? The Monthly Math"
+},
+{
+  "slug": "uk-christmas-seasonal-workers-check-your-pay-2027",
+  "title": "UK Christmas and Seasonal Workers: Check Your Pay Before January (2027 Rates)",
+  "description": "Working Christmas shifts in the UK? The floor is £12.71 an hour for 21+ now, rising to £13.21 in April 2027. Tips cannot count, uniform deductions can breach the minimum, and unpaid opening-up time is pay you are owed. Here is the check, step by step.",
+  "excerpt": "Seasonal work still has a legal floor. If you are 21 or over, Christmas shifts must pay at least £12.71 an hour — and from April 2027 that floor rises to £13.21. Here is how to check your payslip before the job ends.",
+  "date": "2026-12-15",
+  "category": "Jobs & Pay",
+  "readingMinutes": 7,
+  "heroStats": [
+    {
+      "label": "Minimum wage now (21+)",
+      "value": "£12.71 / hour",
+      "note": "National Living Wage, December 2026"
+    },
+    {
+      "label": "From 1 April 2027 (21+)",
+      "value": "£13.21 / hour",
+      "note": "Up 3.9%, a 50p-an-hour raise"
+    },
+    {
+      "label": "Full-time value of the raise",
+      "value": "About £975 / year",
+      "note": "50p × 37.5 hours × 52 weeks, gross"
+    },
+    {
+      "label": "Arrears HMRC found 2025–26",
+      "value": "£11.6 million",
+      "note": "For more than 62,000 underpaid workers"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "In short",
+      "paragraphs": [
+        "Christmas work is real work, and the law treats it that way. Whether you are on a till, in a hotel, at a Christmas market or behind a bar, your hourly rate has a legal floor — and the two things most likely to push you under it are deductions and unpaid time, not the headline rate."
+      ],
+      "bullets": [
+        "Age 21 and over: at least £12.71 an hour now, rising to £13.21 on 1 April 2027.",
+        "Age 18–20: £10.85 now, £11.27 from April 2027. Under 18 and apprentices: £8.00 now, £8.31 from April 2027.",
+        "Tips can never count towards the minimum wage. Your base rate must clear the floor on its own.",
+        "Uniform or equipment deductions, and unpaid opening, closing, cleaning or training time, can quietly take you below the floor.",
+        "You can report underpayment to HMRC even after the seasonal job has ended, and it can be confidential."
+      ]
+    },
+    {
+      "heading": "The strategy: check three numbers, not one",
+      "paragraphs": [
+        "Most people check only the hourly rate on the contract. That is the number least likely to be wrong. On 14 December 2026, [HM Revenue and Customs urged seasonal workers to check their festive pay](https://www.gov.uk/government/news/working-over-christmas-check-your-pay--2), pointing at exactly the traps that catch Christmas staff: unpaid working time and deductions for things like uniforms.",
+        "So check three numbers instead: your hourly rate for your age, every hour you actually worked (including the early starts and late finishes), and every deduction that came off before the money reached you. If any one of the three is off, the payslip can look fine while the pay is not."
+      ]
+    },
+    {
+      "heading": "Know before you decide: the rates that apply to you",
+      "paragraphs": [
+        "Your floor depends on your age, not on how temporary the job is. [HMRC's current rates](https://www.gov.uk/government/news/working-over-christmas-check-your-pay--2) are £12.71 an hour for workers aged 21 and over (the National Living Wage), £10.85 for ages 18 to 20, and £8.00 for under-18s and for apprentices who are under 19, or 19 and over but in the first year of their apprenticeship.",
+        "Seasonal and temporary workers are legally entitled to the same minimum rates as everyone else. A short contract, a student job or a few weeks of Christmas shifts changes none of that. If your contract rate is below your age band, that is not a grey area — it is underpayment from the first shift."
+      ]
+    },
+    {
+      "heading": "Timing: what changes in April 2027",
+      "paragraphs": [
+        "Minimum wage rates rise 3.9% in April 2027, [HMRC confirms](https://www.gov.uk/government/news/working-over-christmas-check-your-pay--2): £13.21 an hour for 21 and over, £11.27 for 18–20, and £8.31 for under-18s and apprentices. If your seasonal job turns permanent in January — plenty do — your April payslip should show the new floor without you asking.",
+        "The raise is worth more than 50p sounds. On a 37.5-hour week, £12.71 pays £476.63 a week and £13.21 pays £495.38 — a difference of £18.75 a week, about £975 a year gross full-time. For 18–20s the 42p rise is worth about £819 a year on the same hours, and the 31p rise for under-18s and apprentices about £605."
+      ]
+    },
+    {
+      "heading": "The check, step by step",
+      "paragraphs": [
+        "Work through these in order. Each step takes a couple of minutes, and together they catch almost every way seasonal pay goes wrong."
+      ],
+      "bullets": [
+        "Step 1 — Confirm your band. Find your age rate above and compare it with the hourly rate on your contract and payslip. Tip: if you turn 21 during the job, your floor jumps to £12.71 from your birthday, not from the next pay run.",
+        "Step 2 — Count all your hours. Add opening and closing time, cleaning, mandatory training, and travel between work locations. Tip: keep a simple phone note of actual start and finish times for two weeks; memory fades, notes do not.",
+        "Step 3 — List every deduction. Uniform, equipment, tools, anything you had to buy for the job. Tip: a £60 uniform over a 120-hour Christmas stint is 50p an hour off your effective rate — enough to breach the floor on its own.",
+        "Step 4 — Take tips out of the maths. Tips are on top, always; they cannot legally count towards minimum wage pay. Tip: if a manager says tips make up the difference, that sentence itself is the red flag.",
+        "Step 5 — Divide and compare. Total pay for the period, minus job-related deductions, divided by all hours worked. If the result is below your band, you have been underpaid — keep the payslips and your hours note."
+      ]
+    },
+    {
+      "heading": "The traps most people miss",
+      "paragraphs": [
+        "Unpaid time is the quiet one. Starting early to open up, staying late to close, cleaning after the last customer, compulsory training before your first shift — HMRC names all of these as common causes of underpayment. Fifteen unpaid minutes a day across 20 Christmas shifts is five hours, which at £12.71 is £63.55 of pay that simply never appears.",
+        "Deductions are the visible one, but people accept them because they agreed to them. Agreeing does not settle it: if a uniform or equipment deduction takes your effective hourly pay below the minimum, it is still underpayment. And tips, however generous the Christmas crowd, cannot be used to fill the gap."
+      ]
+    },
+    {
+      "heading": "Worked example: a 30-hour Christmas job",
+      "paragraphs": [
+        "Say you are 23, working 30 hours a week for four weeks over Christmas at £12.71. That is 120 hours and £1,525.20 gross before tax and National Insurance. Now the traps: a £60 uniform deduction brings the effective rate to £12.21 an hour — below the £12.71 floor. Add 15 minutes of unpaid closing time on each of 20 shifts and you have worked 125 hours for that money, an effective £11.72 an hour after the deduction.",
+        "Neither problem shows up if you only glance at the hourly rate on the contract. Both show up in five minutes with the step-by-step check above. Our [salary after tax calculator](/salary-after-tax) then shows what a permanent version of the job would actually pay month to month, and the [guide to living on £75,000 in London](/guides/london-75k) puts UK pay next to London rent of £1,774 a month for a typical one-bedroom — useful if the seasonal job is your route into the city."
+      ]
+    },
+    {
+      "heading": "How to report it, and what happens next",
+      "paragraphs": [
+        "You do not have to confront your manager first, and you do not lose the right to complain when the job ends. [HMRC's online report](https://www.gov.uk/government/news/working-over-christmas-check-your-pay--2) takes about five minutes, can be confidential, and works even if you no longer work for the employer. For advice first, the Acas Pay and Work Rights Helpline is 0300 123 1100, free and confidential, Monday to Friday 8am to 6pm; in Northern Ireland it is the Labour Relations Agency on 03300 555 300.",
+        "This is not a rare problem. In the 2025–26 tax year, [HMRC identified £11.6 million of wage arrears for more than 62,000 underpaid workers](https://www.gov.uk/government/news/working-over-christmas-check-your-pay--2), and employers who break the rules can face penalties of up to 200% of what they underpaid, on top of repaying the arrears. From April 2027, enforcement moves to the new Fair Work Agency, but the GOV.UK and HMRC channels stay the way in."
+      ]
+    },
+    {
+      "heading": "Rates now versus April 2027",
+      "paragraphs": [
+        "The comparison in one place — current floor, April 2027 floor, and what the rise is worth full-time."
+      ],
+      "table": {
+        "headers": [
+          "Age band",
+          "Now (Dec 2026)",
+          "From 1 Apr 2027",
+          "Raise, full-time year"
+        ],
+        "rows": [
+          [
+            "21+ (National Living Wage)",
+            "£12.71/hr",
+            "£13.21/hr",
+            "About £975"
+          ],
+          [
+            "18–20",
+            "£10.85/hr",
+            "£11.27/hr",
+            "About £819"
+          ],
+          [
+            "Under 18 / apprentice",
+            "£8.00/hr",
+            "£8.31/hr",
+            "About £605"
+          ],
+          [
+            "Tips",
+            "Never count",
+            "Never count",
+            "—"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Frequently asked questions",
+      "paragraphs": [
+        "What is the minimum wage for Christmas seasonal work in 2026–27? The same as any other work: £12.71 an hour if you are 21 or over, £10.85 at 18–20, and £8.00 if you are under 18 or an apprentice in the qualifying group. From 1 April 2027 those floors rise 3.9% to £13.21, £11.27 and £8.31.",
+        "Can my employer count tips towards my minimum wage? No. Tips cannot legally count towards National Minimum or Living Wage pay. Your base hourly rate must meet the floor before tips, and tips sit on top.",
+        "My uniform deduction takes me below £12.71 an hour. Is that allowed? No. Deductions for uniform or equipment that reduce your effective pay below the minimum wage result in underpayment, even if you agreed to the deduction.",
+        "The job has ended. Can I still report underpayment? Yes. HMRC accepts reports at any time, including after you have left, and reports can be confidential. The online form takes about five minutes; Acas can advise first on 0300 123 1100.",
+        "How much is the April 2027 rise worth? For a 21+ worker on 37.5 hours a week, 50p an hour is £18.75 a week — about £975 a year gross. It helps the month, though against typical London one-bedroom rent of £1,774 it does not change the rent maths on its own."
+      ]
+    }
+  ],
+  "callout": {
+    "title": "The one-line version",
+    "text": "Christmas shifts must pay at least £12.71 an hour (21+), rising to £13.21 in April 2027 — tips never count, uniform deductions and unpaid time can breach the floor, and you can report underpayment to HMRC even after the job ends."
+  },
+  "related": [
+    {
+      "label": "Salary After Tax Calculator",
+      "href": "/salary-after-tax",
+      "kind": "calculator"
+    },
+    {
+      "label": "Living on £75K in London",
+      "href": "/guides/london-75k",
+      "kind": "guide"
+    },
+    {
+      "label": "Money Tips & Hacks",
+      "href": "/money-tips",
+      "kind": "guide"
+    }
+  ]
+},
+{
+  "slug": "keep-christmas-off-your-credit-card-paycheck-hack-2027",
+  "title": "Keep Christmas Off Your Credit Card: The Paycheck Hack That Saves About $394",
+  "description": "Christmas prices are up 9.1% while overall inflation is 3.7%, and card balances sit at a record $1.29 trillion. Putting $1,500 of Christmas on a card at 22.36% APR costs about $394 in interest. Here is the paycheck hack that avoids it, with steps and limits.",
+  "excerpt": "The expensive part of Christmas is not the gifts — it is the interest. A $1,500 holiday balance paid at $75 a month costs about $394 extra. This hack moves that money back into your paycheck, where it belongs.",
+  "date": "2026-12-15",
+  "category": "Money Tips & Hacks",
+  "readingMinutes": 7,
+  "heroStats": [
+    {
+      "label": "Christmas basket inflation",
+      "value": "+9.1% year over year",
+      "note": "Finder, vs 3.7% overall CPI (Nov 2026)"
+    },
+    {
+      "label": "Airfares / gas",
+      "value": "+29.7% / +22.2%",
+      "note": "BLS CPI, year to November 2026"
+    },
+    {
+      "label": "$1,500 on a card at 22.36% APR",
+      "value": "About $394 interest",
+      "note": "Paying $75 a month, 26 months to clear"
+    },
+    {
+      "label": "The hack",
+      "value": "$125 a month from January",
+      "note": "Pre-funds a $1,500 Christmas, $0 interest"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "In short",
+      "paragraphs": [
+        "Christmas got more expensive this year, but the gifts are not the main problem. Travel is. And the way many households pay for it — a credit card balance carried into spring — quietly adds hundreds of dollars that buy nothing at all."
+      ],
+      "bullets": [
+        "Finder's Christmas basket is up 9.1% year over year, against 3.7% for overall inflation in November 2026.",
+        "Airfares are up 29.7% and gas 22.2% over the year; gift prices rose a milder 4.3%.",
+        "Credit card balances hit a record $1.29 trillion in the third quarter of 2026.",
+        "$1,500 of Christmas on a card at the average 22.36% APR, paid at $75 a month, takes 26 months and costs about $394 in interest.",
+        "Saving $125 a month from January pre-funds that same $1,500 Christmas with no interest at all — the $394 stays in your paycheck."
+      ]
+    },
+    {
+      "heading": "The strategy: give Christmas a line in your paycheck",
+      "paragraphs": [
+        "The hack is boring on purpose. Christmas arrives on the same date every year, so it should be paid for the way rent is: a small, fixed slice of every paycheck, set aside before December. The moment Christmas becomes a December surprise, the credit card becomes the plan — and at today's APRs, that plan charges about $394 for a $1,500 holiday.",
+        "This is one of our [Money Tips & Hacks](/money-tips) guides, so the rule is the same as the rest of the series: a real amount saved, the steps to get it, and honest limits. The amount here is about $394 on a $1,500 Christmas, and it scales with whatever you actually spend."
+      ]
+    },
+    {
+      "heading": "Know before you decide: what Christmas costs this year",
+      "paragraphs": [
+        "[Finder's Christmas basket](https://www.finder.com/make-money-online/cost-of-christmas) — 13 holiday categories from the federal Consumer Price Index, weighted by household spending — rose 9.1% in the year to November 2026, while overall inflation was 3.7%. The [Bureau of Labor Statistics November 2026 CPI release](https://www.bls.gov/news.release/archives/cpi_12102026.htm) shows why: airline fares up 29.7% over the year and gasoline up 22.2%, even as both eased in the month itself.",
+        "Gift prices rose 4.3%, with jewellery and watches up 11.6% and toys 8.7%, while food for hosting rose about 3.0%, [Finder reports](https://www.finder.com/make-money-online/cost-of-christmas). In other words, getting home costs far more than what is under the tree. Meanwhile households start the season carrying [record credit card balances of $1.29 trillion](https://www.finder.com/make-money-online/cost-of-christmas), up 4.2% from a year earlier, according to Federal Reserve Bank of New York figures — so new holiday balances land on top of old ones."
+      ]
+    },
+    {
+      "heading": "Timing: the two windows that matter",
+      "paragraphs": [
+        "Window one is now. If this Christmas is heading for a card, the cheapest move is shrinking the balance before it exists: cap the total, and pay what you can from December paychecks rather than January hope. Every $100 you keep off the card at 22.36% APR, on a $75-a-month payoff, saves roughly $26 of interest.",
+        "Window two is January 2027, when the sinking fund starts. Twelve months of $125 is $1,500 by next December. Starting in January is what makes the monthly slice small enough to survive contact with rent, bills and real life."
+      ]
+    },
+    {
+      "heading": "The hack, step by step",
+      "paragraphs": [
+        "Five steps. The first two protect this Christmas; the last three make next Christmas interest-free."
+      ],
+      "bullets": [
+        "Step 1 — Set one Christmas cap, in dollars. Gifts, travel, hosting, shipping: one total. Tip: price the travel first, because airfares (+29.7%) and gas (+22.2%) are where this year's surprise lives.",
+        "Step 2 — Pay December spending from December pay. Move the cap into a separate account or envelope on payday, before shopping. Tip: if the cap will not fit December's paycheck, cut the cap — do not quietly move the difference to the card.",
+        "Step 3 — Open the 2027 Christmas fund in January. $125 a month builds $1,500; $84 a month builds about $1,000. Tip: automate it for the day after payday, so it leaves before spending starts.",
+        "Step 4 — Keep the card for convenience, not credit. If you use it for rewards or protection, pay the statement balance in full. Tip: a balance you cannot clear in January is a balance that will still be there in spring.",
+        "Step 5 — If a balance already exists, fix the payment. A set amount above the minimum, chosen now, beats minimum payments that stretch a $1,500 balance across 26 months. Our [Christmas card debt payoff guide](/debt/christmas-card-debt-payoff-date-22-36-apr-2027) shows the dates."
+      ]
+    },
+    {
+      "heading": "The traps most people miss",
+      "paragraphs": [
+        "Buy now, pay later feels interest-free until it is not. [Finder notes](https://www.finder.com/make-money-online/cost-of-christmas) that about one in six adults used it in 2025, and 11% of those users had a payment trigger an overdraft or nonsufficient-funds fee. A missed BNPL payment can also reach your credit report. Splitting Christmas across four apps is still borrowing; it is just borrowing with more due dates.",
+        "The other trap is the minimum payment. It is designed to keep the balance alive. On $1,500 at 22.36% APR, paying a fixed $75 a month already takes 26 months and about $394 of interest. Paying only minimums stretches it further and costs more. The hack works because it removes the balance entirely, not because it finds a cheaper way to carry one."
+      ]
+    },
+    {
+      "heading": "Worked example: two ways to pay for the same $1,500 Christmas",
+      "paragraphs": [
+        "Card route: $1,500 goes on a card at the Federal Reserve's average 22.36% APR. Paying $75 a month clears it in 26 months — around February 2029 for this Christmas — at a total cost of about $1,894, of which [about $394 is interest](https://www.finder.com/make-money-online/cost-of-christmas). That is $394 of paycheck buying nothing: no gift, no flight, no meal.",
+        "Paycheck route: from January 2027, $125 a month moves into a Christmas fund on payday. By December 2027 it holds $1,500, Christmas is paid in cash, and interest is $0. Same Christmas, about $394 kept. Run your own balance and payment through the [credit card payoff calculator](/tools/credit-card-payoff-calculator) to see your version of the number, and if January's budget is the obstacle, the wider [Money Tips & Hacks hub](/money-tips) has the subscription, grocery and bank-fee guides that usually free up the first $125."
+      ]
+    },
+    {
+      "heading": "Limits, honestly",
+      "paragraphs": [
+        "This hack needs a paycheck with $125 of slack, and not every household has it — especially where rent takes half of take-home pay, as it does for many in New York City, where a typical one-bedroom rents for $2,729 a month against about $1,573 left after rent and essentials on a $100,000 salary. If $125 is too much, $50 a month still builds $600 and keeps that much off the card; the saving scales down, it does not vanish.",
+        "It also does not fix an existing balance, and it assumes no new card spending while you pay one down. A 0% balance-transfer offer can help if you can clear the balance inside the intro window, but the transfer fee and the deadline are real. The sinking fund is the part that stops the cycle repeating next December."
+      ]
+    },
+    {
+      "heading": "Card route versus paycheck route",
+      "paragraphs": [
+        "The comparison in one place, for a $1,500 Christmas.",
+        "*11% of BNPL users in 2025 triggered an overdraft or nonsufficient-funds fee."
+      ],
+      "table": {
+        "headers": [
+          "Route",
+          "Monthly amount",
+          "Time",
+          "Interest",
+          "Total cost"
+        ],
+        "rows": [
+          [
+            "Card at 22.36% APR",
+            "$75 payment",
+            "26 months",
+            "About $394",
+            "About $1,894"
+          ],
+          [
+            "Paycheck fund from January",
+            "$125 saved",
+            "12 months",
+            "$0",
+            "$1,500"
+          ],
+          [
+            "Buy now, pay later",
+            "Split payments",
+            "Weeks",
+            "$0 if on time*",
+            "$1,500 + any fees"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Frequently asked questions",
+      "paragraphs": [
+        "How much does putting Christmas on a credit card really cost? On $1,500 at the average 22.36% APR, paying $75 a month, about $394 in interest over 26 months. Bigger balances or smaller payments cost more; the payoff calculator shows your exact figure.",
+        "Why is Christmas inflation 9.1% when overall inflation is 3.7%? Because the Christmas basket is heavy on travel. Airfares rose 29.7% and gas 22.2% in the year to November 2026, while gift prices rose 4.3% and hosting food about 3.0%.",
+        "I cannot save $125 a month. Is the hack still worth it? Yes, scaled down. $50 a month builds $600 by December and keeps that spending — and roughly $158 of interest — off a card. Any amount pre-funded is amount that never earns interest against you.",
+        "Is buy now, pay later a safe alternative? Only if every payment lands on time. About one in six adults used it in 2025 and 11% of users triggered an overdraft or nonsufficient-funds fee. Treat it as borrowing, because it is.",
+        "What if I already have a holiday balance? Fix a payment above the minimum now and stop new card spending until it clears. Then start the January fund anyway, even small, so next Christmas does not repeat this one."
+      ]
+    }
+  ],
+  "callout": {
+    "title": "The one-line version",
+    "text": "A $1,500 Christmas on a card at 22.36% APR costs about $394 in interest; $125 a month from January pre-funds the same Christmas for $0 interest — that $394 is the hack."
+  },
+  "related": [
+    {
+      "label": "Credit Card Payoff Calculator",
+      "href": "/tools/credit-card-payoff-calculator",
+      "kind": "calculator"
+    },
+    {
+      "label": "Money Tips & Hacks",
+      "href": "/money-tips",
+      "kind": "guide"
+    },
+    {
+      "label": "Christmas Card Debt Payoff Dates",
+      "href": "/debt/christmas-card-debt-payoff-date-22-36-apr-2027",
+      "kind": "guide"
+    }
+  ]
 }
 ];
 

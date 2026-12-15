@@ -24,6 +24,71 @@ export interface NewsItem {
 }
 
 export const NEWS_ITEMS: NewsItem[] = [
+{
+  "id": "hmrc-christmas-seasonal-pay-check-2026-12-14",
+  "headline": "Working Christmas shifts? HMRC says check your pay — £12.71 floor now, £13.21 in April 2027",
+  "date": "2026-12-14",
+  "summary": "HMRC urged seasonal workers on 14 December to check their festive pay: at least £12.71 an hour for 21+, £10.85 at 18–20 and £8.00 under 18 or apprentice, rising 3.9% in April 2027. Tips cannot count towards the minimum, and uniform deductions or unpaid opening and closing time can breach it. HMRC found £11.6 million of arrears for more than 62,000 workers in 2025–26.",
+  "salaryAngle": "What it means for your salary: the April rise is worth about £975 a year full-time for a 21+ worker, and a £60 uniform deduction over a 120-hour Christmas job quietly cuts 50p an hour — enough to break the floor. Five minutes checking beats discovering it in January.",
+  "sourceName": "GOV.UK / HM Revenue and Customs",
+  "sourceUrl": "https://www.gov.uk/government/news/working-over-christmas-check-your-pay--2",
+  "internalLink": {
+    "label": "UK seasonal workers: check your pay (2027)",
+    "url": "/blog/uk-christmas-seasonal-workers-check-your-pay-2027"
+  }
+},
+{
+  "id": "us-25-wage-bill-no-cbo-score-2026-12-14",
+  "headline": "$25 federal wage bill has no CBO score yet — proposal, not law",
+  "date": "2026-12-14",
+  "summary": "The Working Families Living Wage Act (H.R.11298), introduced 9 December, would raise the federal minimum from $7.25 to $15 six months after enactment, then $18.33, $21.67 and $25 at two years. Reporting on 14 December confirms the Congressional Budget Office has not scored it or the other $25 bills; it sits in committee and changes no paycheck today. The BLS median hourly wage is $24.51.",
+  "salaryAngle": "What it means for your salary: nothing yet — $25 an hour would be $52,000 a year full-time if it ever became law, but with no CBO score and no committee vote, plan 2027 on the wage you actually have, not the headline.",
+  "sourceName": "The Center Square via Wyoming News (14 Dec 2026)",
+  "sourceUrl": "https://www.wyomingnews.com/news/national/no-cost-estimate-for-bills-raising-minimum-wage-to-25/article_b2825b0c-9303-545b-aba8-a7a6a9e045f1.html",
+  "internalLink": {
+    "label": "$25 an hour is how much a year? 2027 math",
+    "url": "/blog/25-dollars-an-hour-how-much-a-year-2027"
+  }
+},
+{
+  "id": "christmas-basket-inflation-91-2026-12-10",
+  "headline": "Christmas costs up 9.1% — travel, not gifts, is doing the damage",
+  "date": "2026-12-10",
+  "summary": "Finder's Christmas basket rose 9.1% year over year against 3.7% overall CPI in November 2026 (BLS). Airfares are up 29.7% and gas 22.2%, while gift prices rose 4.3% and hosting food about 3.0%. Households start the season with record credit card balances of $1.29 trillion (Q3 2026, Federal Reserve Bank of New York).",
+  "salaryAngle": "What it means for your salary: a $1,500 Christmas put on a card at the average 22.36% APR and paid at $75 a month costs about $394 in interest. Saving $125 a month from January pre-funds the same Christmas and keeps that $394 in your paycheck.",
+  "sourceName": "Finder Christmas basket (BLS CPI based)",
+  "sourceUrl": "https://www.finder.com/make-money-online/cost-of-christmas",
+  "internalLink": {
+    "label": "Keep Christmas off your credit card",
+    "url": "/blog/keep-christmas-off-your-credit-card-paycheck-hack-2027"
+  }
+},
+{
+  "id": "realtor-minimum-wage-rent-november-2026-12-14",
+  "headline": "Two minimum-wage workers can afford median rent in only 1 in 5 big US metros",
+  "date": "2026-12-14",
+  "summary": "Realtor.com's November 2026 rent report (14 December) puts median asking rent across the 50 largest metros at $1,689, up 0.2% year over year. A household with two full-time minimum-wage workers can afford that median in only 20% of those metros, and January's minimum-wage rises in 16 metros will not add a single metro to the affordable list if rents hold.",
+  "salaryAngle": "What it means for your salary: even two full-time paychecks at the wage floor do not clear median rent in most big metros heading into 2027. Where you rent still decides more than a small raise does — check rent share before judging any offer.",
+  "sourceName": "Realtor.com November 2026 Rent Report (PR Newswire)",
+  "sourceUrl": "https://www.tradingview.com/news/prnewswire:c5fc32d79cf66:0-two-full-time-minimum-wage-workers-can-afford-the-median-rent-in-just-1-in-5-major-u-s-metros-realtor-com-november-rent-report/",
+  "internalLink": {
+    "label": "See the Salary-to-Rent Index",
+    "url": "/reports/salary-to-rent-index"
+  }
+},
+{
+  "id": "snap-farm-bill-cost-share-delay-2026-12-14",
+  "headline": "Farm bill would delay SNAP state cost-sharing to October 2029 — Senate next, not law yet",
+  "date": "2026-12-14",
+  "summary": "The farm bill passed the House on 11 December and heads to the Senate this week, FFIS reported on 14 December. It delays SNAP benefit cost-sharing by states from fiscal 2028 to fiscal 2030 (October 2029), with the same error-rate tiers; state admin costs are not delayed. It is not law until the Senate passes it and the President signs.",
+  "salaryAngle": "What it means for your salary: if your household relies on SNAP alongside wages, benefits do not change because of this bill — the delay protects the 2027–28 food budget from state cost pressure, but only once it becomes law.",
+  "sourceName": "FFIS Issue Brief (14 Dec 2026)",
+  "sourceUrl": "https://ffis.org/issue-brief/negotiated-farm-bill-delays-snap-benefit-cost-share/",
+  "internalLink": {
+    "label": "Money Tips & Hacks",
+    "url": "/money-tips"
+  }
+},
   {
     id: "social-security-cola-notices-december-2026-12-14",
     headline: "Social Security COLA notices land this month — 3.6% raise, about $68.50 kept after Part B",
