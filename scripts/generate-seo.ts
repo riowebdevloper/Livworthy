@@ -3050,6 +3050,11 @@ function renderPageHtml(
   const isInteractivePage = isHomepage || isCanonicalToolPage || page.canonicalUrl.endsWith('/salary-after-tax/new-york');
   if (!isInteractivePage) {
     html = html.replace(/<script\s+type="module"[^>]*>.*?<\/script>\s*/gi, '');
+    // Static pages execute no SPA bundle, so the template's modulepreload
+    // links only waste bandwidth (the i18n chunk alone is ~395KB) competing
+    // with content, fonts and images on mobile. Strip them (15 Dec 2026
+    // speed audit — Nick: click must open immediately, everywhere).
+    html = html.replace(/<link\s+rel="modulepreload"[^>]*\/?>\s*/gi, '');
   }
 
   // Replace Title
