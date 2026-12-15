@@ -49,7 +49,7 @@ export const enDictionary: I18nDictionary = {
     tabBudgetTracker: 'Budget Tracker',
     tabRetirementTracker: 'Retirement Tracker',
     tabRetireAbroad: 'Retire Abroad',
-    tabGuides: 'City Salary Intelligence Guides →',
+    tabGuides: 'City Guides →',
   },
   calculator: {
     chooseCity: '1. Choose City / Location',
@@ -107,7 +107,7 @@ export const enDictionary: I18nDictionary = {
     taxPending: 'Tax calculation pending statutory verification.',
     shareSummaryTitle: 'LivWorthy Financial Assessment',
     estimatedLivingCosts: 'Estimated Living Costs',
-    benchmarkContext: 'Benchmark statistical reference',
+    benchmarkContext: 'Assumptions:',
     customizeAssumptions: 'Customize Assumptions',
   },
   salaryNeeded: {
@@ -168,11 +168,11 @@ export const enDictionary: I18nDictionary = {
   },
   errors: {
     TAX_CALCULATION_UNAVAILABLE:
-      'Statutory tax rules for this year or location are not yet officially gazetted or verified. LivWorthy does not provide synthetic tax estimates.',
+      'Take-home pay is shown only where verified tax tables are modelled. Living costs for this city are shown instead.',
     INVALID_SALARY: 'Please enter a valid positive salary amount.',
     CITY_NOT_SUPPORTED:
       'The selected city is not currently configured in the database.',
-    DATA_STALE: 'Underlying benchmark data is undergoing annual statutory audit.',
+    DATA_STALE: 'Living-cost figures are estimates from the latest published benchmark for this city.',
     FX_UNAVAILABLE:
       'Foreign exchange rate service temporarily unavailable. Using last verified snapshot.',
     NETWORK_ERROR: 'Network connection issue. Please retry your calculation.',

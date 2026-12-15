@@ -103,21 +103,19 @@ export const HomeToolsGrid: React.FC = () => (
       each page.
     </p>
     <div className="lw-fluid-grid lw-fluid-grid--sm mt-5">
-      {HOME_TOOLS.map((tool) => (
+      {HOME_TOOLS.map((tool, i) => (
         <article
           key={tool.slug}
-          className="bg-white border border-[#DCE3E0] hover:border-[#167D75] transition-colors overflow-hidden"
+          className="lw-card bg-white border border-[#DCE3E0] hover:border-[#167D75] hover:-translate-y-0.5 transition-all overflow-hidden"
         >
-          <a href={`/tools/${tool.slug}`} aria-hidden="true" tabIndex={-1}>
-            <picture>
+          <picture>
               <source type="image/webp" srcSet={`/images/featured/${tool.img}-768.webp`} />
-              <img src={`/images/featured/${tool.img}.jpg`} alt="" width={768} height={403} loading="lazy" decoding="async" className="lw-card-media" />
-            </picture>
-          </a>
+              <img src={`/images/featured/${tool.img}.jpg`} alt="" width={768} height={403} loading={i < 4 ? 'eager' : 'lazy'} decoding="async" className="lw-card-media" />
+          </picture>
           <div className="p-4">
           <span className="text-[11px] font-bold uppercase tracking-wider text-[#167D75]">Calculator</span>
           <h3 className="text-base font-bold text-[#102A2E] leading-snug">
-            <a href={`/tools/${tool.slug}`} className="hover:text-[#167D75]">
+            <a href={`/tools/${tool.slug}`} className="lw-stretched-link hover:text-[#167D75]">
               {tool.name}
             </a>
           </h3>
@@ -126,7 +124,7 @@ export const HomeToolsGrid: React.FC = () => (
             <span className="block text-lg font-extrabold text-[#167D75] leading-tight">{tool.key}</span>
             <span className="block text-[11px] font-semibold text-[#60706D]">{tool.keySub}</span>
           </p>
-          <a href={`/tools/${tool.slug}`} className="inline-block mt-3 text-xs font-bold text-[#167D75] hover:underline">Open calculator →</a>
+          <span className="inline-block mt-3 text-xs font-bold text-[#167D75]">Open calculator →</span>
           </div>
         </article>
       ))}

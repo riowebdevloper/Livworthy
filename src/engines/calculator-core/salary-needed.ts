@@ -104,7 +104,7 @@ export class SalaryNeededCalculator {
         ],
         unsupportedExplanation:
           sampleOutcome.tax.unsupportedExplanation ||
-          `Statutory tax schedules for ${scenarioTemplate.location.name} are currently under verification. Required gross salary cannot be determined without verified official tax brackets.`,
+          `Required gross salary needs take-home pay, which LivWorthy shows only where verified tax tables are modelled; ${scenarioTemplate.location.name} living costs are shown instead.`,
         targetSavingsMonthly,
         requiredGrossAnnual: zeroMoney,
         requiredNetAnnual: zeroMoney,

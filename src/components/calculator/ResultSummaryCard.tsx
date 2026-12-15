@@ -90,7 +90,7 @@ export const ResultSummaryCard: React.FC<ResultSummaryCardProps> = ({
       ? `--- LivWorthy Financial Assessment ---
 Location: ${outcome.scenario.location.name} (${outcome.scenario.location.countryId})
 Gross Salary: ${formatMoney(outcome.grossAnnual, { hideDecimals: true })}/year
-Tax Status: Under Verification (statutory tables not yet available)
+Tax Status: Take-home not shown (no verified tax tables modelled for this city)
 Take-Home Pay: Pending statutory verification
 Estimated Living Costs: ${formatMoney(outcome.livingCostsAnnual, { hideDecimals: true })}/year (${formatMoney(outcome.livingCostsMonthly, { hideDecimals: true })}/month)
 Spendable Surplus: Unavailable (requires statutory tax calculation)
@@ -128,9 +128,16 @@ Methodology: Deterministic statutory schedules (https://www.livworthy.com)`;
               </span>
             </div>
             <p className="text-xs text-[#60706D] mt-0.5">
-              {isTaxUnavailable
-                ? 'Statutory tax schedules under verification • Net income & savings pending verified tables'
-                : `Statutory ${outcome.scenario.taxProfile.taxYear} schedule (${outcome.tax.taxRuleVersion || 'Official table'})`}
+              {isTaxUnavailable ? (
+                'Take-home pay is shown only where verified tax tables are modelled; living costs are shown for this city.'
+              ) : (
+                <>
+                  Based on verified {outcome.scenario.taxProfile.taxYear} tax tables ·{' '}
+                  <a href="/methodology" className="text-[#167D75] font-semibold hover:underline">
+                    {dict.nav.howItWorks}
+                  </a>
+                </>
+              )}
             </p>
           </div>
 
@@ -196,7 +203,7 @@ Methodology: Deterministic statutory schedules (https://www.livworthy.com)`;
               </span>
               <span className="text-xs text-[#60706D]">
                 {isTaxUnavailable
-                  ? '(Tax calculation under verification)'
+                  ? '(take-home not shown for this city)'
                   : `(${(outcome.tax.effectiveTaxRate * 100).toFixed(1)}% total tax & FICA)`}
               </span>
             </div>
@@ -206,7 +213,7 @@ Methodology: Deterministic statutory schedules (https://www.livworthy.com)`;
               ? dict.results.taxPending
               : dict.results.annualTakeHome
           }
-          amount={isTaxUnavailable ? 'Pending Verification' : takeHomeDisplay}
+          amount={isTaxUnavailable ? 'Not shown' : takeHomeDisplay}
           period={isTaxUnavailable ? '' : `/${isMonthly ? 'mo' : 'yr'}`}
           color="teal"
           size="xl"
@@ -260,7 +267,7 @@ Methodology: Deterministic statutory schedules (https://www.livworthy.com)`;
 
             <div className="shrink-0 text-left sm:text-right space-y-0.5 pt-1 sm:pt-0">
               <div className="text-xl xs:text-2xl sm:text-3xl font-extrabold text-[#102A2E] font-tabular tabular-nums tracking-tight break-words sm:whitespace-nowrap">
-                {isTaxUnavailable ? 'Pending Verification' : moneyRemainingDisplay}
+                {isTaxUnavailable ? 'Not shown' : moneyRemainingDisplay}
               </div>
               {!isTaxUnavailable && (
                 <div className="text-xs font-medium text-[#60706D] whitespace-normal sm:whitespace-nowrap">
@@ -284,7 +291,7 @@ Methodology: Deterministic statutory schedules (https://www.livworthy.com)`;
               <PiggyBank className="w-4 h-4 text-[#167D75] shrink-0" />
               <span className="font-bold text-[#0D625B]">{dict.results.savingsCapacity}:</span>
               <span className="font-extrabold text-[#102A2E] text-sm">
-                {isTaxUnavailable ? 'Under Verification' : `${formatMoney(outcome.savingsCapacityMonthly, { hideDecimals: true })}/mo`}
+                {isTaxUnavailable ? 'Not shown' : `${formatMoney(outcome.savingsCapacityMonthly, { hideDecimals: true })}/mo`}
               </span>
             </div>
             {!isTaxUnavailable && (
@@ -302,13 +309,13 @@ Methodology: Deterministic statutory schedules (https://www.livworthy.com)`;
                 <span>{dict.results.annualGross}</span>
               </span>
               <span className="text-xs text-[#60706D]">
-                {isTaxUnavailable ? 'Pending verified tax schedule' : 'Where every 100% of income goes'}
+                {isTaxUnavailable ? 'Living costs for this city' : 'Where every 100% of income goes'}
               </span>
             </div>
 
             {isTaxUnavailable ? (
               <div className="p-3 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-800">
-                Gross income allocation and savings capacity cannot be calculated because statutory tax schedules for this jurisdiction/tax year are currently under verification.
+                Savings capacity needs take-home pay, which LivWorthy shows only where verified tax tables are modelled. Living costs for this city are shown above.
               </div>
             ) : (
               <>

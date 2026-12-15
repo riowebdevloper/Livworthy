@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { Globe } from 'lucide-react';
+import { Globe, ChevronDown } from 'lucide-react';
 import type { SimpleIcon } from 'simple-icons';
 import { siYoutube, siInstagram, siFacebook, siPinterest, siTiktok, siReddit, siQuora, siX } from 'simple-icons';
 import { LivWorthLogo } from '../ui/LivWorthBrand';
@@ -204,7 +204,7 @@ export const Header: React.FC<HeaderProps> = ({
               >
                 <Globe className="w-4 h-4 text-[#167D75] shrink-0" aria-hidden="true" />
                 <span className="uppercase">{locale}</span>
-                <span className="text-[10px] text-[#60706D]">▾</span>
+                <ChevronDown className="w-3.5 h-3.5 text-[#60706D] shrink-0" aria-hidden="true" />
               </button>
 
               {isLangMenuOpen && (
@@ -266,7 +266,7 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="relative border-t border-[#EEF2F0]" ref={sectionsMenuRef}>
           <nav
             aria-label={dict.accessibility.siteNavigationAriaLabel}
-            className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto py-2 overscroll-x-contain touch-pan-x [scrollbar-width:thin] [scrollbar-color:#DCE3E0_transparent] [&::-webkit-scrollbar]:h-1 [&::-webkit-scrollbar-thumb]:bg-[#DCE3E0] hover:[&::-webkit-scrollbar-thumb]:bg-[#167D75]"
+            className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto lg:flex-wrap lg:overflow-visible py-2 overscroll-x-contain touch-pan-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             <a id="nav-how-it-works" href="/methodology" className={siteNavLinkClass} aria-label={dict.accessibility.navHowItWorksAriaLabel}>
               <span>{t.navHowItWorks}</span>
@@ -300,7 +300,7 @@ export const Header: React.FC<HeaderProps> = ({
               aria-expanded={isSectionsMenuOpen}
             >
               <span>{SECTION_NAV.button}</span>
-              <span className="text-[10px] text-[#60706D]">▾</span>
+              <ChevronDown className="w-3.5 h-3.5 text-[#60706D] shrink-0" aria-hidden="true" />
             </button>
           </nav>
 
@@ -329,7 +329,7 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Left scroll affordance gradient */}
           {canScrollLeft && (
             <div
-              className="pointer-events-none select-none absolute left-0 top-0 bottom-0 w-8 bg-gradient-to-r from-white via-white/80 to-transparent z-10 flex items-center pl-1 text-[#60706D]"
+              className="pointer-events-none select-none absolute left-0 top-0 bottom-0 w-8 lg:hidden bg-gradient-to-r from-white via-white/80 to-transparent z-10 flex items-center pl-1 text-[#60706D]"
               aria-hidden="true"
             >
               <span className="pointer-events-none select-none text-[10px] bg-white/90 px-1 shadow-xs border border-[#DCE3E0]">‹</span>
@@ -339,7 +339,7 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Right scroll affordance gradient */}
           {canScrollRight && (
             <div
-              className="pointer-events-none select-none absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-white via-white/80 to-transparent z-10 flex items-center justify-end pr-1 text-[#60706D]"
+              className="pointer-events-none select-none absolute right-0 top-0 bottom-0 w-8 lg:hidden bg-gradient-to-l from-white via-white/80 to-transparent z-10 flex items-center justify-end pr-1 text-[#60706D]"
               aria-hidden="true"
             >
               <span className="pointer-events-none select-none text-[10px] bg-white/90 px-1 shadow-xs border border-[#DCE3E0]">›</span>
@@ -350,12 +350,12 @@ export const Header: React.FC<HeaderProps> = ({
             ref={navRef}
             onScroll={checkScroll}
             aria-label={dict.accessibility.calculatorTabsAriaLabel}
-            className="flex space-x-1 sm:space-x-2 overflow-x-auto py-2 overscroll-x-contain touch-pan-x [scrollbar-width:thin] [scrollbar-color:#DCE3E0_transparent] [&::-webkit-scrollbar]:h-1 [&::-webkit-scrollbar-thumb]:bg-[#DCE3E0] hover:[&::-webkit-scrollbar-thumb]:bg-[#167D75]"
+            className="flex gap-1 sm:gap-1.5 overflow-x-auto lg:flex-wrap lg:overflow-visible py-2 overscroll-x-contain touch-pan-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             <button
               id="tab-salary-worth"
               onClick={() => onSelectTab('salary-worth')}
-              className={`px-3 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap rounded-md transition-colors flex items-center space-x-1.5 shrink-0 ${
+              className={`px-2 py-1.5 text-xs font-medium whitespace-nowrap rounded-md transition-colors flex items-center space-x-1.5 shrink-0 ${
                 activeTab === 'salary-worth'
                   ? 'bg-[#102A2E] text-white shadow-sm'
                   : 'bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]'
@@ -367,7 +367,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               id="tab-salary-needed"
               onClick={() => onSelectTab('salary-needed')}
-              className={`px-3 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap rounded-md transition-colors flex items-center space-x-1.5 shrink-0 ${
+              className={`px-2 py-1.5 text-xs font-medium whitespace-nowrap rounded-md transition-colors flex items-center space-x-1.5 shrink-0 ${
                 activeTab === 'salary-needed'
                   ? 'bg-[#102A2E] text-white shadow-sm'
                   : 'bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]'
@@ -379,7 +379,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               id="tab-salary-after-tax"
               onClick={() => onSelectTab('salary-after-tax')}
-              className={`px-3 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap rounded-md transition-colors flex items-center space-x-1.5 shrink-0 ${
+              className={`px-2 py-1.5 text-xs font-medium whitespace-nowrap rounded-md transition-colors flex items-center space-x-1.5 shrink-0 ${
                 activeTab === 'salary-after-tax'
                   ? 'bg-[#102A2E] text-white shadow-sm'
                   : 'bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]'
@@ -391,7 +391,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               id="tab-cost-of-living"
               onClick={() => onSelectTab('cost-of-living')}
-              className={`px-3 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap rounded-md transition-colors flex items-center space-x-1.5 shrink-0 ${
+              className={`px-2 py-1.5 text-xs font-medium whitespace-nowrap rounded-md transition-colors flex items-center space-x-1.5 shrink-0 ${
                 activeTab === 'cost-of-living'
                   ? 'bg-[#102A2E] text-white shadow-sm'
                   : 'bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]'
@@ -403,7 +403,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               id="tab-compare"
               onClick={() => onSelectTab('compare')}
-              className={`px-3 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap rounded-md transition-colors flex items-center space-x-1.5 shrink-0 ${
+              className={`px-2 py-1.5 text-xs font-medium whitespace-nowrap rounded-md transition-colors flex items-center space-x-1.5 shrink-0 ${
                 activeTab === 'compare'
                   ? 'bg-[#102A2E] text-white shadow-sm'
                   : 'bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]'
@@ -415,7 +415,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               id="tab-job-offers"
               onClick={() => onSelectTab('job-offers')}
-              className={`px-3 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap rounded-md transition-colors flex items-center space-x-1.5 shrink-0 ${
+              className={`px-2 py-1.5 text-xs font-medium whitespace-nowrap rounded-md transition-colors flex items-center space-x-1.5 shrink-0 ${
                 activeTab === 'job-offers'
                   ? 'bg-[#102A2E] text-white shadow-sm'
                   : 'bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]'
@@ -427,7 +427,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               id="tab-budget-tracker"
               onClick={() => onSelectTab('budget-tracker')}
-              className={`px-3 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap rounded-md transition-colors flex items-center space-x-1.5 shrink-0 ${
+              className={`px-2 py-1.5 text-xs font-medium whitespace-nowrap rounded-md transition-colors flex items-center space-x-1.5 shrink-0 ${
                 activeTab === 'budget-tracker'
                   ? 'bg-[#102A2E] text-white shadow-sm'
                   : 'bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]'
@@ -439,7 +439,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               id="tab-retirement-tracker"
               onClick={() => onSelectTab('retirement-tracker')}
-              className={`px-3 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap rounded-md transition-colors flex items-center space-x-1.5 shrink-0 ${
+              className={`px-2 py-1.5 text-xs font-medium whitespace-nowrap rounded-md transition-colors flex items-center space-x-1.5 shrink-0 ${
                 activeTab === 'retirement-tracker'
                   ? 'bg-[#102A2E] text-white shadow-sm'
                   : 'bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]'
@@ -451,7 +451,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               id="tab-retire-abroad"
               onClick={() => onSelectTab('retire-abroad')}
-              className={`px-3 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap rounded-md transition-colors flex items-center space-x-1.5 shrink-0 ${
+              className={`px-2 py-1.5 text-xs font-medium whitespace-nowrap rounded-md transition-colors flex items-center space-x-1.5 shrink-0 ${
                 activeTab === 'retire-abroad'
                   ? 'bg-[#102A2E] text-white shadow-sm'
                   : 'bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]'
@@ -463,7 +463,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               id="tab-nyc-100k-guide"
               onClick={() => onSelectTab('nyc-100k-guide')}
-              className={`px-3 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap rounded-md transition-colors border shrink-0 ${
+              className={`px-2 py-1.5 text-xs font-medium whitespace-nowrap rounded-md transition-colors border shrink-0 ${
                 activeTab === 'nyc-100k-guide'
                   ? 'border-[#167D75] bg-[#DDF2EC] text-[#102A2E] font-semibold'
                   : 'border-dashed border-[#DCE3E0] bg-white text-[#167D75] hover:bg-[#F7F8F5]'

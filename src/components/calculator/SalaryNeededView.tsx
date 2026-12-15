@@ -154,11 +154,11 @@ export const SalaryNeededView: React.FC<SalaryNeededViewProps> = ({
             <AlertCircle className="w-6 h-6 text-amber-600 shrink-0 mt-0.5" />
             <div className="space-y-3">
               <h3 className="font-bold text-lg text-[#102A2E]">
-                Salary Requirement Solver Unavailable for {city.name} ({city.countryId})
+                Salary Needed in {city.name} ({city.countryId})
               </h3>
               <p className="text-xs sm:text-sm text-[#60706D] leading-relaxed">
                 {result.unsupportedExplanation ||
-                  `Solving for required gross salary requires authoritative statutory tax tables for ${city.name}. In accordance with LivWorthy's Data Integrity Charter, we do not approximate tax obligations or synthesize gross income requirements without verified statutory legislation.`}
+                  `Working backwards from living costs to a gross salary needs verified tax tables, which LivWorthy has not modelled for ${city.name}. The living-cost view below shows what life there costs.`}
               </p>
               <div className="pt-2">
                 <button
@@ -166,7 +166,7 @@ export const SalaryNeededView: React.FC<SalaryNeededViewProps> = ({
                   onClick={() => onSwitchToSalaryWorthWithSalary(50000, city.id)}
                   className="px-4 py-2.5 bg-[#102A2E] hover:bg-[#167D75] text-white text-xs font-bold rounded-xl transition-colors inline-flex items-center space-x-1.5"
                 >
-                  <span>Evaluate Cost of Living in {city.name}</span>
+                  <span>See living costs in {city.name}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>

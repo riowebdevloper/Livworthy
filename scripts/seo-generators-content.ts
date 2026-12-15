@@ -649,7 +649,7 @@ export function createCoveragePage(baseUrl: string): SeoPage {
           <span class="text-xs px-2.5 py-0.5 rounded-none bg-amber-50 text-amber-800 font-bold border border-amber-200">Statutory Schedule Available</span>
         </div>
         <p class="text-xs text-[#60706D] mb-4 leading-relaxed">
-          National statutory tax brackets and allowances are implemented; localized regional surcharges (such as Swiss cantonal/municipal variations or Spanish autonomous community nuances) remain under verification.
+          National tax brackets and allowances are modelled from verified tables; some regional surcharges (such as Swiss cantonal variations) are simplified, as noted on each page.
         </p>
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
           ${limitedCountries

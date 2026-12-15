@@ -405,30 +405,29 @@ test.describe('LivWorthy Financial Intelligence Platform Behavioral E2E Suite', 
     await closeMethodology();
   });
 
-  test('13. UNAVAILABLE TAX INVARIANTS: Unsupported cities show pending tax verification across Salary Worth, Salary Needed, and Comparisons', async ({ page }) => {
-    await page.goto('/?city=tokyo&salary=10000000&tab=salary-worth');
+  test('13. UNAVAILABLE TAX INVARIANTS: Unsupported cities show clean living-costs-only state across Salary Worth, Salary Needed, and Comparisons', async ({ page }) => {
+    await page.goto('/?city=oslo&salary=800000&tab=salary-worth');
     await expect(page.locator('#result-summary-card')).toBeVisible();
 
-    await expect(page.locator('text=Pending Verification').first()).toBeVisible();
-    await expect(page.locator('text=Under Verification').first()).toBeVisible();
-    await expect(page.locator('text=Pending verified tax schedule').first()).toBeVisible();
+    await expect(page.locator('text=Not shown').first()).toBeVisible();
+    await expect(page.locator('text=Living costs for this city').first()).toBeVisible();
 
     await page.click('#btn-open-evidence');
-    await expect(page.locator('text=No Verified Tax Schedule Active').first()).toBeVisible();
+    await expect(page.locator('text=Living costs only for this city').first()).toBeVisible();
     await closeEvidenceDrawer(page);
 
-    await page.goto('/?city=tokyo&tab=salary-needed');
+    await page.goto('/?city=oslo&tab=salary-needed');
     await expect(page.locator('#salary-needed-view')).toBeVisible();
     const neededLocSelect = page.locator('#target-location-select');
-    await neededLocSelect.selectOption('tokyo');
-    await expect(page.locator('text=Salary Requirement Solver Unavailable').first()).toBeVisible();
+    await neededLocSelect.selectOption('oslo');
+    await expect(page.locator('text=Salary Needed in Oslo').first()).toBeVisible();
 
     await page.goto('/?tab=compare');
     await expect(page.locator('#compare-view')).toBeVisible();
     const cityBSelect = page.locator('#compare-city-b-select');
-    await cityBSelect.selectOption('tokyo');
-    await expect(page.locator('text=Statutory tax calculations are under institutional verification').first()).toBeVisible();
-    await expect(page.locator('text=Under Verification').first()).toBeVisible();
+    await cityBSelect.selectOption('oslo');
+    await expect(page.locator('text=Take-home pay is not shown for').first()).toBeVisible();
+    await expect(page.locator('text=Not shown').first()).toBeVisible();
     await expect(page.locator('text=Unavailable').first()).toBeVisible();
   });
 });

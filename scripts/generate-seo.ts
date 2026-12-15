@@ -355,35 +355,35 @@ export function runSeoGenerator() {
               </a>
             </nav>
           </div>
-          <nav aria-label="Calculator tabs" class="flex space-x-1 sm:space-x-2 overflow-x-auto py-2 scrollbar-none border-t border-[#F7F8F5] bg-white">
-            <a href="/salary-worth" id="tab-salary-worth" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md whitespace-nowrap transition-colors flex items-center space-x-1.5 bg-[#102A2E] text-white shadow-sm">
+          <nav aria-label="Calculator tabs" class="flex gap-1 sm:gap-1.5 overflow-x-auto lg:flex-wrap lg:overflow-visible py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden border-t border-[#F7F8F5] bg-white">
+            <a href="/salary-worth" id="tab-salary-worth" class="px-2 py-1.5 text-xs font-medium rounded-md whitespace-nowrap transition-colors flex items-center space-x-1.5 bg-[#102A2E] text-white shadow-sm">
               <span>Is My Salary Enough?</span>
             </a>
-            <a href="/salary-needed" id="tab-salary-needed" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md whitespace-nowrap transition-colors flex items-center space-x-1.5 bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]">
+            <a href="/salary-needed" id="tab-salary-needed" class="px-2 py-1.5 text-xs font-medium rounded-md whitespace-nowrap transition-colors flex items-center space-x-1.5 bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]">
               <span>How Much Should I Earn?</span>
             </a>
-            <a href="/salary-after-tax" id="tab-salary-after-tax" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md whitespace-nowrap transition-colors flex items-center space-x-1.5 bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]">
+            <a href="/salary-after-tax" id="tab-salary-after-tax" class="px-2 py-1.5 text-xs font-medium rounded-md whitespace-nowrap transition-colors flex items-center space-x-1.5 bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]">
               <span>Salary After Tax</span>
             </a>
-            <a href="/cost-of-living" id="tab-cost-of-living" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md whitespace-nowrap transition-colors flex items-center space-x-1.5 bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]">
+            <a href="/cost-of-living" id="tab-cost-of-living" class="px-2 py-1.5 text-xs font-medium rounded-md whitespace-nowrap transition-colors flex items-center space-x-1.5 bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]">
               <span>Cost of Living</span>
             </a>
-            <a href="/compare" id="tab-compare" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md whitespace-nowrap transition-colors flex items-center space-x-1.5 bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]">
+            <a href="/compare" id="tab-compare" class="px-2 py-1.5 text-xs font-medium rounded-md whitespace-nowrap transition-colors flex items-center space-x-1.5 bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]">
               <span>Compare Cities</span>
             </a>
-            <a href="/job-offers" id="tab-job-offers" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md whitespace-nowrap transition-colors flex items-center space-x-1.5 bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]">
+            <a href="/job-offers" id="tab-job-offers" class="px-2 py-1.5 text-xs font-medium rounded-md whitespace-nowrap transition-colors flex items-center space-x-1.5 bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]">
               <span>Compare Job Offers</span>
             </a>
-            <a href="/budget-tracker" id="tab-budget-tracker" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md whitespace-nowrap transition-colors flex items-center space-x-1.5 bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]">
+            <a href="/budget-tracker" id="tab-budget-tracker" class="px-2 py-1.5 text-xs font-medium rounded-md whitespace-nowrap transition-colors flex items-center space-x-1.5 bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]">
               <span>Budget Tracker</span>
             </a>
-            <a href="/retirement-tracker" id="tab-retirement-tracker" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md whitespace-nowrap transition-colors flex items-center space-x-1.5 bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]">
+            <a href="/retirement-tracker" id="tab-retirement-tracker" class="px-2 py-1.5 text-xs font-medium rounded-md whitespace-nowrap transition-colors flex items-center space-x-1.5 bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]">
               <span>Retirement Tracker</span>
             </a>
-            <a href="/retire-abroad" id="tab-retire-abroad" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md whitespace-nowrap transition-colors flex items-center space-x-1.5 bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]">
+            <a href="/retire-abroad" id="tab-retire-abroad" class="px-2 py-1.5 text-xs font-medium rounded-md whitespace-nowrap transition-colors flex items-center space-x-1.5 bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]">
               <span>Retire Abroad</span>
             </a>
-            <a href="/guides/nyc-100k" id="tab-guides" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md whitespace-nowrap transition-colors flex items-center space-x-1.5 bg-white text-[#167D75] font-semibold hover:text-[#102A2E] hover:bg-[#F7F8F5]">
+            <a href="/guides/nyc-100k" id="tab-guides" class="px-2 py-1.5 text-xs font-medium rounded-md whitespace-nowrap transition-colors flex items-center space-x-1.5 bg-white text-[#167D75] font-semibold hover:text-[#102A2E] hover:bg-[#F7F8F5]">
               <span>City Salary Guides</span>
             </a>
           </nav>
@@ -438,9 +438,6 @@ export function runSeoGenerator() {
                     <option value="nyc">New York City (US)</option>
                   </select>
                 </div>
-                <p class="mt-1 text-xs text-[#60706D]">
-                  Statutory tax jurisdiction: US-NY-NYC
-                </p>
               </div>
 
               <div class="sm:col-span-5">
@@ -480,7 +477,7 @@ export function runSeoGenerator() {
                     <h2 class="font-bold text-base text-[#102A2E]">New York City Living Worth Result</h2>
                     <span class="text-xs font-semibold bg-[#DDF2EC] text-[#0D625B] px-2 py-0.5 rounded-none">SINGLE</span>
                   </div>
-                  <p class="text-xs text-[#60706D] mt-0.5">Statutory 2026 schedule (Official table)</p>
+                  <p class="text-xs text-[#60706D] mt-0.5">Based on verified 2026 tax tables · <a href="/methodology" class="text-[#167D75] font-semibold hover:underline">How we calculate</a></p>
                 </div>
                 <div class="inline-flex rounded-lg border border-[#DCE3E0] p-0.5 bg-[#FFFFFF] shrink-0 self-start sm:self-center">
                   <button id="period-annual-btn" type="button" class="px-3 py-1 text-xs font-semibold rounded-md bg-[#102A2E] text-white">Annual</button>
@@ -944,7 +941,7 @@ export function runSeoGenerator() {
         <h1 class="text-3xl font-extrabold text-[#102A2E]">${country.name} ${hasTax ? 'Income, Tax & Living Intelligence' : 'Cost of Living & City Intelligence'}</h1>
         <p class="mt-2 text-[#60706D] leading-relaxed">${hasTax
           ? `Comprehensive statutory salary calculations, progressive income tax schedules (Tax Year ${cap.taxYear || LATEST_STATUTORY_TAX_YEAR}), mandatory social contributions, cost of living indices, and major metropolitan benchmarks across ${country.name}.`
-          : `Cost of living benchmarks, fair-market housing indicators, and metropolitan expenditure data for ${country.name}. Statutory tax calculations for this jurisdiction are currently under verification against official tax authority tables.`}</p>
+          : `Cost of living benchmarks, fair-market housing indicators, and metropolitan expenditure data for ${country.name}. Take-home pay is shown only where LivWorthy has modelled verified tax tables.`}</p>
         
         <div class="mt-4 flex flex-wrap items-center gap-2">
           <span class="inline-flex items-center gap-2 px-3 py-1 bg-[#E8F3F1] border border-[#BCE1DC] text-[#0D524D] text-xs font-semibold rounded-none">
@@ -1413,7 +1410,7 @@ export function runSeoGenerator() {
         </nav>
 
         <div class="inline-flex items-center gap-2 px-3 py-1 bg-[#E8F3F1] border border-[#BCE1DC] text-[#0D524D] text-xs font-semibold rounded-none mb-3">
-          <span>${country.name}</span> • ${region ? `<span>${region.name}</span> • ` : ''}<span>${city.name}</span> • <span>${cap.hasDedicatedTaxAdapter ? `Verified Statutory Benchmark (Tax Year ${cap.taxYear || LATEST_STATUTORY_TAX_YEAR})` : 'Cost of Living & Purchasing Power Benchmark (Tax Under Verification)'}</span>
+          <span>${country.name}</span> • ${region ? `<span>${region.name}</span> • ` : ''}<span>${city.name}</span> • <span>${cap.hasDedicatedTaxAdapter ? `Verified Statutory Benchmark (Tax Year ${cap.taxYear || LATEST_STATUTORY_TAX_YEAR})` : 'Cost of Living & Purchasing Power Benchmark'}</span>
         </div>
 
         <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight leading-tight">
@@ -1428,7 +1425,7 @@ export function runSeoGenerator() {
         <section aria-label="Direct Financial Answer & Verdict" class="mt-6 p-6 sm:p-7 bg-white border-l-4 border-l-[#167D75] border border-[#DCE3E0] rounded-2xl shadow-xs space-y-4">
           <div class="flex items-center justify-between border-b border-[#EEF2F0] pb-2">
             <span class="text-xs font-bold uppercase tracking-wider text-[#167D75]">Quick answer</span>
-            <span class="text-xs text-[#60706D]">${cap.hasDedicatedTaxAdapter ? `Tax Year ${cap.taxYear || LATEST_STATUTORY_TAX_YEAR} / Deterministic Statutory Model` : 'Cost of Living Benchmark / Statutory Tax Schedules Under Verification'}</span>
+            <span class="text-xs text-[#60706D]">${cap.hasDedicatedTaxAdapter ? `Tax Year ${cap.taxYear || LATEST_STATUTORY_TAX_YEAR} / Deterministic Statutory Model` : 'Cost of Living Benchmark'}</span>
           </div>
           <p class="text-base text-[#102A2E] leading-relaxed font-semibold">
             ${g.headlineSummary}
@@ -1471,7 +1468,7 @@ export function runSeoGenerator() {
                 </tr>
                 <tr>
                   <td class="p-3 font-semibold">Statutory Deductions Status</td>
-                  <td class="p-3 text-[#0D524D] font-semibold">${cap.hasDedicatedTaxAdapter ? country.verificationStatus : 'UNDER VERIFICATION'}</td>
+                  <td class="p-3 text-[#0D524D] font-semibold">${cap.hasDedicatedTaxAdapter ? country.verificationStatus : 'LIVING COSTS ONLY'}</td>
                   <td class="p-3">${cap.hasDedicatedTaxAdapter ? 'Official Schedule' : 'Research Phase'}</td>
                 </tr>
               </tbody>
@@ -3523,26 +3520,29 @@ function renderStaticFooterHtml(includeBlog: boolean): string {
 function renderHomeNewsBlogHtml(): string {
   const fmt = (iso: string) =>
     new Date(iso + 'T00:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
-  const news = NEWS_ITEMS.slice(0, 3);
+  const newsCard = (n: (typeof NEWS_ITEMS)[number], hideOnMobile = false) => `
+              <article class="lw-card bg-white border border-[#DCE3E0] p-4 ${hideOnMobile ? 'hidden sm:flex' : 'flex'} flex-col hover:border-[#167D75] transition-all">
+                <time datetime="${n.date}" class="text-[11px] font-semibold text-[#60706D]">${fmt(n.date)}</time>
+                <h3 class="text-base font-bold text-[#102A2E] leading-snug mt-1.5 line-clamp-3"><a href="${n.internalLink.url}" class="lw-stretched-link hover:text-[#167D75]">${escapeHtml(n.headline)}</a></h3>
+                <p class="text-xs text-[#60706D] mt-2 leading-relaxed line-clamp-3">${escapeHtml(n.summary)}</p>
+                <p class="text-xs text-[#102A2E] mt-2 leading-relaxed line-clamp-2"><span class="font-bold text-[#167D75]">For your pay: </span>${escapeHtml(n.salaryAngle.replace(/^What it means for your salary:\s*/i, ''))}</p>
+                <div class="mt-auto pt-3 flex flex-col items-start gap-1 min-w-0">
+                  <span class="text-xs font-bold text-[#167D75]">${escapeHtml(n.internalLink.label)} →</span>
+                  <a href="${n.sourceUrl}" target="_blank" rel="noopener noreferrer" class="text-[11px] text-[#60706D] hover:text-[#167D75] hover:underline min-w-0 max-w-full truncate">Source: ${escapeHtml(n.sourceName)}</a>
+                </div>
+              </article>`;
+  const news = NEWS_ITEMS.slice(0, 4);
+  const moreNews = NEWS_ITEMS.slice(4);
   const posts = [...BLOG_POSTS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
   return `
           <section class="mt-12 pt-8 border-t border-[#DCE3E0]" aria-label="Salary and cost-of-living news">
             <span class="text-xs font-bold uppercase tracking-wider text-[#167D75]">News</span>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-[#102A2E] mt-1 tracking-tight">What Changed for Your Paycheck</h2>
             <p class="text-sm text-[#60706D] mt-2 max-w-2xl leading-relaxed">Tax, minimum-wage, and rent news — verified against official sources, and always answered the same way: what does it mean for the money you actually keep?</p>
-            <div class="lw-fluid-grid mt-6">
-              ${news.map((n) => `
-              <article class="bg-white border border-[#DCE3E0] p-6 shadow-xs">
-                <time datetime="${n.date}" class="text-xs font-semibold text-[#60706D]">${fmt(n.date)}</time>
-                <h3 class="text-lg font-bold text-[#102A2E] leading-snug mt-2">${escapeHtml(n.headline)}</h3>
-                <p class="text-xs sm:text-sm text-[#60706D] mt-3 leading-relaxed">${escapeHtml(n.summary)}</p>
-                <p class="text-xs sm:text-sm text-[#102A2E] mt-3 leading-relaxed bg-[#F7F8F5] border border-[#DCE3E0] p-3">${escapeHtml(n.salaryAngle)}</p>
-                <div class="mt-4 pt-4 border-t border-[#F7F8F5] flex flex-col gap-2">
-                  <a href="${n.internalLink.url}" class="text-xs font-bold text-[#167D75] hover:underline">${escapeHtml(n.internalLink.label)} →</a>
-                  <a href="${n.sourceUrl}" target="_blank" rel="noopener noreferrer" class="text-xs text-[#60706D] hover:text-[#167D75] hover:underline">Source: ${escapeHtml(n.sourceName)}</a>
-                </div>
-              </article>`).join('')}
+            <div class="lw-fluid-grid lw-fluid-grid--sm lw-grid-equal mt-6">
+              ${news.map((n, i) => newsCard(n, i >= 2)).join('')}
             </div>
+            ${moreNews.length ? `<details class="mt-5"><summary class="text-sm font-bold text-[#167D75] hover:text-[#0D524D] border border-[#DCE3E0] hover:border-[#167D75] bg-white px-5 py-2 cursor-pointer text-center list-none">View all news</summary><div class="lw-fluid-grid lw-fluid-grid--sm lw-grid-equal mt-4">${moreNews.map((n) => newsCard(n)).join('')}</div></details>` : ''}
           </section>
 
           <section class="mt-12 pt-8 border-t border-[#DCE3E0]" aria-label="Latest from the LivWorthy blog">
@@ -3553,21 +3553,25 @@ function renderHomeNewsBlogHtml(): string {
               </div>
               <a href="/blog" class="text-xs sm:text-sm font-semibold text-[#167D75] hover:underline">View all articles →</a>
             </div>
-            <div class="lw-fluid-grid mt-6">
-              ${posts.map((p) => `
-              <article class="bg-white border border-[#DCE3E0] p-6 shadow-xs">
-                <div class="flex items-center justify-between text-xs font-semibold text-[#60706D] mb-3">
-                  <span class="bg-[#DDF2EC] text-[#0D625B] px-2.5 py-1 uppercase tracking-wider font-bold">${escapeHtml(p.category)}</span>
-                  <time datetime="${p.date}">${fmt(p.date)}</time>
+            <div class="lw-fluid-grid lw-grid-equal mt-6">
+              ${posts.map((p) => { const im = FEATURED_IMAGES[`/blog/${p.slug}`] ?? FEATURED_IMAGES['/blog']; return `
+              <article class="lw-card bg-white border border-[#DCE3E0] flex flex-col hover:border-[#167D75] transition-all overflow-hidden">
+                <picture><source type="image/webp" srcset="${im.src.replace(/\.jpg$/, '-768.webp')}" /><img src="${im.src}" alt="" width="768" height="403" loading="eager" decoding="async" class="lw-card-media" /></picture>
+                <div class="p-4 flex flex-col flex-1">
+                  <div class="flex items-center justify-between text-xs font-semibold text-[#60706D] mb-3">
+                    <span class="bg-[#DDF2EC] text-[#0D625B] px-2.5 py-1 uppercase tracking-wider font-bold">${escapeHtml(p.category)}</span>
+                    <time datetime="${p.date}">${fmt(p.date)}</time>
+                  </div>
+                  <h3 class="text-lg font-bold text-[#102A2E] leading-snug line-clamp-2"><a href="/blog/${p.slug}" class="lw-stretched-link hover:text-[#167D75]">${escapeHtml(p.title)}</a></h3>
+                  <p class="text-xs sm:text-sm text-[#60706D] mt-3 leading-relaxed line-clamp-3">${escapeHtml(p.excerpt)}</p>
+                  <div class="mt-auto pt-4 border-t border-[#F7F8F5] flex items-center justify-between">
+                    <span class="text-xs font-medium text-[#102A2E]">${p.readingMinutes} min read</span>
+                    <span class="text-xs font-bold text-[#167D75]">Read guide →</span>
+                  </div>
                 </div>
-                <h3 class="text-lg font-bold text-[#102A2E] leading-snug"><a href="/blog/${p.slug}" class="hover:text-[#167D75]">${escapeHtml(p.title)}</a></h3>
-                <p class="text-xs sm:text-sm text-[#60706D] mt-3 leading-relaxed">${escapeHtml(p.excerpt)}</p>
-                <div class="mt-4 pt-4 border-t border-[#F7F8F5] flex items-center justify-between">
-                  <span class="text-xs font-medium text-[#102A2E]">${p.readingMinutes} min read</span>
-                  <a href="/blog/${p.slug}" class="text-xs font-bold text-[#167D75] hover:underline">Read guide →</a>
-                </div>
-              </article>`).join('')}
+              </article>`; }).join('')}
             </div>
+            <div class="mt-5 text-center"><a href="/blog" class="inline-block text-sm font-bold text-[#167D75] hover:text-[#0D524D] border border-[#DCE3E0] hover:border-[#167D75] bg-white px-5 py-2 transition-colors">View all articles</a></div>
           </section>
   `;
 }

@@ -456,7 +456,7 @@ export const JobOfferCompareView: React.FC<JobOfferCompareViewProps> = ({
                 <span className="text-[#60706D] min-w-0 flex-1 pr-1">{dict.salaryAfterTax.netTakeHome}:</span>
                 <span className="font-bold text-[#167D75] font-tabular tabular-nums shrink-0 whitespace-nowrap">
                   {comparison.outcomeA.tax.status === 'TAX_CALCULATION_UNAVAILABLE'
-                    ? 'Under Verification'
+                    ? 'Not shown'
                     : formatMoney(comparison.outcomeA.takeHomeAnnual, { hideDecimals: true })}
                 </span>
               </div>
@@ -478,7 +478,7 @@ export const JobOfferCompareView: React.FC<JobOfferCompareViewProps> = ({
 
               {comparison.outcomeA.tax.status === 'TAX_CALCULATION_UNAVAILABLE' && (
                 <div className="p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-[11px] text-amber-800">
-                  Statutory tax calculations for {cityA.name} are under verification. Net take-home pay and surplus cannot be derived.
+                  Take-home pay is shown only where verified tax tables are modelled, so no net figure is shown for {cityA.name}; living costs still compare below.
                 </div>
               )}
             </div>
@@ -516,7 +516,7 @@ export const JobOfferCompareView: React.FC<JobOfferCompareViewProps> = ({
                 <span className="text-[#60706D] min-w-0 flex-1 pr-1">{dict.salaryAfterTax.netTakeHome}:</span>
                 <span className="font-bold text-[#167D75] font-tabular tabular-nums shrink-0 whitespace-nowrap">
                   {comparison.outcomeB.tax.status === 'TAX_CALCULATION_UNAVAILABLE'
-                    ? 'Under Verification'
+                    ? 'Not shown'
                     : formatMoney(comparison.outcomeB.takeHomeAnnual, { hideDecimals: true })}
                 </span>
               </div>
@@ -557,7 +557,7 @@ export const JobOfferCompareView: React.FC<JobOfferCompareViewProps> = ({
 
               {comparison.outcomeB.tax.status === 'TAX_CALCULATION_UNAVAILABLE' && (
                 <div className="p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-[11px] text-amber-800">
-                  Statutory tax calculations for {cityB.name} are under verification. Net take-home pay and surplus cannot be derived.
+                  Take-home pay is shown only where verified tax tables are modelled, so no net figure is shown for {cityB.name}; living costs still compare below.
                 </div>
               )}
             </div>

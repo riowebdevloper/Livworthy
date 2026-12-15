@@ -26,10 +26,10 @@ export function runCountryCapabilityConsistencyTests() {
   console.log(`Registered Tax Adapters: ${loadedCount}`);
   console.log(`Tax Calculation Supported Markets: ${supportedTaxCountryIds.join(', ')}`);
 
-  assert(loadedCount === 18, `Exactly 18 executable tax adapters must be registered (got ${loadedCount})`);
+  assert(loadedCount === 19, `Exactly 19 executable tax adapters must be registered (got ${loadedCount})`);
   assert(
-    supportedTaxCountryIds.length === 18,
-    `getSupportedCountryIds() must return exactly 18 countries (got ${supportedTaxCountryIds.length})`
+    supportedTaxCountryIds.length === 19,
+    `getSupportedCountryIds() must return exactly 19 countries (got ${supportedTaxCountryIds.length})`
   );
 
   // 2. CAPABILITY INTEGRITY INVARIANT: No tax calculation support without an executable adapter
@@ -124,7 +124,7 @@ export function runCountryCapabilityConsistencyTests() {
   // Cost of living evidence remains valid and present
   assert(tokyoOutcome.costOfLiving.evidenceSourceIds.length > 0, 'Tokyo COL evidence must be available');
 
-  // 3.6: Unsupported Jurisdiction control (India - Mumbai)
+  // 3.6: India (Mumbai) — verified s.115BAC adapter since 15 Dec 2026
   const mumbaiCity = CITIES['mumbai'];
   assert(!!mumbaiCity, 'Mumbai city benchmark must exist');
   const mumbaiScenario = {
@@ -133,11 +133,10 @@ export function runCountryCapabilityConsistencyTests() {
     compensation: { baseSalary: createMoney(2500000, 'INR') },
   };
   const mumbaiOutcome = SalaryWorthCalculator.calculate(mumbaiScenario);
-  assert(mumbaiOutcome.tax.status === 'TAX_CALCULATION_UNAVAILABLE', 'Mumbai tax status must be TAX_CALCULATION_UNAVAILABLE');
-  assert(
-    !mumbaiOutcome.tax.evidenceSourceIds.length,
-    'Mumbai tax must not have fabricated statutory tax evidence'
-  );
+  assert(mumbaiOutcome.tax.status === 'CALCULATED', 'Mumbai tax status must be CALCULATED (India adapter live)');
+  // Golden vector from audited guide: Rs 25 lakh -> tax Rs 3,19,800, net Rs 21,80,200
+  assert(mumbaiOutcome.tax.totalTax.amountMinor === 31980000, `Mumbai Rs25L tax must be Rs 3,19,800 (got ${mumbaiOutcome.tax.totalTax.amountMinor / 100})`);
+  assert(mumbaiOutcome.tax.netIncome.amountMinor === 218020000, `Mumbai Rs25L net must be Rs 21,80,200 (got ${mumbaiOutcome.tax.netIncome.amountMinor / 100})`);
   // Audit 7 Dec 2026: Mumbai has no local COL benchmark; the engine must
   // report UNAVAILABLE instead of substituting another city's basket.
   assert(mumbaiOutcome.costOfLiving.status === 'UNAVAILABLE', 'Mumbai COL must be UNAVAILABLE (no local benchmark)');

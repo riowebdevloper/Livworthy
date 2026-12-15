@@ -99,7 +99,7 @@ export const AnswerSummary: React.FC<AnswerSummaryProps> = ({
           <span>•</span>
           <span className="text-[#167D75] font-semibold">
             {outcome.tax.status === 'TAX_CALCULATION_UNAVAILABLE'
-              ? 'Tax Schedule Under Verification'
+              ? 'Living Costs Only'
               : taxRuleVersion}
           </span>
         </div>
@@ -114,7 +114,7 @@ export const AnswerSummary: React.FC<AnswerSummaryProps> = ({
         {outcome.tax.status === 'TAX_CALCULATION_UNAVAILABLE' ? (
           <>
             <p>
-              <strong>{headlineSummary}</strong> {`For a ${grossFormatted} gross salary in ${cityName}, statutory personal income tax schedules are currently undergoing official verification. In accordance with LivWorthy's Data Integrity Charter, net take-home pay is not approximated or estimated without verified statutory schedules.`}
+              <strong>{headlineSummary}</strong> {`For a ${grossFormatted} gross salary in ${cityName}, LivWorthy shows living costs below. Take-home pay is published only where verified tax tables are modelled, so no estimated tax figure is shown here.`}
             </p>
             <p className="text-[#334D4A] text-xs sm:text-sm">
               {`Local baseline rent benchmarks are estimated at ${rentMonthlyFormatted}/month (${rentAnnualFormatted}/year) and essential household necessities at ${livingCostsMonthlyFormatted}/month (${livingCostsAnnualFormatted}/year). Uncommitted savings capacity will be determined once official statutory tax brackets are verified.`}

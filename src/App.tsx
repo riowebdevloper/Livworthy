@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { SalaryWorthView } from './components/calculator/SalaryWorthView';
+import { SalaryAfterTaxView } from './components/calculator/SalaryAfterTaxView';
 import { HomeEditorialShowcase } from './components/home/HomeEditorialShowcase';
 import { HomeNewsBlog } from './components/home/HomeNewsBlog';
 import { HomeLifeStages, HomeToolsGrid, HomeNewsletterBand } from './components/home/HomeLayoutSections';
@@ -43,9 +44,6 @@ const CalculatorSkeleton: React.FC<{ title: string }> = ({ title }) => (
 
 const SalaryNeededView = React.lazy(() =>
   import('./components/calculator/SalaryNeededView').then((m) => ({ default: m.SalaryNeededView }))
-);
-const SalaryAfterTaxView = React.lazy(() =>
-  import('./components/calculator/SalaryAfterTaxView').then((m) => ({ default: m.SalaryAfterTaxView }))
 );
 const CostOfLivingView = React.lazy(() =>
   import('./components/calculator/CostOfLivingView').then((m) => ({ default: m.CostOfLivingView }))
@@ -829,14 +827,12 @@ function AppContent() {
         )}
 
         {activeTab === 'salary-after-tax' && (
-          <React.Suspense fallback={<CalculatorSkeleton title={dict.nav.tabSalaryAfterTax} />}>
-            <SalaryAfterTaxView
-              initialCityId={scenario.location.id}
-              onSwitchToSalaryWorthWithSalary={handleSwitchToSalaryWorthWithSalary}
-              onOpenEvidence={() => setIsEvidenceOpen(true)}
-              onCalculationResult={handleTaxResult}
-            />
-          </React.Suspense>
+          <SalaryAfterTaxView
+            initialCityId={scenario.location.id}
+            onSwitchToSalaryWorthWithSalary={handleSwitchToSalaryWorthWithSalary}
+            onOpenEvidence={() => setIsEvidenceOpen(true)}
+            onCalculationResult={handleTaxResult}
+          />
         )}
 
         {activeTab === 'cost-of-living' && (

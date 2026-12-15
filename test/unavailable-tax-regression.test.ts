@@ -23,21 +23,21 @@ export function runUnavailableTaxRegressionTests() {
   // =========================================================================
   console.log('\n[1/5] Testing Salary Worth with Unavailable Tax...');
 
-  // 1A. Unsupported country (India / Mumbai)
+  // 1A. Unsupported country (Italy / Milan) — India adapter went live 15 Dec 2026
   const mumbaiScenario: LivWorthScenario = {
-    location: CITIES.mumbai || {
-      id: 'mumbai',
-      name: 'Mumbai',
-      regionId: 'IN-MH',
-      countryId: 'IN',
-      currency: 'INR',
-      taxJurisdictionId: 'tax-in-federal',
-      metroAreaName: 'Mumbai Metropolitan Region',
-      colIndexBase100NYC: 27.5,
+    location: CITIES.milan || {
+      id: 'milan',
+      name: 'Milan',
+      regionId: 'IT-25',
+      countryId: 'IT',
+      currency: 'EUR',
+      taxJurisdictionId: 'tax-it-federal',
+      metroAreaName: 'Milan',
+      colIndexBase100NYC: 62,
       verificationStatus: 'UNSUPPORTED',
     },
     compensation: {
-      baseSalary: createMoney(2_000_000, 'INR'),
+      baseSalary: createMoney(60_000, 'EUR'),
     },
     taxProfile: {
       filingStatus: 'single',
@@ -54,7 +54,7 @@ export function runUnavailableTaxRegressionTests() {
       lifestyleLevel: 'moderate',
       preset: 'single',
     },
-    displayCurrency: 'INR',
+    displayCurrency: 'EUR',
     calculationDate: new Date().toISOString(),
   };
 
@@ -120,7 +120,7 @@ export function runUnavailableTaxRegressionTests() {
   // =========================================================================
   console.log('\n[2/5] Testing Salary Needed with Unavailable Tax...');
 
-  const targetSavings = createMoney(1000, 'INR');
+  const targetSavings = createMoney(1000, 'EUR');
   const neededMumbai = SalaryNeededCalculator.calculate(mumbaiScenario, targetSavings);
 
   assert(
@@ -164,13 +164,13 @@ export function runUnavailableTaxRegressionTests() {
   // =========================================================================
   console.log('\n[3/5] Testing Comparisons with Unavailable Tax...');
 
-  // 3A. One city unsupported (NYC TY 2026 vs Mumbai TY 2026)
+  // 3A. One city unsupported (NYC TY 2026 vs Milan TY 2026)
   const compOneUnsupported = ComparisonEngine.compare(
     DEFAULT_NYC_100K_SCENARIO,
     mumbaiScenario,
     'USD',
     undefined,
-    { rates: { USD: 1.0, INR: 87.0 } }
+    { rates: { USD: 1.0, EUR: 0.92 } }
   );
 
   assert(
@@ -194,7 +194,7 @@ export function runUnavailableTaxRegressionTests() {
     `disposableIncomeAnnualDiff must be 0 when one city tax is unavailable (got ${compOneUnsupported.delta.disposableIncomeAnnualDiff.amountMinor})`
   );
   assert(
-    compOneUnsupported.delta.summaryNarrative.includes('unavailable'),
+    compOneUnsupported.delta.summaryNarrative.includes('not shown'),
     `summaryNarrative must explicitly state that comparative surplus cannot be derived when tax is unavailable`
   );
 
@@ -243,7 +243,7 @@ export function runUnavailableTaxRegressionTests() {
     mumbaiScenario,
     'USD',
     relocationOfferB,
-    { rates: { USD: 1.0, INR: 87.0 } }
+    { rates: { USD: 1.0, EUR: 0.92 } }
   );
 
   assert(
@@ -276,15 +276,21 @@ export function runUnavailableTaxRegressionTests() {
     `TaxRegistry.calculate for 2027 must include warning disclaiming extrapolation`
   );
 
-  // Unsupported country check
+  // India adapter live since 15 Dec 2026 (s.115BAC Finance Act 2025)
   const inSupport = TaxRegistry.getCountrySupport('IN');
   assert(
-    inSupport.isStatutorilyVerified === false,
-    `India must NOT be marked isStatutorilyVerified=true`
+    inSupport.isStatutorilyVerified === true,
+    `India must be marked isStatutorilyVerified=true (adapter live)`
   );
   assert(
-    inSupport.verificationStatus === 'UNSUPPORTED',
-    `India must have verificationStatus='UNSUPPORTED' (got ${inSupport.verificationStatus})`
+    inSupport.verificationStatus === 'VERIFIED',
+    `India must have verificationStatus='VERIFIED' (got ${inSupport.verificationStatus})`
+  );
+  // Unsupported country check (Norway)
+  const noSupport = TaxRegistry.getCountrySupport('NO');
+  assert(
+    noSupport.isStatutorilyVerified === false,
+    `Norway must NOT be marked isStatutorilyVerified=true`
   );
 
   // =========================================================================

@@ -10,6 +10,7 @@ import { SpainTaxAdapter } from './es/es-adapter';
 import { FinlandTaxAdapter } from './fi/fi-adapter';
 import { FranceTaxAdapter } from './fr/fr-adapter';
 import { IrelandTaxAdapter } from './ie/ie-adapter';
+import { IndiaTaxAdapter } from './in/in-adapter';
 import { JapanTaxAdapter } from './jp/jp-adapter';
 import { SouthKoreaTaxAdapter } from './kr/kr-adapter';
 import { NetherlandsTaxAdapter } from './nl/nl-adapter';
@@ -142,111 +143,111 @@ export class TaxRegistry {
       notes: 'Revenue standard rate band (2024 €42k / 2026 €44k), personal tax credits, USC, and PRSI Class A for single filer.',
     },
 
-    // 21 COMMERCIAL MARKETS WITHOUT EXECUTABLE ADAPTER (Return TAX_CALCULATION_UNAVAILABLE)
+    // COMMERCIAL MARKETS WITHOUT EXECUTABLE ADAPTER (Return TAX_CALCULATION_UNAVAILABLE)
     NO: {
       name: 'Norway',
       status: 'UNSUPPORTED',
-      notes: 'Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification.',
+      notes: 'Living-cost benchmarks published; take-home pay is shown only where LivWorthy has modelled verified tax tables for the country.',
     },
     SE: {
       name: 'Sweden',
       status: 'UNSUPPORTED',
-      notes: 'Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification.',
+      notes: 'Living-cost benchmarks published; take-home pay is shown only where LivWorthy has modelled verified tax tables for the country.',
     },
     DK: {
       name: 'Denmark',
       status: 'UNSUPPORTED',
-      notes: 'Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification.',
+      notes: 'Living-cost benchmarks published; take-home pay is shown only where LivWorthy has modelled verified tax tables for the country.',
     },
     AT: {
       name: 'Austria',
       status: 'UNSUPPORTED',
-      notes: 'Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification.',
+      notes: 'Living-cost benchmarks published; take-home pay is shown only where LivWorthy has modelled verified tax tables for the country.',
     },
     BE: {
       name: 'Belgium',
       status: 'UNSUPPORTED',
-      notes: 'Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification.',
+      notes: 'Living-cost benchmarks published; take-home pay is shown only where LivWorthy has modelled verified tax tables for the country.',
     },
     IT: {
       name: 'Italy',
       status: 'UNSUPPORTED',
-      notes: 'Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification.',
+      notes: 'Living-cost benchmarks published; take-home pay is shown only where LivWorthy has modelled verified tax tables for the country.',
     },
     IL: {
       name: 'Israel',
       status: 'UNSUPPORTED',
-      notes: 'Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification.',
+      notes: 'Living-cost benchmarks published; take-home pay is shown only where LivWorthy has modelled verified tax tables for the country.',
     },
     HK: {
       name: 'Hong Kong',
       status: 'UNSUPPORTED',
-      notes: 'Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification.',
+      notes: 'Living-cost benchmarks published; take-home pay is shown only where LivWorthy has modelled verified tax tables for the country.',
     },
     LU: {
       name: 'Luxembourg',
       status: 'UNSUPPORTED',
-      notes: 'Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification.',
+      notes: 'Living-cost benchmarks published; take-home pay is shown only where LivWorthy has modelled verified tax tables for the country.',
     },
     IN: {
       name: 'India',
-      status: 'UNSUPPORTED',
-      notes: 'Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification.',
+      status: 'VERIFIED',
+      notes: 'Section 115BAC new regime, Finance Act 2025 slabs (FY 2025-26): Rs 75,000 standard deduction, s.87A rebate to Rs 12 lakh taxable with marginal relief, surcharge capped at 25%, 4% health & education cess, s.288B rounding. Verified against audited guide figures (Rs 25 lakh -> Rs 3,19,800 tax; Rs 15 lakh -> Rs 97,500). Employee PF and state professional tax depend on salary structure/state and are not deducted. 2026 schedule only.',
     },
     BR: {
       name: 'Brazil',
       status: 'UNSUPPORTED',
-      notes: 'Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification.',
+      notes: 'Living-cost benchmarks published; take-home pay is shown only where LivWorthy has modelled verified tax tables for the country.',
     },
     MX: {
       name: 'Mexico',
       status: 'UNSUPPORTED',
-      notes: 'Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification.',
+      notes: 'Living-cost benchmarks published; take-home pay is shown only where LivWorthy has modelled verified tax tables for the country.',
     },
     ID: {
       name: 'Indonesia',
       status: 'UNSUPPORTED',
-      notes: 'Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification.',
+      notes: 'Living-cost benchmarks published; take-home pay is shown only where LivWorthy has modelled verified tax tables for the country.',
     },
     MY: {
       name: 'Malaysia',
       status: 'UNSUPPORTED',
-      notes: 'Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification.',
+      notes: 'Living-cost benchmarks published; take-home pay is shown only where LivWorthy has modelled verified tax tables for the country.',
     },
     PH: {
       name: 'Philippines',
       status: 'UNSUPPORTED',
-      notes: 'Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification.',
+      notes: 'Living-cost benchmarks published; take-home pay is shown only where LivWorthy has modelled verified tax tables for the country.',
     },
     ZA: {
       name: 'South Africa',
       status: 'UNSUPPORTED',
-      notes: 'Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification.',
+      notes: 'Living-cost benchmarks published; take-home pay is shown only where LivWorthy has modelled verified tax tables for the country.',
     },
     PL: {
       name: 'Poland',
       status: 'UNSUPPORTED',
-      notes: 'Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification.',
+      notes: 'Living-cost benchmarks published; take-home pay is shown only where LivWorthy has modelled verified tax tables for the country.',
     },
     PT: {
       name: 'Portugal',
       status: 'UNSUPPORTED',
-      notes: 'Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification.',
+      notes: 'Living-cost benchmarks published; take-home pay is shown only where LivWorthy has modelled verified tax tables for the country.',
     },
     CZ: {
       name: 'Czechia',
       status: 'UNSUPPORTED',
-      notes: 'Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification.',
+      notes: 'Living-cost benchmarks published; take-home pay is shown only where LivWorthy has modelled verified tax tables for the country.',
     },
     TH: {
       name: 'Thailand',
       status: 'UNSUPPORTED',
-      notes: 'Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification.',
+      notes: 'Living-cost benchmarks published; take-home pay is shown only where LivWorthy has modelled verified tax tables for the country.',
     },
     VN: {
       name: 'Vietnam',
       status: 'UNSUPPORTED',
-      notes: 'Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification.',
+      notes: 'Living-cost benchmarks published; take-home pay is shown only where LivWorthy has modelled verified tax tables for the country.',
     },
   };
 
@@ -269,6 +270,7 @@ export class TaxRegistry {
     new NewZealandTaxAdapter(),
     new JapanTaxAdapter(),
     new SouthKoreaTaxAdapter(),
+    new IndiaTaxAdapter(),
   ];
 
   /**
@@ -294,6 +296,7 @@ export class TaxRegistry {
     FI: [2026],
     JP: [2026],
     KR: [2026],
+    IN: [2026],
   };
 
   private static fallbackAdapter = new FallbackUnsupportedTaxAdapter();
@@ -352,7 +355,7 @@ export class TaxRegistry {
       isSupported: hasAdapter,
       notes: hasAdapter
         ? meta?.notes || 'Statutory adapter registered.'
-        : `Statutory tax calculations for ${meta?.name || countryId} are under active research and verification. LivWorthy does not fabricate synthetic tax rates without verified official schedules.`,
+        : `LivWorthy publishes take-home pay only where verified tax tables are modelled; for ${meta?.name || countryId} we show living costs and gross salary.`,
     };
   }
 
@@ -381,8 +384,8 @@ export class TaxRegistry {
       const zero = createMoney(0, currency);
       const supportedYears = this.getSupportedTaxYears(countryId);
       const reason = isFutureYear
-        ? `Tax Year ${requestedYear} statutory schedules have not yet been officially published or verified.`
-        : `Tax Year ${requestedYear} is not an explicitly implemented statutory schedule for ${countryId}.`;
+        ? `Tax year ${requestedYear} tables are not published yet; the latest verified year is ${LATEST_STATUTORY_TAX_YEAR}.`
+        : `LivWorthy models verified ${LATEST_STATUTORY_TAX_YEAR} tax tables for the countries it covers; ${countryId} take-home pay is not shown.`;
 
       return {
         status: 'TAX_CALCULATION_UNAVAILABLE',

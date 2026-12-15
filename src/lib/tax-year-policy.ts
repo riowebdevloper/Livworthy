@@ -1,6 +1,6 @@
 export const LATEST_VERIFIED_TAX_YEAR = 2026;
 
-export const TAX_YEAR_OPTIONS = [2026, 2027] as const;
+export const TAX_YEAR_OPTIONS = [2026] as const;
 
 export type SupportedTaxYearOption = (typeof TAX_YEAR_OPTIONS)[number];
 

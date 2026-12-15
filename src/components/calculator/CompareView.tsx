@@ -298,14 +298,14 @@ export const CompareView: React.FC<CompareViewProps> = ({
             <div className="p-3.5 bg-amber-50 rounded-xl border border-amber-200 text-xs text-amber-800 flex items-start space-x-2">
               <AlertCircle className="w-4 h-4 shrink-0 text-amber-600 mt-0.5" />
               <div>
-                Statutory tax calculations are under institutional verification for{' '}
+                Take-home pay is not shown for{' '}
                 {comparison.outcomeA.tax.status === 'TAX_CALCULATION_UNAVAILABLE' &&
                 comparison.outcomeB.tax.status === 'TAX_CALCULATION_UNAVAILABLE'
                   ? `${cityA.name} and ${cityB.name}`
                   : comparison.outcomeA.tax.status === 'TAX_CALCULATION_UNAVAILABLE'
                   ? cityA.name
                   : cityB.name}
-                . Net take-home pay and disposable surplus deltas cannot be derived until statutory tables are verified.
+                 — LivWorthy publishes it only where verified tax tables are modelled. Living costs still compare below.
               </div>
             </div>
           )}
@@ -345,12 +345,12 @@ export const CompareView: React.FC<CompareViewProps> = ({
                   <td className="py-3 font-semibold text-[#102A2E]">{dict.salaryAfterTax.netTakeHome}</td>
                   <td className="py-3 text-right font-tabular text-[#167D75] font-semibold">
                     {comparison.outcomeA.tax.status === 'TAX_CALCULATION_UNAVAILABLE'
-                      ? 'Under Verification'
+                      ? 'Not shown'
                       : formatMoney(comparison.convertedA.takeHomeAnnual, { hideDecimals: true })}
                   </td>
                   <td className="py-3 text-right font-tabular text-[#167D75] font-semibold">
                     {comparison.outcomeB.tax.status === 'TAX_CALCULATION_UNAVAILABLE'
-                      ? 'Under Verification'
+                      ? 'Not shown'
                       : formatMoney(comparison.convertedB.takeHomeAnnual, { hideDecimals: true })}
                   </td>
                   <td className="py-3 text-right font-bold font-tabular text-[#167D75]">
@@ -379,12 +379,12 @@ export const CompareView: React.FC<CompareViewProps> = ({
                   <td className="py-3.5 pl-2 rounded-l-lg text-[#102A2E]">{dict.results.spendableSurplus}</td>
                   <td className="py-3.5 text-right font-tabular text-[#102A2E]">
                     {comparison.outcomeA.tax.status === 'TAX_CALCULATION_UNAVAILABLE'
-                      ? 'Under Verification'
+                      ? 'Not shown'
                       : formatMoney(comparison.convertedA.disposableAnnual, { hideDecimals: true })}
                   </td>
                   <td className="py-3.5 text-right font-tabular text-[#102A2E]">
                     {comparison.outcomeB.tax.status === 'TAX_CALCULATION_UNAVAILABLE'
-                      ? 'Under Verification'
+                      ? 'Not shown'
                       : formatMoney(comparison.convertedB.disposableAnnual, { hideDecimals: true })}
                   </td>
                   <td className="py-3.5 pr-2 rounded-r-lg text-right font-tabular font-extrabold text-[#167D75]">

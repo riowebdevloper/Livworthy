@@ -65,9 +65,9 @@ export const LivingCostBreakdownCard: React.FC<LivingCostBreakdownCardProps> = (
   if (col.status === 'UNAVAILABLE') {
     return (
       <div id="living-cost-breakdown-card" className="bg-amber-50 rounded-2xl border border-amber-200 shadow-xs p-4 sm:p-6 text-sm text-amber-900 leading-relaxed">
-        <strong>{dict.costOfLiving.benchmarkUnavailable || 'Cost-of-living benchmark unavailable for this city.'}</strong>{' '}
+        <strong>{dict.costOfLiving.benchmarkUnavailable || 'Living-cost estimate not published for this city.'}</strong>{' '}
         {col.unavailableReason ||
-          'No verified local benchmark is published yet, so no estimate is shown.'}
+          'LivWorthy does not publish a living-cost estimate for this city, so no figure is shown rather than a guessed one.'}
       </div>
     );
   }
@@ -113,27 +113,18 @@ export const LivingCostBreakdownCard: React.FC<LivingCostBreakdownCardProps> = (
       </div>
 
       {col.dataFreshness !== 'CURRENT' && (
-        <div className={`mt-4 rounded-xl border p-3 text-xs leading-relaxed ${
-          col.dataFreshness === 'STALE'
-            ? 'border-red-200 bg-red-50 text-red-900'
-            : col.dataFreshness === 'UNKNOWN'
-              ? 'border-[#DCE3E0] bg-[#F7F8F5] text-[#102A2E]'
-              : 'border-amber-200 bg-amber-50 text-amber-900'
-        }`}>
+        <div className="mt-4 rounded-xl border border-[#DCE3E0] bg-[#F7F8F5] p-3 text-xs leading-relaxed text-[#102A2E]">
           <div className="flex items-start gap-2">
-            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#167D75]" />
             <div>
-              <div className="font-bold">
-                {col.dataFreshness === 'STALE'
-                  ? 'Older local benchmark'
-                  : col.dataFreshness === 'UNKNOWN'
-                    ? 'Benchmark date could not be verified'
-                    : 'Aging local benchmark'}
-              </div>
+              <div className="font-bold">{'Living costs are estimates'}</div>
               <div className="mt-0.5">
                 {col.dataFreshness === 'UNKNOWN'
-                  ? `Stored benchmark source date: ${col.benchmarkSourceDate || 'unknown'}. Freshness cannot be verified from this value; treat the estimate cautiously and use an actual-rent override where possible.`
-                  : `Baseline source month: ${col.benchmarkSourceDate}. LivWorthy is showing the latest stored benchmark for this city rather than relabeling older prices as 2026–2027 data. Use an actual-rent override where possible.`}
+                  ? 'These living-cost figures are estimates. Enter your actual rent below for a result based on your real lease.'
+                  : `Rent and living-cost figures are estimates from the ${col.benchmarkSourceDate} benchmark for this city, labelled with their source year rather than presented as current prices. Enter your actual rent below for a result based on your real lease.`}{' '}
+                <a href="/methodology" className="font-semibold text-[#167D75] hover:underline">
+                  How we estimate
+                </a>
               </div>
             </div>
           </div>
@@ -150,8 +141,8 @@ export const LivingCostBreakdownCard: React.FC<LivingCostBreakdownCardProps> = (
               </span>
               <p className="text-[11px] text-[#60706D]">
                 {actualRentMajor !== undefined && isFinite(actualRentMajor)
-                  ? `Overriding benchmark with ${formatMoney(createMoney(actualRentMajor, currency), { hideDecimals: true })}/month`
-                  : 'Replace the HUD benchmark estimate with your specific monthly lease amount.'}
+                  ? `Using your rent of ${formatMoney(createMoney(actualRentMajor, currency), { hideDecimals: true })}/month`
+                  : 'Replace the rent estimate with your actual monthly lease amount.'}
               </p>
             </div>
           </div>
@@ -268,8 +259,7 @@ export const LivingCostBreakdownCard: React.FC<LivingCostBreakdownCardProps> = (
       {/* Summary Footer */}
       <div className="mt-5 pt-4 border-t border-[#F7F8F5] flex items-center justify-between text-xs">
         <span className="text-[#60706D]">
-          Benchmark-date-based coverage: <span className="font-semibold text-[#167D75]">{col.confidenceScore}</span>
-          <span className="block mt-0.5">{dict.results.benchmarkContext}</span>
+          Estimate coverage: <span className="font-semibold text-[#167D75]">{col.confidenceScore}</span>
         </span>
         <button
           onClick={onOpenCustomizer}

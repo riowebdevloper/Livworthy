@@ -163,11 +163,11 @@ export class ComparisonEngine {
     // Objective neutral narrative (No "winner" or color judgment)
     let summaryNarrative = '';
     if (isTaxAUnavailable && isTaxBUnavailable) {
-      summaryNarrative = `Statutory tax calculations are unavailable for both ${scenarioA.location.name} and ${scenarioB.location.name}. Net take-home pay, disposable surplus, and purchasing power deltas cannot be derived without verified tax schedules.`;
+      summaryNarrative = `Take-home pay is not shown for ${scenarioA.location.name} or ${scenarioB.location.name} — LivWorthy publishes it only where verified tax tables are modelled. Living costs still compare below.`;
     } else if (isTaxAUnavailable) {
-      summaryNarrative = `Statutory tax calculation is unavailable for ${scenarioA.location.name}. Comparative net take-home pay and disposable surplus deltas cannot be derived.`;
+      summaryNarrative = `Take-home pay is not shown for ${scenarioA.location.name} — LivWorthy publishes it only where verified tax tables are modelled. Living costs still compare below.`;
     } else if (isTaxBUnavailable) {
-      summaryNarrative = `Statutory tax calculation is unavailable for ${scenarioB.location.name}. Comparative net take-home pay and disposable surplus deltas cannot be derived.`;
+      summaryNarrative = `Take-home pay is not shown for ${scenarioB.location.name} — LivWorthy publishes it only where verified tax tables are modelled. Living costs still compare below.`;
     } else {
       const absDispDiffMajor = Math.abs(toMajor(disposableDiff));
       const formattedDiff = new Intl.NumberFormat('en-US', {
@@ -207,7 +207,7 @@ export class ComparisonEngine {
       fxSnapshotDate: fxSnapshot?.timestamp || (fxSnapshot as any)?.providerTimestamp || new Date().toISOString(),
       fxStatus: fxSnapshot?.status,
       errorMessage: isAnyTaxUnavailable
-        ? 'Statutory tax schedules are under verification for one or both locations. Disposable and net income comparisons are unavailable.'
+        ? 'Take-home pay is shown only where verified tax tables are modelled, so net income comparison is not shown for one or both locations; living costs still compare.'
         : undefined,
     };
   }

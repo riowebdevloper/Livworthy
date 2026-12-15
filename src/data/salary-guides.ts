@@ -475,7 +475,7 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     currency: 'INR',
     headlineSummary: '₹25,00,000 a year is a senior corporate salary in Mumbai.',
     lifestyleContext: 'Income tax under the Section 115BAC new regime (FY 2025-26 slabs, ₹75,000 standard deduction, 4% health and education cess) is ₹3,19,800 a year, leaving ₹21,80,200 a year — about ₹1,81,683 a month — before employee provident fund and Maharashtra professional tax, which depend on your salary structure. Rent and living costs vary widely between the Western Suburbs, central Mumbai and Navi Mumbai, so savings capacity depends on the neighbourhood you choose.',
-    benchmarkContext: 'Tax figure computed from Finance Act 2025 Section 115BAC slabs; LivWorthy does not yet publish a verified Mumbai cost-of-living benchmark or India tax engine, so no rent or savings estimate is shown.',
+    benchmarkContext: 'Tax figure computed from Finance Act 2025 Section 115BAC slabs; LivWorthy does not publish a verified Mumbai rent benchmark, so no rent or savings estimate is shown.',
   },
   'bengaluru-25lakh': {
     slug: 'bengaluru-25lakh',
@@ -487,7 +487,7 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     currency: 'INR',
     headlineSummary: '₹25 Lakh is a premier tech salary in Bengaluru (India\'s Silicon Valley), enabling affluent living in Indiranagar, HSR Layout, or Koramangala.',
     lifestyleContext: 'Income tax under the Section 115BAC new regime (FY 2025-26 slabs, ₹75,000 standard deduction, 4% health and education cess) is ₹3,19,800 a year, leaving ₹21,80,200 a year — about ₹1,81,683 a month — before employee provident fund and Karnataka professional tax, which depend on your salary structure. Rents in Indiranagar, HSR Layout and Koramangala differ enough that savings capacity depends on where you live.',
-    benchmarkContext: 'Tax figure computed from Finance Act 2025 Section 115BAC slabs; LivWorthy does not yet publish a verified Bengaluru cost-of-living benchmark or India tax engine, so no rent or savings estimate is shown.',
+    benchmarkContext: 'Tax figure computed from Finance Act 2025 Section 115BAC slabs; LivWorthy does not publish a verified Bengaluru rent benchmark, so no rent or savings estimate is shown.',
   },
   'mumbai-15lakh': {
     slug: 'mumbai-15lakh',
@@ -499,7 +499,7 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     currency: 'INR',
     headlineSummary: '₹15,00,000 annually provides a respectable, comfortable middle-class living in India\'s financial capital.',
     lifestyleContext: 'Income tax under the Section 115BAC new regime (FY 2025-26 slabs, ₹75,000 standard deduction, 4% health and education cess) is ₹97,500 a year, leaving ₹14,02,500 a year — about ₹1,16,875 a month — before employee provident fund and Maharashtra professional tax, which depend on your salary structure.',
-    benchmarkContext: 'Tax figure computed from Finance Act 2025 Section 115BAC slabs; LivWorthy does not yet publish a verified Mumbai cost-of-living benchmark or India tax engine, so no rent or savings estimate is shown.',
+    benchmarkContext: 'Tax figure computed from Finance Act 2025 Section 115BAC slabs; LivWorthy does not publish a verified Mumbai rent benchmark, so no rent or savings estimate is shown.',
   },
 
   // ==========================================

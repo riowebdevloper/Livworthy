@@ -113,7 +113,7 @@ export function renderStaticHeaderHtml(lang = 'en'): string {
   const chip =
     'inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 px-2.5 py-1.5 text-xs sm:text-sm font-medium text-[#334D4A] hover:text-[#102A2E] border border-[#DCE3E0] rounded-md hover:bg-[#F7F8F5] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]';
   const scrollRow =
-    'flex items-center gap-1.5 sm:gap-2 overflow-x-auto py-2 overscroll-x-contain touch-pan-x [scrollbar-width:thin] [scrollbar-color:#DCE3E0_transparent] [&::-webkit-scrollbar]:h-1 [&::-webkit-scrollbar-thumb]:bg-[#DCE3E0] hover:[&::-webkit-scrollbar-thumb]:bg-[#167D75]';
+    'flex items-center gap-1.5 sm:gap-2 overflow-x-auto lg:flex-wrap lg:overflow-visible py-2 overscroll-x-contain touch-pan-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden';
 
   const siteLinks: [string, string][] = [
     ['/methodology', nav.howItWorks],
@@ -128,7 +128,7 @@ export function renderStaticHeaderHtml(lang = 'en'): string {
   const sectionsMenu = isEn
     ? `
           <details class="relative shrink-0">
-            <summary class="${chip} list-none cursor-pointer [&::-webkit-details-marker]:hidden"><span>Guides by Topic</span><span class="text-[10px] text-[#60706D]">▾</span></summary>
+            <summary class="${chip} list-none cursor-pointer [&::-webkit-details-marker]:hidden"><span>Guides by Topic</span><svg class="w-3.5 h-3.5 text-[#60706D] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
             <div class="absolute right-0 top-full z-50 mt-1.5 w-72 max-w-[calc(100vw-1rem)] max-h-[70vh] overflow-y-auto bg-[#FFFFFF] border border-[#DCE3E0] rounded-xl shadow-xl py-1">
               ${SECTION_LINKS.map(
                 ([href, label]) =>
@@ -143,7 +143,7 @@ export function renderStaticHeaderHtml(lang = 'en'): string {
               <summary class="inline-flex items-center gap-1 px-2.5 py-2 text-xs font-semibold border border-[#DCE3E0] rounded-md bg-[#FFFFFF] hover:bg-[#F7F8F5] text-[#102A2E] transition-colors cursor-pointer list-none [&::-webkit-details-marker]:hidden" aria-label="Language">
                 <svg class="w-4 h-4 text-[#167D75] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
                 <span class="uppercase">${escapeHtml(lang)}</span>
-                <span class="text-[10px] text-[#60706D]">▾</span>
+                <svg class="w-3.5 h-3.5 text-[#60706D] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
               </summary>
               <div class="absolute right-0 mt-1.5 w-44 max-h-72 overflow-y-auto bg-white border border-[#DCE3E0] rounded-xl shadow-xl py-1 z-50">
                 ${TIER_1_LOCALES.map((loc) => {
@@ -188,13 +188,13 @@ export function renderStaticHeaderHtml(lang = 'en'): string {
           </div>
         </div>
         <div class="relative border-t border-[#EEF2F0] bg-white w-full overflow-hidden">
-          <div class="pointer-events-none absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-white via-white/80 to-transparent z-10 flex items-center justify-end pr-1 text-[#60706D]" aria-hidden="true"><span class="text-[10px] bg-white/90 px-1 shadow-xs border border-[#DCE3E0] rounded-sm">›</span></div>
-          <nav aria-label="Calculators" class="flex space-x-1 sm:space-x-2 overflow-x-auto py-2 overscroll-x-contain touch-pan-x [scrollbar-width:thin] [scrollbar-color:#DCE3E0_transparent] [&::-webkit-scrollbar]:h-1 [&::-webkit-scrollbar-thumb]:bg-[#DCE3E0] hover:[&::-webkit-scrollbar-thumb]:bg-[#167D75]">
+          <div class="pointer-events-none absolute right-0 top-0 bottom-0 w-8 lg:hidden bg-gradient-to-l from-white via-white/80 to-transparent z-10 flex items-center justify-end pr-1 text-[#60706D]" aria-hidden="true"><span class="text-[10px] bg-white/90 px-1 shadow-xs border border-[#DCE3E0] rounded-sm">›</span></div>
+          <nav aria-label="Calculators" class="flex gap-1 sm:gap-1.5 overflow-x-auto lg:flex-wrap lg:overflow-visible py-2 overscroll-x-contain touch-pan-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             ${TAB_LINKS.map(
               ([key, slug]) =>
-                `<a href="${tabHref(slug)}" class="px-3 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap rounded-md transition-colors flex items-center space-x-1.5 shrink-0 bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]"><span>${escapeHtml(nav[key] ?? slug)}</span></a>`,
+                `<a href="${tabHref(slug)}" class="px-2 py-1.5 text-xs font-medium whitespace-nowrap rounded-md transition-colors flex items-center space-x-1.5 shrink-0 bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]"><span>${escapeHtml(nav[key] ?? slug)}</span></a>`,
             ).join('\n            ')}
-            ${isEn ? `<a href="/guides/nyc-100k" class="px-3 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap rounded-md transition-colors border border-dashed border-[#DCE3E0] bg-white text-[#167D75] hover:bg-[#F7F8F5] shrink-0"><span>${escapeHtml(nav.tabGuides ?? 'City Salary Intelligence Guides →')}</span></a>` : ''}
+            ${isEn ? `<a href="/guides/nyc-100k" class="px-2 py-1.5 text-xs font-medium whitespace-nowrap rounded-md transition-colors border border-dashed border-[#DCE3E0] bg-white text-[#167D75] hover:bg-[#F7F8F5] shrink-0"><span>${escapeHtml(nav.tabGuides ?? 'City Salary Intelligence Guides →')}</span></a>` : ''}
           </nav>
         </div>
       </div>

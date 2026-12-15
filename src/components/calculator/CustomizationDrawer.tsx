@@ -310,7 +310,7 @@ export const CustomizationDrawer: React.FC<CustomizationDrawerProps> = ({
             >
               {TAX_YEAR_OPTIONS.map((year) => (
                 <option key={year} value={year}>
-                  {year}{isFutureUnverifiedTaxYear(year) ? ' — verification pending' : ''}
+                  {year}
                 </option>
               ))}
             </select>

@@ -146,7 +146,7 @@ export class CapabilityResolver {
     } else {
       taxRuleVersion = 'UNSUPPORTED-JURISDICTION';
       limitations.push(
-        `Statutory tax schedules for ${countryName} are in verification. Dedicated executable tax adapter is not yet available; tax calculations return TAX_CALCULATION_UNAVAILABLE.`
+        `Take-home pay for ${countryName} is not shown; LivWorthy publishes it only where verified tax tables are modelled.`
       );
     }
 

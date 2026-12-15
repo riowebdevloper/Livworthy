@@ -519,3 +519,13 @@ main[class*='max-w-'], main > div[class*='max-w-'] {
 }
 /* Long words/URLs shrink-wrap instead of forcing overflow. */
 .lw-article-centre p, .lw-article-centre li { overflow-wrap: break-word; }
+
+/* Whole-card click target: the card's main link stretches over the
+   card; secondary links (e.g. news source) stay clickable above it.
+   Keyboard focus lands on the main link as usual. */
+.lw-card { position: relative; }
+.lw-stretched-link::after { content: ""; position: absolute; inset: 0; }
+.lw-card a:not(.lw-stretched-link) { position: relative; z-index: 1; }
+/* Equal-height card rows (blog/news): stretch to the tallest card. */
+.lw-grid-equal { align-items: stretch; }
+.lw-grid-equal > article { height: 100%; }

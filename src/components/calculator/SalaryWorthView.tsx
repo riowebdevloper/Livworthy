@@ -284,9 +284,6 @@ export const SalaryWorthView: React.FC<SalaryWorthViewProps> = ({
                 ))}
               </select>
             </div>
-            <p className="mt-1 text-xs text-[#60706D]">
-              Statutory tax jurisdiction: {currentCity.taxJurisdictionId}
-            </p>
           </div>
 
           <div className="sm:col-span-4">
@@ -357,7 +354,7 @@ export const SalaryWorthView: React.FC<SalaryWorthViewProps> = ({
             <span>
               {isAssumptionsOpen
                 ? dict.common.close
-                : dict.results.benchmarkContext}
+                : dict.results.customizeAssumptions}
             </span>
             {isAssumptionsOpen ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
           </button>
@@ -433,7 +430,7 @@ export const SalaryWorthView: React.FC<SalaryWorthViewProps> = ({
                     onClick={onOpenCustomizer}
                     className="text-xs font-semibold text-[#167D75] hover:text-[#0D524D] hover:underline flex items-center space-x-1"
                   >
-                    <span>{dict.results.benchmarkContext}</span>
+                    <span>{dict.results.customizeAssumptions}</span>
                   </button>
                 </div>
               </div>

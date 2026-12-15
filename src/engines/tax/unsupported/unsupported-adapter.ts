@@ -36,9 +36,9 @@ export class FallbackUnsupportedTaxAdapter implements TaxAdapter {
       taxRuleVersion: 'UNSUPPORTED-JURISDICTION',
       evidenceSourceIds: [],
       warnings: [
-        `Detailed statutory tax calculation for ${countryName} is currently under verification. LivWorthy does not fabricate synthetic tax rates without verified official schedules.`,
+        `Take-home pay for ${countryName} is not shown: LivWorthy publishes it only where verified tax tables are modelled.`,
       ],
-      unsupportedExplanation: `Statutory tax schedules for ${countryName} are currently in research. In accordance with LivWorthy's data integrity charter, we do not substitute verified statutory tax tables with artificial approximations.`,
+      unsupportedExplanation: `LivWorthy publishes take-home pay only where verified tax tables are modelled. For ${countryName}, living costs and gross salary are shown instead of an estimated tax figure.`,
     };
   }
 }

@@ -5,7 +5,6 @@ import {
   SUPPORTED_LOCALES,
   SupportedLocale,
   TIER_1_LOCALES,
-  TIER_2_LOCALE_METADATA,
 } from '../../lib/i18n';
 
 interface LanguageModalProps {
@@ -52,17 +51,6 @@ export const LanguageModal: React.FC<LanguageModalProps> = ({ isOpen, onClose })
       cfg.code.toLowerCase().includes(normalizedQuery)
     );
   });
-
-  const filteredTier2 = Object.entries(TIER_2_LOCALE_METADATA).filter(
-    ([code, meta]) => {
-      if (!normalizedQuery) return true;
-      return (
-        meta.name.toLowerCase().includes(normalizedQuery) ||
-        meta.nativeName.toLowerCase().includes(normalizedQuery) ||
-        code.toLowerCase().includes(normalizedQuery)
-      );
-    }
-  );
 
   return (
     <div
@@ -163,33 +151,6 @@ export const LanguageModal: React.FC<LanguageModalProps> = ({ isOpen, onClose })
             </div>
           </div>
 
-          {/* Tier-2 Registered Worldwide Languages (Architecture Ready) */}
-          {filteredTier2.length > 0 && (
-            <div className="pt-2 border-t border-[#E5ECE9]">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#8A9B97] block mb-2 px-1">
-                Upcoming Worldwide Languages ({filteredTier2.length})
-              </span>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 opacity-60">
-                {filteredTier2.map(([code, meta]) => (
-                  <div
-                    key={code}
-                    className="flex items-center justify-between p-2.5 rounded-xl border border-dashed border-[#DCE3E0] bg-[#F7F8F5]/50 text-[#60706D] text-xs"
-                  >
-                    <div className="flex items-center space-x-2">
-                      <span className="text-lg">{meta.flag}</span>
-                      <div>
-                        <span className="font-medium text-[#334D4A]">{meta.nativeName}</span>
-                        <span className="text-[10px] ml-1 text-[#8A9B97]">({meta.name})</span>
-                      </div>
-                    </div>
-                    <span className="text-[10px] bg-white px-2 py-0.5 rounded border border-[#DCE3E0] font-semibold text-[#60706D]">
-                      Tier 2
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
         </div>
 
         {/* Footer */}
