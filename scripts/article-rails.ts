@@ -195,7 +195,7 @@ export function articleRailsAssets(): string {
       .lw-mobile-toc { display: block; }
       @media (min-width: 64rem) {
         .lw-article-layout {
-          grid-template-columns: 13.5rem minmax(0, 46rem) 15.5rem;
+          grid-template-columns: minmax(11rem, 13.5rem) minmax(0, 46rem) minmax(12.5rem, 15.5rem);
           gap: 1.5rem;
           justify-content: center;
           padding: 0 2rem;
@@ -216,7 +216,7 @@ export function articleRailsAssets(): string {
       }
       @media (min-width: 80rem) {
         .lw-article-layout {
-          grid-template-columns: 14.5rem minmax(0, 46rem) 16.5rem;
+          grid-template-columns: minmax(12rem, 14.5rem) minmax(0, 46rem) minmax(13.5rem, 16.5rem);
           gap: 1.75rem;
         }
       }

@@ -121,7 +121,7 @@ function relatedToolsBlock(section: ContentSection): string {
         <section class="mt-12 bg-[#FFFFFF] border border-[#DCE3E0] p-6">
           <h2 class="text-lg font-bold text-[#102A2E] mb-1">Also see — calculators for this topic</h2>
           <p class="text-sm text-[#60706D] mb-4">Ye bhi dekh lo: run your own numbers, formula shown on every tool page.</p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div class="lw-fluid-grid lw-fluid-grid--lg">
             ${tools
               .map(
                 (t) => `
@@ -239,7 +239,7 @@ function createLifeStagesPage(baseUrl: string): SeoPage {
           </p>
         </header>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="lw-fluid-grid lw-fluid-grid--lg">
           ${LIFE_STAGES.map(
             (stage) => `
           <section id="${stage.id}" class="bg-[#FFFFFF] border border-[#DCE3E0] p-6 shadow-xs">
@@ -379,13 +379,13 @@ function createSectionHubPage(baseUrl: string, section: ContentSection): SeoPage
           </p>
         </section>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+        <div class="lw-fluid-grid">
           ${sorted
             .map(
               (a) => `
             <article class="bg-[#FFFFFF] border border-[#DCE3E0] shadow-xs hover:border-[#167D75] transition-colors flex flex-col overflow-hidden">
               ${(() => { const im = FEATURED_IMAGES[`/${section.slug}/${a.slug}`] ?? FEATURED_IMAGES[`/${section.slug}`]; return im ? `<a href="/${section.slug}/${a.slug}" aria-hidden="true" tabindex="-1"><picture><source type="image/webp" srcset="${im.src.replace(/\.jpg$/, '-768.webp')}" /><img src="${im.src}" alt="" width="768" height="403" loading="lazy" decoding="async" class="lw-card-media" /></picture></a>` : ''; })()}
-              <div class="p-5 flex flex-col flex-1">
+              <div class="p-5 flex flex-col">
               <div>
                 <span class="text-[11px] font-bold text-[#167D75] tracking-wide uppercase">${escapeHtml(a.category)}</span>
                 <h2 class="text-xl font-bold text-[#102A2E] mt-1 mb-3 hover:text-[#167D75]">
@@ -393,7 +393,7 @@ function createSectionHubPage(baseUrl: string, section: ContentSection): SeoPage
                 </h2>
                 <p class="text-sm text-[#60706D] leading-relaxed mb-4">${escapeHtml(a.excerpt)}</p>
               </div>
-              <div class="mt-6 pt-4 border-t border-[#E8ECE9] flex items-center justify-between text-xs font-medium">
+              <div class="mt-4 pt-4 border-t border-[#E8ECE9] flex items-center justify-between text-xs font-medium">
                 <span class="text-[#60706D]">By ${escapeHtml(authorForSectionArticle(section.slug, a.slug, a.authorId).name)} • ${formatDate(a.date)} • ${a.readingMinutes} min read</span>
                 <a href="/${section.slug}/${a.slug}" class="text-[#167D75] font-semibold hover:underline inline-flex items-center space-x-1">
                   <span>Read guide</span>
@@ -413,7 +413,7 @@ function createSectionHubPage(baseUrl: string, section: ContentSection): SeoPage
         <section class="mt-12 bg-[#FFFFFF] border border-[#DCE3E0] p-6">
           <h2 class="text-lg font-bold text-[#102A2E] mb-1">More money-saving guides from across LivWorthy</h2>
           <p class="text-sm text-[#60706D] mb-4">The best tips already living in our budgeting, rent, tax, banking, debt and saving sections — linked here, not duplicated.</p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div class="lw-fluid-grid lw-fluid-grid--lg">
             ${section.crossLinks
               .map(
                 (l) => `
@@ -576,7 +576,7 @@ function createSectionArticlePage(
         ${
           article.heroStats.length > 0
             ? `
-        <section aria-label="Key figures" class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
+        <section aria-label="Key figures" class="lw-fluid-stats mb-8">
           ${article.heroStats
             .map(
               (s) => `

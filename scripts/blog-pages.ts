@@ -155,13 +155,13 @@ export function createBlogPages(baseUrl: string): SeoPage[] {
           </aside>
         </header>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="lw-fluid-grid">
           ${sorted
             .map(
               (p) => `
             <article class="bg-[#FFFFFF] border border-[#DCE3E0] shadow-xs hover:border-[#167D75] transition-colors flex flex-col overflow-hidden">
               ${(() => { const im = FEATURED_IMAGES[`/blog/${p.slug}`] ?? FEATURED_IMAGES['/blog']; return `<a href="/blog/${p.slug}" aria-hidden="true" tabindex="-1"><picture><source type="image/webp" srcset="${im.src.replace(/\.jpg$/, '-768.webp')}" /><img src="${im.src}" alt="" width="768" height="403" loading="lazy" decoding="async" class="lw-card-media" /></picture></a>`; })()}
-              <div class="p-5 flex flex-col flex-1">
+              <div class="p-5 flex flex-col">
               <div>
                 <span class="text-[11px] font-bold text-[#167D75] tracking-wide uppercase">${escapeHtml(p.category)}</span>
                 <h2 class="text-xl font-bold text-[#102A2E] mt-1 mb-3 hover:text-[#167D75]">
@@ -169,7 +169,7 @@ export function createBlogPages(baseUrl: string): SeoPage[] {
                 </h2>
                 <p class="text-sm text-[#60706D] leading-relaxed mb-4">${escapeHtml(p.excerpt)}</p>
               </div>
-              <div class="mt-6 pt-4 border-t border-[#E8ECE9] flex items-center justify-between text-xs font-medium">
+              <div class="mt-4 pt-4 border-t border-[#E8ECE9] flex items-center justify-between text-xs font-medium">
                 <span class="text-[#60706D]">By ${escapeHtml(authorForBlogPost(p.category, p.slug, p.authorId).name)} • ${formatDate(p.date)} • ${p.readingMinutes} min read</span>
                 <a href="/blog/${p.slug}" class="text-[#167D75] font-semibold hover:underline inline-flex items-center space-x-1">
                   <span>Read article</span>
@@ -318,7 +318,7 @@ function createBlogPostPage(baseUrl: string, post: BlogPost, sorted: BlogPost[])
         ${
           post.heroStats.length > 0
             ? `
-        <section aria-label="Key figures" class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
+        <section aria-label="Key figures" class="lw-fluid-stats mb-8">
           ${post.heroStats
             .map(
               (s) => `

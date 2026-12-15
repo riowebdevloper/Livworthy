@@ -27,7 +27,7 @@ export const HomeEditorialShowcase: React.FC = () => {
           </a>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="lw-fluid-grid">
           {/* Report A */}
           <article className="bg-white rounded-xl border border-[#DCE3E0] p-5 flex flex-col justify-between hover:border-[#167D75] transition-all">
             <div>
@@ -140,7 +140,7 @@ export const HomeEditorialShowcase: React.FC = () => {
           </a>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="lw-fluid-grid">
           <article className="bg-white rounded-xl border border-[#DCE3E0] p-5 hover:border-[#167D75] transition-all">
             <span className="text-[11px] font-bold text-[#167D75] uppercase tracking-wider">New York City · US</span>
             <h3 className="text-base font-bold text-[#102A2E] mt-1">

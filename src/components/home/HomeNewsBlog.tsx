@@ -41,7 +41,7 @@ export const HomeNewsBlog: React.FC = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="lw-fluid-grid">
           {news.map((item) => (
             <article
               key={item.id}
@@ -100,7 +100,7 @@ export const HomeNewsBlog: React.FC = () => {
           </a>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="lw-fluid-grid">
           {posts.map((post) => (
             <article
               key={post.slug}
@@ -168,7 +168,7 @@ export const HomeNewsBlog: React.FC = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="lw-fluid-grid lw-fluid-grid--sm">
           {CONTENT_SECTIONS.map((section) => (
             <article
               key={section.slug}

@@ -232,7 +232,7 @@ function createToolsHubPage(baseUrl: string): SeoPage {
         <section class="mb-10">
           <h2 class="text-xl font-bold text-[#102A2E] mb-1"><a href="/${g.section.slug}" class="hover:text-[#167D75]">${escapeHtml(g.section.navLabel)}</a></h2>
           <p class="text-sm text-[#60706D] mb-4">${escapeHtml(g.section.description)}</p>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="lw-fluid-grid lw-fluid-grid--lg">
             ${g.tools
               .map(
                 (t) => `
@@ -461,7 +461,7 @@ function createToolPage(baseUrl: string, tool: ToolDef): SeoPage {
             <h2 class="text-xl sm:text-2xl font-extrabold text-[#102A2E] tracking-tight">You may also <span class="text-[#167D75]">like</span></h2>
           </div>
           <p class="text-sm text-[#60706D] mt-3">Keep exploring — related pages picked for this topic.</p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-5">
+          <div class="lw-fluid-grid mt-5">
             ${tool.relatedGuides
               .slice(0, 3)
               .map(

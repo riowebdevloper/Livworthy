@@ -168,7 +168,7 @@ export function createAuthorPages(baseUrl: string): SeoPage[] {
           <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight">The LivWorthy Editorial Team</h1>
           <p class="mt-3 text-base text-[#60706D] max-w-3xl leading-relaxed">Our guides and articles are written by coverage area, so the person writing about your paycheck is the one who follows paychecks. Every piece is reviewed by <strong class="text-[#102A2E]">${EDITOR.name}</strong>, LivWorthy's ${EDITOR.role.toLowerCase()}, and every figure is sourced at the exact claim — see our <a href="/editorial-policy" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2 hover:decoration-[#167D75]">editorial policy</a>.</p>
         </header>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div class="lw-fluid-grid lw-fluid-grid--lg">
           ${AUTHORS.map(
             (a) => `
           <article class="bg-[#FFFFFF] border border-[#DCE3E0] p-6 hover:border-[#167D75] transition-colors">
@@ -265,7 +265,7 @@ export function createAuthorPages(baseUrl: string): SeoPage[] {
         </header>
         <section>
           <h2 class="text-xl font-bold text-[#102A2E] mb-5">Articles by ${escapeHtml(author.name)} (${articles.length})</h2>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="lw-fluid-grid lw-fluid-grid--lg">
             ${articles
               .map(
                 (a) => `
@@ -390,7 +390,7 @@ export function createFounderPage(baseUrl: string): SeoPage {
         <section class="mb-10">
           <h2 class="text-xl font-bold text-[#102A2E] mb-2">The editorial team I review</h2>
           <p class="text-sm text-[#60706D] leading-relaxed mb-5 max-w-3xl">Articles carry a named byline by coverage area. Bios state coverage and role only — no invented credentials — and the review step is the same for every piece.</p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div class="lw-fluid-grid lw-fluid-grid--lg">
             ${AUTHORS.map(
               (a) => `
             <article class="bg-[#FFFFFF] border border-[#DCE3E0] p-6 hover:border-[#167D75] transition-colors">

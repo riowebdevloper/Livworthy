@@ -102,7 +102,7 @@ export function createLocalizedLongFormPages(baseUrl: string): LocalizedSeoPage[
       });
     };
 
-    const grid = (items: string[]) => `<div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">${items.join('')}</div>`;
+    const grid = (items: string[]) => `<div class="mt-8 lw-fluid-grid">${items.join('')}</div>`;
     const link = (href: string, text: string) => `<a class="p-3 border rounded-lg bg-white hover:border-[#167D75] transition-colors" href="${href}">${esc(text)}</a>`;
 
     // Root localized hub for non-Tier-1

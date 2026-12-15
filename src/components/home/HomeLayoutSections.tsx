@@ -67,7 +67,7 @@ const HOME_TOOLS = [
 /** Life-stage entry cards — first block under the header (mockup order). */
 export const HomeLifeStages: React.FC = () => (
   <section aria-label="Start from your life stage" className="mb-8 sm:mb-10">
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div className="lw-fluid-grid lw-fluid-grid--sm">
       {LIFE_STAGES.map((stage) => (
         <a
           key={stage.href}
@@ -102,7 +102,7 @@ export const HomeToolsGrid: React.FC = () => (
       Every section of finance has its own calculator — verified formulas, method explained on
       each page.
     </p>
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-5">
+    <div className="lw-fluid-grid lw-fluid-grid--sm mt-5">
       {HOME_TOOLS.map((tool) => (
         <article
           key={tool.slug}

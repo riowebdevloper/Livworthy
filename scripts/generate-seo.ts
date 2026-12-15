@@ -577,7 +577,7 @@ export function runSeoGenerator() {
               </a>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="lw-fluid-grid">
               <!-- Report A -->
               <article class="bg-white rounded-2xl border border-[#DCE3E0] p-6 shadow-xs flex flex-col justify-between hover:border-[#167D75] transition-all">
                 <div>
@@ -658,7 +658,7 @@ export function runSeoGenerator() {
               </a>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="lw-fluid-grid">
               <article class="bg-white rounded-xl border border-[#DCE3E0] p-5 shadow-xs hover:border-[#167D75] transition-all">
                 <span class="text-[11px] font-bold text-[#167D75] uppercase tracking-wider">New York City · US</span>
                 <h3 class="text-base font-bold text-[#102A2E] mt-1">
@@ -1891,7 +1891,7 @@ function createDirectoryPages(): SeoPage[] {
         </p>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+      <div class="lw-fluid-grid lw-fluid-grid--sm">
         ${allCountriesList.map((country) => {
           const cap = CapabilityResolver.resolve(country.id);
           const hasTax = cap.hasDedicatedTaxAdapter;
@@ -1969,7 +1969,7 @@ function createDirectoryPages(): SeoPage[] {
         </p>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+      <div class="lw-fluid-grid lw-fluid-grid--sm">
         ${allCitiesList.map((city) => {
           const country = COUNTRIES[city.countryId];
           const countryName = country ? country.name : city.countryId;
@@ -2029,7 +2029,7 @@ function createDirectoryPages(): SeoPage[] {
           The spread is wider than most people expect. Arizona taxes income at a flat 2.5% after a federal-aligned standard deduction, while Virginia's top 5.75% rate starts at just $17,000 of taxable income. Pennsylvania's headline 3.07% looks gentle until Philadelphia's 3.735% resident wage tax lands on top. Colorado replaced its flat tax with graduated brackets in 2027; North Carolina cut its flat rate to 3.49%; Georgia's scheduled cuts depend on revenue tests. None of that is visible in a gross salary offer — which is why every state page here starts from the same $75,000 example, applies 2027 federal parameters, and shows exactly what survives. Compare any two states side by side, then run your own offer through the <a href="/salary-after-tax" class="underline decoration-[#C7D8D4] underline-offset-2 hover:text-[#167D75]">salary-after-tax calculator</a> and check the <a href="/cities" class="underline decoration-[#C7D8D4] underline-offset-2 hover:text-[#167D75]">city pages</a> for the metro you are actually moving to.
         </p>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+      <div class="lw-fluid-grid lw-fluid-grid--sm">
         ${indexableStates.map((st) => `
           <a href="/states/${st.slug}" class="p-5 bg-white border border-[#DCE3E0] hover:border-[#167D75] hover:shadow-sm transition-all block group">
             <span class="font-extrabold text-base text-[#102A2E] group-hover:text-[#167D75] transition-colors block">${st.stateName}</span>
@@ -2079,7 +2079,7 @@ function createDirectoryPages(): SeoPage[] {
       <section class="mb-10">
         <h2 class="text-xl font-extrabold text-[#102A2E] mb-3">2026 salary guides</h2>
         <p class="text-sm text-[#60706D] mb-4 leading-relaxed">These guides were researched and published through 2026. Figures inside carry their own observation dates and sources; where a 2027 figure has since replaced a 2026 one, the current city and state pages show the new number.</p>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="lw-fluid-grid">
           ${POPULAR_GUIDES_LIST.map((g) => `
             <a href="/guides/${g.slug}" class="p-5 bg-white border border-[#DCE3E0] hover:border-[#167D75] hover:shadow-sm transition-all block group">
               <span class="text-xs font-bold uppercase tracking-wider text-[#167D75] block">2026 guide</span>
@@ -2151,7 +2151,7 @@ function createDirectoryPages(): SeoPage[] {
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="lw-fluid-grid">
         ${POPULAR_GUIDES_LIST.map((g) => {
           const city = CITIES[g.cityId];
           const country = COUNTRIES[g.countryId];
@@ -2226,7 +2226,7 @@ function createDirectoryPages(): SeoPage[] {
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="lw-fluid-grid">
         ${COMPARISONS.map((comp) => {
           const cityA = CITIES[comp.cityAId];
           const cityB = CITIES[comp.cityBId];
@@ -3618,7 +3618,7 @@ function renderHomeNewsBlogHtml(): string {
             <span class="text-xs font-bold uppercase tracking-wider text-[#167D75]">News</span>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-[#102A2E] mt-1 tracking-tight">What Changed for Your Paycheck</h2>
             <p class="text-sm text-[#60706D] mt-2 max-w-2xl leading-relaxed">Tax, minimum-wage, and rent news — verified against official sources, and always answered the same way: what does it mean for the money you actually keep?</p>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+            <div class="lw-fluid-grid mt-6">
               ${news.map((n) => `
               <article class="bg-white border border-[#DCE3E0] p-6 shadow-xs">
                 <time datetime="${n.date}" class="text-xs font-semibold text-[#60706D]">${fmt(n.date)}</time>
@@ -3641,7 +3641,7 @@ function renderHomeNewsBlogHtml(): string {
               </div>
               <a href="/blog" class="text-xs sm:text-sm font-semibold text-[#167D75] hover:underline">View all articles →</a>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+            <div class="lw-fluid-grid mt-6">
               ${posts.map((p) => `
               <article class="bg-white border border-[#DCE3E0] p-6 shadow-xs">
                 <div class="flex items-center justify-between text-xs font-semibold text-[#60706D] mb-3">

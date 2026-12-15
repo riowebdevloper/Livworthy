@@ -476,3 +476,46 @@ main section[aria-label='Money calculators'] article:nth-child(4n+4) { animation
   main section[aria-label='Start from your life stage'] a,
   main section[aria-label='Money calculators'] article { animation: none; }
 }
+
+/* ============================================================
+   Fluid auto-optimising layout (Nick, 15 Dec 2026 ~14:32 IST):
+   content zyada ho to section badhe, kam ho to shrink ho jaye.
+   No fixed format forced everywhere. Same palette/design.
+   ============================================================ */
+/* Card grids: auto-fit collapses empty tracks — 2 cards stretch
+   across the row instead of leaving a blank third column, and
+   many cards wrap into more rows. Card height follows content
+   (align start), never stretched to the tallest neighbour. */
+.lw-fluid-grid {
+  display: grid;
+  gap: 1.125rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  align-items: start;
+}
+.lw-fluid-grid--sm { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr)); }
+.lw-fluid-grid--lg { grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); }
+/* Key-figure/stat rows: however many figures exist, they share
+   the row evenly — no empty track when there are 3, not 4. */
+.lw-fluid-stats {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+  align-items: start;
+}
+/* Empty blocks collapse instead of leaving blank boxes/gaps. */
+main section:empty, main aside:empty, .lw-rail-box:empty,
+.lw-article-centre section:empty { display: none; }
+/* Media never forces a fixed box wider/taller than content. */
+main img, main video, .lw-article-centre img { max-width: 100%; height: auto; }
+.lw-card-media { height: auto; }
+/* Fluid type: headings grow/shrink with viewport, one scale. */
+h1:not([class*='text-white']) { font-size: clamp(1.75rem, 1.35rem + 1.7vw, 2.25rem); }
+h2:not([class*='text-white']) { font-size: clamp(1.125rem, 1.02rem + 0.5vw, 1.375rem); }
+footer h2, footer h3, .lw-rail-box h2, #livworthy-header h2 { font-size: 0.75rem; }
+/* Fluid container gutters: shrink on small screens, breathe on
+   large ones, instead of fixed steps. */
+main[class*='max-w-'], main > div[class*='max-w-'] {
+  padding-inline: clamp(1rem, 4vw, 2rem);
+}
+/* Long words/URLs shrink-wrap instead of forcing overflow. */
+.lw-article-centre p, .lw-article-centre li { overflow-wrap: break-word; }
