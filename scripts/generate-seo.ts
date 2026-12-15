@@ -15,7 +15,7 @@ import { SeoPageRenderer } from '../src/lib/seo-renderer';
 import { createBlogPages } from './blog-pages';
 import { BLOG_POSTS } from '../src/data/blog-posts';
 import { createSectionPages } from './section-pages';
-import { createAuthorPages } from './author-pages';
+import { createAuthorPages, createFounderPage } from './author-pages';
 import { AUTHORS } from '../src/data/authors';
 import { createToolPages } from './tool-pages';
 import { createProfessionPages } from './profession-pages';
@@ -838,6 +838,8 @@ export function runSeoGenerator() {
                 <li><a href="/methodology" class="min-h-[24px] py-1 flex items-center hover:text-[#102A2E] underline">Calculation Methodology</a></li>
                 <li><a href="/sources" class="min-h-[24px] py-1 flex items-center hover:text-[#102A2E] underline">Sources & Evidence Registry</a></li>
                 <li><a href="/about" class="min-h-[24px] py-1 flex items-center hover:text-[#102A2E]">About LivWorthy</a></li>
+                <li><a href="/founder" class="min-h-[24px] py-1 flex items-center hover:text-[#102A2E]">Founder — Nick Rio</a></li>
+                <li><a href="/authors" class="min-h-[24px] py-1 flex items-center hover:text-[#102A2E]">Editorial Team</a></li>
                 <li><a href="/editorial-policy" class="min-h-[24px] py-1 flex items-center hover:text-[#102A2E]">Editorial & Verification Policy</a></li>
                 <li><a href="/data-policy" class="min-h-[44px] sm:min-h-[24px] py-2 sm:py-1 flex items-center hover:text-[#102A2E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75] rounded">Data Policy</a></li>
                 <li><a href="/corrections" class="min-h-[44px] sm:min-h-[24px] py-2 sm:py-1 flex items-center hover:text-[#102A2E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75] rounded">Corrections</a></li>
@@ -986,6 +988,7 @@ export function runSeoGenerator() {
   // 2i-bis. Editorial-team author pages (/authors, /authors/<slug>) —
   // bylines rotate by topic; bios state coverage + role only (15 Dec 2026).
   pages.push(...createAuthorPages(BASE_URL));
+  pages.push(createFounderPage(BASE_URL));
 
   // 2j. Calculator tools (/tools + /tools/<slug>), glossary, search,
   // rankings and how-we-make-money (12 Dec 2026 expansion).
@@ -2274,6 +2277,8 @@ function createTransparencyPages(): SeoPage[] {
   const trustLinks = `
         <div class="mt-10 pt-6 border-t border-slate-200 flex flex-wrap gap-4 text-sm font-semibold text-teal-800">
           <a href="/about" class="hover:underline">About LivWorthy →</a>
+          <a href="/founder" class="hover:underline">Founder — Nick Rio →</a>
+          <a href="/authors" class="hover:underline">Editorial Team →</a>
           <a href="/methodology" class="hover:underline">Calculation Methodology →</a>
           <a href="/sources" class="hover:underline">Verified Sources Registry →</a>
           <a href="/editorial-policy" class="hover:underline">Editorial Policy →</a>
@@ -2326,7 +2331,7 @@ function createTransparencyPages(): SeoPage[] {
         <section class="mt-8 p-6 bg-slate-50 border border-slate-200 space-y-3">
           <h2 class="text-xl font-bold text-[#102A2E]">Who runs LivWorthy</h2>
           <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-slate-700">
-            <div><dt class="font-bold text-[#102A2E]">Founder &amp; editor</dt><dd class="mt-1">Nick Rio</dd></div>
+            <div><dt class="font-bold text-[#102A2E]">Founder &amp; editor</dt><dd class="mt-1"><a href="/founder" class="${link}">Nick Rio</a></dd></div>
             <div><dt class="font-bold text-[#102A2E]">Founded</dt><dd class="mt-1">2025</dd></div>
             <div><dt class="font-bold text-[#102A2E]">Headquarters</dt><dd class="mt-1">New York, United States</dd></div>
             <div><dt class="font-bold text-[#102A2E]">Contact</dt><dd class="mt-1"><a href="mailto:contact@livworthy.com" class="${link}">contact@livworthy.com</a> · <a href="/contact" class="${link}">all contact options</a></dd></div>
@@ -3643,6 +3648,7 @@ ${items
     { canonicalUrl: `${BASE_URL}/privacy`, changefreq: 'monthly', priority: 0.6 },
     { canonicalUrl: `${BASE_URL}/cookie-policy`, changefreq: 'monthly', priority: 0.6 },
     { canonicalUrl: `${BASE_URL}/contact`, changefreq: 'monthly', priority: 0.7 },
+    { canonicalUrl: `${BASE_URL}/founder`, changefreq: 'monthly', priority: 0.7 },
     { canonicalUrl: `${BASE_URL}/authors`, changefreq: 'monthly', priority: 0.6 },
     ...AUTHORS.map((a) => ({
       canonicalUrl: `${BASE_URL}/authors/${a.id}`,

@@ -34,9 +34,15 @@ function formatDate(iso: string): string {
   });
 }
 
-/** Straight-edged initials avatar — no circles, no fake photos. */
-export function authorAvatar(author: EditorialAuthor, size = 'w-11 h-11 text-sm'): string {
-  return `<span aria-hidden="true" class="${size} shrink-0 inline-flex items-center justify-center bg-[#167D75] text-white font-bold tracking-wide">${author.initials}</span>`;
+/**
+ * Illustrated B&W avatar (Nick's style reference, 15 Dec 2026: clean light
+ * background, quarter-zip sweater, headshot crop) — flat illustration that
+ * clearly reads as illustration, never a photorealistic face presented as
+ * a real photo. Straight-edged, no circles. Founder keeps initials until
+ * his own photo is approved.
+ */
+export function authorAvatar(author: EditorialAuthor, size = 'w-11 h-11'): string {
+  return `<img src="/images/authors/${author.id}.svg" alt="Illustrated avatar of ${escapeHtml(author.name)}" width="200" height="200" loading="lazy" decoding="async" class="${size} shrink-0 border border-[#DCE3E0] object-cover" />`;
 }
 
 /**
@@ -48,7 +54,7 @@ export function bylineHtml(author: EditorialAuthor): string {
             ${authorAvatar(author)}
             <div class="text-sm leading-snug">
               <span class="block text-[#102A2E]">By <a href="/authors/${author.id}" class="font-bold hover:text-[#167D75] hover:underline">${escapeHtml(author.name)}</a>, LivWorthy Editorial Team</span>
-              <span class="block text-xs text-[#60706D] mt-0.5">${escapeHtml(author.coverage)} · Reviewed by ${EDITOR.name}, ${EDITOR.role}</span>
+              <span class="block text-xs text-[#60706D] mt-0.5">${escapeHtml(author.coverage)} · Reviewed by <a href="/founder" class="font-semibold hover:text-[#167D75] hover:underline">${EDITOR.name}</a>, ${EDITOR.role}</span>
             </div>
           </div>`;
 }
@@ -67,7 +73,9 @@ export function authorSchema(baseUrl: string, author: EditorialAuthor) {
     },
     editor: {
       '@type': 'Person',
+      '@id': `${baseUrl}/founder#person`,
       name: EDITOR.name,
+      url: `${baseUrl}/founder`,
       jobTitle: EDITOR.role,
       worksFor: { '@id': `${baseUrl}/#organization` },
     },
@@ -165,7 +173,7 @@ export function createAuthorPages(baseUrl: string): SeoPage[] {
             (a) => `
           <article class="bg-[#FFFFFF] border border-[#DCE3E0] p-6 hover:border-[#167D75] transition-colors">
             <div class="flex items-center gap-3 mb-3">
-              ${authorAvatar(a, 'w-12 h-12 text-base')}
+              ${authorAvatar(a, 'w-12 h-12')}
               <div>
                 <h2 class="text-lg font-bold text-[#102A2E] leading-tight"><a href="/authors/${a.id}" class="hover:text-[#167D75]">${escapeHtml(a.name)}</a></h2>
                 <p class="text-xs font-semibold text-[#167D75] uppercase tracking-wide mt-0.5">${escapeHtml(a.coverage)}</p>
@@ -245,7 +253,7 @@ export function createAuthorPages(baseUrl: string): SeoPage[] {
         </nav>
         <header class="mb-10 bg-[#FFFFFF] border border-[#DCE3E0] p-6 sm:p-8">
           <div class="flex items-center gap-4">
-            ${authorAvatar(author, 'w-16 h-16 text-xl')}
+            ${authorAvatar(author, 'w-16 h-16')}
             <div>
               <h1 class="text-3xl font-extrabold text-[#102A2E] tracking-tight">${escapeHtml(author.name)}</h1>
               <p class="text-sm font-semibold text-[#167D75] uppercase tracking-wide mt-1">${escapeHtml(author.coverage)}</p>
@@ -294,4 +302,127 @@ export function createAuthorPages(baseUrl: string): SeoPage[] {
   }
 
   return pages;
+}
+
+/**
+ * Founder page (/founder) — Nick Rio, Founder & Editor (Nick, 15 Dec 2026).
+ * Public name is Nick Rio. No invented degree/experience; initials
+ * placeholder until Nick provides his own photo — never anyone else's.
+ */
+export function createFounderPage(baseUrl: string): SeoPage {
+  const url = `${baseUrl}/founder`;
+  const byAuthor = articlesByAuthor();
+  const socials: [string, string][] = [
+    ['YouTube', 'https://www.youtube.com/@livworthyglobal'],
+    ['Instagram', 'https://www.instagram.com/livworthyglobal'],
+    ['Facebook', 'https://www.facebook.com/profile.php?id=61595236532430'],
+    ['Pinterest', 'https://www.pinterest.com/livworthyglobal/'],
+    ['TikTok', 'https://www.tiktok.com/@livworthyglobal'],
+    ['X', 'https://x.com/JamesRio7y'],
+  ];
+  return {
+    relativePath: 'founder/index.html',
+    canonicalUrl: url,
+    title: 'Nick Rio — Founder & Editor of LivWorthy',
+    description:
+      'Nick Rio founded LivWorthy in 2025 to answer one question honestly: what is your salary actually worth after tax, rent and everyday costs? Founder and editor, responsible for editorial review and corrections.',
+    robots: 'index, follow',
+    changefreq: 'monthly',
+    priority: 0.7,
+    structuredData: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
+            { '@type': 'ListItem', position: 2, name: 'Founder', item: url },
+          ],
+        },
+        {
+          '@type': 'ProfilePage',
+          '@id': `${url}#profile`,
+          url,
+          mainEntity: {
+            '@type': 'Person',
+            '@id': `${url}#person`,
+            name: EDITOR.name,
+            url,
+            jobTitle: EDITOR.role,
+            description:
+              'Founder and editor of LivWorthy, a salary and cost-of-living publication founded in 2025 and headquartered in New York, United States.',
+            worksFor: { '@id': `${baseUrl}/#organization` },
+            founderOf: { '@id': `${baseUrl}/#organization` },
+            email: 'contact@livworthy.com',
+            sameAs: socials.map(([, u]) => u),
+            knowsAbout: ['salary after tax', 'cost of living', 'rent affordability', 'relocation'],
+          },
+        },
+      ],
+    },
+    bodyContent: `
+    <div class="min-h-screen bg-[#F7F8F5]">
+      <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+        <nav aria-label="Breadcrumb" class="text-xs text-[#60706D] mb-6">
+          <a href="/" class="hover:text-[#167D75]">Home</a> /
+          <span class="text-[#102A2E] font-semibold">Founder</span>
+        </nav>
+        <header class="mb-10 bg-[#FFFFFF] border border-[#DCE3E0] p-6 sm:p-8">
+          <div class="flex items-center gap-4">
+            <span aria-hidden="true" class="w-20 h-20 shrink-0 inline-flex items-center justify-center bg-[#102A2E] text-white text-2xl font-bold tracking-wide">NR</span>
+            <div>
+              <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight">${EDITOR.name}</h1>
+              <p class="text-sm font-semibold text-[#167D75] uppercase tracking-wide mt-1">${EDITOR.role}, LivWorthy</p>
+              <p class="text-xs text-[#60706D] mt-1">Founded LivWorthy in 2025 · Headquarters: New York, United States</p>
+            </div>
+          </div>
+          <p class="mt-6 text-base text-[#334D4A] leading-relaxed max-w-3xl">I built LivWorthy because a salary figure on its own tells you almost nothing. $100,000 in one city and £75,000 in another can leave you with completely different lives once tax, rent and everyday costs have taken their share — and almost nobody shows that full monthly math in one honest place.</p>
+          <p class="mt-3 text-base text-[#334D4A] leading-relaxed max-w-3xl">So that is what LivWorthy does: calculators and guides that start from your gross pay and follow the money — deductions, rent, bills, food, transport — until what is actually left is clear. Every figure carries its year and a source link at the exact claim. If we cannot verify a number, we do not publish it as fact.</p>
+        </header>
+
+        <section class="mb-10 bg-[#FFFFFF] border border-[#DCE3E0] p-6 sm:p-8">
+          <h2 class="text-xl font-bold text-[#102A2E] mb-3">What I am responsible for</h2>
+          <ul class="list-disc pl-6 space-y-2 text-[15px] text-[#334D4A] leading-relaxed">
+            <li><strong>Editorial review:</strong> every guide and article on LivWorthy is reviewed by me before it publishes, whatever the byline.</li>
+            <li><strong>Figures and corrections:</strong> calculator data, sourcing standards and the public <a href="/corrections" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2 hover:decoration-[#167D75]">corrections log</a> are my responsibility. Spot an error? Email <a href="mailto:corrections@livworthy.com" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2 hover:decoration-[#167D75]">corrections@livworthy.com</a> with the primary source and we will fix it.</li>
+            <li><strong>How we work:</strong> the rules for sourcing, AI assistance and review are set out in the <a href="/editorial-policy" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2 hover:decoration-[#167D75]">editorial policy</a>, and the calculation method in the <a href="/methodology" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2 hover:decoration-[#167D75]">methodology</a>.</li>
+          </ul>
+        </section>
+
+        <section class="mb-10">
+          <h2 class="text-xl font-bold text-[#102A2E] mb-2">The editorial team I review</h2>
+          <p class="text-sm text-[#60706D] leading-relaxed mb-5 max-w-3xl">Articles carry a named byline by coverage area. Bios state coverage and role only — no invented credentials — and the review step is the same for every piece.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            ${AUTHORS.map(
+              (a) => `
+            <article class="bg-[#FFFFFF] border border-[#DCE3E0] p-6 hover:border-[#167D75] transition-colors">
+              <div class="flex items-center gap-3 mb-3">
+                ${authorAvatar(a, 'w-12 h-12')}
+                <div>
+                  <h3 class="text-lg font-bold text-[#102A2E] leading-tight"><a href="/authors/${a.id}" class="hover:text-[#167D75]">${escapeHtml(a.name)}</a></h3>
+                  <p class="text-xs font-semibold text-[#167D75] uppercase tracking-wide mt-0.5">${escapeHtml(a.coverage)}</p>
+                </div>
+              </div>
+              <p class="text-xs font-medium text-[#879895]">${byAuthor.get(a.id)!.length} articles · <a href="/authors/${a.id}" class="text-[#167D75] font-semibold hover:underline">See all →</a></p>
+            </article>`,
+            ).join('')}
+          </div>
+        </section>
+
+        <section class="bg-[#FFFFFF] border border-[#DCE3E0] p-6 sm:p-8">
+          <h2 class="text-xl font-bold text-[#102A2E] mb-3">Contact &amp; follow LivWorthy</h2>
+          <p class="text-sm text-[#60706D] leading-relaxed">Email: <a href="mailto:contact@livworthy.com" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2 hover:decoration-[#167D75]">contact@livworthy.com</a> · <a href="/contact" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2 hover:decoration-[#167D75]">All contact options</a> · <a href="/about" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2 hover:decoration-[#167D75]">About LivWorthy</a></p>
+          <div class="flex flex-wrap gap-2 mt-4 text-sm">
+            ${socials
+              .map(
+                ([n, u]) =>
+                  `<a href="${u}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-slate-100 text-slate-800 font-medium hover:bg-slate-200">${n}</a>`,
+              )
+              .join('')}
+          </div>
+        </section>
+        <div class="mt-12">${newsletterBlock()}</div>
+      </main>
+    </div>`,
+  };
 }
