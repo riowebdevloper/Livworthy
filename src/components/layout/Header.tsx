@@ -43,6 +43,7 @@ const SECTION_NAV = {
     { href: '/health', label: 'Health & Insurance Money' },
     { href: '/education', label: 'Education Money' },
     { href: '/banking', label: 'Banking & Money Tools' },
+    { href: '/money-tips', label: 'Money Tips & Hacks' },
   ],
 };
 

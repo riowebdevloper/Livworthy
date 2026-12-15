@@ -286,6 +286,46 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.livworthy.com/money-tips</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.livworthy.com/money-tips/subscription-audit-cancel-unused-2027</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.livworthy.com/money-tips/cut-grocery-bill-without-eating-worse-2027</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.livworthy.com/money-tips/lower-utility-bills-renters-2027</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.livworthy.com/money-tips/negotiate-salary-raise-2027</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.livworthy.com/money-tips/tax-withholding-w4-refund-trap-2027</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.livworthy.com/money-tips/avoid-bank-fees-overdraft-2027</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.livworthy.com/money-tips/cut-commute-cost-2027</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.livworthy.com/glossary</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

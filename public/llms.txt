@@ -9,7 +9,7 @@ A global income and living intelligence platform that helps people understand wh
 - **Salary Needed:** Deterministic inverse solver computing gross compensation needed to sustain defined living standards and savings goals.
 - **Cost of Living:** Metro-level benchmarks for housing, food, transit, healthcare, and utilities across 39 commercial markets.
 - **City Comparison:** Cross-border purchasing-power and lifestyle equivalence modeling with real-time FX snapshot tracking.
-- **Schema Coverage:** LivWorthy's 42758 schema coverage entries (529 alternateName brand variants, 42229 knowsAbout topics) are divided by topic across the site — tool topics on tool pages, city topics on city pages, guide/blog/section/profession/state/localised topics on their own pages — so each page's structured data matches its subject and no page is heavy. The homepage carries only the light 46-entry brand/entity identity schema (core brand variants and core topics).
+- **Schema Coverage:** LivWorthy's 42766 schema coverage entries (529 alternateName brand variants, 42237 knowsAbout topics) are divided by topic across the site — tool topics on tool pages, city topics on city pages, guide/blog/section/profession/state/localised topics on their own pages — so each page's structured data matches its subject and no page is heavy. The homepage carries only the light 46-entry brand/entity identity schema (core brand variants and core topics).
 - **Job Offer Evaluator:** Multi-currency total compensation evaluator separating cash earnings from non-cash benefits.
 
 ## Algorithmic & Data Governance
@@ -137,6 +137,14 @@ A global income and living intelligence platform that helps people understand wh
 - [Banking & Tools](https://www.livworthy.com/banking) — Banking basics for 2027: account fees, exchange-rate markups, remittance costs and getting paid across borders — education only, no product hype.
   - [Banking Basics in 2027: Account Fees, Currency Conversion and Sending Money Home](https://www.livworthy.com/banking/banking-and-currency-conversion-basics-2027)
   - [Hidden Bank and Card Fees Abroad in 2027: ATM Charges, Foreign Transaction Fees and Conversion Markups](https://www.livworthy.com/banking/hidden-bank-card-fees-abroad-2027)
+- [Money Tips & Hacks](https://www.livworthy.com/money-tips) — Practical money tips and hacks for 2027 through the salary angle: subscription audits, grocery and utility savings, bank fees, commute cost, tax withholding and negotiating a bigger raise — every tip with the actual amount saved, steps and source.
+  - [The 2027 Subscription Audit: Find the $252 a Year You Never Use](https://www.livworthy.com/money-tips/subscription-audit-cancel-unused-2027)
+  - [Cut Your Grocery Bill in 2027 Without Eating Worse: The USDA Math](https://www.livworthy.com/money-tips/cut-grocery-bill-without-eating-worse-2027)
+  - [Lower Utility Bills in 2027: The Renter-Friendly Fixes That Pay](https://www.livworthy.com/money-tips/lower-utility-bills-renters-2027)
+  - [Negotiate a Bigger Raise in 2027: Beat the 3.1% Merit Budget](https://www.livworthy.com/money-tips/negotiate-salary-raise-2027)
+  - [The W-4 Refund Trap in 2027: Get Your Own Money Monthly, Not Yearly](https://www.livworthy.com/money-tips/tax-withholding-w4-refund-trap-2027)
+  - [Avoid Bank Fees in 2027: The Overdraft Settings That Cost $35 a Tap](https://www.livworthy.com/money-tips/avoid-bank-fees-overdraft-2027)
+  - [Cut Your Commute Cost in 2027: What a Mile Really Costs Your Salary](https://www.livworthy.com/money-tips/cut-commute-cost-2027)
 
 ## Profession Salaries After Tax
 - [All Profession Salaries](https://www.livworthy.com/professions) — BLS median pay by profession, converted to take-home, rent share and what is left across 10 verified US states.

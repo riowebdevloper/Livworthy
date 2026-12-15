@@ -364,6 +364,27 @@ function createSectionHubPage(baseUrl: string, section: ContentSection): SeoPage
             .join('')}
         </div>
 
+        ${
+          section.crossLinks && section.crossLinks.length > 0
+            ? `
+        <section class="mt-12 bg-[#FFFFFF] border border-[#DCE3E0] p-6">
+          <h2 class="text-lg font-bold text-[#102A2E] mb-1">More money-saving guides from across LivWorthy</h2>
+          <p class="text-sm text-[#60706D] mb-4">The best tips already living in our budgeting, rent, tax, banking, debt and saving sections — linked here, not duplicated.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            ${section.crossLinks
+              .map(
+                (l) => `
+            <a href="${l.href}" class="block border border-[#DCE3E0] p-5 hover:border-[#167D75]">
+              <span class="block text-sm font-bold text-[#102A2E]">${escapeHtml(l.label)}</span>
+              <span class="block text-xs text-[#60706D] mt-1 leading-relaxed">${escapeHtml(l.note)}</span>
+            </a>`,
+              )
+              .join('')}
+          </div>
+        </section>`
+            : ''
+        }
+
         <section class="mt-12 bg-[#FFFFFF] border border-[#DCE3E0] p-6">
           <h2 class="text-lg font-bold text-[#102A2E] mb-3">Prefer to run your own numbers?</h2>
           <p class="text-sm text-[#60706D] leading-relaxed mb-4">

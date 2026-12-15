@@ -39,6 +39,7 @@ import { TRAVEL_ARTICLES } from './section-articles/travel';
 import { HEALTH_ARTICLES } from './section-articles/health';
 import { EDUCATION_ARTICLES } from './section-articles/education';
 import { BANKING_ARTICLES } from './section-articles/banking';
+import { MONEY_TIPS_ARTICLES } from './section-articles/money-tips';
 
 export interface SectionStat {
   label: string;
@@ -91,6 +92,12 @@ export interface ContentSection {
   /** Topic lines shown on the hub: what this section covers. */
   covers: string[];
   articles: SectionArticle[];
+  /**
+   * Optional curated cross-links to existing guides in other sections,
+   * shown on the hub (Money Tips pillar aggregates relevant guides
+   * instead of duplicating them).
+   */
+  crossLinks?: { label: string; href: string; note: string }[];
 }
 
 export const CONTENT_SECTIONS: ContentSection[] = [
@@ -387,6 +394,35 @@ export const CONTENT_SECTIONS: ContentSection[] = [
       'Getting paid across borders on a salary',
     ],
     articles: BANKING_ARTICLES,
+  },
+  {
+    slug: 'money-tips',
+    navLabel: 'Money Tips & Hacks',
+    heading: 'Money tips & hacks: keep more of the salary you already earn',
+    title: 'Money Tips & Hacks 2027 — Save More of Your Paycheck, With the Math | LivWorthy',
+    description:
+      'Practical money tips and hacks for 2027 through the salary angle: subscription audits, grocery and utility savings, bank fees, commute cost, tax withholding and negotiating a bigger raise — every tip with the actual amount saved, steps and source.',
+    intro: [
+      'Most money tips fail the same test: they never say how much you actually keep. This pillar does the opposite. Every tip here starts from your paycheck — what lands after tax, what rent and bills take back — and shows the exact amount a method saves or earns in a worked example, the step-by-step method, who it works for, and its limits. A subscription audit that recovers $479.76 a year. A grocery system worth about $60 a month. A raise negotiation where 7% instead of the 3.1% merit average is $2,925 a year on a $75,000 salary.',
+      'No generic life hacks, no fake loopholes, no guaranteed-saving claims. If a figure appears, it carries its year and a source link at the claim — USDA food plans, AAA driving costs, IRS and CFPB guidance, employer pay surveys. Tips that already live in our budgeting, rent, tax, banking and saving sections are linked below rather than duplicated, so this hub is the one place to start when the question is simply: how do I keep more of what I earn?',
+    ],
+    covers: [
+      'Paycheck leaks: subscriptions, bank fees and tax withholding fixed',
+      'Everyday bills cut with a system: groceries, utilities, commute',
+      'Earning more from the same job: negotiating a raise above the merit budget',
+      'Rent, debt and saving hacks from the sections that own them, linked in one place',
+    ],
+    articles: MONEY_TIPS_ARTICLES,
+    crossLinks: [
+      { label: 'Why Your Salary Runs Out Before Month-End', href: '/budgeting/why-your-salary-runs-out-before-month-end-2027', note: 'Budgeting — diagnose the leak before you plug it' },
+      { label: 'How to Make a Budget That Works', href: '/budgeting/how-to-make-a-budget-that-works-2027', note: 'Budgeting — the monthly system the tips plug into' },
+      { label: 'January Rent Renewal: Negotiate, Move or Absorb', href: '/rent/january-rent-renewal-negotiate-move-or-absorb-2027', note: 'Rent — negotiation script for your biggest bill' },
+      { label: 'How Much Rent Can You Afford?', href: '/rent/how-much-rent-can-you-afford-2027', note: 'Rent — the 30% rule tested in 6 cities' },
+      { label: 'Hidden Bank and Card Fees Abroad', href: '/banking/hidden-bank-card-fees-abroad-2027', note: 'Banking — foreign transaction and ATM fee traps' },
+      { label: 'Credit Card Minimum Payment Trap', href: '/debt/credit-card-minimum-payment-trap-avalanche-vs-snowball-2027', note: 'Debt — avalanche vs snowball payoff math' },
+      { label: 'Sinking Funds and High-Yield Savings', href: '/saving/sinking-funds-and-high-yield-savings-2027', note: 'Saving — give annual bills their own line' },
+      { label: '2027 Tax Brackets and Your January Paycheck', href: '/tax/2027-tax-brackets-january-paycheck', note: 'Tax — what changes in your first 2027 paycheck' },
+    ],
   },
 ];
 
