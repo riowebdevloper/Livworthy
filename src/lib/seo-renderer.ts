@@ -336,6 +336,18 @@ export class SeoPageRenderer {
                   url: `${BASE_URL}/about`,
                 },
                 mainEntityOfPage: canonicalUrl,
+                ...(page.cityId && CITIES[page.cityId]
+                  ? {
+                      about: {
+                        '@type': 'City',
+                        name: CITIES[page.cityId].name,
+                        url: `${BASE_URL}/cities/${page.cityId}`,
+                        ...(page.countryId && COUNTRIES[page.countryId]
+                          ? { containedInPlace: { '@type': 'Country', name: COUNTRIES[page.countryId].name } }
+                          : {}),
+                      },
+                    }
+                  : {}),
               },
             ]
           : []),

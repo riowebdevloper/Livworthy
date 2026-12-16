@@ -1060,10 +1060,14 @@ export function runSeoGenerator() {
         {
           '@type': 'City',
           name: city.name,
-          containedInPlace: {
-            '@type': 'Country',
-            name: country ? country.name : city.countryId,
-          },
+          url: `${BASE_URL}/cities/${city.id}`,
+          containedInPlace: region
+            ? {
+                '@type': 'State',
+                name: region.name,
+                containedInPlace: { '@type': 'Country', name: country ? country.name : city.countryId },
+              }
+            : { '@type': 'Country', name: country ? country.name : city.countryId },
         },
         ...(cityAfterTaxFaqSchema(city.id) ? [cityAfterTaxFaqSchema(city.id)] : []),
       ],
@@ -1079,7 +1083,7 @@ export function runSeoGenerator() {
           <span>/</span>
           <span class="text-[#1B3A3F] font-bold">${city.name}</span>
         </nav>
-        <h1 class="text-3xl font-extrabold text-[#102A2E]">${city.name} ${hasTax ? 'Income, Tax & Cost of Living Intelligence' : 'Cost of Living & City Intelligence'}</h1>
+        <h1 class="text-3xl font-extrabold text-[#102A2E]">${hasTax ? `Salary After Tax & Cost of Living in ${city.name}` : `Cost of Living & Rent in ${city.name}`}</h1>
         <p class="mt-2 text-[#60706D] leading-relaxed">${hasTax
           ? `Authoritative financial living analysis for ${city.name} (${country ? country.name : city.countryId}). Primary economic metro area: ${city.metroAreaName}. Verified statutory tax schedule: Tax Year ${cap.taxYear || LATEST_STATUTORY_TAX_YEAR}.`
           : `Metropolitan cost of living, rental housing benchmarks, and consumer price analysis for ${city.name} (${country ? country.name : city.countryId}). Metro area: ${city.metroAreaName}.`}</p>
@@ -1128,6 +1132,12 @@ export function runSeoGenerator() {
         </section>
         `}
 
+        ${(() => { const related = Object.values(CITIES).filter((ct) => ct.countryId === city.countryId && ct.id !== city.id).slice(0, 6); return related.length ? `
+        <section class="mt-8">
+          <h2 class="text-xl font-bold text-[#102A2E] mb-3">Compare Salary &amp; Rent in Other ${country ? country.name : ''} Cities</h2>
+          <div class="flex flex-wrap gap-2">${related.map((ct) => `<a href="/cities/${ct.id}" class="px-4 py-2 bg-[#EEF2F0] hover:bg-[#DCE3E0] text-[#1B3A3F] font-medium text-sm transition-colors">${ct.name}</a>`).join('')}</div>
+        </section>` : ''; })()}
+
         <section class="mt-8">
           <h2 class="text-xl font-bold text-[#102A2E] mb-3">Calculators &amp; Decision Tools for ${city.name}</h2>
           <div class="flex flex-wrap gap-2 text-sm">
@@ -1166,11 +1176,11 @@ export function runSeoGenerator() {
       relativePath: `cities/${city.id}/index.html`,
       canonicalUrl: `${BASE_URL}/cities/${city.id}`,
       title: hasTax
-        ? `${city.name} Income, Tax & Cost of Living Intelligence | LivWorthy`
-        : `${city.name} Cost of Living & City Intelligence | LivWorthy`,
+        ? `Salary After Tax & Cost of Living in ${city.name} | LivWorthy`
+        : `Cost of Living & Rent in ${city.name} | LivWorthy`,
       description: hasTax
-        ? `Authoritative living costs, statutory income tax schedules (${cap.taxYear || LATEST_STATUTORY_TAX_YEAR}), and salary benchmarks for ${city.name} (${country ? country.name : city.countryId}).`
-        : `Metropolitan living costs, fair-market rent benchmarks, and consumer expenditure indices for ${city.name} (${country ? country.name : city.countryId}).`,
+        ? `What a salary really leaves you in ${city.name} (${country ? country.name : city.countryId}): take-home pay on verified tax tables (${cap.taxYear || LATEST_STATUTORY_TAX_YEAR}), rent, living costs, and what's left each month.`
+        : `Living costs and rent in ${city.name} (${country ? country.name : city.countryId}): fair-market rent benchmarks, monthly essentials, and what your salary needs to cover.`,
       robots: (hasBespokeCity && !isProvisional) ? 'index, follow' : 'noindex, follow',
       bodyContent: wrapArticleBody(`/cities/${city.id}`, cityBody),
       structuredData: cityStructuredData,
@@ -1200,10 +1210,17 @@ export function runSeoGenerator() {
           ],
         },
         {
+          '@type': 'State',
+          name: st.stateName,
+          url: `${BASE_URL}/states/${st.slug}`,
+          containedInPlace: { '@type': 'Country', name: st.countryName },
+        },
+        {
           '@type': 'WebPage',
           name: `Salary After Tax in ${st.stateName} (${st.tax.taxYear})`,
           url: `${BASE_URL}/states/${st.slug}`,
           description: `What a salary really leaves you in ${st.stateName}: ${st.tax.taxYear} state tax, biweekly take-home pay, ${st.topMetro.name} rent, and what's left each month.`,
+          about: { '@type': 'State', name: st.stateName },
           publisher: { '@id': `${BASE_URL}/#organization` },
         },
       ],
@@ -1220,6 +1237,7 @@ export function runSeoGenerator() {
         <p class="mt-2 text-[#60706D] leading-relaxed">A $${ex.gross.toLocaleString('en-US')} salary in ${st.stateName} takes home about $${Math.round(ex.netMonthly).toLocaleString('en-US')} a month — $${ex.netBiweekly.toFixed(2)} per biweekly paycheck — and after the ${st.topMetro.name} one-bedroom rent benchmark, about $${Math.round(ex.leftAfterRentMonthly).toLocaleString('en-US')} a month is left. Here is the full trace, with sources.</p>
         ${renderStateEditorialHtml(st)}
         ${stateCities.length ? `<section class="mt-8"><h2 class="text-xl font-bold text-[#102A2E] mb-3">Cities in ${st.stateName}</h2><div class="flex flex-wrap gap-2">${stateCities.map((ct) => `<a href="/cities/${ct.id}" class="px-4 py-2 bg-[#EEF2F0] hover:bg-[#DCE3E0] text-[#1B3A3F] font-medium text-sm transition-colors">${ct.name}</a>`).join('')}</div></section>` : ''}
+        ${(() => { const others = Object.values(VERIFIED_STATE_EDITORIAL).filter((o) => o.slug !== st.slug && statePageQualityGate(o).pass); return others.length ? `<section class="mt-8"><h2 class="text-xl font-bold text-[#102A2E] mb-3">Compare Salary After Tax in Other States</h2><div class="flex flex-wrap gap-2">${others.map((o) => `<a href="/states/${o.slug}" class="px-4 py-2 bg-[#EEF2F0] hover:bg-[#DCE3E0] text-[#1B3A3F] font-medium text-sm transition-colors">${o.stateName}</a>`).join('')}</div></section>` : ''; })()}
         <section class="mt-8">
           <h2 class="text-xl font-bold text-[#102A2E] mb-3">Calculators for ${st.stateName}</h2>
           <div class="flex flex-wrap gap-2 text-sm">
@@ -1394,6 +1412,12 @@ export function runSeoGenerator() {
             url: `${BASE_URL}/about`,
           },
           mainEntityOfPage: `${BASE_URL}/guides/${g.slug}`,
+          about: {
+            '@type': 'City',
+            name: city.name,
+            url: `${BASE_URL}/cities/${city.id}`,
+            containedInPlace: { '@type': 'Country', name: country.name },
+          },
         },
       ],
     };
