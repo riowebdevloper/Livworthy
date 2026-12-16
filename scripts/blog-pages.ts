@@ -160,7 +160,7 @@ export function createBlogPages(baseUrl: string): SeoPage[] {
             .map(
               (p) => `
             <article class="bg-[#FFFFFF] border border-[#DCE3E0] shadow-xs hover:border-[#167D75] transition-colors flex flex-col overflow-hidden">
-              ${(() => { const im = FEATURED_IMAGES[`/blog/${p.slug}`] ?? FEATURED_IMAGES['/blog']; return `<a href="/blog/${p.slug}" aria-hidden="true" tabindex="-1"><picture><source type="image/webp" srcset="${im.src.replace(/\.jpg$/, '-768.webp')}" /><img src="${im.src}" alt="" width="768" height="403" loading="lazy" decoding="async" class="lw-card-media" /></picture></a>`; })()}
+              ${(() => { const im = FEATURED_IMAGES[`/blog/${p.slug}`] ?? FEATURED_IMAGES['/blog']; return `<a href="/blog/${p.slug}" aria-hidden="true" tabindex="-1"><picture><source type="image/webp" srcset="${im.src.replace(/\.jpg$/, '-768.webp')}" /><img src="${im.src}" alt="${escapeHtml(p.title)}" width="768" height="403" loading="lazy" decoding="async" class="lw-card-media" /></picture></a>`; })()}
               <div class="p-5 flex flex-col">
               <div>
                 <span class="text-[11px] font-bold text-[#167D75] tracking-wide uppercase">${escapeHtml(p.category)}</span>

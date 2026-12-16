@@ -3597,7 +3597,7 @@ function renderHomeNewsBlogHtml(): string {
             <div class="lw-fluid-grid lw-grid-equal mt-6">
               ${posts.map((p) => { const im = FEATURED_IMAGES[`/blog/${p.slug}`] ?? FEATURED_IMAGES['/blog']; return `
               <article class="lw-card bg-white border border-[#DCE3E0] flex flex-col hover:border-[#167D75] transition-all overflow-hidden">
-                <picture><source type="image/webp" srcset="${im.src.replace(/\.jpg$/, '-768.webp')}" /><img src="${im.src}" alt="" width="768" height="403" loading="eager" decoding="async" class="lw-card-media" /></picture>
+                <picture><source type="image/webp" srcset="${im.src.replace(/\.jpg$/, '-768.webp')}" /><img src="${im.src}" alt="${escapeHtml(p.title)}" width="768" height="403" loading="eager" decoding="async" class="lw-card-media" /></picture>
                 <div class="p-4 flex flex-col flex-1">
                   <div class="flex items-center justify-between text-xs font-semibold text-[#60706D] mb-3">
                     <span class="bg-[#DDF2EC] text-[#0D625B] px-2.5 py-1 uppercase tracking-wider font-bold">${escapeHtml(p.category)}</span>

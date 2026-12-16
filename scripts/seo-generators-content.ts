@@ -742,7 +742,7 @@ const LOCALE_SEO_METADATA: Record<Tier1Locale, {
   },
   es: {
     title: "Calculadora de Salario Neto y Costo de Vida Mundial | LivWorthy",
-    description: "Descubre cuánto rinde tu sueldo en 65 ciudades del mundo tras impuestos oficiales, alquiler HUD y gastos reales.",
+    description: "Descubre cuánto rinde tu sueldo en 65 ciudades del mundo tras impuestos oficiales, alquiler HUD y gastos reales. Calculadoras, guías salariales y datos verificados.",
     h1: "¿Cuánto vale realmente tu salario?",
     directLead: "Respuesta Directa",
     directPassage: "El valor real de un salario no se mide en bruto, sino en el dinero disponible tras impuestos y alquiler. En capitales de alta carga fiscal, las retenciones y la vivienda absorben hasta el 70% del sueldo, mientras que centros sin impuesto sobre la renta retienen un ahorro muy superior.",
@@ -756,7 +756,7 @@ const LOCALE_SEO_METADATA: Record<Tier1Locale, {
   },
   ar: {
     title: "حاسبة الراتب الصافي وتكلفة المعيشة الحقيقية عالمياً | ليف ورثي",
-    description: "احسب القيمة الحقيقية لراتبك بعد خصم الضرائب والإيجار والمصاريف في 65 مدينة عالمية.",
+    description: "احسب القيمة الحقيقية لراتبك بعد خصم الضرائب والإيجار والمصاريف في 65 مدينة عالمية. حاسبات وأدلة رواتب وبيانات موثقة.",
     h1: "ما هي القيمة الفعلية لراتبك بعد الضرائب والمعيشة؟",
     directLead: "إجابة مباشرة",
     directPassage: "لا تُقاس قيمة الراتب بالرقم الإجمالي، بل بما يتبقى بعد خصم الضرائب الإلزامية وإيجار السكن العادل. تتيح مدن الخليج مثل دبي والرياض الاحتفاظ بكامل الدخل تقريباً بفضل الإعفاء الضريبي، بينما تستنزف الضرائب في نيويورك ولندن ما يزيد عن 30% من الراتب.",
@@ -784,7 +784,7 @@ const LOCALE_SEO_METADATA: Record<Tier1Locale, {
   },
   ur: {
     title: "خالص تنخواہ کیلکولیٹر اور دنیا بھر میں رہائشی اخراجات | لِو ورتھی",
-    description: "جانئے ٹیکس کٹوتیوں، کرایہ اور لازمی اخراجات کے بعد 65 عالمی شہروں میں آپ کی تنخواہ کی حقیقی بچت کتنی ہے۔",
+    description: "جانئے ٹیکس کٹوتیوں، کرایہ اور لازمی اخراجات کے بعد 65 عالمی شہروں میں آپ کی تنخواہ کی حقیقی بچت کتنی ہے۔ کیلکولیٹر، تنخواہ گائیڈز اور تصدیق شدہ ڈیٹا۔",
     h1: "آپ کی تنخواہ کی اصل قدر کیا ہے؟",
     directLead: "براہ راست جواب",
     directPassage: "کسی بھی تنخواہ کی اصل قدر اس رقم سے ناپی جاتی ہے جو لازمی انکم ٹیکس اور رہائشی کرایہ ادا کرنے کے بعد ہاتھ میں بچتی ہے۔ لندن اور نیویارک کے مقابلے میں خلیجی ریاستیں بغیر انکم ٹیکس کے نمایاں طور پر زیادہ بچت فراہم کرتی ہیں۔",
@@ -798,7 +798,7 @@ const LOCALE_SEO_METADATA: Record<Tier1Locale, {
   },
   ja: {
     title: "世界の税引後手取り給与・生活費シミュレーター | LivWorthy",
-    description: "法定税金・適正家賃・生活費を差し引いた後、世界65都市での実質的な手取り給与と貯蓄余力をシミュレーション。",
+    description: "法定税金・適正家賃・生活費を差し引いた後、世界65都市での実質的な手取り給与と貯蓄余力をシミュレーション。計算ツール、給与ガイド、検証済みデータ。",
     h1: "あなたの給与の真の価値はいくらですか？",
     directLead: "要約・回答",
     directPassage: "給与の真の価値は、法定税金・社会保険料および住居費を控除した後に残る可処分所得によって決まります。先進国の大都市では税金と家賃が収入の大半を占める一方、所得税ゼロの都市では高い貯蓄率が維持されます。",

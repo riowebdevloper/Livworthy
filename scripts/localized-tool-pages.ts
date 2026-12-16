@@ -799,7 +799,7 @@ export function createLocalizedToolPages(baseUrl: string): ToolSeoPage[] {
           ? TIER1_TOOL_METADATA.en[tool]
           : {
               title: `${dict.nav[getTabNavKey(tool)]} | LivWorthy`,
-              description: `${dict.calculator.heroSubheadline} — ${dict.calculator.heroSupporting}`,
+              description: `${dict.nav[getTabNavKey(tool)]}: ${dict.calculator.heroSubheadline} — ${dict.calculator.heroSupporting}`,
               h1: dict.nav[getTabNavKey(tool)],
               lead: dict.common.evidence,
               passage: `${dict.calculator.heroSubheadline} ${dict.calculator.heroSupporting}`,

@@ -110,7 +110,7 @@ export const HomeToolsGrid: React.FC = () => (
         >
           <picture>
               <source type="image/webp" srcSet={`/images/featured/${tool.img}-768.webp`} />
-              <img src={`/images/featured/${tool.img}.jpg`} alt="" width={768} height={403} loading={i < 4 ? 'eager' : 'lazy'} decoding="async" className="lw-card-media" />
+              <img src={`/images/featured/${tool.img}.jpg`} alt={tool.name} width={768} height={403} loading={i < 4 ? 'eager' : 'lazy'} decoding="async" className="lw-card-media" />
           </picture>
           <div className="p-4">
           <span className="text-[11px] font-bold uppercase tracking-wider text-[#167D75]">Calculator</span>

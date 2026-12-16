@@ -121,7 +121,7 @@ export const HomeNewsBlog: React.FC = () => {
               key={post.slug}
               className="lw-card bg-white border border-[#DCE3E0] flex flex-col hover:border-[#167D75] hover:-translate-y-0.5 transition-all overflow-hidden"
             >
-              {(() => { const im = FEATURED_IMAGES[`/blog/${post.slug}`] ?? FEATURED_IMAGES['/blog']; return (<picture><source type="image/webp" srcSet={im.src.replace(/\.jpg$/, '-768.webp')} /><img src={im.src} alt="" width={768} height={403} loading="eager" decoding="async" className="lw-card-media" /></picture>); })()}
+              {(() => { const im = FEATURED_IMAGES[`/blog/${post.slug}`] ?? FEATURED_IMAGES['/blog']; return (<picture><source type="image/webp" srcSet={im.src.replace(/\.jpg$/, '-768.webp')} /><img src={im.src} alt={post.title} width={768} height={403} loading="eager" decoding="async" className="lw-card-media" /></picture>); })()}
               <div className="p-4 flex flex-col flex-1">
               <div>
                 <div className="flex items-center justify-between text-xs font-semibold text-[#60706D] mb-3">
