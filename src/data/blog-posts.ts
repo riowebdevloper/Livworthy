@@ -1718,6 +1718,344 @@ export const BLOG_POSTS: BlogPost[] = [
       "kind": "guide"
     }
   ]
+},
+{
+  "slug": "january-2027-paycheck-three-changes",
+  "title": "Your January 2027 Paycheck: 3 Changes, and Who Actually Keeps More",
+  "description": "Three 2027 changes hit US paychecks in January: a bigger standard deduction and wider tax brackets, a higher Social Security wage base, and a $25,500 401(k) limit. Here is what each is worth in real dollars, and who pays more.",
+  "excerpt": "Your January 2027 paycheck changes in three places at once. Most workers keep a little more from tax, high earners pay a little more Social Security tax, and savers get $1,000 more 401(k) room. The honest amounts are small — here they are.",
+  "date": "2026-12-16",
+  "category": "Salary Basics",
+  "readingMinutes": 7,
+  "heroStats": [
+    {
+      "label": "Standard deduction 2027 (single)",
+      "value": "$16,600",
+      "note": "Up $500 from 2026; $33,200 joint"
+    },
+    {
+      "label": "Social Security wage base 2027",
+      "value": "$192,300",
+      "note": "Up from $184,500 — high earners pay more"
+    },
+    {
+      "label": "401(k) limit 2027",
+      "value": "$25,500",
+      "note": "Up $1,000 from 2026 (IRS Notice 2026-66)"
+    },
+    {
+      "label": "Extra SS tax at the cap",
+      "value": "Up to $483.60",
+      "note": "6.2% of the extra $7,800 of wages taxed"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "In short",
+      "paragraphs": [
+        "Three separate 2027 updates land on the same January paycheck, and they do not all point the same way. Two help you keep or shelter a little more. One quietly takes a little more from higher earners."
+      ],
+      "bullets": [
+        "Tax: the standard deduction rises to $16,600 single and $33,200 joint for 2027, and every bracket widens by roughly 3.2%. Most workers keep slightly more.",
+        "Social Security: tax now applies to wages up to $192,300, not $184,500. Earn above the old cap and you pay up to $483.60 more in 2027.",
+        "401(k): you can defer up to $25,500 in 2027, $1,000 more than 2026. That is room to save, not a raise — your take-home falls if you use it.",
+        "None of this is life-changing money. Together they are worth checking once, in January, against your first payslip of the year."
+      ]
+    },
+    {
+      "heading": "The strategy: read January's payslip line by line",
+      "paragraphs": [
+        "Most people compare only the final deposit. That hides which change did what — and January is exactly when a wrong withholding or a forgotten 401(k) percentage hides inside a slightly different number.",
+        "So compare three lines against your last December payslip: federal tax withheld, Social Security tax, and your retirement deferral. Each maps to one change below. Our [guide to reading a payslip](/salary) walks through every line, and the [2027 tax brackets guide](/tax/2027-tax-brackets-january-paycheck) covers the bracket tables in full."
+      ]
+    },
+    {
+      "heading": "Change 1: bigger standard deduction, wider brackets",
+      "paragraphs": [
+        "For tax year 2027 the [IRS set the standard deduction at $16,600 for single filers, $33,200 for married couples filing jointly and $24,925 for heads of household](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts), up $500, $1,000 and $775 from 2026. The seven rates stay the same — 10% to 37% — but the income ranges widen by about 3.2%, so a little more of your pay is taxed at lower rates. The 22% rate for single filers now starts above $52,025 of taxable income, and 24% above $109,125, per Revenue Procedure 2026-35.",
+        "What is that worth? The extra $500 of deduction alone saves a single filer $60 a year in the 12% bracket, $110 in the 22% bracket and $120 at 24%. A joint filer saving on the extra $1,000 doubles those figures. Wider brackets add a second, smaller saving on top. Honest framing: this is roughly $5 to $20 a month for most workers — real money, not a raise.",
+        "One timing trap: these are 2027 figures for income you earn in 2027, reported on returns filed in 2028. The return you file in early 2027 still uses 2026 numbers. Your January withholding, though, should already reflect the new tables — which is why the payslip check matters."
+      ]
+    },
+    {
+      "heading": "Change 2: Social Security taxes more of a high salary",
+      "paragraphs": [
+        "The [Social Security Administration's 2027 fact sheet](https://www.ssa.gov/cola/factsheets/2027.html) puts the taxable wage base at $192,300 for 2027, up from $184,500. Wages above the base escape the 6.2% Social Security tax; wages below it do not. Raising the base means an extra $7,800 of a high salary gets taxed.",
+        "If you earn $184,500 or less, nothing changes for you here. If you earn at or above $192,300, you pay the maximum extra: 6.2% of $7,800, which is $483.60 across the year — about $40 a month, spread over the paychecks until you hit the new cap. Earn in between and your extra tax is 6.2% of whatever sits above $184,500.",
+        "The same announcement raised benefits: the 2027 cost-of-living adjustment is 3.6%, taking the average retired worker from $2,095 to $2,170 a month. Workers fund that through exactly this wage-base rise, which is the honest trade behind the headline."
+      ]
+    },
+    {
+      "heading": "Change 3: $1,000 more 401(k) room",
+      "paragraphs": [
+        "The [IRS raised the 401(k) employee deferral limit to $25,500 for 2027](https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500), up from $24,500, in Notice 2026-66. The same limit covers 403(b), governmental 457 and Thrift Savings Plan deferrals. The catch-up for workers 50 and over rises to $8,500, and the IRA limit stays $7,500.",
+        "Using the extra room is a choice, not an automatic gain. Deferring the extra $1,000 pre-tax in the 22% bracket cuts your 2027 tax by $220, but your take-home pay falls by $780 across the year — about $30 less per biweekly paycheck. That is usually a good trade if your budget has slack, and a bad one if it pushes spending onto a credit card.",
+        "If you already max out, raise your deferral percentage in January rather than December: spread over 26 paychecks, the extra $1,000 is about $38.46 per paycheck, and you keep capturing any employer match all year."
+      ]
+    },
+    {
+      "heading": "Worked example: three workers, three Januarys",
+      "paragraphs": [
+        "Maya earns $75,000, single, in the 22% bracket. Her extra $500 deduction saves $110 of tax in 2027, and wider brackets save a little more. She earns below the Social Security cap, so that change does not touch her. Net effect: roughly $10 a month more kept.",
+        "Daniel earns $210,000, single. He gets the same $110 deduction saving, plus a slightly bigger bracket benefit — then pays the full $483.60 of extra Social Security tax because his salary clears the new $192,300 base. Net effect: he pays more in 2027 than 2026 on the same salary, by a few hundred dollars.",
+        "Priya earns $120,000 and maxes her 401(k). She raises her deferral to use the new $25,500 limit. Her January deposit drops by about $30 per paycheck, her taxable income drops by $1,000, and her retirement account gains the full extra amount plus any match. Same paycheck rules, three different outcomes — which is why averages mislead and your own lines matter. Run your version in our [salary after tax calculator](/salary-after-tax) before January payroll closes."
+      ]
+    },
+    {
+      "heading": "The January check, step by step",
+      "paragraphs": [
+        "Five minutes, once, in this order:"
+      ],
+      "bullets": [
+        "Step 1 — Compare federal withholding on your first January payslip with December's. A small drop is expected; a jump means your W-4 or payroll table needs a look. Tip: our [W-4 withholding guide](/money-tips/tax-withholding-w4-refund-trap-2027) shows the refund-trap math.",
+        "Step 2 — If you earn above $184,500, expect Social Security tax to run about $483.60 longer into the year before it stops at the cap.",
+        "Step 3 — Decide on the extra $1,000 of 401(k) room now, while it can spread over every paycheck. Check the employer match first — that is the only guaranteed return on the page.",
+        "Step 4 — If your filing status, second job or side income changed, update your W-4 in January, not at tax time."
+      ]
+    },
+    {
+      "heading": "Who keeps more, who pays more",
+      "paragraphs": [
+        "The pattern across all three changes:"
+      ],
+      "table": {
+        "headers": [
+          "Worker",
+          "Tax change",
+          "Social Security",
+          "401(k) choice",
+          "Net direction"
+        ],
+        "rows": [
+          [
+            "$75,000 single",
+            "Keeps ~$110+/yr",
+            "No change",
+            "Optional",
+            "Keeps a little more"
+          ],
+          [
+            "$210,000 single",
+            "Keeps ~$110+/yr",
+            "Pays $483.60 more",
+            "Optional",
+            "Pays a few hundred more"
+          ],
+          [
+            "$120,000 max saver",
+            "Keeps ~$110+/yr",
+            "No change",
+            "Defers $1,000 more",
+            "Less take-home, more saved"
+          ],
+          [
+            "Retiree on benefits",
+            "—",
+            "COLA +3.6% (~$75/mo)",
+            "—",
+            "Keeps ~$68.50 after Part B rise"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Frequently asked questions",
+      "paragraphs": [
+        "When do the 2027 tax figures apply? To income earned in 2027, reported on returns generally filed in 2028. January 2027 withholding should already use the new tables, even though the return you file in early 2027 uses 2026 figures.",
+        "How much is the bigger standard deduction worth? A single filer saves $60 a year at a 12% marginal rate, $110 at 22% and $120 at 24% from the extra $500 alone. Joint filers save double on their extra $1,000. Wider brackets add a smaller extra saving.",
+        "Who pays more Social Security tax in 2027? Only workers earning above the old $184,500 wage base. At or above the new $192,300 base, the extra tax is capped at $483.60 for the year. Earn less than $184,500 and this change does not affect you.",
+        "Should I use the extra $1,000 of 401(k) room? If your budget has slack and you capture the full employer match, usually yes: at 22% it saves $220 of tax while $1,000 goes into retirement. If it forces card borrowing, fix that first — the interest costs more than the tax saved.",
+        "Is any of this a pay rise? No. It is inflation adjustment: deductions, brackets, the wage base and savings limits all moved with prices. Keeping a little more than last year is not the same as getting ahead of inflation."
+      ]
+    }
+  ],
+  "callout": {
+    "title": "The one-line version",
+    "text": "January 2027: most workers keep about $5–$20 a month more from tax, earners above $184,500 pay up to $483.60 more Social Security tax, and savers get $1,000 more 401(k) room — check the three lines on your first payslip."
+  },
+  "related": [
+    {
+      "label": "2027 Tax Brackets and Your January Paycheck",
+      "href": "/tax/2027-tax-brackets-january-paycheck",
+      "kind": "guide"
+    },
+    {
+      "label": "Salary After Tax Calculator",
+      "href": "/salary-after-tax",
+      "kind": "calculator"
+    },
+    {
+      "label": "Salary & Take-Home Guides",
+      "href": "/salary",
+      "kind": "guide"
+    }
+  ]
+},
+{
+  "slug": "canada-newcomer-toronto-salary-reality-2027",
+  "title": "Moving to Canada in 2027? The Toronto Salary Reality Behind the PR Dream",
+  "description": "Canada permanent residence is only half the plan — the salary has to carry Toronto rent. CA$100,000 is CA$6,184 a month take-home, a new one-bedroom lease averages CA$2,382, and about CA$2,056 a month can reach savings. Here is the honest math.",
+  "excerpt": "Plenty of people plan the move to Canada around immigration points and never run the rent math. In Toronto, a newcomer signing a new lease faces CA$2,382 a month — not the CA$1,750 existing tenants pay. That gap decides whether CA$100K feels rich or tight.",
+  "date": "2026-12-16",
+  "category": "Cost of Living",
+  "readingMinutes": 7,
+  "heroStats": [
+    {
+      "label": "CA$100,000 take-home (Toronto)",
+      "value": "CA$6,184 / month",
+      "note": "After federal + Ontario tax, CPP and EI"
+    },
+    {
+      "label": "New 1-bed lease (Toronto)",
+      "value": "CA$2,382 / month",
+      "note": "TRREB Q3 2026, City of Toronto condo leases"
+    },
+    {
+      "label": "Existing tenants pay",
+      "value": "~CA$1,750 / month",
+      "note": "CMHC average — not the newcomer price"
+    },
+    {
+      "label": "Left for savings",
+      "value": "~CA$2,056 / month",
+      "note": "After rent and everyday costs, single earner"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "In short",
+      "paragraphs": [
+        "A move to Canada runs on two approvals: immigration's and your budget's. This article covers only the second one — what a Toronto salary actually leaves after tax and rent in 2027 — because that is the part people skip."
+      ],
+      "bullets": [
+        "CA$100,000 in Toronto is about CA$6,184 a month take-home after federal and Ontario tax plus CPP and EI deductions.",
+        "A newcomer signing a new one-bedroom condo lease faces about CA$2,382 a month (TRREB, Q3 2026) — roughly 39% of that take-home pay.",
+        "Existing purpose-built tenants average about CA$1,750 (CMHC). Budgeting on that figure as a newcomer understates rent by CA$632 a month.",
+        "After rent and everyday costs, a single earner on CA$100K can keep about CA$2,056 a month — a strong savings rate, if the salary is real."
+      ]
+    },
+    {
+      "heading": "The strategy: budget on the newcomer lease, not the average rent",
+      "paragraphs": [
+        "Search \"average rent Toronto\" and you will find numbers built from people who signed leases years ago. Those averages are true and useless for someone landing in 2027. You will sign at today's new-lease price, so that is the only rent figure your plan should use.",
+        "The Toronto Regional Real Estate Board's [Q3 2026 rental report](https://trreb.ca/wp-content/files/market-stats/rental-reports/rental_report_Q3-2026.pdf) puts the average one-bedroom condo lease in the City of Toronto at CA$2,382 a month, with two-bedrooms at CA$3,198 and studios at CA$1,935. Set that against the CMHC average of about CA$1,750 for existing purpose-built tenants and the newcomer penalty is CA$632 a month — CA$7,584 a year — before you have bought a single grocery."
+      ]
+    },
+    {
+      "heading": "Know before you decide: what Canadian pay actually looks like",
+      "paragraphs": [
+        "Anchor expectations to the whole labour market, not the offers shared in expat groups. [Statistics Canada's Survey of Employment, Payrolls and Hours](https://www150.statcan.gc.ca/n1/daily-quotidien/261126/dq261126a-eng.htm?) put average weekly earnings at CA$1,357.92 in September 2026, up 3.3% year over year. Across 52 weeks that is about CA$70,612 a year gross — the average across all employees, full-time and part-time, including overtime.",
+        "Sector matters more than the national average. Professional, scientific and technical services averaged CA$1,940.86 a week in the same release — about CA$100,925 a year — while health care and social assistance averaged CA$1,191.01. A CA$100K Toronto offer is therefore a strong professional salary, not a starting point most newcomers should assume. Plan the move on the salary you can evidence, then treat anything above it as upside."
+      ]
+    },
+    {
+      "heading": "Worked example: CA$100,000 in Toronto, month by month",
+      "paragraphs": [
+        "Start with what lands. CA$100,000 gross becomes about CA$74,206 a year after tax and payroll deductions — CA$6,184 a month, an effective deduction rate of about 25.8%. Our [full Toronto CA$100K guide](/guides/toronto-100k) shows the deduction-by-deduction build.",
+        "Rent takes CA$2,382 of that, about 39% — above the old 30% rule, which almost no new lease in a major city satisfies on a single income. Everyday costs in the standard single-person basket — groceries, transit, utilities, phone, the ordinary month — come to roughly CA$1,746. That leaves about CA$2,056 a month for savings, roughly CA$24,672 a year.",
+        "Compare the same salary budgeted on the existing-tenant rent: CA$1,750 instead of CA$2,382 would leave about CA$2,688 a month. The CA$632 difference is the whole newcomer story — it is also why two people on identical Toronto salaries describe completely different lives. One signed years ago; the other signed this year. Run your own offer through the [salary after tax calculator](/salary-after-tax) and our [is CA$100,000 a good salary in Toronto](/blog/is-100000-good-salary-in-toronto) breakdown before you accept."
+      ]
+    },
+    {
+      "heading": "Where the plan usually breaks",
+      "paragraphs": [
+        "Three places, in order. First, the first-year cash rhythm: deposit, first and last month, furniture, winter clothing, credential assessments and months of job search all land before the salary does. The monthly math can be sound while the landing fund is too small — arrive with several months of rent in reserve, not several weeks.",
+        "Second, household shape. The CA$2,056 savings line assumes one earner in a one-bedroom. A partner not yet working and a two-bedroom at CA$3,198 cuts the remainder hard: rent alone becomes about 52% of take-home. Couples where both partners earn flip the picture completely, which is why the second income matters more than a small raise on the first.",
+        "Third, assuming the offer. Canadian experience requirements, licensing for regulated professions and a slower first job search are real costs that never appear in salary calculators. None of that makes the move a bad idea — it makes the evidence-based salary, not the hoped-for one, the right planning number."
+      ]
+    },
+    {
+      "heading": "The newcomer budget check, step by step",
+      "paragraphs": [
+        "Before you commit to the move, run these in order:"
+      ],
+      "bullets": [
+        "Step 1 — Evidence your salary. Use real postings and the Statistics Canada sector averages above, not group-chat figures. Tip: if your sector averages near CA$1,358 a week nationally, a CA$100K plan needs a specific reason.",
+        "Step 2 — Convert gross to take-home for Ontario. CA$100,000 is CA$6,184 a month; scale your offer the same way with the calculator.",
+        "Step 3 — Price the newcomer lease for the unit size you will actually sign: CA$1,935 studio, CA$2,382 one-bedroom, CA$3,198 two-bedroom (TRREB Q3 2026).",
+        "Step 4 — Subtract everyday costs and check the remainder honestly. If savings go negative on your evidenced salary, change the city, the unit or the timing — not the arithmetic.",
+        "Step 5 — Fund the landing separately: deposit, first and last month, setup costs and a job-search buffer, on top of the monthly budget."
+      ]
+    },
+    {
+      "heading": "Toronto newcomer math at a glance",
+      "paragraphs": [
+        "The same CA$100,000 salary under three rent realities:"
+      ],
+      "table": {
+        "headers": [
+          "Scenario",
+          "Rent / month",
+          "Share of take-home",
+          "Left after rent + everyday costs"
+        ],
+        "rows": [
+          [
+            "New 1-bed lease (TRREB Q3 2026)",
+            "CA$2,382",
+            "~39%",
+            "~CA$2,056 / month"
+          ],
+          [
+            "Existing tenant average (CMHC)",
+            "CA$1,750",
+            "~28%",
+            "~CA$2,688 / month"
+          ],
+          [
+            "New 2-bed lease, one income",
+            "CA$3,198",
+            "~52%",
+            "~CA$1,240 / month"
+          ],
+          [
+            "Studio, new lease (TRREB Q3 2026)",
+            "CA$1,935",
+            "~31%",
+            "~CA$2,503 / month"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "A note on immigration itself",
+      "paragraphs": [
+        "This article deliberately says nothing about eligibility, points, draws or timelines. Immigration rules change, they depend on your personal profile, and no salary article can promise an outcome. Use official Government of Canada sources for the immigration side, and treat anyone guaranteeing permanent residence — for a fee or otherwise — as a red flag.",
+        "What the money side can promise is narrower and more useful: if the salary is real and the lease is priced as a newcomer, Toronto on CA$100K leaves about CA$2,056 a month. That is a plan that survives contact with January. Build the move on numbers like those, and the dream has a budget underneath it."
+      ]
+    },
+    {
+      "heading": "Frequently asked questions",
+      "paragraphs": [
+        "Is CA$100,000 a good salary in Toronto in 2027? Yes, for a single earner: about CA$6,184 a month take-home, roughly CA$2,382 for a new one-bedroom lease, and about CA$2,056 a month left after everyday costs. For a family on one income in a two-bedroom, it is workable but much tighter.",
+        "Why is my rent higher than the Toronto average I found online? Averages include long-standing tenants. CMHC puts existing purpose-built tenants at about CA$1,750 for a one-bedroom, while new condo leases averaged CA$2,382 in Q3 2026 (TRREB). Newcomers sign at the new-lease price.",
+        "What does the average Canadian actually earn? Statistics Canada put average weekly earnings at CA$1,357.92 in September 2026, up 3.3% year over year — about CA$70,612 across 52 weeks, gross, across all employees including part-time. Professional and technical services averaged about CA$1,940.86 a week.",
+        "How much should I save before moving? Beyond immigration and travel costs, hold the landing fund separately: first and last month's rent, deposit, setup costs and several months of living expenses while the first job settles. On a CA$2,382 lease, rent alone for a three-month buffer is about CA$7,146.",
+        "Does a good salary guarantee permanent residence? No. Salary and immigration eligibility are separate questions, rules change, and outcomes depend on your profile. Check official Government of Canada sources for immigration, and be wary of anyone guaranteeing a result."
+      ]
+    }
+  ],
+  "callout": {
+    "title": "The one-line version",
+    "text": "Toronto newcomer math: CA$100K is CA$6,184 a month take-home, a new one-bedroom lease is CA$2,382 (not the CA$1,750 existing tenants pay), and about CA$2,056 a month can reach savings — budget on the newcomer lease."
+  },
+  "related": [
+    {
+      "label": "Living on CA$100K in Toronto",
+      "href": "/guides/toronto-100k",
+      "kind": "guide"
+    },
+    {
+      "label": "Salary After Tax Calculator",
+      "href": "/salary-after-tax",
+      "kind": "calculator"
+    },
+    {
+      "label": "Is CA$100,000 a Good Salary in Toronto?",
+      "href": "/blog/is-100000-good-salary-in-toronto",
+      "kind": "guide"
+    }
+  ]
 }
 ];
 

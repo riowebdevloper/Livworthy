@@ -39,6 +39,14 @@ export const FEATURED_IMAGES: Record<string, FeaturedImage> = {
     'blog-index.jpg',
     'The LivWorthy Blog — salary, tax and cost of living explained in plain English with verified figures'
   ),
+  '/blog/january-2027-paycheck-three-changes': img(
+    'blog-gross-vs-net-salary.jpg',
+    'Your January 2027 paycheck: standard deduction $16,600 single, Social Security wage base $192,300 and a $25,500 401(k) limit — what changes and who keeps more'
+  ),
+  '/blog/canada-newcomer-toronto-salary-reality-2027': img(
+    'guide-toronto-100k.jpg',
+    'Toronto skyline and the CN Tower at dusk — newcomer salary reality: CA$100,000 is CA$6,184 a month take-home against CA$2,382 new-lease rent'
+  ),
   '/blog/gross-vs-net-salary-explained': img(
     'blog-gross-vs-net-salary.jpg',
     'Gross vs net salary: what your offer letter is not telling you — a $100K salary in New York City is $5,894 a month take-home'

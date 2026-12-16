@@ -25,6 +25,58 @@ export interface NewsItem {
 
 export const NEWS_ITEMS: NewsItem[] = [
 {
+  "id": "uk-real-pay-flat-ons-2026-12-16",
+  "headline": "UK pay growth slows to 3.4% — and after inflation, real pay is flat",
+  "date": "2026-12-16",
+  "summary": "The ONS reported on 15 December that regular pay grew 3.4% year over year in August–October 2026, down from 3.6%, with private-sector pay up 3.0% and public-sector pay up 4.7%. After inflation, regular pay was flat against CPI (0.0%) and down 0.2% against CPIH. The ONS also flagged that an HMRC payroll-data issue may have understated pay growth by about 0.2 points during 2026.",
+  "salaryAngle": "What it means for your salary: a 3.4% raise that only matches prices leaves your month exactly where it was. Against London rent of £1,774 a month for a typical one-bedroom, flat real pay means the rent share does not shrink — your next real gain has to come from a bigger raise, a cheaper lease, or both.",
+  "sourceName": "Office for National Statistics (Average weekly earnings, December 2026)",
+  "sourceUrl": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/bulletins/averageweeklyearningsingreatbritain/latest",
+  "internalLink": {
+    "label": "Guide: Living on £75K in London",
+    "url": "/guides/london-75k"
+  }
+},
+{
+  "id": "us-2027-standard-deduction-brackets-2026-12-16",
+  "headline": "2027 standard deduction rises to $16,600 single, $33,200 joint — brackets widen ~3.2%",
+  "date": "2026-12-16",
+  "summary": "The IRS inflation adjustments for tax year 2027 (Revenue Procedure 2026-35) set the standard deduction at $16,600 for single filers, $33,200 for married couples filing jointly and $24,925 for heads of household, up $500, $1,000 and $775. The seven rates stay at 10% to 37%, with every bracket range widened by about 3.2%. The figures apply to 2027 income, reported on returns filed in 2028.",
+  "salaryAngle": "What it means for your salary: the extra $500 deduction alone is worth $60 a year at a 12% marginal rate, $110 at 22% and $120 at 24% for a single filer — roughly $5 to $10 a month, with wider brackets adding a little more. January withholding should already reflect the new tables.",
+  "sourceName": "Internal Revenue Service (IR-2026-133 / Rev. Proc. 2026-35)",
+  "sourceUrl": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+  "internalLink": {
+    "label": "Your January 2027 paycheck: 3 changes",
+    "url": "/blog/january-2027-paycheck-three-changes"
+  }
+},
+{
+  "id": "us-401k-limit-25500-2027-2026-12-16",
+  "headline": "401(k) limit rises to $25,500 for 2027 — $1,000 more room from January",
+  "date": "2026-12-16",
+  "summary": "The IRS raised the employee 401(k) deferral limit to $25,500 for 2027, up from $24,500, in Notice 2026-66; the same limit covers 403(b), governmental 457 and Thrift Savings Plan deferrals. The age-50 catch-up rises to $8,500, the 60–63 catch-up is $11,750, and the IRA limit stays $7,500.",
+  "salaryAngle": "What it means for your salary: using the extra $1,000 pre-tax at a 22% marginal rate saves $220 of tax but cuts take-home by $780 across the year — about $30 per biweekly paycheck. Worth it with budget slack and a full employer match; not worth funding from a credit card.",
+  "sourceName": "Internal Revenue Service (IR-2026-136 / Notice 2026-66)",
+  "sourceUrl": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500",
+  "internalLink": {
+    "label": "Your January 2027 paycheck: 3 changes",
+    "url": "/blog/january-2027-paycheck-three-changes"
+  }
+},
+{
+  "id": "canada-average-weekly-earnings-september-2026-12-16",
+  "headline": "Canada average weekly earnings CA$1,357.92, up 3.3% — the newcomer reality check",
+  "date": "2026-12-16",
+  "summary": "Statistics Canada's Survey of Employment, Payrolls and Hours put average weekly earnings at CA$1,357.92 in September 2026, up 0.5% on the month and 3.3% year over year. Professional, scientific and technical services averaged CA$1,940.86 a week; health care and social assistance averaged CA$1,191.01. The next payroll release, covering October, is scheduled for 23 December.",
+  "salaryAngle": "What it means for your salary: CA$1,357.92 a week is about CA$70,612 a year gross across all employees — the honest anchor for anyone planning a move to Canada. A CA$100K Toronto salary is a strong professional outcome (about CA$6,184 a month take-home), not the default starting point.",
+  "sourceName": "Statistics Canada (SEPH, September 2026)",
+  "sourceUrl": "https://www150.statcan.gc.ca/n1/daily-quotidien/261126/dq261126a-eng.htm?",
+  "internalLink": {
+    "label": "Canada newcomer Toronto salary reality 2027",
+    "url": "/blog/canada-newcomer-toronto-salary-reality-2027"
+  }
+},
+{
   "id": "hmrc-christmas-seasonal-pay-check-2026-12-14",
   "headline": "Working Christmas shifts? HMRC says check your pay — £12.71 floor now, £13.21 in April 2027",
   "date": "2026-12-14",
