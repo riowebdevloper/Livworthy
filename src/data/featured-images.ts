@@ -39,6 +39,14 @@ export const FEATURED_IMAGES: Record<string, FeaturedImage> = {
     'blog-index.jpg',
     'The LivWorthy Blog — salary, tax and cost of living explained in plain English with verified figures'
   ),
+  '/blog/berlin-80000-salary-2027-january-changes': img(
+    'guide-berlin-80k.jpg',
+    'Berlin skyline — €80,000 in Berlin in 2027: €4,004 a month take-home pay, €854 warm rent, about €2,066 a month left for savings'
+  ),
+  '/blog/uk-real-pay-flat-london-75000-salary-2027': img(
+    'guide-london-75k.jpg',
+    'Tower Bridge and the City of London at dusk — UK real pay flat: £75,000 in London is £4,505 a month take-home against £1,774 rent'
+  ),
   '/blog/january-2027-paycheck-three-changes': img(
     'blog-gross-vs-net-salary.jpg',
     'Your January 2027 paycheck: standard deduction $16,600 single, Social Security wage base $192,300 and a $25,500 401(k) limit — what changes and who keeps more'

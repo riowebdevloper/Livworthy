@@ -2056,7 +2056,338 @@ export const BLOG_POSTS: BlogPost[] = [
       "kind": "guide"
     }
   ]
+},
+{
+  "slug": "berlin-80000-salary-2027-january-changes",
+  "title": "Berlin on €80,000 in 2027: The January Changes, and What You Actually Keep",
+  "description": "€80,000 in Berlin pays €4,004 a month after 39.9% deductions. In January 2027 the minimum wage rises to €14.60 and the Deutschlandticket to €66.80 — here is what moves, what does not, and why about €2,066 a month can still reach savings.",
+  "excerpt": "Two January 2027 changes touch every Berlin payslip and commute: the minimum wage rises to €14.60 an hour and the Deutschlandticket to €66.80 a month. On an €80,000 salary, here is the honest month — €4,004 in, €854 warm rent, about €2,066 kept.",
+  "date": "2026-12-17",
+  "category": "Cost of Living",
+  "readingMinutes": 7,
+  "heroStats": [
+    {
+      "label": "Take-home pay, €80,000 Berlin",
+      "value": "€4,004 / month",
+      "note": "After 39.9% wage tax and social contributions, single, no church tax"
+    },
+    {
+      "label": "Warm rent, 50 m² existing stock",
+      "value": "€854 / month",
+      "note": "About 21% of take-home pay; new-build runs higher"
+    },
+    {
+      "label": "Left for savings",
+      "value": "~€2,066 / month",
+      "note": "About 52% of take-home pay after rent and everyday costs"
+    },
+    {
+      "label": "Deutschlandticket from Jan 2027",
+      "value": "€66.80 / month",
+      "note": "Up €3.80 from €63 in 2026 — €45.60 a year"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "In short",
+      "paragraphs": [
+        "If you earn €80,000 in Berlin, January 2027 changes your month at the edges, not at the centre. The salary still lands as about €4,004 a month, warm rent on a modest existing-stock flat still runs about €854, and roughly €2,066 a month can still reach savings. What changes is the floor under everyone else's pay, and the price of getting to work."
+      ],
+      "bullets": [
+        "Take-home: €80,000 gross is €4,004 a month net for a single employee in Steuerklasse I with no church tax — 39.9% goes to wage tax and social contributions.",
+        "Rent: about €854 a month warm for a 50 m² existing-stock flat, roughly 21% of take-home pay. That one line is why Berlin saves so well.",
+        "January change 1: Germany's statutory minimum wage rises from €13.90 to €14.60 an hour on 1 January 2027, and the Minijob limit rises to €633 a month.",
+        "January change 2: the Deutschlandticket rises from €63 to €66.80 a month — €3.80 more, or €45.60 over a year.",
+        "Bottom line: neither change dents an €80,000 month. The rent you sign matters roughly a hundred times more than the ticket rise."
+      ]
+    },
+    {
+      "heading": "The strategy: judge Berlin by the month, not the deduction rate",
+      "paragraphs": [
+        "Most people reject a Berlin offer at the deduction line. 39.9% sounds brutal next to London's 27.9% or Dubai's zero, and it is the number every forum thread quotes first. But deductions are only step one of three. Step two is rent, step three is what remains — and Berlin wins steps two and three by enough to change the answer.",
+        "So run any Berlin offer through the same three steps we use in our [full guide to living on €80K in Berlin](/guides/berlin-80k): what lands, what rent takes, what survives. The [Berlin salary after tax calculator](/salary-after-tax?city=berlin) does step one for your exact salary and tax class."
+      ]
+    },
+    {
+      "heading": "Step 1: what €80,000 actually pays in 2027",
+      "paragraphs": [
+        "€80,000 a year is €6,666.67 a month gross. For a single employee in Steuerklasse I with no church tax, wage tax and the social contributions — health, pension, unemployment and nursing care — take 39.9% of it, leaving €4,004 a month, or €48,049 a year. That is the figure our [€80,000 Berlin breakdown](/blog/is-80000-good-salary-in-berlin) works through line by line, and it is the anchor for everything below.",
+        "Put it against the floor: €80,000 over a standard 2,080-hour year is about €38.46 an hour, roughly 2.6 times the [€14.60 statutory minimum wage that applies from 1 January 2027](https://www.dihk.de/en/service-portal/for-business-owners-and-entrepreneurs/minimum-wage-and-minijobs-update-payroll-from-january--194914). This is a strong Berlin salary, well above typical full-time earnings in the city — [Destatis, Germany's federal statistics office](https://www.destatis.de/EN/Themes/Labour/Earnings/Earnings-Earnings-Differences/Tables/liste-average-gross-monthly-earnings.html), tracks the earnings distribution behind that comparison. Treat €80,000 as a senior outcome to negotiate towards, not a starting assumption.",
+        "Two honest caveats. First, church tax: if you are a registered church member, it comes off on top and net pay falls below €4,004. Second, tax class: a married couple in classes III/V splits the same gross very differently from a single person in class I. The €4,004 figure is exact for the case stated, and only for that case."
+      ]
+    },
+    {
+      "heading": "Step 2: the rent line that makes Berlin different",
+      "paragraphs": [
+        "A typical warm rent — heating and utilities included — for a modest existing-stock flat of around 50 m² in Berlin runs about €854 a month. Against €4,004 of take-home pay that is roughly 21%, comfortably inside the old 30% comfort rule that almost no major capital manages any more. Our [Salary-to-Rent Index](/reports/salary-to-rent-index) puts London at 50% of take-home pay and New York at 57% on its illustrative salaries; even on flagship examples, London's £1,774 average one-bedroom rent takes about 39% of take-home pay.",
+        "The catch is in the words existing stock. Berlin's protected, older flats are where the €854 figure lives. A new-build flat in a fashionable district can run around €1,220 warm or more, and every extra €400 of rent comes straight out of the savings line below. In Berlin, the flat you sign is the single biggest financial decision of the move — bigger than the tax class, bigger than any January change."
+      ]
+    },
+    {
+      "heading": "Step 3: the January 2027 changes, priced honestly",
+      "paragraphs": [
+        "Change one is the wage floor. From 1 January 2027 the [statutory minimum wage rises from €13.90 to €14.60 gross an hour](https://www.dihk.de/en/service-portal/for-business-owners-and-entrepreneurs/minimum-wage-and-minijobs-update-payroll-from-january--194914), and the Minijob earnings limit rises with it, from €603 to €633 a month. For a full-time minimum-wage worker that 70-cent rise is worth about €121 a month gross. On €80,000 it changes nothing directly — but it lifts the price of the services you buy, from cafés to cleaning, and it is the clearest signal of where Berlin pay at the bottom is heading in 2027.",
+        "Change two is the commute. The [Deutschlandticket rises to €66.80 a month from 1 January 2027](https://www.deutschlandticket.de/blog/6680-euro-ab-januar-2027?locale=en), up €3.80 from €63 in 2026. Over a year that is €45.60 — about 0.2% of the roughly €24,792 a year this salary can save. If your employer offers the job-ticket version, your own share is lower again. Worth knowing, not worth worrying about: one month of signing a €400-more-expensive flat costs nearly nine years of the ticket rise.",
+        "What does not change in January matters too. Your €4,004 net, the €854 existing-stock rent benchmark and the shape of the month below all carry into 2027 as they are. January 2027 in Berlin is a floor-and-fares story, not a payslip story — at least at this salary."
+      ]
+    },
+    {
+      "heading": "The full month, and how Berlin compares",
+      "paragraphs": [
+        "Here is the month in one line: €4,004 in, €854 to warm rent, about €1,084 to everyday life — groceries, the €66.80 Deutschlandticket, utilities, leisure — and about €2,066 left for savings. That is roughly 52% of take-home pay, saved without any frugal-living stunt. It is simply what falls out of the arithmetic when rent takes a fifth of pay instead of two-fifths.",
+        "Compare savings shares, not converted currencies, and Berlin's position is clear:"
+      ],
+      "table": {
+        "headers": [
+          "Flagship salary",
+          "Take-home / month",
+          "Benchmark rent",
+          "Left for savings"
+        ],
+        "rows": [
+          [
+            "Berlin, €80,000",
+            "€4,004",
+            "€854 warm, 50 m² existing stock",
+            "~€2,066 (52% of net)"
+          ],
+          [
+            "London, £75,000",
+            "£4,505",
+            "£1,774 average 1-bed (ONS, Oct 2026)",
+            "~£1,461 (32% of net)"
+          ],
+          [
+            "Toronto, CA$100,000",
+            "CA$6,184",
+            "CA$2,382 new-lease 1-bed (TRREB, Q3 2026)",
+            "~CA$2,056 (33% of net)"
+          ],
+          [
+            "Dubai, AED 300,000",
+            "AED 25,000",
+            "AED 7,292 Marina median",
+            "~AED 9,108 (36% of net)"
+          ]
+        ]
+      },
+      "bullets": [
+        "Berlin deducts the most and saves the largest share — rent, not tax, decides the savings line.",
+        "London pays more per month and keeps less of it, purely because of the rent line.",
+        "Dubai's tax-free salary still saves a smaller share than Berlin's heavily deducted one."
+      ]
+    },
+    {
+      "heading": "How to protect the €2,066 in 2027",
+      "paragraphs": [
+        "The savings figure is real, but it is not automatic. Four steps keep it intact through 2027:"
+      ],
+      "bullets": [
+        "1. Sign existing stock, not new-build. The gap between €854 and €1,220 warm is €366 a month — €4,392 a year straight off savings.",
+        "2. Check your tax class and church-tax status before you sign the contract; both move net pay more than any January change.",
+        "3. Ask about the job ticket. An employer-subsidised Deutschlandticket cuts the €66.80 line, sometimes to under half.",
+        "4. Automate the transfer on payday. €2,066 moved on the day €4,004 lands is a system; €2,066 hoped for at month-end is a wish."
+      ]
+    },
+    {
+      "heading": "Frequently asked questions",
+      "paragraphs": [
+        "Is €80,000 a good salary in Berlin in 2027? Yes — genuinely strong. It pays €4,004 a month after 39.9% deductions for a single employee with no church tax, and after about €854 warm rent and roughly €1,084 of everyday costs, saving around €2,066 a month is realistic.",
+        "What changes in Berlin in January 2027? The statutory minimum wage rises to €14.60 an hour and the Minijob limit to €633 a month; the Deutschlandticket rises to €66.80 a month. Neither changes an €80,000 payslip directly.",
+        "How much rent can I afford in Berlin on €80,000? A typical €854 warm rent for a 50 m² existing-stock flat is about 21% of take-home pay, well inside the 30% rule. New-build flats around €1,220 warm are still affordable on this salary, but they cut savings by roughly €366 a month.",
+        "Is Berlin better than London for saving? At these flagship salaries, yes: Berlin saves about 52% of take-home pay against London's roughly 32%, because Berlin rent takes about 21% of net pay against London's 39%. Compare the two directly in our [London vs Berlin comparison](/compare/london-vs-berlin)."
+      ]
+    }
+  ],
+  "callout": {
+    "title": "The one-line version",
+    "text": "Berlin on €80,000 in 2027: €4,004 lands, €854 covers warm rent, the January changes cost you €3.80 a month on the ticket — and about €2,066 a month, over half your take-home pay, can still reach savings."
+  },
+  "related": [
+    {
+      "label": "Berlin Salary After Tax Calculator",
+      "href": "/salary-after-tax?city=berlin",
+      "kind": "calculator"
+    },
+    {
+      "label": "Guide: Living on €80K in Berlin",
+      "href": "/guides/berlin-80k",
+      "kind": "guide"
+    },
+    {
+      "label": "London vs Berlin Comparison",
+      "href": "/compare/london-vs-berlin",
+      "kind": "report"
+    },
+    {
+      "label": "Salary-to-Rent Index",
+      "href": "/reports/salary-to-rent-index",
+      "kind": "report"
+    }
+  ]
+},
+{
+  "slug": "uk-real-pay-flat-london-75000-salary-2027",
+  "title": "UK Real Pay Is Flat — What That Means on £75,000 in London in 2027",
+  "description": "UK regular pay grew 3.4% in August–October 2026 and was flat after inflation, the ONS reported on 15 December. On £75,000 in London — £4,505 a month take-home, £1,774 rent, about £1,461 left — here is what a flat real-pay year does to your month.",
+  "excerpt": "A 3.4% pay rise that only matches prices leaves your month exactly where it was. The ONS put UK real regular pay at 0.0% against CPI. Here is that flat year, priced on a £75,000 London salary: £4,505 in, £1,774 rent, about £1,461 kept.",
+  "date": "2026-12-17",
+  "category": "Jobs & Pay",
+  "readingMinutes": 7,
+  "heroStats": [
+    {
+      "label": "UK regular pay growth, Aug–Oct 2026",
+      "value": "+3.4%",
+      "note": "ONS, 15 Dec 2026; private sector 3.0%, public sector 4.7%"
+    },
+    {
+      "label": "Real regular pay after inflation",
+      "value": "0.0% (CPI)",
+      "note": "−0.2% against CPIH — purchasing power flat to slightly down"
+    },
+    {
+      "label": "Take-home pay, £75,000 London",
+      "value": "£4,505 / month",
+      "note": "After 27.9% income tax and National Insurance"
+    },
+    {
+      "label": "Left for savings",
+      "value": "~£1,461 / month",
+      "note": "After £1,774 rent (ONS, Oct 2026) and everyday costs"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "In short",
+      "paragraphs": [
+        "British pay is rising on paper and standing still in the shops. The Office for National Statistics reported on 15 December 2026 that regular pay grew 3.4% year over year in August–October 2026 — and that after inflation, real regular pay was flat. On a £75,000 London salary, that flat year is not an abstraction. It is a specific number of pounds, and it is smaller than most people expect."
+      ],
+      "bullets": [
+        "The headline: regular pay +3.4% in August–October 2026, down from 3.6%; private-sector pay rose 3.0%, public-sector pay 4.7% (ONS, 15 December 2026).",
+        "The reality: after inflation, real regular pay was 0.0% against CPI and −0.2% against CPIH. Purchasing power did not grow.",
+        "The London month: £75,000 pays £4,505 a month after tax; average one-bedroom rent is £1,774 (ONS, October 2026); about £1,461 a month can reach savings.",
+        "A 3.4% raise on £75,000 adds roughly £123 a month net. Prices rising at November's 3.6% CPI add roughly £110 a month to the same month's costs. That gap — about £13 — is the flat year.",
+        "The floor is moving faster than the average: the National Living Wage rises to £13.21 an hour in April 2027, up 3.9%."
+      ]
+    },
+    {
+      "heading": "The strategy: price the raise against your own basket",
+      "paragraphs": [
+        "National averages hide your month. A 3.4% raise means one thing if your rent is fixed until 2028 and another if your lease renews in February at a higher rate. So do not ask whether pay is beating inflation in general. Ask whether your raise beats your basket: your rent, your commute, your groceries, your bills.",
+        "Below we price that question on the standard single-person London month from our [guide to living on £75K in London](/guides/london-75k). Run your own salary through the [London salary after tax calculator](/salary-after-tax?city=london) and swap in your real rent — the method is identical."
+      ]
+    },
+    {
+      "heading": "What the ONS actually reported",
+      "paragraphs": [
+        "The [ONS average weekly earnings release of 15 December 2026](https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/bulletins/averageweeklyearningsingreatbritain/latest) put annual growth in regular pay — excluding bonuses — at 3.4% in August–October 2026, down from 3.6% in the previous three months. Total pay including bonuses grew 3.3%. The split matters: public-sector regular pay grew 4.7%, private-sector pay only 3.0%, so the average flatters most private-sector workers.",
+        "After inflation the picture flattens completely. Real regular pay growth was 0.0% measured against the Consumer Prices Index and −0.2% against CPIH, which includes owner-occupiers' housing costs. A day later, the [ONS put November 2026 CPI inflation at 3.6%](https://www.ons.gov.uk/economy/inflationandpriceindices), unchanged from October, with food inflation picking up to 1.5% and services inflation holding at 3.7%. Pay at 3.4% against prices at 3.6% is the whole story in two numbers.",
+        "One honest caveat, straight from the ONS: an HMRC payroll-data issue may have understated measured pay growth by around 0.2 percentage points during 2026. The true figure may be nearer 3.6% than 3.4%. That would make real pay roughly flat instead of fractionally down — it does not turn 2026 into a year of rising purchasing power, and planning your 2027 on the higher number would be planning on a correction that has not happened."
+      ]
+    },
+    {
+      "heading": "The £75,000 London month, before any raise",
+      "paragraphs": [
+        "Start with the month as it stands. A £75,000 salary in London does not arrive as £6,250 a month: [income tax](https://www.gov.uk/income-tax-rates) and [National Insurance](https://www.gov.uk/national-insurance-rates-letters) under PAYE take 27.9% of the gross, leaving £4,505 a month, about £54,057 a year. Our [£75,000 London breakdown](/blog/is-75000-good-salary-london) walks through that subtraction in full.",
+        "Then the rent line, which runs the whole budget. The average one-bedroom flat in London rents for about £1,774 a month (ONS, October 2026, all tenancies — new lets typically cost more). That is roughly 39% of take-home pay, well past the 30% rule of thumb, and normal for London. Add about £1,270 a month of everyday living costs and roughly £1,461 a month survives to savings: £4,505 in, £1,774 to rent, £1,270 to everything else, £1,461 kept. About 32% of take-home pay saved is a strong, honest month. The question is whether 2027's raise protects it."
+      ]
+    },
+    {
+      "heading": "Pricing a flat real-pay year on that month",
+      "paragraphs": [
+        "Give this salary the national average raise: 3.4% of £75,000 is £2,550 gross, taking the salary to £77,550. At this level each extra pound is taxed at 40% income tax plus 2% National Insurance, so you keep about 58p of it — roughly £1,479 a year, or £123 a month, of extra take-home pay. That is the raise as your bank account sees it.",
+        "Now price the other side. Rent plus everyday costs come to £3,044 a month. If that basket rises at November's 3.6% CPI rate, it costs about £110 a month more within a year. £123 in, £110 out: your month improves by roughly £13. That is what 0.0% real pay growth feels like at £75,000 — not a crisis, not progress, just a year of running to stand still. And it assumes your rent rises only with CPI; a lease renewal above that wipes out the £13 and more.",
+        "The sector split changes the answer. At the private-sector average of 3.0%, the raise is £2,250 gross, about £109 a month net — fractionally behind the £110 cost rise. At the public-sector average of 4.7%, it is £3,525 gross, about £170 a month net — a real gain of roughly £60 a month. Same city, same salary, three different years, decided by which average your employer follows."
+      ],
+      "table": {
+        "headers": [
+          "2027 raise scenario",
+          "Gross rise on £75,000",
+          "Extra take-home / month",
+          "Against ~£110/mo cost rise"
+        ],
+        "rows": [
+          [
+            "Private-sector average, 3.0%",
+            "£2,250",
+            "~£109",
+            "About £1 behind — flat to down"
+          ],
+          [
+            "UK average, 3.4%",
+            "£2,550",
+            "~£123",
+            "About £13 ahead — flat"
+          ],
+          [
+            "Public-sector average, 4.7%",
+            "£3,525",
+            "~£170",
+            "About £60 ahead — a real gain"
+          ],
+          [
+            "National Living Wage, Apr 2027",
+            "£12.71 → £13.21/hr (+3.9%)",
+            "About £81/mo full-time gross",
+            "Floor rising faster than average pay"
+          ]
+        ]
+      },
+      "bullets": [
+        "Net figures keep 58p per extra £1 at this salary (40% tax + 2% NI); cost rise is 3.6% of the £3,044 rent-plus-everyday basket. Illustrative, standard rates.",
+        "The April 2027 wage floor — [£13.21 an hour for workers aged 21 and over](https://www.gov.uk/government/news/working-over-christmas-check-your-pay--2) — rises 3.9%, faster than average pay."
+      ]
+    },
+    {
+      "heading": "How to make 2027 a real gain anyway",
+      "paragraphs": [
+        "If the average raise only matches prices, the gain has to come from the lines you control. In order of size:"
+      ],
+      "bullets": [
+        "1. Guard the rent renewal. Every £100 a month you keep off the new lease is worth more than the entire real value of an average raise. Renew early, negotiate with comparable listings, or move before you are forced to.",
+        "2. Negotiate above the average. The gap between a 3.0% and a 4.7% outcome on £75,000 is about £61 a month net — worth a prepared conversation with market data, not a hopeful one.",
+        "3. Check the payslip, not just the salary. Tax code, pension percentage and salary-sacrifice schemes all move take-home pay without any raise at all.",
+        "4. Protect the £1,461. Automate the savings transfer on payday; in a flat year, the savings rate you defend matters more than the raise you receive."
+      ]
+    },
+    {
+      "heading": "Frequently asked questions",
+      "paragraphs": [
+        "Is UK pay rising faster than prices? No. Regular pay grew 3.4% year over year in August–October 2026 (ONS, 15 December 2026), while CPI inflation was 3.6% in November 2026. Real regular pay was 0.0% against CPI and −0.2% against CPIH — flat to slightly down.",
+        "What is £75,000 a year after tax in London? About £54,057 a year, or £4,505 a month. Income tax and National Insurance take 27.9% of the gross under PAYE.",
+        "How much can you save in London on £75,000? After £1,774 average one-bedroom rent (ONS, October 2026) and about £1,270 of everyday costs, roughly £1,461 a month can reach savings for a single person.",
+        "What is a 3.4% raise worth on £75,000? £2,550 gross, and about £123 a month of extra take-home pay after 40% tax and 2% National Insurance on the increase — roughly enough to cover a 3.6% rise in a typical month's costs, and little more."
+      ]
+    }
+  ],
+  "callout": {
+    "title": "The one-line version",
+    "text": "UK real pay is flat: a 3.4% raise on £75,000 in London adds about £123 a month net while 3.6% inflation adds about £110 to the month's costs — guard the £1,774 rent line and the £1,461 savings line, because the raise alone will not move you forward."
+  },
+  "related": [
+    {
+      "label": "London Salary After Tax Calculator",
+      "href": "/salary-after-tax?city=london",
+      "kind": "calculator"
+    },
+    {
+      "label": "Guide: Living on £75K in London",
+      "href": "/guides/london-75k",
+      "kind": "guide"
+    },
+    {
+      "label": "Is £75,000 a Good Salary in London?",
+      "href": "/blog/is-75000-good-salary-london",
+      "kind": "guide"
+    },
+    {
+      "label": "Salary Needed Calculator",
+      "href": "/salary-needed",
+      "kind": "calculator"
+    }
+  ]
 }
+
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {

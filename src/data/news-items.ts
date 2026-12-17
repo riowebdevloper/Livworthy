@@ -25,6 +25,58 @@ export interface NewsItem {
 
 export const NEWS_ITEMS: NewsItem[] = [
 {
+  "id": "uk-cpi-inflation-36-november-2026-12-17",
+  "headline": "UK inflation holds at 3.6% — still above pay growth, a day before the Bank of England decides",
+  "date": "2026-12-17",
+  "summary": "The ONS reported on 16 December that CPI inflation was 3.6% in the 12 months to November 2026, unchanged from October and below the 3.7% economists expected, as falling petrol prices offset rising clothing costs. Core inflation held at 2.8%, services at 3.7% and food inflation rose to 1.5%. The Bank of England announces its rate decision today, 17 December, with Bank Rate at 4% after November's rise.",
+  "salaryAngle": "What it means for your salary: prices at 3.6% against regular pay growth of 3.4% means the average month still loses a little ground. On £75,000 in London, a 3.4% raise adds about £123 a month net while 3.6% inflation adds about £110 to rent-plus-everyday costs — a flat year, priced in our new analysis.",
+  "sourceName": "Office for National Statistics (Consumer price inflation, November 2026)",
+  "sourceUrl": "https://www.ons.gov.uk/economy/inflationandpriceindices",
+  "internalLink": {
+    "label": "UK real pay is flat — £75,000 in London in 2027",
+    "url": "/blog/uk-real-pay-flat-london-75000-salary-2027"
+  }
+},
+{
+  "id": "australia-unemployment-48-november-2026-12-17",
+  "headline": "Australia unemployment eases to 4.8% — but full-time jobs fell 41,800",
+  "date": "2026-12-17",
+  "summary": "The Australian Bureau of Statistics reported today, 17 December, that unemployment eased to 4.8% in November 2026 from 4.9% in October, with employment up 17,900 to 14,731,100. All the growth was part-time, up 59,700, while full-time employment fell 41,800 and hours worked slipped 0.2%. Participation held at 66.5% and underemployment rose to 6.3%.",
+  "salaryAngle": "What it means for your salary: a softer full-time market weakens pay bargaining just as Sydney rents sit near A$3,033 a month for a typical one-bedroom. On our flagship Sydney salary about A$2,457 a month can reach savings — a cushion worth protecting while full-time hiring is this thin.",
+  "sourceName": "Australian Bureau of Statistics (Labour Force, November 2026)",
+  "sourceUrl": "https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia/nov-2026",
+  "internalLink": {
+    "label": "Guide: Living on A$120K in Sydney",
+    "url": "/guides/sydney-120k"
+  }
+},
+{
+  "id": "germany-minimum-wage-1460-deutschlandticket-2027-12-17",
+  "headline": "Germany in January 2027: minimum wage €14.60, Deutschlandticket €66.80",
+  "date": "2026-12-17",
+  "summary": "Two enacted changes land on German budgets on 1 January 2027: the statutory minimum wage rises from €13.90 to €14.60 gross an hour, lifting the Minijob limit from €603 to €633 a month, and the Deutschlandticket rises from €63 to €66.80 a month, €3.80 more. The 70-cent wage rise is worth about €121 a month gross for a full-time minimum-wage worker.",
+  "salaryAngle": "What it means for your salary: at the floor, January is a real raise; on an €80,000 Berlin salary it is a €3.80 ticket rise against €4,004 take-home pay and about €2,066 a month of savings. The rent you sign — €854 existing stock versus around €1,220 new-build — matters a hundred times more.",
+  "sourceName": "DIHK (Minimum wage and Minijobs: update payroll from January)",
+  "sourceUrl": "https://www.dihk.de/en/service-portal/for-business-owners-and-entrepreneurs/minimum-wage-and-minijobs-update-payroll-from-january--194914",
+  "internalLink": {
+    "label": "Berlin on €80,000 in 2027: the January changes",
+    "url": "/blog/berlin-80000-salary-2027-january-changes"
+  }
+},
+{
+  "id": "euro-area-inflation-37-ecb-decision-2026-12-17",
+  "headline": "Euro-area inflation 3.7%, energy up 18.1% — ECB decides today with deposit rate at 2.50%",
+  "date": "2026-12-17",
+  "summary": "Eurostat's November 2026 estimate put euro-area annual inflation at 3.7%, down from 4.0% in October, with energy prices up 18.1% year over year, services up 3.1% and core inflation at 2.4%; final November figures are due today, 17 December. The European Central Bank also announces its rate decision today, with the deposit facility rate at 2.50% since September and markets pricing a further rise.",
+  "salaryAngle": "What it means for your salary: headline inflation is easing but energy is not, so heating and transport keep eating the raise. In Berlin, where warm rent of about €854 already includes heating, an €80,000 salary keeping about €2,066 a month is partly an energy story — warm rent is inflation insurance.",
+  "sourceName": "Eurostat (Inflation in the euro area)",
+  "sourceUrl": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Inflation_in_the_euro_area",
+  "internalLink": {
+    "label": "Guide: Living on €80K in Berlin",
+    "url": "/guides/berlin-80k"
+  }
+},
+{
   "id": "uk-real-pay-flat-ons-2026-12-16",
   "headline": "UK pay growth slows to 3.4% — and after inflation, real pay is flat",
   "date": "2026-12-16",
