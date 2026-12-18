@@ -39,6 +39,14 @@ export const FEATURED_IMAGES: Record<string, FeaturedImage> = {
     'blog-index.jpg',
     'The LivWorthy Blog — salary, tax and cost of living explained in plain English with verified figures'
   ),
+  '/blog/bank-of-england-holds-ecb-raises-london-berlin-salary-2027': img(
+    'compare-london-vs-berlin.jpg',
+    'London and Berlin skylines compared — Bank of England holds at 4% while the ECB raises to 2.75%: what it does to a £75,000 London and €80,000 Berlin salary in 2027'
+  ),
+  '/money-tips/high-yield-savings-switch-2027': img(
+    'money-bank-fees.jpg',
+    'A man using an ATM — the 2027 savings switch: move idle savings from 0.39% to about 4.40% and keep $401 a year more on every $10,000'
+  ),
   '/blog/berlin-80000-salary-2027-january-changes': img(
     'guide-berlin-80k.jpg',
     'Berlin skyline — €80,000 in Berlin in 2027: €4,004 a month take-home pay, €854 warm rent, about €2,066 a month left for savings'

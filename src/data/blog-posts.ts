@@ -2387,7 +2387,168 @@ export const BLOG_POSTS: BlogPost[] = [
     }
   ]
 }
-
+,
+{
+  "slug": "bank-of-england-holds-ecb-raises-london-berlin-salary-2027",
+  "title": "Bank of England Holds at 4%, ECB Raises to 2.75%: London vs Berlin Salary in 2027",
+  "description": "On 17 December 2026 the Bank of England held Bank Rate at 4% in a 5–4 vote while the ECB raised its deposit rate to 2.75%. Here is what that split does to a £75,000 London month (£4,505 net, £1,774 rent) and an €80,000 Berlin month (€4,004 net, €854 rent) in 2027.",
+  "excerpt": "London got a pause, Berlin got a rise. The Bank of England held at 4% by one vote; the ECB lifted its deposit rate to 2.75%. Priced against real flagship salaries, the rent line still matters far more than either decision.",
+  "date": "2026-12-18",
+  "category": "Cost of Living",
+  "readingMinutes": 7,
+  "heroStats": [
+    {
+      "label": "Bank Rate, held 17 Dec 2026",
+      "value": "4.00%",
+      "note": "MPC voted 5–4 to hold; a February 2027 rise is still possible"
+    },
+    {
+      "label": "ECB deposit rate from 23 Dec 2026",
+      "value": "2.75%",
+      "note": "Up 0.25 points, the ECB's third rise of 2026"
+    },
+    {
+      "label": "London £75,000 take-home",
+      "value": "£4,505 / month",
+      "note": "Rent £1,774; about £1,461 a month left for savings"
+    },
+    {
+      "label": "Berlin €80,000 take-home",
+      "value": "€4,004 / month",
+      "note": "Warm rent €854; about €2,066 a month left for savings"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "In short",
+      "paragraphs": [
+        "Two central banks, two opposite answers on the same day. On 17 December 2026 the Bank of England kept Bank Rate at 4%, surprising markets that had priced in a rise, while the European Central Bank raised its key rates by a quarter point. If you earn in London or Berlin, neither decision changes your January payslip — but both change what your savings earn, what a mortgage costs, and how much room you have if February brings the rise London just postponed."
+      ],
+      "bullets": [
+        "London: the [Bank of England voted 5–4 to maintain Bank Rate at 4%](https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026), with four members wanting 4.25% and a further rise as soon as February 2027 still possible.",
+        "Berlin: the [ECB raised its deposit facility rate to 2.75% with effect from 23 December 2026](https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html), its third rise of 2026, as staff see euro-area inflation averaging 3.1% in 2027.",
+        "Your salary does not move: £75,000 in London still pays about £4,505 a month net against £1,774 rent; €80,000 in Berlin still pays €4,004 against €854 warm rent.",
+        "Your mortgage might: on a £200,000 tracker at 5%, the hold keeps payments at £1,169.18 a month; a February rise to 4.25% Bank Rate would add about £29.32 a month.",
+        "Bottom line: this is a savings-and-borrowing story, not a payslip story. The £920-a-month rent gap between the two flagship months still dwarfs anything either bank did this week."
+      ]
+    },
+    {
+      "heading": "The strategy: price the decision against your month, not the headline",
+      "paragraphs": [
+        "Rate decisions sound dramatic and usually land small. The useful question is never \"did they hike?\" — it is \"which line of my month moves, and by how much?\" For most salaried households only three lines can move: a tracker or variable mortgage payment, the interest on savings, and — slowly, through landlords' costs — rent at renewal. Your gross salary, your tax code and your contracted rent do not care what Frankfurt or Threadneedle Street did on Thursday.",
+        "So run both flagship months through those three lines. Our [London guide](/guides/london-75k) and [Berlin guide](/guides/berlin-80k) carry the full breakdowns; the [salary after tax calculator](/salary-after-tax) does the same for your own offer, and our [London vs Berlin comparison](/compare/london-vs-berlin) puts the two months side by side."
+      ]
+    },
+    {
+      "heading": "Step 1: London — a hold that is really a postponement",
+      "paragraphs": [
+        "The Bank's own summary is unusually blunt: [having raised Bank Rate in November, the evidence since does not justify a back-to-back increase, although a further increase as soon as February is possible](https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026). November CPI inflation was 3.6%, services inflation 3.7% — both well above the 2% target — and the next decision is 4 February 2027. Governor Andrew Bailey voted with the majority to hold; four colleagues wanted to move now.",
+        "For a £75,000 London salary, the month itself is unchanged: about £4,505 lands, £1,774 goes to the average one-bedroom rent, roughly £1,270 covers everyday costs, and about £1,461 can reach savings — the arithmetic in our [£75,000 London breakdown](/blog/is-75000-good-salary-london). What the hold changes is the price of waiting. Tracker mortgages stay put for now, but average replacement deals are already expensive: Moneyfacts put the [average two-year fix at 5.95% and five-year fix at 5.94% on 15 December, with the average standard variable rate at 7.30%](https://www.offpistewealth.com/articles/bank-of-england-interest-rates-what-it-means). Anyone rolling off a cheap fix in early 2027 is refinancing into a different world, hold or no hold.",
+        "Savers, meanwhile, are being underpaid by inertia. The [average easy-access account pays only about 2.08%](https://depositscout.com/news/bank-of-england-holds-rates-at-4-percent), while [MoneySavingExpert puts the minimum worth accepting at 4.55%, with up to 5.25% available](https://www.moneysavingexpert.com/news/2026/12/base-rate-hold-mortgage-savings/). On £10,000 that gap is £208 a year versus £450 — £242 a year for one switch, before tax. And tax matters more from April 2027, when [savings interest above your allowance is taxed at 24%, 44% or 49% instead of 20%, 40% or 45%](https://www.moneyhelper.org.uk/en/blog/savings/tax-changes-what-they-mean-for-savings-and-investments) — one more reason to use the £20,000 ISA allowance first."
+      ]
+    },
+    {
+      "heading": "Step 2: Berlin — a rise that helps savers first",
+      "paragraphs": [
+        "Frankfurt moved the other way. The [ECB raised all three key rates by 25 basis points, taking the deposit facility rate to 2.75%, main refinancing to 2.90% and marginal lending to 3.15%, effective 23 December 2026](https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html). Staff projections now put euro-area inflation at 3.1% in both 2026 and 2027, driven by an energy shock that has lasted longer than expected — the same force behind the 18.1% energy inflation Eurostat reported for November.",
+        "The Berlin flagship month barely notices. €80,000 still lands as €4,004 a month after 39.9% deductions, warm rent on a 50 m² existing-stock flat is still about €854, and roughly €2,066 a month can still reach savings, as our [€80,000 Berlin breakdown](/blog/is-80000-good-salary-in-berlin) shows. Where the ECB rise does show up is on the savings pile itself: deposit rates across the euro area are anchored to that 2.75% floor, so cash that was earning almost nothing in the negative-rate years now earns something real — and a household saving €2,066 a month builds a balance where even a 2% account rate is worth about €496 a year on a full year's €24,792 of savings.",
+        "Japan underlined the global direction the next morning: the [Bank of Japan raised its policy rate to 1.5% on 18 December, a 31-year high, in a 7–2 vote](https://www.reuters.com/markets/asia/boj-raises-interest-rates-31-year-high-2026-12-18/). Three major central banks, three decisions, one message for 2027 budgets: money is no longer free anywhere, so idle cash and expensive debt both cost more than they used to."
+      ]
+    },
+    {
+      "heading": "The two months, side by side",
+      "paragraphs": [
+        "Compare savings shares rather than converted currencies, and the week's drama shrinks to its proper size:"
+      ],
+      "table": {
+        "headers": [
+          "Flagship salary",
+          "Take-home / month",
+          "Benchmark rent",
+          "Left for savings"
+        ],
+        "rows": [
+          [
+            "London, £75,000",
+            "£4,505",
+            "£1,774 average 1-bed (ONS, Oct 2026)",
+            "~£1,461 (32% of net)"
+          ],
+          [
+            "Berlin, €80,000",
+            "€4,004",
+            "€854 warm, 50 m² existing stock",
+            "~€2,066 (52% of net)"
+          ],
+          [
+            "Toronto, CA$100,000",
+            "CA$6,184",
+            "CA$2,382 new-lease 1-bed (TRREB, Q3 2026)",
+            "~CA$2,056 (33% of net)"
+          ],
+          [
+            "Dubai, AED 300,000",
+            "AED 25,000",
+            "AED 7,292 Marina median",
+            "~AED 9,108 (36% of net)"
+          ]
+        ]
+      },
+      "bullets": [
+        "London's hold protects tracker borrowers until February; it does nothing about £1,774 rent taking 39% of take-home pay.",
+        "Berlin's rise rewards the €2,066-a-month saver; it does not change the €854 rent that makes that saving possible.",
+        "In both cities, the lease you sign in 2027 will move your month more than the next two rate decisions combined."
+      ]
+    },
+    {
+      "heading": "What to do before February 2027",
+      "paragraphs": [
+        "Four steps, in order of size:"
+      ],
+      "bullets": [
+        "1. If a UK fix ends in the next six months, price the replacement now. At average rates near 5.95%, waiting for a February cut that the Bank has not promised is a gamble, not a plan.",
+        "2. Move idle savings off loyalty rates. In the UK that is worth about £242 a year per £10,000 at today's average-versus-best gap; in the euro area, check your account actually reflects the 2.75% deposit-rate era.",
+        "3. Use tax wrappers before April 2027. UK savings tax rises 4 points in every band from 6 April 2027; interest inside a Cash ISA stays tax-free within the £20,000 allowance.",
+        "4. Protect the savings line itself — £1,461 in London, €2,066 in Berlin. Automate the transfer on payday; rate decisions reward balances, and balances only exist if the transfer happens."
+      ]
+    },
+    {
+      "heading": "Frequently asked questions",
+      "paragraphs": [
+        "Did the Bank of England raise rates in December 2026? No. It held Bank Rate at 4% on 17 December 2026 in a 5–4 vote, after raising it in November, and said a further rise as soon as February 2027 is possible.",
+        "What did the ECB do? It raised its three key rates by 0.25 points on 17 December 2026. The deposit facility rate becomes 2.75% from 23 December 2026, its third rise of the year.",
+        "Does either decision change my take-home pay? No. £75,000 in London still pays about £4,505 a month net and €80,000 in Berlin about €4,004. The decisions move mortgage payments, savings interest and, over time, rents — not payslips.",
+        "How much would a February rise cost a tracker borrower? On a £200,000, 25-year tracker at 5% today (£1,169.18 a month), a 0.25-point rise adds about £29.32 a month, taking the payment to £1,198.50."
+      ]
+    }
+  ],
+  "callout": {
+    "title": "The one-line version",
+    "text": "London held at 4% by one vote, Frankfurt rose to 2.75%, Tokyo hit a 31-year high — but your 2027 month is still decided by rent: £1,774 of £4,505 in London versus €854 of €4,004 in Berlin. Fix the savings rate and the refinance date; the payslip takes care of itself."
+  },
+  "related": [
+    {
+      "label": "Guide: Living on £75K in London",
+      "href": "/guides/london-75k",
+      "kind": "guide"
+    },
+    {
+      "label": "Guide: Living on €80K in Berlin",
+      "href": "/guides/berlin-80k",
+      "kind": "guide"
+    },
+    {
+      "label": "London vs Berlin comparison",
+      "href": "/compare/london-vs-berlin",
+      "kind": "guide"
+    },
+    {
+      "label": "Salary After Tax Calculator",
+      "href": "/salary-after-tax",
+      "kind": "calculator"
+    }
+  ]
+}
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {

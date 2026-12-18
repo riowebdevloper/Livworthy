@@ -25,6 +25,71 @@ export interface NewsItem {
 
 export const NEWS_ITEMS: NewsItem[] = [
 {
+  "id": "boe-holds-bank-rate-4-percent-2026-12-18",
+  "headline": "Bank of England holds Bank Rate at 4% in 5–4 vote — February rise still possible",
+  "date": "2026-12-18",
+  "summary": "The Bank of England's Monetary Policy Committee voted 5–4 on 17 December to maintain Bank Rate at 4%, surprising markets that had priced in a rise to 4.25% after November's increase. November CPI inflation was 3.6% and services inflation 3.7%, and the Bank said a further increase as soon as February 2027 is possible; the next decision is 4 February.",
+  "salaryAngle": "What it means for your salary: tracker mortgage payments stay put until February at least — on a £200,000 tracker at 5%, that keeps the payment at £1,169.18 a month instead of £1,198.50. On £75,000 in London, take-home stays £4,505 against £1,774 rent; the hold protects borrowers, not renters.",
+  "sourceName": "Bank of England (Monetary Policy Summary and Minutes, December 2026)",
+  "sourceUrl": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026",
+  "internalLink": {
+    "label": "BoE holds, ECB raises: London vs Berlin salary in 2027",
+    "url": "/blog/bank-of-england-holds-ecb-raises-london-berlin-salary-2027"
+  }
+},
+{
+  "id": "ecb-raises-deposit-rate-275-2026-12-18",
+  "headline": "ECB raises rates again: deposit rate to 2.75% from 23 December, third hike of 2026",
+  "date": "2026-12-18",
+  "summary": "The European Central Bank raised its three key interest rates by 25 basis points on 17 December: the deposit facility rate rises to 2.75%, main refinancing to 2.90% and marginal lending to 3.15%, all effective 23 December 2026. Staff now see euro-area inflation averaging 3.1% in both 2026 and 2027 as the energy shock lingers.",
+  "salaryAngle": "What it means for your salary: Berlin payslips do not move — €80,000 still lands as €4,004 a month against €854 warm rent — but savings finally earn. A household banking the flagship €2,066 a month builds a balance where a 2% account rate is worth about €496 a year on a full year's savings.",
+  "sourceName": "European Central Bank (Monetary policy decisions, 17 December 2026)",
+  "sourceUrl": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
+  "internalLink": {
+    "label": "Guide: Living on €80K in Berlin",
+    "url": "/guides/berlin-80k"
+  }
+},
+{
+  "id": "boj-raises-rate-15-percent-2026-12-18",
+  "headline": "Bank of Japan raises rate to 1.5% — a 31-year high, with more hikes signalled",
+  "date": "2026-12-18",
+  "summary": "The Bank of Japan raised its policy rate by 25 basis points to 1.5% today, 18 December, in a 7–2 vote — the highest level since 1995 and its third hike of 2026. Core consumer inflation hit 2.6% in November, above the 2% target, and the Bank signalled it will keep raising rates as conditions allow, with no timetable given.",
+  "salaryAngle": "What it means for your salary: Japan joins the Fed, ECB and Bank of England in a world where money costs real money again. For anyone paid in yen or holding yen savings, deposit rates should follow the policy rate up; for borrowers, variable-rate loans get repriced higher into 2027.",
+  "sourceName": "Reuters (BOJ raises interest rates to 31-year high, 18 December 2026)",
+  "sourceUrl": "https://www.reuters.com/markets/asia/boj-raises-interest-rates-31-year-high-2026-12-18/",
+  "internalLink": {
+    "label": "Salary After Tax Calculator",
+    "url": "/salary-after-tax"
+  }
+},
+{
+  "id": "us-jobless-claims-181k-import-prices-2026-12-18",
+  "headline": "US jobless claims fall to 181,000 — but import prices jump 0.8% as wage growth lags inflation",
+  "date": "2026-12-18",
+  "summary": "Initial US jobless claims fell 14,000 to a seasonally adjusted 181,000 in the week ended 12 December, back near 57-year lows, the Labor Department reported on 17 December. The same day, import prices were shown rising 0.8% in November and 9.7% year over year, the largest annual gain since June 2022, with food import prices up 1.5%.",
+  "salaryAngle": "What it means for your salary: jobs look safe but pay is losing to prices — average hourly earnings grew 3.0% year over year in November against 3.7% CPI inflation. On $100,000 in New York ($5,894 net, $2,729 rent), a 3.0% raise adds roughly $150 a month net after tax while 3.7% inflation adds about $160 to monthly costs.",
+  "sourceName": "Reuters via Korea Times (US weekly jobless claims, 17 December 2026)",
+  "sourceUrl": "https://www.koreatimes.co.kr/world/20261218/us-weekly-jobless-claims-back-at-more-than-57-year-lows",
+  "internalLink": {
+    "label": "Guide: Living on $100K in NYC",
+    "url": "/guides/nyc-100k"
+  }
+},
+{
+  "id": "canada-wages-match-inflation-24-2026-12-18",
+  "headline": "Canada pay stops falling behind: wages and inflation both 2.4% in November",
+  "date": "2026-12-18",
+  "summary": "Average hourly wages in Canada rose 2.4% year over year in November 2026, exactly matching consumer price inflation of 2.4% (down from 3.1% in October), Statistics Canada data published this week show. Food prices rose 2.0% and rent 1.4%, while the Bank of Canada policy rate sits at 2.75% after its 9 December rise.",
+  "salaryAngle": "What it means for your salary: real pay growth is zero, not negative, for the first time since June. In Toronto, CA$100,000 still lands as CA$6,184 a month against CA$2,382 new-lease rent and about CA$2,056 of savings — flat real pay means that savings line has to be defended, not assumed.",
+  "sourceName": "Statistics Canada data via Buffer Financial Paycheque Pressure Monitor (17 December 2026)",
+  "sourceUrl": "https://mybuffer.ca/blog/is-paycheque-pressure-easing-for-canadian-workers",
+  "internalLink": {
+    "label": "Guide: Living on CA$100K in Toronto",
+    "url": "/guides/toronto-100k"
+  }
+},
+{
   "id": "uk-cpi-inflation-36-november-2026-12-17",
   "headline": "UK inflation holds at 3.6% — still above pay growth, a day before the Bank of England decides",
   "date": "2026-12-17",

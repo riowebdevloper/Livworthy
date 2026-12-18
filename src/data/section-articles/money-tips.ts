@@ -546,4 +546,157 @@ export const MONEY_TIPS_ARTICLES: SectionArticle[] = [
       { label: 'Cost of Moving to a New City', href: '/travel/cost-of-moving-to-a-new-city-2027', kind: 'guide' },
     ],
   },
+{
+  "slug": "high-yield-savings-switch-2027",
+  "title": "The 2027 Savings Switch: $401 a Year More on Every $10,000 Sitting Idle",
+  "description": "The average US savings account pays 0.39% APY (FDIC) while top high-yield accounts pay about 4.40% with no conditions. On $10,000 that is $39 a year versus $440 — here is the switch, step by step, with the traps named.",
+  "excerpt": "Your emergency fund is probably earning 0.39%. The same money, in a high-yield savings account, earns about 4.40% — $401 a year more on $10,000, for one afternoon of switching.",
+  "date": "2026-12-18",
+  "category": "Money Tips",
+  "readingMinutes": 7,
+  "heroStats": [
+    {
+      "label": "Average US savings APY",
+      "value": "0.39%",
+      "note": "FDIC national average, November 2026"
+    },
+    {
+      "label": "Top no-condition high-yield APY",
+      "value": "~4.40%",
+      "note": "Dated 17 December 2026; variable, check before opening"
+    },
+    {
+      "label": "Worked example, $10,000",
+      "value": "+$401 a year",
+      "note": "$440 at 4.40% versus $39 at 0.39%"
+    },
+    {
+      "label": "Deposit protection",
+      "value": "$250,000",
+      "note": "FDIC per depositor, per bank, per ownership category"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "In short",
+      "paragraphs": [
+        "If your savings sit in the account your bank gave you when you opened your checking account, they are almost certainly earning the national average: [0.39% APY, according to the FDIC](https://www.wsj.com/buyside/personal-finance/banking/high-yield-savings-rates-today-12-17-2026). Top high-yield savings accounts pay around 4.40% with no conditions attached, and headline offers reach 5.00% with strings. That gap — roughly eleven times the interest — is the single easiest raise available to most salaried households in 2027, because it needs no employer, no negotiation and no lifestyle change."
+      ],
+      "bullets": [
+        "The gap: 0.39% average versus about 4.40% top no-condition high-yield APY, both dated December 2026.",
+        "The money: on $10,000, that is $39 a year versus $440 — $401 more, every year the gap holds.",
+        "The safety: FDIC insurance covers $250,000 per depositor, per bank — the same protection as a branch bank.",
+        "The catch: rates are variable, headline 5.00% offers carry direct-deposit and promo conditions, and interest is taxed as ordinary income.",
+        "The method: check your current APY, pick a no-condition account, move the emergency fund, keep one month of bills in checking. One afternoon."
+      ]
+    },
+    {
+      "heading": "The strategy: your savings rate is part of your salary",
+      "paragraphs": [
+        "Think of it in paycheck terms. On a $100,000 New York salary, take-home pay is $5,894 a month and about $1,573 a month is left after rent and essentials in our [NYC flagship breakdown](/guides/nyc-100k). A household that has saved a $15,000 emergency fund and leaves it at 0.39% earns $58.50 a year on it. The same $15,000 at 4.40% earns $660 — about $601.50 more, or roughly 38% of one month's entire savings capacity, paid by the bank instead of by you. Run your own take-home first with the [salary after tax calculator](/salary-after-tax), then check what your saved money is actually earning.",
+        "Why does the gap exist? Because big banks do not need to compete for deposits they already hold, while online banks do. The Federal Reserve [raised its target range to 4.00%–4.25% on 9 December 2026](https://www.wsj.com/buyside/personal-finance/banking/high-yield-savings-rates-today-12-17-2026), its second rise of the year, and online savings yields followed it up — the average branch rate barely moved. Inflation was 3.7% in November 2026, so 0.39% loses about 3.3% of buying power a year while 4.40% roughly keeps pace. Idle cash at the average rate is not standing still; it is shrinking politely."
+      ]
+    },
+    {
+      "heading": "Step by step: the one-afternoon switch",
+      "paragraphs": [
+        "Step 1: find your current APY. It is on your statement or in your banking app, usually under account details. If it starts with 0.0 or 0.1, you have found the problem. Write the number down — you cannot judge a switch without the before figure.",
+        "Step 2: decide what the money is for. Money you need within days — next month's rent, bills in transit — stays in checking. Money that exists for emergencies, a tax bill, a house deposit or a planned purchase in 2027 is savings-account money. Our [emergency fund guide](/saving/emergency-fund-how-much-do-you-need-2027) sizes the fund; this tip prices where it sits.",
+        "Step 3: choose on the ongoing rate, not the headline. As of 17 December 2026, [the best high-yield rate reaches 5.00% APY but with strict qualifying criteria, including $1,500 in a bundled checking account and $1,500 in monthly direct deposits](https://www.wsj.com/buyside/personal-finance/banking/best-high-yield-savings-account). No-condition accounts around 4.40% exist and keep paying after any promo ends. A 4.40% you actually receive beats a 5.00% you qualify for twice a year.",
+        "Step 4: verify insurance before you move a cent. The account must be FDIC-insured (banks) or NCUA-insured (credit unions) — [coverage is $250,000 per depositor, per bank, per ownership category](https://www.bankrate.com/banking/savings/best-high-yield-interests-savings-accounts/?cq_cmp=24227819976&gad_campaignid=24227819976&gad_source=5&gclid=EAIaIQobChMIsKL0693dlwMVT1RHAR1ZJRR9EAAYASACEgLTTvD_BwE&mf_ct_campaign=&pid=sem_savings_google_sp&prods=&sortprods=&utm_adgid=199721364603&utm_adid=824082426211&utm_bucket=&utm_campaign=sem_savings_google_sp&utm_cmpid=24227819976&utm_devicemdl=&utm_dvc=m&utm_googleclickid=EAIaIQobChMIsKL0693dlwMVT1RHAR1ZJRR9EAAYASACEgLTTvD_BwE&utm_medium=cpc&utm_mt=e&utm_ntwk=s&utm_source=google&utm_term=best%20savings%20account%20rates&utm_tgtid=kwd-165793382). If a \"savings\" product cannot name its insurer, it is not a savings account.",
+        "Step 5: open, link, transfer, and set the automation. Link your checking account, move the emergency fund, and point your payday savings transfer at the new account so every future month's saving lands at the higher rate automatically. Keep the old account open with a small balance if closing it would break direct debits — an empty account earning 0.39% on $50 costs you nothing.",
+        "Step 6: diary a twice-yearly rate check. High-yield rates are variable and banks cut them quietly. Ten minutes every six months — compare your APY with the current top no-condition rate, switch again only if the gap exceeds about half a point — keeps the raise permanent."
+      ],
+      "bullets": [
+        "Current APY written down before anything moves.",
+        "Only true savings move; one month of bills stays in checking.",
+        "Ongoing no-condition rate chosen over conditional headline rate.",
+        "FDIC or NCUA insurance verified on the bank's own site.",
+        "Payday transfer repointed so new savings earn the higher rate.",
+        "Six-month rate check in the diary."
+      ]
+    },
+    {
+      "heading": "Worked example: $10,000, three ways",
+      "paragraphs": [
+        "Here is the same $10,000 for one year at December 2026 rates, before tax:"
+      ],
+      "table": {
+        "headers": [
+          "Where the $10,000 sits",
+          "APY",
+          "Interest in a year",
+          "Versus average"
+        ],
+        "rows": [
+          [
+            "Average US savings account (FDIC)",
+            "0.39%",
+            "$39",
+            "—"
+          ],
+          [
+            "Top no-condition high-yield account",
+            "~4.40%",
+            "$440",
+            "+$401"
+          ],
+          [
+            "Headline promo rate, conditions met",
+            "5.00%",
+            "$500",
+            "+$461, if you qualify every month"
+          ]
+        ]
+      },
+      "bullets": [
+        "Tax takes a slice: interest is ordinary income, so at a 22% marginal rate the $401 gain is about $313 after federal tax — still a real raise.",
+        "Scale it honestly: $5,000 gains about $200 a year; $25,000 gains about $1,002. The tip grows with the fund you have already built.",
+        "Compare it with earning: $401 after no extra hours is worth roughly a $515 gross raise at typical withholding — without asking anyone."
+      ]
+    },
+    {
+      "heading": "Who this works for, and the limits",
+      "paragraphs": [
+        "This works for anyone holding more than about $2,000 in a low-rate account — below that, the gain is under $80 a year and your time is better spent on the [subscription audit](/money-tips/subscription-audit-cancel-unused-2027) or the rent line. It works best for emergency funds and 2027 goal money: deposits, tax bills, tuition, a car replacement. Our [sinking funds guide](/saving/sinking-funds-and-high-yield-savings-2027) shows how to split one high-yield account into named goals, and the [savings goal calculator](/tools/savings-goal-calculator) shows what the higher rate does to your target date.",
+        "The limits, plainly. Rates are variable: 4.40% today can be 3.90% by spring if the Fed reverses, and no honest guide can promise otherwise. Promotional rates expire and conditions bite — miss the direct-deposit requirement and the 5.00% can collapse to a fraction. Transfers between banks take one to three business days, so this is not same-day money; that is exactly why one month of bills stays in checking. Interest is taxable every year, unlike retirement-account growth. And if you carry credit-card debt at 20%-plus APR, paying it down beats any savings rate — clear the card first, then switch the savings."
+      ]
+    },
+    {
+      "heading": "Frequently asked questions",
+      "paragraphs": [
+        "Is a high-yield savings account safe? Yes, if it is FDIC-insured (or NCUA for credit unions): deposits are protected up to $250,000 per depositor, per bank, per ownership category — identical to a branch bank.",
+        "Why does my bank pay only 0.39%? Because it can. The FDIC national average is 0.39% (November 2026) while online banks competing for deposits pay around 4.40% with no conditions, dated 17 December 2026.",
+        "How much more will I actually make? On $10,000, about $401 a year before tax ($440 at 4.40% versus $39 at 0.39%). At a 22% marginal tax rate, roughly $313 after federal tax.",
+        "Should I chase the 5.00% headline rate? Only if you will meet its conditions every month — typically $1,500 in bundled checking plus $1,500 in monthly direct deposits. Otherwise the no-condition 4.40% pays more in real life."
+      ]
+    }
+  ],
+  "callout": {
+    "title": "The one-line version",
+    "text": "Average savings pay 0.39% (FDIC); top no-condition high-yield accounts pay about 4.40%. Move the emergency fund once and every $10,000 earns $401 a year more — then repoint your payday transfer and check the rate twice a year."
+  },
+  "related": [
+    {
+      "label": "Savings Goal Calculator",
+      "href": "/tools/savings-goal-calculator",
+      "kind": "calculator"
+    },
+    {
+      "label": "Emergency Fund: How Much Do You Need?",
+      "href": "/saving/emergency-fund-how-much-do-you-need-2027",
+      "kind": "guide"
+    },
+    {
+      "label": "Sinking Funds and High-Yield Savings",
+      "href": "/saving/sinking-funds-and-high-yield-savings-2027",
+      "kind": "guide"
+    },
+    {
+      "label": "Avoid Bank Fees in 2027",
+      "href": "/money-tips/avoid-bank-fees-overdraft-2027",
+      "kind": "guide"
+    }
+  ]
+},
 ];
