@@ -19,14 +19,13 @@ import { createAuthorPages, createFounderPage } from './author-pages';
 import { AUTHORS } from '../src/data/authors';
 import { createToolPages } from './tool-pages';
 import { createProfessionPages } from './profession-pages';
+import { CORE_FACETS, facetNavHtml } from './facet-nav';
 import { PROFESSIONS } from '../src/data/professions';
 import { createAdoptPages, newsletterBlock } from './adopt-pages';
-import { buildSearchIndex } from './search-index';
 import {
   renderStaticHeaderHtml,
   renderLocalizedFooterHtml,
   renderAnimationAssets,
-  renderSearchSuggestAssets,
   socialIconUse,
 } from './site-chrome';
 import { wrapInArticleLayout, wrapArticleBody } from './article-rails';
@@ -235,6 +234,40 @@ const CITY_CLUSTER_LINKS: Record<string, { title: string; url: string; badge: st
     { title: 'United States Country Profile', url: '/countries/us', badge: 'Country Profile' },
   ],
 };
+
+/**
+ * Spoke -> related facet combinations for salary-by-city guides
+ * (18 Dec 2026 facet batch): same city at another amount, same country
+ * in another city, and the core facet hubs. Only combinations that
+ * already exist as verified guides are linked — no doorway pages.
+ */
+function relatedGuideFacets(g: (typeof POPULAR_GUIDES_LIST)[number]): string {
+  const cityName = CITIES[g.cityId]?.name || g.cityId;
+  const sameCity = POPULAR_GUIDES_LIST.filter((o) => o.cityId === g.cityId && o.slug !== g.slug);
+  const sameCountry = POPULAR_GUIDES_LIST.filter(
+    (o) => o.countryId === g.countryId && o.cityId !== g.cityId,
+  ).slice(0, 8);
+  return `<div class="max-w-4xl mx-auto px-4">${facetNavHtml(`More salary combinations near ${cityName}`, [
+    {
+      label: 'Same city',
+      links: [
+        { label: `${cityName} city page`, href: `/cities/${g.cityId}` },
+        ...sameCity.map((o) => ({
+          label: `${cityName} ${o.currency} ${o.salaryMajor.toLocaleString()}`,
+          href: `/guides/${o.slug}`,
+        })),
+      ],
+    },
+    {
+      label: 'Same country',
+      links: sameCountry.map((o) => ({
+        label: `${CITIES[o.cityId]?.name || o.cityId} ${o.currency} ${o.salaryMajor.toLocaleString()}`,
+        href: `/guides/${o.slug}`,
+      })),
+    },
+    { label: 'By facet', links: CORE_FACETS },
+  ])}</div>`;
+}
 
 export function runSeoGenerator() {
   const distDir = path.resolve('dist');
@@ -1375,7 +1408,7 @@ export function runSeoGenerator() {
         title: rendered.title,
         description: rendered.description,
         robots: rendered.robots,
-        bodyContent: wrapArticleBody(rendered.canonicalUrl.replace(BASE_URL, ''), rendered.bodyContent),
+        bodyContent: wrapArticleBody(rendered.canonicalUrl.replace(BASE_URL, ''), rendered.bodyContent + relatedGuideFacets(g)),
         structuredData: rendered.structuredData,
         changefreq: rendered.changefreq,
         priority: rendered.priority,
@@ -1513,6 +1546,7 @@ export function runSeoGenerator() {
             Methodology
           </a>
         </div>
+        ${relatedGuideFacets(g)}
       </article>
     `;
 
@@ -1766,14 +1800,6 @@ export function runSeoGenerator() {
   // 8. Ensure robots.txt, llms.txt & ads.txt
   writeStaticFiles(distDir, publicDir);
 
-  // Header search autocomplete index (Nick, 15 Dec 2026): compact
-  // JSON fetched lazily on first search focus, never in page weight.
-  fs.writeFileSync(
-    path.join(distDir, 'search-suggest.json'),
-    JSON.stringify(buildSearchIndex()),
-    'utf-8',
-  );
-
   // 9. Content Gap Report
   runContentGapReport();
 }
@@ -1875,7 +1901,7 @@ function createDirectoryPages(): SeoPage[] {
         '@type': 'CollectionPage',
         name: 'Cities & Metropolitan Hubs Directory | LivWorthy',
         url: `${BASE_URL}/cities`,
-        description: 'Comprehensive directory of 39 global cities. Explore cost of living indices, fair-market rents, local statutory tax rates, and salary benchmarks.',
+        description: `Directory of ${allCitiesList.length} global cities. Explore cost of living indices, fair-market rents, local statutory tax rates, and salary benchmarks.`,
         publisher: { '@id': `${BASE_URL}/#organization` },
       },
     ],
@@ -1890,9 +1916,18 @@ function createDirectoryPages(): SeoPage[] {
         <span class="text-xs font-bold uppercase tracking-wider text-[#167D75]">Metropolitan Hubs Directory</span>
         <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] mt-1 tracking-tight">Cities &amp; Metropolitan Hubs</h1>
         <p class="text-base text-[#60706D] mt-3 leading-relaxed">
-          Comprehensive directory of major metropolitan areas benchmarked by LivWorthy. Inspect cost of living indices (indexed to NYC = 100), statutory tax jurisdictions, and fair-market housing benchmarks.
+          Directory of ${allCitiesList.length} major metropolitan areas benchmarked by LivWorthy. Inspect cost of living indices (indexed to NYC = 100), statutory tax jurisdictions, and fair-market housing benchmarks. Take-home pay is shown only where verified tax tables are modelled; other cities show living costs honestly labelled.
         </p>
       </div>
+      ${facetNavHtml('Browse cities by facet', [
+        {
+          label: 'By country',
+          links: [...new Map(allCitiesList.map((c) => [c.countryId, c])).values()]
+            .sort((a, b) => (COUNTRIES[a.countryId]?.name || a.countryId).localeCompare(COUNTRIES[b.countryId]?.name || b.countryId))
+            .map((c) => ({ label: COUNTRIES[c.countryId]?.name || c.countryId, href: `/countries/${c.countryId.toLowerCase()}` })),
+        },
+        { label: 'By facet', links: CORE_FACETS },
+      ])}
 
       <div class="lw-fluid-grid lw-fluid-grid--sm">
         ${allCitiesList.map((city) => {
@@ -1926,8 +1961,8 @@ function createDirectoryPages(): SeoPage[] {
   pages.push({
     relativePath: 'cities/index.html',
     canonicalUrl: `${BASE_URL}/cities`,
-    title: 'Cities: Salary & Cost of Living Data | LivWorthy',
-    description: 'Comprehensive directory of 39 global cities. Explore cost of living indices, fair-market rents, local statutory tax rates, and salary benchmarks.',
+    title: `${allCitiesList.length} Cities: Salary After Tax, Rent & Cost of Living | LivWorthy`,
+    description: `Directory of ${allCitiesList.length} global cities: cost of living, fair-market rent, local tax and salary benchmarks, with take-home pay shown only where verified tax tables are modelled.`,
     robots: 'index, follow',
     bodyContent: citiesBody,
     structuredData: citiesStructuredData,
@@ -1954,6 +1989,10 @@ function createDirectoryPages(): SeoPage[] {
           The spread is wider than most people expect. Arizona taxes income at a flat 2.5% after a federal-aligned standard deduction, while Virginia's top 5.75% rate starts at just $17,000 of taxable income. Pennsylvania's headline 3.07% looks gentle until Philadelphia's 3.735% resident wage tax lands on top. Colorado replaced its flat tax with graduated brackets in 2027; North Carolina cut its flat rate to 3.49%; Georgia's scheduled cuts depend on revenue tests. None of that is visible in a gross salary offer — which is why every state page here starts from the same $75,000 example, applies 2027 federal parameters, and shows exactly what survives. Compare any two states side by side, then run your own offer through the <a href="/salary-after-tax" class="underline decoration-[#C7D8D4] underline-offset-2 hover:text-[#167D75]">salary-after-tax calculator</a> and check the <a href="/cities" class="underline decoration-[#C7D8D4] underline-offset-2 hover:text-[#167D75]">city pages</a> for the metro you are actually moving to.
         </p>
       </div>
+      ${facetNavHtml('Browse states by facet', [
+        { label: 'State', links: indexableStates.map((st) => ({ label: st.stateName, href: `/states/${st.slug}` })) },
+        { label: 'By facet', links: CORE_FACETS },
+      ])}
       <div class="lw-fluid-grid lw-fluid-grid--sm">
         ${indexableStates.map((st) => `
           <a href="/states/${st.slug}" class="p-5 bg-white border border-[#DCE3E0] hover:border-[#167D75] hover:shadow-sm transition-all block group">
@@ -1968,7 +2007,7 @@ function createDirectoryPages(): SeoPage[] {
   pages.push({
     relativePath: 'states/index.html',
     canonicalUrl: `${BASE_URL}/states`,
-    title: 'Salary After Tax by State: Take-Home Pay & Rent | LivWorthy',
+    title: `Salary After Tax in ${indexableStates.length} US States: Take-Home Pay & Rent | LivWorthy`,
     description: 'State-by-state salary after tax with traced worked examples, biweekly take-home pay, sourced rent benchmarks, and what is left each month.',
     robots: 'index, follow',
     bodyContent: statesBody,
@@ -2072,9 +2111,18 @@ function createDirectoryPages(): SeoPage[] {
         <span class="text-xs font-bold uppercase tracking-wider text-[#167D75]">Editorial Intelligence</span>
         <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] mt-1 tracking-tight">Salary &amp; Relocation Intelligence Guides</h1>
         <p class="text-base text-[#60706D] mt-3 leading-relaxed">
-          In-depth financial benchmarks analyzing whether specific salary levels are sufficient to maintain comfortable living standards in premier global cities.
+          ${POPULAR_GUIDES_LIST.length} guides across ${new Set(POPULAR_GUIDES_LIST.map((g) => g.cityId)).size} cities, each answering one exact question: is this salary enough in this city, after tax and rent? Pick a city or an amount below, or run your own salary through the calculator.
         </p>
       </div>
+      ${facetNavHtml('Browse salary guides by facet', [
+        {
+          label: 'By city',
+          links: [...POPULAR_GUIDES_LIST]
+            .sort((a, b) => (CITIES[a.cityId]?.name || a.cityId).localeCompare(CITIES[b.cityId]?.name || b.cityId) || a.salaryMajor - b.salaryMajor)
+            .map((g) => ({ label: `${CITIES[g.cityId]?.name || g.cityId} ${g.currency} ${g.salaryMajor.toLocaleString()}`, href: `/guides/${g.slug}` })),
+        },
+        { label: 'By facet', links: CORE_FACETS },
+      ])}
 
       <div class="lw-fluid-grid">
         ${POPULAR_GUIDES_LIST.map((g) => {
@@ -2108,8 +2156,8 @@ function createDirectoryPages(): SeoPage[] {
   pages.push({
     relativePath: 'guides/index.html',
     canonicalUrl: `${BASE_URL}/guides`,
-    title: 'Salary & Relocation Guides | LivWorthy',
-    description: 'Authoritative salary, statutory tax, and cost of living guides for major metropolitan areas worldwide. Analyze realistic purchasing power and budgets.',
+    title: `${POPULAR_GUIDES_LIST.length} Salary-by-City Guides: Is It Enough After Tax and Rent? | LivWorthy`,
+    description: `${POPULAR_GUIDES_LIST.length} salary-by-city guides across ${new Set(POPULAR_GUIDES_LIST.map((g) => g.cityId)).size} cities: take-home pay after tax, rent, living costs and what is left each month — every figure sourced and year-labelled.`,
     robots: 'index, follow',
     bodyContent: guidesBody,
     structuredData: guidesStructuredData,
@@ -3392,13 +3440,6 @@ function renderPageHtml(
     html = html.replace('</body>', () => `${renderAnimationAssets()}\n  </body>`);
   }
 
-  // Header search suggestions on static English pages (the header
-  // search box only renders for en); React pages implement the same
-  // behaviour in Header.tsx against the same /search-suggest.json.
-  if (!isInteractivePage && pageLang === 'en' && !html.includes('id="lw-suggest"')) {
-    html = html.replace('</body>', () => `${renderSearchSuggestAssets()}\n  </body>`);
-  }
-
   return html;
 }
 
@@ -3831,6 +3872,7 @@ Allow: /
 Disallow: /api/
 Disallow: /admin
 Disallow: /test/
+Disallow: /search/
 Disallow: /*?*city=
 Disallow: /*?*tab=
 Disallow: /*?*salary=

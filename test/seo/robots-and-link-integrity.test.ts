@@ -29,6 +29,7 @@ assert.ok(robotsContent.includes('Allow: /'), 'robots.txt must include Allow: /'
 assert.ok(robotsContent.includes('Disallow: /api/'), 'robots.txt must include Disallow: /api/');
 assert.ok(/^Disallow:\s*\/admin\s*$/m.test(robotsContent), 'robots.txt must include Disallow: /admin');
 assert.ok(robotsContent.includes('Disallow: /test/'), 'robots.txt must include Disallow: /test/');
+assert.ok(/^Disallow:\s*\/search\/\s*$/m.test(robotsContent), 'robots.txt must include Disallow: /search/');
 assert.ok(robotsContent.includes('Disallow: /*?*city='), 'robots.txt must disallow *?*city=');
 assert.ok(robotsContent.includes('Disallow: /*?*tab='), 'robots.txt must disallow *?*tab=');
 assert.ok(robotsContent.includes('Disallow: /*?*salary='), 'robots.txt must disallow *?*salary=');
@@ -90,4 +91,17 @@ for (const filePath of htmlFiles) {
 
 console.log(`✅ PASS: Audited internal links across ${auditedLinks} prerendered pages.`);
 console.log('✅ PASS: 0 links to disallowed /?tab=job-offers, 0 links to legacy redirecting guides, all scenario links declare rel="nofollow".');
+
+// Dedicated Google-backed search page + header icon (Nick, 18 Dec 2026):
+// submit must build q=livworthy+<query> with no site: operator, and the
+// old header suggestion band must be gone from generated pages.
+const searchHtml = fs.readFileSync(path.join(distDir, 'search/index.html'), 'utf8');
+assert.ok(searchHtml.includes('What salary, city or cost are you looking for?'), '/search must carry the one-question heading');
+assert.ok(searchHtml.includes('https://www.google.com/search?q=livworthy+'), '/search submit must go to Google with livworthy+query');
+assert.ok(!searchHtml.includes('site:'), '/search must not use the site: operator');
+assert.ok(searchHtml.includes('aria-label="Search LivWorthy"'), 'header search icon link must be present');
+assert.ok(!searchHtml.includes('data-lw-search'), 'old header search-suggestion form must be gone');
+assert.ok(!fs.existsSync(path.join(distDir, 'search-suggest.json')), 'search-suggest.json must no longer be generated');
+console.log('✅ PASS: /search Google flow, header icon, robots /search/ disallow, no suggestion band.');
+
 console.log('\n🎉 ALL ROBOTS & INTERNAL LINK INTEGRITY INVARIANTS PASSED 100%!\n');

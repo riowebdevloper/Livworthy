@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { Globe, ChevronDown } from 'lucide-react';
+import { Globe, ChevronDown, Search } from 'lucide-react';
 import { LivWorthLogo } from '../ui/LivWorthBrand';
 import { SupportedLocale, SUPPORTED_LOCALES, TIER_1_LOCALES, TRANSLATIONS, getDictionary } from '../../lib/i18n';
 import { LanguageModal } from './LanguageModal';
@@ -76,168 +76,6 @@ const SECTION_BAND_LINKS: [string, string][] = [
   ['/blog', 'Blog'],
 ];
 
-type SuggestEntry = [title: string, href: string, kind: string, keywords: string];
-
-let suggestIndexPromise: Promise<SuggestEntry[]> | null = null;
-function loadSuggestIndex(): Promise<SuggestEntry[]> {
-  if (!suggestIndexPromise) {
-    suggestIndexPromise = fetch('/search-suggest.json')
-      .then((r) => (r.ok ? r.json() : []))
-      .catch(() => []);
-  }
-  return suggestIndexPromise;
-}
-
-function scoreSuggestion(entry: SuggestEntry, q: string, tokens: string[]): number {
-  const title = entry[0].toLowerCase();
-  const hay = `${title} ${entry[2].toLowerCase()} ${entry[3].toLowerCase()}`;
-  if (!tokens.every((t) => hay.includes(t))) return -1;
-  let score = 10 + (entry[2] === 'City Guide' ? 15 : entry[2] === 'Calculator' ? 10 : entry[2] === 'Section' ? 5 : 0);
-  if (title.startsWith(q)) score += 100;
-  else if (title.includes(q)) score += 60;
-  const words = title.split(/[^a-z0-9]+/);
-  for (const t of tokens) if (words.some((w) => w.startsWith(t))) score += 25;
-  return score;
-}
-
-/**
- * Header search with live suggestions (Nick, 15 Dec 2026). Index is
- * fetched lazily on first focus from /search-suggest.json (built by
- * scripts/search-index.ts); static pages mirror this behaviour with
- * a small inline script in scripts/site-chrome.ts.
- */
-const HeaderSearchBox: React.FC<{
-  id: string;
-  className: string;
-  label: string;
-  placeholder: string;
-  buttonLabel: string;
-}> = ({ id, className, label, placeholder, buttonLabel }) => {
-  const [value, setValue] = useState('');
-  const [items, setItems] = useState<SuggestEntry[]>([]);
-  const [active, setActive] = useState(-1);
-  const [open, setOpen] = useState(false);
-  const formRef = useRef<HTMLFormElement | null>(null);
-
-  const update = useCallback((raw: string) => {
-    const q = raw.toLowerCase().trim();
-    if (q.length < 2) {
-      setItems([]);
-      setOpen(false);
-      setActive(-1);
-      return;
-    }
-    loadSuggestIndex().then((index) => {
-      const tokens = q.split(/\s+/);
-      const hits = index
-        .map((e) => [scoreSuggestion(e, q, tokens), e] as const)
-        .filter(([sc]) => sc > 0)
-        .sort((a, b) => b[0] - a[0])
-        .slice(0, 8)
-        .map(([, e]) => e);
-      setItems(hits);
-      setOpen(hits.length > 0);
-      setActive(-1);
-    });
-  }, []);
-
-  useEffect(() => {
-    const onOutside = (e: MouseEvent) => {
-      if (formRef.current && !formRef.current.contains(e.target as Node)) setOpen(false);
-    };
-    document.addEventListener('mousedown', onOutside);
-    return () => document.removeEventListener('mousedown', onOutside);
-  }, []);
-
-  const count = items.length + 1; // + "see all results" row
-  const onKeyDown = (e: React.KeyboardEvent) => {
-    if (!open) return;
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-      e.preventDefault();
-      setActive((a) =>
-        e.key === 'ArrowDown' ? (a + 1) % count : (a - 1 + count) % count,
-      );
-    } else if (e.key === 'Enter' && active >= 0) {
-      e.preventDefault();
-      window.location.href =
-        active < items.length
-          ? items[active][1]
-          : `/search?q=${encodeURIComponent(value.trim())}`;
-    } else if (e.key === 'Escape') {
-      setOpen(false);
-      setActive(-1);
-    }
-  };
-
-  return (
-    <form action="/search" method="get" role="search" className={className} ref={formRef}>
-      <label htmlFor={id} className="sr-only">{label}</label>
-      <div className="relative flex-1 min-w-0">
-        <input
-          id={id}
-          name="q"
-          type="search"
-          value={value}
-          placeholder={placeholder}
-          autoComplete="off"
-          role="combobox"
-          aria-expanded={open}
-          aria-controls={`${id}-suggest`}
-          aria-autocomplete="list"
-          aria-activedescendant={open && active >= 0 ? `${id}-suggest-${active}` : undefined}
-          onFocus={() => update(value)}
-          onChange={(e) => {
-            setValue(e.target.value);
-            update(e.target.value);
-          }}
-          onKeyDown={onKeyDown}
-          className="w-full min-w-0 bg-white/10 border border-white/25 text-white placeholder:text-white/60 text-sm px-3 py-2 focus:outline-none focus:border-[#DDF2EC]"
-        />
-        {open && (
-          <div
-            id={`${id}-suggest`}
-            role="listbox"
-            aria-label={label}
-            className="absolute left-0 right-0 top-[calc(100%+4px)] z-[60] bg-white border border-[#DCE3E0] shadow-[0_14px_34px_rgba(16,42,46,0.18)] max-h-[min(70vh,420px)] overflow-y-auto text-left min-w-[min(92vw,420px)]"
-          >
-            {items.map((entry, i) => (
-              <a
-                key={entry[1]}
-                id={`${id}-suggest-${i}`}
-                href={entry[1]}
-                role="option"
-                aria-selected={i === active}
-                onMouseDown={(e) => {
-                  e.preventDefault();
-                  window.location.href = entry[1];
-                }}
-                onMouseEnter={() => setActive(i)}
-                className={`flex items-baseline gap-2 px-3 py-[9px] text-sm leading-snug text-[#102A2E] no-underline ${i === active ? 'bg-[#DDF2EC]' : ''}`}
-              >
-                <span>{entry[0]}</span>
-                <span className="ml-auto shrink-0 text-[10px] font-bold tracking-[0.08em] uppercase text-[#167D75]">
-                  {entry[2]}
-                </span>
-              </a>
-            ))}
-            <a
-              id={`${id}-suggest-${items.length}`}
-              href={`/search?q=${encodeURIComponent(value.trim())}`}
-              onMouseEnter={() => setActive(items.length)}
-              className={`block px-3 py-[9px] text-[13px] font-semibold text-[#0D524D] border-t border-[#DCE3E0] no-underline ${active === items.length ? 'bg-[#DDF2EC]' : 'bg-[#F7F8F5]'}`}
-            >
-              See all results for &ldquo;{value.trim()}&rdquo; &rarr;
-            </a>
-          </div>
-        )}
-      </div>
-      <button type="submit" className="shrink-0 bg-[#167D75] hover:bg-[#0D524D] text-white text-sm font-semibold px-4 py-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DDF2EC]">
-        {buttonLabel}
-      </button>
-    </form>
-  );
-};
-
 interface HeaderProps {
   activeTab: ActiveTab;
   onSelectTab: (tab: ActiveTab) => void;
@@ -265,8 +103,6 @@ export const Header: React.FC<HeaderProps> = ({
 
   const t = TRANSLATIONS[locale] || TRANSLATIONS.en;
   const searchLabel = 'Search LivWorthy';
-  const searchPlaceholder = 'Search salary, city, tax, rent, jobs...';
-  const searchButton = 'Search';
   const dict = getDictionary(locale);
 
   const checkScroll = useCallback(() => {
@@ -316,9 +152,9 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <header id="livworthy-header" data-testid="livworth-header" className="sticky top-0 z-40 w-full overflow-x-clip shadow-sm">
-      {/* Shown-layout header (Nick, 15 Dec 2026): dark brand band with logo,
-          search and 2027-28 data badge, then a teal section-nav band of plain
-          text links — structure from the approved layout, live palette. */}
+      {/* Dark brand band with logo, search icon and 2027-28 data badge,
+          then a teal section-nav band of plain text links. The icon opens
+          the dedicated /search page (Nick, 18 Dec 2026). */}
       <div className="bg-[#102A2E]">
         <div className="max-w-7xl mx-auto px-2 min-[400px]:px-3 sm:px-6 lg:px-8 w-full">
           <div className="flex items-center gap-2 sm:gap-4 py-2.5 sm:py-3">
@@ -332,18 +168,19 @@ export const Header: React.FC<HeaderProps> = ({
               <LivWorthLogo size="lg" variant="light" className="[&_img]:h-8 [&_img]:min-[400px]:h-9 [&_img]:sm:h-11" />
             </a>
             {locale === 'en' && (
-              <HeaderSearchBox
-                id="header-search"
-                className="hidden md:flex flex-1 max-w-xl ml-auto"
-                label={searchLabel}
-                placeholder={searchPlaceholder}
-                buttonLabel={searchButton}
-              />
+              <a
+                href="/search"
+                aria-label={searchLabel}
+                title={searchLabel}
+                className="ml-auto inline-flex h-10 w-10 shrink-0 items-center justify-center border border-white/25 bg-white/10 text-white transition-colors hover:bg-[#167D75] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DDF2EC]"
+              >
+                <Search className="h-5 w-5" aria-hidden="true" />
+              </a>
             )}
-            <span className="hidden lg:inline-flex shrink-0 ml-auto md:ml-0 border border-[#DDF2EC]/60 text-[#DDF2EC] text-[11px] font-bold tracking-widest px-2.5 py-1.5">
+            <span className={`hidden lg:inline-flex shrink-0 border border-[#DDF2EC]/60 text-[#DDF2EC] text-[11px] font-bold tracking-widest px-2.5 py-1.5 ${locale === 'en' ? '' : 'ml-auto'}`}>
               2027–28 DATA
             </span>
-            <div className="relative shrink-0 ml-auto md:ml-0" ref={langMenuRef}>
+            <div className={`relative shrink-0 ${locale === 'en' ? '' : 'ml-auto lg:ml-0'}`} ref={langMenuRef}>
               <button
                 type="button"
                 id="lang-selector-btn"
@@ -408,15 +245,6 @@ export const Header: React.FC<HeaderProps> = ({
               onClose={() => setIsLanguageModalOpen(false)}
             />
           </div>
-          {locale === 'en' && (
-            <HeaderSearchBox
-              id="header-search-mobile"
-              className="flex md:hidden pb-2.5"
-              label={searchLabel}
-              placeholder={searchPlaceholder}
-              buttonLabel={searchButton}
-            />
-          )}
         </div>
       </div>
 

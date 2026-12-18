@@ -2,7 +2,6 @@ import type { SeoPage } from './seo-generators-content';
 import { shareDownloadUi } from './share-ui';
 import { wrapInArticleLayout } from './article-rails';
 import { getDictionary } from '../src/lib/i18n';
-import { buildSearchIndex } from './search-index';
 
 /**
  * Features adopted from top-tier finance sites (user decision 12 Dec 2026),
@@ -204,45 +203,71 @@ function glossaryPage(baseUrl: string): SeoPage {
 
 function searchPage(baseUrl: string): SeoPage {
   const url = `${baseUrl}/search`;
-  const index = buildSearchIndex().map(([title, href, kind, text]) => ({ title, href, kind, text }));
-  const inner = `
-        <p class="text-base text-[#60706D] leading-relaxed mb-6">
-          Search every LivWorthy section, guide, calculator and blog post. Try “rent”, “Dubai”,
-          “emergency fund” or “AI-safe jobs”.
+  // Dedicated search page (Nick, 18 Dec 2026, latest-hairstyles model):
+  // one question, one large input, one Search button. Submit goes to
+  // Google with the brand string first — q=livworthy+<query>, no site:
+  // operator. Header/footer/palette stay LivWorthy's own.
+  const body = `
+    <main class="min-h-[55vh] bg-[#F7F8F5]">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+        <nav aria-label="Breadcrumb" class="text-xs text-[#60706D] mb-8">
+          <a href="/" class="hover:text-[#167D75]">Home</a> /
+          <span class="text-[#102A2E] font-semibold">Search</span>
+        </nav>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight leading-tight">
+          What salary, city or cost are you looking for?
+        </h1>
+        <p class="mt-3 text-base text-[#60706D] leading-relaxed">
+          Try a salary and city, a rent question, or a money topic — for example
+          “$100K New York”, “London rent” or “emergency fund”.
         </p>
-        <label class="block mb-6">
-          <span class="sr-only">Search LivWorthy</span>
-          <input id="lw-search-input" type="search" placeholder="Search guides, calculators, cities…"
-            class="w-full border border-[#B9C6C2] px-4 py-3 text-base text-[#102A2E] bg-white focus:outline-none focus:border-[#167D75]" />
-        </label>
-        <div id="lw-search-results" class="space-y-4 mb-12" aria-live="polite"></div>
+        <form id="lw-google-search" action="https://www.google.com/search" method="get" role="search" class="mt-8 flex flex-col sm:flex-row gap-3">
+          <label class="sr-only" for="lw-search-input">Search LivWorthy</label>
+          <input id="lw-search-input" type="search" required autocomplete="off" autofocus
+            placeholder="Salary, city, rent, tax, jobs…"
+            class="flex-1 min-w-0 border border-[#B9C6C2] bg-white px-4 py-3.5 text-lg text-[#102A2E] placeholder:text-[#60706D] focus:outline-none focus:border-[#167D75] focus:ring-2 focus:ring-[#DDF2EC]" />
+          <button type="submit"
+            class="shrink-0 bg-[#167D75] hover:bg-[#0D524D] text-white text-base font-bold px-8 py-3.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]">
+            Search
+          </button>
+        </form>
+        <p class="mt-3 text-xs text-[#60706D]">Search opens Google with “livworthy” added to your words.</p>
+        <div class="mt-10 flex flex-wrap gap-2 text-sm" aria-label="Popular LivWorthy pages">
+          ${linkBtn('/guides', 'Salary by City', true)}
+          ${linkBtn('/cities', 'Cities')}
+          ${linkBtn('/states', 'US States')}
+          ${linkBtn('/professions', 'Professions')}
+          ${linkBtn('/tools', 'Calculators')}
+        </div>
         <script>
-        (function(){
-          var INDEX=${JSON.stringify(index)};
-          var input=document.getElementById('lw-search-input'),box=document.getElementById('lw-search-results');
-          function render(q){
-            q=(q||'').toLowerCase().trim();
-            var hits=q?INDEX.filter(function(i){return (i.title+' '+i.kind+' '+i.text).toLowerCase().indexOf(q)>-1;}):INDEX;
-            box.innerHTML=hits.slice(0,40).map(function(i){
-              return '<a href="'+i.href+'" class="block bg-white border border-[#DCE3E0] p-5 hover:border-[#167D75]">'
-                +'<span class="text-[11px] font-bold text-[#167D75] tracking-wide uppercase">'+i.kind+'</span>'
-                +'<span class="block text-base font-bold text-[#102A2E] mt-1">'+i.title+'</span>'
-                +'<span class="block text-sm text-[#60706D] mt-1">'+i.text+'</span></a>';
-            }).join('')||'<p class="text-sm text-[#60706D]">No matches. Try a city, a topic like rent or tax, or browse the sections below.</p>';
-          }
-          input.addEventListener('input',function(){render(input.value);});
-          var q=new URLSearchParams(window.location.search).get('q');
-          if(q){input.value=q;}
-          render(input.value);
+        (function () {
+          var form = document.getElementById('lw-google-search');
+          var input = document.getElementById('lw-search-input');
+          var q = new URLSearchParams(window.location.search).get('q');
+          if (q) input.value = q;
+          form.addEventListener('submit', function (event) {
+            event.preventDefault();
+            var query = input.value.trim().replace(/\s+/g, ' ');
+            if (!query) { input.focus(); return; }
+            window.location.href =
+              'https://www.google.com/search?q=livworthy+' +
+              encodeURIComponent(query).replace(/%20/g, '+');
+          });
         })();
-        </script>`;
+        </script>
+      </div>
+    </main>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+      ${newsletterBlock()}
+    </div>
+    ${shareDownloadUi()}`;
   return {
     relativePath: 'search/index.html',
     canonicalUrl: url,
-    title: 'Search LivWorthy — Guides, Calculators, Cities | LivWorthy',
-    description: 'Search every LivWorthy section, guide, calculator and blog post.',
+    title: 'Search LivWorthy — Salary, City, Rent & Money Guides | LivWorthy',
+    description: 'Search LivWorthy salary-by-city guides, rent and cost-of-living data, profession salaries and money calculators.',
     robots: 'noindex, follow',
-    bodyContent: shell('Search LivWorthy', 'Search', inner, UPDATED, '/search'),
+    bodyContent: body,
     structuredData: {
       '@context': 'https://schema.org',
       '@type': 'WebPage',

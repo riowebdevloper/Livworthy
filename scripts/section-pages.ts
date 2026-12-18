@@ -7,6 +7,7 @@ import { FEATURED_IMAGES } from '../src/data/featured-images';
 import { BLOG_POSTS } from '../src/data/blog-posts';
 import { authorForSectionArticle } from '../src/data/authors';
 import { authorSchema, bylineHtml } from './author-pages';
+import { CORE_FACETS, facetNavHtml } from './facet-nav';
 import {
   articleRailsAssets,
   capLinks,
@@ -365,6 +366,17 @@ function createSectionHubPage(baseUrl: string, section: ContentSection): SeoPage
             <a href="/salary-after-tax" class="inline-block mt-4 px-4 py-2 bg-[#167D75] text-white text-sm font-semibold hover:bg-[#0D524D]">Run your own numbers →</a>
           </aside>
         </header>
+
+        ${facetNavHtml(`Browse ${section.navLabel} by topic`, [
+          {
+            label: 'Guides',
+            links: sorted.map((a) => ({ label: a.category, href: `/${section.slug}/${a.slug}` })),
+          },
+          {
+            label: 'By facet',
+            links: CORE_FACETS,
+          },
+        ])}
 
         <section class="mb-10 bg-[#FFFFFF] border border-[#DCE3E0] p-6">
           <h2 class="text-lg font-bold text-[#102A2E] mb-3">What this section covers</h2>

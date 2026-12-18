@@ -3,6 +3,7 @@ Allow: /
 Disallow: /api/
 Disallow: /admin
 Disallow: /test/
+Disallow: /search/
 Disallow: /*?*city=
 Disallow: /*?*tab=
 Disallow: /*?*salary=

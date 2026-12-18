@@ -3,6 +3,7 @@ import { wrapArticleBody } from './article-rails';
 import type { SeoPage } from './seo-generators-content';
 import { shareDownloadUi } from './share-ui';
 import { newsletterBlock } from './adopt-pages';
+import { CORE_FACETS, facetNavHtml } from './facet-nav';
 import {
   VERIFIED_STATE_EDITORIAL,
   computeStateWorkedExample,
@@ -185,6 +186,18 @@ function createProfessionHubPage(baseUrl: string, p: ProfessionProfile): SeoPage
           ${p.intro.map((para) => `<p class="mt-3 text-[15px] text-[#334D4A] leading-relaxed">${renderInline(para)}</p>`).join('')}
         </header>
 
+        ${facetNavHtml(`${p.name} salary by facet`, [
+          {
+            label: 'By state',
+            links: cuts.map((c) => ({ label: c.stateName, href: `/states/${c.slug}` })),
+          },
+          {
+            label: 'Other jobs',
+            links: related.map((r) => ({ label: r.name, href: `/professions/${r.slug}` })),
+          },
+          { label: 'By facet', links: CORE_FACETS },
+        ])}
+
         <section aria-label="Key figures" class="lw-fluid-stats mb-8">
           <div class="bg-[#FFFFFF] border border-[#DCE3E0] p-5">
             <div class="text-[11px] font-bold text-[#60706D] tracking-wide uppercase">Median pay (${escapeHtml(p.wageVintage)})</div>
@@ -311,7 +324,7 @@ function createProfessionHubPage(baseUrl: string, p: ProfessionProfile): SeoPage
         </section>
 
         <section class="bg-[#FFFFFF] border border-[#DCE3E0] p-6 mb-12">
-          <h2 class="text-lg font-bold text-[#102A2E] mb-1">Also see — ye bhi dekh lo</h2>
+          <h2 class="text-lg font-bold text-[#102A2E] mb-1">Also see — run your own numbers</h2>
           <p class="text-sm text-[#60706D] mb-4">Run your own offer through the calculators, then compare professions and cities.</p>
           <div class="flex flex-wrap gap-2 text-sm">
             <a href="/salary-after-tax" class="px-4 py-2 bg-[#167D75] text-white font-medium hover:bg-[#0D524D]">Salary After Tax Calculator</a>
@@ -355,7 +368,7 @@ function createProfessionHubPage(baseUrl: string, p: ProfessionProfile): SeoPage
 function createProfessionsIndexPage(baseUrl: string): SeoPage {
   const url = `${baseUrl}/professions`;
   const sorted = [...PROFESSIONS].sort((a, b) => b.medianAnnual - a.medianAnnual);
-  const title = 'Profession Salaries After Tax: What Each Job Really Leaves You | LivWorthy';
+  const title = `${PROFESSIONS.length} Profession Salaries After Tax: What Each Job Really Leaves You | LivWorthy`;
   const description =
     'Median pay by profession from BLS OEWS, converted to take-home pay, rent share and what is left across 10 verified US states. Nurse, software developer, teacher, truck driver and more — every figure sourced.';
 
@@ -407,6 +420,14 @@ function createProfessionsIndexPage(baseUrl: string): SeoPage {
             or the one you are thinking of moving into — and see the honest monthly math.
           </p>
         </header>
+
+        ${facetNavHtml('Browse profession salaries', [
+          {
+            label: 'Profession',
+            links: sorted.map((p) => ({ label: p.name, href: `/professions/${p.slug}` })),
+          },
+          { label: 'By facet', links: CORE_FACETS },
+        ])}
 
         <div class="lw-fluid-grid">
           ${sorted
