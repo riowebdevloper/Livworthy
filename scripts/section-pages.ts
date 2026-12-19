@@ -475,6 +475,45 @@ function createSectionHubPage(baseUrl: string, section: ContentSection): SeoPage
   };
 }
 
+/**
+ * Follow-up chain (SEO 2027 audit, 19 Dec 2026): articles whose data has
+ * no FAQ section get natural follow-up questions answered on the same
+ * page, built only from the article's own verified hero figures, excerpt
+ * and callout — no new figures are introduced here.
+ */
+function followUpFaq(article: SectionArticle): { question: string; answer: string }[] {
+  if (article.sections.some((s) => /frequently asked/i.test(s.heading))) return [];
+  const items: { question: string; answer: string }[] = [];
+  if (article.heroStats.length > 0) {
+    items.push({
+      question: 'What are the key numbers in this guide?',
+      answer: article.heroStats
+        .map((s) => `${s.label}: ${s.value}${s.note ? ` (${s.note})` : ''}`)
+        .join('. ') + '. Each figure is sourced at the claim in the guide above and carries its year.',
+    });
+  }
+  items.push({
+    question: 'What is the short answer?',
+    answer: article.excerpt,
+  });
+  if (article.callout) {
+    items.push({
+      question: 'What should I check before I decide?',
+      answer: `${article.callout.title} — ${article.callout.text}`,
+    });
+  }
+  const calc = article.related.find((r) => r.kind === 'calculator');
+  items.push({
+    question: 'How do I run these numbers for my own salary?',
+    answer: calc
+      ? `Use the [${calc.label}](${calc.href}) with your own pay, rent and city, then compare it with the worked figures above. How every figure is verified is set out in our [methodology](/methodology), with primary sources in the [evidence registry](/sources).`
+      : 'Run your own pay and rent through the calculators linked on this page, then compare with the worked figures above. How every figure is verified is set out in our [methodology](/methodology), with primary sources in the [evidence registry](/sources).',
+  });
+  return items;
+}
+
+const stripMd = (t: string) => t.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+
 function createSectionArticlePage(
   baseUrl: string,
   section: ContentSection,
@@ -482,6 +521,7 @@ function createSectionArticlePage(
 ): SeoPage {
   const articleUrl = `${baseUrl}/${section.slug}/${article.slug}`;
   const author = authorForSectionArticle(section.slug, article.slug, article.authorId);
+  const faqItems = followUpFaq(article);
   const featured =
     FEATURED_IMAGES[`/${section.slug}/${article.slug}`] ??
     FEATURED_IMAGES[`/${section.slug}`] ??
@@ -521,6 +561,18 @@ function createSectionArticlePage(
           url: baseUrl,
         },
       },
+      ...(faqItems.length > 0
+        ? [
+            {
+              '@type': 'FAQPage',
+              mainEntity: faqItems.map((f) => ({
+                '@type': 'Question',
+                name: f.question,
+                acceptedAnswer: { '@type': 'Answer', text: stripMd(f.answer) },
+              })),
+            },
+          ]
+        : []),
     ],
   };
 
@@ -639,6 +691,24 @@ function createSectionArticlePage(
           <h2 class="text-base font-bold text-[#102A2E] mb-1">${escapeHtml(article.callout.title)}</h2>
           <p class="text-sm text-[#334D4A] leading-relaxed">${renderInline(article.callout.text)}</p>
         </aside>`
+            : ''
+        }
+
+        ${
+          faqItems.length > 0
+            ? `
+        <section class="mt-12">
+          <h2 class="text-2xl font-bold text-[#102A2E] mb-3">Frequently asked questions</h2>
+          ${faqItems
+            .map(
+              (f) => `
+          <div class="bg-[#FFFFFF] border border-[#DCE3E0] p-5 mb-3">
+            <h3 class="text-base font-bold text-[#102A2E] mb-1">${escapeHtml(f.question)}</h3>
+            <p class="text-[15px] text-[#334D4A] leading-[1.75]">${renderInline(f.answer)}</p>
+          </div>`,
+            )
+            .join('')}
+        </section>`
             : ''
         }
 

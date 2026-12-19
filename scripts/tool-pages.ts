@@ -329,6 +329,29 @@ function renderField(tool: ToolDef, fld: ToolDef['fields'][number]): string {
               </label>`;
 }
 
+/**
+ * Follow-up chain (SEO 2027 audit, 19 Dec 2026): natural next questions
+ * answered on the tool page itself, from the tool's own method, worked
+ * example and explanation — no new figures.
+ */
+function toolFaq(tool: ToolDef): { question: string; answer: string }[] {
+  const items = [
+    { question: `How does the ${tool.name} work?`, answer: tool.method },
+    { question: 'What does the worked example show?', answer: tool.example },
+  ];
+  if (tool.explain.length > 0) {
+    items.push({ question: 'What should I watch out for?', answer: tool.explain[0] });
+  }
+  items.push({
+    question: 'Is the result a promise?',
+    answer:
+      'No. The calculator shows the arithmetic on the numbers and assumptions you enter — assumptions are labelled as assumptions, never guarantees. How figures are verified is set out in our [methodology](/methodology), with primary sources in the [evidence registry](/sources).',
+  });
+  return items;
+}
+
+const stripMd = (t: string) => t.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+
 function createToolPage(baseUrl: string, tool: ToolDef): SeoPage {
   const url = `${baseUrl}/tools/${tool.slug}`;
   const section = CONTENT_SECTIONS.find((s) => s.slug === tool.section);
@@ -397,6 +420,19 @@ function createToolPage(baseUrl: string, tool: ToolDef): SeoPage {
           <p class="text-[15px] text-[#334D4A] leading-relaxed mb-3">${renderInline(tool.method)}</p>
           <p class="text-[15px] text-[#334D4A] leading-relaxed mb-3">${renderInline(tool.example)}</p>
           ${tool.explain.map((para) => `<p class="text-[15px] text-[#334D4A] leading-relaxed mb-3">${renderInline(para)}</p>`).join('')}
+        </section>
+
+        <section id="faq" class="mb-10">
+          <h2 class="text-2xl font-bold text-[#102A2E] mb-3">Frequently asked questions</h2>
+          ${toolFaq(tool)
+            .map(
+              (f) => `
+          <div class="bg-[#FFFFFF] border border-[#DCE3E0] p-5 mb-3">
+            <h3 class="text-base font-bold text-[#102A2E] mb-1">${escapeHtml(f.question)}</h3>
+            <p class="text-[15px] text-[#334D4A] leading-relaxed">${renderInline(f.answer)}</p>
+          </div>`,
+            )
+            .join('')}
         </section>
 
         <section id="also-see" class="bg-[#FFFFFF] border border-[#DCE3E0] p-6 mb-10">
@@ -515,6 +551,14 @@ function createToolPage(baseUrl: string, tool: ToolDef): SeoPage {
           operatingSystem: 'Web',
           offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
           publisher: { '@id': `${baseUrl}/#organization` },
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: toolFaq(tool).map((f) => ({
+            '@type': 'Question',
+            name: f.question,
+            acceptedAnswer: { '@type': 'Answer', text: stripMd(f.answer) },
+          })),
         },
       ],
     },
