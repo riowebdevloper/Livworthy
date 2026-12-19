@@ -25,6 +25,71 @@ export interface NewsItem {
 
 export const NEWS_ITEMS: NewsItem[] = [
 {
+  "id": "ny-fed-williams-ai-rates-2026-12-19",
+  "headline": "New York Fed's Williams: AI spending is pushing prices up — rates may need to rise further in 2027",
+  "date": "2026-12-19",
+  "summary": "New York Fed President John Williams said on 18 December that AI-related investment is a significant, persistent demand shock pushing up consumer and business prices, implying somewhat higher interest rates. The Fed raised its target range to 4.00–4.25% on 9 December, November CPI was 3.7%, and markets priced an 85% chance of another hike at the January meeting.",
+  "salaryAngle": "What it means for your salary: borrowing stays expensive into 2027, so variable-rate debt reprices against you while savings accounts keep paying. On $100,000 in New York ($5,894 net, $2,729 rent), the priority is the order of operations — clear high-APR balances before chasing investment returns.",
+  "sourceName": "CNBC via StockAnalysis (Fed's Williams sees AI spending pushing prices up, 18 December 2026)",
+  "sourceUrl": "https://stockanalysis.com/news/fed-williams-ai-demand-higher-rates/",
+  "internalLink": {
+    "label": "Guide: Living on $100K in NYC",
+    "url": "/guides/nyc-100k"
+  }
+},
+{
+  "id": "uk-2027-pay-settlements-32-36-2026-12-19",
+  "headline": "UK 2027 pay rises look like 3.2–3.6% — against 3.6% inflation and a January energy jump",
+  "date": "2026-12-19",
+  "summary": "Early Bank of England Agents' soundings put average 2027 pay settlements at 3.2% to 3.6%, with private-sector regular earnings growth at 3.0% and November CPI at 3.6%. The Bank sees inflation possibly peaking near 4% in mid-2027, and Ofgem's energy price cap rises 26% to £2,166 a year from 1 January.",
+  "salaryAngle": "What it means for your salary: a typical 2027 rise may only just match inflation before the energy reset. On £75,000 in London (£4,505 net, £1,774 rent), the extra £36.92 a month of energy alone absorbs roughly a quarter of a 3.4% rise after tax.",
+  "sourceName": "Bank of England Monetary Policy Summary and Minutes, December 2026 (via CareerSquare summary)",
+  "sourceUrl": "https://careersquare.co.uk/articles/bank-of-england-holds-rates-4-percent-jobs-pay",
+  "internalLink": {
+    "label": "UK energy price cap January 2027: what £2,166 does to a London salary",
+    "url": "/family/uk-energy-price-cap-january-2027-household-bills-salary"
+  }
+},
+{
+  "id": "us-retail-flat-core-strong-real-pay-2026-12-19",
+  "headline": "US shoppers spent through November — core retail sales up 0.7% while real pay fell",
+  "date": "2026-12-19",
+  "summary": "US retail sales were flat at $748.7 billion in November as gasoline station receipts fell 5.3%, but core retail sales excluding autos, gasoline, restaurants and building materials rose 0.7%, the strongest gain since August. Consumer prices were up 3.7% year over year and average hourly pay fell 0.7% after inflation.",
+  "salaryAngle": "What it means for your salary: spending is holding up on shrinking real pay, which usually means savings or credit is filling the gap. Check which one is filling yours before January — on $100,000 in New York, the roughly $1,573 monthly savings room is the line to defend.",
+  "sourceName": "KPMG (November 2026 retail sales, 16 December 2026, Census Bureau data)",
+  "sourceUrl": "https://kpmg.com/us/en/articles/2026/november-2026-retail-sales.html",
+  "internalLink": {
+    "label": "Christmas money gifts: how much cash fits your salary",
+    "url": "/blog/christmas-money-gifts-how-much-cash-fits-your-salary-2027"
+  }
+},
+{
+  "id": "christmas-gift-spending-1011-median-500-2026-12-19",
+  "headline": "Christmas gift plans average $1,011 — but half of adults planned $500 or less",
+  "date": "2026-12-19",
+  "summary": "Gallup's 2026 polls put average planned Christmas gift spending at $1,011 per adult, unchanged from 2024 and 2025, with a $500 median. Deloitte's whole-season household budget is $1,654 including travel and hosting, up 4% on 2025, while households under $50,000 planned $693 against $3,607 for those over $200,000.",
+  "salaryAngle": "What it means for your salary: the average is pulled up by big spenders and is not a target. On $100,000 in New York ($5,894 net), $500 is 8.5% of a month's take-home pay and $1,011 is 17.2% — size the list from your payslip, then prepay 2027 at $84.25 a month.",
+  "sourceName": "Gallup and Deloitte 2026 holiday surveys (compiled 16 December 2026)",
+  "sourceUrl": "https://www.mediapavilion.net/average-christmas-spending/",
+  "internalLink": {
+    "label": "Christmas money gifts: how much cash fits your salary",
+    "url": "/blog/christmas-money-gifts-how-much-cash-fits-your-salary-2027"
+  }
+},
+{
+  "id": "hormuz-tanker-brent-8570-2026-12-19",
+  "headline": "Tanker hit off Oman as Hormuz tension lifts Brent crude to about $85.70",
+  "date": "2026-12-19",
+  "summary": "UKMTO reported a tanker hit and on fire off Oman after sailing out of the Strait of Hormuz, amid conflicting claims over attacks on shipping and a Kuwait air base. Brent crude rose about 1% to near $85.70 a barrel, keeping energy costs — already behind the UK's January price-cap rise and the ECB's inflation upgrade — under upward pressure into 2027.",
+  "salaryAngle": "What it means for your salary: energy is the channel from geopolitics to your payslip — fuel, heating and food transport all reprice off crude. Households that fixed energy or cleared variable debt keep more of each paycheck if prices spike again.",
+  "sourceName": "Optencis Week in Review (18 December 2026)",
+  "sourceUrl": "https://optencis.com/news/week-in-review-boe-holds-at-4-ecb-hikes-to-2-75-canada-inflation-slows-to-2-4/",
+  "internalLink": {
+    "label": "UK energy price cap January 2027: what £2,166 does to a London salary",
+    "url": "/family/uk-energy-price-cap-january-2027-household-bills-salary"
+  }
+},
+{
   "id": "boe-holds-bank-rate-4-percent-2026-12-18",
   "headline": "Bank of England holds Bank Rate at 4% in 5–4 vote — February rise still possible",
   "date": "2026-12-18",

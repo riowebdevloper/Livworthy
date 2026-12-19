@@ -31,6 +31,14 @@ const img = (src: string, alt: string): FeaturedImage => ({
 
 /** Keyed by canonical path (no trailing slash, except the homepage '/'). */
 export const FEATURED_IMAGES: Record<string, FeaturedImage> = {
+  '/blog/christmas-money-gifts-how-much-cash-fits-your-salary-2027': img(
+    'money-grocery.jpg',
+    'A family shopping together — Christmas money gifts in 2027: average planned gift spend $1,011, median $500, sized against real take-home pay'
+  ),
+  '/family/uk-energy-price-cap-january-2027-household-bills-salary': img(
+    'money-utilities.jpg',
+    'Household bills at a desk — UK energy price cap rises 26% to £2,166 a year from 1 January 2027: what it does to a £75,000 London salary'
+  ),
   '/': img(
     'homepage-new-york-skyline.jpg',
     'Manhattan skyline at dusk over the Hudson River, New York City — LivWorthy salary and cost-of-living intelligence'
