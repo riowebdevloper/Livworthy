@@ -699,4 +699,162 @@ export const MONEY_TIPS_ARTICLES: SectionArticle[] = [
     }
   ]
 },
+{
+  "slug": "last-5-days-christmas-bnpl-january-trap-2027",
+  "title": "Last 5 Days Before Christmas: A Money Cap That Stops the BNPL January Trap in 2027",
+  "description": "Five days out, the risk is not one big gift — it is four small buy-now-pay-later plans landing in January. Set one cash cap today: $250 is 4.2% of a $100K New York month's net pay, while average 2026 holiday debt reached $1,240.",
+  "excerpt": "Christmas is five days away. Cap everything left to buy at one cash number today, keep it off buy-now-pay-later, and January stays yours.",
+  "date": "2026-12-20",
+  "category": "Money Tips",
+  "readingMinutes": 7,
+  "heroStats": [
+    {
+      "label": "Took on holiday debt, 2026",
+      "value": "26% of Americans",
+      "note": "LendingTree, surveyed 9–13 December 2026; down from 37% in 2025"
+    },
+    {
+      "label": "Average holiday debt, 2026",
+      "value": "$1,240",
+      "note": "Up from $1,223 in 2025; 34% of borrowers used buy now, pay later"
+    },
+    {
+      "label": "Plan to use BNPL for gifts",
+      "value": "38% of shoppers",
+      "note": "NerdWallet 2026 Holiday Spending Report, via USA Today"
+    },
+    {
+      "label": "Worked 5-day cap",
+      "value": "$250 cash",
+      "note": "4.2% of $5,894 net pay on $100,000 in New York; about 16% of savings room"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "In short",
+      "paragraphs": [
+        "Five days before Christmas, most budgets do not break on one expensive present. They break on the tail: the extra gift, the bigger food shop, travel extras, wrapping, tips and one last online order split into four painless payments. Each decision feels small. Together they become January's bill. The fix is one cap, in cash, covering everything still to buy — set today, while you are calm."
+      ],
+      "bullets": [
+        "Fewer people borrowed this year, but borrowers owe more: [26% of Americans took on holiday debt in 2026, down from 37% in 2025, while the average amount rose from $1,223 to $1,240](https://www.lendingtree.com/debt-consolidation/holiday-debt-survey/).",
+        "Buy now, pay later is now the second-biggest source of that debt: [34% of holiday borrowers used BNPL, behind credit cards at 58%](https://www.lendingtree.com/debt-consolidation/holiday-debt-survey/), and 52% expect to take at least three months to clear what they borrowed.",
+        "The January trap is visible in advance: [38% of holiday shoppers planned to use BNPL, and 38% of those users expected they would not make payments in full and on time](https://www.usatoday.com/story/money/retail/2026/12/07/buy-now-pay-later-holiday-shopping-debt/93036634007/).",
+        "Size the cap from take-home pay. On $100,000 in New York City, net pay is $5,894 a month and typical rent is about $2,729, leaving roughly $1,573 of savings room. A $250 five-day cap is 4.2% of net pay.",
+        "If it does not fit inside the cap in cash, it does not go on BNPL either. Splitting a purchase changes the due dates, not the total."
+      ]
+    },
+    {
+      "heading": "The strategy: one cap for the last five days, nothing on instalments",
+      "paragraphs": [
+        "Start from what the season already costs, so the cap is honest. [Deloitte put the whole-season household budget at $1,654, including travel and hosting](https://normalmoneymath.com/real-cost-of-christmas-2026/), while [Gallup put average planned gift spending at $1,011 per adult with a $500 median](https://www.mediapavilion.net/average-christmas-spending/). Our [Christmas money gifts guide](/blog/christmas-money-gifts-how-much-cash-fits-your-salary-2027) breaks down why those surveys differ. The point for the final five days is simpler: whatever you have already spent, the remainder needs a ceiling before the shops set one for you.",
+        "Why ban instalments for the tail end? Because BNPL hides the total at exactly the moment you most need to see it. A $120 order shown as four payments of $30 does not feel like $120 leaving a December paycheck. Do that four times across four apps and January inherits $480 of due dates that no single checkout ever showed you. LendingTree found [42% of holiday borrowers are paying a highest interest rate of 20.00% or more](https://www.lendingtree.com/debt-consolidation/holiday-debt-survey/) somewhere in their stack — the cheap-looking plan and the expensive card often sit in the same household.",
+        "Run your own net figure first with the [salary after tax calculator](/salary-after-tax), then check it against the [New York $100K guide](/guides/nyc-100k) if that is your city. The cap should be a share of money that actually lands, never of gross salary."
+      ]
+    },
+    {
+      "heading": "Step by step: set the cap in fifteen minutes",
+      "paragraphs": [
+        "Step 1: list what is genuinely left. Names without gifts, food still to buy, travel still to pay for, hosting costs. Write a realistic price beside each one, not a hopeful one. Anything already bought is gone from this list — the cap governs the next five days only, which is what makes it achievable.",
+        "Step 2: total the list, then cut it to a number your January self can pay in cash. A useful yardstick: keep the final five days under about 5% of one month's net pay if December was not pre-saved. On $5,894 net that is roughly $295; our worked cap of $250 sits inside it. If your list totals $600, the job is cutting $350 of items, not finding a payment plan for them.",
+        "Step 3: move the cap money where you can see it. A separate account, a labelled envelope, a notes-app running total — the method matters less than the visibility. Every purchase in the next five days subtracts from one visible number. When it reaches zero, spending stops, however good the deal looks.",
+        "Step 4: close the BNPL door for the week. Remove saved BNPL options at checkout where you can, and treat any 'pay in 4' prompt as what it is: a loan application at the till. If a purchase only works split into instalments, it does not fit the cap, and the honest options are a smaller gift, a later gift, or no gift with a proper card instead.",
+        "Step 5: protect January on 27 December. Check every balance — card and BNPL alike — while the numbers are fresh, set a fixed payoff amount above any minimum, and start the 2027 fund: $41.67 a month from January builds a $500 Christmas, $84.25 builds $1,011. Our [savings goal calculator](/tools/savings-goal-calculator) does the division for your target."
+      ],
+      "bullets": [
+        "One list, real prices, five days only.",
+        "Cap under about 5% of net pay if December was not pre-saved.",
+        "Cap money visible and counted down with every purchase.",
+        "No new BNPL plans this week — if it needs instalments, it does not fit.",
+        "27 December: list every balance, fix the payoff, start Christmas 2027 monthly."
+      ]
+    },
+    {
+      "heading": "Worked example: $250 in cash versus $250 split four ways",
+      "paragraphs": [
+        "Here is the same final-week spending three ways, priced against the New York month. The cash version ends on Christmas Day. The split versions follow you into the new year."
+      ],
+      "table": {
+        "headers": [
+          "How the last $250 is paid",
+          "What January sees",
+          "Total cost",
+          "Share of $5,894 net pay"
+        ],
+        "rows": [
+          [
+            "Cash inside the cap",
+            "Nothing due",
+            "$250",
+            "4.2%, paid once"
+          ],
+          [
+            "One BNPL plan, 4 payments",
+            "About $62.50 still due after Christmas, on the plan's schedule",
+            "$250 if every payment is on time; fees if one is late",
+            "4.2%, but spread across due dates"
+          ],
+          [
+            "Four BNPL plans of $250 each",
+            "$1,000 of stacked due dates",
+            "$1,000 before any late fees",
+            "17.0% of a month's net pay"
+          ],
+          [
+            "Average 2026 holiday debt",
+            "$1,240 owed; 52% of borrowers need 3+ months",
+            "$1,240 plus interest where the rate applies",
+            "21.0% of a month's net pay"
+          ]
+        ]
+      },
+      "bullets": [
+        "The trap is stacking, not splitting once. Four modest plans quietly equal a second rent payment.",
+        "Late is common, not rare: 38% of BNPL users in NerdWallet's survey already expected to miss or underpay.",
+        "Cash has one more advantage: it forces the cut. A cap you can see is a decision you have already made."
+      ]
+    },
+    {
+      "heading": "Who this works for, and the limits",
+      "paragraphs": [
+        "This works for anyone whose December was not fully pre-saved — which, given that 26% of Americans took on holiday debt this season, is a large share of households. It works especially well if you recognise the pattern of small top-up orders in the final week, because that is exactly the spending a visible cap interrupts. Pair it with our [ten-day no-debt spending cap](/budgeting/last-10-days-before-christmas-no-debt-spending-cap-2026) logic for the wider run-up and the [Christmas card debt payoff guide](/debt/christmas-card-debt-payoff-date-22-36-apr-2027) if a balance already exists.",
+        "The limits, plainly. A cap cannot undo spending already done, and it should never cut essentials like heating, medication or getting to work — cut gifts and extras first. BNPL itself is not automatically bad: a single interest-free plan, paid on time, for a purchase that fits your budget, costs nothing extra. The danger is using it to make an unaffordable total feel affordable, five days before Christmas, across several apps at once. And if January's bills already exceed January's pay, that is a debt problem to price properly with the [credit card payoff calculator](/tools/credit-card-payoff-calculator), not a budgeting tip to stretch."
+      ]
+    },
+    {
+      "heading": "Frequently asked questions",
+      "paragraphs": [
+        "How much should the last five days cost? Keep it under about 5% of one month's net pay if December was not pre-saved. On $5,894 net pay that is roughly $295; a $250 cap is 4.2% of net pay and about 16% of the month's savings room.",
+        "Is buy now, pay later interest-free? Often, if every payment is on time. The risk is stacking and lateness: 38% of BNPL users expected to miss or underpay, and 34% of 2026 holiday borrowers used BNPL as a debt source.",
+        "How much holiday debt is normal in 2026? LendingTree found 26% of Americans took on holiday debt, averaging $1,240, and 52% of borrowers expect at least three months to clear it. Normal is not the same as harmless.",
+        "What if I have already used BNPL this Christmas? List every plan and due date today, add them into one January total, and set that money aside from the next paycheck before any new spending. Then apply the cash cap to the remaining five days."
+      ]
+    }
+  ],
+  "callout": {
+    "title": "The one-line version",
+    "text": "Five days out, set one visible cash cap — $250 is 4.2% of a $100K New York month's net pay — and buy nothing on instalments. Average holiday debt is $1,240 and 52% of borrowers need three months or more; the cap is how January stays clean."
+  },
+  "related": [
+    {
+      "label": "Christmas Money Gifts: How Much Cash Fits Your Salary",
+      "href": "/blog/christmas-money-gifts-how-much-cash-fits-your-salary-2027",
+      "kind": "guide"
+    },
+    {
+      "label": "Guide: Living on $100K in NYC",
+      "href": "/guides/nyc-100k",
+      "kind": "guide"
+    },
+    {
+      "label": "Budget Calculator",
+      "href": "/tools/budget-calculator",
+      "kind": "calculator"
+    },
+    {
+      "label": "Savings Goal Calculator",
+      "href": "/tools/savings-goal-calculator",
+      "kind": "calculator"
+    }
+  ]
+}
 ];

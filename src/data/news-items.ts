@@ -25,6 +25,58 @@ export interface NewsItem {
 
 export const NEWS_ITEMS: NewsItem[] = [
 {
+  "id": "us-cbo-2027-jobs-44k-fed-45-2026-12-19",
+  "headline": "CBO: US adds only 44,000 jobs a month in 2027 while the Fed hikes to 4.5% by mid-year",
+  "date": "2026-12-19",
+  "summary": "The Congressional Budget Office forecast on 18 December that real GDP grows 2.2% in 2027, yet payrolls add just 44,000 jobs a month, down from about 66,000 in 2026. It expects the Fed to raise its rate from 3.9% at the end of 2026 to 4.5% by the second quarter of 2027, with PCE inflation slowing from 3.7% to 2.4%.",
+  "salaryAngle": "What it means for your salary: pay finally edges ahead — wages up 3.0% against prices up 2.4% in 2027 — but hiring stays thin, so job-switching leverage is weak. On $100,000 in New York ($5,894 net), defending the roughly $1,573 savings room beats counting on a big external offer.",
+  "sourceName": "Daily World Today (CBO forecast, 18 December 2026)",
+  "sourceUrl": "https://www.dailyworldtoday.live/articles/economy-us-cbo-forecast-2027-growth-jobs-inflation",
+  "internalLink": {
+    "label": "Guide: Living on $100K in NYC",
+    "url": "/guides/nyc-100k"
+  }
+},
+{
+  "id": "uk-retail-sales-03-november-2026-12-18",
+  "headline": "UK shoppers spent through Black Friday — retail volumes up 0.3% in November, confidence still at -22",
+  "date": "2026-12-18",
+  "summary": "ONS figures released on 18 December show UK retail sales volumes rose 0.3% in November after seasonal adjustment, slowing from 0.6% in October, with non-food stores up 1.1%. GfK consumer confidence for December stood at -22, and November CPI was 3.6% against regular pay growth of 3.4%.",
+  "salaryAngle": "What it means for your salary: spending is holding up while real pay is flat, so savings or credit is filling the gap. On £75,000 in London (£4,505 net, £1,774 rent, £1,461 left), check which one filled yours before January's energy reset.",
+  "sourceName": "ONS November 2026 retail sales via Called It News (18 December 2026)",
+  "sourceUrl": "https://calleditnews.uk/blog/uk-retail-sales-november-0-3-percent-black-friday-ons-december-18",
+  "internalLink": {
+    "label": "UK April 2027 pay changes: £13.21 Living Wage, frozen allowance",
+    "url": "/tax/uk-april-2027-pay-changes-living-wage-frozen-allowance"
+  }
+},
+{
+  "id": "germany-real-wages-13-consumer-sentiment-2026-12-18",
+  "headline": "German real wages rose 1.3% — yet shoppers keep wallets shut as sentiment falls into January",
+  "date": "2026-12-18",
+  "summary": "Reuters reported on 18 December that German gross monthly earnings rose 4.3% year on year in the third quarter, but 2.9% inflation cut real wage growth to 1.3%. Consumer sentiment fell heading into January, November inflation was 2.7%, and IG Metall's agreed rise is 2.0% from May 2027 — below current inflation.",
+  "salaryAngle": "What it means for your salary: a 2.0% agreed rise against 2.7% inflation is a real-terms cut unless prices cool. On €80,000 in Berlin (€4,004 net, €854 warm rent, about €2,066 left), the low rent line is what protects the savings rate while pay lags prices.",
+  "sourceName": "Reuters via SRN News (18 December 2026)",
+  "sourceUrl": "https://srnnews.com/inflation-wary-germans-keep-wallets-shut-for-christmas-in-hit-to-retailers/",
+  "internalLink": {
+    "label": "Guide: Is €80,000 a Good Salary in Berlin?",
+    "url": "/blog/is-80000-good-salary-in-berlin"
+  }
+},
+{
+  "id": "us-mortgage-rate-715-freddie-mac-2026-12-18",
+  "headline": "US 30-year mortgage rate eases to 7.15% — still nearly a point above a year ago",
+  "date": "2026-12-18",
+  "summary": "Freddie Mac's survey for the week ending 17 December put the average 30-year fixed mortgage rate at 7.15%, down 8 basis points from 7.23% and the lowest in over a month, while the 15-year rate rose to 6.55%. The 30-year rate remains well above the 6.21% of a year earlier.",
+  "salaryAngle": "What it means for your salary: on a $400,000 loan, 7.15% versus 7.23% saves about $22 a month in principal and interest — welcome, not life-changing. Price any 2027 move on the payment your take-home pay carries, not on hopes of a rate collapse.",
+  "sourceName": "Freddie Mac Primary Mortgage Market Survey via Realtor.com (18 December 2026)",
+  "sourceUrl": "https://www.realtor.com/news/trends/mortgage-rates-today-loan-interest-news-analysis/",
+  "internalLink": {
+    "label": "Mortgage Calculator",
+    "url": "/tools/mortgage-calculator"
+  }
+},
+{
   "id": "ny-fed-williams-ai-rates-2026-12-19",
   "headline": "New York Fed's Williams: AI spending is pushing prices up — rates may need to rise further in 2027",
   "date": "2026-12-19",

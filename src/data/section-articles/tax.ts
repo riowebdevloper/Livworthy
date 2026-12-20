@@ -257,5 +257,163 @@ export const TAX_ARTICLES: SectionArticle[] = [
         "kind": "calculator"
       }
     ]
-  }
+  },
+{
+  "slug": "uk-april-2027-pay-changes-living-wage-frozen-allowance",
+  "title": "UK April 2027 Pay Changes: £13.21 Living Wage, £12,570 Allowance Still Frozen",
+  "description": "From 1 April 2027 the National Living Wage rises 3.9% to £13.21 an hour, worth £910 a year at 35 hours a week. But the £12,570 personal allowance stays frozen until 2031 — here is what both do to a real payslip.",
+  "excerpt": "April 2027 brings a real rise at the bottom and a quiet freeze for everyone else. Price both against your salary before the new tax year starts.",
+  "date": "2026-12-20",
+  "category": "Tax",
+  "readingMinutes": 7,
+  "heroStats": [
+    {
+      "label": "National Living Wage, 1 Apr 2027",
+      "value": "£13.21 / hour",
+      "note": "Up 50p (3.9%) from £12.71, workers aged 21 and over, GOV.UK"
+    },
+    {
+      "label": "Full-time gain, 35 hrs/week",
+      "value": "£910 a year",
+      "note": "50p × 35 hours × 52 weeks, before tax and National Insurance"
+    },
+    {
+      "label": "Personal allowance, 2027/28",
+      "value": "£12,570 frozen",
+      "note": "Unchanged since 2021; freeze runs to April 2031"
+    },
+    {
+      "label": "Higher-rate threshold",
+      "value": "£50,270 frozen",
+      "note": "40% tax above this in England, Wales and Northern Ireland"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "In short",
+      "paragraphs": [
+        "Two April 2027 changes pull in opposite directions. The legal minimum wage rises properly, which helps the lowest-paid most. The tax-free allowance does not move at all, which quietly taxes a slice of every pay rise. Knowing both numbers tells you what your April payslip will actually do."
+      ],
+      "bullets": [
+        "[The National Living Wage rises 3.9% to £13.21 an hour from 1 April 2027 for workers aged 21 and over](https://www.gov.uk/government/news/lpc-recommendations-take-the-national-living-wage-to-1321), up 50p from £12.71. The government accepted the Low Pay Commission's recommendations in full.",
+        "Every other minimum rate rises 3.9% too: [£11.27 for ages 18–20 and £8.31 for ages 16–17 and apprentices](https://www.gov.uk/government/publications/minimum-wage-rates-for-2027/lpc-advice-to-government-on-2027-minimum-wage-rates).",
+        "The personal allowance stays at £12,570 in 2027/28 and is [frozen until April 2031](https://holdfast.money/guides/personal-allowance-2026-27), as is the £50,270 higher-rate threshold. Scotland sets its own bands; the allowance is UK-wide.",
+        "At 35 paid hours a week, the 50p rise is worth £910 a year before deductions, taking gross pay to £24,042. At 37.5 hours it is £975, taking gross pay to £25,760 (labelled arithmetic below).",
+        "For a £75,000 London salary — £4,505 net, £1,774 rent, £1,461 left to save in our flagship breakdown — April changes nothing directly. The freeze is the story: every rise is taxed from the first pound above the same thresholds."
+      ]
+    },
+    {
+      "heading": "The strategy: read April as two separate decisions",
+      "paragraphs": [
+        "The wage rise is a floor decision. The Low Pay Commission recommended 3.9% and the government accepted it in full, while noting the rate sits below the [£13.44 the Commission estimated would reach two-thirds of median earnings by October 2027](https://www.gov.uk/government/publications/minimum-wage-rates-for-2027/lpc-advice-to-government-on-2027-minimum-wage-rates). In plain terms: a real rise, deliberately not the full catch-up, because the Commission balanced pay against employers' ability to hire.",
+        "The allowance freeze is a drag decision. When thresholds stay fixed and wages rise, more of each rise is taxed — economists call it fiscal drag, and it raises revenue without any rate going up. [The allowance has stood at £12,570 since 2021 and the freeze now runs to April 2031](https://moneysavvyuk.com/personal-allowance-uk/), a full decade at the same number. Your April planning should treat the two separately: check the floor if you are near it, and check your marginal rate if you are not.",
+        "Run your own figure through the [salary after tax calculator](/salary-after-tax) and compare it with the [London £75,000 guide](/guides/london-75k) to see where you sit."
+      ]
+    },
+    {
+      "heading": "Step by step: check your April 2027 payslip before it arrives",
+      "paragraphs": [
+        "Step 1: check your hourly rate against the new floor. If you are 21 or over and paid under £13.21 from 1 April 2027, your employer must raise you to at least £13.21 — it is a legal minimum, not a guideline. Ages 18–20 must get at least £11.27; ages 16–17 and apprentices at least £8.31. The new rates apply from the first pay period beginning on or after 1 April.",
+        "Step 2: convert the rise to annual money honestly. Multiply 50p by your paid hours by 52. At 35 hours that is £910 a year; at 37.5 hours, £975; at 20 part-time hours, £520. Then remember tax and National Insurance take their share above the thresholds, so the payslip gain is smaller than the headline.",
+        "Step 3: find your marginal rate. In England, Wales and Northern Ireland, income tax is [20% from £12,571 to £50,270, 40% from £50,271 to £125,140 and 45% above that](https://moneysavvyuk.com/personal-allowance-uk/), with the standard allowance. That rate — not your average rate — decides what a rise is worth. A £1,000 rise at 40% keeps £600 before National Insurance; at 20% it keeps £800.",
+        "Step 4: watch the thresholds you might cross. A rise that pushes you over £50,270 moves the slice above it into 40% tax. A rise over £100,000 starts withdrawing the personal allowance itself, [£1 for every £2 over £100,000, gone completely at £125,140](https://holdfast.money/guides/personal-allowance-2026-27). Pension contributions can pull adjusted income back down — worth pricing before April, not after.",
+        "Step 5: decide where the April gain goes before it lands. A rise absorbed by general spending disappears. The same rise pointed at rent, debt or a savings transfer on payday is visible all year. Our [budget calculator](/tools/budget-calculator) shows what is genuinely spare after housing."
+      ],
+      "bullets": [
+        "Hourly rate checked against £13.21 / £11.27 / £8.31 by age.",
+        "Annual gain worked out from your real paid hours.",
+        "Marginal rate known: 20%, 40% or 45% on the next pound.",
+        "Threshold crossings (£50,270 and £100,000) checked before April.",
+        "April gain assigned a job before the payslip arrives."
+      ]
+    },
+    {
+      "heading": "Worked example: two salaries, April 2027",
+      "paragraphs": [
+        "Labelled arithmetic, using the published rates. National Insurance and pension contributions also apply and vary by circumstance, so treat the tax line as one part of the payslip, not the whole of it."
+      ],
+      "table": {
+        "headers": [
+          "",
+          "Living Wage, 37.5 hrs/week",
+          "London salary example"
+        ],
+        "rows": [
+          [
+            "Gross pay",
+            "£13.21 × 37.5 × 52 = £25,760 a year",
+            "£75,000 a year"
+          ],
+          [
+            "Change in April 2027",
+            "Up £975 a year from £12.71 an hour (£24,785)",
+            "No direct change; thresholds frozen"
+          ],
+          [
+            "Income tax (England/Wales/NI)",
+            "(£25,760 − £12,570) × 20% = £2,638 a year",
+            "40% marginal rate above £50,270"
+          ],
+          [
+            "Monthly picture",
+            "Gross £2,147 a month before tax, NI and pension",
+            "£4,505 net, £1,774 rent, £1,461 left to save"
+          ],
+          [
+            "What a 3.4% rise keeps",
+            "Most of it, taxed at 20% on the slice above £12,570",
+            "£2,550 gross rise; £1,020 income tax at 40%, keeping £1,530 before NI"
+          ]
+        ]
+      },
+      "bullets": [
+        "The floor rise is worth most to those on it: £910–£975 a year at full-time hours, before deductions.",
+        "The freeze costs most quietly: at £75,000, 40p of every extra pound goes in income tax alone.",
+        "Rent decides what either change feels like. £1,774 of London rent is why the same rise feels different by city — see the [London guide](/guides/london-75k)."
+      ]
+    },
+    {
+      "heading": "Who this helps, and the limits",
+      "paragraphs": [
+        "The wage rise helps around the lowest-paid workers directly and sets a reference point for pay just above the floor — if your rate was £13.50, expect the gap to the minimum to become a negotiation. The freeze affects everyone with a rising salary, and it compounds: ten years at £12,570 while prices and wages move is a steadily rising effective tax rate that never appears in a headline. Our [2027 tax brackets guide](/tax/2027-tax-brackets-january-paycheck) covers the January side, and the [UK energy price cap guide](/family/uk-energy-price-cap-january-2027-household-bills-salary) prices the bill landing in the same season.",
+        "The limits, plainly. Scotland sets different income tax bands, so the 20/40/45 table does not apply there, though the £12,570 allowance and the £13.21 floor do. National Insurance, student loans and pension contributions change the final payslip and are not in the worked tax line. The wage rates apply from 1 April 2027 while the tax year starts 6 April, so one payslip may straddle both. And a legal minimum is only paid if it is enforced — check the April payslip line by line, because underpayment is easiest to fix in the month it happens."
+      ]
+    },
+    {
+      "heading": "Frequently asked questions",
+      "paragraphs": [
+        "What is the National Living Wage from April 2027? £13.21 an hour for workers aged 21 and over from 1 April 2027, up 50p (3.9%) from £12.71. Ages 18–20 get £11.27; ages 16–17 and apprentices get £8.31.",
+        "Is the personal allowance rising in 2027? No. It stays at £12,570 in 2027/28 and is frozen until April 2031, as is the £50,270 higher-rate threshold in England, Wales and Northern Ireland.",
+        "How much is the wage rise worth a year? 50p times your paid hours times 52: £910 at 35 hours a week, £975 at 37.5 hours, £520 at 20 hours — before tax and National Insurance.",
+        "What does April 2027 do to a £75,000 London salary? Nothing directly: net pay stays £4,505 a month against £1,774 rent, leaving £1,461. The freeze means any rise is taxed at a 40% marginal rate above £50,270."
+      ]
+    }
+  ],
+  "callout": {
+    "title": "The one-line version",
+    "text": "From 1 April 2027 the floor rises to £13.21 an hour — £910 a year at 35 hours a week — while the £12,570 allowance stays frozen to 2031. Check your hourly rate, know your marginal rate, and give the April gain a job before it lands."
+  },
+  "related": [
+    {
+      "label": "Guide: Is £75,000 a Good Salary in London?",
+      "href": "/guides/london-75k",
+      "kind": "guide"
+    },
+    {
+      "label": "2027 Tax Brackets and Your January Paycheck",
+      "href": "/tax/2027-tax-brackets-january-paycheck",
+      "kind": "guide"
+    },
+    {
+      "label": "Salary After Tax Calculator",
+      "href": "/salary-after-tax",
+      "kind": "calculator"
+    },
+    {
+      "label": "Budget Calculator",
+      "href": "/tools/budget-calculator",
+      "kind": "calculator"
+    }
+  ]
+}
 ];

@@ -101,6 +101,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.livworthy.com/tax/uk-april-2027-pay-changes-living-wage-frozen-allowance</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.livworthy.com/tax/2027-tax-brackets-january-paycheck</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -314,6 +319,11 @@
     <loc>https://www.livworthy.com/money-tips</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.livworthy.com/money-tips/last-5-days-christmas-bnpl-january-trap-2027</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.livworthy.com/money-tips/high-yield-savings-switch-2027</loc>

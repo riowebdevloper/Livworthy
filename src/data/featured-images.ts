@@ -31,6 +31,14 @@ const img = (src: string, alt: string): FeaturedImage => ({
 
 /** Keyed by canonical path (no trailing slash, except the homepage '/'). */
 export const FEATURED_IMAGES: Record<string, FeaturedImage> = {
+  '/money-tips/last-5-days-christmas-bnpl-january-trap-2027': img(
+    'money-withholding.jpg',
+    'Checking a payslip at a desk — last 5 days before Christmas: a $250 cash cap against the BNPL January trap, average 2026 holiday debt $1,240'
+  ),
+  '/tax/uk-april-2027-pay-changes-living-wage-frozen-allowance': img(
+    'guide-london-75k.jpg',
+    'London skyline — UK April 2027 pay changes: National Living Wage £13.21 an hour, personal allowance frozen at £12,570, against a £75,000 London salary'
+  ),
   '/blog/christmas-money-gifts-how-much-cash-fits-your-salary-2027': img(
     'money-grocery.jpg',
     'A family shopping together — Christmas money gifts in 2027: average planned gift spend $1,011, median $500, sized against real take-home pay'
