@@ -153,7 +153,7 @@ export const RENT_ARTICLES: SectionArticle[] = [
         ],
       },
       {
-        heading: "The bottom line for 2027",
+        heading: "What this means for your 2027 rent",
         paragraphs: [
           "Cheap big-city renting in 2027 is real, but it is concentrated. Berlin, at 21.3% of take-home for existing stock and about 30.5% for new-build, is the standout Western capital. Dubai, at 29.2% in the Marina and roughly 19.7% citywide on an untaxed salary, is the standout overall for pure savings. Everywhere else in our flagship set — Toronto 38.5%, London 39.4%, Sydney 40.0%, New York 46.3% — rent has outrun the old affordability rules, and the winning move is a higher salary, a shared place, or a deliberate, time-boxed splurge rather than pretending 30% still applies.",
           "Whichever city you pick, do the division before you sign: monthly rent over monthly take-home, both dated 2026-27. Cheap is what is left at month's end — and in 2027 Berlin and Dubai leave the most. See [Toronto on CA$100K](/guides/toronto-100k), [Sydney on A$120K](/guides/sydney-120k) and [New York on $100K](/guides/nyc-100k) for the full baskets.",
@@ -213,7 +213,7 @@ export const RENT_ARTICLES: SectionArticle[] = [
         ],
         "bullets": [
           "Illustrative: 3.7% on $2,729 is ~$101/mo, ~$1,212/yr; halving it saves ~$606.",
-          "Your leverage: on-time history, longer term, no vacancy or reletting cost.",
+          "What you bring to the table: on-time history, longer term, no vacancy or reletting cost.",
           "Ask in writing with a specific number and something offered in exchange."
         ]
       },
@@ -242,7 +242,7 @@ export const RENT_ARTICLES: SectionArticle[] = [
         "heading": "The January decision, step by step",
         "paragraphs": [
           "First, compute your increase in money per year, not percent: monthly rise times twelve. Second, price negotiation: what could you offer — term, timing, flexibility — to halve it? Third, price moving honestly, including every one-off cost, and divide by the monthly saving to get break-even months. Fourth, check your rent share of net pay; above roughly 40%, a move or a serious negotiation deserves real effort, while near 20% the rise is absorbable. The [salary needed](/salary-needed) and [compare two cities](/compare) tools run those numbers for your situation.",
-          "Whatever you choose, choose it before the deadline pressure chooses for you. Renewal letters are timed to make signing feel urgent; your leverage is highest while you still have time to move. A week of arithmetic in December is worth more than a year of resenting a number you never questioned. Explore the [rent section](/rent) and [salary vs city](/salary-vs-city) for the wider map, and the [Dubai AED 300K guide](/guides/dubai-300k) for how a zero-tax, employer-cover city changes the same equation." ,
+          "Whatever you choose, choose it before the deadline pressure chooses for you. Renewal letters are timed to make signing feel urgent; you are strongest while you still have time to move. A week of arithmetic in December is worth more than a year of resenting a number you never questioned. Explore the [rent section](/rent) and [salary vs city](/salary-vs-city) for the wider map, and the [Dubai AED 300K guide](/guides/dubai-300k) for how a zero-tax, employer-cover city changes the same equation." ,
           "One more January-specific check before you decide: winter is when heating, lighting and staying-in costs peak, so judge the renewal against your most expensive month, not your average one. If the higher rent plus winter utilities still leaves your savings line intact, absorbing is safe. If the combination pushes the month negative, that is the signal to negotiate harder or move, because a budget that only works in mild weather does not work. The [emergency fund calculator](/tools/emergency-fund-calculator) and [saving section](/saving) help you test how many winter months your cushion can cover while you decide."
         ]
       }

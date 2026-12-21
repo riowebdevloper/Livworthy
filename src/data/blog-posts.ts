@@ -2098,7 +2098,7 @@ export const BLOG_POSTS: BlogPost[] = [
         "Rent: about €854 a month warm for a 50 m² existing-stock flat, roughly 21% of take-home pay. That one line is why Berlin saves so well.",
         "January change 1: Germany's statutory minimum wage rises from €13.90 to €14.60 an hour on 1 January 2027, and the Minijob limit rises to €633 a month.",
         "January change 2: the Deutschlandticket rises from €63 to €66.80 a month — €3.80 more, or €45.60 over a year.",
-        "Bottom line: neither change dents an €80,000 month. The rent you sign matters roughly a hundred times more than the ticket rise."
+        "In plain terms: neither change dents an €80,000 month. The rent you sign matters roughly a hundred times more than the ticket rise."
       ]
     },
     {
@@ -2429,7 +2429,7 @@ export const BLOG_POSTS: BlogPost[] = [
         "Berlin: the [ECB raised its deposit facility rate to 2.75% with effect from 23 December 2026](https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html), its third rise of 2026, as staff see euro-area inflation averaging 3.1% in 2027.",
         "Your salary does not move: £75,000 in London still pays about £4,505 a month net against £1,774 rent; €80,000 in Berlin still pays €4,004 against €854 warm rent.",
         "Your mortgage might: on a £200,000 tracker at 5%, the hold keeps payments at £1,169.18 a month; a February rise to 4.25% Bank Rate would add about £29.32 a month.",
-        "Bottom line: this is a savings-and-borrowing story, not a payslip story. The £920-a-month rent gap between the two flagship months still dwarfs anything either bank did this week."
+        "In plain terms: this is a savings-and-borrowing story, not a payslip story. The £920-a-month rent gap between the two flagship months still dwarfs anything either bank did this week."
       ]
     },
     {
@@ -2586,8 +2586,8 @@ export const BLOG_POSTS: BlogPost[] = [
         "Creative ways to give money are trending this Christmas for a simple reason: cash never needs exchanging. But the amount is where households get hurt. The headline average is not a target, and it is not what most people spend."
       ],
       "bullets": [
-        "Gallup's 2026 polls put average planned gift spending at [$1,011 per adult, with a $500 median](https://www.mediapavilion.net/average-christmas-spending/) — half of adults planned $500 or less.",
-        "Deloitte's wider household figure is [$1,654 for the whole season: $988 of retail goods plus $666 of travel, hosting and activities](https://normalmoneymath.com/real-cost-of-christmas-2026/). Different question, different number.",
+        "Gallup's 2026 polls put average planned gift spending at [$1,011 per adult, with a $500 median](https://news.gallup.com/poll/716462/holiday-shopping-plans-point-average-retail-year) — half of adults planned $500 or less.",
+        "Deloitte's wider household figure is [$1,654 for the whole season: $988 of retail goods plus $666 of travel, hosting and activities](https://www.deloitte.com/us/en/about/press-room/deloitte-holiday-spending-set-to-increase.html). Different question, different number.",
         "On $100,000 in New York City, take-home pay is $5,894 a month and rent is about $2,729, leaving roughly $1,573 of savings room. A $500 gift list is 8.5% of net pay; $1,011 is 17.2%, or nearly two-thirds of that month's savings room.",
         "The fix for 2027 is boring and works: $84.25 a month from January prepays a $1,011 Christmas. $41.67 a month prepays the $500 median version.",
         "Never put the gift on a card you cannot clear in January. At the Federal Reserve's 22.36% average assessed-interest APR, $1,011 repaid at $100 a month costs about $120 in interest over roughly 12 months."
@@ -2604,7 +2604,7 @@ export const BLOG_POSTS: BlogPost[] = [
     {
       "heading": "Step 1: Read the averages properly before you copy them",
       "paragraphs": [
-        "Three surveys, three answers, none of them wrong. Gallup asks one adult about gifts only and reports a mean, which big spenders pull upward: [35% of adults planned to spend $1,000 or more, while about three in ten planned less than $500](https://www.mediapavilion.net/average-christmas-spending/). The Conference Board, asking gift buyers and non-gift buyers separately, found [$683 on gifts and $366 on non-gift items, a combined $1,049](https://athensceo.com/news/2026/11/holiday-spending-plans-rise-2026/). Deloitte asks a whole household about everything, including travel, and lands at $1,654.",
+        "Three surveys, three answers, none of them wrong. Gallup asks one adult about gifts only and reports a mean, which big spenders pull upward: [35% of adults planned to spend $1,000 or more, while about three in ten planned less than $500](https://news.gallup.com/poll/716462/holiday-shopping-plans-point-average-retail-year). The Conference Board, asking gift buyers and non-gift buyers separately, found [$683 on gifts and $366 on non-gift items, a combined $1,049](https://athensceo.com/news/2026/11/holiday-spending-plans-rise-2026/). Deloitte asks a whole household about everything, including travel, and lands at $1,654.",
         "All three are plans reported before the season, not receipts. That distinction matters because plans made in October meet December prices. US consumer prices rose 3.7% in the year to November 2026 while real average hourly pay fell, so the same gift list costs more of a paycheck that is already shrinking in real terms. Copying an average from a survey is copying other people's incomes, family sizes and debts along with it."
       ]
     },

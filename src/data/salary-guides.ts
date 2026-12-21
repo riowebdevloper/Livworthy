@@ -215,7 +215,7 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     currency: 'AED',
     headlineSummary: 'With 0% statutory personal income tax on employment income, 300,000 AED/year (25,000 AED/month) offers an exceptional quality of life in Dubai.',
     lifestyleContext: 'Monthly gross of 25,000 AED is fully received with 0% payroll tax deductions. After Marina 1-bedroom rent (AED 7,292 Ejari median, Dec 2025-Nov 2026) and the full benchmark living basket, monthly uncommitted savings average about AED 9,108.',
-    benchmarkContext: 'Represents a senior managerial or professional tier package in the UAE corporate landscape.',
+    benchmarkContext: 'Represents a senior managerial or professional tier package in the UAE corporate world.',
   },
   'dubai-500k': {
     slug: 'dubai-500k',

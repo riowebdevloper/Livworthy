@@ -42,14 +42,14 @@ export const EARN_MONEY_ONLINE_ARTICLES: SectionArticle[] = [
         heading: 'The short answer: sell a skill, price the whole stack',
         paragraphs: [
           'Freelancing is the fastest legitimate way to earn money online in 2027 because you are selling something a client already budgets for: writing, design, video editing, web development, bookkeeping, social media management. [Teachable\'s 2027 make-money-online guide](https://www.teachable.com/blog/make-money-online) puts most freelancers at $20 to $75 an hour, with niche specialists who have a proven track record at $75 to $150 or more. That range is a market description, not a promise — where you land depends on the skill, the niche and proof of work.',
-          'The honest starting point is the median, not the highlight reel. [Bankrate\'s 2025 side-hustle survey](https://www.themoneydecoded.com/blog/best-side-hustles-beginners) found US side hustlers earned a median of $200 a month against an $885 average, and only 14% cleared $1,000 a month. Freelancing can beat that median because it scales with skill, but your first months will look like the median while you build reviews and repeat clients. Plan your rent around your salary, and treat early freelance income as a bonus until it repeats three months in a row. Run your current take-home through the [salary after tax calculator](/salary-after-tax) so you know exactly what the side income needs to add.',
+          'The honest starting point is the median, not the highlight reel. [Bankrate\'s 2025 side-hustle survey](https://www.bankrate.com/press-releases/fewer-americans-have-a-side-hustle-in-2025/) found US side hustlers earned a median of $200 a month against an $885 average, and only 14% cleared $1,000 a month. Freelancing can beat that median because it scales with skill, but your first months will look like the median while you build reviews and repeat clients. Plan your rent around your salary, and treat early freelance income as a bonus until it repeats three months in a row. Run your current take-home through the [salary after tax calculator](/salary-after-tax) so you know exactly what the side income needs to add.',
         ],
       },
       {
         heading: 'What you actually keep: fees, unpaid time, tax',
         paragraphs: [
-          'Three deductions sit between your rate and your bank account. First, platform fees. [Upwork charges freelancers 0% to 15% per contract](https://feeandnet.com/posts/upwork-vs-fiverr-fees-2026), set when the contract starts and locked for its life — the old flat 10% no longer applies to new contracts, and you also spend Connects to send proposals. [Fiverr keeps a flat 20%](https://freelancementors.com/start-freelancing/upwork-vs-fiverr) of every completed order including extras and tips, so you keep 80% at every seller level. Neither is "better" in the abstract: Upwork can be cheaper per dollar but charges you to be considered; Fiverr only takes from money already earned.',
-          'Second, unpaid time. Pitching, calls, revisions and admin easily eat a third of your working hours in year one, so a $40 rate on 10 billable hours inside a 15-hour week is really about $27 an hour of your life. Third, tax. In the US, self-employment tax is [15.3% — 12.4% Social Security plus 2.9% Medicare — applied to 92.35% of net profit](https://the1099desk.com/self-employment-taxes/quarterly-estimated-taxes/), on top of income tax, and nobody withholds it for you. Price with our [freelance rate calculator](/tools/freelance-rate-calculator) so fees and tax are inside the rate, not a surprise after it.',
+          'Three deductions sit between your rate and your bank account. First, platform fees. [Upwork charges freelancers 0% to 15% per contract](https://www.upwork.com/tools/upwork-fee-calculator), set when the contract starts and locked for its life — the old flat 10% no longer applies to new contracts, and you also spend Connects to send proposals. [Fiverr keeps a flat 20%](https://help.fiverr.com/hc/en-us/articles/9234443621137-Your-earnings-page) of every completed order including extras and tips, so you keep 80% at every seller level. Neither is "better" in the abstract: Upwork can be cheaper per dollar but charges you to be considered; Fiverr only takes from money already earned.',
+          'Second, unpaid time. Pitching, calls, revisions and admin easily eat a third of your working hours in year one, so a $40 rate on 10 billable hours inside a 15-hour week is really about $27 an hour of your life. Third, tax. In the US, self-employment tax is [15.3% — 12.4% Social Security plus 2.9% Medicare — applied to 92.35% of net profit](https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes), on top of income tax, and nobody withholds it for you. Price with our [freelance rate calculator](/tools/freelance-rate-calculator) so fees and tax are inside the rate, not a surprise after it.',
         ],
       },
       {
@@ -77,7 +77,7 @@ export const EARN_MONEY_ONLINE_ARTICLES: SectionArticle[] = [
         heading: 'Who it suits, startup cost, and scam red flags',
         paragraphs: [
           'Freelancing suits people with a marketable skill and 5-15 spare hours a week who can tolerate uneven income while it builds. Startup cost is genuinely low: a laptop you already own, marketplace fees only when you earn, and maybe $10-$30 a month of software. The real cost is time — expect 4-8 weeks to first meaningful payment if you pitch consistently, longer in crowded generic categories. AI has squeezed generic writing and basic design work, so aim at work that directs AI or needs judgment: strategy, editing with taste, automation setup, anything tied to a client\'s revenue.',
-          'Red flags are non-negotiable. A legitimate client never asks you to pay to get work, buy gift cards, receive and reship packages, or move money through your account. The [FTC warns that task scams](https://digitalmarketingskill.com/make-extra-money-online/) — liking videos or rating products for commissions you must pay to unlock — now make up close to 40% of job-scam complaints. Keep payment inside the platform until trust is proven, get scope in writing, and walk away from anyone who pressures you to act fast. Our [business ideas section](/business-ideas) covers adjacent low-cost routes if freelancing is not your fit.',
+          'Red flags are non-negotiable. A legitimate client never asks you to pay to get work, buy gift cards, receive and reship packages, or move money through your account. The [FTC warns that task scams](https://consumer.ftc.gov/consumer-alerts/2026/02/how-avoid-side-hustle-scam) — liking videos or rating products for commissions you must pay to unlock — now make up close to 40% of job-scam complaints. Keep payment inside the platform until trust is proven, get scope in writing, and walk away from anyone who pressures you to act fast. Our [business ideas section](/business-ideas) covers adjacent low-cost routes if freelancing is not your fit.',
         ],
       },
       {
@@ -142,8 +142,8 @@ export const EARN_MONEY_ONLINE_ARTICLES: SectionArticle[] = [
       {
         heading: 'The short answer: remote is scarce, contested, and still worth it',
         paragraphs: [
-          'A remote job is the most salary-like way to earn money online: a real paycheck, benefits, and no platform fees — if you can land one. [LinkedIn\'s Economic Graph put remote roles at about 9% of US paid job postings in early 2026, drawing 37% of all applications](https://toolecalculator.com/blog/remote-jobs-2026-data), which works out to roughly six times the crowding per posting versus on-site roles. [Robert Half\'s analysis of US postings](https://skailer.com/blog/remote-jobs-2026) found an even smaller fully-remote share, about 4% in Q3 2026, with 85% fully in-office. The trackers disagree on the exact share; they agree remote postings are a small, heavily applied-to slice.',
-          'Meanwhile [the BLS found 22.6% of employed people teleworked or worked at home for pay in March 2026](https://toolecalculator.com/blog/remote-jobs-2026-data) — many more people work remotely than there are remote postings, because hybrid and grandfathered arrangements do not show up in job ads. The practical reading for 2027: remote roles exist in real numbers, competition is fierce, and the winning move is applying where your experience is a close match rather than spraying applications. Our [fastest-growing jobs guide](/jobs/fastest-growing-jobs-2027-pay-and-rent) shows which roles combine growth with pay.',
+          'A remote job is the most salary-like way to earn money online: a real paycheck, benefits, and no platform fees — if you can land one. [LinkedIn\'s Economic Graph put remote roles at about 9% of US paid job postings in early 2026, drawing 37% of all applications](https://business.linkedin.com/content/dam/me/economicgraph/en-us/PDF/us-monthly-insights-march-2026.pdf), which works out to roughly six times the crowding per posting versus on-site roles. [Robert Half\'s analysis of US postings](https://skailer.com/blog/remote-jobs-2026) found an even smaller fully-remote share, about 4% in Q3 2026, with 85% fully in-office. The trackers disagree on the exact share; they agree remote postings are a small, heavily applied-to slice.',
+          'Meanwhile [the BLS found 22.6% of employed people teleworked or worked at home for pay in March 2026](https://www.bls.gov/opub/ted/2026/22-6-percent-of-workers-teleworked-in-march-2026.htm) — many more people work remotely than there are remote postings, because hybrid and grandfathered arrangements do not show up in job ads. The practical reading for 2027: remote roles exist in real numbers, competition is fierce, and the winning move is applying where your experience is a close match rather than spraying applications. Our [fastest-growing jobs guide](/jobs/fastest-growing-jobs-2027-pay-and-rent) shows which roles combine growth with pay.',
         ],
       },
       {
@@ -178,7 +178,7 @@ export const EARN_MONEY_ONLINE_ARTICLES: SectionArticle[] = [
         heading: 'Who it suits, costs, and scam red flags',
         paragraphs: [
           'Remote employment suits people who want online income with salary stability — no pitching, no platform fees, benefits intact. Startup cost is a reliable laptop, broadband and a quiet corner; many employers provide equipment or a stipend, so ask before buying. The hidden costs are isolation, slower promotion visibility, and the risk that a "remote" role quietly becomes hybrid. The tax angle is simpler than freelancing — your employer withholds — but working from a different state or country than your employer expects can create real tax and legal problems, so disclose your location honestly.',
-          'Scam warning: fake remote jobs are a top fraud category. Red flags include interviews only by text chat, offers without a real interview, cheques sent to buy equipment, and any request to pay for training, software or a starter kit. The [FTC\'s task-scam guidance](https://digitalmarketingskill.com/make-extra-money-online/) is blunt: no legitimate job makes you pay to get paid. Verify the company domain, talk to a human on video, and never move money for an employer. If a remote role is not landing yet, [freelancing](/earn-money-online/start-freelancing-first-year-math-2027) builds the same proof of remote work while paying you.',
+          'Scam warning: fake remote jobs are a top fraud category. Red flags include interviews only by text chat, offers without a real interview, cheques sent to buy equipment, and any request to pay for training, software or a starter kit. The [FTC\'s job-scam guidance](https://consumer.ftc.gov/articles/job-scams) is blunt: no legitimate job makes you pay to get paid. Verify the company domain, talk to a human on video, and never move money for an employer. If a remote role is not landing yet, [freelancing](/earn-money-online/start-freelancing-first-year-math-2027) builds the same proof of remote work while paying you.',
         ],
       },
       {
@@ -252,7 +252,7 @@ export const EARN_MONEY_ONLINE_ARTICLES: SectionArticle[] = [
         heading: 'The realistic earnings range, by stage',
         paragraphs: [
           'Stage one, pre-monetisation: $0 from ads, by definition — views pay nothing until you are in the YouTube Partner Program, and thresholds must be met first. Stage two, small monetised channel: at the $2.30 median RPM, 50,000 long-form views a month is about $115; 200,000 views is about $460. In a high-RPM niche like education or finance at $10 per 1,000, the same 200,000 views is about $2,000 — which is why niche choice is an income decision, not just a passion decision. Audience geography matters just as much: advertisers pay far more for US, UK, Canadian and Australian viewers.',
-          'Stage three is where creator income becomes salary-like, and it is rarely ads alone: a channel doing 500,000 finance views a month might see $2,500-$5,000 in ads plus brand integrations, affiliate commissions and a digital product. Compare that with the [median side-hustle income of $200 a month](https://www.themoneydecoded.com/blog/best-side-hustles-beginners) — creators who clear it usually stack revenue lines. None of these figures is a promise; they are medians and worked examples from the study above, and your niche, geography and consistency move you within the range.',
+          'Stage three is where creator income becomes salary-like, and it is rarely ads alone: a channel doing 500,000 finance views a month might see $2,500-$5,000 in ads plus brand integrations, affiliate commissions and a digital product. Compare that with the [median side-hustle income of $200 a month](https://www.bankrate.com/press-releases/fewer-americans-have-a-side-hustle-in-2025/) — creators who clear it usually stack revenue lines. None of these figures is a promise; they are medians and worked examples from the study above, and your niche, geography and consistency move you within the range.',
         ],
       },
       {
@@ -346,7 +346,7 @@ export const EARN_MONEY_ONLINE_ARTICLES: SectionArticle[] = [
         heading: 'The short answer: margin is great, distribution is the job',
         paragraphs: [
           'Digital products — templates, planners, ebooks, presets, spreadsheets, printables — have the best margins in online income because there is no stock, shipping or per-unit cost. What the hype skips is distribution: a product nobody finds earns exactly zero, however passive it is. There is also no reliable public dataset of typical digital-product seller earnings, so anyone quoting an "average" is guessing. What we can price exactly is the fee stack on each platform, and that is where this guide focuses.',
-          'The three main routes differ by who brings the buyer. [Etsy charges a $0.20 listing fee, a 6.5% transaction fee and US payment processing of 3% + $0.25](https://bookpop.io/guides/where-to-sell-ebooks), and in return puts you in front of shoppers already searching. [Gumroad takes 10% + $0.50 on sales through your own links, or 30% when its Discover marketplace finds the buyer](https://www.superebook.ai/guides/kdp-vs-gumroad-vs-etsy), with no monthly fee — you bring the audience. [Amazon KDP pays a 70% royalty on ebooks priced $2.99 to $12.99, minus a delivery cost, or 35% outside that band](https://wealthypot.com/creating-selling-digital-products/), and brings Amazon\'s book buyers. E-commerce beyond downloads — print-on-demand, marketplaces — follows the same rule: the platform that brings demand takes the bigger cut.',
+          'The three main routes differ by who brings the buyer. [Etsy charges a $0.20 listing fee, a 6.5% transaction fee and US payment processing of 3% + $0.25](https://help.etsy.com/hc/en-us/articles/360035902374-Etsy-Fee-Basics), and in return puts you in front of shoppers already searching. [Gumroad takes 10% + $0.50 on sales through your own links, or 30% when its Discover marketplace finds the buyer](https://gumroad.com/pricing), with no monthly fee — you bring the audience. [Amazon KDP pays a 70% royalty on ebooks priced $2.99 to $12.99, minus a delivery cost, or 35% outside that band](https://kdp.amazon.com/en_US/help/topic/G200644210), and brings Amazon\'s book buyers. E-commerce beyond downloads — print-on-demand, marketplaces — follows the same rule: the platform that brings demand takes the bigger cut.',
         ],
       },
       {
@@ -434,7 +434,7 @@ export const EARN_MONEY_ONLINE_ARTICLES: SectionArticle[] = [
     category: 'Earn Money Online',
     readingMinutes: 7,
     heroStats: [
-      { label: 'BLS median tutor pay', value: '$24.47/hr', note: 'BLS OEWS May 2025, employed tutors' },
+      { label: 'BLS median tutor pay', value: '$20.84/hr', note: 'BLS OEWS May 2025, employed tutors' },
       { label: 'Wyzant posted rates', value: '$35-$60/hr', note: 'Tutor keeps 75% after 25% platform fee' },
       { label: 'Preply average tutor rate', value: '$18.30/hr', note: 'Commission 33% falling to 18% after 400 hours' },
       { label: 'Trial lessons on Preply', value: 'Tutor keeps $0', note: 'Platform keeps 100% of each new-student trial' },
@@ -444,7 +444,7 @@ export const EARN_MONEY_ONLINE_ARTICLES: SectionArticle[] = [
         heading: 'Online tutoring in short',
         paragraphs: [],
         bullets: [
-          'Main number: BLS median tutor pay is $24.47 an hour; Wyzant tutors post $35-$60.',
+          'Main number: BLS median tutor pay is $20.84 an hour; Wyzant tutors post $35-$60.',
           'Who it\'s for: teachers, graduates and native speakers with one strong subject.',
           'Time/money needed: laptop and headset; first payment usually in 2-4 weeks.',
           'Best timing: evenings and weekends are peak student demand.',
@@ -455,7 +455,7 @@ export const EARN_MONEY_ONLINE_ARTICLES: SectionArticle[] = [
         heading: 'The short answer: subject and platform decide your pay',
         paragraphs: [
           'Online tutoring is one of the most reliable ways to earn money online if you can teach something people pay to learn: maths, science, languages, test prep, coding, music.',
-          'The [BLS put employed tutors at a median of $24.47 an hour in May 2025](https://greyjournal.net/hustle/online-tutoring-side-hustle-2026/). Marketplace tutors who set their own rates can post far above that — but commission comes off the top.',
+          'The [BLS put employed tutors at a median of $20.84 an hour in May 2025](https://www.bls.gov/ooh/education-training-and-library/tutors.htm). Marketplace tutors who set their own rates can post far above that — but commission comes off the top.',
           'General subjects typically run $19-$40 an hour. Test prep and specialised technical subjects reach $60-$200. Your subject choice is an income decision.',
         ],
       },
@@ -476,7 +476,7 @@ export const EARN_MONEY_ONLINE_ARTICLES: SectionArticle[] = [
           'Add roughly 3 unpaid hours a week for prep, messages and scheduling, and your real rate is about $23 an hour of your time. Still strong for side income.',
           'Preply language tutor at $20, new, 10 hours a week: you keep $13.40 an hour, about $536 a month, minus unpaid trial lessons while building your student base.',
           'Past 400 hours at 18% commission, the same schedule keeps $16.40 an hour, about $656 a month. The commission ladder rewards staying.',
-          'Compare both with the [median side-hustle income of $200 a month](https://www.themoneydecoded.com/blog/best-side-hustles-beginners). Tutoring beats it quickly — if students book you.',
+          'Compare both with the [median side-hustle income of $200 a month](https://www.bankrate.com/press-releases/fewer-americans-have-a-side-hustle-in-2025/). Tutoring beats it quickly — if students book you.',
           'Price your target with the [freelance rate calculator](/tools/freelance-rate-calculator), including prep time and tax reserve.',
         ],
         table: {
@@ -530,7 +530,7 @@ export const EARN_MONEY_ONLINE_ARTICLES: SectionArticle[] = [
       {
         heading: 'Frequently asked questions',
         paragraphs: [
-          'How much do online tutors make in 2027? Employed tutors median $24.47 an hour (BLS, May 2025). Marketplace tutors keep $12-$45 an hour after commission depending on subject and platform.',
+          'How much do online tutors make in 2027? Employed tutors median $20.84 an hour (BLS, May 2025). Marketplace tutors keep $12-$45 an hour after commission depending on subject and platform.',
           'Which platform pays best? Wyzant for academic subjects — $35-$60 posted, keep 75%. Preply for languages — lower rates, global demand, commission falls with hours.',
           'Do I need a degree or certificate? It helps for academic subjects and parents pay more for it. Language platforms often require fluency and a good intro video more than formal credentials.',
           'How many hours to make $1,000 a month? About 8-9 teaching hours a week at $30 kept per hour, or roughly 15 hours a week at Preply beginner rates.',
@@ -586,7 +586,7 @@ export const EARN_MONEY_ONLINE_ARTICLES: SectionArticle[] = [
       {
         heading: 'Affiliate commissions: the real percentages',
         paragraphs: [
-          '[Amazon Associates pays fixed standard rates by category — 10% for Luxury Beauty, 4.5% for physical books, kitchen and automotive, 4% for all other categories, and 1% for grocery and health](https://wordform.ai/blog/amazon-affiliate-program/).',
+          '[Amazon Associates pays fixed standard rates by category — 10% for Luxury Beauty, 4.5% for physical books, kitchen and automotive, 4% for all other categories, and 1% for grocery and health](https://affiliate-program.amazon.com/help/node/topic/GRXPHT8U84RAYDXZ).',
           'Most everyday categories pay 1%-4.5%. Software and digital services programmes often pay more per sale, but terms vary and programmes close or cut rates without asking you.',
           'Worked example: a $50 kitchen product at 4.5% earns you $2.25. To make $1,000 a month at that rate you need about 445 sales a month — roughly 15 a day.',
           'A $50 product at 1% earns $0.50. The same $1,000 needs 2,000 sales. Category choice is destiny in affiliate marketing.',
@@ -597,7 +597,7 @@ export const EARN_MONEY_ONLINE_ARTICLES: SectionArticle[] = [
         heading: 'Disclosure is not optional',
         paragraphs: [
           'The FTC expects affiliate relationships to be disclosed clearly and conspicuously, close to the recommendation — not buried in a footer.',
-          '[FTC guidance suggests plain wording such as "I get commissions for purchases made through links in this post"](http://FACT.MR/en/digital-marketing/affiliate-marketing/), and Amazon additionally requires the statement "As an Amazon Associate I earn from qualifying purchases."',
+          '[FTC guidance suggests plain wording such as "I get commissions for purchases made through links in this post"](https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking), and Amazon also requires the statement "As an Amazon Associate I earn from qualifying purchases."',
           'Reviews must reflect honest experience. Fake reviews, bought engagement and unsubstantiated earnings claims are enforcement targets.',
           'LivWorthy follows the same rule on our [how we make money page](/how-we-make-money): disclosed links, editorial independence, no pay-to-rank.',
         ],
@@ -609,7 +609,7 @@ export const EARN_MONEY_ONLINE_ARTICLES: SectionArticle[] = [
           'But the average hides a split. Complex AI-augmented work saw earnings rise 45% year over year. Generative AI creative production contracts grew 90% while earnings per contract fell 13%.',
           'Translation: simple AI execution — generic text, generic images, basic prompts — is getting cheaper as supply explodes. Judgment work is getting more valuable.',
           'The paying AI skills combine a domain with the tool: automation for a specific business process, AI video editing with taste, data analysis, integration work, quality control.',
-          'Demand signals agree: [AI skill demand on Upwork grew 109% year over year](https://blog.nestifylab.com/ai-freelance-jobs-upwork-2026/), led by AI video and integration — but AI jobs also draw far more proposals than average.',
+          'Demand signals agree: [AI skill demand on Upwork grew 109% year over year](https://wf-resources.upwork.com/releases/upworks-in-demand-skills-2026-demand-for-top-ai-skills-more-than-doubles-as-ai-is-embedded-into-everyday-work), led by AI video and integration — but AI jobs also draw far more proposals than average.',
         ],
       },
       {
@@ -708,7 +708,7 @@ export const EARN_MONEY_ONLINE_ARTICLES: SectionArticle[] = [
       {
         heading: 'Toll one: platform fees compared',
         paragraphs: [
-          '[Fiverr keeps a flat 20% of every completed order](https://freelancementors.com/start-freelancing/upwork-vs-fiverr). [Upwork charges 0%-15% per contract](https://feeandnet.com/posts/upwork-vs-fiverr-fees-2026), locked when the contract starts, plus Connects to pitch.',
+          '[Fiverr keeps a flat 20% of every completed order](https://help.fiverr.com/hc/en-us/articles/9234443621137-Your-earnings-page). [Upwork charges 0%-15% per contract](https://www.upwork.com/tools/upwork-fee-calculator), locked when the contract starts, plus Connects to pitch.',
           'Tutoring: Wyzant keeps 25%; Preply keeps 33% falling to 18%, plus 100% of trial lessons. Digital products: Etsy about 9.5% plus fixed fees; Gumroad 10% + $0.50 direct, 30% via Discover.',
           'Creator platforms: YouTube keeps 45% of long-form ad revenue and 55% of your Shorts allocation. Affiliate programmes pay you only 1%-4.5% to begin with.',
           'None of these fees is a reason not to start. All of them are a reason to set prices with the fee already inside.',
@@ -717,7 +717,7 @@ export const EARN_MONEY_ONLINE_ARTICLES: SectionArticle[] = [
       {
         heading: 'Toll two: self-employment tax, plainly',
         paragraphs: [
-          'In the US, [self-employment tax is 15.3% — 12.4% Social Security plus 2.9% Medicare — applied to 92.35% of net profit](https://the1099desk.com/self-employment-taxes/quarterly-estimated-taxes/).',
+          'In the US, [self-employment tax is 15.3% — 12.4% Social Security plus 2.9% Medicare — applied to 92.35% of net profit](https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes).',
           'It sits on top of federal and state income tax. As an employee your employer paid half of Social Security and Medicare; self-employed, you pay both halves, with a deduction for half.',
           'If you expect to owe $1,000 or more after withholding, the IRS expects quarterly estimated payments during the year — four instalments, not one April surprise.',
           'Other countries differ in rates and mechanics, but the principle is universal: online income is taxable income, usually from the first payment, and platforms increasingly report it.',
@@ -766,7 +766,7 @@ export const EARN_MONEY_ONLINE_ARTICLES: SectionArticle[] = [
         paragraphs: [
           'The expensive mistakes are predictable: spending gross income as if it were net, ignoring quarterly payments until penalties arrive, and mixing business and personal money until records are unrecoverable.',
           'Scam red flags: anyone offering to "handle your taxes" for a cut of a refund, fake IRS or tax-authority messages demanding gift-card payment, and platforms asking you to pay to release earnings.',
-          'The [FTC task-scam warning](https://digitalmarketingskill.com/make-extra-money-online/) applies here too: being told to send money to unlock money you earned is a sure sign of a scam.',
+          'The [FTC task-scam warning](https://consumer.ftc.gov/consumer-alerts/2026/02/how-avoid-side-hustle-scam) applies here too: being told to send money to unlock money you earned is a sure sign of a scam.',
           'Legitimate platforms deduct fees from earnings and issue tax documents. They never ask you to pay fees upfront by crypto or gift card.',
           'When in doubt, verify on the official tax authority website for your country, not through links in messages.',
         ],

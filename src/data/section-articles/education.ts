@@ -199,7 +199,7 @@ export const EDUCATION_ARTICLES: SectionArticle[] = [
         ]
       },
       {
-        "heading": "The 2027 plan landscape: standard, tiered and income-driven",
+        "heading": "The 2027 repayment plans: standard, tiered and income-driven",
         "paragraphs": [
           "How you repay matters almost as much as the rate. For borrowers whose federal loans were all first disbursed before July 1, 2026, the classic Standard Plan spreads equal payments over 10 years. [Federal Student Aid describes it](https://cri.StudentAid.gov/content/repaymentoptions) as generally the most economical plan because you pay the loan off faster and pay less interest over time. That matches the math above: the 10-year schedule is the cheapest of the terms we priced, even though its monthly payment is the highest.",
           "From July 1, 2026, two newer options shape repayment in 2027. The Tiered Standard Plan offers fixed monthly payments with a term based on your total balance, from 10 to 25 years, with no forgiveness at the end. The Repayment Assistance Plan, or RAP, is an income-driven option: payments are based on your adjusted gross income, in a 1% to 10% range, and on the number of dependents you claim, with an interest subsidy, a principal match, and possible forgiveness of any remaining balance after 30 years. Eligibility depends on when your loans were disbursed, and Parent PLUS borrowers are excluded from RAP, so read the official page before assuming a plan is open to you.",

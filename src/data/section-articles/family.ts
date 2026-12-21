@@ -86,7 +86,7 @@ export const FAMILY_ARTICLES: SectionArticle[] = [
         "paragraphs": [
           "Start with your real take-home pay for both parents, using [salary after tax](/salary-after-tax). Then subtract a two-bedroom rent you would genuinely accept, from our [rent pages](/rent), and a childcare quote for your child's actual age. Whatever is left has to cover food, transport, insurance, and some saving, or the plan needs adjusting before you move, not after.",
           "If numbers are tight, you have honest levers: a different neighborhood, later full-time childcare, one parent part-time at peak cost, or a city where policy helps, like Berlin or Toronto right now. Our [family section](/family) and [salary vs city](/salary-vs-city) pages test those trade-offs, and the [retirement guide](/retirement) shows why protecting some saving still matters.",
-          "Bottom line: in 2027, family life is far cheaper where childcare is publicly supported, and far pricier where rent and nursery fees run at full market price. Neither choice is wrong; just go in with the real monthly number in front of you."
+          "In plain terms: in 2027, family life is far cheaper where childcare is publicly supported, and far pricier where rent and nursery fees run at full market price. Neither choice is wrong; just go in with the real monthly number in front of you."
         ]
       }
     ],
@@ -236,7 +236,7 @@ export const FAMILY_ARTICLES: SectionArticle[] = [
         "paragraphs": [
           "Do it in this order. First, get both parents' real net pay from [salary after tax](/salary-after-tax), not gross salaries, because childcare is paid from take-home money. Second, get an actual quote for your child's age and your real hours, and write down what happens in school holidays and when any subsidy or funded-hours arrangement renews. Third, subtract childcare, commuting, and work costs from the second income only. That leftover is the true monthly gain from the second job this year.",
           "Then zoom out. Ask what the picture looks like in three years, when the oldest child is in school, and what a career break would do to the returning salary. Put the plan into a monthly budget with our [budget tool](/tools/budget-calculator) so the childcare years have their own line, and protect at least a small automatic saving amount if you can, because restarting saving later is harder than keeping a small habit alive. The [saving section](/saving) covers how families keep that going on one income.",
-          "Bottom line for 2027: in Berlin, Toronto, and subsidized Sydney, childcare rarely eats the second income. In London and Dubai it takes a serious bite, especially combined with rent. In New York and other market-priced US cities, one infant place can take over half a modest second salary, and two can take all of it. None of that makes the decision for you, but it does mean the city you live in has already made part of it."
+          "For 2027, plainly: in Berlin, Toronto, and subsidized Sydney, childcare rarely eats the second income. In London and Dubai it takes a serious bite, especially combined with rent. In New York and other market-priced US cities, one infant place can take over half a modest second salary, and two can take all of it. None of that makes the decision for you, but it does mean the city you live in has already made part of it."
         ]
       }
     ],

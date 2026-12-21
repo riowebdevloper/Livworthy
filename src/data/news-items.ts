@@ -174,7 +174,7 @@ export const NEWS_ITEMS: NewsItem[] = [
   "summary": "Gallup's 2026 polls put average planned Christmas gift spending at $1,011 per adult, unchanged from 2024 and 2025, with a $500 median. Deloitte's whole-season household budget is $1,654 including travel and hosting, up 4% on 2025, while households under $50,000 planned $693 against $3,607 for those over $200,000.",
   "salaryAngle": "What it means for your salary: the average is pulled up by big spenders and is not a target. On $100,000 in New York ($5,894 net), $500 is 8.5% of a month's take-home pay and $1,011 is 17.2% — size the list from your payslip, then prepay 2027 at $84.25 a month.",
   "sourceName": "Gallup and Deloitte 2026 holiday surveys (compiled 16 December 2026)",
-  "sourceUrl": "https://www.mediapavilion.net/average-christmas-spending/",
+  "sourceUrl": "https://news.gallup.com/poll/716462/holiday-shopping-plans-point-average-retail-year",
   "internalLink": {
     "label": "Christmas money gifts: how much cash fits your salary",
     "url": "/blog/christmas-money-gifts-how-much-cash-fits-your-salary-2027"
