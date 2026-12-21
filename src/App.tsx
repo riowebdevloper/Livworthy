@@ -3,7 +3,7 @@ import { SalaryWorthView } from './components/calculator/SalaryWorthView';
 import { SalaryAfterTaxView } from './components/calculator/SalaryAfterTaxView';
 import { HomeEditorialShowcase } from './components/home/HomeEditorialShowcase';
 import { HomeNewsBlog } from './components/home/HomeNewsBlog';
-import { HomeLifeStages, HomeToolsGrid, HomeNewsletterBand } from './components/home/HomeLayoutSections';
+import { HomeHero, HomePaths, HomeToolsGrid, HomeNewsletterBand } from './components/home/HomeLayoutSections';
 import { Header, CalculatorTabs, ActiveTab } from './components/layout/Header';
 import { ShareDownloadSideButtons } from './components/system/ShareDownloadSideButtons';
 // Defer below-the-fold Footer to reduce initial JS payload
@@ -212,6 +212,7 @@ function AppContent() {
   }, [scenario]);
 
   // Modals & Drawers state
+  const [showHomeCalculator, setShowHomeCalculator] = useState<boolean>(false);
   const [isCustomizerOpen, setIsCustomizerOpen] = useState<boolean>(false);
   const [isEvidenceOpen, setIsEvidenceOpen] = useState<boolean>(false);
   const [isMethodologyOpen, setIsMethodologyOpen] = useState<boolean>(false);
@@ -793,13 +794,26 @@ function AppContent() {
 
       {/* Main Dynamic Calculator Workspace */}
       <main className="flex-1 max-w-[920px] w-full mx-auto px-4 sm:px-7 py-10 sm:py-14">
-        <CalculatorTabs activeTab={activeTab} onSelectTab={handleSelectTab} locale={locale} />
+        {activeTab !== 'salary-worth' && (
+          <CalculatorTabs activeTab={activeTab} onSelectTab={handleSelectTab} locale={locale} />
+        )}
         {activeTab === 'salary-worth' && (
           <>
-            {/* Mockup order (Nick, 14 Dec 2026): life stages, hero calculator,
-                tools grid, news, blog, city guides — live colours unchanged. */}
-            <HomeLifeStages />
-            <SalaryWorthView
+            {/* v3 body (Nick, 21 Dec 2026): focal hero, three paths, tools
+                list, news/blog title rows, city columns. Full calculator
+                opens below the hero on demand; life stages live in the
+                All sections menu and footer. */}
+            <HomeHero
+              onRunNumbers={() => {
+                setShowHomeCalculator(true);
+                requestAnimationFrame(() =>
+                  document.getElementById('home-calculator')?.scrollIntoView({ behavior: 'smooth' }),
+                );
+              }}
+            />
+            {showHomeCalculator && (
+              <div id="home-calculator" className="mt-16">
+                <SalaryWorthView
               scenario={scenario}
               onUpdateScenario={handleUpdateScenario}
               actualRentMajor={actualRentMajor}
@@ -807,8 +821,11 @@ function AppContent() {
               onOpenCustomizer={() => setIsCustomizerOpen(true)}
               onOpenEvidence={() => setIsEvidenceOpen(true)}
               onNavigateToCompare={() => handleSelectTab('compare')}
-              onCalculationOutcome={handleSalaryWorthOutcome}
-            />
+                  onCalculationOutcome={handleSalaryWorthOutcome}
+                />
+              </div>
+            )}
+            <HomePaths />
             <HomeToolsGrid />
             <HomeNewsBlog />
             <HomeEditorialShowcase />

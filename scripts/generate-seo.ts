@@ -426,277 +426,77 @@ export function runSeoGenerator() {
         </div>
       </header>
 
-            <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <section aria-label="Start from your life stage" class="mb-8">
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <a href="/life-stages#student" class="block bg-white border border-[#DCE3E0] p-5" style="border-top:4px solid #167D75"><h2 class="text-lg font-bold text-[#102A2E]">Student</h2><p class="text-sm text-[#60706D] mt-2">Study costs, student budgets and part-time pay, city by city.</p></a>
-            <a href="/life-stages#first-job" class="block bg-white border border-[#DCE3E0] p-5" style="border-top:4px solid #102A2E"><h2 class="text-lg font-bold text-[#102A2E]">First Job</h2><p class="text-sm text-[#60706D] mt-2">Your first payslip explained — tax, rent and what you really keep.</p></a>
-            <a href="/life-stages#family" class="block bg-white border border-[#DCE3E0] p-5" style="border-top:4px solid #0D524D"><h2 class="text-lg font-bold text-[#102A2E]">Family</h2><p class="text-sm text-[#60706D] mt-2">Household budgets, childcare costs and one-income planning.</p></a>
-            <a href="/life-stages#retiree" class="block bg-white border border-[#DCE3E0] p-5" style="border-top:4px solid #60706D"><h2 class="text-lg font-bold text-[#102A2E]">Retiree</h2><p class="text-sm text-[#60706D] mt-2">Pensions, retirement income and where your money goes further.</p></a>
+            <main class="flex-1 max-w-[920px] w-full mx-auto px-4 sm:px-7 py-10 sm:py-14">
+        <section id="salary-worth-view" aria-label="What your income is really worth" class="pt-4 sm:pt-10">
+          <h1 class="text-[38px] sm:text-[54px] font-extrabold text-[#102A2E] tracking-tight leading-[1.05] max-w-2xl">Know what your income is really worth.</h1>
+          <p class="text-[17px] sm:text-[21px] text-[#60706D] mt-5 leading-relaxed max-w-2xl">Your offer letter shows one number. Your life runs on another. We show what a salary becomes after tax, rent and everyday costs — city by city.</p>
+          <div class="bg-[#EFF7F3] rounded-2xl px-6 py-8 sm:px-10 sm:py-10 mt-10">
+            <p class="text-[13px] font-extrabold uppercase tracking-[0.18em] text-[#167D75]">Example — $100,000 a year in New York City</p>
+            <p class="text-[32px] sm:text-[44px] font-extrabold text-[#102A2E] tracking-tight leading-tight mt-3">You keep <span class="text-[#167D75]">$5,894</span> a month</p>
+            <p class="text-[15px] sm:text-base text-[#60706D] mt-3 leading-relaxed max-w-xl">After 29.3% deductions (2027 tax tables). Typical rent $2,729 — about $1,573 left after rent and essentials.</p>
+          </div>
+          <a href="/salary-after-tax" class="mt-8 inline-flex items-center gap-2 bg-[#167D75] hover:bg-[#0D524D] text-white text-base font-bold px-7 py-3.5 rounded-lg transition-colors">Run your own numbers →</a>
+        </section>
+
+        <section aria-label="Start here" class="mt-24 sm:mt-32">
+          <p class="text-[13px] font-extrabold uppercase tracking-[0.18em] text-[#167D75]">Start here</p>
+          <h2 class="text-[27px] sm:text-[32px] font-extrabold text-[#102A2E] tracking-tight leading-tight mt-3">One question at a time</h2>
+          <div class="mt-12 space-y-12">
+            <div class="flex gap-6 sm:gap-10"><span class="text-[21px] font-extrabold text-[#167D75] leading-snug">1</span><div><h3 class="text-[21px] font-bold text-[#102A2E] leading-snug">What do I actually keep?</h3><p class="text-base text-[#60706D] mt-2 leading-relaxed max-w-xl">Take-home pay after real tax tables. NYC $100K keeps $5,894 a month; London £75K keeps £4,505.</p><a href="/salary" class="inline-block mt-3 text-[15px] font-bold text-[#167D75] hover:underline">Salary &amp; Take-Home →</a></div></div>
+            <div class="flex gap-6 sm:gap-10"><span class="text-[21px] font-extrabold text-[#167D75] leading-snug">2</span><div><h3 class="text-[21px] font-bold text-[#102A2E] leading-snug">Can I afford this city?</h3><p class="text-base text-[#60706D] mt-2 leading-relaxed max-w-xl">Rent first, then the rest of life — what is left in 65 cities, before you sign anything.</p><a href="/salary-vs-city" class="inline-block mt-3 text-[15px] font-bold text-[#167D75] hover:underline">Cost of Living →</a></div></div>
+            <div class="flex gap-6 sm:gap-10"><span class="text-[21px] font-extrabold text-[#167D75] leading-snug">3</span><div><h3 class="text-[21px] font-bold text-[#102A2E] leading-snug">How do I keep more?</h3><p class="text-base text-[#60706D] mt-2 leading-relaxed max-w-xl">Money tips with the amount saved written down. A subscription audit alone returns about $21 a month.</p><a href="/money-tips" class="inline-block mt-3 text-[15px] font-bold text-[#167D75] hover:underline">Money Tips &amp; Hacks →</a></div></div>
           </div>
         </section>
-        <div id="salary-worth-view" class="space-y-8">
-          <div class="bg-[#FFFFFF] rounded-2xl border border-[#DCE3E0] p-6 sm:p-8 shadow-xs relative">
-            <div class="max-w-2xl">
-              <span class="text-xs font-bold tracking-wider text-[#167D75]">
-                Global Income & Living Intelligence
-              </span>
-              <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] mt-1 tracking-tight">
-                What is your salary really worth?
-              </h1>
-              <p class="text-sm sm:text-base text-[#60706D] mt-2 leading-relaxed">
-                Enter your salary and city to see how much you could take home, spend and save.
-              </p>
-              <p class="text-xs text-[#167D75] mt-1 font-medium">
-                See if your salary covers living costs and allows you to save in your chosen city.
-              </p>
-            </div>
 
-            <div class="mt-5 flex items-center space-x-2 overflow-x-auto pb-1 scrollbar-none">
-              <span class="text-xs font-semibold text-[#60706D] whitespace-nowrap flex items-center space-x-1">
-                <span>Popular Scenarios:</span>
-              </span>
-              <div class="flex items-center space-x-1.5">
-                <span class="text-xs px-2.5 py-1 rounded-none whitespace-nowrap border bg-[#102A2E] text-white border-[#102A2E]">NYC $100k Single</span>
-                <span class="text-xs px-2.5 py-1 rounded-none whitespace-nowrap border bg-[#F7F8F5] text-[#102A2E] border-[#DCE3E0]">London £60k Single</span>
-                <span class="text-xs px-2.5 py-1 rounded-none whitespace-nowrap border bg-[#F7F8F5] text-[#102A2E] border-[#DCE3E0]">SF $150k Single</span>
-                <span class="text-xs px-2.5 py-1 rounded-none whitespace-nowrap border bg-[#F7F8F5] text-[#102A2E] border-[#DCE3E0]">Toronto $90k Single</span>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 mt-6 pt-6 border-t border-[#F7F8F5]">
-              <div class="sm:col-span-5">
-                <label for="hero-location-select" class="block text-xs font-semibold text-[#102A2E] mb-1.5 uppercase tracking-wider">
-                  1. Choose City / Location
-                </label>
-                <div class="relative">
-                  <select id="hero-location-select" aria-label="1. Choose City / Location" class="block w-full rounded-xl border border-[#DCE3E0] bg-[#FFFFFF] px-3.5 py-3 text-base sm:text-lg font-bold text-[#102A2E]">
-                    <option value="nyc">New York City (US)</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="sm:col-span-5">
-                <div>
-                  <label for="hero-annual-salary-input" class="block text-xs font-semibold text-[#102A2E] mb-1.5 uppercase tracking-wider">
-                    2. Annual Salary
-                  </label>
-                  <div class="relative rounded-xl shadow-xs">
-                    <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
-                      <span class="text-base sm:text-lg font-bold text-[#60706D]">$</span>
-                    </div>
-                    <input type="text" id="hero-annual-salary-input" aria-label="2. Annual Salary" class="block w-full rounded-xl border border-[#DCE3E0] bg-[#FFFFFF] pl-8 pr-12 py-3 text-base sm:text-lg font-bold text-[#102A2E]" value="100,000" />
-                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3.5">
-                      <span class="text-xs font-bold text-[#60706D]">USD</span>
-                    </div>
-                  </div>
-                  <p class="mt-1 text-xs text-[#60706D]">Pre-tax compensation (base salary).</p>
-                </div>
-              </div>
-
-              <div class="sm:col-span-2 flex flex-col">
-                <span class="hidden sm:block text-xs font-semibold mb-1.5 uppercase tracking-wider invisible select-none" aria-hidden="true">
-                  Action
-                </span>
-                <button id="btn-calculate" type="button" class="w-full h-[52px] bg-[#102A2E] text-white font-bold rounded-xl flex items-center justify-center space-x-1.5">
-                  <span>Calculate</span>
-                </button>
-              </div>
-            </div>
+        <section aria-label="Money calculators" class="mt-24 sm:mt-32">
+          <p class="text-[13px] font-extrabold uppercase tracking-[0.18em] text-[#167D75] mb-3">Calculators</p>
+          <div class="flex items-end justify-between gap-4">
+            <h2 class="text-[27px] sm:text-[32px] font-extrabold text-[#102A2E] tracking-tight leading-tight">18 money calculators</h2>
+            <a href="/tools" class="text-xs sm:text-sm font-bold text-[#167D75] hover:underline shrink-0">All tools →</a>
           </div>
-
-          <div id="result-summary-card" class="bg-[#FFFFFF] rounded-2xl border border-[#DCE3E0] shadow-xs overflow-hidden transition-all">
-            <div class="bg-[#F7F8F5] p-4 sm:px-6 sm:py-4 border-b border-[#DCE3E0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-                <div>
-                  <div class="flex items-center space-x-2">
-                    <h2 class="font-bold text-base text-[#102A2E]">New York City Living Worth Result</h2>
-                    <span class="text-xs font-semibold bg-[#DDF2EC] text-[#0D625B] px-2 py-0.5 rounded-none">SINGLE</span>
-                  </div>
-                  <p class="text-xs text-[#60706D] mt-0.5">Based on verified 2026 tax tables · <a href="/methodology" class="text-[#167D75] font-semibold hover:underline">How we calculate</a></p>
-                </div>
-                <div class="inline-flex rounded-lg border border-[#DCE3E0] p-0.5 bg-[#FFFFFF] shrink-0 self-start sm:self-center">
-                  <button id="period-annual-btn" type="button" class="px-3 py-1 text-xs font-semibold rounded-md bg-[#102A2E] text-white">Annual</button>
-                  <button id="period-monthly-btn" type="button" class="px-3 py-1 text-xs font-semibold rounded-md text-[#60706D]">Monthly</button>
-                </div>
-              </div>
-            </div>
-
-            <div class="p-4 sm:p-8 space-y-6">
-              <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between py-2 border-b border-[#F7F8F5] gap-1">
-                <div>
-                  <div class="font-bold text-sm text-[#102A2E]">Gross Compensation</div>
-                  <div class="text-xs text-[#60706D]">Stated total cash salary</div>
-                </div>
-                <div class="text-2xl sm:text-3xl font-extrabold text-[#102A2E]">$100,000<span class="text-sm font-medium text-[#60706D]">/yr</span></div>
-              </div>
-
-              <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between py-2 border-b border-[#F7F8F5] gap-1">
-                <div>
-                  <div class="font-bold text-sm text-[#167D75]">Estimated Take-Home <span class="text-xs text-[#60706D] font-normal">(29.3% total tax &amp; FICA)</span></div>
-                  <div class="text-xs text-[#60706D]">After federal, state, local resident taxes &amp; social contributions</div>
-                </div>
-                <div class="text-2xl sm:text-3xl font-extrabold text-[#167D75]">$70,734<span class="text-sm font-medium text-[#60706D]">/yr</span></div>
-              </div>
-
-              <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between py-2 border-b border-[#F7F8F5] gap-1">
-                <div>
-                  <div class="font-bold text-sm text-[#60706D]">Estimated Living Costs</div>
-                  <div class="text-xs text-[#60706D]">Housing (ONE BEDROOM), food, utilities, transit &amp; healthcare</div>
-                </div>
-                <div class="text-2xl sm:text-3xl font-extrabold text-[#60706D]">−$50,960<span class="text-sm font-medium text-[#60706D]">/yr</span></div>
-              </div>
-
-              <div class="bg-[#F7F8F5] rounded-xl p-4 sm:p-5 border border-[#DCE3E0]">
-                <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-3 sm:gap-4">
-                  <div class="min-w-0 flex-1">
-                    <span class="text-sm font-bold uppercase tracking-wider text-[#102A2E]">Money Left After Expenses</span>
-                    <p class="text-xs text-[#60706D] mt-1 max-w-md leading-relaxed">Money you actually keep each year after taxes and estimated living costs — available for savings, investments, or discretionary spending.</p>
-                  </div>
-                  <div class="text-left sm:text-right shrink-0">
-                    <span class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#167D75]">+$19,919</span>
-                    <span class="text-sm font-bold text-[#60706D] block mt-0.5">+$1,573 / month</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="space-y-2 pt-2">
-                <div class="flex justify-between text-xs font-semibold text-[#102A2E]">
-                  <span>Where your salary goes:</span>
-                  <span class="text-[#167D75]">Savings: 20% (of gross)</span>
-                </div>
-                <div class="h-4 w-full rounded-none bg-[#E5EAE8] overflow-hidden flex shadow-inner">
-                  <div style="width: 29%;" class="bg-red-500 h-full" title="Taxes & Deductions: 29%"></div>
-                  <div style="width: 32%;" class="bg-blue-600 h-full" title="Housing: 32%"></div>
-                  <div style="width: 19%;" class="bg-amber-500 h-full" title="Living Essentials: 19%"></div>
-                  <div style="width: 20%;" class="bg-[#167D75] h-full" title="Remaining Surplus: 20% (of gross)"></div>
-                </div>
-              </div>
-            </div>
+          <p class="text-sm text-[#60706D] mt-3 leading-relaxed">No sign-up. The formula is shown on every tool page.</p>
+          <div class="grid grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-6 mt-11">
+              <a href="/tools/budget-calculator" class="group"><span class="block text-[16.5px] font-semibold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Budget Calculator</span><span class="block text-sm font-bold text-[#167D75] mt-0.5">50/30/20</span></a>
+              <a href="/tools/savings-goal-calculator" class="group"><span class="block text-[16.5px] font-semibold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Savings Goal</span><span class="block text-sm font-bold text-[#167D75] mt-0.5">Save monthly</span></a>
+              <a href="/tools/emergency-fund-calculator" class="group"><span class="block text-[16.5px] font-semibold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Emergency Fund</span><span class="block text-sm font-bold text-[#167D75] mt-0.5">3–6 months</span></a>
+              <a href="/tools/compound-interest-calculator" class="group"><span class="block text-[16.5px] font-semibold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Compound Interest</span><span class="block text-sm font-bold text-[#167D75] mt-0.5">Growth compounds</span></a>
+              <a href="/tools/retirement-calculator" class="group"><span class="block text-[16.5px] font-semibold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Retirement</span><span class="block text-sm font-bold text-[#167D75] mt-0.5">Retire on time</span></a>
+              <a href="/tools/loan-emi-calculator" class="group"><span class="block text-[16.5px] font-semibold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Loan / EMI</span><span class="block text-sm font-bold text-[#167D75] mt-0.5">True loan cost</span></a>
+              <a href="/tools/mortgage-calculator" class="group"><span class="block text-[16.5px] font-semibold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Mortgage</span><span class="block text-sm font-bold text-[#167D75] mt-0.5">Home loan math</span></a>
+              <a href="/tools/rent-vs-buy-calculator" class="group"><span class="block text-[16.5px] font-semibold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Rent vs Buy</span><span class="block text-sm font-bold text-[#167D75] mt-0.5">Rent or buy?</span></a>
+              <a href="/tools/debt-payoff-calculator" class="group"><span class="block text-[16.5px] font-semibold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Debt Payoff</span><span class="block text-sm font-bold text-[#167D75] mt-0.5">Debt-free date</span></a>
+              <a href="/tools/credit-card-payoff-calculator" class="group"><span class="block text-[16.5px] font-semibold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Credit Card Payoff</span><span class="block text-sm font-bold text-[#167D75] mt-0.5">Minimum-payment trap</span></a>
+              <a href="/tools/tax-comparison-tool" class="group"><span class="block text-[16.5px] font-semibold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Tax Comparison</span><span class="block text-sm font-bold text-[#167D75] mt-0.5">Tax by country</span></a>
+              <a href="/tools/salary-vs-city-fit" class="group"><span class="block text-[16.5px] font-semibold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Salary-vs-City Fit</span><span class="block text-sm font-bold text-[#167D75] mt-0.5">Salary vs rent</span></a>
+              <a href="/tools/relocation-cost-calculator" class="group"><span class="block text-[16.5px] font-semibold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Relocation Cost</span><span class="block text-sm font-bold text-[#167D75] mt-0.5">Moving costs</span></a>
+              <a href="/tools/currency-converter" class="group"><span class="block text-[16.5px] font-semibold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Currency Converter</span><span class="block text-sm font-bold text-[#167D75] mt-0.5">Pay across borders</span></a>
+              <a href="/tools/education-cost-calculator" class="group"><span class="block text-[16.5px] font-semibold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Education Cost</span><span class="block text-sm font-bold text-[#167D75] mt-0.5">Study costs</span></a>
+              <a href="/tools/wedding-cost-planner" class="group"><span class="block text-[16.5px] font-semibold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Wedding Cost Planner</span><span class="block text-sm font-bold text-[#167D75] mt-0.5">Plan vs salary</span></a>
+              <a href="/tools/freelance-rate-calculator" class="group"><span class="block text-[16.5px] font-semibold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Freelance Rate</span><span class="block text-sm font-bold text-[#167D75] mt-0.5">$20–$75/hr</span></a>
+              <a href="/tools/tip-bill-split-calculator" class="group"><span class="block text-[16.5px] font-semibold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Tip & Bill Split</span><span class="block text-sm font-bold text-[#167D75] mt-0.5">Fair split</span></a>
           </div>
-
-          <div>
-            <div class="flex flex-wrap items-center gap-2">
-                <button id="btn-toggle-tax-breakdown" type="button" class="inline-flex items-center justify-center space-x-1.5 text-xs font-semibold px-3 py-2 sm:py-1.5 rounded-lg border border-[#DCE3E0] text-[#102A2E] hover:bg-[#F7F8F5]">
-                  <span>See tax breakdown</span>
-                </button>
-                <button id="btn-toggle-col-breakdown" type="button" class="inline-flex items-center justify-center space-x-1.5 text-xs font-semibold px-3 py-2 sm:py-1.5 rounded-lg border border-[#DCE3E0] text-[#102A2E] hover:bg-[#F7F8F5]">
-                  <span>See living-cost breakdown</span>
-                </button>
-                <button id="btn-toggle-methodology-summary" type="button" class="inline-flex items-center justify-center space-x-1.5 text-xs font-semibold px-3 py-2 sm:py-1.5 rounded-lg border border-[#DCE3E0] text-[#102A2E] hover:bg-[#F7F8F5]">
-                  <span>How was this calculated?</span>
-                </button>
-                <button id="btn-open-evidence" type="button" class="inline-flex items-center justify-center space-x-1.5 text-xs font-semibold px-3 py-2 sm:py-1.5 rounded-lg border border-[#DCE3E0] text-[#102A2E] hover:bg-[#F7F8F5]">
-                  <span>View data sources</span>
-                </button>
-            </div>
-          </div>
-
-          <!-- Featured Flagship City Salary & Living Analysis Guides -->
-          <section class="mt-10">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
-              <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-[#167D75]">Editorial Guides & City Benchmarks</span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-[#102A2E] mt-1 tracking-tight">Flagship Metropolitan Salary Guides</h2>
-              </div>
-              <a href="/guides" class="text-xs sm:text-sm font-semibold text-[#167D75] hover:text-[#0D524D] hover:underline flex items-center">
-                Browse all 32 comprehensive city salary guides →
-              </a>
-            </div>
-
-            <div class="lw-fluid-grid">
-              <article class="bg-white rounded-xl border border-[#DCE3E0] p-5 shadow-xs hover:border-[#167D75] transition-all">
-                <span class="text-[11px] font-bold text-[#167D75] uppercase tracking-wider">New York City · US</span>
-                <h3 class="text-base font-bold text-[#102A2E] mt-1">
-                  <a href="/guides/nyc-100k" class="hover:text-[#167D75]">Is $100,000 a Good Salary in New York City?</a>
-                </h3>
-                <p class="text-xs text-[#60706D] mt-2 leading-relaxed">
-                  Full tax withholding breakdown across IRS federal, NY state, and NYC resident taxes, combined with five-borough median rent and monthly savings margins.
-                </p>
-                <div class="mt-4 pt-3 border-t border-[#F7F8F5] flex items-center justify-between text-xs font-medium text-[#102A2E]">
-                  <span>29.3% Total Tax Drag</span>
-                  <a href="/guides/nyc-100k" class="font-bold text-[#167D75] hover:underline">Read Guide →</a>
-                </div>
-              </article>
-
-              <article class="bg-white rounded-xl border border-[#DCE3E0] p-5 shadow-xs hover:border-[#167D75] transition-all">
-                <span class="text-[11px] font-bold text-[#167D75] uppercase tracking-wider">London · United Kingdom</span>
-                <h3 class="text-base font-bold text-[#102A2E] mt-1">
-                  <a href="/guides/london-75k" class="hover:text-[#167D75]">Is £75,000 a Good Salary in London?</a>
-                </h3>
-                <p class="text-xs text-[#60706D] mt-2 leading-relaxed">
-                  HMRC PAYE brackets, National Insurance contributions, TfL Zone 1-4 commuting passes, council tax bands, and outer-borough flat rental benchmarks.
-                </p>
-                <div class="mt-4 pt-3 border-t border-[#F7F8F5] flex items-center justify-between text-xs font-medium text-[#102A2E]">
-                  <span>£4,505 Net Monthly</span>
-                  <a href="/guides/london-75k" class="font-bold text-[#167D75] hover:underline">Read Guide →</a>
-                </div>
-              </article>
-
-              <article class="bg-white rounded-xl border border-[#DCE3E0] p-5 shadow-xs hover:border-[#167D75] transition-all">
-                <span class="text-[11px] font-bold text-[#167D75] uppercase tracking-wider">Berlin · Germany</span>
-                <h3 class="text-base font-bold text-[#102A2E] mt-1">
-                  <a href="/guides/berlin-80k" class="hover:text-[#167D75]">Is €80,000 a Good Salary in Berlin?</a>
-                </h3>
-                <p class="text-xs text-[#60706D] mt-2 leading-relaxed">
-                  Steuerklasse 1 progressive rates, Solidaritätszuschlag, statutory public health insurance (GKV), warm vs cold rent differences, and BVG transit costs.
-                </p>
-                <div class="mt-4 pt-3 border-t border-[#F7F8F5] flex items-center justify-between text-xs font-medium text-[#102A2E]">
-                  <span>€4,004 Net Monthly</span>
-                  <a href="/guides/berlin-80k" class="font-bold text-[#167D75] hover:underline">Read Guide →</a>
-                </div>
-              </article>
-
-              <article class="bg-white rounded-xl border border-[#DCE3E0] p-5 shadow-xs hover:border-[#167D75] transition-all">
-                <span class="text-[11px] font-bold text-[#167D75] uppercase tracking-wider">Dubai · United Arab Emirates</span>
-                <h3 class="text-base font-bold text-[#102A2E] mt-1">
-                  <a href="/guides/dubai-300k" class="hover:text-[#167D75]">Is 300,000 AED a Good Salary in Dubai?</a>
-                </h3>
-                <p class="text-xs text-[#60706D] mt-2 leading-relaxed">
-                  Analyzing zero personal income tax reality alongside 5% Dubai municipality housing fees, DEWA cooling tariffs, and international healthcare premiums.
-                </p>
-                <div class="mt-4 pt-3 border-t border-[#F7F8F5] flex items-center justify-between text-xs font-medium text-[#102A2E]">
-                  <span>25,000 AED / Month</span>
-                  <a href="/guides/dubai-300k" class="font-bold text-[#167D75] hover:underline">Read Guide →</a>
-                </div>
-              </article>
-
-              <article class="bg-white rounded-xl border border-[#DCE3E0] p-5 shadow-xs hover:border-[#167D75] transition-all">
-                <span class="text-[11px] font-bold text-[#167D75] uppercase tracking-wider">Toronto · Canada</span>
-                <h3 class="text-base font-bold text-[#102A2E] mt-1">
-                  <a href="/guides/toronto-100k" class="hover:text-[#167D75]">Is CA$100,000 a Good Salary in Toronto?</a>
-                </h3>
-                <p class="text-xs text-[#60706D] mt-2 leading-relaxed">
-                  Federal CRA brackets, Ontario provincial surtax, CPP and Employment Insurance annual maximums, and Greater Toronto Area 1-bedroom rental pressure.
-                </p>
-                <div class="mt-4 pt-3 border-t border-[#F7F8F5] flex items-center justify-between text-xs font-medium text-[#102A2E]">
-                  <span>CA$6,184 Net Monthly</span>
-                  <a href="/guides/toronto-100k" class="font-bold text-[#167D75] hover:underline">Read Guide →</a>
-                </div>
-              </article>
-
-              <article class="bg-white rounded-xl border border-[#DCE3E0] p-5 shadow-xs hover:border-[#167D75] transition-all">
-                <span class="text-[11px] font-bold text-[#167D75] uppercase tracking-wider">Sydney · Australia</span>
-                <h3 class="text-base font-bold text-[#102A2E] mt-1">
-                  <a href="/guides/sydney-120k" class="hover:text-[#167D75]">Is A$120,000 a Good Salary in Sydney?</a>
-                </h3>
-                <p class="text-xs text-[#60706D] mt-2 leading-relaxed">
-                  Australian Taxation Office (ATO) progressive brackets, 2% Medicare levy, mandatory employer Superannuation, and eastern suburbs median rental rates.
-                </p>
-                <div class="mt-4 pt-3 border-t border-[#F7F8F5] flex items-center justify-between text-xs font-medium text-[#102A2E]">
-                  <span>A$7,590 Net Monthly</span>
-                  <a href="/guides/sydney-120k" class="font-bold text-[#167D75] hover:underline">Read Guide →</a>
-                </div>
-              </article>
-            </div>
-          </section>
+        </section>
 
           ${renderHomeNewsBlogHtml()}
 
-        </div>
+        <section aria-label="City salary guides" class="mt-24 sm:mt-32">
+          <p class="text-[13px] font-extrabold uppercase tracking-[0.18em] text-[#167D75]">City guides</p>
+          <h2 class="text-[27px] sm:text-[32px] font-extrabold text-[#102A2E] tracking-tight leading-tight mt-3">What you keep, city by city</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-16 gap-y-6 mt-12">
+            <a href="/guides/nyc-100k" class="flex items-baseline justify-between gap-6 group"><span class="text-[17px] font-semibold text-[#102A2E] group-hover:text-[#167D75]">New York</span><span class="text-[15px] font-bold text-[#167D75] whitespace-nowrap">$5,894/mo</span></a>
+            <a href="/guides/london-75k" class="flex items-baseline justify-between gap-6 group"><span class="text-[17px] font-semibold text-[#102A2E] group-hover:text-[#167D75]">London</span><span class="text-[15px] font-bold text-[#167D75] whitespace-nowrap">£4,505/mo</span></a>
+            <a href="/guides/dubai-300k" class="flex items-baseline justify-between gap-6 group"><span class="text-[17px] font-semibold text-[#102A2E] group-hover:text-[#167D75]">Dubai</span><span class="text-[15px] font-bold text-[#167D75] whitespace-nowrap">AED 25,000/mo</span></a>
+            <a href="/guides/toronto-100k" class="flex items-baseline justify-between gap-6 group"><span class="text-[17px] font-semibold text-[#102A2E] group-hover:text-[#167D75]">Toronto</span><span class="text-[15px] font-bold text-[#167D75] whitespace-nowrap">CA$6,184/mo</span></a>
+            <a href="/guides/sydney-120k" class="flex items-baseline justify-between gap-6 group"><span class="text-[17px] font-semibold text-[#102A2E] group-hover:text-[#167D75]">Sydney</span><span class="text-[15px] font-bold text-[#167D75] whitespace-nowrap">A$7,590/mo</span></a>
+            <a href="/guides/berlin-80k" class="flex items-baseline justify-between gap-6 group"><span class="text-[17px] font-semibold text-[#102A2E] group-hover:text-[#167D75]">Berlin</span><span class="text-[15px] font-bold text-[#167D75] whitespace-nowrap">€4,004/mo</span></a>
+            <a href="/guides/mumbai-25lakh" class="flex items-baseline justify-between gap-6 group"><span class="text-[17px] font-semibold text-[#102A2E] group-hover:text-[#167D75]">Mumbai</span><span class="text-[15px] font-bold text-[#167D75] whitespace-nowrap">Guide →</span></a>
+            <a href="/guides/bengaluru-25lakh" class="flex items-baseline justify-between gap-6 group"><span class="text-[17px] font-semibold text-[#102A2E] group-hover:text-[#167D75]">Bengaluru</span><span class="text-[15px] font-bold text-[#167D75] whitespace-nowrap">Guide →</span></a>
+          </div>
+          <a href="/guides" class="inline-block mt-10 text-[15px] font-bold text-[#167D75] hover:underline">All city salary guides →</a>
+        </section>
       </main>
 
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">${newsletterBlock()}</div>
+      <div class="max-w-[920px] mx-auto px-4 sm:px-7">${newsletterBlock()}</div>
 
       <footer id="livworthy-footer" data-testid="livworth-footer" class="bg-[#FFFFFF] border-t border-[#DCE3E0] mt-16 pt-12 pb-8 text-sm text-[#60706D]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -3695,59 +3495,37 @@ function renderStaticFooterHtml(includeBlog: boolean): string {
 function renderHomeNewsBlogHtml(): string {
   const fmt = (iso: string) =>
     new Date(iso + 'T00:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
-  const newsCard = (n: (typeof NEWS_ITEMS)[number], hideOnMobile = false) => `
-              <article class="lw-card bg-white border border-[#DCE3E0] p-4 ${hideOnMobile ? 'hidden sm:flex' : 'flex'} flex-col hover:border-[#167D75] transition-all">
-                <time datetime="${n.date}" class="text-[11px] font-semibold text-[#60706D]">${fmt(n.date)}</time>
-                <h3 class="text-base font-bold text-[#102A2E] leading-snug mt-1.5 line-clamp-3"><a href="${n.internalLink.url}" class="lw-stretched-link hover:text-[#167D75]">${escapeHtml(n.headline)}</a></h3>
-                <p class="text-xs text-[#60706D] mt-2 leading-relaxed line-clamp-3">${escapeHtml(n.summary)}</p>
-                <p class="text-xs text-[#102A2E] mt-2 leading-relaxed line-clamp-2"><span class="font-bold text-[#167D75]">For your pay: </span>${escapeHtml(n.salaryAngle.replace(/^What it means for your salary:\s*/i, ''))}</p>
-                <div class="mt-auto pt-3 flex flex-col items-start gap-1 min-w-0">
-                  <span class="text-xs font-bold text-[#167D75]">${escapeHtml(n.internalLink.label)} →</span>
-                  <a href="${n.sourceUrl}" target="_blank" rel="noopener noreferrer" class="text-[11px] text-[#60706D] hover:text-[#167D75] hover:underline min-w-0 max-w-full truncate">Source: ${escapeHtml(n.sourceName)}</a>
-                </div>
-              </article>`;
+  const newsRow = (n: (typeof NEWS_ITEMS)[number], hideOnMobile = false) => `
+            <article class="${hideOnMobile ? 'hidden sm:block' : 'block'}">
+              <h3 class="text-[20px] sm:text-[21px] font-bold text-[#102A2E] leading-snug max-w-2xl"><a href="${n.internalLink.url}" class="hover:text-[#167D75]">${escapeHtml(n.headline)}</a></h3>
+              <p class="text-sm text-[#60706D] mt-2 leading-relaxed max-w-2xl"><span class="font-bold text-[#167D75]">For your pay: </span>${escapeHtml(n.salaryAngle.replace(/^What it means for your salary:\s*/i, ''))}</p>
+              <p class="text-[13px] text-[#60706D] mt-2"><time datetime="${n.date}">${fmt(n.date)}</time> · <a href="${n.sourceUrl}" target="_blank" rel="noopener noreferrer" class="hover:text-[#167D75] hover:underline">Source: ${escapeHtml(n.sourceName)}</a></p>
+            </article>`;
   const news = NEWS_ITEMS.slice(0, 4);
   const moreNews = NEWS_ITEMS.slice(4);
   const posts = [...BLOG_POSTS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
   return `
-          <section class="mt-12 pt-8 border-t border-[#DCE3E0]" aria-label="Salary and cost-of-living news">
-            <span class="text-xs font-bold uppercase tracking-wider text-[#167D75]">News</span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#102A2E] mt-1 tracking-tight">What Changed for Your Paycheck</h2>
-            <p class="text-sm text-[#60706D] mt-2 max-w-2xl leading-relaxed">Tax, minimum-wage, and rent news — verified against official sources, and always answered the same way: what does it mean for the money you actually keep?</p>
-            <div class="lw-fluid-grid lw-fluid-grid--sm lw-grid-equal mt-6">
-              ${news.map((n, i) => newsCard(n, i >= 2)).join('')}
-            </div>
-            ${moreNews.length ? `<details class="mt-5"><summary class="text-sm font-bold text-[#167D75] hover:text-[#0D524D] border border-[#DCE3E0] hover:border-[#167D75] bg-white px-5 py-2 cursor-pointer text-center list-none">View all news</summary><div class="lw-fluid-grid lw-fluid-grid--sm lw-grid-equal mt-4">${moreNews.map((n) => newsCard(n)).join('')}</div></details>` : ''}
-          </section>
+        <section class="mt-24 sm:mt-32" aria-label="Salary and cost-of-living news">
+          <p class="text-[13px] font-extrabold uppercase tracking-[0.18em] text-[#167D75]">Money news</p>
+          <h2 class="text-[27px] sm:text-[32px] font-extrabold text-[#102A2E] tracking-tight leading-tight mt-3 max-w-2xl">What changed, and what it does to your paycheck</h2>
+          <div class="mt-12 space-y-10">
+            ${news.map((n, i) => newsRow(n, i >= 2)).join('')}
+          </div>
+          ${moreNews.length ? `<details class="mt-10"><summary class="text-[15px] font-bold text-[#167D75] hover:text-[#0D524D] cursor-pointer list-none">View all news →</summary><div class="mt-10 space-y-10">${moreNews.map((n) => newsRow(n)).join('')}</div></details>` : ''}
+        </section>
 
-          <section class="mt-12 pt-8 border-t border-[#DCE3E0]" aria-label="Latest from the LivWorthy blog">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-              <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-[#167D75]">Blog</span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-[#102A2E] mt-1 tracking-tight">Latest Salary &amp; Cost-of-Living Guides</h2>
-              </div>
-              <a href="/blog" class="text-xs sm:text-sm font-semibold text-[#167D75] hover:underline">View all articles →</a>
-            </div>
-            <div class="lw-fluid-grid lw-grid-equal mt-6">
-              ${posts.map((p) => { const im = FEATURED_IMAGES[`/blog/${p.slug}`] ?? FEATURED_IMAGES['/blog']; return `
-              <article class="lw-card bg-white border border-[#DCE3E0] flex flex-col hover:border-[#167D75] transition-all overflow-hidden">
-                <picture><source type="image/webp" srcset="${im.src.replace(/\.jpg$/, '-768.webp')}" /><img src="${im.src}" alt="${escapeHtml(p.title)}" width="768" height="403" loading="eager" decoding="async" class="lw-card-media" /></picture>
-                <div class="p-4 flex flex-col flex-1">
-                  <div class="flex items-center justify-between text-xs font-semibold text-[#60706D] mb-3">
-                    <span class="bg-[#DDF2EC] text-[#0D625B] px-2.5 py-1 uppercase tracking-wider font-bold">${escapeHtml(p.category)}</span>
-                    <time datetime="${p.date}">${fmt(p.date)}</time>
-                  </div>
-                  <h3 class="text-lg font-bold text-[#102A2E] leading-snug line-clamp-2"><a href="/blog/${p.slug}" class="lw-stretched-link hover:text-[#167D75]">${escapeHtml(p.title)}</a></h3>
-                  <p class="text-xs sm:text-sm text-[#60706D] mt-3 leading-relaxed line-clamp-3">${escapeHtml(p.excerpt)}</p>
-                  <div class="mt-auto pt-4 border-t border-[#F7F8F5] flex items-center justify-between">
-                    <span class="text-xs font-medium text-[#102A2E]">${p.readingMinutes} min read</span>
-                    <span class="text-xs font-bold text-[#167D75]">Read guide →</span>
-                  </div>
-                </div>
-              </article>`; }).join('')}
-            </div>
-            <div class="mt-5 text-center"><a href="/blog" class="inline-block text-sm font-bold text-[#167D75] hover:text-[#0D524D] border border-[#DCE3E0] hover:border-[#167D75] bg-white px-5 py-2 transition-colors">View all articles</a></div>
-          </section>
+        <section class="mt-24 sm:mt-32" aria-label="Latest from the LivWorthy blog">
+          <p class="text-[13px] font-extrabold uppercase tracking-[0.18em] text-[#167D75]">Latest guides</p>
+          <h2 class="text-[27px] sm:text-[32px] font-extrabold text-[#102A2E] tracking-tight leading-tight mt-3">Guides with the monthly math done</h2>
+          <div class="mt-12 space-y-10">
+            ${posts.map((p) => `
+            <article>
+              <h3 class="text-[20px] sm:text-[21px] font-bold text-[#102A2E] leading-snug max-w-2xl"><a href="/blog/${p.slug}" class="hover:text-[#167D75]">${escapeHtml(p.title)}</a></h3>
+              <p class="text-[13px] text-[#60706D] mt-2">${escapeHtml(p.category)} · <time datetime="${p.date}">${fmt(p.date)}</time> · ${p.readingMinutes} min read</p>
+            </article>`).join('')}
+          </div>
+          <a href="/blog" class="inline-block mt-10 text-[15px] font-bold text-[#167D75] hover:underline">View all articles →</a>
+        </section>
   `;
 }
 

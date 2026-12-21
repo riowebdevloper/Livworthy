@@ -64,6 +64,71 @@ const HOME_TOOLS = [
   { slug: 'tip-bill-split-calculator', name: 'Tip & Bill Split', text: 'Split the bill fairly, tip included.', img: 'money-grocery', key: 'Fair split', keySub: 'tip included, no awkward math' },
 ];
 
+
+/** v3 focal hero (Nick approved preview, live body fix 21 Dec 2026):
+ *  one question, one verified number, one button. The full calculator
+ *  opens below on demand so the homepage body stays light. */
+export const HomeHero: React.FC<{ onRunNumbers: () => void }> = ({ onRunNumbers }) => (
+  <section id="salary-worth-view" aria-label="What your income is really worth" className="pt-4 sm:pt-10">
+    <h1 className="text-[38px] sm:text-[54px] font-extrabold text-[#102A2E] tracking-tight leading-[1.05] max-w-2xl">
+      Know what your income is really worth.
+    </h1>
+    <p className="text-[17px] sm:text-[21px] text-[#60706D] mt-5 leading-relaxed max-w-2xl">
+      Your offer letter shows one number. Your life runs on another. We show what a salary
+      becomes after tax, rent and everyday costs — city by city.
+    </p>
+    <div className="bg-[#EFF7F3] rounded-2xl px-6 py-8 sm:px-10 sm:py-10 mt-10">
+      <p className="text-[13px] font-extrabold uppercase tracking-[0.18em] text-[#167D75]">
+        Example — $100,000 a year in New York City
+      </p>
+      <p className="text-[32px] sm:text-[44px] font-extrabold text-[#102A2E] tracking-tight leading-tight mt-3">
+        You keep <span className="text-[#167D75]">$5,894</span> a month
+      </p>
+      <p className="text-[15px] sm:text-base text-[#60706D] mt-3 leading-relaxed max-w-xl">
+        After 29.3% deductions (2027 tax tables). Typical rent $2,729 — about $1,573 left
+        after rent and essentials.
+      </p>
+    </div>
+    <button
+      type="button"
+      onClick={onRunNumbers}
+      className="mt-8 inline-flex items-center gap-2 bg-[#167D75] hover:bg-[#0D524D] text-white text-base font-bold px-7 py-3.5 rounded-lg transition-colors"
+    >
+      Run your own numbers <ArrowRight className="w-4 h-4" />
+    </button>
+  </section>
+);
+
+const PATHS = [
+  { n: '1', title: 'What do I actually keep?', text: 'Take-home pay after real tax tables. NYC $100K keeps $5,894 a month; London £75K keeps £4,505.', href: '/salary', label: 'Salary & Take-Home' },
+  { n: '2', title: 'Can I afford this city?', text: 'Rent first, then the rest of life — what is left in 65 cities, before you sign anything.', href: '/salary-vs-city', label: 'Cost of Living' },
+  { n: '3', title: 'How do I keep more?', text: 'Money tips with the amount saved written down. A subscription audit alone returns about $21 a month.', href: '/money-tips', label: 'Money Tips & Hacks' },
+];
+
+/** Three quiet paths — numbered rows separated by air, no cards/fences. */
+export const HomePaths: React.FC = () => (
+  <section aria-label="Start here" className="mt-24 sm:mt-32">
+    <p className="text-[13px] font-extrabold uppercase tracking-[0.18em] text-[#167D75]">Start here</p>
+    <h2 className="text-[27px] sm:text-[32px] font-extrabold text-[#102A2E] tracking-tight leading-tight mt-3">
+      One question at a time
+    </h2>
+    <div className="mt-12 space-y-12">
+      {PATHS.map((path) => (
+        <div key={path.n} className="flex gap-6 sm:gap-10">
+          <span className="text-[21px] font-extrabold text-[#167D75] leading-snug">{path.n}</span>
+          <div>
+            <h3 className="text-[21px] font-bold text-[#102A2E] leading-snug">{path.title}</h3>
+            <p className="text-base text-[#60706D] mt-2 leading-relaxed max-w-xl">{path.text}</p>
+            <a href={path.href} className="inline-block mt-3 text-[15px] font-bold text-[#167D75] hover:text-[#0D524D] hover:underline">
+              {path.label} →
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+);
+
 /** Life-stage entry cards — first block under the header (mockup order). */
 export const HomeLifeStages: React.FC = () => (
   <section aria-label="Start from your life stage" className="mb-16 sm:mb-24">
@@ -85,7 +150,7 @@ export const HomeLifeStages: React.FC = () => (
 
 /** Money Calculators grid — directly after the hero calculator (mockup order). */
 export const HomeToolsGrid: React.FC = () => (
-  <section aria-label="Money calculators" className="mt-20 sm:mt-28">
+  <section aria-label="Money calculators" className="mt-24 sm:mt-32">
     <p className="text-[13px] font-extrabold uppercase tracking-[0.18em] text-[#167D75] mb-3">Calculators</p>
     <div className="flex items-end justify-between gap-4">
       <h2 className="text-[27px] sm:text-[32px] font-extrabold text-[#102A2E] tracking-tight leading-tight">
@@ -99,8 +164,7 @@ export const HomeToolsGrid: React.FC = () => (
       </a>
     </div>
     <p className="text-sm text-[#60706D] mt-3 leading-relaxed">
-      Every section of finance has its own calculator — verified formulas, method explained on
-      each page.
+      No sign-up. The formula is shown on every tool page.
     </p>
     <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-6 mt-11">
       {HOME_TOOLS.map((tool) => (
