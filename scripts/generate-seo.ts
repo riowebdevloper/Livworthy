@@ -3352,18 +3352,18 @@ function escapeHtml(str: string): string {
 function renderFooterBlogHtml(): string {
   const posts = [...BLOG_POSTS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
   return `
-          <div id="lw-footer-blog" class="border-t border-[#DCE3E0] mt-10 pt-8 pb-2">
-            <h3 class="font-bold text-xs uppercase tracking-[0.18em] text-[#102A2E] mb-4"><a href="/blog" class="hover:text-[#167D75] transition-colors">Blog</a></h3>
-            <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-1 text-sm">
+          <details id="lw-footer-blog" class="mt-8 lg:mt-14 group">
+            <summary class="font-extrabold text-[13px] uppercase tracking-[0.18em] text-[#102A2E] mb-3 lg:mb-5 cursor-pointer list-none flex items-center justify-between gap-4 [&::-webkit-details-marker]:hidden"><span>Blog</span><span aria-hidden="true" class="text-base leading-none group-open:rotate-45 transition-transform">+</span></summary>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-2 lg:gap-y-3 text-[13px] lg:text-sm">
               ${posts
                 .map(
                   (p) =>
-                    `<li><a href="/blog/${p.slug}" class="min-h-[24px] py-1 flex items-center hover:text-[#167D75] transition-colors" title="${escapeHtml(p.title)}"><span>${escapeHtml(p.title)}</span></a></li>`
+                    `<li><a href="/blog/${p.slug}" class="leading-snug hover:text-[#167D75] transition-colors" title="${escapeHtml(p.title)}"><span>${escapeHtml(p.title)}</span></a></li>`
                 )
                 .join('\n              ')}
             </ul>
             <a href="/blog" class="inline-flex items-center text-sm font-bold text-[#167D75] hover:underline min-h-[24px] py-1 mt-2">All blog posts →</a>
-          </div>`;
+          </details>`;
 }
 
 
@@ -3374,14 +3374,14 @@ function renderFooterBlogHtml(): string {
  * button reopens the static consent banner (withdrawal path).
  */
 function renderStaticFooterHtml(includeBlog: boolean): string {
-  const col = 'font-bold text-xs uppercase tracking-[0.18em] text-[#102A2E] mb-4';
+  const col = 'font-extrabold text-[13px] uppercase tracking-[0.18em] text-[#102A2E] mb-3 lg:mb-5';
   const li = (href: string, label: string) =>
-    `<li><a href="${href}" class="block min-h-[24px] py-1 text-sm text-[#60706D] hover:text-[#167D75] transition-colors">${label}</a></li>`;
+    `<li><a href="${href}" class="block py-[3px] lg:py-[5px] text-[13px] lg:text-sm leading-snug text-[#60706D] hover:text-[#167D75] transition-colors">${label}</a></li>`;
   return `
-    <footer id="lw-static-footer" class="bg-[#FFFFFF] border-t border-[#DCE3E0] mt-16 pt-12 pb-8 text-sm text-[#60706D]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] gap-10 lg:gap-12">
-          <div class="space-y-4">
+    <footer id="lw-static-footer" class="bg-white border-t border-[#E7ECEA] mt-16 lg:mt-24 pt-10 lg:pt-14 pb-8 lg:pb-10 text-sm text-[#60706D]">
+      <div class="max-w-[920px] mx-auto px-4 sm:px-7">
+        <div class="grid grid-cols-2 lg:grid-cols-[1.7fr_0.85fr_1.35fr] gap-x-8 gap-y-8 lg:gap-y-12 lg:gap-x-12">
+          <div class="space-y-4 col-span-2 lg:col-span-3 max-w-xl">
             <a href="/" class="inline-block" title="LivWorthy Home" aria-label="LivWorthy — Home">
               <picture>
                 <source type="image/webp" srcset="/logo-300.webp 1x, /logo-600.webp 2x" />
@@ -3391,9 +3391,9 @@ function renderStaticFooterHtml(includeBlog: boolean): string {
             <p class="text-sm leading-relaxed text-[#60706D] max-w-sm">Know what your income is really worth. Salary-after-tax and cost-of-living calculators and guides, built on verified official sources.</p>
             <p class="text-xs text-[#60706D]">Founded 2025 · Headquartered in New York, United States · Founder Nick Rio</p>
           </div>
-          <nav aria-label="Sections">
-            <h3 class="${col}">Sections</h3>
-            <ul>
+          <details aria-label="Sections" class="col-span-2 lg:col-span-1 group">
+            <summary class="font-extrabold text-[13px] uppercase tracking-[0.18em] text-[#102A2E] mb-3 lg:mb-5 cursor-pointer list-none flex items-center justify-between gap-4 [&::-webkit-details-marker]:hidden"><span>Sections</span><span aria-hidden="true" class="text-base leading-none group-open:rotate-45 transition-transform">+</span></summary>
+            <ul class="grid grid-cols-2 gap-x-6">
               ${li('/salary', 'Salary &amp; Take-Home')}
               ${li('/cost-of-living', 'Cost of Living')}
               ${li('/rent', 'Rent &amp; Housing')}
@@ -3417,10 +3417,10 @@ function renderStaticFooterHtml(includeBlog: boolean): string {
               ${li('/professions', 'Profession Salaries')}
               ${li('/life-stages', 'Money by Life Stage')}
             </ul>
-          </nav>
-          <nav aria-label="Tools">
+          </details>
+          <nav aria-label="Tools" class="col-span-2 lg:col-span-1">
             <h3 class="${col}">Tools</h3>
-            <ul>
+            <ul class="grid grid-cols-2 lg:grid-cols-1 gap-x-6">
               ${li('/salary-after-tax', 'Salary After Tax')}
               ${li('/tools/budget-calculator', 'Budget Calculator')}
               ${li('/tools/rent-vs-buy-calculator', 'Rent vs Buy')}
@@ -3432,9 +3432,9 @@ function renderStaticFooterHtml(includeBlog: boolean): string {
               ${li('/guides', 'City Salary Guides')}
             </ul>
           </nav>
-          <nav aria-label="Trust and legal">
-            <h3 class="${col}">Trust</h3>
-            <ul>
+          <details aria-label="Trust and legal" class="col-span-2 lg:col-span-1 group">
+            <summary class="font-extrabold text-[13px] uppercase tracking-[0.18em] text-[#102A2E] mb-3 lg:mb-5 cursor-pointer list-none flex items-center justify-between gap-4 [&::-webkit-details-marker]:hidden"><span>Trust</span><span aria-hidden="true" class="text-base leading-none group-open:rotate-45 transition-transform">+</span></summary>
+            <ul class="grid grid-cols-2 gap-x-6">
               ${li('/about', 'About LivWorthy')}
               ${li('/methodology', 'Calculation Methodology')}
               ${li('/sources', 'Sources &amp; Evidence Registry')}
@@ -3452,39 +3452,30 @@ function renderStaticFooterHtml(includeBlog: boolean): string {
               ${li('/search', 'Search LivWorthy')}
               ${li('/archive', 'Archive — Previous Years')}
             </ul>
-          </nav>
+          </details>
         </div>
         ${includeBlog ? renderFooterBlogHtml() : ''}
-        <div class="border-t border-[#DCE3E0] mt-8 pt-6">
-          <h3 class="font-bold text-xs uppercase tracking-[0.18em] text-[#102A2E] mb-3">Popular City Income Hubs</h3>
-          <div class="flex flex-wrap gap-2 text-xs">
-            ${[['nyc','New York City','US'],['sf','San Francisco','US'],['london','London','UK'],['dubai','Dubai','UAE'],['toronto','Toronto','Canada'],['sydney','Sydney','Australia'],['berlin','Berlin','Germany'],['singapore','Singapore','Singapore'],['tokyo','Tokyo','Japan'],['zurich','Zurich','Switzerland'],['dublin','Dublin','Ireland'],['mumbai','Mumbai','India']].map(([id,name,country]) => `<a href="/cities/${id}" class="px-2.5 py-1.5 min-h-[36px] sm:min-h-0 bg-[#F7F8F5] hover:bg-[#DDF2EC] hover:text-[#0D524D] rounded-md border border-[#DCE3E0] text-[#334D4A] transition-colors flex items-center"><span>${name}</span><span class="text-[11px] text-[#60706D] ml-1">(${country})</span></a>`).join('')}
+        <details class="mt-8 lg:mt-14 group">
+          <summary class="font-extrabold text-[13px] uppercase tracking-[0.18em] text-[#102A2E] mb-3 lg:mb-5 cursor-pointer list-none flex items-center justify-between gap-4 [&::-webkit-details-marker]:hidden"><span>Popular City Income Hubs</span><span aria-hidden="true" class="text-base leading-none group-open:rotate-45 transition-transform">+</span></summary>
+          <div class="flex flex-wrap gap-x-5 gap-y-2 text-[13px] lg:text-sm">
+            ${[['nyc','New York City','US'],['sf','San Francisco','US'],['london','London','UK'],['dubai','Dubai','UAE'],['toronto','Toronto','Canada'],['sydney','Sydney','Australia'],['berlin','Berlin','Germany'],['singapore','Singapore','Singapore'],['tokyo','Tokyo','Japan'],['zurich','Zurich','Switzerland'],['dublin','Dublin','Ireland'],['mumbai','Mumbai','India']].map(([id,name,country]) => `<a href="/cities/${id}" class="text-[#334D4A] hover:text-[#167D75] transition-colors"><span>${name}</span><span class="text-xs text-[#60706D] ml-1">(${country})</span></a>`).join('')}
           </div>
-        </div>
-        <div class="border-t border-[#DCE3E0] mt-8 pt-7">
+        </details>
+        <div class="mt-8 lg:mt-14">
           <div class="flex flex-col gap-4 lg:flex-row lg:items-center">
-            <h3 class="font-bold text-xs uppercase tracking-[0.18em] leading-none text-[#102A2E] shrink-0">Follow LivWorthy</h3>
-            <nav aria-label="Follow LivWorthy" class="flex flex-wrap items-center gap-2.5">
-              ${[['YouTube','https://www.youtube.com/@livworthyglobal'],['Instagram','https://www.instagram.com/livworthyglobal'],['Facebook','https://www.facebook.com/profile.php?id=61595236532430'],['Pinterest','https://www.pinterest.com/livworthyglobal/'],['TikTok','https://www.tiktok.com/@livworthyglobal'],['Reddit','https://www.reddit.com/user/livworthyglobal/'],['Quora','https://www.quora.com/profile/Livworthyglobal'],['X','https://x.com/JamesRio7y']].map(([n,u]) => `<a href="${u}" target="_blank" rel="noopener noreferrer" aria-label="LivWorthy on ${n} (opens in a new tab)" title="${n}" class="inline-flex items-center gap-2 px-3.5 py-2.5 bg-white hover:bg-[#DDF2EC] border border-[#DCE3E0] rounded-lg text-sm font-semibold text-[#102A2E] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]">${socialIconUse(n)}<span>${n}</span></a>`).join('')}
+            <h3 class="font-extrabold text-[13px] uppercase tracking-[0.18em] leading-none text-[#102A2E] shrink-0">Follow LivWorthy</h3>
+            <nav aria-label="Follow LivWorthy" class="flex flex-wrap items-center gap-x-6 gap-y-3">
+              ${[['YouTube','https://www.youtube.com/@livworthyglobal'],['Instagram','https://www.instagram.com/livworthyglobal'],['Facebook','https://www.facebook.com/profile.php?id=61595236532430'],['Pinterest','https://www.pinterest.com/livworthyglobal/'],['TikTok','https://www.tiktok.com/@livworthyglobal'],['Reddit','https://www.reddit.com/user/livworthyglobal/'],['Quora','https://www.quora.com/profile/Livworthyglobal'],['X','https://x.com/JamesRio7y']].map(([n,u]) => `<a href="${u}" target="_blank" rel="noopener noreferrer" aria-label="LivWorthy on ${n} (opens in a new tab)" title="${n}" class="inline-flex items-center gap-2 text-sm font-semibold text-[#102A2E] hover:text-[#167D75] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]">${socialIconUse(n)}<span>${n}</span></a>`).join('')}
             </nav>
           </div>
         </div>
-        <div class="border-t border-[#DCE3E0] mt-8 pt-6 flex flex-col gap-3 text-xs text-[#60706D]">
+        <div class="border-t border-[#E7ECEA] mt-8 lg:mt-14 pt-6 flex flex-col gap-3 text-xs text-[#60706D]">
           <div class="flex flex-col sm:flex-row items-center justify-between gap-2">
             <p>© ${new Date().getFullYear()} LivWorthy. All rights reserved.</p>
             <p>Figures verified against official sources · 2027–28 data</p>
           </div>
-          <nav aria-label="Legal and policy links" class="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-2">
-            <a href="/about" class="hover:underline hover:text-[#167D75]">About</a><span aria-hidden="true">·</span>
-            <a href="/methodology" class="hover:underline hover:text-[#167D75]">Methodology</a><span aria-hidden="true">·</span>
-            <a href="/sources" class="hover:underline hover:text-[#167D75]">Sources</a><span aria-hidden="true">·</span>
-            <a href="/editorial-policy" class="hover:underline hover:text-[#167D75]">Editorial Policy</a><span aria-hidden="true">·</span>
-            <a href="/corrections" class="hover:underline hover:text-[#167D75]">Corrections</a><span aria-hidden="true">·</span>
-            <a href="/how-we-make-money" class="hover:underline hover:text-[#167D75]">How We Make Money</a><span aria-hidden="true">·</span>
-            <a href="/privacy" class="hover:underline hover:text-[#167D75]">Privacy Policy</a><span aria-hidden="true">·</span>
-            <a href="/terms" class="hover:underline hover:text-[#167D75]">Terms</a><span aria-hidden="true">·</span>
-            <a href="/cookie-policy" class="hover:underline hover:text-[#167D75]">Cookie Policy</a><span aria-hidden="true">·</span>
-            <a href="/contact" class="hover:underline hover:text-[#167D75]">Contact</a><span aria-hidden="true">·</span>
+          <nav aria-label="Legal and policy links" class="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <a href="/data-policy" class="hover:underline hover:text-[#167D75]">Data Policy</a><span aria-hidden="true">·</span>
             <button type="button" data-lw-cookie-preferences class="hover:underline hover:text-[#167D75] text-xs text-[#60706D] cursor-pointer">Cookie Preferences</button>
           </nav>
         </div>

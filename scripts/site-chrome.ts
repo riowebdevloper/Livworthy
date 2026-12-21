@@ -232,14 +232,14 @@ export function renderLocalizedFooterHtml(lang: string): string {
   const dict = getDictionary(lang);
   const nav = dict.nav as unknown as Record<string, string>;
   const footer = dict.footer as unknown as Record<string, string>;
-  const col = 'font-bold text-xs uppercase tracking-[0.18em] text-[#102A2E] mb-4';
+  const col = 'font-extrabold text-[13px] uppercase tracking-[0.18em] text-[#102A2E] mb-3 lg:mb-5';
   const li = (href: string, label: string) =>
-    `<li><a href="${href}" class="block min-h-[24px] py-1 text-sm text-[#60706D] hover:text-[#167D75] transition-colors">${escapeHtml(label)}</a></li>`;
+    `<li><a href="${href}" class="block py-[3px] lg:py-[5px] text-[13px] lg:text-sm leading-snug text-[#60706D] hover:text-[#167D75] transition-colors">${escapeHtml(label)}</a></li>`;
   return `
-    <footer id="lw-static-footer" class="bg-[#FFFFFF] border-t border-[#DCE3E0] mt-16 pt-12 pb-8 text-sm text-[#60706D]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] gap-10 lg:gap-12">
-          <div class="space-y-4">
+    <footer id="lw-static-footer" class="bg-white border-t border-[#E7ECEA] mt-16 lg:mt-24 pt-10 lg:pt-14 pb-8 lg:pb-10 text-sm text-[#60706D]">
+      <div class="max-w-[920px] mx-auto px-4 sm:px-7">
+        <div class="grid grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-8 lg:gap-y-12 lg:gap-x-12">
+          <div class="space-y-4 col-span-2 lg:col-span-3 max-w-xl">
             <a href="/${lang}" class="inline-block" title="LivWorthy" aria-label="LivWorthy">
               <picture>
                 <source type="image/webp" srcset="/logo-300.webp 1x, /logo-600.webp 2x" />
@@ -282,7 +282,7 @@ export function renderLocalizedFooterHtml(lang: string): string {
             </ul>
           </nav>
         </div>
-        <div class="border-t border-[#DCE3E0] mt-8 pt-6 text-xs text-[#60706D]">
+        <div class="border-t border-[#E7ECEA] mt-8 lg:mt-14 pt-6 text-xs text-[#60706D]">
           <p>© ${new Date().getFullYear()} ${escapeHtml(footer.copyright)}</p>
         </div>
       </div>

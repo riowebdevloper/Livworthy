@@ -200,7 +200,7 @@ export const enDictionary: I18nDictionary = {
   },
   footer: {
     aboutDesc:
-      'LivWorthy is an independent financial intelligence engine providing deterministic calculations for international salaries, statutory taxes, and urban living costs.',
+      'Know what your income is really worth. Salary-after-tax and cost-of-living calculators and guides, built on verified official sources. Founded 2025 · Headquartered in New York, United States · Founder Nick Rio.',
     calculatorsTitle: 'Calculators & Tools',
     intelligenceTitle: 'City Salary Guides',
     institutionalTitle: 'Integrity & Governance',
@@ -212,7 +212,7 @@ export const enDictionary: I18nDictionary = {
     terms: 'Terms of Use',
     privacy: 'Privacy Policy',
     copyright: 'LivWorthy Inc. All rights reserved.',
-    tier1DataPriority: 'Tier 1 Statutory Data Priority',
+    tier1DataPriority: 'Verified against official sources',
     countriesDirectory: 'Countries Directory',
     citiesDirectory: 'Cities Directory',
     popularCityIncomeHubs: 'Popular City Income Hubs',

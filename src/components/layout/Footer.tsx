@@ -80,6 +80,7 @@ const TOOL_LINKS = [
   { href: '/tools/currency-converter', label: 'Currency Converter' },
   { href: '/tools/mortgage-calculator', label: 'Mortgage Calculator' },
   { href: '/tools', label: 'All Calculators' },
+  { href: '/printables', label: 'Free Printables' },
   { href: '/guides', label: 'City Salary Guides' },
 ];
 
@@ -93,10 +94,12 @@ interface FooterProps {
   onSelectCity?: (cityId: string) => void;
 }
 
+const summaryClass =
+  'font-extrabold text-[13px] uppercase tracking-[0.18em] text-[#102A2E] mb-3 lg:mb-5 cursor-pointer list-none flex items-center justify-between gap-4 [&::-webkit-details-marker]:hidden';
 const headingClass =
-  'font-bold text-xs uppercase tracking-[0.18em] text-[#102A2E] mb-4';
+  'font-extrabold text-[13px] uppercase tracking-[0.18em] text-[#102A2E] mb-3 lg:mb-5';
 const linkClass =
-  'block min-h-[24px] py-1 text-sm text-[#60706D] hover:text-[#167D75] transition-colors';
+  'block py-[3px] lg:py-[5px] text-[13px] lg:text-sm leading-snug text-[#60706D] hover:text-[#167D75] transition-colors';
 
 export const Footer: React.FC<FooterProps> = ({
   onOpenEvidence,
@@ -115,13 +118,13 @@ export const Footer: React.FC<FooterProps> = ({
   };
 
   return (
-    <footer id="livworthy-footer" data-testid="livworth-footer" className="bg-[#FFFFFF] border-t border-[#DCE3E0] mt-16 pt-12 pb-8 text-sm text-[#60706D]" dir={isRtl ? 'rtl' : 'ltr'}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <footer id="livworthy-footer" data-testid="livworth-footer" className="bg-white border-t border-[#E7ECEA] mt-16 lg:mt-24 pt-10 lg:pt-14 pb-8 lg:pb-10 text-sm text-[#60706D]" dir={isRtl ? 'rtl' : 'ltr'}>
+      <div className="max-w-[920px] mx-auto px-4 sm:px-7">
 
         {/* Mockup grid: Brand | Sections | Tools | Trust */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] gap-10 lg:gap-12">
+        <div className="grid grid-cols-2 lg:grid-cols-[1.7fr_0.85fr_1.35fr] gap-x-8 gap-y-8 lg:gap-y-12 lg:gap-x-12">
           {/* Brand */}
-          <div className="space-y-4">
+          <div className="space-y-4 col-span-2 lg:col-span-3 max-w-xl">
             <button
               type="button"
               onClick={() => {
@@ -160,29 +163,34 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
 
           {/* Sections */}
-          <nav aria-label="Sections">
-            <h3 className={headingClass}>Sections</h3>
+          <details aria-label="Sections" className="col-span-2 lg:col-span-1 group">
+            <summary className={summaryClass}><span>Sections</span><span aria-hidden="true" className="text-base leading-none group-open:rotate-45 transition-transform">+</span></summary>
+            <div className="grid grid-cols-2 gap-x-6">
             {SECTION_LINKS.map((item) => (
               <a key={item.href + item.label} href={item.href} className={linkClass}>
                 {item.label}
               </a>
             ))}
-          </nav>
+            </div>
+          </details>
 
           {/* Tools */}
-          <nav aria-label="Tools">
+          <nav aria-label="Tools" className="col-span-2 lg:col-span-1">
             <h3 className={headingClass}>Tools</h3>
+            <div className="grid grid-cols-2 lg:grid-cols-1 gap-x-6">
             {TOOL_LINKS.map((item) => (
               <a key={item.href + item.label} href={item.href} className={linkClass}>
                 {item.label}
               </a>
             ))}
+            </div>
           </nav>
 
           {/* Trust — real page links (AdSense readiness: trust/legal pages
               must be reachable as pages, not only as modals) */}
-          <nav aria-label="Trust">
-            <h3 className={headingClass}>Trust</h3>
+          <details aria-label="Trust" className="col-span-2 lg:col-span-1 group">
+            <summary className={summaryClass}><span>Trust</span><span aria-hidden="true" className="text-base leading-none group-open:rotate-45 transition-transform">+</span></summary>
+            <div className="grid grid-cols-2 gap-x-6">
             <a href="/about" className={linkClass}>{dict.footer.aboutLivworthy}</a>
             <a href="/methodology" className={linkClass}>{dict.nav.howItWorks}</a>
             <a href="/sources" className={linkClass}>{dict.nav.sources}</a>
@@ -199,24 +207,21 @@ export const Footer: React.FC<FooterProps> = ({
             <a href="/glossary" className={linkClass}> {'Finance Glossary'}</a>
             <a href="/search" className={linkClass}> {'Search LivWorthy'}</a>
             <a href="/archive" className={linkClass}> {'Archive — Previous Years'}</a>
-          </nav>
+            </div>
+          </details>
         </div>
 
         {/* Blog — proper heading block with latest posts (English pages only;
             complete-local-language rule keeps it off localised pages) */}
         {locale === 'en' && (
-          <div className="border-t border-[#DCE3E0] mt-10 pt-8 pb-2">
-            <h3 className={headingClass}>
-              <a href="/blog" className="hover:text-[#167D75] transition-colors">
-                {dict.nav.blog}
-              </a>
-            </h3>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-1 text-sm">
+          <details className="mt-8 lg:mt-14 group">
+            <summary className={summaryClass}><span>{dict.nav.blog}</span><span aria-hidden="true" className="text-base leading-none group-open:rotate-45 transition-transform">+</span></summary>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-2 lg:gap-y-3 text-[13px] lg:text-sm">
               {latestBlogPosts.map((post) => (
                 <li key={post.slug}>
                   <a
                     href={`/blog/${post.slug}`}
-                    className="block min-h-[24px] py-1 text-[#60706D] hover:text-[#167D75] transition-colors"
+                    className="block leading-snug text-[#60706D] hover:text-[#167D75] transition-colors"
                     title={post.title}
                   >
                     <span className="line-clamp-2">{post.title}</span>
@@ -230,13 +235,13 @@ export const Footer: React.FC<FooterProps> = ({
             >
               All blog posts →
             </a>
-          </div>
+          </details>
         )}
 
         {/* Popular city hubs — compact interlinked row */}
-        <div className="border-t border-[#DCE3E0] mt-8 pt-6">
-          <h3 className={`${headingClass} mb-3`}>{dict.footer.popularCityIncomeHubs}</h3>
-          <div className="flex flex-wrap gap-2 text-xs">
+        <details className="mt-8 lg:mt-14 group">
+          <summary className={summaryClass}><span>{dict.footer.popularCityIncomeHubs}</span><span aria-hidden="true" className="text-base leading-none group-open:rotate-45 transition-transform">+</span></summary>
+          <div className="flex flex-wrap gap-x-5 gap-y-2 text-[13px] lg:text-sm">
             {FEATURED_CITIES.map((c) => {
               const cityName = getLocalizedCityDisplayName(c.id, locale);
               const countryName = getLocalizedCountryDisplayName(c.countryId, locale);
@@ -254,24 +259,24 @@ export const Footer: React.FC<FooterProps> = ({
                     }
                     scrollToTop();
                   }}
-                  className="px-2.5 py-1.5 min-h-[36px] sm:min-h-0 bg-[#F7F8F5] hover:bg-[#DDF2EC] hover:text-[#0D524D] rounded-md border border-[#DCE3E0] text-[#334D4A] transition-colors flex items-center"
+                  className="text-[#334D4A] hover:text-[#167D75] transition-colors"
                   title={`${cityName}, ${countryName}`}
                 >
                   <span>{cityName}</span>
-                  <span className="text-[11px] text-[#60706D] ml-1">({countryName})</span>
+                  <span className="text-xs text-[#60706D] ml-1">({countryName})</span>
                 </a>
               );
             })}
           </div>
-        </div>
+        </details>
 
         {/* Follow LivWorthy — mockup social row with named straight chips */}
-        <div className="border-t border-[#DCE3E0] mt-8 pt-7">
+        <div className="mt-8 lg:mt-14">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
-            <h3 className="font-bold text-xs uppercase tracking-[0.18em] leading-none text-[#102A2E] shrink-0">
+            <h3 className="font-extrabold text-[13px] uppercase tracking-[0.18em] leading-none text-[#102A2E] shrink-0">
               {dict.growth.followLivworthy}
             </h3>
-            <nav aria-label={dict.growth.followLivworthy} className="flex flex-wrap items-center gap-2.5">
+            <nav aria-label={dict.growth.followLivworthy} className="flex flex-wrap items-center gap-x-6 gap-y-3">
               {SOCIAL_LINKS.map((link) => (
                 <a
                   key={link.name}
@@ -280,7 +285,7 @@ export const Footer: React.FC<FooterProps> = ({
                   rel="noopener noreferrer"
                   aria-label={link.ariaLabel}
                   title={link.name}
-                  className="inline-flex items-center gap-2 px-3.5 py-2.5 bg-white hover:bg-[#DDF2EC] border border-[#DCE3E0] rounded-lg text-sm font-semibold text-[#102A2E] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#102A2E] hover:text-[#167D75] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]"
                 >
                   <BrandIcon brand={link.brand} className="w-4 h-4 shrink-0" />
                   <span>{link.name}</span>
@@ -291,33 +296,13 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
 
         {/* Bottom bar — mockup: copyright left, verified-data line right */}
-        <div className="border-t border-[#DCE3E0] mt-8 pt-6 flex flex-col gap-3 text-xs text-[#60706D]">
+        <div className="border-t border-[#E7ECEA] mt-8 lg:mt-14 pt-6 flex flex-col gap-3 text-xs text-[#60706D]">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-2">
             <p>© {new Date().getFullYear()} {dict.footer.copyright}</p>
             <p>{'Figures verified against official sources · 2027–28 data'}</p>
           </div>
-          <nav aria-label={dict.footer.legalNavigationLabel} className="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-2">
-            <a href="/about" className="hover:underline hover:text-[#167D75]">{dict.footer.aboutLivworthy}</a>
-            <span aria-hidden="true">·</span>
-            <a href="/methodology" className="hover:underline hover:text-[#167D75]">{dict.nav.howItWorks}</a>
-            <span aria-hidden="true">·</span>
-            <a href="/sources" className="hover:underline hover:text-[#167D75]">{dict.nav.sources}</a>
-            <span aria-hidden="true">·</span>
-            <a href="/editorial-policy" className="hover:underline hover:text-[#167D75]">{dict.footer.editorialPolicy}</a>
-            <span aria-hidden="true">·</span>
+          <nav aria-label={dict.footer.legalNavigationLabel} className="flex flex-wrap items-center gap-x-3 gap-y-2">
             <a href="/data-policy" className="hover:underline hover:text-[#167D75]">{dict.footer.dataPolicy}</a>
-            <span aria-hidden="true">·</span>
-            <a href="/corrections" className="hover:underline hover:text-[#167D75]">{dict.footer.corrections}</a>
-            <span aria-hidden="true">·</span>
-            <a href="/terms" className="hover:underline hover:text-[#167D75]">{dict.footer.terms}</a>
-            <span aria-hidden="true">·</span>
-            <a href="/privacy" className="hover:underline hover:text-[#167D75]">{dict.footer.privacy}</a>
-            <span aria-hidden="true">·</span>
-            <a href="/how-we-make-money" className="hover:underline hover:text-[#167D75]"> {'How We Make Money'}</a>
-            <span aria-hidden="true">·</span>
-            <a href="/cookie-policy" className="hover:underline hover:text-[#167D75]"> {'Cookie Policy'}</a>
-            <span aria-hidden="true">·</span>
-            <a href="/contact" className="hover:underline hover:text-[#167D75]">Contact</a>
             <span aria-hidden="true">·</span>
             <button
               id="footer-cookie-preferences"
