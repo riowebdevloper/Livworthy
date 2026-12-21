@@ -102,7 +102,61 @@ export function socialIconUse(name: string, className = 'w-4 h-4 shrink-0'): str
  * language menu), boxed site-nav chips row, calculator tabs row.
  * Localised pages keep the same rows with dictionary labels only.
  */
-export function renderStaticHeaderHtml(lang = 'en', currentPath = '/'): string {
+/**
+ * Language menu (Nick, 21 Dec 2026): switching language keeps the
+ * visitor on the same page in the new language where that page
+ * exists; where it does not, the link falls back to that language's
+ * homepage instead of a 404. `existingPaths` is the set of generated
+ * page paths (from canonical URLs); without it the same-page path is
+ * used as-is (homepage prerender, where every locale homepage
+ * exists). Picking a language also sets the lw-locale cookie so the
+ * geo-language middleware respects the manual choice afterwards.
+ */
+export function languageHref(
+  loc: string,
+  currentPath = '/',
+  existingPaths?: Set<string>,
+): string {
+  const segments = currentPath.split('/').filter(Boolean);
+  const rest =
+    segments.length > 0 && segments[0] in SUPPORTED_LOCALES
+      ? '/' + segments.slice(1).join('/')
+      : currentPath;
+  const clean = rest === '' ? '/' : rest;
+  const candidate =
+    loc === 'en' ? clean : clean === '/' ? `/${loc}` : `/${loc}${clean}`;
+  if (!existingPaths || existingPaths.has(candidate)) return candidate;
+  return loc === 'en' ? '/' : `/${loc}`;
+}
+
+export function renderLanguageMenuHtml(
+  lang = 'en',
+  currentPath = '/',
+  existingPaths?: Set<string>,
+): string {
+  return `
+            <details class="relative shrink-0" data-lw-lang-menu>
+              <summary class="inline-flex items-center gap-1 px-2.5 py-2 text-xs font-semibold border border-white/25 bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer list-none [&::-webkit-details-marker]:hidden" aria-label="Language">
+                <svg class="w-4 h-4 text-[#DDF2EC] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                <span class="uppercase">${escapeHtml(lang)}</span>
+                <svg class="w-3.5 h-3.5 text-white/70 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </summary>
+              <div class="absolute right-0 mt-1.5 w-44 max-h-72 overflow-y-auto bg-white border border-[#DCE3E0] rounded-xl shadow-xl py-1 z-50">
+                ${TIER_1_LOCALES.map((loc) => {
+                  const cfg = SUPPORTED_LOCALES[loc];
+                  const href = languageHref(loc, currentPath, existingPaths);
+                  const current = loc === lang;
+                  return `<a href="${href}" hreflang="${loc}" onclick="document.cookie='lw-locale=${loc}; Path=/; Max-Age=31536000; SameSite=Lax; Secure'" class="flex items-center justify-between px-3 py-1.5 text-xs hover:bg-[#F7F8F5] transition-colors ${current ? 'bg-[#DDF2EC] text-[#102A2E] font-bold' : 'text-[#334D4A]'}"><span>${cfg.flag} ${escapeHtml(cfg.nativeName)}</span>${current ? '<span class="text-[#167D75] font-bold">\u2713</span>' : ''}</a>`;
+                }).join('\n                ')}
+              </div>
+            </details>`;
+}
+
+export function renderStaticHeaderHtml(
+  lang = 'en',
+  currentPath = '/',
+  existingPaths?: Set<string>,
+): string {
   const dict = getDictionary(lang);
   const nav = dict.nav as unknown as Record<string, string>;
   const isEn = lang === 'en';
@@ -159,22 +213,7 @@ export function renderStaticHeaderHtml(lang = 'en', currentPath = '/'): string {
               </details>`
     : '';
 
-  const langMenu = `
-            <details class="relative shrink-0">
-              <summary class="inline-flex items-center gap-1 px-2.5 py-2 text-xs font-semibold border border-white/25 bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer list-none [&::-webkit-details-marker]:hidden" aria-label="Language">
-                <svg class="w-4 h-4 text-[#DDF2EC] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
-                <span class="uppercase">${escapeHtml(lang)}</span>
-                <svg class="w-3.5 h-3.5 text-white/70 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-              </summary>
-              <div class="absolute right-0 mt-1.5 w-44 max-h-72 overflow-y-auto bg-white border border-[#DCE3E0] rounded-xl shadow-xl py-1 z-50">
-                ${TIER_1_LOCALES.map((loc) => {
-                  const cfg = SUPPORTED_LOCALES[loc];
-                  const href = loc === 'en' ? '/' : `/${loc}`;
-                  const current = loc === lang;
-                  return `<a href="${href}" class="flex items-center justify-between px-3 py-1.5 text-xs hover:bg-[#F7F8F5] transition-colors ${current ? 'bg-[#DDF2EC] text-[#102A2E] font-bold' : 'text-[#334D4A]'}"><span>${cfg.flag} ${escapeHtml(cfg.nativeName)}</span>${current ? '<span class="text-[#167D75] font-bold">\u2713</span>' : ''}</a>`;
-                }).join('\n                ')}
-              </div>
-            </details>`;
+  const langMenu = renderLanguageMenuHtml(lang, currentPath, existingPaths);
 
   const searchIcon = isEn
     ? `<a href="/search" aria-label="Search LivWorthy" title="Search LivWorthy" class="ml-auto inline-flex h-10 w-10 shrink-0 items-center justify-center border border-white/25 bg-white/10 text-white transition-colors hover:bg-[#167D75] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DDF2EC]"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></a>`

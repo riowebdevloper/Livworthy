@@ -3066,6 +3066,20 @@ const CONSENT_BANNER_COPY: Record<string, { title: string; body: string; reject:
   he: { title: 'פרטיות ועוגיות', body: 'אחסון חיוני משמש לחישובים ולהעדפות שפה. בהסכמתך, אנו ושותפים כמו Google משתמשים גם בעוגיות ניתוח ופרסום — כולל עוגיות שיכולות להתאים פרסומות אישית — כדי למדוד תנועה ולממן את הכלים החינמיים. ראו את {privacy} ואת {cookie}.', reject: 'דחה לא חיוני', accept: 'קבל הכול', privacy: 'מדיניות הפרטיות', cookie: 'מדיניות העוגיות' },
 };
 
+// Pathname set derived from the canonical-URL set, cached by set
+// identity so the language menu's same-page check stays O(1) per
+// page instead of re-parsing ~4,700 URLs for every generated page.
+const existingPathsCache = new WeakMap<Set<string>, Set<string>>();
+function existingPathsOf(siblingUrls?: Set<string>): Set<string> | undefined {
+  if (!siblingUrls) return undefined;
+  let paths = existingPathsCache.get(siblingUrls);
+  if (!paths) {
+    paths = new Set([...siblingUrls].map((u) => new URL(u).pathname));
+    existingPathsCache.set(siblingUrls, paths);
+  }
+  return paths;
+}
+
 function renderPageHtml(
   template: string,
   page: {
@@ -3319,8 +3333,29 @@ function renderPageHtml(
         pageLang === 'en'
           ? renderStaticFooterHtml(true)
           : renderLocalizedFooterHtml(pageLang);
-      if (!body.includes('id="livworthy-header"')) {
-        body = renderStaticHeaderHtml(pageLang, currentUrl.pathname) + body;
+    }
+    if (isInteractivePage) {
+      // Homepage/core-calculator prerenders carried their own older
+      // white header with NO language selector, so the EN globe
+      // appeared on article/blog/tool pages but not on the homepage
+      // until React mounted (Nick, 21 Dec 2026). Swap any prerender
+      // header that lacks the language menu for the shared static
+      // header — the same dark-band header React renders and every
+      // static page carries — so the selector is there at first
+      // paint, mobile and desktop, with no layout jump on mount.
+      const existingPaths = existingPathsOf(siblingUrls);
+      if (!body.includes('data-lw-lang-menu')) {
+        const staticHeader = renderStaticHeaderHtml(
+          pageLang,
+          currentUrl.pathname,
+          existingPaths
+        );
+        body = body.includes('id="livworthy-header"')
+          ? body.replace(
+              /<header id="livworthy-header"[\s\S]*?<\/header>/,
+              () => staticHeader
+            )
+          : staticHeader + body;
       }
     }
     page.bodyContent = body;
@@ -3337,11 +3372,22 @@ function renderPageHtml(
   // blog/guide/founder/authors/trust pages shipped with no top header
   // or sections and felt like a separate document. Inject the static
   // equivalent at the source so no page type is left without it.
-  if (!isInteractivePage && !html.includes('id="livworthy-header"')) {
-    html = html.replace(
-      '<div id="root">',
-      () => `<div id="root">${renderStaticHeaderHtml(pageLang, currentUrl.pathname)}`
+  if (!isInteractivePage && !html.includes('data-lw-lang-menu')) {
+    // Localised homepages embed their own older white header with no
+    // language selector (Nick, 21 Dec 2026) — swap it for the shared
+    // static header; pages with no header at all get it injected.
+    const existingPaths = existingPathsOf(siblingUrls);
+    const staticHeader = renderStaticHeaderHtml(
+      pageLang,
+      currentUrl.pathname,
+      existingPaths
     );
+    html = html.includes('id="livworthy-header"')
+      ? html.replace(
+          /<header id="livworthy-header"[\s\S]*?<\/header>/,
+          () => staticHeader
+        )
+      : html.replace('<div id="root">', () => `<div id="root">${staticHeader}`);
   }
 
   // Inject lightweight, dependency-free cookie consent banner on non-React static pages
