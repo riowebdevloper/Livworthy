@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useI18n } from '../../context/I18nContext';
+import { siInstagram, siFacebook, siYoutube, siPinterest, siTiktok, siX, siReddit, siQuora } from 'simple-icons';
 
 /**
  * Floating straight-edged SHARE side button for React app pages
@@ -8,14 +9,14 @@ import { useI18n } from '../../context/I18nContext';
  * injected by scripts/share-ui.ts. No circle/round elements.
  */
 const SOCIALS = [
-  { label: 'Instagram', url: 'https://www.instagram.com/livworthyglobal' },
-  { label: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61595236532430' },
-  { label: 'YouTube', url: 'https://www.youtube.com/@livworthyglobal' },
-  { label: 'Pinterest', url: 'https://www.pinterest.com/livworthyglobal/' },
-  { label: 'TikTok', url: 'https://www.tiktok.com/@livworthyglobal' },
-  { label: 'X', url: 'https://x.com/JamesRio7y' },
-  { label: 'Reddit', url: 'https://www.reddit.com/user/livworthyglobal/' },
-  { label: 'Quora', url: 'https://www.quora.com/profile/Livworthyglobal' },
+  { label: 'Instagram', url: 'https://www.instagram.com/livworthyglobal', icon: siInstagram },
+  { label: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61595236532430', icon: siFacebook },
+  { label: 'YouTube', url: 'https://www.youtube.com/@livworthyglobal', icon: siYoutube },
+  { label: 'Pinterest', url: 'https://www.pinterest.com/livworthyglobal/', icon: siPinterest },
+  { label: 'TikTok', url: 'https://www.tiktok.com/@livworthyglobal', icon: siTiktok },
+  { label: 'X', url: 'https://x.com/JamesRio7y', icon: siX },
+  { label: 'Reddit', url: 'https://www.reddit.com/user/livworthyglobal/', icon: siReddit },
+  { label: 'Quora', url: 'https://www.quora.com/profile/Livworthyglobal', icon: siQuora },
 ];
 
 export function ShareDownloadSideButtons() {
@@ -63,7 +64,7 @@ export function ShareDownloadSideButtons() {
           <p style={{ fontSize: 12, color: '#60706D', margin: '0 0 6px' }}><strong style={{ color: '#102A2E' }}>{g.followLivworthy}</strong> — {g.followTagline}:</p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 12 }}>
             {SOCIALS.map((s) => (
-              <a key={s.label} href={s.url} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-block', padding: '6px 10px', background: '#F1F5F4', color: '#102A2E', fontSize: 12, fontWeight: 600, textDecoration: 'none', border: '1px solid #DCE3E0' }}>{s.label}</a>
+              <a key={s.label} href={s.url} target="_blank" rel="noopener noreferrer" aria-label={`${g.followLivworthy} — ${s.label}`} title={s.label} style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 40, height: 40, textDecoration: 'none' }}><svg viewBox="0 0 24 24" width="24" height="24" fill={`#${s.icon.hex}`} aria-hidden="true" focusable="false"><path d={s.icon.path} /></svg></a>
             ))}
           </div>
           <div aria-live="polite" style={{ fontSize: 12, color: '#167D75', fontWeight: 600, minHeight: 16 }}>{status}</div>

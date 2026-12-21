@@ -10,6 +10,7 @@ import { BLOG_POSTS } from '../src/data/blog-posts';
 import type { SeoPage } from './seo-generators-content';
 import { newsletterBlock } from './adopt-pages';
 import { wrapInArticleLayout } from './article-rails';
+import { socialIconUse } from './site-chrome';
 
 /**
  * Editorial-team author pages (/authors, /authors/<slug>) and the shared
@@ -414,7 +415,7 @@ export function createFounderPage(baseUrl: string): SeoPage {
             ${socials
               .map(
                 ([n, u]) =>
-                  `<a href="${u}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-[#EEF2F0] text-[#1B3A3F] font-medium hover:bg-[#DCE3E0]">${n}</a>`,
+                  `<a href="${u}" target="_blank" rel="noopener noreferrer" aria-label="LivWorthy on ${n} (opens in a new tab)" title="${n}" class="inline-flex items-center justify-center w-10 h-10 hover:opacity-70 transition-opacity">${socialIconUse(n, 'w-6 h-6 shrink-0')}</a>`,
               )
               .join('')}
           </div>

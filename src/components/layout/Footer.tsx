@@ -273,13 +273,13 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
         </details>
 
-        {/* Follow LivWorthy — mockup social row with named straight chips */}
+        {/* Follow LivWorthy — icon-only social row (Nick, 21 Dec 2026: naam hata kar sirf logo) */}
         <div className="mt-8 lg:mt-14">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
             <h3 className="font-extrabold text-[13px] uppercase tracking-[0.18em] leading-none text-[#102A2E] shrink-0">
               {dict.growth.followLivworthy}
             </h3>
-            <nav aria-label={dict.growth.followLivworthy} className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            <nav aria-label={dict.growth.followLivworthy} className="flex flex-wrap items-center gap-x-2 gap-y-2">
               {SOCIAL_LINKS.map((link) => (
                 <a
                   key={link.name}
@@ -288,10 +288,9 @@ export const Footer: React.FC<FooterProps> = ({
                   rel="noopener noreferrer"
                   aria-label={link.ariaLabel}
                   title={link.name}
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#102A2E] hover:text-[#167D75] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]"
+                  className="inline-flex items-center justify-center w-10 h-10 hover:opacity-70 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]"
                 >
-                  <BrandIcon brand={link.brand} className="w-4 h-4 shrink-0" />
-                  <span>{link.name}</span>
+                  <BrandIcon brand={link.brand} className="w-6 h-6 shrink-0" />
                 </a>
               ))}
             </nav>

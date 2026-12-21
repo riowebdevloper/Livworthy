@@ -14,16 +14,18 @@
  */
 
 import { getDictionary } from '../src/lib/i18n';
+import { siInstagram, siFacebook, siYoutube, siPinterest, siTiktok, siX, siReddit, siQuora } from 'simple-icons';
+import type { SimpleIcon } from 'simple-icons';
 
-const SOCIALS: { label: string; url: string }[] = [
-  { label: 'Instagram', url: 'https://www.instagram.com/livworthyglobal' },
-  { label: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61595236532430' },
-  { label: 'YouTube', url: 'https://www.youtube.com/@livworthyglobal' },
-  { label: 'Pinterest', url: 'https://www.pinterest.com/livworthyglobal/' },
-  { label: 'TikTok', url: 'https://www.tiktok.com/@livworthyglobal' },
-  { label: 'X', url: 'https://x.com/JamesRio7y' },
-  { label: 'Reddit', url: 'https://www.reddit.com/user/livworthyglobal/' },
-  { label: 'Quora', url: 'https://www.quora.com/profile/Livworthyglobal' },
+const SOCIALS: { label: string; url: string; icon: SimpleIcon }[] = [
+  { label: 'Instagram', url: 'https://www.instagram.com/livworthyglobal', icon: siInstagram },
+  { label: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61595236532430', icon: siFacebook },
+  { label: 'YouTube', url: 'https://www.youtube.com/@livworthyglobal', icon: siYoutube },
+  { label: 'Pinterest', url: 'https://www.pinterest.com/livworthyglobal/', icon: siPinterest },
+  { label: 'TikTok', url: 'https://www.tiktok.com/@livworthyglobal', icon: siTiktok },
+  { label: 'X', url: 'https://x.com/JamesRio7y', icon: siX },
+  { label: 'Reddit', url: 'https://www.reddit.com/user/livworthyglobal/', icon: siReddit },
+  { label: 'Quora', url: 'https://www.quora.com/profile/Livworthyglobal', icon: siQuora },
 ];
 
 
@@ -46,7 +48,7 @@ export function shareDownloadUi(locale: string = 'en'): string {
   const g = getDictionary(locale).growth;
   const socialLinks = SOCIALS.map(
     (s) =>
-      `<a href="${s.url}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:6px 10px;background:#F1F5F4;color:#102A2E;font-size:12px;font-weight:600;text-decoration:none;border:1px solid #DCE3E0">${s.label}</a>`,
+      `<a href="${s.url}" target="_blank" rel="noopener noreferrer" aria-label="LivWorthy on ${s.label} (opens in a new tab)" title="${s.label}" style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;text-decoration:none"><svg viewBox="0 0 24 24" width="24" height="24" fill="#${s.icon.hex}" aria-hidden="true" focusable="false"><path d="${s.icon.path}"/></svg></a>`,
   ).join('');
   return `
 <div id="lw-share-ui">
