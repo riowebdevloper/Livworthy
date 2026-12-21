@@ -30,7 +30,7 @@ export function newsletterBlock(lang: string = 'en'): string {
   // rule: dictionary strings only, never English copy on local pages).
   const g = lang === 'en' ? null : getDictionary(lang as never).growth;
   const heading = g ? escapeHtml(g.monthlyUpdates) : 'Get updated salary &amp; cost-of-living data for your city every month';
-  const sub = g ? '' : '<p class="text-sm text-[#BCE1DC] leading-relaxed mb-4">Verified figures with sources — new city data, tax changes and the guides people are actually searching for. No spam, unsubscribe anytime.</p>';
+  const sub = g ? '' : '<p class="text-sm text-[#BCE1DC] leading-relaxed mb-4">Verified figures with sources — new city data, tax changes and the guides people are actually searching for. No spam, unsubscribe anytime. <a href="/printables/paycheck-planner" class="underline decoration-[#BCE1DC] underline-offset-2 hover:text-white">Free printable: Your Paycheck, Planned (PDF) →</a></p>';
   const emailLabel = g ? escapeHtml(g.emailUpdatesAriaLabel) : 'Email address';
   const subscribeLabel = g ? escapeHtml(g.subscribe) : 'Subscribe';
   const doneMsg = g ? escapeHtml(g.subscribed) : 'Subscribed — welcome to LivWorthy.';

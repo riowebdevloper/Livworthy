@@ -22,6 +22,7 @@ import { createProfessionPages } from './profession-pages';
 import { CORE_FACETS, facetNavHtml } from './facet-nav';
 import { PROFESSIONS } from '../src/data/professions';
 import { createAdoptPages, newsletterBlock } from './adopt-pages';
+import { createPrintablePages } from './printable-pages';
 import {
   renderStaticHeaderHtml,
   renderLocalizedFooterHtml,
@@ -927,6 +928,10 @@ export function runSeoGenerator() {
   // rankings and how-we-make-money (12 Dec 2026 expansion).
   pages.push(...createToolPages(BASE_URL));
   pages.push(...createAdoptPages(BASE_URL));
+
+  // 2j-bis. Free printables (/printables + one page per printable) —
+  // email-for-PDF lead magnet on the existing newsletter list (21 Dec 2026).
+  pages.push(...createPrintablePages(BASE_URL));
 
   // 2k. Profession salary hubs (/professions + /professions/<slug>) —
   // batch 1, 12 Dec 2026: BLS OEWS wages, verified state tax/rent cuts.
@@ -2760,7 +2765,7 @@ function createTransparencyPages(): SeoPage[] {
 
           <h2 class="text-xl font-bold text-[#102A2E] mt-6">1. What we collect directly</h2>
           <ul class="list-disc pl-5 space-y-2">
-            <li><strong>Newsletter email:</strong> if you subscribe to our monthly newsletter, we collect and store the email address you provide, and use it only to send the newsletter. Every email includes an unsubscribe option; you can also ask us to delete your address at any time.</li>
+            <li><strong>Newsletter email:</strong> if you subscribe to our monthly newsletter — including when you request a free printable, which joins the same list — we collect and store the email address you provide, and use it only to send the newsletter. Every email includes an unsubscribe option; you can also ask us to delete your address at any time.</li>
             <li><strong>Correspondence:</strong> if you email us (for example a correction or privacy request), we keep your message and address to handle it.</li>
             <li><strong>Calculator inputs:</strong> figures you enter into calculators are processed in your browser or ephemerally to show a result. We do not save them to a user profile, and no account is required. Some tools save entries in your own browser storage (see the <a href="/cookie-policy" class="${link}">Cookie Policy</a>); that data stays on your device.</li>
             <li><strong>Server logs:</strong> our hosting and security providers process standard log data such as IP address, browser type and pages requested, to deliver and protect the site.</li>
@@ -3623,6 +3628,7 @@ function renderStaticFooterHtml(includeBlog: boolean): string {
               ${li('/tools/currency-converter', 'Currency Converter')}
               ${li('/tools/mortgage-calculator', 'Mortgage Calculator')}
               ${li('/tools', 'All Calculators')}
+              ${li('/printables', 'Free Printables')}
               ${li('/guides', 'City Salary Guides')}
             </ul>
           </nav>
@@ -3774,6 +3780,7 @@ function generateSitemaps(distDir: string, publicDir: string, pages: SeoPage[]) 
       p.relativePath === 'life-stages/index.html' ||
       p.relativePath === 'glossary/index.html' ||
       p.relativePath === 'how-we-make-money/index.html' ||
+      p.relativePath.startsWith('printables/') ||
       p.relativePath.startsWith('rankings/') ||
       CONTENT_SECTIONS.some(
         (s) => p.relativePath === `${s.slug}/index.html` || p.relativePath.startsWith(`${s.slug}/`),
@@ -4015,6 +4022,7 @@ ${[...BLOG_POSTS]
 ${TOOLS.map((t) => `- [${t.name}](${BASE_URL}/tools/${t.slug}) — ${t.description}`).join('\n')}
 
 ## Glossary, Rankings & Trust
+- [Free Printables](${BASE_URL}/printables) — one-page paycheck planner PDF for an email, on the monthly newsletter list.
 - [Finance Glossary](${BASE_URL}/glossary) — money terms in plain English, linked to guides and calculators.
 - [Best Cities to Save in 2027](${BASE_URL}/rankings/best-cities-to-save-2027) — flagship cities ranked by share of take-home pay saved.
 - [How LivWorthy Makes Money](${BASE_URL}/how-we-make-money) — advertising, disclosed affiliate links and editorial independence.

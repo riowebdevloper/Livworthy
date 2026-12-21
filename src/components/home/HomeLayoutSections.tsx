@@ -149,7 +149,10 @@ export const HomeNewsletterBand: React.FC = () => {
           {dict.growth.monthlyUpdates}
         </h2>
         <p className="text-sm text-[#BCE1DC] leading-relaxed mt-2">
-          Verified figures with sources — new city data, tax changes and the guides people are actually searching for. No spam, unsubscribe anytime.
+          Verified figures with sources — new city data, tax changes and the guides people are actually searching for. No spam, unsubscribe anytime.{' '}
+          <a href="/printables/paycheck-planner" className="underline decoration-[#BCE1DC] underline-offset-2 hover:text-white">
+            Free printable: Your Paycheck, Planned (PDF) →
+          </a>
         </p>
       </div>
       <div className="lg:ml-auto w-full lg:w-auto">

@@ -486,7 +486,7 @@ function configureApp() {
   const NewsletterSubscribeSchema = z.object({
     email: z.string().trim().toLowerCase().email().max(254),
     cityId: z.string().min(1).max(32).optional(),
-    source: z.enum(['calculator', 'footer']).optional(),
+    source: z.enum(['calculator', 'footer', 'printable']).optional(),
     locale: z.string().min(2).max(8).optional(),
   });
 

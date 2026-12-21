@@ -125,7 +125,7 @@ export interface NewsletterSubscribeResult {
 }
 
 export async function subscribeNewsletter(
-  entry: { email: string; cityId?: string; source?: 'calculator' | 'footer'; locale?: string },
+  entry: { email: string; cityId?: string; source?: 'calculator' | 'footer' | 'printable'; locale?: string },
   options?: ApiFetchOptions
 ): Promise<NewsletterSubscribeResult> {
   return apiFetch<NewsletterSubscribeResult>('/api/newsletter/subscribe', {
