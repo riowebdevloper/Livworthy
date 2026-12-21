@@ -190,13 +190,13 @@ export function articleRailsAssets(): string {
         padding: 0 1rem;
       }
       .lw-article-centre { min-width: 0; max-width: 46rem; width: 100%; margin: 0 auto; }
-      .lw-article-centre h2[id] { scroll-margin-top: 13rem; }
+      .lw-article-centre h2[id] { scroll-margin-top: 7rem; }
       .lw-rail { display: none; }
       .lw-mobile-toc { display: block; }
       @media (min-width: 64rem) {
         .lw-article-layout {
           grid-template-columns: minmax(11rem, 13.5rem) minmax(0, 46rem) minmax(12.5rem, 15.5rem);
-          gap: 1.5rem;
+          gap: 3.5rem;
           justify-content: center;
           padding: 0 2rem;
         }
@@ -206,9 +206,9 @@ export function articleRailsAssets(): string {
           display: block;
           position: sticky;
           /* Below the sticky site header (logo row + nav row). */
-          top: 12.25rem;
+          top: 6.5rem;
           align-self: start;
-          max-height: calc(100vh - 13rem);
+          max-height: calc(100vh - 7.5rem);
           overflow-y: auto;
           padding: 1.75rem 0 1rem;
           scrollbar-width: thin;
@@ -217,7 +217,7 @@ export function articleRailsAssets(): string {
       @media (min-width: 80rem) {
         .lw-article-layout {
           grid-template-columns: minmax(12rem, 14.5rem) minmax(0, 46rem) minmax(13.5rem, 16.5rem);
-          gap: 1.75rem;
+          gap: 3.5rem;
         }
       }
       .lw-rail-box {

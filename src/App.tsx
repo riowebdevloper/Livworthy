@@ -4,7 +4,7 @@ import { SalaryAfterTaxView } from './components/calculator/SalaryAfterTaxView';
 import { HomeEditorialShowcase } from './components/home/HomeEditorialShowcase';
 import { HomeNewsBlog } from './components/home/HomeNewsBlog';
 import { HomeLifeStages, HomeToolsGrid, HomeNewsletterBand } from './components/home/HomeLayoutSections';
-import { Header, ActiveTab } from './components/layout/Header';
+import { Header, CalculatorTabs, ActiveTab } from './components/layout/Header';
 import { ShareDownloadSideButtons } from './components/system/ShareDownloadSideButtons';
 // Defer below-the-fold Footer to reduce initial JS payload
 const Footer = React.lazy(() =>
@@ -770,7 +770,7 @@ function AppContent() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F8F5]">
+    <div className="min-h-screen flex flex-col bg-white">
       {/* Persistent Global Header with brand and live navigation */}
       <Header
         activeTab={activeTab}
@@ -792,7 +792,8 @@ function AppContent() {
       )}
 
       {/* Main Dynamic Calculator Workspace */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+      <main className="flex-1 max-w-[920px] w-full mx-auto px-4 sm:px-7 py-10 sm:py-14">
+        <CalculatorTabs activeTab={activeTab} onSelectTab={handleSelectTab} locale={locale} />
         {activeTab === 'salary-worth' && (
           <>
             {/* Mockup order (Nick, 14 Dec 2026): life stages, hero calculator,

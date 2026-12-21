@@ -6,7 +6,7 @@
     --color-brand-teal: #167D75;
     --color-brand-teal-hover: #0D524D;
     --color-soft-mint: #DDF2EC;
-    --color-background: #F7F8F5;
+    --color-background: #FFFFFF;
     --color-surface: #FFFFFF;
     --color-secondary: #60706D;
     --color-border: #DCE3E0;
@@ -529,3 +529,8 @@ main[class*='max-w-'], main > div[class*='max-w-'] {
 /* Equal-height card rows (blog/news): stretch to the tallest card. */
 .lw-grid-equal { align-items: stretch; }
 .lw-grid-equal > article { height: 100%; }
+
+/* Simple layout v3 (Nick approved 21 Dec 2026) */
+body { background:#fff; font-size:17px; line-height:1.7; }
+main h1 { font-size:clamp(2rem,5vw,3.375rem); line-height:1.1; letter-spacing:-.03em; }
+main h2 { letter-spacing:-.02em; }

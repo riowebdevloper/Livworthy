@@ -11,7 +11,7 @@ import { ArrowRight } from 'lucide-react';
  */
 export const HomeEditorialShowcase: React.FC = () => {
   return (
-    <div className="mt-14 pt-10 border-t border-[#DCE3E0]">
+    <div className="mt-24 sm:mt-28">
       {/* Featured Flagship City Salary & Living Analysis Guides */}
       <section>
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">

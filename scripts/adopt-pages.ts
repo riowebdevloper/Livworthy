@@ -30,19 +30,19 @@ export function newsletterBlock(lang: string = 'en'): string {
   // rule: dictionary strings only, never English copy on local pages).
   const g = lang === 'en' ? null : getDictionary(lang as never).growth;
   const heading = g ? escapeHtml(g.monthlyUpdates) : 'Get updated salary &amp; cost-of-living data for your city every month';
-  const sub = g ? '' : '<p class="text-sm text-[#BCE1DC] leading-relaxed mb-4">Verified figures with sources — new city data, tax changes and the guides people are actually searching for. No spam, unsubscribe anytime. <a href="/printables/paycheck-planner" class="underline decoration-[#BCE1DC] underline-offset-2 hover:text-white">Free printable: Your Paycheck, Planned (PDF) →</a></p>';
+  const sub = g ? '' : '<p class="text-sm text-[#60706D] leading-relaxed mb-4">Verified figures with sources — new city data, tax changes and the guides people are actually searching for. No spam, unsubscribe anytime. <a href="/printables/paycheck-planner" class="underline decoration-[#167D75] underline-offset-2 text-[#167D75] font-semibold hover:text-[#0D524D]">Free printable: Your Paycheck, Planned (PDF) →</a></p>';
   const emailLabel = g ? escapeHtml(g.emailUpdatesAriaLabel) : 'Email address';
   const subscribeLabel = g ? escapeHtml(g.subscribe) : 'Subscribe';
   const doneMsg = g ? escapeHtml(g.subscribed) : 'Subscribed — welcome to LivWorthy.';
   const failMsg = g ? escapeHtml(g.subscribeFailed) : 'Something went wrong. Please try again.';
   return `
-        <section class="bg-[#102A2E] text-white rounded-xl px-6 py-8 sm:px-10 sm:py-10" aria-label="LivWorthy newsletter">
-          <h2 class="text-white text-xl sm:text-2xl font-extrabold tracking-tight leading-snug mb-1">${heading}</h2>
+        <section class="bg-[#EFF7F3] text-[#102A2E] rounded-2xl px-6 py-10 sm:px-11 sm:py-12" aria-label="LivWorthy newsletter">
+          <h2 class="text-[#102A2E] text-xl sm:text-2xl font-extrabold tracking-tight leading-snug mb-1">${heading}</h2>
           ${sub}
           <form id="lw-newsletter-form" class="flex flex-col sm:flex-row gap-2 mt-4">
             <label class="sr-only" for="lw-newsletter-email">${emailLabel}</label>
             <input id="lw-newsletter-email" type="email" required placeholder="you@example.com"
-              class="flex-1 border border-[#BCE1DC] rounded-lg bg-white text-[#102A2E] px-3 py-2 text-base focus:outline-none focus:border-[#167D75]" />
+              class="flex-1 border border-[#D5E2DC] rounded-lg bg-white text-[#102A2E] px-3 py-2 text-base focus:outline-none focus:border-[#167D75]" />
             <button type="submit" class="px-5 py-2 bg-[#167D75] text-white font-bold rounded-lg hover:bg-[#0D524D] transition-colors">${subscribeLabel}</button>
           </form>
           <p id="lw-newsletter-status" class="text-sm mt-2 min-h-[20px]" aria-live="polite"></p>

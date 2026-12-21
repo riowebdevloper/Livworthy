@@ -157,7 +157,7 @@ export const JobOfferCompareView: React.FC<JobOfferCompareViewProps> = ({
   return (
     <div id="job-offer-compare-view" className="space-y-8" dir={isRtl ? 'rtl' : 'ltr'}>
       {/* Header */}
-      <div className="bg-[#FFFFFF] rounded-2xl border border-[#DCE3E0] p-4 sm:p-8 shadow-xs relative">
+      <div className="py-2 sm:py-4 relative">
         {isComparing && (
           <div className="absolute top-4 right-4 flex items-center space-x-1.5 text-xs font-semibold text-[#0D524D] bg-[#DDF2EC] px-2.5 py-1 rounded-none">
             <Loader2 className="w-3 h-3 animate-spin" />
@@ -225,7 +225,7 @@ export const JobOfferCompareView: React.FC<JobOfferCompareViewProps> = ({
       {/* Offer Input Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Offer A */}
-        <div className="bg-[#FFFFFF] rounded-2xl border border-[#DCE3E0] p-4 sm:p-6 shadow-xs space-y-4">
+        <div className="py-2 space-y-4">
           <div className="flex items-center space-x-2 border-b border-[#F7F8F5] pb-3">
             <Briefcase className="w-4 h-4 text-[#167D75]" />
             <h3 className="font-bold text-sm text-[#102A2E]">{dict.jobOffers.offerA}</h3>
@@ -299,7 +299,7 @@ export const JobOfferCompareView: React.FC<JobOfferCompareViewProps> = ({
         </div>
 
         {/* Offer B */}
-        <div className="bg-[#FFFFFF] rounded-2xl border border-[#DCE3E0] p-4 sm:p-6 shadow-xs space-y-4">
+        <div className="py-2 space-y-4">
           <div className="flex items-center space-x-2 border-b border-[#F7F8F5] pb-3">
             <Building className="w-4 h-4 text-[#167D75]" />
             <h3 className="font-bold text-sm text-[#102A2E]">{dict.jobOffers.offerB}</h3>
@@ -427,7 +427,7 @@ export const JobOfferCompareView: React.FC<JobOfferCompareViewProps> = ({
       {comparison && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Outcome A */}
-          <div className="bg-[#FFFFFF] rounded-2xl border border-[#DCE3E0] p-4 sm:p-6 shadow-xs space-y-4">
+          <div className="py-2 space-y-4">
             <div className="flex justify-between items-center pb-3 border-b border-[#F7F8F5]">
               <h4 className="font-bold text-base text-[#102A2E]">{cityA.name} Package Outcome</h4>
               <span className="text-xs text-[#60706D]">{dict.jobOffers.offerA}</span>

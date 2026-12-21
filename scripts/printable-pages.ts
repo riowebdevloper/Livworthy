@@ -73,19 +73,19 @@ const link =
  */
 function printableForm(p: Printable): string {
   return `
-        <section class="bg-[#102A2E] text-white rounded-xl px-6 py-8 sm:px-10 sm:py-10" aria-label="Get the free printable">
-          <h2 class="text-white text-xl sm:text-2xl font-extrabold tracking-tight leading-snug mb-1">Get the free ${p.shortTitle} printable</h2>
-          <p class="text-sm text-[#BCE1DC] leading-relaxed mb-4">Enter your email and the PDF download appears right here, straight away. Your email also joins our monthly newsletter — updated salary &amp; cost-of-living data for your city, verified figures with sources. One email a month, no spam, unsubscribe anytime. We never sell your address; see the <a href="/privacy" class="underline decoration-[#BCE1DC] underline-offset-2 hover:text-white">Privacy Policy</a>.</p>
+        <section class="bg-[#EFF7F3] text-[#102A2E] rounded-2xl px-6 py-10 sm:px-11 sm:py-12" aria-label="Get the free printable">
+          <h2 class="text-[#102A2E] text-xl sm:text-2xl font-extrabold tracking-tight leading-snug mb-1">Get the free ${p.shortTitle} printable</h2>
+          <p class="text-sm text-[#60706D] leading-relaxed mb-4">Enter your email and the PDF download appears right here, straight away. Your email also joins our monthly newsletter — updated salary &amp; cost-of-living data for your city, verified figures with sources. One email a month, no spam, unsubscribe anytime. We never sell your address; see the <a href="/privacy" class="underline decoration-[#BCE1DC] underline-offset-2 hover:text-white">Privacy Policy</a>.</p>
           <form id="lw-newsletter-form" class="flex flex-col sm:flex-row gap-2 mt-4">
             <label class="sr-only" for="lw-newsletter-email">Email address</label>
             <input id="lw-newsletter-email" type="email" required placeholder="you@example.com" autocomplete="email"
-              class="flex-1 border border-[#BCE1DC] rounded-lg bg-white text-[#102A2E] px-3 py-2 text-base focus:outline-none focus:border-[#167D75]" />
+              class="flex-1 border border-[#D5E2DC] rounded-lg bg-white text-[#102A2E] px-3 py-2 text-base focus:outline-none focus:border-[#167D75]" />
             <button type="submit" class="px-5 py-2 bg-[#167D75] text-white font-bold rounded-lg hover:bg-[#0D524D] transition-colors">Email me the printable</button>
           </form>
           <p id="lw-newsletter-status" class="text-sm mt-2 min-h-[20px]" aria-live="polite"></p>
           <p id="lw-printable-download" class="mt-3" hidden>
-            <a href="${p.pdfPath}" download class="inline-block px-5 py-2.5 bg-white text-[#0D524D] font-bold rounded-lg hover:bg-[#DDF2EC] transition-colors">Download the ${p.shortTitle} PDF</a>
-            <span class="block text-xs text-[#BCE1DC] mt-2">One page, print it or keep it on your phone. Print a fresh copy each month.</span>
+            <a href="${p.pdfPath}" download class="inline-block px-5 py-2.5 bg-[#167D75] text-white font-bold rounded-lg hover:bg-[#0D524D] transition-colors">Download the ${p.shortTitle} PDF</a>
+            <span class="block text-xs text-[#60706D] mt-2">One page, print it or keep it on your phone. Print a fresh copy each month.</span>
           </p>
           <script>
           (function(){var f=document.getElementById('lw-newsletter-form');if(!f||f.dataset.lwBound)return;f.dataset.lwBound='1';
@@ -134,7 +134,7 @@ function printablePage(baseUrl: string, p: Printable): SeoPage {
         </nav>
         <header class="mb-8">
           <div class="flex flex-wrap items-center gap-2 mb-3">
-            <span class="inline-flex items-center px-3 py-1 bg-[#E8F3F1] border border-[#BCE1DC] text-xs font-semibold text-[#167D75]">FREE PRINTABLE</span>
+            <span class="inline-flex items-center px-3 py-1 bg-[#E8F3F1] border border-[#D5E2DC] text-xs font-semibold text-[#167D75]">FREE PRINTABLE</span>
             <span class="text-xs text-[#60706D]">By LivWorthy Editorial Team · Reviewed by Nick Rio, Founder &amp; Editor</span>
           </div>
           <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight">${p.title} — Free Printable</h1>
@@ -233,7 +233,7 @@ function printablesHubPage(baseUrl: string): SeoPage {
         </nav>
         <header class="mb-8">
           <div class="flex flex-wrap items-center gap-2 mb-3">
-            <span class="inline-flex items-center px-3 py-1 bg-[#E8F3F1] border border-[#BCE1DC] text-xs font-semibold text-[#167D75]">FREE PRINTABLES</span>
+            <span class="inline-flex items-center px-3 py-1 bg-[#E8F3F1] border border-[#D5E2DC] text-xs font-semibold text-[#167D75]">FREE PRINTABLES</span>
             <span class="text-xs text-[#60706D]">By LivWorthy Editorial Team · Reviewed by Nick Rio, Founder &amp; Editor</span>
           </div>
           <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight">Free Money Printables</h1>

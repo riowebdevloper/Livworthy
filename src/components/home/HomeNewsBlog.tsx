@@ -26,7 +26,7 @@ export const HomeNewsBlog: React.FC = () => {
   const posts = [...BLOG_POSTS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
 
   return (
-    <div className="space-y-14 mt-14 pt-10 border-t border-[#DCE3E0]">
+    <div className="space-y-24 mt-24 sm:mt-28">
       {/* News: finance news through the salary / cost-of-living angle */}
       <section aria-label="Salary and cost-of-living news">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">

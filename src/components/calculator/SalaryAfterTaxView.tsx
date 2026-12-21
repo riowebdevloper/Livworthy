@@ -130,7 +130,7 @@ export const SalaryAfterTaxView: React.FC<SalaryAfterTaxViewProps> = ({
   return (
     <div id="salary-after-tax-view" className="space-y-8" dir={isRtl ? 'rtl' : 'ltr'}>
       {/* Input Header */}
-      <div className="bg-[#FFFFFF] rounded-2xl border border-[#DCE3E0] p-4 sm:p-8 shadow-xs relative">
+      <div className="py-2 sm:py-4 relative">
         <div className="max-w-xl">
           <div className="flex items-center space-x-2">
             <span className="text-xs font-bold uppercase tracking-wider text-[#167D75]">

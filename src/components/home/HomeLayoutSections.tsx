@@ -66,18 +66,17 @@ const HOME_TOOLS = [
 
 /** Life-stage entry cards — first block under the header (mockup order). */
 export const HomeLifeStages: React.FC = () => (
-  <section aria-label="Start from your life stage" className="mb-8 sm:mb-10">
+  <section aria-label="Start from your life stage" className="mb-16 sm:mb-24">
     <div className="lw-fluid-grid lw-fluid-grid--sm">
       {LIFE_STAGES.map((stage) => (
         <a
           key={stage.href}
           href={stage.href}
-          className="block bg-white border border-[#DCE3E0] p-4 hover:border-[#167D75] transition-colors"
-          style={{ borderTop: `4px solid ${stage.bar}` }}
+          className="block py-2 group"
         >
           <h2 className="text-lg font-bold text-[#102A2E] leading-snug">{stage.title}</h2>
           <p className="text-xs sm:text-sm text-[#60706D] mt-1.5 leading-relaxed">{stage.text}</p>
-          <span className="block mt-3 pt-3 border-t border-[#EEF2F0] text-xs font-bold text-[#167D75]">{stage.key} →</span>
+          <span className="block mt-3 text-sm font-bold text-[#167D75]">{stage.key} →</span>
         </a>
       ))}
     </div>
@@ -86,10 +85,11 @@ export const HomeLifeStages: React.FC = () => (
 
 /** Money Calculators grid — directly after the hero calculator (mockup order). */
 export const HomeToolsGrid: React.FC = () => (
-  <section aria-label="Money calculators" className="mt-12 sm:mt-16">
-    <div className="flex items-end justify-between gap-4 border-b-2 border-[#102A2E] pb-3">
-      <h2 className="text-xl sm:text-2xl font-extrabold text-[#102A2E] tracking-tight">
-        Money <span className="text-[#167D75]">Calculators</span>
+  <section aria-label="Money calculators" className="mt-20 sm:mt-28">
+    <p className="text-[13px] font-extrabold uppercase tracking-[0.18em] text-[#167D75] mb-3">Calculators</p>
+    <div className="flex items-end justify-between gap-4">
+      <h2 className="text-[27px] sm:text-[32px] font-extrabold text-[#102A2E] tracking-tight leading-tight">
+        18 money calculators
       </h2>
       <a
         href="/tools"
@@ -102,31 +102,12 @@ export const HomeToolsGrid: React.FC = () => (
       Every section of finance has its own calculator — verified formulas, method explained on
       each page.
     </p>
-    <div className="lw-fluid-grid lw-fluid-grid--sm mt-5">
-      {HOME_TOOLS.map((tool, i) => (
-        <article
-          key={tool.slug}
-          className="lw-card bg-white border border-[#DCE3E0] hover:border-[#167D75] hover:-translate-y-0.5 transition-all overflow-hidden"
-        >
-          <picture>
-              <source type="image/webp" srcSet={`/images/featured/${tool.img}-768.webp`} />
-              <img src={`/images/featured/${tool.img}.jpg`} alt={tool.name} width={768} height={403} loading={i < 4 ? 'eager' : 'lazy'} decoding="async" className="lw-card-media" />
-          </picture>
-          <div className="p-4">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#167D75]">Calculator</span>
-          <h3 className="text-base font-bold text-[#102A2E] leading-snug">
-            <a href={`/tools/${tool.slug}`} className="lw-stretched-link hover:text-[#167D75]">
-              {tool.name}
-            </a>
-          </h3>
-          <p className="text-xs sm:text-sm text-[#60706D] mt-1.5 leading-relaxed">{tool.text}</p>
-          <p className="mt-3 pt-3 border-t border-[#EEF2F0]">
-            <span className="block text-lg font-extrabold text-[#167D75] leading-tight">{tool.key}</span>
-            <span className="block text-[11px] font-semibold text-[#60706D]">{tool.keySub}</span>
-          </p>
-          <span className="inline-block mt-3 text-xs font-bold text-[#167D75]">Open calculator →</span>
-          </div>
-        </article>
+    <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-6 mt-11">
+      {HOME_TOOLS.map((tool) => (
+        <a key={tool.slug} href={`/tools/${tool.slug}`} className="group">
+          <span className="block text-[16.5px] font-semibold text-[#102A2E] group-hover:text-[#167D75] leading-snug">{tool.name}</span>
+          <span className="block text-sm font-bold text-[#167D75] mt-0.5">{tool.key}</span>
+        </a>
       ))}
     </div>
   </section>
@@ -142,15 +123,15 @@ export const HomeNewsletterBand: React.FC = () => {
   return (
     <section
       aria-label="LivWorthy newsletter"
-      className="mt-14 sm:mt-16 bg-[#102A2E] text-white rounded-xl px-6 py-8 sm:px-10 sm:py-10 flex flex-col lg:flex-row lg:items-center gap-6"
+      className="mt-20 sm:mt-28 bg-[#EFF7F3] text-[#102A2E] rounded-2xl px-6 py-10 sm:px-11 sm:py-12 flex flex-col lg:flex-row lg:items-center gap-6"
     >
       <div className="max-w-xl">
         <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight leading-snug">
           {dict.growth.monthlyUpdates}
         </h2>
-        <p className="text-sm text-[#BCE1DC] leading-relaxed mt-2">
+        <p className="text-sm text-[#60706D] leading-relaxed mt-2">
           Verified figures with sources — new city data, tax changes and the guides people are actually searching for. No spam, unsubscribe anytime.{' '}
-          <a href="/printables/paycheck-planner" className="underline decoration-[#BCE1DC] underline-offset-2 hover:text-white">
+          <a href="/printables/paycheck-planner" className="underline decoration-[#167D75] underline-offset-2 text-[#167D75] font-semibold hover:text-[#0D524D]">
             Free printable: Your Paycheck, Planned (PDF) →
           </a>
         </p>

@@ -104,7 +104,7 @@ export const CompareView: React.FC<CompareViewProps> = ({
   return (
     <div id="compare-view" className="space-y-8" dir={isRtl ? 'rtl' : 'ltr'}>
       {/* Header */}
-      <div className="bg-[#FFFFFF] rounded-2xl border border-[#DCE3E0] p-4 sm:p-8 shadow-xs relative">
+      <div className="py-2 sm:py-4 relative">
         {isComparing && (
           <div className="absolute top-4 right-4 flex items-center space-x-1.5 text-xs font-semibold text-[#0D524D] bg-[#DDF2EC] px-2.5 py-1 rounded-none">
             <Loader2 className="w-3 h-3 animate-spin" />
@@ -183,7 +183,7 @@ export const CompareView: React.FC<CompareViewProps> = ({
       {/* Comparison Inputs (City A vs City B) */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* City A Input */}
-        <div className="bg-[#FFFFFF] rounded-2xl border border-[#DCE3E0] p-4 sm:p-6 shadow-xs space-y-4">
+        <div className="py-2 space-y-4">
           <div className="flex justify-between items-center pb-3 border-b border-[#F7F8F5]">
             <span className="font-bold text-sm text-[#102A2E]">{dict.compare.cityA}</span>
             <span className="text-xs bg-[#DDF2EC] text-[#0D625B] font-bold px-2 py-0.5 rounded">
@@ -224,7 +224,7 @@ export const CompareView: React.FC<CompareViewProps> = ({
         </div>
 
         {/* City B Input */}
-        <div className="bg-[#FFFFFF] rounded-2xl border border-[#DCE3E0] p-4 sm:p-6 shadow-xs space-y-4">
+        <div className="py-2 space-y-4">
           <div className="flex justify-between items-center pb-3 border-b border-[#F7F8F5]">
             <span className="font-bold text-sm text-[#102A2E]">{dict.compare.cityB}</span>
             <span className="text-xs bg-[#DDF2EC] text-[#0D625B] font-bold px-2 py-0.5 rounded">
@@ -267,7 +267,7 @@ export const CompareView: React.FC<CompareViewProps> = ({
 
       {/* Comparison Results Card */}
       {comparison && (
-        <div className="bg-[#FFFFFF] rounded-2xl border border-[#DCE3E0] p-4 sm:p-8 shadow-xs space-y-6">
+        <div className="py-2 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F7F8F5] pb-4">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-[#167D75]">

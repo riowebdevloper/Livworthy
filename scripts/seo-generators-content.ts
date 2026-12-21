@@ -148,10 +148,10 @@ export function createRelocationPages(baseUrl: string): SeoPage[] {
       </section>
 
       <!-- Global Decision CTAs -->
-      <section class="p-8 bg-[#102A2E] text-white rounded-2xl flex flex-col md:flex-row items-center justify-between gap-6">
+      <section class="p-8 bg-[#EFF7F3] text-[#102A2E] rounded-2xl flex flex-col md:flex-row items-center justify-between gap-6">
         <div>
           <h2 class="text-xl sm:text-2xl font-bold">Have competing offers on the table?</h2>
-          <p class="text-sm text-[#DCE3E0] mt-1 max-w-xl">
+          <p class="text-sm text-[#60706D] mt-1 max-w-xl">
             Evaluate two distinct compensation packages across different currencies and tax systems with our interactive Job Offer Comparison engine.
           </p>
         </div>
@@ -159,7 +159,7 @@ export function createRelocationPages(baseUrl: string): SeoPage[] {
           <a href="/job-offer-comparison" class="px-5 py-2.5 rounded-lg bg-[#167D75] hover:bg-[#136862] text-white text-sm font-semibold transition-colors">
             Job Offer Comparison Guide
           </a>
-          <a href="/job-offers" class="px-5 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-sm font-semibold border border-white/20 transition-colors">
+          <a href="/job-offers" class="px-5 py-2.5 rounded-lg bg-white hover:bg-[#DDF2EC] text-[#0D524D] text-sm font-semibold border border-[#D5E2DC] transition-colors">
             Open Interactive Evaluator
           </a>
         </div>
@@ -421,11 +421,11 @@ export function createJobOfferAuthorityPage(baseUrl: string): SeoPage {
       </header>
 
       <!-- Deep Link Island CTA Card -->
-      <section class="p-6 bg-[#102A2E] text-white rounded-2xl mb-10 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm">
+      <section class="p-6 bg-[#EFF7F3] text-[#102A2E] rounded-2xl mb-10 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm">
         <div>
           <span class="text-xs uppercase font-bold text-[#167D75] tracking-wider">Interactive Decision Support</span>
-          <h2 class="text-xl font-bold mt-1 text-white">Compare Two Real Offers Side-by-Side</h2>
-          <p class="text-xs text-[#DCE3E0] mt-1 max-w-md">
+          <h2 class="text-xl font-bold mt-1 text-[#102A2E]">Compare Two Real Offers Side-by-Side</h2>
+          <p class="text-xs text-[#60706D] mt-1 max-w-md">
             Input base salary, bonus, housing stipends, and relocation grants across different currencies to calculate net cashflow and Year 2 recurring parity.
           </p>
         </div>
