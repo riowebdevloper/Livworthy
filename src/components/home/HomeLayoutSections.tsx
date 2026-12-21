@@ -65,6 +65,39 @@ const HOME_TOOLS = [
 ];
 
 
+/**
+ * Calculator slider directly under the header (Nick, 21 Dec 2026 night:
+ * bring back the old strip, light and clean). All 18 tools in one slim
+ * horizontally scrollable row — name + key number, straight edges, live
+ * palette. The full 18-tool list lower on the homepage stays untouched.
+ * Mirrored in the homepage prerender in scripts/generate-seo.ts.
+ */
+export const HomeCalculatorSlider: React.FC = () => (
+  <nav aria-label="Money calculators" className="w-full bg-[#F7F8F5] border-b border-[#E7ECEA]">
+    <div className="max-w-[920px] mx-auto px-4 sm:px-7">
+      <div className="flex gap-2 overflow-x-auto py-2.5 overscroll-x-contain touch-pan-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {HOME_TOOLS.map((tool) => (
+          <a
+            key={tool.slug}
+            href={`/tools/${tool.slug}`}
+            className="shrink-0 bg-white border border-[#DCE3E0] px-3 py-1.5 hover:border-[#167D75] hover:bg-[#EFF7F3] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]"
+          >
+            <span className="block text-[13px] font-semibold text-[#102A2E] leading-tight whitespace-nowrap">{tool.name}</span>
+            <span className="block text-[11px] font-bold text-[#167D75] leading-tight whitespace-nowrap">{tool.key}</span>
+          </a>
+        ))}
+        <a
+          href="/tools"
+          className="shrink-0 bg-[#167D75] px-3 py-1.5 hover:bg-[#0D524D] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]"
+        >
+          <span className="block text-[13px] font-bold text-white leading-tight whitespace-nowrap">All tools →</span>
+          <span className="block text-[11px] font-semibold text-[#DDF2EC] leading-tight whitespace-nowrap">18 calculators</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+);
+
 /** v3 focal hero (Nick approved preview, live body fix 21 Dec 2026):
  *  one question, one verified number, one button. The full calculator
  *  opens below on demand so the homepage body stays light. */
@@ -171,6 +204,161 @@ export const HomeToolsGrid: React.FC = () => (
         <a key={tool.slug} href={`/tools/${tool.slug}`} className="group">
           <span className="block text-[15.5px] sm:text-[16.5px] font-semibold text-[#102A2E] group-hover:text-[#167D75] leading-snug">{tool.name}</span>
           <span className="block text-[13px] sm:text-sm font-bold text-[#167D75] mt-0.5">{tool.key}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+);
+
+/**
+ * Layout-adopt modules (Nick approved all 8, 21 Dec 2026 night).
+ * Organised level: same heading scale, even spacing, grouped by
+ * importance — neither empty nor overfilled. Article format untouched.
+ * Figures are the verified flagship set, 2027–28, sources on city pages.
+ */
+const FLAGSHIP_KEEP: [string, string, string][] = [
+  ['$5,894', 'NYC $100K keep / month', '/guides/nyc-100k'],
+  ['£4,505', 'London £75K keep / month', '/guides/london-75k'],
+  ['AED 25,000', 'Dubai AED 300K keep / month', '/guides/dubai-300k'],
+  ['CA$6,184', 'Toronto CA$100K keep / month', '/guides/toronto-100k'],
+];
+
+export const HomeNumbersStrip: React.FC = () => (
+  <section aria-label="Verified flagship numbers" className="mt-10 sm:mt-12">
+    <div className="bg-[#102A2E] px-6 py-6 sm:px-8">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-5">
+        {FLAGSHIP_KEEP.map(([value, label, href]) => (
+          <a key={href} href={href} className="group">
+            <span className="block text-[26px] sm:text-[30px] font-extrabold text-white tracking-tight leading-none group-hover:text-[#DDF2EC]">{value}</span>
+            <span className="block text-[13px] text-[#B9CBC7] mt-1.5 leading-snug">{label}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+    <p className="text-[13px] text-[#60706D] mt-2.5">
+      Verified flagship figures, 2027 tax tables · sources linked on each city page · updated as official data changes
+    </p>
+  </section>
+);
+
+const PAYCHECK_STEPS: [string, string, string, string][] = [
+  ['1', 'Know your keep', 'Take-home after real tax tables, before anything else.', '/salary'],
+  ['2', 'Starter cushion', 'First $1,000, then one month of essentials.', '/tools/emergency-fund-calculator'],
+  ['3', 'Employer match', 'Never leave matched money on the table.', '/retirement'],
+  ['4', 'High-APR debt', 'Clear the costliest balance first, by maths.', '/tools/debt-payoff-calculator'],
+  ['5', 'Invest the rest', 'Tax account first, then index investing.', '/investing'],
+];
+
+const LADDER: [string, string, string][] = [
+  ['$50', 'per paycheck — first automatic transfer', '/tools/savings-goal-calculator'],
+  ['$200', 'per paycheck — starter cushion grows', '/tools/emergency-fund-calculator'],
+  ['$500', 'per paycheck — investing begins', '/tools/compound-interest-calculator'],
+  ['20%', 'of take-home — the full Paycheck Order', '/tools/budget-calculator'],
+];
+
+export const HomePaycheckOrder: React.FC = () => (
+  <section aria-label="Start here — the Paycheck Order" className="mt-14 sm:mt-16">
+    <p className="text-[13px] font-extrabold uppercase tracking-[0.18em] text-[#167D75]">Start here</p>
+    <h2 className="text-[27px] sm:text-[32px] font-extrabold text-[#102A2E] tracking-tight leading-tight mt-3">
+      The Paycheck Order
+    </h2>
+    <p className="text-[15px] sm:text-base text-[#60706D] mt-2.5 leading-relaxed max-w-2xl">
+      One order for every paycheck, so a new reader never feels lost. Educational order, not personal advice.
+    </p>
+    <div className="grid grid-cols-2 lg:grid-cols-5 gap-x-6 gap-y-6 mt-7">
+      {PAYCHECK_STEPS.map(([n, title, text, href]) => (
+        <a key={n} href={href} className="group block border-t-2 border-[#DDF2EC] pt-4 hover:border-[#167D75] transition-colors">
+          <span className="text-[21px] font-extrabold text-[#167D75] leading-none">{n}</span>
+          <h3 className="text-[17px] font-bold text-[#102A2E] leading-snug mt-2 group-hover:text-[#167D75]">{title}</h3>
+          <p className="text-sm text-[#60706D] mt-1.5 leading-relaxed">{text}</p>
+        </a>
+      ))}
+    </div>
+    <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 mt-8" aria-label="Amount ladder per paycheck">
+      {LADDER.map(([amount, text, href], i) => (
+        <a
+          key={amount}
+          href={href}
+          className={`block px-4 py-4 transition-colors ${i === LADDER.length - 1 ? 'bg-[#167D75] hover:bg-[#0D524D]' : 'bg-[#EFF7F3] hover:bg-[#DDF2EC]'}`}
+        >
+          <span className={`block text-[24px] font-extrabold tracking-tight leading-none ${i === LADDER.length - 1 ? 'text-white' : 'text-[#102A2E]'}`}>{amount}</span>
+          <span className={`block text-[13px] mt-1.5 leading-snug ${i === LADDER.length - 1 ? 'text-[#DDF2EC]' : 'text-[#60706D]'}`}>{text}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+);
+
+const CITY_RANKING: [string, string, string, string, string][] = [
+  ['New York City · $100,000', '$5,894/mo', '$2,729', '≈ $1,573/mo', '/guides/nyc-100k'],
+  ['London · £75,000', '£4,505/mo', '£1,774', '£1,461/mo', '/guides/london-75k'],
+  ['Berlin · €80,000', '€4,004/mo', '€854 warm', '€2,066/mo', '/guides/berlin-80k'],
+  ['Toronto · CA$100,000', 'CA$6,184/mo', 'CA$2,382', 'CA$2,056/mo', '/guides/toronto-100k'],
+  ['Sydney · A$120,000', 'A$7,590/mo', 'A$3,033', 'A$2,457/mo', '/guides/sydney-120k'],
+];
+
+export const HomeCityRanking: React.FC = () => (
+  <section aria-label="City ranking — what you keep" className="mt-14 sm:mt-16">
+    <p className="text-[13px] font-extrabold uppercase tracking-[0.18em] text-[#167D75]">City guides</p>
+    <h2 className="text-[27px] sm:text-[32px] font-extrabold text-[#102A2E] tracking-tight leading-tight mt-3">
+      What you keep, city by city
+    </h2>
+    <div className="overflow-x-auto mt-7">
+      <table className="w-full text-left border-collapse min-w-[560px]">
+        <thead>
+          <tr className="border-b-2 border-[#102A2E]">
+            <th className="py-2.5 pr-4 text-[13px] font-extrabold uppercase tracking-[0.08em] text-[#102A2E]">City · salary</th>
+            <th className="py-2.5 pr-4 text-[13px] font-extrabold uppercase tracking-[0.08em] text-[#102A2E]">You keep</th>
+            <th className="py-2.5 pr-4 text-[13px] font-extrabold uppercase tracking-[0.08em] text-[#102A2E]">Typical rent</th>
+            <th className="py-2.5 text-[13px] font-extrabold uppercase tracking-[0.08em] text-[#102A2E]">Left after rent + essentials</th>
+          </tr>
+        </thead>
+        <tbody>
+          {CITY_RANKING.map(([city, keep, rent, left, href]) => (
+            <tr key={href} className="border-b border-[#E7ECEA]">
+              <td className="py-3 pr-4"><a href={href} className="text-[15px] font-semibold text-[#102A2E] hover:text-[#167D75]">{city}</a></td>
+              <td className="py-3 pr-4 text-[15px] text-[#334D4A] whitespace-nowrap">{keep}</td>
+              <td className="py-3 pr-4 text-[15px] text-[#334D4A] whitespace-nowrap">{rent}</td>
+              <td className="py-3 text-[15px] font-bold text-[#167D75] whitespace-nowrap">{left}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p className="text-[13px] text-[#60706D] mt-3">
+      2027–28 figures · rent sources: HUD FY2027, ONS, CMHC and each city page ·{' '}
+      <a href="/methodology" className="font-semibold text-[#167D75] hover:underline">methodology</a> ·{' '}
+      <a href="/guides" className="font-semibold text-[#167D75] hover:underline">all city salary guides →</a>
+    </p>
+  </section>
+);
+
+export const HomeScamTrust: React.FC = () => (
+  <section aria-label="Scam warning and how LivWorthy works" className="mt-14 sm:mt-16">
+    <div className="border border-[#E7ECEA] border-l-4 border-l-[#167D75] bg-[#F7F8F5] px-6 py-6 sm:px-8">
+      <p className="text-[13px] font-extrabold uppercase tracking-[0.18em] text-[#167D75]">This week&rsquo;s red flag · 21 December 2026</p>
+      <h2 className="text-[21px] font-bold text-[#102A2E] leading-snug mt-2.5">
+        &ldquo;Guaranteed dividend&rdquo; tip groups
+      </h2>
+      <p className="text-[15px] text-[#60706D] mt-2 leading-relaxed max-w-2xl">
+        If a WhatsApp or Telegram group promises fixed monthly returns from shares, it is not investing — it is
+        the trap. Dividends are never guaranteed. Check the official reporting route before you send a rupee or a
+        dollar.{' '}
+        <a href="https://www.investor.gov/protect-your-investments/fraud/types-fraud" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#167D75] hover:underline">
+          SEC Investor.gov: types of fraud →
+        </a>
+      </p>
+    </div>
+    <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6 mt-8">
+      {[
+        ['Reviewed by Nick Rio', 'Founder & Editor, every guide', '/founder'],
+        ['Source at every figure', 'Official data, year labelled', '/sources'],
+        ['Corrections policy', 'Wrong number? We fix and note it', '/corrections'],
+        ['How we make money', 'Ads, disclosed. No paid rankings', '/how-we-make-money'],
+      ].map(([title, text, href]) => (
+        <a key={href} href={href} className="group block">
+          <span className="block text-[15px] font-bold text-[#102A2E] leading-snug group-hover:text-[#167D75]">{title}</span>
+          <span className="block text-[13px] text-[#60706D] mt-1 leading-snug">{text}</span>
         </a>
       ))}
     </div>

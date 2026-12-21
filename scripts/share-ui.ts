@@ -53,11 +53,12 @@ export function shareDownloadUi(locale: string = 'en'): string {
   return `
 <div id="lw-share-ui">
   <style>
-    #lw-share-ui .lw-side-btn{position:fixed;right:0;z-index:9998;background:#102A2E;color:#fff;border:none;border-left:3px solid #167D75;padding:9px 6px;font-size:10px;font-weight:800;letter-spacing:.08em;writing-mode:vertical-rl;cursor:pointer;box-shadow:-2px 2px 8px rgba(16,42,46,.25)}
-    #lw-share-ui .lw-side-btn:hover,#lw-share-ui .lw-side-btn:focus-visible{background:#167D75;outline:2px solid #102A2E;outline-offset:1px}
-    #lw-share-btn{top:38%}
+    #lw-share-ui .lw-bottom-bar{position:fixed;left:0;right:0;bottom:0;z-index:9998;display:flex;background:#102A2E;border-top:3px solid #167D75;box-shadow:0 -2px 8px rgba(16,42,46,.25)}
+    #lw-share-ui .lw-bar-item{flex:1;display:flex;align-items:center;justify-content:center;padding:13px 4px;font-size:14px;font-weight:700;color:#fff;background:transparent;border:none;text-decoration:none;cursor:pointer;font-family:inherit}
+    #lw-share-ui .lw-bar-item:hover,#lw-share-ui .lw-bar-item:focus-visible{background:#167D75;outline:2px solid #102A2E;outline-offset:-2px}
+    #lw-share-ui .lw-bar-mid{border-left:1px solid #334D4A;border-right:1px solid #334D4A}
     @media (min-width:768px){#lw-share-ui{display:none}}
-    #lw-share-panel{position:fixed;right:32px;top:34%;z-index:9999;width:min(300px,calc(100vw - 64px));background:#fff;border:1px solid #BCE1DC;box-shadow:0 8px 28px rgba(16,42,46,.22);padding:16px;display:none}
+    #lw-share-panel{position:fixed;right:16px;bottom:64px;z-index:9999;width:min(300px,calc(100vw - 64px));background:#fff;border:1px solid #BCE1DC;box-shadow:0 8px 28px rgba(16,42,46,.22);padding:16px;display:none}
     #lw-share-panel h2{font-size:15px;font-weight:800;color:#102A2E;margin:0 0 4px}
     #lw-share-panel p{font-size:12px;color:#60706D;margin:0 0 10px;line-height:1.5}
     #lw-share-panel .lw-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
@@ -66,7 +67,7 @@ export function shareDownloadUi(locale: string = 'en'): string {
     #lw-share-close{position:absolute;top:6px;right:8px;background:none;border:none;font-size:18px;line-height:1;color:#60706D;cursor:pointer;padding:4px}
     #lw-share-status{font-size:12px;color:#167D75;font-weight:600;min-height:16px}
   </style>
-  <button id="lw-share-btn" class="lw-side-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lw-share-panel">${g.shareButton}</button>
+  <nav class="lw-bottom-bar" aria-label="Quick actions"><a class="lw-bar-item" href="/tools">${getDictionary(locale).footer.calculatorsTitle.split(' &')[0]}</a><a class="lw-bar-item lw-bar-mid" href="/search">${getDictionary(locale).languageSelector.searchPlaceholder.split(' ')[0].replace('...', '')}</a><button id="lw-share-btn" class="lw-bar-item" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lw-share-panel">${g.shareButton}</button></nav>
   <div id="lw-share-panel" role="dialog" aria-label="${g.shareThisPage}">
     <button id="lw-share-close" type="button" aria-label="${g.closeSharePanel}">&times;</button>
     <h2>${g.shareThisPage}</h2>

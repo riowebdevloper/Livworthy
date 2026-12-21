@@ -365,6 +365,42 @@ export function runSeoGenerator() {
     ],
   };
 
+  // Calculator slider under the header (Nick, 21 Dec 2026 night) —
+  // prerender mirror of HomeCalculatorSlider in
+  // src/components/home/HomeLayoutSections.tsx. Keep the two in step.
+  const HOME_SLIDER_TOOLS: [string, string, string][] = [
+    ['budget-calculator', 'Budget Calculator', '50/30/20'],
+    ['savings-goal-calculator', 'Savings Goal', 'Save monthly'],
+    ['emergency-fund-calculator', 'Emergency Fund', '3–6 months'],
+    ['compound-interest-calculator', 'Compound Interest', 'Growth compounds'],
+    ['retirement-calculator', 'Retirement', 'Retire on time'],
+    ['loan-emi-calculator', 'Loan / EMI', 'True loan cost'],
+    ['mortgage-calculator', 'Mortgage', 'Home loan math'],
+    ['rent-vs-buy-calculator', 'Rent vs Buy', 'Rent or buy?'],
+    ['debt-payoff-calculator', 'Debt Payoff', 'Debt-free date'],
+    ['credit-card-payoff-calculator', 'Credit Card Payoff', 'Minimum-payment trap'],
+    ['tax-comparison-tool', 'Tax Comparison', 'Tax by country'],
+    ['salary-vs-city-fit', 'Salary-vs-City Fit', 'Salary vs rent'],
+    ['relocation-cost-calculator', 'Relocation Cost', 'Moving costs'],
+    ['currency-converter', 'Currency Converter', 'Pay across borders'],
+    ['education-cost-calculator', 'Education Cost', 'Study costs'],
+    ['wedding-cost-planner', 'Wedding Cost Planner', 'Plan vs salary'],
+    ['freelance-rate-calculator', 'Freelance Rate', '$20–$75/hr'],
+    ['tip-bill-split-calculator', 'Tip &amp; Bill Split', 'Fair split'],
+  ];
+  const homeCalculatorSliderHtml = `
+      <nav aria-label="Money calculators" class="w-full bg-[#F7F8F5] border-b border-[#E7ECEA]">
+        <div class="max-w-[920px] mx-auto px-4 sm:px-7">
+          <div class="flex gap-2 overflow-x-auto py-2.5 overscroll-x-contain touch-pan-x [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
+            ${HOME_SLIDER_TOOLS.map(
+              ([slug, name, key]) =>
+                `<a href="/tools/${slug}" class="shrink-0 bg-white border border-[#DCE3E0] px-3 py-1.5 hover:border-[#167D75] hover:bg-[#EFF7F3] transition-colors"><span class="block text-[13px] font-semibold text-[#102A2E] leading-tight whitespace-nowrap">${name}</span><span class="block text-[11px] font-bold text-[#167D75] leading-tight whitespace-nowrap">${key}</span></a>`
+            ).join('\n            ')}
+            <a href="/tools" class="shrink-0 bg-[#167D75] px-3 py-1.5 hover:bg-[#0D524D] transition-colors"><span class="block text-[13px] font-bold text-white leading-tight whitespace-nowrap">All tools →</span><span class="block text-[11px] font-semibold text-[#DDF2EC] leading-tight whitespace-nowrap">18 calculators</span></a>
+          </div>
+        </div>
+      </nav>`;
+
   const homeHtmlBody = `
     <div class="min-h-screen flex flex-col bg-[#F7F8F5]">
       <header id="livworthy-header" data-testid="livworth-header" class="bg-[#FFFFFF] border-b border-[#DCE3E0] sticky top-0 z-40">
@@ -426,6 +462,7 @@ export function runSeoGenerator() {
           </nav>
         </div>
       </header>
+${homeCalculatorSliderHtml}
 
             <main class="flex-1 max-w-[920px] w-full mx-auto px-4 sm:px-7 py-10 sm:py-14">
         <section id="salary-worth-view" aria-label="What your income is really worth" class="pt-4 sm:pt-10">
@@ -439,17 +476,39 @@ export function runSeoGenerator() {
           <a href="/salary-after-tax" class="mt-8 inline-flex items-center gap-2 bg-[#167D75] hover:bg-[#0D524D] text-white text-base font-bold px-7 py-3.5 rounded-lg transition-colors">Run your own numbers →</a>
         </section>
 
-        <section aria-label="Start here" class="mt-24 sm:mt-32">
+
+        <section aria-label="Verified flagship numbers" class="mt-10 sm:mt-12">
+          <div class="bg-[#102A2E] px-6 py-6 sm:px-8">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-5">
+              <a href="/guides/nyc-100k" class="group"><span class="block text-[26px] sm:text-[30px] font-extrabold text-white tracking-tight leading-none">$5,894</span><span class="block text-[13px] text-[#B9CBC7] mt-1.5 leading-snug">NYC $100K keep / month</span></a>
+              <a href="/guides/london-75k" class="group"><span class="block text-[26px] sm:text-[30px] font-extrabold text-white tracking-tight leading-none">£4,505</span><span class="block text-[13px] text-[#B9CBC7] mt-1.5 leading-snug">London £75K keep / month</span></a>
+              <a href="/guides/dubai-300k" class="group"><span class="block text-[26px] sm:text-[30px] font-extrabold text-white tracking-tight leading-none">AED 25,000</span><span class="block text-[13px] text-[#B9CBC7] mt-1.5 leading-snug">Dubai AED 300K keep / month</span></a>
+              <a href="/guides/toronto-100k" class="group"><span class="block text-[26px] sm:text-[30px] font-extrabold text-white tracking-tight leading-none">CA$6,184</span><span class="block text-[13px] text-[#B9CBC7] mt-1.5 leading-snug">Toronto CA$100K keep / month</span></a>
+            </div>
+          </div>
+          <p class="text-[13px] text-[#60706D] mt-2.5">Verified flagship figures, 2027 tax tables · sources linked on each city page · updated as official data changes</p>
+        </section>
+
+        <section aria-label="Start here — the Paycheck Order" class="mt-14 sm:mt-16">
           <p class="text-[13px] font-extrabold uppercase tracking-[0.18em] text-[#167D75]">Start here</p>
-          <h2 class="text-[27px] sm:text-[32px] font-extrabold text-[#102A2E] tracking-tight leading-tight mt-3">One question at a time</h2>
-          <div class="mt-12 space-y-12">
-            <div class="flex gap-6 sm:gap-10"><span class="text-[21px] font-extrabold text-[#167D75] leading-snug">1</span><div><h3 class="text-[21px] font-bold text-[#102A2E] leading-snug">What do I actually keep?</h3><p class="text-base text-[#60706D] mt-2 leading-relaxed max-w-xl">Take-home pay after real tax tables. NYC $100K keeps $5,894 a month; London £75K keeps £4,505.</p><a href="/salary" class="inline-block mt-3 text-[15px] font-bold text-[#167D75] hover:underline">Salary &amp; Take-Home →</a></div></div>
-            <div class="flex gap-6 sm:gap-10"><span class="text-[21px] font-extrabold text-[#167D75] leading-snug">2</span><div><h3 class="text-[21px] font-bold text-[#102A2E] leading-snug">Can I afford this city?</h3><p class="text-base text-[#60706D] mt-2 leading-relaxed max-w-xl">Rent first, then the rest of life — what is left in 65 cities, before you sign anything.</p><a href="/salary-vs-city" class="inline-block mt-3 text-[15px] font-bold text-[#167D75] hover:underline">Cost of Living →</a></div></div>
-            <div class="flex gap-6 sm:gap-10"><span class="text-[21px] font-extrabold text-[#167D75] leading-snug">3</span><div><h3 class="text-[21px] font-bold text-[#102A2E] leading-snug">How do I keep more?</h3><p class="text-base text-[#60706D] mt-2 leading-relaxed max-w-xl">Money tips with the amount saved written down. A subscription audit alone returns about $21 a month.</p><a href="/money-tips" class="inline-block mt-3 text-[15px] font-bold text-[#167D75] hover:underline">Money Tips &amp; Hacks →</a></div></div>
+          <h2 class="text-[27px] sm:text-[32px] font-extrabold text-[#102A2E] tracking-tight leading-tight mt-3">The Paycheck Order</h2>
+          <p class="text-[15px] sm:text-base text-[#60706D] mt-2.5 leading-relaxed max-w-2xl">One order for every paycheck, so a new reader never feels lost. Educational order, not personal advice.</p>
+          <div class="grid grid-cols-2 lg:grid-cols-5 gap-x-6 gap-y-6 mt-7">
+            <a href="/salary" class="group block border-t-2 border-[#DDF2EC] pt-4"><span class="text-[21px] font-extrabold text-[#167D75] leading-none">1</span><h3 class="text-[17px] font-bold text-[#102A2E] leading-snug mt-2">Know your keep</h3><p class="text-sm text-[#60706D] mt-1.5 leading-relaxed">Take-home after real tax tables, before anything else.</p></a>
+            <a href="/tools/emergency-fund-calculator" class="group block border-t-2 border-[#DDF2EC] pt-4"><span class="text-[21px] font-extrabold text-[#167D75] leading-none">2</span><h3 class="text-[17px] font-bold text-[#102A2E] leading-snug mt-2">Starter cushion</h3><p class="text-sm text-[#60706D] mt-1.5 leading-relaxed">First $1,000, then one month of essentials.</p></a>
+            <a href="/retirement" class="group block border-t-2 border-[#DDF2EC] pt-4"><span class="text-[21px] font-extrabold text-[#167D75] leading-none">3</span><h3 class="text-[17px] font-bold text-[#102A2E] leading-snug mt-2">Employer match</h3><p class="text-sm text-[#60706D] mt-1.5 leading-relaxed">Never leave matched money on the table.</p></a>
+            <a href="/tools/debt-payoff-calculator" class="group block border-t-2 border-[#DDF2EC] pt-4"><span class="text-[21px] font-extrabold text-[#167D75] leading-none">4</span><h3 class="text-[17px] font-bold text-[#102A2E] leading-snug mt-2">High-APR debt</h3><p class="text-sm text-[#60706D] mt-1.5 leading-relaxed">Clear the costliest balance first, by maths.</p></a>
+            <a href="/investing" class="group block border-t-2 border-[#DDF2EC] pt-4"><span class="text-[21px] font-extrabold text-[#167D75] leading-none">5</span><h3 class="text-[17px] font-bold text-[#102A2E] leading-snug mt-2">Invest the rest</h3><p class="text-sm text-[#60706D] mt-1.5 leading-relaxed">Tax account first, then index investing.</p></a>
+          </div>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 mt-8" aria-label="Amount ladder per paycheck">
+            <a href="/tools/savings-goal-calculator" class="block px-4 py-4 bg-[#EFF7F3]"><span class="block text-[24px] font-extrabold tracking-tight leading-none text-[#102A2E]">$50</span><span class="block text-[13px] mt-1.5 leading-snug text-[#60706D]">per paycheck — first automatic transfer</span></a>
+            <a href="/tools/emergency-fund-calculator" class="block px-4 py-4 bg-[#EFF7F3]"><span class="block text-[24px] font-extrabold tracking-tight leading-none text-[#102A2E]">$200</span><span class="block text-[13px] mt-1.5 leading-snug text-[#60706D]">per paycheck — starter cushion grows</span></a>
+            <a href="/tools/compound-interest-calculator" class="block px-4 py-4 bg-[#EFF7F3]"><span class="block text-[24px] font-extrabold tracking-tight leading-none text-[#102A2E]">$500</span><span class="block text-[13px] mt-1.5 leading-snug text-[#60706D]">per paycheck — investing begins</span></a>
+            <a href="/tools/budget-calculator" class="block px-4 py-4 bg-[#167D75]"><span class="block text-[24px] font-extrabold tracking-tight leading-none text-white">20%</span><span class="block text-[13px] mt-1.5 leading-snug text-[#DDF2EC]">of take-home — the full Paycheck Order</span></a>
           </div>
         </section>
 
-        <section aria-label="Money calculators" class="mt-24 sm:mt-32">
+        <section aria-label="Money calculators" class="mt-14 sm:mt-16">
           <p class="text-[13px] font-extrabold uppercase tracking-[0.18em] text-[#167D75] mb-3">Calculators</p>
           <div class="flex items-end justify-between gap-4">
             <h2 class="text-[27px] sm:text-[32px] font-extrabold text-[#102A2E] tracking-tight leading-tight">18 money calculators</h2>
@@ -480,20 +539,37 @@ export function runSeoGenerator() {
 
           ${renderHomeNewsBlogHtml()}
 
-        <section aria-label="City salary guides" class="mt-24 sm:mt-32">
+
+        <section aria-label="City ranking — what you keep" class="mt-14 sm:mt-16">
           <p class="text-[13px] font-extrabold uppercase tracking-[0.18em] text-[#167D75]">City guides</p>
           <h2 class="text-[27px] sm:text-[32px] font-extrabold text-[#102A2E] tracking-tight leading-tight mt-3">What you keep, city by city</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-16 gap-y-6 mt-12">
-            <a href="/guides/nyc-100k" class="flex items-baseline justify-between gap-6 group"><span class="text-[17px] font-semibold text-[#102A2E] group-hover:text-[#167D75]">New York</span><span class="text-[15px] font-bold text-[#167D75] whitespace-nowrap">$5,894/mo</span></a>
-            <a href="/guides/london-75k" class="flex items-baseline justify-between gap-6 group"><span class="text-[17px] font-semibold text-[#102A2E] group-hover:text-[#167D75]">London</span><span class="text-[15px] font-bold text-[#167D75] whitespace-nowrap">£4,505/mo</span></a>
-            <a href="/guides/dubai-300k" class="flex items-baseline justify-between gap-6 group"><span class="text-[17px] font-semibold text-[#102A2E] group-hover:text-[#167D75]">Dubai</span><span class="text-[15px] font-bold text-[#167D75] whitespace-nowrap">AED 25,000/mo</span></a>
-            <a href="/guides/toronto-100k" class="flex items-baseline justify-between gap-6 group"><span class="text-[17px] font-semibold text-[#102A2E] group-hover:text-[#167D75]">Toronto</span><span class="text-[15px] font-bold text-[#167D75] whitespace-nowrap">CA$6,184/mo</span></a>
-            <a href="/guides/sydney-120k" class="flex items-baseline justify-between gap-6 group"><span class="text-[17px] font-semibold text-[#102A2E] group-hover:text-[#167D75]">Sydney</span><span class="text-[15px] font-bold text-[#167D75] whitespace-nowrap">A$7,590/mo</span></a>
-            <a href="/guides/berlin-80k" class="flex items-baseline justify-between gap-6 group"><span class="text-[17px] font-semibold text-[#102A2E] group-hover:text-[#167D75]">Berlin</span><span class="text-[15px] font-bold text-[#167D75] whitespace-nowrap">€4,004/mo</span></a>
-            <a href="/guides/mumbai-25lakh" class="flex items-baseline justify-between gap-6 group"><span class="text-[17px] font-semibold text-[#102A2E] group-hover:text-[#167D75]">Mumbai</span><span class="text-[15px] font-bold text-[#167D75] whitespace-nowrap">Guide →</span></a>
-            <a href="/guides/bengaluru-25lakh" class="flex items-baseline justify-between gap-6 group"><span class="text-[17px] font-semibold text-[#102A2E] group-hover:text-[#167D75]">Bengaluru</span><span class="text-[15px] font-bold text-[#167D75] whitespace-nowrap">Guide →</span></a>
+          <div class="overflow-x-auto mt-7">
+            <table class="w-full text-left border-collapse min-w-[560px]">
+              <thead><tr class="border-b-2 border-[#102A2E]"><th class="py-2.5 pr-4 text-[13px] font-extrabold uppercase tracking-[0.08em] text-[#102A2E]">City · salary</th><th class="py-2.5 pr-4 text-[13px] font-extrabold uppercase tracking-[0.08em] text-[#102A2E]">You keep</th><th class="py-2.5 pr-4 text-[13px] font-extrabold uppercase tracking-[0.08em] text-[#102A2E]">Typical rent</th><th class="py-2.5 text-[13px] font-extrabold uppercase tracking-[0.08em] text-[#102A2E]">Left after rent + essentials</th></tr></thead>
+              <tbody>
+                <tr class="border-b border-[#E7ECEA]"><td class="py-3 pr-4"><a href="/guides/nyc-100k" class="text-[15px] font-semibold text-[#102A2E]">New York City · $100,000</a></td><td class="py-3 pr-4 text-[15px] text-[#334D4A] whitespace-nowrap">$5,894/mo</td><td class="py-3 pr-4 text-[15px] text-[#334D4A] whitespace-nowrap">$2,729</td><td class="py-3 text-[15px] font-bold text-[#167D75] whitespace-nowrap">≈ $1,573/mo</td></tr>
+                <tr class="border-b border-[#E7ECEA]"><td class="py-3 pr-4"><a href="/guides/london-75k" class="text-[15px] font-semibold text-[#102A2E]">London · £75,000</a></td><td class="py-3 pr-4 text-[15px] text-[#334D4A] whitespace-nowrap">£4,505/mo</td><td class="py-3 pr-4 text-[15px] text-[#334D4A] whitespace-nowrap">£1,774</td><td class="py-3 text-[15px] font-bold text-[#167D75] whitespace-nowrap">£1,461/mo</td></tr>
+                <tr class="border-b border-[#E7ECEA]"><td class="py-3 pr-4"><a href="/guides/berlin-80k" class="text-[15px] font-semibold text-[#102A2E]">Berlin · €80,000</a></td><td class="py-3 pr-4 text-[15px] text-[#334D4A] whitespace-nowrap">€4,004/mo</td><td class="py-3 pr-4 text-[15px] text-[#334D4A] whitespace-nowrap">€854 warm</td><td class="py-3 text-[15px] font-bold text-[#167D75] whitespace-nowrap">€2,066/mo</td></tr>
+                <tr class="border-b border-[#E7ECEA]"><td class="py-3 pr-4"><a href="/guides/toronto-100k" class="text-[15px] font-semibold text-[#102A2E]">Toronto · CA$100,000</a></td><td class="py-3 pr-4 text-[15px] text-[#334D4A] whitespace-nowrap">CA$6,184/mo</td><td class="py-3 pr-4 text-[15px] text-[#334D4A] whitespace-nowrap">CA$2,382</td><td class="py-3 text-[15px] font-bold text-[#167D75] whitespace-nowrap">CA$2,056/mo</td></tr>
+                <tr class="border-b border-[#E7ECEA]"><td class="py-3 pr-4"><a href="/guides/sydney-120k" class="text-[15px] font-semibold text-[#102A2E]">Sydney · A$120,000</a></td><td class="py-3 pr-4 text-[15px] text-[#334D4A] whitespace-nowrap">A$7,590/mo</td><td class="py-3 pr-4 text-[15px] text-[#334D4A] whitespace-nowrap">A$3,033</td><td class="py-3 text-[15px] font-bold text-[#167D75] whitespace-nowrap">A$2,457/mo</td></tr>
+              </tbody>
+            </table>
           </div>
-          <a href="/guides" class="inline-block mt-10 text-[15px] font-bold text-[#167D75] hover:underline">All city salary guides →</a>
+          <p class="text-[13px] text-[#60706D] mt-3">2027–28 figures · rent sources: HUD FY2027, ONS, CMHC and each city page · <a href="/methodology" class="font-semibold text-[#167D75]">methodology</a> · <a href="/guides" class="font-semibold text-[#167D75]">all city salary guides →</a></p>
+        </section>
+
+        <section aria-label="Scam warning and how LivWorthy works" class="mt-14 sm:mt-16">
+          <div class="border border-[#E7ECEA] border-l-4 border-l-[#167D75] bg-[#F7F8F5] px-6 py-6 sm:px-8">
+            <p class="text-[13px] font-extrabold uppercase tracking-[0.18em] text-[#167D75]">This week&rsquo;s red flag · 21 December 2026</p>
+            <h2 class="text-[21px] font-bold text-[#102A2E] leading-snug mt-2.5">&ldquo;Guaranteed dividend&rdquo; tip groups</h2>
+            <p class="text-[15px] text-[#60706D] mt-2 leading-relaxed max-w-2xl">If a WhatsApp or Telegram group promises fixed monthly returns from shares, it is not investing — it is the trap. Dividends are never guaranteed. Check the official reporting route before you send a rupee or a dollar. <a href="https://www.investor.gov/protect-your-investments/fraud/types-fraud" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#167D75]">SEC Investor.gov: types of fraud →</a></p>
+          </div>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6 mt-8">
+            <a href="/founder" class="group block"><span class="block text-[15px] font-bold text-[#102A2E] leading-snug">Reviewed by Nick Rio</span><span class="block text-[13px] text-[#60706D] mt-1 leading-snug">Founder &amp; Editor, every guide</span></a>
+            <a href="/sources" class="group block"><span class="block text-[15px] font-bold text-[#102A2E] leading-snug">Source at every figure</span><span class="block text-[13px] text-[#60706D] mt-1 leading-snug">Official data, year labelled</span></a>
+            <a href="/corrections" class="group block"><span class="block text-[15px] font-bold text-[#102A2E] leading-snug">Corrections policy</span><span class="block text-[13px] text-[#60706D] mt-1 leading-snug">Wrong number? We fix and note it</span></a>
+            <a href="/how-we-make-money" class="group block"><span class="block text-[15px] font-bold text-[#102A2E] leading-snug">How we make money</span><span class="block text-[13px] text-[#60706D] mt-1 leading-snug">Ads, disclosed. No paid rankings</span></a>
+          </div>
         </section>
       </main>
 
@@ -3199,9 +3275,9 @@ function escapeHtml(str: string): string {
 function renderFooterBlogHtml(): string {
   const posts = [...BLOG_POSTS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
   return `
-          <details id="lw-footer-blog" class="mt-8 lg:mt-14 group">
-            <summary class="font-extrabold text-[13px] uppercase tracking-[0.18em] text-[#102A2E] mb-3 lg:mb-5 cursor-pointer list-none flex items-center justify-between gap-4 [&::-webkit-details-marker]:hidden"><span>Blog</span><span aria-hidden="true" class="text-base leading-none group-open:rotate-45 transition-transform">+</span></summary>
-            <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-2 lg:gap-y-3 text-[13px] lg:text-sm">
+          <details id="lw-footer-blog" class="mt-8 lg:mt-14 group lw-footer-group">
+            <summary class="font-extrabold text-[13px] uppercase tracking-[0.18em] text-[#102A2E] mb-3 lg:mb-5 cursor-pointer list-none flex items-center justify-between gap-4 [&::-webkit-details-marker]:hidden"><span>Blog</span><span aria-hidden="true" class="text-base leading-none group-open:rotate-45 transition-transform lg:hidden">+</span></summary>
+            <ul class="hidden group-open:grid lg:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-2 lg:gap-y-3 text-[13px] lg:text-sm">
               ${posts
                 .map(
                   (p) =>
@@ -3209,7 +3285,7 @@ function renderFooterBlogHtml(): string {
                 )
                 .join('\n              ')}
             </ul>
-            <a href="/blog" class="inline-flex items-center text-sm font-bold text-[#167D75] hover:underline min-h-[24px] py-1 mt-2">All blog posts →</a>
+            <a href="/blog" class="hidden group-open:inline-flex lg:inline-flex items-center text-sm font-bold text-[#167D75] hover:underline min-h-[24px] py-1 mt-2">All blog posts →</a>
           </details>`;
 }
 
@@ -3226,8 +3302,8 @@ function renderStaticFooterHtml(includeBlog: boolean): string {
     `<li><a href="${href}" class="block py-[3px] lg:py-[5px] text-[13px] lg:text-sm leading-snug text-[#60706D] hover:text-[#167D75] transition-colors">${label}</a></li>`;
   return `
     <footer id="lw-static-footer" class="bg-white border-t border-[#E7ECEA] mt-16 lg:mt-24 pt-10 lg:pt-14 pb-8 lg:pb-10 text-sm text-[#60706D]">
-      <div class="max-w-[920px] mx-auto px-4 sm:px-7">
-        <div class="grid grid-cols-2 lg:grid-cols-[1.7fr_0.85fr_1.35fr] gap-x-8 gap-y-8 lg:gap-y-12 lg:gap-x-12">
+      <div class="max-w-[920px] lg:max-w-[1100px] mx-auto px-4 sm:px-7">
+        <div class="grid grid-cols-2 lg:grid-cols-[0.8fr_1.6fr_1.4fr] gap-x-8 gap-y-8 lg:gap-y-12 lg:gap-x-12">
           <div class="space-y-4 col-span-2 lg:col-span-3 max-w-xl">
             <a href="/" class="inline-block" title="LivWorthy Home" aria-label="LivWorthy — Home">
               <picture>
@@ -3254,9 +3330,9 @@ function renderStaticFooterHtml(includeBlog: boolean): string {
               ${li('/guides', 'City Salary Guides')}
             </ul>
           </nav>
-          <details aria-label="Sections" class="col-span-2 lg:col-span-1 group">
-            <summary class="font-extrabold text-[13px] uppercase tracking-[0.18em] text-[#102A2E] mb-3 lg:mb-5 cursor-pointer list-none flex items-center justify-between gap-4 [&::-webkit-details-marker]:hidden"><span>Sections</span><span aria-hidden="true" class="text-base leading-none group-open:rotate-45 transition-transform">+</span></summary>
-            <ul class="grid grid-cols-2 gap-x-6">
+          <details aria-label="Sections" class="col-span-2 lg:col-span-1 group lw-footer-group">
+            <summary class="font-extrabold text-[13px] uppercase tracking-[0.18em] text-[#102A2E] mb-3 lg:mb-5 cursor-pointer list-none flex items-center justify-between gap-4 [&::-webkit-details-marker]:hidden"><span>Sections</span><span aria-hidden="true" class="text-base leading-none group-open:rotate-45 transition-transform lg:hidden">+</span></summary>
+            <ul class="hidden group-open:grid lg:grid grid-cols-2 gap-x-6">
               ${li('/salary', 'Salary &amp; Take-Home')}
               ${li('/cost-of-living', 'Cost of Living')}
               ${li('/rent', 'Rent &amp; Housing')}
@@ -3281,9 +3357,9 @@ function renderStaticFooterHtml(includeBlog: boolean): string {
               ${li('/life-stages', 'Money by Life Stage')}
             </ul>
           </details>
-          <details aria-label="Trust and legal" class="col-span-2 lg:col-span-1 group">
-            <summary class="font-extrabold text-[13px] uppercase tracking-[0.18em] text-[#102A2E] mb-3 lg:mb-5 cursor-pointer list-none flex items-center justify-between gap-4 [&::-webkit-details-marker]:hidden"><span>Trust</span><span aria-hidden="true" class="text-base leading-none group-open:rotate-45 transition-transform">+</span></summary>
-            <ul class="grid grid-cols-2 gap-x-6">
+          <details aria-label="Trust and legal" class="col-span-2 lg:col-span-1 group lw-footer-group">
+            <summary class="font-extrabold text-[13px] uppercase tracking-[0.18em] text-[#102A2E] mb-3 lg:mb-5 cursor-pointer list-none flex items-center justify-between gap-4 [&::-webkit-details-marker]:hidden"><span>Trust</span><span aria-hidden="true" class="text-base leading-none group-open:rotate-45 transition-transform lg:hidden">+</span></summary>
+            <ul class="hidden group-open:grid lg:grid grid-cols-2 gap-x-6">
               ${li('/about', 'About LivWorthy')}
               ${li('/methodology', 'Calculation Methodology')}
               ${li('/sources', 'Sources &amp; Evidence Registry')}
@@ -3304,9 +3380,9 @@ function renderStaticFooterHtml(includeBlog: boolean): string {
           </details>
         </div>
         ${includeBlog ? renderFooterBlogHtml() : ''}
-        <details class="mt-8 lg:mt-14 group">
-          <summary class="font-extrabold text-[13px] uppercase tracking-[0.18em] text-[#102A2E] mb-3 lg:mb-5 cursor-pointer list-none flex items-center justify-between gap-4 [&::-webkit-details-marker]:hidden"><span>Popular City Income Hubs</span><span aria-hidden="true" class="text-base leading-none group-open:rotate-45 transition-transform">+</span></summary>
-          <div class="flex flex-wrap gap-x-5 gap-y-2 text-[13px] lg:text-sm">
+        <details class="mt-8 lg:mt-14 group lw-footer-group">
+          <summary class="font-extrabold text-[13px] uppercase tracking-[0.18em] text-[#102A2E] mb-3 lg:mb-5 cursor-pointer list-none flex items-center justify-between gap-4 [&::-webkit-details-marker]:hidden"><span>Popular City Income Hubs</span><span aria-hidden="true" class="text-base leading-none group-open:rotate-45 transition-transform lg:hidden">+</span></summary>
+          <div class="hidden group-open:flex lg:flex flex-wrap gap-x-5 gap-y-2 text-[13px] lg:text-sm">
             ${[['nyc','New York City','US'],['sf','San Francisco','US'],['london','London','UK'],['dubai','Dubai','UAE'],['toronto','Toronto','Canada'],['sydney','Sydney','Australia'],['berlin','Berlin','Germany'],['singapore','Singapore','Singapore'],['tokyo','Tokyo','Japan'],['zurich','Zurich','Switzerland'],['dublin','Dublin','Ireland'],['mumbai','Mumbai','India']].map(([id,name,country]) => `<a href="/cities/${id}" class="text-[#334D4A] hover:text-[#167D75] transition-colors"><span>${name}</span><span class="text-xs text-[#60706D] ml-1">(${country})</span></a>`).join('')}
           </div>
         </details>

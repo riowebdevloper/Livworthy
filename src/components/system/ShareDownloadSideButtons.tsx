@@ -3,10 +3,11 @@ import { useI18n } from '../../context/I18nContext';
 import { siInstagram, siFacebook, siYoutube, siPinterest, siTiktok, siX, siReddit, siQuora } from 'simple-icons';
 
 /**
- * Floating straight-edged SHARE side button for React app pages
- * (homepage + calculators), PHONE/MOBILE ONLY (md:hidden) and share-only —
- * DOWNLOAD removed 12 Dec 2026 per Nick. Static pages get the same UI
- * injected by scripts/share-ui.ts. No circle/round elements.
+ * Mobile sticky bottom bar for React app pages (Nick approved
+ * 21 Dec 2026 night, layout point 8): Calculators · Search · Share,
+ * PHONE/MOBILE ONLY (md:hidden), straight edges, desktop none.
+ * Replaces the old side SHARE button; share panel unchanged.
+ * Static pages get the same bar injected by scripts/share-ui.ts.
  */
 const SOCIALS = [
   { label: 'Instagram', url: 'https://www.instagram.com/livworthyglobal', icon: siInstagram },
@@ -28,11 +29,10 @@ export function ShareDownloadSideButtons() {
   const title = typeof document !== 'undefined' ? document.title.replace(/\s*\|.*$/, '') : 'LivWorthy';
   const enc = encodeURIComponent;
 
-  const sideBtn: React.CSSProperties = {
-    position: 'fixed', right: 0, zIndex: 9998, background: '#102A2E', color: '#fff',
-    border: 'none', borderLeft: '3px solid #167D75', padding: '9px 6px', fontSize: 10,
-    fontWeight: 800, letterSpacing: '.08em', writingMode: 'vertical-rl', cursor: 'pointer',
-    boxShadow: '-2px 2px 8px rgba(16,42,46,.25)',
+  const barItem: React.CSSProperties = {
+    flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center',
+    padding: '13px 4px', fontSize: 14, fontWeight: 700, color: '#fff',
+    background: 'transparent', border: 'none', textDecoration: 'none', cursor: 'pointer',
   };
   const shareLink: React.CSSProperties = {
     display: 'inline-block', padding: '8px 12px', background: '#167D75', color: '#fff',
@@ -41,9 +41,13 @@ export function ShareDownloadSideButtons() {
 
   return (
     <div id="lw-share-ui-react" className="md:hidden">
-      <button type="button" aria-haspopup="true" aria-expanded={open} onClick={() => setOpen(!open)} style={{ ...sideBtn, top: '38%' }}>{g.shareButton}</button>
+      <nav aria-label={dict.footer.calculatorsTitle} style={{ position: 'fixed', left: 0, right: 0, bottom: 0, zIndex: 9998, display: 'flex', background: '#102A2E', borderTop: '3px solid #167D75', boxShadow: '0 -2px 8px rgba(16,42,46,.25)' }}>
+        <a href="/tools" style={barItem}>{dict.footer.calculatorsTitle.split(' &')[0]}</a>
+        <a href="/search" style={{ ...barItem, borderLeft: '1px solid #334D4A', borderRight: '1px solid #334D4A' }}>{dict.languageSelector.searchPlaceholder.split(' ')[0].replace('...','')}</a>
+        <button type="button" aria-haspopup="true" aria-expanded={open} onClick={() => setOpen(!open)} style={barItem}>{g.shareButton}</button>
+      </nav>
       {open && (
-        <div role="dialog" aria-label={g.shareThisPage} style={{ position: 'fixed', right: 32, top: '34%', zIndex: 9999, width: 'min(300px,calc(100vw - 64px))', background: '#fff', border: '1px solid #BCE1DC', boxShadow: '0 8px 28px rgba(16,42,46,.22)', padding: 16 }}>
+        <div role="dialog" aria-label={g.shareThisPage} style={{ position: 'fixed', right: 16, bottom: 64, zIndex: 9999, width: 'min(300px,calc(100vw - 64px))', background: '#fff', border: '1px solid #BCE1DC', boxShadow: '0 8px 28px rgba(16,42,46,.22)', padding: 16 }}>
           <button type="button" aria-label={g.closeSharePanel} onClick={() => setOpen(false)} style={{ position: 'absolute', top: 6, right: 8, background: 'none', border: 'none', fontSize: 18, lineHeight: 1, color: '#60706D', cursor: 'pointer', padding: 4 }}>&times;</button>
           <h2 style={{ fontSize: 15, fontWeight: 800, color: '#102A2E', margin: '0 0 4px' }}>{g.shareThisPage}</h2>
           <p style={{ fontSize: 12, color: '#60706D', margin: '0 0 10px', lineHeight: 1.5 }}>{g.sharePageBlurb}</p>

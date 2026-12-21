@@ -1,9 +1,8 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { SalaryWorthView } from './components/calculator/SalaryWorthView';
 import { SalaryAfterTaxView } from './components/calculator/SalaryAfterTaxView';
-import { HomeEditorialShowcase } from './components/home/HomeEditorialShowcase';
 import { HomeNewsBlog } from './components/home/HomeNewsBlog';
-import { HomeHero, HomePaths, HomeToolsGrid, HomeNewsletterBand } from './components/home/HomeLayoutSections';
+import { HomeCalculatorSlider, HomeHero, HomeNumbersStrip, HomePaycheckOrder, HomeToolsGrid, HomeCityRanking, HomeScamTrust, HomeNewsletterBand } from './components/home/HomeLayoutSections';
 import { Header, CalculatorTabs, ActiveTab } from './components/layout/Header';
 import { ShareDownloadSideButtons } from './components/system/ShareDownloadSideButtons';
 // Defer below-the-fold Footer to reduce initial JS payload
@@ -783,6 +782,11 @@ function AppContent() {
         onSelectLocale={handleSelectLocale}
       />
 
+      {/* Calculator slider directly under the header, homepage only
+          (Nick, 21 Dec 2026 night — old strip back, slim). English
+          homepage only, so localised pages stay fully local. */}
+      {activeTab === 'salary-worth' && locale === 'en' && <HomeCalculatorSlider />}
+
       {/* Floating SHARE side button (mobile only) — every React app page */}
       <ShareDownloadSideButtons />
 
@@ -825,10 +829,12 @@ function AppContent() {
                 />
               </div>
             )}
-            <HomePaths />
+            <HomeNumbersStrip />
+            <HomePaycheckOrder />
             <HomeToolsGrid />
+            <HomeCityRanking />
             <HomeNewsBlog />
-            <HomeEditorialShowcase />
+            <HomeScamTrust />
           </>
         )}
 

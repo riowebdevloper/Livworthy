@@ -119,10 +119,10 @@ export const Footer: React.FC<FooterProps> = ({
 
   return (
     <footer id="livworthy-footer" data-testid="livworth-footer" className="bg-white border-t border-[#E7ECEA] mt-16 lg:mt-24 pt-10 lg:pt-14 pb-8 lg:pb-10 text-sm text-[#60706D]" dir={isRtl ? 'rtl' : 'ltr'}>
-      <div className="max-w-[920px] mx-auto px-4 sm:px-7">
+      <div className="max-w-[920px] lg:max-w-[1100px] mx-auto px-4 sm:px-7">
 
         {/* Mockup grid: Brand | Sections | Tools | Trust */}
-        <div className="grid grid-cols-2 lg:grid-cols-[1.7fr_0.85fr_1.35fr] gap-x-8 gap-y-8 lg:gap-y-12 lg:gap-x-12">
+        <div className="grid grid-cols-2 lg:grid-cols-[0.8fr_1.6fr_1.4fr] gap-x-8 gap-y-8 lg:gap-y-12 lg:gap-x-12">
           {/* Brand */}
           <div className="space-y-4 col-span-2 lg:col-span-3 max-w-xl">
             <button
@@ -178,9 +178,9 @@ export const Footer: React.FC<FooterProps> = ({
           </nav>
 
           {/* Sections */}
-          <details aria-label="Sections" className="col-span-2 lg:col-span-1 group">
-            <summary className={summaryClass}><span>Sections</span><span aria-hidden="true" className="text-base leading-none group-open:rotate-45 transition-transform">+</span></summary>
-            <div className="grid grid-cols-2 gap-x-6">
+          <details aria-label="Sections" className="col-span-2 lg:col-span-1 group lw-footer-group">
+            <summary className={summaryClass}><span>Sections</span><span aria-hidden="true" className="text-base leading-none group-open:rotate-45 transition-transform lg:hidden">+</span></summary>
+            <div className="hidden group-open:grid lg:grid grid-cols-2 gap-x-6">
             {SECTION_LINKS.map((item) => (
               <a key={item.href + item.label} href={item.href} className={linkClass}>
                 {item.label}
@@ -192,9 +192,9 @@ export const Footer: React.FC<FooterProps> = ({
 
           {/* Trust — real page links (AdSense readiness: trust/legal pages
               must be reachable as pages, not only as modals) */}
-          <details aria-label="Trust" className="col-span-2 lg:col-span-1 group">
-            <summary className={summaryClass}><span>Trust</span><span aria-hidden="true" className="text-base leading-none group-open:rotate-45 transition-transform">+</span></summary>
-            <div className="grid grid-cols-2 gap-x-6">
+          <details aria-label="Trust" className="col-span-2 lg:col-span-1 group lw-footer-group">
+            <summary className={summaryClass}><span>Trust</span><span aria-hidden="true" className="text-base leading-none group-open:rotate-45 transition-transform lg:hidden">+</span></summary>
+            <div className="hidden group-open:grid lg:grid grid-cols-2 gap-x-6">
             <a href="/about" className={linkClass}>{dict.footer.aboutLivworthy}</a>
             <a href="/methodology" className={linkClass}>{dict.nav.howItWorks}</a>
             <a href="/sources" className={linkClass}>{dict.nav.sources}</a>
@@ -218,9 +218,9 @@ export const Footer: React.FC<FooterProps> = ({
         {/* Blog — proper heading block with latest posts (English pages only;
             complete-local-language rule keeps it off localised pages) */}
         {locale === 'en' && (
-          <details className="mt-8 lg:mt-14 group">
-            <summary className={summaryClass}><span>{dict.nav.blog}</span><span aria-hidden="true" className="text-base leading-none group-open:rotate-45 transition-transform">+</span></summary>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-2 lg:gap-y-3 text-[13px] lg:text-sm">
+          <details className="mt-8 lg:mt-14 group lw-footer-group">
+            <summary className={summaryClass}><span>{dict.nav.blog}</span><span aria-hidden="true" className="text-base leading-none group-open:rotate-45 transition-transform lg:hidden">+</span></summary>
+            <ul className="hidden group-open:grid lg:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-2 lg:gap-y-3 text-[13px] lg:text-sm">
               {latestBlogPosts.map((post) => (
                 <li key={post.slug}>
                   <a
@@ -235,7 +235,7 @@ export const Footer: React.FC<FooterProps> = ({
             </ul>
             <a
               href="/blog"
-              className="inline-flex items-center text-sm font-bold text-[#167D75] hover:underline min-h-[24px] py-1 mt-2"
+              className="hidden group-open:inline-flex lg:inline-flex items-center text-sm font-bold text-[#167D75] hover:underline min-h-[24px] py-1 mt-2"
             >
               All blog posts →
             </a>
@@ -243,9 +243,9 @@ export const Footer: React.FC<FooterProps> = ({
         )}
 
         {/* Popular city hubs — compact interlinked row */}
-        <details className="mt-8 lg:mt-14 group">
-          <summary className={summaryClass}><span>{dict.footer.popularCityIncomeHubs}</span><span aria-hidden="true" className="text-base leading-none group-open:rotate-45 transition-transform">+</span></summary>
-          <div className="flex flex-wrap gap-x-5 gap-y-2 text-[13px] lg:text-sm">
+        <details className="mt-8 lg:mt-14 group lw-footer-group">
+          <summary className={summaryClass}><span>{dict.footer.popularCityIncomeHubs}</span><span aria-hidden="true" className="text-base leading-none group-open:rotate-45 transition-transform lg:hidden">+</span></summary>
+          <div className="hidden group-open:flex lg:flex flex-wrap gap-x-5 gap-y-2 text-[13px] lg:text-sm">
             {FEATURED_CITIES.map((c) => {
               const cityName = getLocalizedCityDisplayName(c.id, locale);
               const countryName = getLocalizedCountryDisplayName(c.countryId, locale);

@@ -534,3 +534,12 @@ main[class*='max-w-'], main > div[class*='max-w-'] {
 body { background:#fff; font-size:17px; line-height:1.7; }
 main h1 { font-size:clamp(2rem,5vw,3.375rem); line-height:1.1; letter-spacing:-.03em; }
 main h2 { letter-spacing:-.02em; }
+
+/* Desktop footer balance (Nick, 21 Dec 2026 night): footer groups are
+   tap-to-open on mobile, but on desktop they stand open as organised
+   columns so the footer does not look empty. Chrome hides closed
+   <details> content via ::details-content, so force it visible at lg. */
+@media (min-width: 1024px) {
+  .lw-footer-group::details-content { content-visibility: visible; display: block; }
+  .lw-footer-group > summary { cursor: default; pointer-events: none; }
+}
