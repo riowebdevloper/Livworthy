@@ -165,6 +165,18 @@ export const Footer: React.FC<FooterProps> = ({
             </div>
           </div>
 
+          {/* Tools */}
+          <nav aria-label="Tools" className="col-span-2 lg:col-span-1">
+            <h3 className={headingClass}>Tools</h3>
+            <div className="grid grid-cols-2 lg:grid-cols-1 gap-x-6">
+            {TOOL_LINKS.map((item) => (
+              <a key={item.href + item.label} href={item.href} className={linkClass}>
+                {item.label}
+              </a>
+            ))}
+            </div>
+          </nav>
+
           {/* Sections */}
           <details aria-label="Sections" className="col-span-2 lg:col-span-1 group">
             <summary className={summaryClass}><span>Sections</span><span aria-hidden="true" className="text-base leading-none group-open:rotate-45 transition-transform">+</span></summary>
@@ -177,17 +189,6 @@ export const Footer: React.FC<FooterProps> = ({
             </div>
           </details>
 
-          {/* Tools */}
-          <nav aria-label="Tools" className="col-span-2 lg:col-span-1">
-            <h3 className={headingClass}>Tools</h3>
-            <div className="grid grid-cols-2 lg:grid-cols-1 gap-x-6">
-            {TOOL_LINKS.map((item) => (
-              <a key={item.href + item.label} href={item.href} className={linkClass}>
-                {item.label}
-              </a>
-            ))}
-            </div>
-          </nav>
 
           {/* Trust — real page links (AdSense readiness: trust/legal pages
               must be reachable as pages, not only as modals) */}

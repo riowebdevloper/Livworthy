@@ -3239,6 +3239,20 @@ function renderStaticFooterHtml(includeBlog: boolean): string {
             <p class="text-xs text-[#60706D]">Founded 2025 · Headquartered in New York, United States · Founder Nick Rio</p>
             <p class="text-[15px]"><a href="mailto:hello@livworthy.com" class="inline-block py-1 font-semibold text-[#167D75] break-all hover:underline">hello@livworthy.com</a></p>
           </div>
+          <nav aria-label="Tools" class="col-span-2 lg:col-span-1">
+            <h3 class="${col}">Tools</h3>
+            <ul class="grid grid-cols-2 lg:grid-cols-1 gap-x-6">
+              ${li('/salary-after-tax', 'Salary After Tax')}
+              ${li('/tools/budget-calculator', 'Budget Calculator')}
+              ${li('/tools/rent-vs-buy-calculator', 'Rent vs Buy')}
+              ${li('/tools/tax-comparison-tool', 'Tax Comparison')}
+              ${li('/tools/currency-converter', 'Currency Converter')}
+              ${li('/tools/mortgage-calculator', 'Mortgage Calculator')}
+              ${li('/tools', 'All Calculators')}
+              ${li('/printables', 'Free Printables')}
+              ${li('/guides', 'City Salary Guides')}
+            </ul>
+          </nav>
           <details aria-label="Sections" class="col-span-2 lg:col-span-1 group">
             <summary class="font-extrabold text-[13px] uppercase tracking-[0.18em] text-[#102A2E] mb-3 lg:mb-5 cursor-pointer list-none flex items-center justify-between gap-4 [&::-webkit-details-marker]:hidden"><span>Sections</span><span aria-hidden="true" class="text-base leading-none group-open:rotate-45 transition-transform">+</span></summary>
             <ul class="grid grid-cols-2 gap-x-6">
@@ -3266,20 +3280,6 @@ function renderStaticFooterHtml(includeBlog: boolean): string {
               ${li('/life-stages', 'Money by Life Stage')}
             </ul>
           </details>
-          <nav aria-label="Tools" class="col-span-2 lg:col-span-1">
-            <h3 class="${col}">Tools</h3>
-            <ul class="grid grid-cols-2 lg:grid-cols-1 gap-x-6">
-              ${li('/salary-after-tax', 'Salary After Tax')}
-              ${li('/tools/budget-calculator', 'Budget Calculator')}
-              ${li('/tools/rent-vs-buy-calculator', 'Rent vs Buy')}
-              ${li('/tools/tax-comparison-tool', 'Tax Comparison')}
-              ${li('/tools/currency-converter', 'Currency Converter')}
-              ${li('/tools/mortgage-calculator', 'Mortgage Calculator')}
-              ${li('/tools', 'All Calculators')}
-              ${li('/printables', 'Free Printables')}
-              ${li('/guides', 'City Salary Guides')}
-            </ul>
-          </nav>
           <details aria-label="Trust and legal" class="col-span-2 lg:col-span-1 group">
             <summary class="font-extrabold text-[13px] uppercase tracking-[0.18em] text-[#102A2E] mb-3 lg:mb-5 cursor-pointer list-none flex items-center justify-between gap-4 [&::-webkit-details-marker]:hidden"><span>Trust</span><span aria-hidden="true" class="text-base leading-none group-open:rotate-45 transition-transform">+</span></summary>
             <ul class="grid grid-cols-2 gap-x-6">
