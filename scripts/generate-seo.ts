@@ -75,10 +75,10 @@ const ORG_SAME_AS = [
   'https://x.com/JamesRio7y',
 ];
 const ORG_CONTACT_POINTS = [
-  { '@type': 'ContactPoint', email: 'livworthyglobal@gmail.com', contactType: 'customer support' },
-  { '@type': 'ContactPoint', email: 'livworthyglobal@gmail.com', contactType: 'editorial' },
-  { '@type': 'ContactPoint', email: 'livworthyglobal@gmail.com', contactType: 'data corrections' },
-  { '@type': 'ContactPoint', email: 'livworthyglobal@gmail.com', contactType: 'privacy' },
+  { '@type': 'ContactPoint', email: 'hello@livworthy.com', contactType: 'customer support' },
+  { '@type': 'ContactPoint', email: 'hello@livworthy.com', contactType: 'editorial' },
+  { '@type': 'ContactPoint', email: 'hello@livworthy.com', contactType: 'data corrections' },
+  { '@type': 'ContactPoint', email: 'hello@livworthy.com', contactType: 'privacy' },
 ];
 const ORG_IDENTITY = {
   founder: { '@type': 'Person', name: 'Nick Rio' },
@@ -2008,7 +2008,7 @@ function createTransparencyPages(): SeoPage[] {
             <div><dt class="font-bold text-[#102A2E]">Founder &amp; editor</dt><dd class="mt-1"><a href="/founder" class="${link}">Nick Rio</a></dd></div>
             <div><dt class="font-bold text-[#102A2E]">Founded</dt><dd class="mt-1">2025</dd></div>
             <div><dt class="font-bold text-[#102A2E]">Headquarters</dt><dd class="mt-1">New York, United States</dd></div>
-            <div><dt class="font-bold text-[#102A2E]">Contact</dt><dd class="mt-1"><a href="mailto:livworthyglobal@gmail.com" class="${link}">livworthyglobal@gmail.com</a> · <a href="/contact" class="${link}">all contact options</a></dd></div>
+            <div><dt class="font-bold text-[#102A2E]">Contact</dt><dd class="mt-1"><a href="mailto:hello@livworthy.com" class="${link}">hello@livworthy.com</a> · <a href="/contact" class="${link}">all contact options</a></dd></div>
           </dl>
           <p class="text-sm text-[#334D4A] leading-relaxed">LivWorthy is an independent publication founded and edited by Nick Rio. Editorial decisions, calculator data and corrections are his responsibility; the named editor for everything on this site is Nick Rio.</p>
         </section>
@@ -2111,7 +2111,7 @@ function createTransparencyPages(): SeoPage[] {
           <h2 class="text-xl font-bold text-[#102A2E]">Data years and update cadence</h2>
           <p>Current guides and calculators target <strong>2027–28</strong>, and every figure is labelled with its year. Where a computation uses the latest verified statutory tables (for example 2026 rates applied to 2027 planning), the page states that vintage explicitly. Figures for 2026 and earlier live only in the labelled <a href="/archive" class="${link}">Archive</a> or as clearly dated historical context.</p>
           <p>Tax schedules are reviewed when authorities publish new tables and at least annually for each supported jurisdiction; rent and cost benchmarks are refreshed as new official releases land; flagship city data is re-verified in batches. Corrections between scheduled reviews are made as soon as a discrepancy is verified and recorded in the <a href="/corrections" class="${link}">corrections log</a>.</p>
-          <p>Sources are listed in the <a href="/sources" class="${link}">verified sources registry</a>, and the rules governing research, AI assistance and review are in the <a href="/editorial-policy" class="${link}">editorial policy</a>. This page is maintained by Nick Rio; methodology questions go to <a href="mailto:livworthyglobal@gmail.com" class="${link}">livworthyglobal@gmail.com</a>.</p>
+          <p>Sources are listed in the <a href="/sources" class="${link}">verified sources registry</a>, and the rules governing research, AI assistance and review are in the <a href="/editorial-policy" class="${link}">editorial policy</a>. This page is maintained by Nick Rio; methodology questions go to <a href="mailto:hello@livworthy.com" class="${link}">hello@livworthy.com</a>.</p>
         </section>
 
         <section class="mt-8 space-y-3">
@@ -2226,7 +2226,7 @@ function createTransparencyPages(): SeoPage[] {
           <p><strong>Sponsored content rule:</strong> if LivWorthy ever publishes sponsored or paid content, it will be clearly labelled as sponsored at the top of the piece, kept separate from editorial guides, and it will not alter any figure, ranking or calculator result. Unlabelled paid placement is not accepted.</p>
 
           <h2 class="text-xl font-bold text-[#102A2E] mt-6">5. Corrections &amp; accountability</h2>
-          <p>Tax codes and rents change, and we make mistakes. Verified errors are corrected on the page and recorded in the public <a href="/corrections" class="${link}">corrections log</a>. Readers can report a discrepancy to <a href="mailto:livworthyglobal@gmail.com" class="${link}">livworthyglobal@gmail.com</a> or via the <a href="/contact" class="${link}">contact page</a>; please include the primary source for the corrected figure where you can.</p>
+          <p>Tax codes and rents change, and we make mistakes. Verified errors are corrected on the page and recorded in the public <a href="/corrections" class="${link}">corrections log</a>. Readers can report a discrepancy to <a href="mailto:hello@livworthy.com" class="${link}">hello@livworthy.com</a> or via the <a href="/contact" class="${link}">contact page</a>; please include the primary source for the corrected figure where you can.</p>
         </div>
         ${trustLinks}
       </article>
@@ -2322,7 +2322,7 @@ function createTransparencyPages(): SeoPage[] {
         <section class="mt-8 p-6 bg-[#F7F8F5] border border-[#DCE3E0]">
           <h2 class="text-lg font-bold text-[#102A2E] mb-2">Submit a correction or discrepancy</h2>
           <p class="text-xs text-[#60706D] leading-relaxed mb-4">
-            If you spot an updated statutory tax threshold, a changed contribution rate, or a rent benchmark that differs from our published models, email <a href="mailto:livworthyglobal@gmail.com" class="${link}">livworthyglobal@gmail.com</a> — ideally with a link to the primary source (official gazette, tax authority bulletin, or statistical release). You can also reach us through the <a href="/contact" class="${link}">contact page</a>. Verified corrections are applied to the affected pages and logged above.
+            If you spot an updated statutory tax threshold, a changed contribution rate, or a rent benchmark that differs from our published models, email <a href="mailto:hello@livworthy.com" class="${link}">hello@livworthy.com</a> — ideally with a link to the primary source (official gazette, tax authority bulletin, or statistical release). You can also reach us through the <a href="/contact" class="${link}">contact page</a>. Verified corrections are applied to the affected pages and logged above.
           </p>
           <a href="/methodology" class="inline-flex items-center text-xs font-bold text-[#167D75] hover:underline">Review our calculation methodology →</a>
         </section>
@@ -2379,7 +2379,7 @@ function createTransparencyPages(): SeoPage[] {
           <p>We may update these terms as the site evolves. The current version is the one on this page, with its effective date above; continued use after a change means you accept the updated terms. Material changes will be noted on this page.</p>
 
           <h2 class="text-xl font-bold text-[#102A2E] mt-6">7. Governing law &amp; contact</h2>
-          <p>These terms are governed by the laws of the State of New York, United States, without regard to conflict-of-laws rules, reflecting LivWorthy's headquarters in New York. Questions about these terms: <a href="mailto:livworthyglobal@gmail.com" class="${link}">livworthyglobal@gmail.com</a> or the <a href="/contact" class="${link}">contact page</a>.</p>
+          <p>These terms are governed by the laws of the State of New York, United States, without regard to conflict-of-laws rules, reflecting LivWorthy's headquarters in New York. Questions about these terms: <a href="mailto:hello@livworthy.com" class="${link}">hello@livworthy.com</a> or the <a href="/contact" class="${link}">contact page</a>.</p>
         </div>
         ${trustLinks}
       </article>
@@ -2408,7 +2408,7 @@ function createTransparencyPages(): SeoPage[] {
         <h1 class="text-3xl font-extrabold text-[#102A2E]">Privacy Policy</h1>
         <p class="mt-2 text-xs text-[#60706D]">Effective and last updated ${UPDATED}</p>
         <div class="mt-6 space-y-5 text-sm text-[#334D4A] leading-relaxed">
-          <p>LivWorthy (“we”, “our”) is a salary and cost-of-living publication founded in 2025 and headquartered in New York, United States, operated by its founder Nick Rio. This policy explains what personal data we and our partners collect when you use livworthy.com, why, and the choices and rights you have. Questions: <a href="mailto:livworthyglobal@gmail.com" class="${link}">livworthyglobal@gmail.com</a>.</p>
+          <p>LivWorthy (“we”, “our”) is a salary and cost-of-living publication founded in 2025 and headquartered in New York, United States, operated by its founder Nick Rio. This policy explains what personal data we and our partners collect when you use livworthy.com, why, and the choices and rights you have. Questions: <a href="mailto:hello@livworthy.com" class="${link}">hello@livworthy.com</a>.</p>
 
           <h2 class="text-xl font-bold text-[#102A2E] mt-6">1. What we collect directly</h2>
           <ul class="list-disc pl-5 space-y-2">
@@ -2453,16 +2453,16 @@ function createTransparencyPages(): SeoPage[] {
 
           <h2 class="text-xl font-bold text-[#102A2E] mt-6">7. Your rights</h2>
           <p>Depending on where you live — including under the GDPR/UK GDPR and US state privacy laws such as the CCPA/CPRA — you may have rights to access, correct, delete, restrict or object to processing of your personal data, to data portability, to withdraw consent at any time (without affecting earlier lawful processing), and to opt out of the “sale” or “sharing” of personal information for cross-context behavioural advertising. We do not sell personal data for money; advertising cookies may count as “sharing” under some state laws, and you can opt out via Cookie Preferences and the links in section 3.</p>
-          <p>To exercise any right, email <a href="mailto:livworthyglobal@gmail.com" class="${link}">livworthyglobal@gmail.com</a>. We may need to verify your identity before acting. You also have the right to complain to your local data protection authority.</p>
+          <p>To exercise any right, email <a href="mailto:hello@livworthy.com" class="${link}">hello@livworthy.com</a>. We may need to verify your identity before acting. You also have the right to complain to your local data protection authority.</p>
 
           <h2 class="text-xl font-bold text-[#102A2E] mt-6">8. Children</h2>
-          <p>LivWorthy is intended for adults making salary and relocation decisions. We do not knowingly collect personal data from children under 13 (or the higher age of digital consent where you live). If you believe a child has given us personal data, contact <a href="mailto:livworthyglobal@gmail.com" class="${link}">livworthyglobal@gmail.com</a> and we will delete it.</p>
+          <p>LivWorthy is intended for adults making salary and relocation decisions. We do not knowingly collect personal data from children under 13 (or the higher age of digital consent where you live). If you believe a child has given us personal data, contact <a href="mailto:hello@livworthy.com" class="${link}">hello@livworthy.com</a> and we will delete it.</p>
 
           <h2 class="text-xl font-bold text-[#102A2E] mt-6">9. Security</h2>
           <p>We use HTTPS and reputable infrastructure providers, and limit the personal data we hold in the first place. No system is perfectly secure; if a breach affecting your data occurs, we will notify you and regulators as the law requires.</p>
 
           <h2 class="text-xl font-bold text-[#102A2E] mt-6">10. Changes &amp; contact</h2>
-          <p>We may update this policy as the site, our partners or the law changes. The current version is the one on this page with its effective date above; material changes will be noted here. Privacy questions and requests: <a href="mailto:livworthyglobal@gmail.com" class="${link}">livworthyglobal@gmail.com</a>, or see the <a href="/contact" class="${link}">contact page</a> and <a href="/data-policy" class="${link}">data policy</a>.</p>
+          <p>We may update this policy as the site, our partners or the law changes. The current version is the one on this page with its effective date above; material changes will be noted here. Privacy questions and requests: <a href="mailto:hello@livworthy.com" class="${link}">hello@livworthy.com</a>, or see the <a href="/contact" class="${link}">contact page</a> and <a href="/data-policy" class="${link}">data policy</a>.</p>
         </div>
         ${trustLinks}
       </article>
@@ -2537,7 +2537,7 @@ function createTransparencyPages(): SeoPage[] {
           <ul class="list-disc pl-5 space-y-2">
             <li>Use “Cookie Preferences” in the footer of any page to reopen your choices and refuse or withdraw analytics/advertising consent. Withdrawing stops future consent-based storage; it does not delete cookies already set — delete those in your browser.</li>
             <li>Block or delete cookies and local storage in your browser settings. Essential storage blocked by the browser may reset your language and consent choice on each visit.</li>
-            <li>Questions: <a href="mailto:livworthyglobal@gmail.com" class="${link}">livworthyglobal@gmail.com</a>. See also the <a href="/privacy" class="${link}">Privacy Policy</a> and <a href="/how-we-make-money" class="${link}">how we make money</a>.</li>
+            <li>Questions: <a href="mailto:hello@livworthy.com" class="${link}">hello@livworthy.com</a>. See also the <a href="/privacy" class="${link}">Privacy Policy</a> and <a href="/how-we-make-money" class="${link}">how we make money</a>.</li>
           </ul>
         </div>
         ${trustLinks}
@@ -2580,22 +2580,22 @@ function createTransparencyPages(): SeoPage[] {
           <div class="p-6 bg-[#F7F8F5] border border-[#DCE3E0] space-y-3">
             <h2 class="text-lg font-bold text-[#102A2E]">General inquiries &amp; support</h2>
             <p class="text-sm text-[#60706D] leading-relaxed">Questions about using the calculators and guides, partnerships, or feedback on the site:</p>
-            <p><a href="mailto:livworthyglobal@gmail.com" class="inline-block py-1 text-base font-semibold text-[#167D75] break-all hover:underline">livworthyglobal@gmail.com</a></p>
+            <p><a href="mailto:hello@livworthy.com" class="inline-block py-1 text-base font-semibold text-[#167D75] break-all hover:underline">hello@livworthy.com</a></p>
           </div>
           <div class="p-6 bg-[#F7F8F5] border border-[#DCE3E0] space-y-3">
             <h2 class="text-lg font-bold text-[#102A2E]">Data corrections &amp; source updates</h2>
             <p class="text-sm text-[#60706D] leading-relaxed">Spotted an updated tax table, rent benchmark or census release that differs from our figures? Send the primary source link if you can; verified fixes are logged in our <a href="/corrections" class="${link}">corrections log</a>.</p>
-            <p><a href="mailto:livworthyglobal@gmail.com" class="inline-block py-1 text-base font-semibold text-[#167D75] break-all hover:underline">livworthyglobal@gmail.com</a></p>
+            <p><a href="mailto:hello@livworthy.com" class="inline-block py-1 text-base font-semibold text-[#167D75] break-all hover:underline">hello@livworthy.com</a></p>
           </div>
           <div class="p-6 bg-[#F7F8F5] border border-[#DCE3E0] space-y-3">
             <h2 class="text-lg font-bold text-[#102A2E]">Editorial &amp; press</h2>
             <p class="text-sm text-[#60706D] leading-relaxed">Journalists and researchers seeking comment or data analysis. Our standards are in the <a href="/editorial-policy" class="${link}">editorial policy</a>.</p>
-            <p><a href="mailto:livworthyglobal@gmail.com" class="inline-block py-1 text-base font-semibold text-[#167D75] break-all hover:underline">livworthyglobal@gmail.com</a></p>
+            <p><a href="mailto:hello@livworthy.com" class="inline-block py-1 text-base font-semibold text-[#167D75] break-all hover:underline">hello@livworthy.com</a></p>
           </div>
           <div class="p-6 bg-[#F7F8F5] border border-[#DCE3E0] space-y-3">
             <h2 class="text-lg font-bold text-[#102A2E]">Privacy &amp; data rights</h2>
             <p class="text-sm text-[#60706D] leading-relaxed">Privacy questions and data-rights requests under our <a href="/privacy" class="${link}">Privacy Policy</a> and <a href="/cookie-policy" class="${link}">Cookie Policy</a>.</p>
-            <p><a href="mailto:livworthyglobal@gmail.com" class="inline-block py-1 text-base font-semibold text-[#167D75] break-all hover:underline">livworthyglobal@gmail.com</a></p>
+            <p><a href="mailto:hello@livworthy.com" class="inline-block py-1 text-base font-semibold text-[#167D75] break-all hover:underline">hello@livworthy.com</a></p>
           </div>
         </div>
 
@@ -3237,7 +3237,7 @@ function renderStaticFooterHtml(includeBlog: boolean): string {
             </a>
             <p class="text-sm leading-relaxed text-[#60706D] max-w-sm">Know what your income is really worth. Salary-after-tax and cost-of-living calculators and guides, built on verified official sources.</p>
             <p class="text-xs text-[#60706D]">Founded 2025 · Headquartered in New York, United States · Founder Nick Rio</p>
-            <p class="text-[15px]"><a href="mailto:livworthyglobal@gmail.com" class="inline-block py-1 font-semibold text-[#167D75] break-all hover:underline">livworthyglobal@gmail.com</a></p>
+            <p class="text-[15px]"><a href="mailto:hello@livworthy.com" class="inline-block py-1 font-semibold text-[#167D75] break-all hover:underline">hello@livworthy.com</a></p>
           </div>
           <details aria-label="Sections" class="col-span-2 lg:col-span-1 group">
             <summary class="font-extrabold text-[13px] uppercase tracking-[0.18em] text-[#102A2E] mb-3 lg:mb-5 cursor-pointer list-none flex items-center justify-between gap-4 [&::-webkit-details-marker]:hidden"><span>Sections</span><span aria-hidden="true" class="text-base leading-none group-open:rotate-45 transition-transform">+</span></summary>

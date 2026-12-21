@@ -285,7 +285,7 @@ export function renderLocalizedFooterHtml(lang: string): string {
               </picture>
             </a>
             <p class="text-sm leading-relaxed text-[#60706D] max-w-sm">${escapeHtml(footer.aboutDesc)}</p>
-            <p class="text-[15px]"><a href="mailto:livworthyglobal@gmail.com" class="inline-block py-1 font-semibold text-[#167D75] break-all hover:underline">livworthyglobal@gmail.com</a></p>
+            <p class="text-[15px]"><a href="mailto:hello@livworthy.com" class="inline-block py-1 font-semibold text-[#167D75] break-all hover:underline">hello@livworthy.com</a></p>
           </div>
           <nav aria-label="${escapeHtml(footer.calculatorsTitle)}">
             <h3 class="${col}">${escapeHtml(footer.calculatorsTitle)}</h3>
