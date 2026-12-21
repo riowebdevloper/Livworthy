@@ -26,35 +26,79 @@ function escapeHtml(str: string): string {
     .replace(/"/g, '&quot;');
 }
 
-/** English section links — mirrors SECTION_NAV in src/components/layout/Header.tsx. */
-const SECTION_LINKS: [string, string][] = [
-  ['/life-stages', 'Life Stages: Student to Retiree'],
-  ['/tools', 'Calculators & Tools'],
-  ['/glossary', 'Finance Glossary'],
-  ['/search', 'Search LivWorthy'],
-  ['/salary', 'Salary & Take-Home'],
-  ['/business', 'Business Guides'],
-  ['/business-ideas', 'Business Ideas'],
-  ['/jobs', 'Jobs & Career'],
-  ['/professions', 'Profession Salaries'],
-  ['/rent', 'Rent & Housing'],
-  ['/tax', 'Tax Comparisons'],
-  ['/salary-vs-city', 'Salary vs City'],
-  ['/budgeting', 'Everyday Money & Budgeting'],
-  ['/saving', 'Saving & Emergency Fund'],
-  ['/debt', 'Debt, Loans & Credit'],
-  ['/investing', 'Investing Basics'],
-  ['/retirement', 'Retirement & Pension'],
-  ['/family', 'Family & Household Money'],
-  ['/travel', 'Travel & Relocation Money'],
-  ['/health', 'Health & Insurance Money'],
-  ['/education', 'Education Money'],
-  ['/banking', 'Banking & Money Tools'],
-  ['/money-tips', 'Money Tips & Hacks'],
-  ['/earn-money-online', 'Earn Money Online'],
-  ['/blog', 'Blog'],
-  ['/authors', 'Editorial Team'],
-  ['/founder', 'Founder — Nick Rio'],
+/** English hamburger-menu links — mirrors MENU_GROUPS in
+ * src/components/layout/Header.tsx; keep the two in step.
+ * (Nick, 21 Dec 2026: "All sections" text button became a hamburger
+ * icon; every old link kept, guides/cities/states, printables and
+ * trust pages added, grouped with big readable text.) */
+const MENU_GROUPS: { heading: string; items: [string, string][] }[] = [
+  {
+    heading: 'Salary & Cost of Living',
+    items: [
+      ['/salary', 'Salary & Take-Home'],
+      ['/salary-vs-city', 'Salary vs City'],
+      ['/rent', 'Rent & Housing'],
+      ['/tax', 'Tax Comparisons'],
+      ['/guides', 'City Guides'],
+      ['/cities', 'Cities'],
+      ['/states', 'US States'],
+      ['/relocation', 'Relocation'],
+      ['/travel', 'Travel & Relocation Money'],
+    ],
+  },
+  {
+    heading: 'Jobs, Business & Earn',
+    items: [
+      ['/jobs', 'Jobs & Career'],
+      ['/professions', 'Profession Salaries'],
+      ['/business', 'Business Guides'],
+      ['/business-ideas', 'Business Ideas'],
+      ['/earn-money-online', 'Earn Money Online'],
+    ],
+  },
+  {
+    heading: 'Money Basics',
+    items: [
+      ['/life-stages', 'Life Stages: Student to Retiree'],
+      ['/budgeting', 'Everyday Money & Budgeting'],
+      ['/saving', 'Saving & Emergency Fund'],
+      ['/debt', 'Debt, Loans & Credit'],
+      ['/investing', 'Investing Basics'],
+      ['/retirement', 'Retirement & Pension'],
+      ['/family', 'Family & Household Money'],
+      ['/health', 'Health & Insurance Money'],
+      ['/education', 'Education Money'],
+      ['/banking', 'Banking & Money Tools'],
+      ['/money-tips', 'Money Tips & Hacks'],
+    ],
+  },
+  {
+    heading: 'Tools & Calculators',
+    items: [
+      ['/tools', 'Calculators & Tools'],
+      ['/printables', 'Free Printables'],
+      ['/glossary', 'Finance Glossary'],
+      ['/search', 'Search LivWorthy'],
+    ],
+  },
+  {
+    heading: 'Blog, About & Trust',
+    items: [
+      ['/blog', 'Blog'],
+      ['/methodology', 'How It Works'],
+      ['/sources', 'Sources'],
+      ['/coverage', 'Coverage'],
+      ['/reports', 'Empirical Reports'],
+      ['/authors', 'Editorial Team'],
+      ['/founder', 'Founder \u2014 Nick Rio'],
+      ['/about', 'About LivWorthy'],
+      ['/editorial-policy', 'Editorial Policy'],
+      ['/how-we-make-money', 'How We Make Money'],
+      ['/contact', 'Contact'],
+      ['/privacy', 'Privacy Policy'],
+      ['/terms', 'Terms'],
+    ],
+  },
 ];
 
 const SOCIAL_LINKS: { name: string; url: string; icon: SimpleIcon; visibility: string }[] = [
@@ -154,8 +198,8 @@ export function renderStaticHeaderHtml(
 
   // v3 simple layout (Nick approved 21 Dec 2026): one quiet white
   // header row — logo, four main sections on desktop, Search,
-  // language selector, All sections. Everything else lives in the
-  // All sections menu and the footer; nothing is deleted.
+  // language selector, hamburger menu. Everything else lives in
+  // the hamburger menu and the footer; nothing is deleted.
   const mainNav: [string, string][] = isEn
     ? [
         ['/salary', 'Salary'],
@@ -170,28 +214,22 @@ export function renderStaticHeaderHtml(
         ['/blog', nav.blog],
       ];
 
-  const siteLinks: [string, string][] = [
-    ['/methodology', nav.howItWorks],
-    ['/sources', nav.sources],
-    ['/coverage', nav.coverage],
-    ['/relocation', nav.relocation],
-    ['/reports', nav.reports],
-    ['/guides', nav.guides],
-    ['/blog', nav.blog],
-  ];
-
   const sectionsMenu = isEn
     ? `
-              <details class="relative shrink-0">
-                <summary class="${bandLink} list-none cursor-pointer [&::-webkit-details-marker]:hidden"><span>All sections</span><svg class="w-3.5 h-3.5 text-[#60706D] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-                <div class="absolute right-0 top-full z-50 mt-3 w-72 max-w-[calc(100vw-1rem)] max-h-[70vh] overflow-y-auto bg-[#FFFFFF] border border-[#E7ECEA] rounded-xl shadow-xl py-1">
-                  ${siteLinks.slice(0, 5).map(([href, label]) => `<a href="${href}" class="block px-3 py-2 text-xs sm:text-sm text-[#334D4A] hover:bg-[#F7F8F5] hover:text-[#102A2E] transition-colors">${escapeHtml(label ?? href)}</a>`).join('\n                  ')}
-                  ${SECTION_LINKS.map(
-                    ([href, label]) =>
-                      `<a href="${href}" class="block px-3 py-2 text-xs sm:text-sm text-[#334D4A] hover:bg-[#F7F8F5] hover:text-[#102A2E] transition-colors">${escapeHtml(label)}</a>`,
+              <details class="relative shrink-0" data-lw-menu>
+                <summary class="inline-flex items-center justify-center h-10 w-10 -my-2 rounded-lg text-[#102A2E] hover:text-[#167D75] hover:bg-[#EFF7F3] transition-colors cursor-pointer list-none [&::-webkit-details-marker]:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]" aria-label="Open menu \u2014 all sections, tools and guides" title="All sections"><svg class="h-[22px] w-[22px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg><span class="sr-only">All sections</span></summary>
+                <nav aria-label="All sections, tools and guides" class="absolute right-0 top-full z-50 mt-3 w-80 max-w-[calc(100vw-1rem)] max-h-[75vh] overflow-y-auto bg-white border border-[#E7ECEA] rounded-xl shadow-xl py-1">
+                  ${MENU_GROUPS.map(
+                    (group) => `<details class="border-b border-[#EFF3F1] last:border-b-0"><summary class="flex items-center justify-between gap-3 px-4 py-3.5 text-base font-bold text-[#102A2E] hover:text-[#167D75] cursor-pointer list-none [&::-webkit-details-marker]:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#167D75]"><span>${escapeHtml(group.heading)}</span><span class="flex items-center gap-2 shrink-0"><span class="text-[13px] font-semibold text-[#60706D]">${group.items.length}</span><svg class="h-4 w-4 text-[#60706D] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="bg-[#F7F8F5] py-1">${group.items
+                      .map(
+                        ([href, label]) =>
+                          `<a href="${href}" class="block px-5 py-2.5 text-[15px] leading-snug font-medium text-[#102A2E] hover:text-[#167D75] transition-colors">${escapeHtml(label)}</a>`,
+                      )
+                      .join('')}</div></details>`,
                   ).join('\n                  ')}
-                </div>
-              </details>`
+                </nav>
+              </details>
+              <script>(function(){var d=document.querySelector('[data-lw-menu]');if(!d)return;var s=d.querySelector('summary');function sync(){s.setAttribute('aria-expanded',d.open?'true':'false');s.setAttribute('aria-label',(d.open?'Close':'Open')+' menu \u2014 all sections, tools and guides');}sync();d.addEventListener('toggle',sync);document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;s.focus();}});document.addEventListener('mousedown',function(e){if(d.open&&!d.contains(e.target))d.open=false;});})();</script>`
     : '';
 
   const langMenu = renderLanguageMenuHtml(lang, currentPath, existingPaths);

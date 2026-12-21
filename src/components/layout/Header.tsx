@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Globe, ChevronDown, Search } from 'lucide-react';
+import { Globe, ChevronDown, Search, Menu, X } from 'lucide-react';
 import { LivWorthLogo } from '../ui/LivWorthBrand';
 import { SupportedLocale, SUPPORTED_LOCALES, TIER_1_LOCALES, TRANSLATIONS, getDictionary } from '../../lib/i18n';
 import { LanguageModal } from './LanguageModal';
@@ -9,39 +9,89 @@ export type ActiveTab =
   | 'compare' | 'job-offers' | 'budget-tracker' | 'retirement-tracker'
   | 'retire-abroad' | 'nyc-100k-guide';
 
-const SECTION_NAV = {
-  button: 'All sections',
-  aria: 'Guides by topic: Business, Business Ideas, Jobs and Career, Rent and Housing, Tax Comparisons, Salary vs City',
-  items: [
-    { href: '/life-stages', label: 'Life Stages: Student to Retiree' },
-    { href: '/tools', label: 'Calculators & Tools' },
-    { href: '/glossary', label: 'Finance Glossary' },
-    { href: '/search', label: 'Search LivWorthy' },
-    { href: '/salary', label: 'Salary & Take-Home' },
-    { href: '/business', label: 'Business Guides' },
-    { href: '/business-ideas', label: 'Business Ideas' },
-    { href: '/jobs', label: 'Jobs & Career' },
-    { href: '/professions', label: 'Profession Salaries' },
-    { href: '/rent', label: 'Rent & Housing' },
-    { href: '/tax', label: 'Tax Comparisons' },
-    { href: '/salary-vs-city', label: 'Salary vs City' },
-    { href: '/budgeting', label: 'Everyday Money & Budgeting' },
-    { href: '/saving', label: 'Saving & Emergency Fund' },
-    { href: '/debt', label: 'Debt, Loans & Credit' },
-    { href: '/investing', label: 'Investing Basics' },
-    { href: '/retirement', label: 'Retirement & Pension' },
-    { href: '/family', label: 'Family & Household Money' },
-    { href: '/travel', label: 'Travel & Relocation Money' },
-    { href: '/health', label: 'Health & Insurance Money' },
-    { href: '/education', label: 'Education Money' },
-    { href: '/banking', label: 'Banking & Money Tools' },
-    { href: '/money-tips', label: 'Money Tips & Hacks' },
-    { href: '/earn-money-online', label: 'Earn Money Online' },
-    { href: '/blog', label: 'Blog' },
-    { href: '/authors', label: 'Editorial Team' },
-    { href: '/founder', label: 'Founder — Nick Rio' },
-  ],
+/**
+ * Hamburger menu (Nick, 21 Dec 2026): the old "All sections" text
+ * button is now a hamburger icon; the menu keeps every link it had
+ * and adds guides/cities/states, printables and the trust pages,
+ * grouped so the long list stays scannable. Mirrors MENU_GROUPS in
+ * scripts/site-chrome.ts — keep the two in step.
+ */
+const MENU_LABELS = {
+  title: 'All sections',
+  open: 'Open menu \u2014 all sections, tools and guides',
+  close: 'Close menu \u2014 all sections, tools and guides',
+  nav: 'All sections, tools and guides',
 };
+
+const MENU_GROUPS: { heading: string; items: { href: string; label: string }[] }[] = [
+  {
+    heading: 'Salary & Cost of Living',
+    items: [
+      { href: '/salary', label: 'Salary & Take-Home' },
+      { href: '/salary-vs-city', label: 'Salary vs City' },
+      { href: '/rent', label: 'Rent & Housing' },
+      { href: '/tax', label: 'Tax Comparisons' },
+      { href: '/guides', label: 'City Guides' },
+      { href: '/cities', label: 'Cities' },
+      { href: '/states', label: 'US States' },
+      { href: '/relocation', label: 'Relocation' },
+      { href: '/travel', label: 'Travel & Relocation Money' },
+    ],
+  },
+  {
+    heading: 'Jobs, Business & Earn',
+    items: [
+      { href: '/jobs', label: 'Jobs & Career' },
+      { href: '/professions', label: 'Profession Salaries' },
+      { href: '/business', label: 'Business Guides' },
+      { href: '/business-ideas', label: 'Business Ideas' },
+      { href: '/earn-money-online', label: 'Earn Money Online' },
+    ],
+  },
+  {
+    heading: 'Money Basics',
+    items: [
+      { href: '/life-stages', label: 'Life Stages: Student to Retiree' },
+      { href: '/budgeting', label: 'Everyday Money & Budgeting' },
+      { href: '/saving', label: 'Saving & Emergency Fund' },
+      { href: '/debt', label: 'Debt, Loans & Credit' },
+      { href: '/investing', label: 'Investing Basics' },
+      { href: '/retirement', label: 'Retirement & Pension' },
+      { href: '/family', label: 'Family & Household Money' },
+      { href: '/health', label: 'Health & Insurance Money' },
+      { href: '/education', label: 'Education Money' },
+      { href: '/banking', label: 'Banking & Money Tools' },
+      { href: '/money-tips', label: 'Money Tips & Hacks' },
+    ],
+  },
+  {
+    heading: 'Tools & Calculators',
+    items: [
+      { href: '/tools', label: 'Calculators & Tools' },
+      { href: '/printables', label: 'Free Printables' },
+      { href: '/glossary', label: 'Finance Glossary' },
+      { href: '/search', label: 'Search LivWorthy' },
+    ],
+  },
+  {
+    heading: 'Blog, About & Trust',
+    items: [
+      { href: '/blog', label: 'Blog' },
+      { href: '/methodology', label: 'How It Works' },
+      { href: '/sources', label: 'Sources' },
+      { href: '/coverage', label: 'Coverage' },
+      { href: '/reports', label: 'Empirical Reports' },
+      { href: '/authors', label: 'Editorial Team' },
+      { href: '/founder', label: 'Founder \u2014 Nick Rio' },
+      { href: '/about', label: 'About LivWorthy' },
+      { href: '/editorial-policy', label: 'Editorial Policy' },
+      { href: '/how-we-make-money', label: 'How We Make Money' },
+      { href: '/contact', label: 'Contact' },
+      { href: '/privacy', label: 'Privacy Policy' },
+      { href: '/terms', label: 'Terms' },
+    ],
+  },
+];
 
 
 
@@ -67,17 +117,19 @@ interface HeaderProps {
 /**
  * Simple layout v3 header (Nick approved 21 Dec 2026): one quiet
  * white row — logo, four main sections on desktop, Search, language
- * selector, All sections. Mobile: logo, Search, globe, All sections.
- * Every other link lives in the All sections menu and the footer.
+ * selector, hamburger menu. Mobile: logo, Search, globe, hamburger.
+ * Every other link lives in the hamburger menu and the footer.
  * Calculator mode tabs render in the page body (CalculatorTabs),
  * not as a header strip.
  */
 export const Header: React.FC<HeaderProps> = ({ locale = 'en', onSelectLocale }) => {
   const [isLangMenuOpen, setIsLangMenuOpen] = useState(false);
   const [isSectionsMenuOpen, setIsSectionsMenuOpen] = useState(false);
+  const [openMenuGroup, setOpenMenuGroup] = useState<string | null>(null);
   const [isLanguageModalOpen, setIsLanguageModalOpen] = useState(false);
   const langMenuRef = useRef<HTMLDivElement | null>(null);
   const sectionsMenuRef = useRef<HTMLDivElement | null>(null);
+  const sectionsButtonRef = useRef<HTMLButtonElement | null>(null);
   const t = TRANSLATIONS[locale] || TRANSLATIONS.en;
   const dict = getDictionary(locale);
   const searchLabel = 'Search LivWorthy';
@@ -90,7 +142,19 @@ export const Header: React.FC<HeaderProps> = ({ locale = 'en', onSelectLocale })
       if (sectionsMenuRef.current && !sectionsMenuRef.current.contains(e.target as Node)) setIsSectionsMenuOpen(false);
     };
     document.addEventListener('mousedown', handleOutsideClick);
-    return () => document.removeEventListener('mousedown', handleOutsideClick);
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setIsLangMenuOpen(false);
+      setIsSectionsMenuOpen((open) => {
+        if (open) sectionsButtonRef.current?.focus();
+        return false;
+      });
+    };
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick);
+      document.removeEventListener('keydown', handleEscape);
+    };
   }, []);
 
   const linkClass = 'inline-flex items-center gap-1 whitespace-nowrap shrink-0 text-[15px] font-semibold text-[#102A2E] hover:text-[#167D75] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]';
@@ -148,21 +212,36 @@ export const Header: React.FC<HeaderProps> = ({ locale = 'en', onSelectLocale })
             <LanguageModal isOpen={isLanguageModalOpen} onClose={() => setIsLanguageModalOpen(false)} />
             {locale === 'en' && (
               <div className="relative shrink-0" ref={sectionsMenuRef}>
-                <button type="button" id="nav-sections-btn" onClick={() => setIsSectionsMenuOpen(!isSectionsMenuOpen)} className={linkClass} aria-label={SECTION_NAV.aria} aria-haspopup="true" aria-expanded={isSectionsMenuOpen}>
-                  <span>{SECTION_NAV.button}</span>
-                  <ChevronDown className="w-3.5 h-3.5 text-[#60706D] shrink-0" aria-hidden="true" />
+                <button type="button" id="nav-sections-btn" ref={sectionsButtonRef} onClick={() => setIsSectionsMenuOpen(!isSectionsMenuOpen)} className="inline-flex items-center justify-center h-10 w-10 -my-2 rounded-lg text-[#102A2E] hover:text-[#167D75] hover:bg-[#EFF7F3] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]" aria-label={isSectionsMenuOpen ? MENU_LABELS.close : MENU_LABELS.open} title={MENU_LABELS.title} aria-haspopup="true" aria-expanded={isSectionsMenuOpen} aria-controls="sections-dropdown">
+                  {isSectionsMenuOpen
+                    ? <X className="h-[22px] w-[22px] shrink-0" strokeWidth={2.2} aria-hidden="true" />
+                    : <Menu className="h-[22px] w-[22px] shrink-0" strokeWidth={2.2} aria-hidden="true" />}
+                  <span className="sr-only">{MENU_LABELS.title}</span>
                 </button>
                 {isSectionsMenuOpen && (
-                  <div id="sections-dropdown" role="menu" className="absolute right-0 top-full mt-3 w-72 max-w-[calc(100vw-1rem)] max-h-[70vh] overflow-y-auto bg-white border border-[#E7ECEA] rounded-xl shadow-xl py-1 z-50">
-                    <a role="menuitem" href="/methodology" className="block px-3 py-2 text-xs sm:text-sm text-[#334D4A] hover:bg-[#F7F8F5]">{t.navHowItWorks}</a>
-                    <a role="menuitem" href="/sources" className="block px-3 py-2 text-xs sm:text-sm text-[#334D4A] hover:bg-[#F7F8F5]">{t.navSources}</a>
-                    <a role="menuitem" href="/coverage" className="block px-3 py-2 text-xs sm:text-sm text-[#334D4A] hover:bg-[#F7F8F5]">{t.navCoverage}</a>
-                    <a role="menuitem" href="/relocation" className="block px-3 py-2 text-xs sm:text-sm text-[#334D4A] hover:bg-[#F7F8F5]">{t.navRelocation}</a>
-                    <a role="menuitem" href="/reports" className="block px-3 py-2 text-xs sm:text-sm text-[#334D4A] hover:bg-[#F7F8F5]">{dict.nav.reports}</a>
-                    {SECTION_NAV.items.map((item) => (
-                      <a key={item.href} role="menuitem" href={item.href} className="block px-3 py-2 text-xs sm:text-sm text-[#334D4A] hover:bg-[#F7F8F5]">{item.label}</a>
-                    ))}
-                  </div>
+                  <nav id="sections-dropdown" aria-label={MENU_LABELS.nav} className="absolute right-0 top-full mt-3 w-80 max-w-[calc(100vw-1rem)] max-h-[75vh] overflow-y-auto bg-white border border-[#E7ECEA] rounded-xl shadow-xl py-1 z-50">
+                    {MENU_GROUPS.map((group) => {
+                      const isOpen = openMenuGroup === group.heading;
+                      return (
+                        <div key={group.heading} className="border-b border-[#EFF3F1] last:border-b-0">
+                          <button type="button" onClick={() => setOpenMenuGroup(isOpen ? null : group.heading)} aria-expanded={isOpen} className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left text-base font-bold text-[#102A2E] hover:text-[#167D75] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#167D75]">
+                            <span>{group.heading}</span>
+                            <span className="flex items-center gap-2 shrink-0">
+                              <span className="text-[13px] font-semibold text-[#60706D]">{group.items.length}</span>
+                              <ChevronDown className={`h-4 w-4 text-[#60706D] transition-transform ${isOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
+                            </span>
+                          </button>
+                          {isOpen && (
+                            <div className="bg-[#F7F8F5] py-1">
+                              {group.items.map((item) => (
+                                <a key={item.href} href={item.href} onClick={() => setIsSectionsMenuOpen(false)} className="block px-5 py-2.5 text-[15px] leading-snug font-medium text-[#102A2E] hover:text-[#167D75]">{item.label}</a>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </nav>
                 )}
               </div>
             )}
