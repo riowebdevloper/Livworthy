@@ -166,9 +166,9 @@ export const Header: React.FC<HeaderProps> = ({ locale = 'en', onSelectLocale })
   return (
     <header id="livworthy-header" data-testid="livworth-header" className="sticky top-0 z-40 w-full overflow-x-clip bg-white border-b border-[#E7ECEA]">
       <div className="max-w-[920px] mx-auto px-4 sm:px-7 w-full">
-        <div className="flex items-center gap-5 sm:gap-9 py-[18px] sm:py-[22px]">
+        <div className="flex items-center gap-3 sm:gap-9 py-3 sm:py-4">
           <a href="/" id="header-logo-link" className="flex items-center shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]" aria-label={dict.accessibility.logoHomeAriaLabel} title={dict.accessibility.logoHomeTitle}>
-            <LivWorthLogo size="lg" variant="dark" className="[&_img]:h-8 [&_img]:sm:h-10" />
+            <LivWorthLogo size="lg" variant="dark" className="[&_img]:h-11 [&_img]:sm:h-14" />
           </a>
           <nav aria-label={dict.accessibility.siteNavigationAriaLabel} className="hidden lg:flex items-center gap-7">
             {mainNav.map(([href, label]) => {
@@ -176,7 +176,7 @@ export const Header: React.FC<HeaderProps> = ({ locale = 'en', onSelectLocale })
               return <a key={href} href={href} aria-current={isActive ? 'page' : undefined} className={`${linkClass} ${isActive ? 'text-[#167D75]' : ''}`}><span>{label}</span></a>;
             })}
           </nav>
-          <div className="ml-auto flex items-center gap-5 sm:gap-6">
+          <div className="ml-auto flex items-center gap-4 sm:gap-6">
             {locale === 'en' && (
               <a href="/search" aria-label={searchLabel} title={searchLabel} className={linkClass}>
                 <span className="hidden min-[400px]:inline">{searchText}</span>

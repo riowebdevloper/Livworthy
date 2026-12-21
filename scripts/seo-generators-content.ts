@@ -866,7 +866,7 @@ export function createLocalizedPages(baseUrl: string, homeStructuredData: any): 
               <a href="/${loc}" id="header-logo-link" class="flex items-center space-x-3 group py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75] rounded" aria-label="LivWorthy — Home" title="LivWorthy">
                 <picture>
                   <source type="image/webp" srcset="/logo-300.webp 1x, /logo-600.webp 2x" />
-                  <img src="/logo-300.png" srcset="/logo-300.png 1x, /logo-600.png 2x" alt="LivWorthy" width="108" height="36" class="h-9 w-auto object-contain" loading="eager" decoding="async" />
+                  <img src="/logo-300.png" srcset="/logo-300.png 1x, /logo-600.png 2x" alt="LivWorthy" width="168" height="56" class="h-11 sm:h-14 w-auto object-contain" loading="eager" decoding="async" />
                 </picture>
                 <span class="text-xs font-semibold uppercase tracking-wider text-[#167D75] border-l border-[#DCE3E0] pl-3 hidden sm:inline">${escapeHtml(t.livingIntelligence)}</span>
               </a>

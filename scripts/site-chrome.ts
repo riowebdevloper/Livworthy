@@ -242,17 +242,17 @@ export function renderStaticHeaderHtml(
     <header id="livworthy-header" class="sticky top-0 z-40 w-full overflow-x-clip bg-white border-b border-[#E7ECEA]">
       ${socialSprite()}
       <div class="max-w-[920px] mx-auto px-4 sm:px-7 w-full">
-        <div class="flex items-center gap-5 sm:gap-9 py-[18px] sm:py-[22px]">
+        <div class="flex items-center gap-3 sm:gap-9 py-3 sm:py-4">
           <a href="${home}" class="flex items-center shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]" aria-label="LivWorthy \u2014 Home" title="LivWorthy - Home">
             <picture>
               <source type="image/webp" srcset="/logo-300.webp 1x, /logo-600.webp 2x" />
-              <img src="/logo-300.png" srcset="/logo-300.png 1x, /logo-600.png 2x" alt="LivWorthy" width="132" height="44" class="h-8 sm:h-10 w-auto object-contain" style="aspect-ratio: 3 / 1;" fetchpriority="high" decoding="async" />
+              <img src="/logo-300.png" srcset="/logo-300.png 1x, /logo-600.png 2x" alt="LivWorthy" width="168" height="56" class="h-11 sm:h-14 w-auto object-contain" style="aspect-ratio: 3 / 1;" fetchpriority="high" decoding="async" />
             </picture>
           </a>
           <nav aria-label="Site" class="hidden lg:flex items-center gap-7">
             ${mainNav.map(([href, label]) => { const isActive = currentPath === href || currentPath.startsWith(`${href}/`); return `<a href="${href}"${isActive ? ' aria-current="page"' : ''} class="${bandLink}${isActive ? ' text-[#167D75]' : ''}"><span>${escapeHtml(label ?? href)}</span></a>`; }).join('\n            ')}
           </nav>
-          <div class="ml-auto flex items-center gap-5 sm:gap-6">
+          <div class="ml-auto flex items-center gap-4 sm:gap-6">
             ${searchLink}
             <div class="shrink-0">${langMenu}</div>
             ${sectionsMenu}
@@ -281,7 +281,7 @@ export function renderLocalizedFooterHtml(lang: string): string {
             <a href="/${lang}" class="inline-block" title="LivWorthy" aria-label="LivWorthy">
               <picture>
                 <source type="image/webp" srcset="/logo-300.webp 1x, /logo-600.webp 2x" />
-                <img src="/logo-300.png" srcset="/logo-300.png 1x, /logo-600.png 2x" alt="LivWorthy" width="108" height="36" class="h-9 w-auto object-contain" style="aspect-ratio: 3 / 1;" loading="lazy" decoding="async" />
+                <img src="/logo-300.png" srcset="/logo-300.png 1x, /logo-600.png 2x" alt="LivWorthy" width="168" height="56" class="h-12 sm:h-14 w-auto object-contain" style="aspect-ratio: 3 / 1;" loading="lazy" decoding="async" />
               </picture>
             </a>
             <p class="text-sm leading-relaxed text-[#60706D] max-w-sm">${escapeHtml(footer.aboutDesc)}</p>

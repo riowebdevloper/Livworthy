@@ -135,7 +135,7 @@ export const Footer: React.FC<FooterProps> = ({
               title={dict.accessibility.footerHomeTitle}
               aria-label={dict.accessibility.footerHomeTitle}
             >
-              <LivWorthLogo size="sm" showTagline={true} />
+              <LivWorthLogo size="lg" showTagline={true} />
             </button>
             <p className="text-sm leading-relaxed text-[#60706D] max-w-sm">
               {dict.footer.aboutDesc}

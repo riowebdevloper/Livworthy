@@ -56,6 +56,7 @@ export const LivWorthyLogo: React.FC<BrandProps> = ({
   className = '',
   size = 'md',
   variant = 'dark',
+  showTagline = false,
 }) => {
   const base = variant === 'light' ? '/logo-light' : '/logo';
   // Height classes scaled for crisp desktop & mobile viewports
@@ -76,7 +77,7 @@ export const LivWorthyLogo: React.FC<BrandProps> = ({
   const dim = dimensions[size];
 
   return (
-    <div className={`inline-flex items-center select-none ${className}`}>
+    <div className={`inline-flex flex-col items-start select-none ${className}`}>
       <picture>
         <source
           type="image/webp"
@@ -94,6 +95,11 @@ export const LivWorthyLogo: React.FC<BrandProps> = ({
           decoding="async"
         />
       </picture>
+      {showTagline && (
+        <span className="mt-1.5 text-[15px] font-semibold leading-snug text-[#167D75]">
+          Live Better. Learn Smarter.
+        </span>
+      )}
     </div>
   );
 };
