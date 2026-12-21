@@ -140,6 +140,9 @@ export const Footer: React.FC<FooterProps> = ({
             <p className="text-sm leading-relaxed text-[#60706D] max-w-sm">
               {dict.footer.aboutDesc}
             </p>
+            <p className="text-[15px]">
+              <a href="mailto:livworthyglobal@gmail.com" className="inline-block py-1 font-semibold text-[#167D75] break-all hover:underline">livworthyglobal@gmail.com</a>
+            </p>
             <div className="space-y-1.5 text-xs pt-1">
               <button
                 type="button"

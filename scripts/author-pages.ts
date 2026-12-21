@@ -353,7 +353,7 @@ export function createFounderPage(baseUrl: string): SeoPage {
             image: `${baseUrl}/images/authors/nick-rio-founder.jpg`,
             worksFor: { '@id': `${baseUrl}/#organization` },
             founderOf: { '@id': `${baseUrl}/#organization` },
-            email: 'contact@livworthy.com',
+            email: 'livworthyglobal@gmail.com',
             sameAs: socials.map(([, u]) => u),
             knowsAbout: ['salary after tax', 'cost of living', 'rent affordability', 'relocation'],
           },
@@ -382,7 +382,7 @@ export function createFounderPage(baseUrl: string): SeoPage {
           <h2 class="text-xl font-bold text-[#102A2E] mb-3">What I am responsible for</h2>
           <ul class="list-disc pl-6 space-y-2 text-[15px] text-[#334D4A] leading-relaxed">
             <li><strong>Editorial review:</strong> every guide and article on LivWorthy is reviewed by me before it publishes, whatever the byline.</li>
-            <li><strong>Figures and corrections:</strong> calculator data, sourcing standards and the public <a href="/corrections" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2 hover:decoration-[#167D75]">corrections log</a> are my responsibility. Spot an error? Email <a href="mailto:corrections@livworthy.com" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2 hover:decoration-[#167D75]">corrections@livworthy.com</a> with the primary source and we will fix it.</li>
+            <li><strong>Figures and corrections:</strong> calculator data, sourcing standards and the public <a href="/corrections" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2 hover:decoration-[#167D75]">corrections log</a> are my responsibility. Spot an error? Email <a href="mailto:livworthyglobal@gmail.com" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2 hover:decoration-[#167D75]">livworthyglobal@gmail.com</a> with the primary source and we will fix it.</li>
             <li><strong>How we work:</strong> the rules for sourcing, AI assistance and review are set out in the <a href="/editorial-policy" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2 hover:decoration-[#167D75]">editorial policy</a>, and the calculation method in the <a href="/methodology" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2 hover:decoration-[#167D75]">methodology</a>.</li>
           </ul>
         </section>
@@ -409,7 +409,7 @@ export function createFounderPage(baseUrl: string): SeoPage {
 
         <section class="bg-[#FFFFFF] border border-[#DCE3E0] p-6 sm:p-8">
           <h2 class="text-xl font-bold text-[#102A2E] mb-3">Contact &amp; follow LivWorthy</h2>
-          <p class="text-sm text-[#60706D] leading-relaxed">Email: <a href="mailto:contact@livworthy.com" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2 hover:decoration-[#167D75]">contact@livworthy.com</a> · <a href="/contact" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2 hover:decoration-[#167D75]">All contact options</a> · <a href="/about" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2 hover:decoration-[#167D75]">About LivWorthy</a></p>
+          <p class="text-sm text-[#60706D] leading-relaxed">Email: <a href="mailto:livworthyglobal@gmail.com" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2 hover:decoration-[#167D75]">livworthyglobal@gmail.com</a> · <a href="/contact" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2 hover:decoration-[#167D75]">All contact options</a> · <a href="/about" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2 hover:decoration-[#167D75]">About LivWorthy</a></p>
           <div class="flex flex-wrap gap-2 mt-4 text-sm">
             ${socials
               .map(
