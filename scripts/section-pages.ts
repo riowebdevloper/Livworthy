@@ -8,6 +8,7 @@ import { BLOG_POSTS } from '../src/data/blog-posts';
 import { authorForSectionArticle } from '../src/data/authors';
 import { authorSchema, bylineHtml } from './author-pages';
 import { CORE_FACETS, facetNavHtml } from './facet-nav';
+import { renderFaqAccordion, splitFaqParagraph } from '../src/lib/faq-accordion';
 import {
   articleRailsAssets,
   capLinks,
@@ -522,6 +523,16 @@ function createSectionArticlePage(
   const articleUrl = `${baseUrl}/${section.slug}/${article.slug}`;
   const author = authorForSectionArticle(section.slug, article.slug, article.authorId);
   const faqItems = followUpFaq(article);
+  // Body FAQ (stored "Question? Answer" paragraphs) gets the same accordion
+  // and matching FAQPage schema as the follow-up FAQ (Nick, 21 Dec 2026).
+  const bodyFaqItems = article.sections
+    .filter((sec) => /frequently asked/i.test(sec.heading))
+    .flatMap((sec) => sec.paragraphs.map(splitFaqParagraph))
+    .filter((f): f is { question: string; answer: string } => f !== null);
+  const schemaFaqItems =
+    faqItems.length > 0
+      ? faqItems
+      : bodyFaqItems.map((f) => ({ question: f.question, answer: f.answer }));
   const featured =
     FEATURED_IMAGES[`/${section.slug}/${article.slug}`] ??
     FEATURED_IMAGES[`/${section.slug}`] ??
@@ -561,11 +572,11 @@ function createSectionArticlePage(
           url: baseUrl,
         },
       },
-      ...(faqItems.length > 0
+      ...(schemaFaqItems.length > 0
         ? [
             {
               '@type': 'FAQPage',
-              mainEntity: faqItems.map((f) => ({
+              mainEntity: schemaFaqItems.map((f) => ({
                 '@type': 'Question',
                 name: f.question,
                 acceptedAnswer: { '@type': 'Answer', text: stripMd(f.answer) },
@@ -667,7 +678,32 @@ function createSectionArticlePage(
             (sec, i) => `
         <section class="mb-8">
           <h2 id="${ids[i]}" class="text-2xl font-bold text-[#102A2E] mb-3">${escapeHtml(sec.heading)}</h2>
-          ${sec.paragraphs.flatMap(splitParagraph).map((para) => `<p class="text-base sm:text-[15px] text-[#334D4A] leading-[1.75] mb-4">${renderInline(para)}</p>`).join('')}
+          ${
+            /frequently asked/i.test(sec.heading) &&
+            sec.paragraphs.every((para) => splitFaqParagraph(para) !== null)
+              ? renderFaqAccordion(
+                  sec.paragraphs.map((para) => {
+                    const f = splitFaqParagraph(para)!;
+                    return {
+                      questionHtml: renderInline(f.question),
+                      answerHtml: splitParagraph(f.answer)
+                        .map(
+                          (chunk) =>
+                            `<p class="text-base sm:text-[15px] text-[#334D4A] leading-[1.75] mb-3">${renderInline(chunk)}</p>`,
+                        )
+                        .join(''),
+                    };
+                  }),
+                  'faq',
+                )
+              : sec.paragraphs
+                  .flatMap(splitParagraph)
+                  .map(
+                    (para) =>
+                      `<p class="text-base sm:text-[15px] text-[#334D4A] leading-[1.75] mb-4">${renderInline(para)}</p>`,
+                  )
+                  .join('')
+          }
           ${
             sec.bullets && sec.bullets.length > 0
               ? `<ul class="list-disc pl-6 space-y-2 text-[15px] text-[#334D4A] leading-relaxed mb-3">${sec.bullets
@@ -699,15 +735,13 @@ function createSectionArticlePage(
             ? `
         <section class="mt-12">
           <h2 class="text-2xl font-bold text-[#102A2E] mb-3">Frequently asked questions</h2>
-          ${faqItems
-            .map(
-              (f) => `
-          <div class="bg-[#FFFFFF] border border-[#DCE3E0] p-5 mb-3">
-            <h3 class="text-base font-bold text-[#102A2E] mb-1">${escapeHtml(f.question)}</h3>
-            <p class="text-[15px] text-[#334D4A] leading-[1.75]">${renderInline(f.answer)}</p>
-          </div>`,
-            )
-            .join('')}
+          ${renderFaqAccordion(
+            faqItems.map((f) => ({
+              questionHtml: escapeHtml(f.question),
+              answerHtml: `<p class="text-[15px] text-[#334D4A] leading-[1.75]">${renderInline(f.answer)}</p>`,
+            })),
+            'faq',
+          )}
         </section>`
             : ''
         }

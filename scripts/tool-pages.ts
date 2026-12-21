@@ -2,6 +2,7 @@ import { TOOLS, ToolDef } from '../src/data/tools';
 import { CONTENT_SECTIONS } from '../src/data/sections';
 import type { SeoPage } from './seo-generators-content';
 import { shareDownloadUi } from './share-ui';
+import { renderFaqAccordion } from '../src/lib/faq-accordion';
 
 /**
  * Calculator tool pages (/tools hub + /tools/<slug>) — user decision
@@ -424,15 +425,13 @@ function createToolPage(baseUrl: string, tool: ToolDef): SeoPage {
 
         <section id="faq" class="mb-10">
           <h2 class="text-2xl font-bold text-[#102A2E] mb-3">Frequently asked questions</h2>
-          ${toolFaq(tool)
-            .map(
-              (f) => `
-          <div class="bg-[#FFFFFF] border border-[#DCE3E0] p-5 mb-3">
-            <h3 class="text-base font-bold text-[#102A2E] mb-1">${escapeHtml(f.question)}</h3>
-            <p class="text-[15px] text-[#334D4A] leading-relaxed">${renderInline(f.answer)}</p>
-          </div>`,
-            )
-            .join('')}
+          ${renderFaqAccordion(
+            toolFaq(tool).map((f) => ({
+              questionHtml: escapeHtml(f.question),
+              answerHtml: `<p class="text-[15px] text-[#334D4A] leading-relaxed">${renderInline(f.answer)}</p>`,
+            })),
+            'faq',
+          )}
         </section>
 
         <section id="also-see" class="bg-[#FFFFFF] border border-[#DCE3E0] p-6 mb-10">

@@ -4,6 +4,7 @@ import type { SeoPage } from './seo-generators-content';
 import { shareDownloadUi } from './share-ui';
 import { newsletterBlock } from './adopt-pages';
 import { CORE_FACETS, facetNavHtml } from './facet-nav';
+import { renderFaqAccordion } from '../src/lib/faq-accordion';
 import {
   VERIFIED_STATE_EDITORIAL,
   computeStateWorkedExample,
@@ -310,17 +311,13 @@ function createProfessionHubPage(baseUrl: string, p: ProfessionProfile): SeoPage
 
         <section class="mb-12">
           <h2 class="text-2xl font-bold text-[#102A2E] mb-4">${escapeHtml(p.name)} salary questions, answered</h2>
-          <div class="space-y-4">
-            ${faqs
-              .map(
-                (f) => `
-            <div class="bg-[#FFFFFF] border border-[#DCE3E0] p-5">
-              <h3 class="font-bold text-[#102A2E] mb-1">${escapeHtml(f.q)}</h3>
-              <p class="text-sm text-[#334D4A] leading-relaxed">${renderInline(f.a)}</p>
-            </div>`,
-              )
-              .join('')}
-          </div>
+          ${renderFaqAccordion(
+            faqs.map((f) => ({
+              questionHtml: escapeHtml(f.q),
+              answerHtml: `<p class="text-sm text-[#334D4A] leading-relaxed">${renderInline(f.a)}</p>`,
+            })),
+            'faq',
+          )}
         </section>
 
         <section class="bg-[#FFFFFF] border border-[#DCE3E0] p-6 mb-12">

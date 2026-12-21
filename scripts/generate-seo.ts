@@ -13,6 +13,7 @@ import { LATEST_STATUTORY_TAX_YEAR } from '../src/engines/tax/tax-registry';
 import { SEO_LANDING_PAGES } from '../src/data/seo-clusters';
 import { SeoPageRenderer } from '../src/lib/seo-renderer';
 import { createBlogPages } from './blog-pages';
+import { renderFaqAccordion } from '../src/lib/faq-accordion';
 import { BLOG_POSTS } from '../src/data/blog-posts';
 import { createSectionPages } from './section-pages';
 import { createAuthorPages, createFounderPage } from './author-pages';
@@ -1208,18 +1209,23 @@ export function runSeoGenerator() {
 
         <section class="mt-8">
           <h2 class="text-lg font-bold text-[#102A2E] mb-3">Frequently asked questions</h2>
-          <div class="bg-white border border-[#DCE3E0] p-5 mb-3">
-            <h3 class="text-base font-bold text-[#102A2E] mb-1">How much of a ${g.currency} ${g.salaryMajor.toLocaleString()} salary do you keep in ${city.name}?</h3>
-            <p class="text-sm text-[#334D4A] leading-relaxed">${g.lifestyleContext}</p>
-          </div>
-          <div class="bg-white border border-[#DCE3E0] p-5 mb-3">
-            <h3 class="text-base font-bold text-[#102A2E] mb-1">How does this salary compare in ${city.name}?</h3>
-            <p class="text-sm text-[#334D4A] leading-relaxed">${g.benchmarkContext}</p>
-          </div>
-          <div class="bg-white border border-[#DCE3E0] p-5">
-            <h3 class="text-base font-bold text-[#102A2E] mb-1">How do I run my own salary through these numbers?</h3>
-            <p class="text-sm text-[#334D4A] leading-relaxed">Open the <a href="/cities/${city.id}" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2">${city.name} calculators</a> and enter your own gross salary and rent. Every figure is verified against official sources, set out in our <a href="/methodology" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2">methodology</a> and <a href="/sources" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2">evidence registry</a>.</p>
-          </div>
+          ${renderFaqAccordion(
+            [
+              {
+                questionHtml: `How much of a ${g.currency} ${g.salaryMajor.toLocaleString()} salary do you keep in ${city.name}?`,
+                answerHtml: `<p class="text-sm text-[#334D4A] leading-relaxed">${g.lifestyleContext}</p>`,
+              },
+              {
+                questionHtml: `How does this salary compare in ${city.name}?`,
+                answerHtml: `<p class="text-sm text-[#334D4A] leading-relaxed">${g.benchmarkContext}</p>`,
+              },
+              {
+                questionHtml: 'How do I run my own salary through these numbers?',
+                answerHtml: `<p class="text-sm text-[#334D4A] leading-relaxed">Open the <a href="/cities/${city.id}" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2">${city.name} calculators</a> and enter your own gross salary and rent. Every figure is verified against official sources, set out in our <a href="/methodology" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2">methodology</a> and <a href="/sources" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2">evidence registry</a>.</p>`,
+              },
+            ],
+            'faq',
+          )}
         </section>
 
         <div class="mt-8 flex flex-wrap items-center gap-3">

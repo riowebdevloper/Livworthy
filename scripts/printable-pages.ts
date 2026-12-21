@@ -1,5 +1,6 @@
 import type { SeoPage } from './seo-generators-content';
 import { wrapInArticleLayout } from './article-rails';
+import { renderFaqAccordion } from '../src/lib/faq-accordion';
 
 /**
  * Free printables (Nick approved first one 21 Dec 2026 — FinSavvy Panda
@@ -161,16 +162,13 @@ function printablePage(baseUrl: string, p: Printable): SeoPage {
           <li><strong class="text-[#102A2E]">Check the left-over line.</strong> Aim for $0 left unplanned, not $0 left to enjoy. Whatever remains gets a job or a name.</li>
         </ol>
         <h2 class="text-xl sm:text-2xl font-extrabold text-[#102A2E] tracking-tight mt-12 mb-4">Frequently asked questions</h2>
-        <div class="space-y-5">
-          ${faqs
-            .map(
-              (f) => `<div>
-            <h3 class="text-base sm:text-lg font-bold text-[#102A2E]">${f.q}</h3>
-            <p class="text-[15px] sm:text-base text-[#334D4A] leading-relaxed mt-1">${f.a}</p>
-          </div>`,
-            )
-            .join('\n          ')}
-        </div>
+        ${renderFaqAccordion(
+          faqs.map((f) => ({
+            questionHtml: f.q,
+            answerHtml: `<p class="text-[15px] sm:text-base text-[#334D4A] leading-relaxed">${f.a}</p>`,
+          })),
+          'faq',
+        )}
         <section class="bg-[#FFFFFF] border border-[#DCE3E0] rounded-xl p-6 mt-12">
           <h2 class="text-lg font-bold text-[#102A2E] mb-3">Run your own numbers</h2>
           <div class="flex flex-wrap gap-2 text-sm">

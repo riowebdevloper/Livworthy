@@ -6,6 +6,7 @@ import { LATEST_STATUTORY_TAX_YEAR, TaxRegistry } from '../src/engines/tax/tax-r
 import { PLATFORM_IDENTITY } from '../src/data/transparency';
 import { ALL_EMPIRICAL_REPORTS } from '../src/data/reports-data';
 import type { FeaturedImage } from '../src/data/featured-images';
+import { renderFaqAccordion } from '../src/lib/faq-accordion';
 
 export interface SeoPage {
   relativePath: string;
@@ -298,18 +299,13 @@ export function createRelocationPages(baseUrl: string): SeoPage[] {
               ? `
             <section class="p-6 bg-white border border-[#DCE3E0] rounded-2xl shadow-xs">
               <h2 class="text-xl font-bold text-[#102A2E] mb-4">Frequently Asked Financial Questions</h2>
-              <div class="space-y-4">
-                ${corridor.keyFinancialQuestions
-                  .map(
-                    (q) => `
-                  <div class="p-4 bg-[#F7F8F5] rounded-xl border border-[#DCE3E0]">
-                    <h3 class="text-sm font-bold text-[#102A2E] mb-1">${escapeHtml(q.question)}</h3>
-                    <p class="text-xs text-[#60706D] leading-relaxed">${escapeHtml(q.answer)}</p>
-                  </div>
-                `
-                  )
-                  .join('')}
-              </div>
+              ${renderFaqAccordion(
+                corridor.keyFinancialQuestions.map((q) => ({
+                  questionHtml: escapeHtml(q.question),
+                  answerHtml: `<p class="text-sm text-[#334D4A] leading-relaxed">${escapeHtml(q.answer)}</p>`,
+                })),
+                'faq',
+              )}
             </section>
           `
               : ''

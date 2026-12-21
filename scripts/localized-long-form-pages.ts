@@ -11,6 +11,7 @@ import { LOCALIZED_CITIES } from '../src/lib/i18n/content/cities';
 import { LOCALIZED_COUNTRIES } from '../src/lib/i18n/content/countries';
 import { LOCALIZED_GUIDES } from '../src/lib/i18n/content/guides';
 import { DE_GEHALTSRECHNER_PAGE } from '../src/lib/i18n/content/gehaltsrechner';
+import { renderFaqAccordion } from '../src/lib/faq-accordion';
 
 export interface LocalizedSeoPage {
   relativePath: string;
@@ -379,12 +380,13 @@ export function createLocalizedLongFormPages(baseUrl: string): LocalizedSeoPage[
           ${locG.faq && locG.faq.length > 0 ? `
             <section class="mt-6 space-y-3">
               <h2 class="text-lg font-bold text-[#102A2E]">${esc(locG.faqHeading || copy.faqHeading || 'Frequently Asked Questions')}</h2>
-              ${locG.faq.map((f) => `
-                <div class="p-4 bg-white border border-[#DCE3E0] rounded-xl">
-                  <h3 class="font-bold text-sm text-[#102A2E]">${esc(f.question)}</h3>
-                  <p class="text-xs text-[#60706D] mt-1">${esc(f.answer)}</p>
-                </div>
-              `).join('')}
+              ${renderFaqAccordion(
+                locG.faq.map((f) => ({
+                  questionHtml: esc(f.question),
+                  answerHtml: `<p class="text-sm text-[#334D4A] leading-relaxed">${esc(f.answer)}</p>`,
+                })),
+                'faq',
+              )}
             </section>
           ` : ''}
           ${locG.sources && locG.sources.length > 0 ? `

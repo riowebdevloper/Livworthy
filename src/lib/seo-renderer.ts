@@ -4,6 +4,7 @@ import { CITIES, COUNTRIES } from '../data/locations';
 import { EVIDENCE_SOURCES } from '../data/evidence-registry';
 import { TaxRegistry } from '../engines/tax/tax-registry';
 import { createMoney, toMajor } from './money';
+import { renderFaqAccordion } from './faq-accordion';
 
 function escapeHtml(str?: string): string {
   if (!str) return '';
@@ -1034,23 +1035,13 @@ export class SeoPageRenderer {
             ? `
           <section class="mt-12 pt-8 border-t border-[#DCE3E0]">
             <h2 class="text-xl sm:text-[22px] font-bold text-[#102A2E] mb-6">Frequently Asked Questions</h2>
-            <div class="space-y-3">
-              ${page.faq
-                .map(
-                  (f, idx) => `
-                <details class="p-4 bg-white border border-[#DCE3E0] rounded-xl group transition-all" ${idx === 0 ? 'open' : ''}>
-                  <summary class="font-bold text-sm sm:text-base text-[#102A2E] cursor-pointer flex items-center justify-between list-none">
-                    <span>${escapeHtml(f.question)}</span>
-                    <span class="text-[#167D75] group-open:rotate-180 transition-transform text-xs">▼</span>
-                  </summary>
-                  <p class="text-xs sm:text-sm text-[#334D4A] mt-3 leading-relaxed pt-2 border-t border-[#F7F8F5]">
-                    ${renderFormattedContent(f.answer, evidenceSourceIds)}
-                  </p>
-                </details>
-              `
-                )
-                .join('')}
-            </div>
+            ${renderFaqAccordion(
+              page.faq.map((f) => ({
+                questionHtml: escapeHtml(f.question),
+                answerHtml: `<p class="text-sm text-[#334D4A] leading-relaxed">${renderFormattedContent(f.answer, evidenceSourceIds)}</p>`,
+              })),
+              'faq',
+            )}
           </section>
         `
             : ''

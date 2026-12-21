@@ -14,6 +14,7 @@ import {
   renderRightRail,
 } from './article-rails';
 import { pinSavePrompt } from './share-ui';
+import { renderFaqAccordion, splitFaqParagraph } from '../src/lib/faq-accordion';
 
 /**
  * Blog pages (/blog, /blog/[slug]) — English root only, following the same
@@ -224,6 +225,13 @@ export function createBlogPages(baseUrl: string): SeoPage[] {
 function createBlogPostPage(baseUrl: string, post: BlogPost, sorted: BlogPost[]): SeoPage {
   const postUrl = `${baseUrl}/blog/${post.slug}`;
   const author = authorForBlogPost(post.category, post.slug, post.authorId);
+  // FAQ accordion (Nick, 21 Dec 2026): stored FAQ paragraphs are
+  // "Question? Answer" — split so the question is its own clickable line.
+  const faqItems = post.sections
+    .filter((sec) => /frequently asked/i.test(sec.heading))
+    .flatMap((sec) => sec.paragraphs.map(splitFaqParagraph))
+    .filter((f): f is { question: string; answer: string } => f !== null);
+  const stripMd = (t: string) => t.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
   const featured = FEATURED_IMAGES[`/blog/${post.slug}`] ?? FEATURED_IMAGES['/blog'];
 
   const structuredData = {
@@ -260,6 +268,18 @@ function createBlogPostPage(baseUrl: string, post: BlogPost, sorted: BlogPost[])
           url: baseUrl,
         },
       },
+      ...(faqItems.length > 0
+        ? [
+            {
+              '@type': 'FAQPage',
+              mainEntity: faqItems.map((f) => ({
+                '@type': 'Question',
+                name: stripMd(f.question),
+                acceptedAnswer: { '@type': 'Answer', text: stripMd(f.answer) },
+              })),
+            },
+          ]
+        : []),
     ],
   };
 
@@ -346,7 +366,32 @@ function createBlogPostPage(baseUrl: string, post: BlogPost, sorted: BlogPost[])
             (section, i) => `
         <section class="mb-8">
           <h2 id="${ids[i]}" class="text-2xl font-bold text-[#102A2E] mb-3">${escapeHtml(section.heading)}</h2>
-          ${section.paragraphs.flatMap(splitParagraph).map((para) => `<p class="text-base sm:text-[15px] text-[#334D4A] leading-[1.75] mb-4">${renderInline(para)}</p>`).join('')}
+          ${
+            /frequently asked/i.test(section.heading) &&
+            section.paragraphs.every((para) => splitFaqParagraph(para) !== null)
+              ? renderFaqAccordion(
+                  section.paragraphs.map((para) => {
+                    const f = splitFaqParagraph(para)!;
+                    return {
+                      questionHtml: renderInline(f.question),
+                      answerHtml: splitParagraph(f.answer)
+                        .map(
+                          (chunk) =>
+                            `<p class="text-base sm:text-[15px] text-[#334D4A] leading-[1.75] mb-3">${renderInline(chunk)}</p>`,
+                        )
+                        .join(''),
+                    };
+                  }),
+                  'faq',
+                )
+              : section.paragraphs
+                  .flatMap(splitParagraph)
+                  .map(
+                    (para) =>
+                      `<p class="text-base sm:text-[15px] text-[#334D4A] leading-[1.75] mb-4">${renderInline(para)}</p>`,
+                  )
+                  .join('')
+          }
           ${
             section.bullets && section.bullets.length > 0
               ? `<ul class="list-disc pl-6 space-y-2 text-[15px] text-[#334D4A] leading-relaxed mb-3">${section.bullets

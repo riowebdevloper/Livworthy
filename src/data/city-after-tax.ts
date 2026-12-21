@@ -17,6 +17,7 @@
  */
 
 import { CITIES } from './locations';
+import { renderFaqAccordion } from '../lib/faq-accordion';
 import { TaxRegistry } from '../engines/tax/tax-registry';
 import { createMoney, toMajor } from '../lib/money';
 import type { TaxProfile } from '../types/tax';
@@ -457,15 +458,13 @@ export function renderCityAfterTaxHtml(cityId: string): string {
 
     <section class="space-y-3">
       <h3 class="text-lg font-bold text-[#102A2E]">${city.name} Salary After Tax — Frequently Asked Questions</h3>
-      ${profile.faqs
-        .map(
-          (f) => `
-      <div class="space-y-1">
-        <h4 class="text-sm font-bold text-slate-900">${f.q}</h4>
-        <p class="text-sm text-slate-700 leading-relaxed">${f.a}</p>
-      </div>`
-        )
-        .join('')}
+      ${renderFaqAccordion(
+        profile.faqs.map((f) => ({
+          questionHtml: f.q,
+          answerHtml: `<p class="text-sm text-[#334D4A] leading-relaxed">${f.a}</p>`,
+        })),
+        'city-faq',
+      )}
     </section>
   `;
 }
