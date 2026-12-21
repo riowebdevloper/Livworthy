@@ -13,6 +13,7 @@ import {
   renderLeftRail,
   renderRightRail,
 } from './article-rails';
+import { pinSavePrompt } from './share-ui';
 
 /**
  * Blog pages (/blog, /blog/[slug]) — English root only, following the same
@@ -338,6 +339,7 @@ function createBlogPostPage(baseUrl: string, post: BlogPost, sorted: BlogPost[])
             ? `<figure class="mb-8"><picture><source type="image/webp" srcset="${featured.src.replace(/\.jpg$/, '-768.webp')} 768w, ${featured.src.replace(/\.jpg$/, '.webp')} 1200w" sizes="(max-width: 768px) 100vw, 768px" /><img src="${featured.src}" alt="${escapeHtml(featured.alt)}" width="1200" height="630" loading="lazy" decoding="async" class="w-full h-auto border border-[#DCE3E0]" /></picture><figcaption class="mt-2 text-xs text-[#60706D]">${escapeHtml(featured.alt)}</figcaption></figure>`
             : ''
         }
+        ${pinSavePrompt(postUrl, `${baseUrl}${featured.src}`, post.title)}
 
         ${post.sections
           .map(

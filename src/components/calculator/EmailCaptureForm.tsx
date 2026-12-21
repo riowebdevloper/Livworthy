@@ -13,7 +13,7 @@ interface EmailCaptureFormProps {
 }
 
 /**
- * Shared email capture for the weekly salary & cost-of-living updates list.
+ * Shared email capture for the monthly salary & cost-of-living updates list.
  * Copy: "Get updated salary & cost-of-living data for your city every month"
  * (dict.growth.monthlyUpdates). Signups are stored server-side via
  * POST /api/newsletter/subscribe (newsletter_signups table, admin CSV export).

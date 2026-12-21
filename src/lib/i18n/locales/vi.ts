@@ -165,7 +165,7 @@ export const viDictionary: I18nDictionary = {
     monthlyUpdates: 'Nhận dữ liệu lương và chi phí sinh hoạt cập nhật cho thành phố của bạn mỗi tháng',
     emailUpdatesAriaLabel: 'Địa chỉ email để nhận cập nhật hàng tháng về lương và chi phí sinh hoạt',
     subscribe: 'Đăng ký',
-    subscribed: 'Đã đăng ký! Bản cập nhật hàng tuần sẽ được gửi đến hộp thư của bạn.',
+    subscribed: 'Đã đăng ký! Bản cập nhật hàng tháng sẽ được gửi đến hộp thư của bạn.',
     invalidEmail: 'Vui lòng nhập địa chỉ email hợp lệ.',
     subscribeFailed: 'Đăng ký thất bại. Vui lòng thử lại.',
     followLivworthy: 'Theo dõi LivWorthy',

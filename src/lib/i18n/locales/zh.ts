@@ -182,7 +182,7 @@ export const zhDictionary: I18nDictionary = {
     monthlyUpdates: '每月获取您所在城市的最新薪资和生活成本数据',
     emailUpdatesAriaLabel: '用于接收每月薪资和生活成本更新的电子邮件地址',
     subscribe: '订阅',
-    subscribed: '订阅成功！每周更新将发送到您的收件箱。',
+    subscribed: '订阅成功！每月更新将发送到您的收件箱。',
     invalidEmail: '请输入有效的电子邮件地址。',
     subscribeFailed: '订阅失败。请重试。',
     followLivworthy: '关注 LivWorthy',

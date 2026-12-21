@@ -1,7 +1,7 @@
 import { CONTENT_SECTIONS, ContentSection, SectionArticle } from '../src/data/sections';
 import type { SeoPage } from './seo-generators-content';
 import { TOOLS } from '../src/data/tools';
-import { shareDownloadUi } from './share-ui';
+import { pinSavePrompt, shareDownloadUi } from './share-ui';
 import { newsletterBlock } from './adopt-pages';
 import { FEATURED_IMAGES } from '../src/data/featured-images';
 import { BLOG_POSTS } from '../src/data/blog-posts';
@@ -660,7 +660,7 @@ function createSectionArticlePage(
             ? `<figure class="mb-8"><picture><source type="image/webp" srcset="${featured.src.replace(/\.jpg$/, '-768.webp')} 768w, ${featured.src.replace(/\.jpg$/, '.webp')} 1200w" sizes="(max-width: 768px) 100vw, 768px" /><img src="${featured.src}" alt="${escapeHtml(featured.alt)}" width="1200" height="630" loading="lazy" decoding="async" class="w-full h-auto border border-[#DCE3E0]" /></picture><figcaption class="mt-2 text-xs text-[#60706D]">${escapeHtml(featured.alt)}</figcaption></figure>`
             : ''
         }
-
+        ${pinSavePrompt(articleUrl, `${baseUrl}${featured.src}`, article.title)}
 
         ${article.sections
           .map(

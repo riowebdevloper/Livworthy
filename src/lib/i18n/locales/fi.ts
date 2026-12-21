@@ -183,7 +183,7 @@ export const fiDictionary: I18nDictionary = {
     monthlyUpdates: 'Saat joka kuukausi päivitetyt palkka- ja elinkustannustiedot kaupungistasi',
     emailUpdatesAriaLabel: 'Sähköpostiosoite kuukausittaisia palkka- ja elinkustannuspäivityksiä varten',
     subscribe: 'Tilaa',
-    subscribed: 'Tilattu! Viikkopäivitykset saapuvat sähköpostiisi.',
+    subscribed: 'Tilattu! Kuukausittaiset päivitykset saapuvat sähköpostiisi.',
     invalidEmail: 'Syötä kelvollinen sähköpostiosoite.',
     subscribeFailed: 'Tilaus epäonnistui. Yritä uudelleen.',
     followLivworthy: 'Seuraa LivWorthyä',

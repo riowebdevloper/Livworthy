@@ -2611,7 +2611,7 @@ function createTransparencyPages(): SeoPage[] {
 
           <h2 class="text-xl font-bold text-[#102A2E] mt-6">2. What we do collect</h2>
           <ul class="list-disc pl-5 space-y-2">
-            <li><strong>Newsletter email:</strong> if you subscribe to the weekly newsletter, we store the email address you give us to send it, until you unsubscribe or ask us to delete it.</li>
+            <li><strong>Newsletter email:</strong> if you subscribe to the monthly newsletter, we store the email address you give us to send it, until you unsubscribe or ask us to delete it.</li>
             <li><strong>Messages you send us:</strong> if you email a correction or enquiry, we keep that correspondence to handle it.</li>
             <li><strong>Consent-based analytics and advertising data:</strong> with your consent, Google Analytics, Google AdSense and Microsoft Clarity may set cookies or similar identifiers, as detailed in the <a href="/cookie-policy" class="${link}">Cookie Policy</a>. You can refuse or withdraw consent at any time.</li>
             <li><strong>Standard server logs:</strong> our hosting providers process IP addresses and browser details for security and delivery.</li>
@@ -2760,7 +2760,7 @@ function createTransparencyPages(): SeoPage[] {
 
           <h2 class="text-xl font-bold text-[#102A2E] mt-6">1. What we collect directly</h2>
           <ul class="list-disc pl-5 space-y-2">
-            <li><strong>Newsletter email:</strong> if you subscribe to our weekly newsletter, we collect and store the email address you provide, and use it only to send the newsletter. Every email includes an unsubscribe option; you can also ask us to delete your address at any time.</li>
+            <li><strong>Newsletter email:</strong> if you subscribe to our monthly newsletter, we collect and store the email address you provide, and use it only to send the newsletter. Every email includes an unsubscribe option; you can also ask us to delete your address at any time.</li>
             <li><strong>Correspondence:</strong> if you email us (for example a correction or privacy request), we keep your message and address to handle it.</li>
             <li><strong>Calculator inputs:</strong> figures you enter into calculators are processed in your browser or ephemerally to show a result. We do not save them to a user profile, and no account is required. Some tools save entries in your own browser storage (see the <a href="/cookie-policy" class="${link}">Cookie Policy</a>); that data stays on your device.</li>
             <li><strong>Server logs:</strong> our hosting and security providers process standard log data such as IP address, browser type and pages requested, to deliver and protect the site.</li>
@@ -3938,7 +3938,7 @@ ${PLATFORM_IDENTITY.coreDefinition}
 ## Algorithmic & Data Governance
 - **Zero-AI Financial Calculation Policy:** All financial calculations are executed by deterministic source code and verified statutory tax rules—never estimated by generative AI.
 - **Source Provenance:** Grounded in Tier-1 government tax authorities (IRS, HMRC, FTA, CRA, ATO), official statistical agencies (BLS, Eurostat, ONS), and institutional benchmarks (HUD FMR).
-- **Privacy:** No account is required for calculations and scenarios run in the browser; an email is collected only for the weekly newsletter or when you write to us. With consent, analytics and advertising partners (Google Analytics/AdSense, Microsoft Clarity) may use cookies — see the Privacy Policy and Cookie Policy.
+- **Privacy:** No account is required for calculations and scenarios run in the browser; an email is collected only for the monthly newsletter or when you write to us. With consent, analytics and advertising partners (Google Analytics/AdSense, Microsoft Clarity) may use cookies — see the Privacy Policy and Cookie Policy.
 - **Founded:** 2025, headquartered in New York, United States. Founder and editor: Nick Rio.
 
 ## Calculators

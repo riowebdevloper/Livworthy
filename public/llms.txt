@@ -15,7 +15,7 @@ A global income and living intelligence platform that helps people understand wh
 ## Algorithmic & Data Governance
 - **Zero-AI Financial Calculation Policy:** All financial calculations are executed by deterministic source code and verified statutory tax rules—never estimated by generative AI.
 - **Source Provenance:** Grounded in Tier-1 government tax authorities (IRS, HMRC, FTA, CRA, ATO), official statistical agencies (BLS, Eurostat, ONS), and institutional benchmarks (HUD FMR).
-- **Privacy:** No account is required for calculations and scenarios run in the browser; an email is collected only for the weekly newsletter or when you write to us. With consent, analytics and advertising partners (Google Analytics/AdSense, Microsoft Clarity) may use cookies — see the Privacy Policy and Cookie Policy.
+- **Privacy:** No account is required for calculations and scenarios run in the browser; an email is collected only for the monthly newsletter or when you write to us. With consent, analytics and advertising partners (Google Analytics/AdSense, Microsoft Clarity) may use cookies — see the Privacy Policy and Cookie Policy.
 - **Founded:** 2025, headquartered in New York, United States. Founder and editor: Nick Rio.
 
 ## Calculators

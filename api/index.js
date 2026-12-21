@@ -535,30 +535,30 @@ var COUNTRIES = {
   KR: { id: "KR", name: "South Korea", defaultCurrency: "KRW", verificationStatus: "VERIFIED", notes: "NTS 2026 statutory engine verified (\xA747 earned income deduction, \xA755 scale, \xA759 earned income credit, 10% local tax; 2026 four-major-insurance employee shares \u2014 pension 4.75%, health 3.595%, long-term care, employment 0.9%)." },
   SA: { id: "SA", name: "Saudi Arabia", defaultCurrency: "SAR", verificationStatus: "VERIFIED" },
   QA: { id: "QA", name: "Qatar", defaultCurrency: "QAR", verificationStatus: "VERIFIED" },
-  NO: { id: "NO", name: "Norway", defaultCurrency: "NOK", verificationStatus: "UNSUPPORTED", notes: "Commercial market supported for cost-of-living; dedicated statutory tax engine under verification." },
-  SE: { id: "SE", name: "Sweden", defaultCurrency: "SEK", verificationStatus: "UNSUPPORTED", notes: "Commercial market supported for cost-of-living; dedicated statutory tax engine under verification." },
-  DK: { id: "DK", name: "Denmark", defaultCurrency: "DKK", verificationStatus: "UNSUPPORTED", notes: "Commercial market supported for cost-of-living; dedicated statutory tax engine under verification." },
+  NO: { id: "NO", name: "Norway", defaultCurrency: "NOK", verificationStatus: "UNSUPPORTED", notes: "Living-cost benchmarks published; take-home pay shown only where verified tax tables are modelled." },
+  SE: { id: "SE", name: "Sweden", defaultCurrency: "SEK", verificationStatus: "UNSUPPORTED", notes: "Living-cost benchmarks published; take-home pay shown only where verified tax tables are modelled." },
+  DK: { id: "DK", name: "Denmark", defaultCurrency: "DKK", verificationStatus: "UNSUPPORTED", notes: "Living-cost benchmarks published; take-home pay shown only where verified tax tables are modelled." },
   FI: { id: "FI", name: "Finland", defaultCurrency: "EUR", verificationStatus: "VERIFIED", notes: "Vero 2026 statutory engine verified (state scale Act 1140/2025, municipal rates for 30 municipalities per Vero decision VH/6585/00.01.00/2025, TyEL 7.30%, unemployment 0.89%); Helsinki cost-of-living benchmark from Statistics Finland rents and HSL fares." },
-  AT: { id: "AT", name: "Austria", defaultCurrency: "EUR", verificationStatus: "UNSUPPORTED", notes: "Commercial market supported for cost-of-living; dedicated statutory tax engine under verification." },
-  BE: { id: "BE", name: "Belgium", defaultCurrency: "EUR", verificationStatus: "UNSUPPORTED", notes: "Commercial market supported for cost-of-living; dedicated statutory tax engine under verification." },
+  AT: { id: "AT", name: "Austria", defaultCurrency: "EUR", verificationStatus: "UNSUPPORTED", notes: "Living-cost benchmarks published; take-home pay shown only where verified tax tables are modelled." },
+  BE: { id: "BE", name: "Belgium", defaultCurrency: "EUR", verificationStatus: "UNSUPPORTED", notes: "Living-cost benchmarks published; take-home pay shown only where verified tax tables are modelled." },
   ES: { id: "ES", name: "Spain", defaultCurrency: "EUR", verificationStatus: "VERIFIED", notes: "IRPF state and autonomous scales verified (Madrid and Catalonia modeled; other communities use the statutory art. 74 default scale); community-specific deductions not modeled." },
-  IT: { id: "IT", name: "Italy", defaultCurrency: "EUR", verificationStatus: "UNSUPPORTED", notes: "Commercial market supported for cost-of-living; dedicated statutory tax engine under verification." },
-  IL: { id: "IL", name: "Israel", defaultCurrency: "ILS", verificationStatus: "UNSUPPORTED", notes: "Commercial market supported for cost-of-living; dedicated statutory tax engine under verification." },
-  HK: { id: "HK", name: "Hong Kong", defaultCurrency: "HKD", verificationStatus: "UNSUPPORTED", notes: "Commercial market supported for cost-of-living; dedicated statutory tax engine under verification." },
-  LU: { id: "LU", name: "Luxembourg", defaultCurrency: "EUR", verificationStatus: "UNSUPPORTED", notes: "Commercial market supported for cost-of-living; dedicated statutory tax engine under verification." },
+  IT: { id: "IT", name: "Italy", defaultCurrency: "EUR", verificationStatus: "UNSUPPORTED", notes: "Living-cost benchmarks published; take-home pay shown only where verified tax tables are modelled." },
+  IL: { id: "IL", name: "Israel", defaultCurrency: "ILS", verificationStatus: "UNSUPPORTED", notes: "Living-cost benchmarks published; take-home pay shown only where verified tax tables are modelled." },
+  HK: { id: "HK", name: "Hong Kong", defaultCurrency: "HKD", verificationStatus: "UNSUPPORTED", notes: "Living-cost benchmarks published; take-home pay shown only where verified tax tables are modelled." },
+  LU: { id: "LU", name: "Luxembourg", defaultCurrency: "EUR", verificationStatus: "UNSUPPORTED", notes: "Living-cost benchmarks published; take-home pay shown only where verified tax tables are modelled." },
   // PRIORITY C (12)
-  IN: { id: "IN", name: "India", defaultCurrency: "INR", verificationStatus: "UNSUPPORTED", notes: "Commercial market supported for cost-of-living; dedicated statutory tax engine under verification." },
-  BR: { id: "BR", name: "Brazil", defaultCurrency: "BRL", verificationStatus: "UNSUPPORTED", notes: "Commercial market supported for cost-of-living; dedicated statutory tax engine under verification." },
-  MX: { id: "MX", name: "Mexico", defaultCurrency: "MXN", verificationStatus: "UNSUPPORTED", notes: "Commercial market supported for cost-of-living; dedicated statutory tax engine under verification." },
-  ID: { id: "ID", name: "Indonesia", defaultCurrency: "IDR", verificationStatus: "UNSUPPORTED", notes: "Commercial market supported for cost-of-living; dedicated statutory tax engine under verification." },
-  MY: { id: "MY", name: "Malaysia", defaultCurrency: "MYR", verificationStatus: "UNSUPPORTED", notes: "Commercial market supported for cost-of-living; dedicated statutory tax engine under verification." },
-  PH: { id: "PH", name: "Philippines", defaultCurrency: "PHP", verificationStatus: "UNSUPPORTED", notes: "Commercial market supported for cost-of-living; dedicated statutory tax engine under verification." },
-  ZA: { id: "ZA", name: "South Africa", defaultCurrency: "ZAR", verificationStatus: "UNSUPPORTED", notes: "Commercial market supported for cost-of-living; dedicated statutory tax engine under verification." },
-  PL: { id: "PL", name: "Poland", defaultCurrency: "PLN", verificationStatus: "UNSUPPORTED", notes: "Commercial market supported for cost-of-living; dedicated statutory tax engine under verification." },
-  PT: { id: "PT", name: "Portugal", defaultCurrency: "EUR", verificationStatus: "UNSUPPORTED", notes: "Commercial market supported for cost-of-living; dedicated statutory tax engine under verification." },
-  CZ: { id: "CZ", name: "Czechia", defaultCurrency: "CZK", verificationStatus: "UNSUPPORTED", notes: "Commercial market supported for cost-of-living; dedicated statutory tax engine under verification." },
-  TH: { id: "TH", name: "Thailand", defaultCurrency: "THB", verificationStatus: "UNSUPPORTED", notes: "Commercial market supported for cost-of-living; dedicated statutory tax engine under verification." },
-  VN: { id: "VN", name: "Vietnam", defaultCurrency: "VND", verificationStatus: "UNSUPPORTED", notes: "Commercial market supported for cost-of-living; dedicated statutory tax engine under verification." }
+  IN: { id: "IN", name: "India", defaultCurrency: "INR", verificationStatus: "VERIFIED", notes: "Section 115BAC new regime (Finance Act 2025) modelled; employee PF/professional tax depend on salary structure and are not deducted." },
+  BR: { id: "BR", name: "Brazil", defaultCurrency: "BRL", verificationStatus: "UNSUPPORTED", notes: "Living-cost benchmarks published; take-home pay shown only where verified tax tables are modelled." },
+  MX: { id: "MX", name: "Mexico", defaultCurrency: "MXN", verificationStatus: "UNSUPPORTED", notes: "Living-cost benchmarks published; take-home pay shown only where verified tax tables are modelled." },
+  ID: { id: "ID", name: "Indonesia", defaultCurrency: "IDR", verificationStatus: "UNSUPPORTED", notes: "Living-cost benchmarks published; take-home pay shown only where verified tax tables are modelled." },
+  MY: { id: "MY", name: "Malaysia", defaultCurrency: "MYR", verificationStatus: "UNSUPPORTED", notes: "Living-cost benchmarks published; take-home pay shown only where verified tax tables are modelled." },
+  PH: { id: "PH", name: "Philippines", defaultCurrency: "PHP", verificationStatus: "UNSUPPORTED", notes: "Living-cost benchmarks published; take-home pay shown only where verified tax tables are modelled." },
+  ZA: { id: "ZA", name: "South Africa", defaultCurrency: "ZAR", verificationStatus: "UNSUPPORTED", notes: "Living-cost benchmarks published; take-home pay shown only where verified tax tables are modelled." },
+  PL: { id: "PL", name: "Poland", defaultCurrency: "PLN", verificationStatus: "UNSUPPORTED", notes: "Living-cost benchmarks published; take-home pay shown only where verified tax tables are modelled." },
+  PT: { id: "PT", name: "Portugal", defaultCurrency: "EUR", verificationStatus: "UNSUPPORTED", notes: "Living-cost benchmarks published; take-home pay shown only where verified tax tables are modelled." },
+  CZ: { id: "CZ", name: "Czechia", defaultCurrency: "CZK", verificationStatus: "UNSUPPORTED", notes: "Living-cost benchmarks published; take-home pay shown only where verified tax tables are modelled." },
+  TH: { id: "TH", name: "Thailand", defaultCurrency: "THB", verificationStatus: "UNSUPPORTED", notes: "Living-cost benchmarks published; take-home pay shown only where verified tax tables are modelled." },
+  VN: { id: "VN", name: "Vietnam", defaultCurrency: "VND", verificationStatus: "UNSUPPORTED", notes: "Living-cost benchmarks published; take-home pay shown only where verified tax tables are modelled." }
 };
 var REGIONS = {
   // US States
@@ -1245,7 +1245,7 @@ var CITIES = {
     taxJurisdictionId: "tax-in-federal",
     colIndexBase100NYC: 27.5,
     metroAreaName: "Mumbai Metropolitan Region",
-    verificationStatus: "UNSUPPORTED"
+    verificationStatus: "VERIFIED"
   },
   bengaluru: {
     id: "bengaluru",
@@ -1256,7 +1256,7 @@ var CITIES = {
     taxJurisdictionId: "tax-in-federal",
     colIndexBase100NYC: 24.8,
     metroAreaName: "Bangalore Urban",
-    verificationStatus: "UNSUPPORTED"
+    verificationStatus: "VERIFIED"
   },
   // --- Brazil ---
   "sao-paulo": {
@@ -7050,6 +7050,97 @@ var IrelandTaxAdapter = class {
   }
 };
 
+// src/engines/tax/in/in-adapter.ts
+var IndiaTaxAdapter = class {
+  constructor() {
+    this.id = "in";
+    this.name = "India Section 115BAC New-Regime Engine (Finance Act 2025)";
+  }
+  supports(context) {
+    return context.countryId === "IN";
+  }
+  calculate(grossCompensation, _profile, _context) {
+    const gross = grossCompensation.amountMinor / 100;
+    const standardDeduction = Math.min(75e3, gross);
+    const taxable = Math.max(0, gross - standardDeduction);
+    const slabs = [
+      [4e5, 0],
+      [8e5, 0.05],
+      [12e5, 0.1],
+      [16e5, 0.15],
+      [2e6, 0.2],
+      [24e5, 0.25],
+      [Infinity, 0.3]
+    ];
+    let slabTax = 0;
+    let lower = 0;
+    let marginalRate = 0;
+    for (const [upper, rate] of slabs) {
+      if (taxable > lower) {
+        slabTax += (Math.min(taxable, upper) - lower) * rate;
+        marginalRate = rate;
+      }
+      lower = upper;
+    }
+    let rebate = 0;
+    if (taxable <= 12e5) {
+      rebate = Math.min(slabTax, 6e4);
+    } else if (slabTax > taxable - 12e5) {
+      rebate = slabTax - (taxable - 12e5);
+    }
+    const taxAfterRebate = Math.max(0, slabTax - rebate);
+    const surchargeRate = taxable > 2e7 ? 0.25 : taxable > 1e7 ? 0.15 : taxable > 5e6 ? 0.1 : 0;
+    const surcharge = taxAfterRebate * surchargeRate;
+    const cess = (taxAfterRebate + surcharge) * 0.04;
+    const totalTax = Math.round((taxAfterRebate + surcharge + cess) / 10) * 10;
+    const net = gross - totalTax;
+    const inr = (major) => createMoney(Math.round(major * 100) / 100, "INR");
+    const components = [
+      {
+        id: "in-income-tax-115bac",
+        name: "Income Tax \u2014 New Regime (Section 115BAC)",
+        authority: "Income Tax Department, Finance Act 2025",
+        category: "federal",
+        amount: inr(taxAfterRebate + surcharge),
+        effectiveRate: gross > 0 ? (taxAfterRebate + surcharge) / gross : 0,
+        evidenceRefId: "in-finance-act-2025-115bac"
+      },
+      {
+        id: "in-health-education-cess",
+        name: "Health & Education Cess (4%)",
+        authority: "Income Tax Department",
+        category: "federal",
+        amount: inr(totalTax - (taxAfterRebate + surcharge)),
+        effectiveRate: gross > 0 ? (totalTax - (taxAfterRebate + surcharge)) / gross : 0,
+        evidenceRefId: "in-finance-act-2025-115bac"
+      }
+    ];
+    return {
+      status: "CALCULATED",
+      grossIncome: grossCompensation,
+      taxableIncome: inr(taxable),
+      deductions: inr(standardDeduction),
+      federalTax: inr(totalTax),
+      stateTax: inr(0),
+      localTax: inr(0),
+      socialContributions: inr(0),
+      totalTax: inr(totalTax),
+      totalDeductionsAndTaxes: inr(totalTax),
+      netIncome: inr(net),
+      monthlyNetIncome: fromMinor(Math.round(net * 100 / 12), "INR"),
+      biweeklyNetIncome: fromMinor(Math.round(net * 100 / 26), "INR"),
+      effectiveTaxRate: gross > 0 ? totalTax / gross : 0,
+      marginalTaxRate: marginalRate * 1.04,
+      components,
+      taxRuleVersion: "IN-115BAC-FY2025-26",
+      evidenceSourceIds: ["in-finance-act-2025-115bac"],
+      warnings: [
+        "Employee provident fund and state professional tax depend on your salary structure and state, so they are not deducted in this figure."
+      ]
+    };
+  }
+};
+
 // src/engines/tax/jp/jp-adapter.ts
 var HEALTH_RATE_TOKYO = 0.0985;
 var LTC_RATE = 0.0162;
@@ -8196,9 +8287,9 @@ var FallbackUnsupportedTaxAdapter = class {
       taxRuleVersion: "UNSUPPORTED-JURISDICTION",
       evidenceSourceIds: [],
       warnings: [
-        `Detailed statutory tax calculation for ${countryName} is currently under verification. LivWorthy does not fabricate synthetic tax rates without verified official schedules.`
+        `Take-home pay for ${countryName} is not shown: LivWorthy publishes it only where verified tax tables are modelled.`
       ],
-      unsupportedExplanation: `Statutory tax schedules for ${countryName} are currently in research. In accordance with LivWorthy's data integrity charter, we do not substitute verified statutory tax tables with artificial approximations.`
+      unsupportedExplanation: `LivWorthy publishes take-home pay only where verified tax tables are modelled. For ${countryName}, living costs and gross salary are shown instead of an estimated tax figure.`
     };
   }
 };
@@ -8785,111 +8876,111 @@ var TaxRegistry = class {
         status: "LIMITED",
         notes: "Revenue standard rate band (2024 \u20AC42k / 2026 \u20AC44k), personal tax credits, USC, and PRSI Class A for single filer."
       },
-      // 21 COMMERCIAL MARKETS WITHOUT EXECUTABLE ADAPTER (Return TAX_CALCULATION_UNAVAILABLE)
+      // COMMERCIAL MARKETS WITHOUT EXECUTABLE ADAPTER (Return TAX_CALCULATION_UNAVAILABLE)
       NO: {
         name: "Norway",
         status: "UNSUPPORTED",
-        notes: "Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification."
+        notes: "Living-cost benchmarks published; take-home pay is shown only where LivWorthy has modelled verified tax tables for the country."
       },
       SE: {
         name: "Sweden",
         status: "UNSUPPORTED",
-        notes: "Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification."
+        notes: "Living-cost benchmarks published; take-home pay is shown only where LivWorthy has modelled verified tax tables for the country."
       },
       DK: {
         name: "Denmark",
         status: "UNSUPPORTED",
-        notes: "Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification."
+        notes: "Living-cost benchmarks published; take-home pay is shown only where LivWorthy has modelled verified tax tables for the country."
       },
       AT: {
         name: "Austria",
         status: "UNSUPPORTED",
-        notes: "Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification."
+        notes: "Living-cost benchmarks published; take-home pay is shown only where LivWorthy has modelled verified tax tables for the country."
       },
       BE: {
         name: "Belgium",
         status: "UNSUPPORTED",
-        notes: "Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification."
+        notes: "Living-cost benchmarks published; take-home pay is shown only where LivWorthy has modelled verified tax tables for the country."
       },
       IT: {
         name: "Italy",
         status: "UNSUPPORTED",
-        notes: "Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification."
+        notes: "Living-cost benchmarks published; take-home pay is shown only where LivWorthy has modelled verified tax tables for the country."
       },
       IL: {
         name: "Israel",
         status: "UNSUPPORTED",
-        notes: "Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification."
+        notes: "Living-cost benchmarks published; take-home pay is shown only where LivWorthy has modelled verified tax tables for the country."
       },
       HK: {
         name: "Hong Kong",
         status: "UNSUPPORTED",
-        notes: "Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification."
+        notes: "Living-cost benchmarks published; take-home pay is shown only where LivWorthy has modelled verified tax tables for the country."
       },
       LU: {
         name: "Luxembourg",
         status: "UNSUPPORTED",
-        notes: "Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification."
+        notes: "Living-cost benchmarks published; take-home pay is shown only where LivWorthy has modelled verified tax tables for the country."
       },
       IN: {
         name: "India",
-        status: "UNSUPPORTED",
-        notes: "Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification."
+        status: "VERIFIED",
+        notes: "Section 115BAC new regime, Finance Act 2025 slabs (FY 2025-26): Rs 75,000 standard deduction, s.87A rebate to Rs 12 lakh taxable with marginal relief, surcharge capped at 25%, 4% health & education cess, s.288B rounding. Verified against audited guide figures (Rs 25 lakh -> Rs 3,19,800 tax; Rs 15 lakh -> Rs 97,500). Employee PF and state professional tax depend on salary structure/state and are not deducted. 2026 schedule only."
       },
       BR: {
         name: "Brazil",
         status: "UNSUPPORTED",
-        notes: "Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification."
+        notes: "Living-cost benchmarks published; take-home pay is shown only where LivWorthy has modelled verified tax tables for the country."
       },
       MX: {
         name: "Mexico",
         status: "UNSUPPORTED",
-        notes: "Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification."
+        notes: "Living-cost benchmarks published; take-home pay is shown only where LivWorthy has modelled verified tax tables for the country."
       },
       ID: {
         name: "Indonesia",
         status: "UNSUPPORTED",
-        notes: "Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification."
+        notes: "Living-cost benchmarks published; take-home pay is shown only where LivWorthy has modelled verified tax tables for the country."
       },
       MY: {
         name: "Malaysia",
         status: "UNSUPPORTED",
-        notes: "Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification."
+        notes: "Living-cost benchmarks published; take-home pay is shown only where LivWorthy has modelled verified tax tables for the country."
       },
       PH: {
         name: "Philippines",
         status: "UNSUPPORTED",
-        notes: "Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification."
+        notes: "Living-cost benchmarks published; take-home pay is shown only where LivWorthy has modelled verified tax tables for the country."
       },
       ZA: {
         name: "South Africa",
         status: "UNSUPPORTED",
-        notes: "Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification."
+        notes: "Living-cost benchmarks published; take-home pay is shown only where LivWorthy has modelled verified tax tables for the country."
       },
       PL: {
         name: "Poland",
         status: "UNSUPPORTED",
-        notes: "Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification."
+        notes: "Living-cost benchmarks published; take-home pay is shown only where LivWorthy has modelled verified tax tables for the country."
       },
       PT: {
         name: "Portugal",
         status: "UNSUPPORTED",
-        notes: "Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification."
+        notes: "Living-cost benchmarks published; take-home pay is shown only where LivWorthy has modelled verified tax tables for the country."
       },
       CZ: {
         name: "Czechia",
         status: "UNSUPPORTED",
-        notes: "Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification."
+        notes: "Living-cost benchmarks published; take-home pay is shown only where LivWorthy has modelled verified tax tables for the country."
       },
       TH: {
         name: "Thailand",
         status: "UNSUPPORTED",
-        notes: "Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification."
+        notes: "Living-cost benchmarks published; take-home pay is shown only where LivWorthy has modelled verified tax tables for the country."
       },
       VN: {
         name: "Vietnam",
         status: "UNSUPPORTED",
-        notes: "Commercial market supported for cost-of-living and income benchmarking; dedicated statutory tax engine under verification."
+        notes: "Living-cost benchmarks published; take-home pay is shown only where LivWorthy has modelled verified tax tables for the country."
       }
     };
   }
@@ -8912,7 +9003,8 @@ var TaxRegistry = class {
       new QatarTaxAdapter(),
       new NewZealandTaxAdapter(),
       new JapanTaxAdapter(),
-      new SouthKoreaTaxAdapter()
+      new SouthKoreaTaxAdapter(),
+      new IndiaTaxAdapter()
     ];
   }
   static {
@@ -8938,7 +9030,8 @@ var TaxRegistry = class {
       ES: [2024, 2026],
       FI: [2026],
       JP: [2026],
-      KR: [2026]
+      KR: [2026],
+      IN: [2026]
     };
   }
   static {
@@ -8984,7 +9077,7 @@ var TaxRegistry = class {
       verificationStatus: status,
       isStatutorilyVerified: status === "VERIFIED",
       isSupported: hasAdapter,
-      notes: hasAdapter ? meta?.notes || "Statutory adapter registered." : `Statutory tax calculations for ${meta?.name || countryId} are under active research and verification. LivWorthy does not fabricate synthetic tax rates without verified official schedules.`
+      notes: hasAdapter ? meta?.notes || "Statutory adapter registered." : `LivWorthy publishes take-home pay only where verified tax tables are modelled; for ${meta?.name || countryId} we show living costs and gross salary.`
     };
   }
   static getAdapter(context) {
@@ -9003,7 +9096,7 @@ var TaxRegistry = class {
       const currency = grossCompensation.currency;
       const zero = createMoney(0, currency);
       const supportedYears = this.getSupportedTaxYears(countryId);
-      const reason = isFutureYear ? `Tax Year ${requestedYear} statutory schedules have not yet been officially published or verified.` : `Tax Year ${requestedYear} is not an explicitly implemented statutory schedule for ${countryId}.`;
+      const reason = isFutureYear ? `Tax year ${requestedYear} tables are not published yet; the latest verified year is ${LATEST_STATUTORY_TAX_YEAR}.` : `LivWorthy models verified ${LATEST_STATUTORY_TAX_YEAR} tax tables for the countries it covers; ${countryId} take-home pay is not shown.`;
       return {
         status: "TAX_CALCULATION_UNAVAILABLE",
         grossIncome: grossCompensation,
@@ -10811,11 +10904,11 @@ var ComparisonEngine = class {
     const year1NetDisposableDiff = isAnyTaxUnavailable ? zeroMoney : fromMinor(disposableDiff.amountMinor - year1RelocationMinor, displayCurrency);
     let summaryNarrative = "";
     if (isTaxAUnavailable && isTaxBUnavailable) {
-      summaryNarrative = `Statutory tax calculations are unavailable for both ${scenarioA.location.name} and ${scenarioB.location.name}. Net take-home pay, disposable surplus, and purchasing power deltas cannot be derived without verified tax schedules.`;
+      summaryNarrative = `Take-home pay is not shown for ${scenarioA.location.name} or ${scenarioB.location.name} \u2014 LivWorthy publishes it only where verified tax tables are modelled. Living costs still compare below.`;
     } else if (isTaxAUnavailable) {
-      summaryNarrative = `Statutory tax calculation is unavailable for ${scenarioA.location.name}. Comparative net take-home pay and disposable surplus deltas cannot be derived.`;
+      summaryNarrative = `Take-home pay is not shown for ${scenarioA.location.name} \u2014 LivWorthy publishes it only where verified tax tables are modelled. Living costs still compare below.`;
     } else if (isTaxBUnavailable) {
-      summaryNarrative = `Statutory tax calculation is unavailable for ${scenarioB.location.name}. Comparative net take-home pay and disposable surplus deltas cannot be derived.`;
+      summaryNarrative = `Take-home pay is not shown for ${scenarioB.location.name} \u2014 LivWorthy publishes it only where verified tax tables are modelled. Living costs still compare below.`;
     } else {
       const absDispDiffMajor = Math.abs(toMajor(disposableDiff));
       const formattedDiff = new Intl.NumberFormat("en-US", {
@@ -10852,7 +10945,7 @@ var ComparisonEngine = class {
       },
       fxSnapshotDate: fxSnapshot?.timestamp || fxSnapshot?.providerTimestamp || (/* @__PURE__ */ new Date()).toISOString(),
       fxStatus: fxSnapshot?.status,
-      errorMessage: isAnyTaxUnavailable ? "Statutory tax schedules are under verification for one or both locations. Disposable and net income comparisons are unavailable." : void 0
+      errorMessage: isAnyTaxUnavailable ? "Take-home pay is shown only where verified tax tables are modelled, so net income comparison is not shown for one or both locations; living costs still compare." : void 0
     };
   }
 };
@@ -10905,7 +10998,7 @@ var SalaryNeededCalculator = class {
         warnings: sampleOutcome.tax.warnings || [
           `Statutory tax calculation is unavailable for ${scenarioTemplate.location.name} (${scenarioTemplate.location.countryId}).`
         ],
-        unsupportedExplanation: sampleOutcome.tax.unsupportedExplanation || `Statutory tax schedules for ${scenarioTemplate.location.name} are currently under verification. Required gross salary cannot be determined without verified official tax brackets.`,
+        unsupportedExplanation: sampleOutcome.tax.unsupportedExplanation || `Required gross salary needs take-home pay, which LivWorthy shows only where verified tax tables are modelled; ${scenarioTemplate.location.name} living costs are shown instead.`,
         targetSavingsMonthly,
         requiredGrossAnnual: zeroMoney,
         requiredNetAnnual: zeroMoney,
@@ -11137,7 +11230,7 @@ var CapabilityResolver = class {
     } else {
       taxRuleVersion = "UNSUPPORTED-JURISDICTION";
       limitations.push(
-        `Statutory tax schedules for ${countryName} are in verification. Dedicated executable tax adapter is not yet available; tax calculations return TAX_CALCULATION_UNAVAILABLE.`
+        `Take-home pay for ${countryName} is not shown; LivWorthy publishes it only where verified tax tables are modelled.`
       );
     }
     return {
@@ -11946,7 +12039,7 @@ var enDictionary = {
     tabBudgetTracker: "Budget Tracker",
     tabRetirementTracker: "Retirement Tracker",
     tabRetireAbroad: "Retire Abroad",
-    tabGuides: "City Salary Intelligence Guides \u2192"
+    tabGuides: "City Guides \u2192"
   },
   calculator: {
     chooseCity: "1. Choose City / Location",
@@ -12000,7 +12093,7 @@ var enDictionary = {
     taxPending: "Tax calculation pending statutory verification.",
     shareSummaryTitle: "LivWorthy Financial Assessment",
     estimatedLivingCosts: "Estimated Living Costs",
-    benchmarkContext: "Benchmark statistical reference",
+    benchmarkContext: "Assumptions:",
     customizeAssumptions: "Customize Assumptions"
   },
   salaryNeeded: {
@@ -12055,10 +12148,10 @@ var enDictionary = {
     higherRealIncome: "{winner} offers {delta} higher real disposable income."
   },
   errors: {
-    TAX_CALCULATION_UNAVAILABLE: "Statutory tax rules for this year or location are not yet officially gazetted or verified. LivWorthy does not provide synthetic tax estimates.",
+    TAX_CALCULATION_UNAVAILABLE: "Take-home pay is shown only where verified tax tables are modelled. Living costs for this city are shown instead.",
     INVALID_SALARY: "Please enter a valid positive salary amount.",
     CITY_NOT_SUPPORTED: "The selected city is not currently configured in the database.",
-    DATA_STALE: "Underlying benchmark data is undergoing annual statutory audit.",
+    DATA_STALE: "Living-cost figures are estimates from the latest published benchmark for this city.",
     FX_UNAVAILABLE: "Foreign exchange rate service temporarily unavailable. Using last verified snapshot.",
     NETWORK_ERROR: "Network connection issue. Please retry your calculation."
   },
@@ -12068,7 +12161,7 @@ var enDictionary = {
     monthlyUpdates: "Get updated salary & cost-of-living data for your city every month",
     emailUpdatesAriaLabel: "Email address for monthly salary and cost-of-living updates",
     subscribe: "Subscribe",
-    subscribed: "Subscribed! Weekly updates will arrive in your inbox.",
+    subscribed: "Subscribed! Monthly updates will arrive in your inbox.",
     invalidEmail: "Please enter a valid email address.",
     subscribeFailed: "Subscription failed. Please try again.",
     followLivworthy: "Follow LivWorthy",
@@ -12364,7 +12457,7 @@ var esDictionary = {
     monthlyUpdates: "Recibe cada mes datos actualizados de salarios y coste de vida para tu ciudad",
     emailUpdatesAriaLabel: "Direcci\xF3n de correo para novedades mensuales de salarios y coste de vida",
     subscribe: "Suscribirse",
-    subscribed: "\xA1Suscripci\xF3n confirmada! Recibir\xE1s las novedades semanales en tu correo.",
+    subscribed: "\xA1Suscripci\xF3n confirmada! Recibir\xE1s las novedades mensuales en tu correo.",
     invalidEmail: "Introduce una direcci\xF3n de correo v\xE1lida.",
     subscribeFailed: "La suscripci\xF3n fall\xF3. Int\xE9ntalo de nuevo.",
     followLivworthy: "Sigue a LivWorthy",
@@ -12660,7 +12753,7 @@ var frDictionary = {
     monthlyUpdates: "Recevez chaque mois des donn\xE9es actualis\xE9es sur les salaires et le co\xFBt de la vie dans votre ville",
     emailUpdatesAriaLabel: "Adresse e-mail pour les mises \xE0 jour mensuelles sur les salaires et le co\xFBt de la vie",
     subscribe: "S'abonner",
-    subscribed: "Inscription confirm\xE9e ! Vous recevrez les mises \xE0 jour hebdomadaires dans votre bo\xEEte mail.",
+    subscribed: "Inscription confirm\xE9e ! Vous recevrez les mises \xE0 jour mensuelles dans votre bo\xEEte mail.",
     invalidEmail: "Veuillez saisir une adresse e-mail valide.",
     subscribeFailed: "L'inscription a \xE9chou\xE9. Veuillez r\xE9essayer.",
     followLivworthy: "Suivez LivWorthy",
@@ -12956,7 +13049,7 @@ var arDictionary = {
     monthlyUpdates: "\u0627\u062D\u0635\u0644 \u0639\u0644\u0649 \u0628\u064A\u0627\u0646\u0627\u062A \u0645\u062D\u062F\u062B\u0629 \u0639\u0646 \u0627\u0644\u0631\u0648\u0627\u062A\u0628 \u0648\u062A\u0643\u0644\u0641\u0629 \u0627\u0644\u0645\u0639\u064A\u0634\u0629 \u0641\u064A \u0645\u062F\u064A\u0646\u062A\u0643 \u0643\u0644 \u0634\u0647\u0631",
     emailUpdatesAriaLabel: "\u0639\u0646\u0648\u0627\u0646 \u0627\u0644\u0628\u0631\u064A\u062F \u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u064A \u0644\u062A\u062D\u062F\u064A\u062B\u0627\u062A \u0627\u0644\u0631\u0648\u0627\u062A\u0628 \u0648\u062A\u0643\u0644\u0641\u0629 \u0627\u0644\u0645\u0639\u064A\u0634\u0629 \u0627\u0644\u0634\u0647\u0631\u064A\u0629",
     subscribe: "\u0627\u0634\u062A\u0631\u0643",
-    subscribed: "\u062A\u0645 \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643! \u0633\u062A\u0635\u0644\u0643 \u0627\u0644\u062A\u062D\u062F\u064A\u062B\u0627\u062A \u0627\u0644\u0623\u0633\u0628\u0648\u0639\u064A\u0629 \u0625\u0644\u0649 \u0628\u0631\u064A\u062F\u0643 \u0627\u0644\u0648\u0627\u0631\u062F.",
+    subscribed: "\u062A\u0645 \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643! \u0633\u062A\u0635\u0644\u0643 \u0627\u0644\u062A\u062D\u062F\u064A\u062B\u0627\u062A \u0627\u0644\u0634\u0647\u0631\u064A\u0629 \u0625\u0644\u0649 \u0628\u0631\u064A\u062F\u0643 \u0627\u0644\u0648\u0627\u0631\u062F.",
     invalidEmail: "\u064A\u0631\u062C\u0649 \u0625\u062F\u062E\u0627\u0644 \u0639\u0646\u0648\u0627\u0646 \u0628\u0631\u064A\u062F \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u064A \u0635\u0627\u0644\u062D.",
     subscribeFailed: "\u0641\u0634\u0644 \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643. \u064A\u0631\u062C\u0649 \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629 \u0645\u0631\u0629 \u0623\u062E\u0631\u0649.",
     followLivworthy: "\u062A\u0627\u0628\u0639 LivWorthy",
@@ -13252,7 +13345,7 @@ var deDictionary = {
     monthlyUpdates: "Erhalten Sie jeden Monat aktualisierte Gehalts- und Lebenshaltungsdaten f\xFCr Ihre Stadt",
     emailUpdatesAriaLabel: "E-Mail-Adresse f\xFCr monatliche Updates zu Gehalt und Lebenshaltungskosten",
     subscribe: "Abonnieren",
-    subscribed: "Abonniert! Die w\xF6chentlichen Updates erhalten Sie in Ihr Postfach.",
+    subscribed: "Abonniert! Die monatlichen Updates erhalten Sie in Ihr Postfach.",
     invalidEmail: "Bitte geben Sie eine g\xFCltige E-Mail-Adresse ein.",
     subscribeFailed: "Das Abonnement ist fehlgeschlagen. Bitte versuchen Sie es erneut.",
     followLivworthy: "Folgen Sie LivWorthy",
@@ -13548,7 +13641,7 @@ var ptDictionary = {
     monthlyUpdates: "Receba todos os meses dados atualizados de sal\xE1rios e custo de vida da sua cidade",
     emailUpdatesAriaLabel: "Endere\xE7o de e-mail para atualiza\xE7\xF5es mensais de sal\xE1rios e custo de vida",
     subscribe: "Assinar",
-    subscribed: "Assinatura confirmada! As atualiza\xE7\xF5es semanais chegar\xE3o ao seu e-mail.",
+    subscribed: "Assinatura confirmada! As atualiza\xE7\xF5es mensais chegar\xE3o ao seu e-mail.",
     invalidEmail: "Insira um endere\xE7o de e-mail v\xE1lido.",
     subscribeFailed: "A assinatura falhou. Tente novamente.",
     followLivworthy: "Siga a LivWorthy",
@@ -13844,7 +13937,7 @@ var hiDictionary = {
     monthlyUpdates: "\u0939\u0930 \u092E\u0939\u0940\u0928\u0947 \u0905\u092A\u0928\u0947 \u0936\u0939\u0930 \u0915\u0947 \u0905\u092A\u0921\u0947\u091F\u0947\u0921 \u0935\u0947\u0924\u0928 \u0914\u0930 \u091C\u0940\u0935\u0928-\u092F\u093E\u092A\u0928 \u0932\u093E\u0917\u0924 \u0915\u0947 \u0906\u0902\u0915\u0921\u093C\u0947 \u092A\u093E\u090F\u0902",
     emailUpdatesAriaLabel: "\u092E\u093E\u0938\u093F\u0915 \u0935\u0947\u0924\u0928 \u0914\u0930 \u091C\u0940\u0935\u0928-\u092F\u093E\u092A\u0928 \u0932\u093E\u0917\u0924 \u0905\u092A\u0921\u0947\u091F \u0915\u0947 \u0932\u093F\u090F \u0908\u092E\u0947\u0932 \u092A\u0924\u093E",
     subscribe: "\u0938\u0926\u0938\u094D\u092F\u0924\u093E \u0932\u0947\u0902",
-    subscribed: "\u0938\u0926\u0938\u094D\u092F\u0924\u093E \u0939\u094B \u0917\u0908! \u0938\u093E\u092A\u094D\u0924\u093E\u0939\u093F\u0915 \u0905\u092A\u0921\u0947\u091F \u0906\u092A\u0915\u0947 \u0907\u0928\u092C\u0949\u0915\u094D\u0938 \u092E\u0947\u0902 \u0906\u090F\u0902\u0917\u0947\u0964",
+    subscribed: "\u0938\u0926\u0938\u094D\u092F\u0924\u093E \u0939\u094B \u0917\u0908! \u092E\u093E\u0938\u093F\u0915 \u0905\u092A\u0921\u0947\u091F \u0906\u092A\u0915\u0947 \u0907\u0928\u092C\u0949\u0915\u094D\u0938 \u092E\u0947\u0902 \u0906\u090F\u0902\u0917\u0947\u0964",
     invalidEmail: "\u0915\u0943\u092A\u092F\u093E \u090F\u0915 \u092E\u093E\u0928\u094D\u092F \u0908\u092E\u0947\u0932 \u092A\u0924\u093E \u0926\u0930\u094D\u091C \u0915\u0930\u0947\u0902\u0964",
     subscribeFailed: "\u0938\u0926\u0938\u094D\u092F\u0924\u093E \u0935\u093F\u092B\u0932 \u0930\u0939\u0940\u0964 \u0915\u0943\u092A\u092F\u093E \u092A\u0941\u0928\u0903 \u092A\u094D\u0930\u092F\u093E\u0938 \u0915\u0930\u0947\u0902\u0964",
     followLivworthy: "LivWorthy \u0915\u094B \u092B\u093C\u0949\u0932\u094B \u0915\u0930\u0947\u0902",
@@ -14140,7 +14233,7 @@ var urDictionary = {
     monthlyUpdates: "\u06C1\u0631 \u0645\u0627\u06C1 \u0627\u067E\u0646\u06D2 \u0634\u06C1\u0631 \u06A9\u06D2 \u062A\u0627\u0632\u06C1 \u062A\u0631\u06CC\u0646 \u062A\u0646\u062E\u0648\u0627\u06C1 \u0627\u0648\u0631 \u0644\u0627\u06AF\u062A\u0650 \u0632\u0646\u062F\u06AF\u06CC \u06A9\u06D2 \u0627\u0639\u062F\u0627\u062F \u0648 \u0634\u0645\u0627\u0631 \u062D\u0627\u0635\u0644 \u06A9\u0631\u06CC\u06BA",
     emailUpdatesAriaLabel: "\u0645\u0627\u06C1\u0627\u0646\u06C1 \u062A\u0646\u062E\u0648\u0627\u06C1 \u0627\u0648\u0631 \u0644\u0627\u06AF\u062A\u0650 \u0632\u0646\u062F\u06AF\u06CC \u06A9\u06CC \u0627\u067E\u0688\u06CC\u0679\u0633 \u06A9\u06D2 \u0644\u06CC\u06D2 \u0627\u06CC \u0645\u06CC\u0644 \u0627\u06CC\u0688\u0631\u06CC\u0633",
     subscribe: "\u0633\u0628\u0633\u06A9\u0631\u0627\u0626\u0628 \u06A9\u0631\u06CC\u06BA",
-    subscribed: "\u0633\u0628\u0633\u06A9\u0631\u0627\u0626\u0628 \u06C1\u0648 \u06AF\u06CC\u0627! \u06C1\u0641\u062A\u06C1 \u0648\u0627\u0631 \u0627\u067E\u0688\u06CC\u0679\u0633 \u0622\u067E \u06A9\u06D2 \u0627\u0646 \u0628\u0627\u06A9\u0633 \u0645\u06CC\u06BA \u0622\u0626\u06CC\u06BA \u06AF\u06CC\u06D4",
+    subscribed: "\u0633\u0628\u0633\u06A9\u0631\u0627\u0626\u0628 \u06C1\u0648 \u06AF\u06CC\u0627! \u0645\u0627\u06C1\u0627\u0646\u06C1 \u0627\u067E\u0688\u06CC\u0679\u0633 \u0622\u067E \u06A9\u06D2 \u0627\u0646 \u0628\u0627\u06A9\u0633 \u0645\u06CC\u06BA \u0622\u0626\u06CC\u06BA \u06AF\u06CC\u06D4",
     invalidEmail: "\u0628\u0631\u0627\u06C1 \u06A9\u0631\u0645 \u0627\u06CC\u06A9 \u062F\u0631\u0633\u062A \u0627\u06CC \u0645\u06CC\u0644 \u0627\u06CC\u0688\u0631\u06CC\u0633 \u062F\u0631\u062C \u06A9\u0631\u06CC\u06BA\u06D4",
     subscribeFailed: "\u0633\u0628\u0633\u06A9\u0631\u067E\u0634\u0646 \u0646\u0627\u06A9\u0627\u0645 \u0631\u06C1\u06CC\u06D4 \u0628\u0631\u0627\u06C1 \u06A9\u0631\u0645 \u062F\u0648\u0628\u0627\u0631\u06C1 \u06A9\u0648\u0634\u0634 \u06A9\u0631\u06CC\u06BA\u06D4",
     followLivworthy: "LivWorthy \u06A9\u0648 \u0641\u0627\u0644\u0648 \u06A9\u0631\u06CC\u06BA",
@@ -14436,7 +14529,7 @@ var zhDictionary = {
     monthlyUpdates: "\u6BCF\u6708\u83B7\u53D6\u60A8\u6240\u5728\u57CE\u5E02\u7684\u6700\u65B0\u85AA\u8D44\u548C\u751F\u6D3B\u6210\u672C\u6570\u636E",
     emailUpdatesAriaLabel: "\u7528\u4E8E\u63A5\u6536\u6BCF\u6708\u85AA\u8D44\u548C\u751F\u6D3B\u6210\u672C\u66F4\u65B0\u7684\u7535\u5B50\u90AE\u4EF6\u5730\u5740",
     subscribe: "\u8BA2\u9605",
-    subscribed: "\u8BA2\u9605\u6210\u529F\uFF01\u6BCF\u5468\u66F4\u65B0\u5C06\u53D1\u9001\u5230\u60A8\u7684\u6536\u4EF6\u7BB1\u3002",
+    subscribed: "\u8BA2\u9605\u6210\u529F\uFF01\u6BCF\u6708\u66F4\u65B0\u5C06\u53D1\u9001\u5230\u60A8\u7684\u6536\u4EF6\u7BB1\u3002",
     invalidEmail: "\u8BF7\u8F93\u5165\u6709\u6548\u7684\u7535\u5B50\u90AE\u4EF6\u5730\u5740\u3002",
     subscribeFailed: "\u8BA2\u9605\u5931\u8D25\u3002\u8BF7\u91CD\u8BD5\u3002",
     followLivworthy: "\u5173\u6CE8 LivWorthy",
@@ -14732,7 +14825,7 @@ var jaDictionary = {
     monthlyUpdates: "\u6BCE\u6708\u3001\u3042\u306A\u305F\u306E\u90FD\u5E02\u306E\u6700\u65B0\u306E\u7D66\u4E0E\u3068\u751F\u6D3B\u8CBB\u30C7\u30FC\u30BF\u3092\u53D7\u3051\u53D6\u308C\u307E\u3059",
     emailUpdatesAriaLabel: "\u6BCE\u6708\u306E\u7D66\u4E0E\u3068\u751F\u6D3B\u8CBB\u306E\u66F4\u65B0\u3092\u53D7\u3051\u53D6\u308B\u30E1\u30FC\u30EB\u30A2\u30C9\u30EC\u30B9",
     subscribe: "\u767B\u9332\u3059\u308B",
-    subscribed: "\u767B\u9332\u304C\u5B8C\u4E86\u3057\u307E\u3057\u305F\uFF01\u6BCE\u9031\u306E\u66F4\u65B0\u304C\u53D7\u4FE1\u30C8\u30EC\u30A4\u306B\u5C4A\u304D\u307E\u3059\u3002",
+    subscribed: "\u767B\u9332\u304C\u5B8C\u4E86\u3057\u307E\u3057\u305F\uFF01\u6BCE\u6708\u306E\u66F4\u65B0\u304C\u53D7\u4FE1\u30C8\u30EC\u30A4\u306B\u5C4A\u304D\u307E\u3059\u3002",
     invalidEmail: "\u6709\u52B9\u306A\u30E1\u30FC\u30EB\u30A2\u30C9\u30EC\u30B9\u3092\u5165\u529B\u3057\u3066\u304F\u3060\u3055\u3044\u3002",
     subscribeFailed: "\u767B\u9332\u306B\u5931\u6557\u3057\u307E\u3057\u305F\u3002\u3082\u3046\u4E00\u5EA6\u304A\u8A66\u3057\u304F\u3060\u3055\u3044\u3002",
     followLivworthy: "LivWorthy\u3092\u30D5\u30A9\u30ED\u30FC",
@@ -15020,7 +15113,7 @@ var itDictionary = {
     monthlyUpdates: "Ricevi ogni mese dati aggiornati su stipendi e costo della vita nella tua citt\xE0",
     emailUpdatesAriaLabel: "Indirizzo e-mail per gli aggiornamenti mensili su stipendi e costo della vita",
     subscribe: "Iscriviti",
-    subscribed: "Iscrizione completata! Gli aggiornamenti settimanali arriveranno nella tua casella e-mail.",
+    subscribed: "Iscrizione completata! Gli aggiornamenti mensili arriveranno nella tua casella e-mail.",
     invalidEmail: "Inserisci un indirizzo e-mail valido.",
     subscribeFailed: "Iscrizione non riuscita. Riprova.",
     followLivworthy: "Segui LivWorthy",
@@ -15316,7 +15409,7 @@ var nlDictionary = {
     monthlyUpdates: "Ontvang elke maand bijgewerkte salaris- en kosten-van-levensonderhoudgegevens voor uw stad",
     emailUpdatesAriaLabel: "E-mailadres voor maandelijkse updates over salaris en kosten van levensonderhoud",
     subscribe: "Abonneren",
-    subscribed: "Geabonneerd! De wekelijkse updates ontvangt u in uw inbox.",
+    subscribed: "Geabonneerd! De maandelijkse updates ontvangt u in uw inbox.",
     invalidEmail: "Voer een geldig e-mailadres in.",
     subscribeFailed: "Abonneren mislukt. Probeer het opnieuw.",
     followLivworthy: "Volg LivWorthy",
@@ -15612,7 +15705,7 @@ var fiDictionary = {
     monthlyUpdates: "Saat joka kuukausi p\xE4ivitetyt palkka- ja elinkustannustiedot kaupungistasi",
     emailUpdatesAriaLabel: "S\xE4hk\xF6postiosoite kuukausittaisia palkka- ja elinkustannusp\xE4ivityksi\xE4 varten",
     subscribe: "Tilaa",
-    subscribed: "Tilattu! Viikkop\xE4ivitykset saapuvat s\xE4hk\xF6postiisi.",
+    subscribed: "Tilattu! Kuukausittaiset p\xE4ivitykset saapuvat s\xE4hk\xF6postiisi.",
     invalidEmail: "Sy\xF6t\xE4 kelvollinen s\xE4hk\xF6postiosoite.",
     subscribeFailed: "Tilaus ep\xE4onnistui. Yrit\xE4 uudelleen.",
     followLivworthy: "Seuraa LivWorthy\xE4",
@@ -15908,7 +16001,7 @@ var koDictionary = {
     monthlyUpdates: "\uB9E4\uB2EC \uAC70\uC8FC \uB3C4\uC2DC\uC758 \uCD5C\uC2E0 \uAE09\uC5EC \uBC0F \uC0DD\uD65C\uBE44 \uB370\uC774\uD130\uB97C \uBC1B\uC544\uBCF4\uC138\uC694",
     emailUpdatesAriaLabel: "\uC6D4\uAC04 \uAE09\uC5EC \uBC0F \uC0DD\uD65C\uBE44 \uC5C5\uB370\uC774\uD2B8\uB97C \uBC1B\uC744 \uC774\uBA54\uC77C \uC8FC\uC18C",
     subscribe: "\uAD6C\uB3C5\uD558\uAE30",
-    subscribed: "\uAD6C\uB3C5\uC774 \uC644\uB8CC\uB418\uC5C8\uC2B5\uB2C8\uB2E4! \uC8FC\uAC04 \uC5C5\uB370\uC774\uD2B8\uAC00 \uBC1B\uC740\uD3B8\uC9C0\uD568\uC73C\uB85C \uC804\uC1A1\uB429\uB2C8\uB2E4.",
+    subscribed: "\uAD6C\uB3C5\uC774 \uC644\uB8CC\uB418\uC5C8\uC2B5\uB2C8\uB2E4! \uC6D4\uAC04 \uC5C5\uB370\uC774\uD2B8\uAC00 \uBC1B\uC740\uD3B8\uC9C0\uD568\uC73C\uB85C \uC804\uC1A1\uB429\uB2C8\uB2E4.",
     invalidEmail: "\uC720\uD6A8\uD55C \uC774\uBA54\uC77C \uC8FC\uC18C\uB97C \uC785\uB825\uD558\uC138\uC694.",
     subscribeFailed: "\uAD6C\uB3C5\uC5D0 \uC2E4\uD328\uD588\uC2B5\uB2C8\uB2E4. \uB2E4\uC2DC \uC2DC\uB3C4\uD574 \uC8FC\uC138\uC694.",
     followLivworthy: "LivWorthy \uD314\uB85C\uC6B0\uD558\uAE30",
@@ -16196,7 +16289,7 @@ var ruDictionary = {
     monthlyUpdates: "\u041F\u043E\u043B\u0443\u0447\u0430\u0439\u0442\u0435 \u043A\u0430\u0436\u0434\u044B\u0439 \u043C\u0435\u0441\u044F\u0446 \u043E\u0431\u043D\u043E\u0432\u043B\u0451\u043D\u043D\u044B\u0435 \u0434\u0430\u043D\u043D\u044B\u0435 \u043E \u0437\u0430\u0440\u043F\u043B\u0430\u0442\u0430\u0445 \u0438 \u0441\u0442\u043E\u0438\u043C\u043E\u0441\u0442\u0438 \u0436\u0438\u0437\u043D\u0438 \u0432 \u0432\u0430\u0448\u0435\u043C \u0433\u043E\u0440\u043E\u0434\u0435",
     emailUpdatesAriaLabel: "\u0410\u0434\u0440\u0435\u0441 \u044D\u043B\u0435\u043A\u0442\u0440\u043E\u043D\u043D\u043E\u0439 \u043F\u043E\u0447\u0442\u044B \u0434\u043B\u044F \u0435\u0436\u0435\u043C\u0435\u0441\u044F\u0447\u043D\u044B\u0445 \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0439 \u043E \u0437\u0430\u0440\u043F\u043B\u0430\u0442\u0430\u0445 \u0438 \u0441\u0442\u043E\u0438\u043C\u043E\u0441\u0442\u0438 \u0436\u0438\u0437\u043D\u0438",
     subscribe: "\u041F\u043E\u0434\u043F\u0438\u0441\u0430\u0442\u044C\u0441\u044F",
-    subscribed: "\u041F\u043E\u0434\u043F\u0438\u0441\u043A\u0430 \u043E\u0444\u043E\u0440\u043C\u043B\u0435\u043D\u0430! \u0415\u0436\u0435\u043D\u0435\u0434\u0435\u043B\u044C\u043D\u044B\u0435 \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F \u0431\u0443\u0434\u0443\u0442 \u043F\u0440\u0438\u0445\u043E\u0434\u0438\u0442\u044C \u043D\u0430 \u0432\u0430\u0448\u0443 \u043F\u043E\u0447\u0442\u0443.",
+    subscribed: "\u041F\u043E\u0434\u043F\u0438\u0441\u043A\u0430 \u043E\u0444\u043E\u0440\u043C\u043B\u0435\u043D\u0430! \u0415\u0436\u0435\u043C\u0435\u0441\u044F\u0447\u043D\u044B\u0435 \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F \u0431\u0443\u0434\u0443\u0442 \u043F\u0440\u0438\u0445\u043E\u0434\u0438\u0442\u044C \u043D\u0430 \u0432\u0430\u0448\u0443 \u043F\u043E\u0447\u0442\u0443.",
     invalidEmail: "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0442\u0435\u043B\u044C\u043D\u044B\u0439 \u0430\u0434\u0440\u0435\u0441 \u044D\u043B\u0435\u043A\u0442\u0440\u043E\u043D\u043D\u043E\u0439 \u043F\u043E\u0447\u0442\u044B.",
     subscribeFailed: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043E\u0444\u043E\u0440\u043C\u0438\u0442\u044C \u043F\u043E\u0434\u043F\u0438\u0441\u043A\u0443. \u041F\u043E\u043F\u0440\u043E\u0431\u0443\u0439\u0442\u0435 \u0435\u0449\u0451 \u0440\u0430\u0437.",
     followLivworthy: "\u041F\u043E\u0434\u043F\u0438\u0448\u0438\u0442\u0435\u0441\u044C \u043D\u0430 LivWorthy",
@@ -16492,7 +16585,7 @@ var trDictionary = {
     monthlyUpdates: "\u015Eehriniz i\xE7in g\xFCncel maa\u015F ve ya\u015Fam maliyeti verilerini her ay al\u0131n",
     emailUpdatesAriaLabel: "Ayl\u0131k maa\u015F ve ya\u015Fam maliyeti g\xFCncellemeleri i\xE7in e-posta adresi",
     subscribe: "Abone olun",
-    subscribed: "Abone oldunuz! Haftal\u0131k g\xFCncellemeler gelen kutunuza g\xF6nderilecektir.",
+    subscribed: "Abone oldunuz! Ayl\u0131k g\xFCncellemeler gelen kutunuza g\xF6nderilecektir.",
     invalidEmail: "L\xFCtfen ge\xE7erli bir e-posta adresi girin.",
     subscribeFailed: "Abonelik ba\u015Far\u0131s\u0131z oldu. L\xFCtfen tekrar deneyin.",
     followLivworthy: "LivWorthy'yi takip edin",
@@ -16780,7 +16873,7 @@ var plDictionary = {
     monthlyUpdates: "Otrzymuj co miesi\u0105c aktualne dane o wynagrodzeniach i kosztach \u017Cycia w swoim mie\u015Bcie",
     emailUpdatesAriaLabel: "Adres e-mail do comiesi\u0119cznych aktualizacji o wynagrodzeniach i kosztach \u017Cycia",
     subscribe: "Zapisz si\u0119",
-    subscribed: "Zapisano! Cotygodniowe aktualizacje b\u0119d\u0105 trafia\u0107 na Twoj\u0105 skrzynk\u0119.",
+    subscribed: "Zapisano! Miesi\u0119czne aktualizacje b\u0119d\u0105 trafia\u0107 na Twoj\u0105 skrzynk\u0119.",
     invalidEmail: "Wprowad\u017A prawid\u0142owy adres e-mail.",
     subscribeFailed: "Zapis nie powi\xF3d\u0142 si\u0119. Spr\xF3buj ponownie.",
     followLivworthy: "Obserwuj LivWorthy",
@@ -17068,7 +17161,7 @@ var idDictionary = {
     monthlyUpdates: "Dapatkan data gaji & biaya hidup terbaru untuk kota Anda setiap bulan",
     emailUpdatesAriaLabel: "Alamat email untuk pembaruan gaji dan biaya hidup bulanan",
     subscribe: "Berlangganan",
-    subscribed: "Berhasil berlangganan! Pembaruan mingguan akan dikirim ke kotak masuk Anda.",
+    subscribed: "Berhasil berlangganan! Pembaruan bulanan akan dikirim ke kotak masuk Anda.",
     invalidEmail: "Masukkan alamat email yang valid.",
     subscribeFailed: "Langganan gagal. Silakan coba lagi.",
     followLivworthy: "Ikuti LivWorthy",
@@ -17356,7 +17449,7 @@ var viDictionary = {
     monthlyUpdates: "Nh\u1EADn d\u1EEF li\u1EC7u l\u01B0\u01A1ng v\xE0 chi ph\xED sinh ho\u1EA1t c\u1EADp nh\u1EADt cho th\xE0nh ph\u1ED1 c\u1EE7a b\u1EA1n m\u1ED7i th\xE1ng",
     emailUpdatesAriaLabel: "\u0110\u1ECBa ch\u1EC9 email \u0111\u1EC3 nh\u1EADn c\u1EADp nh\u1EADt h\xE0ng th\xE1ng v\u1EC1 l\u01B0\u01A1ng v\xE0 chi ph\xED sinh ho\u1EA1t",
     subscribe: "\u0110\u0103ng k\xFD",
-    subscribed: "\u0110\xE3 \u0111\u0103ng k\xFD! B\u1EA3n c\u1EADp nh\u1EADt h\xE0ng tu\u1EA7n s\u1EBD \u0111\u01B0\u1EE3c g\u1EEDi \u0111\u1EBFn h\u1ED9p th\u01B0 c\u1EE7a b\u1EA1n.",
+    subscribed: "\u0110\xE3 \u0111\u0103ng k\xFD! B\u1EA3n c\u1EADp nh\u1EADt h\xE0ng th\xE1ng s\u1EBD \u0111\u01B0\u1EE3c g\u1EEDi \u0111\u1EBFn h\u1ED9p th\u01B0 c\u1EE7a b\u1EA1n.",
     invalidEmail: "Vui l\xF2ng nh\u1EADp \u0111\u1ECBa ch\u1EC9 email h\u1EE3p l\u1EC7.",
     subscribeFailed: "\u0110\u0103ng k\xFD th\u1EA5t b\u1EA1i. Vui l\xF2ng th\u1EED l\u1EA1i.",
     followLivworthy: "Theo d\xF5i LivWorthy",
@@ -17644,7 +17737,7 @@ var bnDictionary = {
     monthlyUpdates: "\u09AA\u09CD\u09B0\u09A4\u09BF \u09AE\u09BE\u09B8\u09C7 \u0986\u09AA\u09A8\u09BE\u09B0 \u09B6\u09B9\u09B0\u09C7\u09B0 \u09B9\u09BE\u09B2\u09A8\u09BE\u0997\u09BE\u09A6 \u09AC\u09C7\u09A4\u09A8 \u0993 \u099C\u09C0\u09AC\u09A8\u09AF\u09BE\u09A4\u09CD\u09B0\u09BE\u09B0 \u0996\u09B0\u099A\u09C7\u09B0 \u09A4\u09A5\u09CD\u09AF \u09AA\u09BE\u09A8",
     emailUpdatesAriaLabel: "\u09AE\u09BE\u09B8\u09BF\u0995 \u09AC\u09C7\u09A4\u09A8 \u0993 \u099C\u09C0\u09AC\u09A8\u09AF\u09BE\u09A4\u09CD\u09B0\u09BE\u09B0 \u0996\u09B0\u099A\u09C7\u09B0 \u0986\u09AA\u09A1\u09C7\u099F\u09C7\u09B0 \u099C\u09A8\u09CD\u09AF \u0987\u09AE\u09C7\u09B2 \u09A0\u09BF\u0995\u09BE\u09A8\u09BE",
     subscribe: "\u09B8\u09BE\u09AC\u09B8\u09CD\u0995\u09CD\u09B0\u09BE\u0987\u09AC \u0995\u09B0\u09C1\u09A8",
-    subscribed: "\u09B8\u09BE\u09AC\u09B8\u09CD\u0995\u09CD\u09B0\u09BE\u0987\u09AC \u09B9\u09AF\u09BC\u09C7\u099B\u09C7! \u09B8\u09BE\u09AA\u09CD\u09A4\u09BE\u09B9\u09BF\u0995 \u0986\u09AA\u09A1\u09C7\u099F \u0986\u09AA\u09A8\u09BE\u09B0 \u0987\u09A8\u09AC\u0995\u09CD\u09B8\u09C7 \u09AA\u09CC\u0981\u099B\u09BE\u09AC\u09C7\u0964",
+    subscribed: "\u09B8\u09BE\u09AC\u09B8\u09CD\u0995\u09CD\u09B0\u09BE\u0987\u09AC \u09B9\u09AF\u09BC\u09C7\u099B\u09C7! \u09AE\u09BE\u09B8\u09BF\u0995 \u0986\u09AA\u09A1\u09C7\u099F \u0986\u09AA\u09A8\u09BE\u09B0 \u0987\u09A8\u09AC\u0995\u09CD\u09B8\u09C7 \u09AA\u09CC\u0981\u099B\u09BE\u09AC\u09C7\u0964",
     invalidEmail: "\u0985\u09A8\u09C1\u0997\u09CD\u09B0\u09B9 \u0995\u09B0\u09C7 \u098F\u0995\u099F\u09BF \u09AC\u09C8\u09A7 \u0987\u09AE\u09C7\u09B2 \u09A0\u09BF\u0995\u09BE\u09A8\u09BE \u09B2\u09BF\u0996\u09C1\u09A8\u0964",
     subscribeFailed: "\u09B8\u09BE\u09AC\u09B8\u09CD\u0995\u09CD\u09B0\u09BF\u09AA\u09B6\u09A8 \u09AC\u09CD\u09AF\u09B0\u09CD\u09A5 \u09B9\u09AF\u09BC\u09C7\u099B\u09C7\u0964 \u0985\u09A8\u09C1\u0997\u09CD\u09B0\u09B9 \u0995\u09B0\u09C7 \u0986\u09AC\u09BE\u09B0 \u099A\u09C7\u09B7\u09CD\u099F\u09BE \u0995\u09B0\u09C1\u09A8\u0964",
     followLivworthy: "LivWorthy \u09AB\u09B2\u09CB \u0995\u09B0\u09C1\u09A8",
@@ -17932,7 +18025,7 @@ var paDictionary = {
     monthlyUpdates: "\u0A39\u0A30 \u0A2E\u0A39\u0A40\u0A28\u0A47 \u0A06\u0A2A\u0A23\u0A47 \u0A38\u0A3C\u0A39\u0A3F\u0A30 \u0A32\u0A08 \u0A05\u0A71\u0A2A\u0A21\u0A47\u0A1F \u0A15\u0A40\u0A24\u0A47 \u0A24\u0A28\u0A16\u0A3E\u0A39 \u0A05\u0A24\u0A47 \u0A30\u0A39\u0A3F\u0A23-\u0A38\u0A39\u0A3F\u0A23 \u0A26\u0A40 \u0A32\u0A3E\u0A17\u0A24 \u0A26\u0A47 \u0A05\u0A70\u0A15\u0A5C\u0A47 \u0A2A\u0A4D\u0A30\u0A3E\u0A2A\u0A24 \u0A15\u0A30\u0A4B",
     emailUpdatesAriaLabel: "\u0A2E\u0A3E\u0A38\u0A3F\u0A15 \u0A24\u0A28\u0A16\u0A3E\u0A39 \u0A05\u0A24\u0A47 \u0A30\u0A39\u0A3F\u0A23-\u0A38\u0A39\u0A3F\u0A23 \u0A26\u0A40 \u0A32\u0A3E\u0A17\u0A24 \u0A05\u0A71\u0A2A\u0A21\u0A47\u0A1F \u0A32\u0A08 \u0A08\u0A2E\u0A47\u0A32 \u0A2A\u0A24\u0A3E",
     subscribe: "\u0A38\u0A2C\u0A38\u0A15\u0A4D\u0A30\u0A3E\u0A08\u0A2C \u0A15\u0A30\u0A4B",
-    subscribed: "\u0A38\u0A2C\u0A38\u0A15\u0A4D\u0A30\u0A3E\u0A08\u0A2C \u0A39\u0A4B \u0A17\u0A3F\u0A06! \u0A39\u0A2B\u0A3C\u0A24\u0A3E\u0A35\u0A3E\u0A30\u0A40 \u0A05\u0A71\u0A2A\u0A21\u0A47\u0A1F \u0A24\u0A41\u0A39\u0A3E\u0A21\u0A47 \u0A07\u0A28\u0A2C\u0A3E\u0A15\u0A38 \u0A35\u0A3F\u0A71\u0A1A \u0A06\u0A09\u0A23\u0A17\u0A47\u0964",
+    subscribed: "\u0A38\u0A2C\u0A38\u0A15\u0A4D\u0A30\u0A3E\u0A08\u0A2C \u0A39\u0A4B \u0A17\u0A3F\u0A06! \u0A2E\u0A39\u0A40\u0A28\u0A3E\u0A35\u0A3E\u0A30 \u0A05\u0A71\u0A2A\u0A21\u0A47\u0A1F \u0A24\u0A41\u0A39\u0A3E\u0A21\u0A47 \u0A07\u0A28\u0A2C\u0A3E\u0A15\u0A38 \u0A35\u0A3F\u0A71\u0A1A \u0A06\u0A09\u0A23\u0A17\u0A47\u0964",
     invalidEmail: "\u0A15\u0A3F\u0A30\u0A2A\u0A3E \u0A15\u0A30\u0A15\u0A47 \u0A07\u0A71\u0A15 \u0A35\u0A48\u0A27 \u0A08\u0A2E\u0A47\u0A32 \u0A2A\u0A24\u0A3E \u0A26\u0A30\u0A1C \u0A15\u0A30\u0A4B\u0964",
     subscribeFailed: "\u0A38\u0A2C\u0A38\u0A15\u0A4D\u0A30\u0A3F\u0A2A\u0A38\u0A3C\u0A28 \u0A05\u0A38\u0A2B\u0A32 \u0A30\u0A39\u0A40\u0964 \u0A15\u0A3F\u0A30\u0A2A\u0A3E \u0A15\u0A30\u0A15\u0A47 \u0A26\u0A41\u0A2C\u0A3E\u0A30\u0A3E \u0A15\u0A4B\u0A38\u0A3C\u0A3F\u0A38\u0A3C \u0A15\u0A30\u0A4B\u0964",
     followLivworthy: "LivWorthy \u0A28\u0A42\u0A70 \u0A2B\u0A3E\u0A32\u0A4B \u0A15\u0A30\u0A4B",
@@ -18220,7 +18313,7 @@ var msDictionary = {
     monthlyUpdates: "Dapatkan data gaji & kos sara hidup terkini untuk bandar anda setiap bulan",
     emailUpdatesAriaLabel: "Alamat e-mel untuk kemas kini gaji dan kos sara hidup bulanan",
     subscribe: "Langgan",
-    subscribed: "Berjaya melanggan! Kemas kini mingguan akan dihantar ke peti masuk anda.",
+    subscribed: "Berjaya melanggan! Kemas kini bulanan akan dihantar ke peti masuk anda.",
     invalidEmail: "Sila masukkan alamat e-mel yang sah.",
     subscribeFailed: "Langganan gagal. Sila cuba lagi.",
     followLivworthy: "Ikuti LivWorthy",
@@ -18508,7 +18601,7 @@ var thDictionary = {
     monthlyUpdates: "\u0E23\u0E31\u0E1A\u0E02\u0E49\u0E2D\u0E21\u0E39\u0E25\u0E40\u0E07\u0E34\u0E19\u0E40\u0E14\u0E37\u0E2D\u0E19\u0E41\u0E25\u0E30\u0E04\u0E48\u0E32\u0E04\u0E23\u0E2D\u0E07\u0E0A\u0E35\u0E1E\u0E25\u0E48\u0E32\u0E2A\u0E38\u0E14\u0E2A\u0E33\u0E2B\u0E23\u0E31\u0E1A\u0E40\u0E21\u0E37\u0E2D\u0E07\u0E02\u0E2D\u0E07\u0E04\u0E38\u0E13\u0E17\u0E38\u0E01\u0E40\u0E14\u0E37\u0E2D\u0E19",
     emailUpdatesAriaLabel: "\u0E17\u0E35\u0E48\u0E2D\u0E22\u0E39\u0E48\u0E2D\u0E35\u0E40\u0E21\u0E25\u0E2A\u0E33\u0E2B\u0E23\u0E31\u0E1A\u0E01\u0E32\u0E23\u0E2D\u0E31\u0E1B\u0E40\u0E14\u0E15\u0E40\u0E07\u0E34\u0E19\u0E40\u0E14\u0E37\u0E2D\u0E19\u0E41\u0E25\u0E30\u0E04\u0E48\u0E32\u0E04\u0E23\u0E2D\u0E07\u0E0A\u0E35\u0E1E\u0E23\u0E32\u0E22\u0E40\u0E14\u0E37\u0E2D\u0E19",
     subscribe: "\u0E2A\u0E21\u0E31\u0E04\u0E23\u0E23\u0E31\u0E1A\u0E02\u0E49\u0E2D\u0E21\u0E39\u0E25",
-    subscribed: "\u0E2A\u0E21\u0E31\u0E04\u0E23\u0E40\u0E23\u0E35\u0E22\u0E1A\u0E23\u0E49\u0E2D\u0E22! \u0E01\u0E32\u0E23\u0E2D\u0E31\u0E1B\u0E40\u0E14\u0E15\u0E23\u0E32\u0E22\u0E2A\u0E31\u0E1B\u0E14\u0E32\u0E2B\u0E4C\u0E08\u0E30\u0E16\u0E39\u0E01\u0E2A\u0E48\u0E07\u0E44\u0E1B\u0E22\u0E31\u0E07\u0E01\u0E25\u0E48\u0E2D\u0E07\u0E08\u0E14\u0E2B\u0E21\u0E32\u0E22\u0E02\u0E2D\u0E07\u0E04\u0E38\u0E13",
+    subscribed: "\u0E2A\u0E21\u0E31\u0E04\u0E23\u0E40\u0E23\u0E35\u0E22\u0E1A\u0E23\u0E49\u0E2D\u0E22! \u0E01\u0E32\u0E23\u0E2D\u0E31\u0E1B\u0E40\u0E14\u0E15\u0E23\u0E32\u0E22\u0E40\u0E14\u0E37\u0E2D\u0E19\u0E08\u0E30\u0E16\u0E39\u0E01\u0E2A\u0E48\u0E07\u0E44\u0E1B\u0E22\u0E31\u0E07\u0E01\u0E25\u0E48\u0E2D\u0E07\u0E08\u0E14\u0E2B\u0E21\u0E32\u0E22\u0E02\u0E2D\u0E07\u0E04\u0E38\u0E13",
     invalidEmail: "\u0E42\u0E1B\u0E23\u0E14\u0E1B\u0E49\u0E2D\u0E19\u0E17\u0E35\u0E48\u0E2D\u0E22\u0E39\u0E48\u0E2D\u0E35\u0E40\u0E21\u0E25\u0E17\u0E35\u0E48\u0E16\u0E39\u0E01\u0E15\u0E49\u0E2D\u0E07",
     subscribeFailed: "\u0E01\u0E32\u0E23\u0E2A\u0E21\u0E31\u0E04\u0E23\u0E44\u0E21\u0E48\u0E2A\u0E33\u0E40\u0E23\u0E47\u0E08 \u0E42\u0E1B\u0E23\u0E14\u0E25\u0E2D\u0E07\u0E2D\u0E35\u0E01\u0E04\u0E23\u0E31\u0E49\u0E07",
     followLivworthy: "\u0E15\u0E34\u0E14\u0E15\u0E32\u0E21 LivWorthy",
@@ -18796,7 +18889,7 @@ var tlDictionary = {
     monthlyUpdates: "Kumuha ng updated na datos ng sahod at cost of living para sa iyong lungsod bawat buwan",
     emailUpdatesAriaLabel: "Email address para sa buwanang update ng sahod at cost of living",
     subscribe: "Mag-subscribe",
-    subscribed: "Naka-subscribe na! Darating ang lingguhang update sa iyong inbox.",
+    subscribed: "Naka-subscribe na! Darating ang buwanang update sa iyong inbox.",
     invalidEmail: "Pakilagay ng wastong email address.",
     subscribeFailed: "Nabigo ang subscription. Pakisubukang muli.",
     followLivworthy: "I-follow ang LivWorthy",

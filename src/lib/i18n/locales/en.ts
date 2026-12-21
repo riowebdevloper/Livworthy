@@ -183,7 +183,7 @@ export const enDictionary: I18nDictionary = {
     monthlyUpdates: 'Get updated salary & cost-of-living data for your city every month',
     emailUpdatesAriaLabel: 'Email address for monthly salary and cost-of-living updates',
     subscribe: 'Subscribe',
-    subscribed: 'Subscribed! Weekly updates will arrive in your inbox.',
+    subscribed: 'Subscribed! Monthly updates will arrive in your inbox.',
     invalidEmail: 'Please enter a valid email address.',
     subscribeFailed: 'Subscription failed. Please try again.',
     followLivworthy: 'Follow LivWorthy',

@@ -165,7 +165,7 @@ export const tlDictionary: I18nDictionary = {
     monthlyUpdates: 'Kumuha ng updated na datos ng sahod at cost of living para sa iyong lungsod bawat buwan',
     emailUpdatesAriaLabel: 'Email address para sa buwanang update ng sahod at cost of living',
     subscribe: 'Mag-subscribe',
-    subscribed: 'Naka-subscribe na! Darating ang lingguhang update sa iyong inbox.',
+    subscribed: 'Naka-subscribe na! Darating ang buwanang update sa iyong inbox.',
     invalidEmail: 'Pakilagay ng wastong email address.',
     subscribeFailed: 'Nabigo ang subscription. Pakisubukang muli.',
     followLivworthy: 'I-follow ang LivWorthy',

@@ -41,7 +41,7 @@ export const PLATFORM_IDENTITY = {
   zeroAiMathPolicy:
     'Tax calculations are executed by deterministic code operating on official statutory tables. Cost-of-living baskets are LivWorthy modeled estimates (labelled as such, with per-category sources where available) and currency conversion uses a dated FX snapshot.',
   privacyCommitment:
-    'No account is required for calculations, and salary scenarios are processed in your browser or ephemerally rather than saved to a user profile. We do collect an email address when you explicitly subscribe to the weekly newsletter or write to us, and — only with the consent described in our Privacy and Cookie Policies — analytics and advertising partners such as Google and Microsoft may set cookies or similar identifiers.',
+    'No account is required for calculations, and salary scenarios are processed in your browser or ephemerally rather than saved to a user profile. We do collect an email address when you explicitly subscribe to the monthly newsletter or write to us, and — only with the consent described in our Privacy and Cookie Policies — analytics and advertising partners such as Google and Microsoft may set cookies or similar identifiers.',
 };
 
 export const CORE_GLOSSARY: GlossaryTerm[] = [

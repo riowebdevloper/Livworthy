@@ -183,7 +183,7 @@ export const deDictionary: I18nDictionary = {
     monthlyUpdates: 'Erhalten Sie jeden Monat aktualisierte Gehalts- und Lebenshaltungsdaten für Ihre Stadt',
     emailUpdatesAriaLabel: 'E-Mail-Adresse für monatliche Updates zu Gehalt und Lebenshaltungskosten',
     subscribe: 'Abonnieren',
-    subscribed: 'Abonniert! Die wöchentlichen Updates erhalten Sie in Ihr Postfach.',
+    subscribed: 'Abonniert! Die monatlichen Updates erhalten Sie in Ihr Postfach.',
     invalidEmail: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
     subscribeFailed: 'Das Abonnement ist fehlgeschlagen. Bitte versuchen Sie es erneut.',
     followLivworthy: 'Folgen Sie LivWorthy',

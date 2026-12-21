@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T02:22:26.276Z",
+  "generatedAt": "2026-12-21T03:00:37.419Z",
   "auditPolicy": {
     "currentThresholdMonths": 18,
     "agingThresholdMonths": 30,
@@ -13,10 +13,9 @@
     "staleCount": 0,
     "unknownCount": 0,
     "currentPercent": 17,
-    "totalEvidenceSources": 144,
+    "totalEvidenceSources": 168,
     "activeTaxYears": [
-      2026,
-      2027
+      2026
     ],
     "latestVerifiedTaxYear": 2026,
     "pendingTaxYears": [
@@ -34,7 +33,7 @@
       "currency": "USD",
       "sourceDate": "2026-01",
       "freshnessStatus": "CURRENT",
-      "evidenceSourceId": "us-hud-nyc-fmr-2026"
+      "evidenceSourceId": "us-hud-nyc-fmr-fy2027"
     },
     {
       "cityId": "sf",
@@ -1463,6 +1462,198 @@
       "effectiveDate": "2025-01-01",
       "verifiedAt": "2026-12-11",
       "jurisdiction": "Germany / Berlin"
+    },
+    {
+      "id": "us-hud-fmr-fy2027",
+      "organization": "U.S. Department of Housing and Urban Development (HUD)",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2026-10-01",
+      "verifiedAt": "2026-12-11",
+      "jurisdiction": "United States (metro FMR areas)"
+    },
+    {
+      "id": "us-pa-tax-2027",
+      "organization": "Pennsylvania Department of Revenue",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2027-01-01",
+      "verifiedAt": "2026-12-11",
+      "jurisdiction": "Pennsylvania"
+    },
+    {
+      "id": "us-nc-tax-2027",
+      "organization": "North Carolina General Assembly",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2027-01-01",
+      "verifiedAt": "2026-12-11",
+      "jurisdiction": "North Carolina"
+    },
+    {
+      "id": "us-az-tax-2027",
+      "organization": "Arizona Department of Revenue",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2027-01-01",
+      "verifiedAt": "2026-12-11",
+      "jurisdiction": "Arizona"
+    },
+    {
+      "id": "us-co-tax-2027",
+      "organization": "State of Colorado (Amendment 87) / Colorado Department of Revenue",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2027-01-01",
+      "verifiedAt": "2026-12-11",
+      "jurisdiction": "Colorado"
+    },
+    {
+      "id": "us-ga-tax-2026",
+      "organization": "State of Georgia",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2026-01-01",
+      "verifiedAt": "2026-12-11",
+      "jurisdiction": "Georgia"
+    },
+    {
+      "id": "us-va-tax-2027",
+      "organization": "Commonwealth of Virginia",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2027-01-01",
+      "verifiedAt": "2026-12-11",
+      "jurisdiction": "Virginia"
+    },
+    {
+      "id": "us-nj-tax-2027",
+      "organization": "New Jersey Division of Taxation / NJ Department of Labor & Workforce Development",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2027-01-01",
+      "verifiedAt": "2026-12-12",
+      "jurisdiction": "New Jersey"
+    },
+    {
+      "id": "us-oh-tax-2026",
+      "organization": "State of Ohio (Ohio Revised Code §5747.02, HB 96)",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2026-01-01",
+      "verifiedAt": "2026-12-12",
+      "jurisdiction": "Ohio"
+    },
+    {
+      "id": "us-mi-tax-2026",
+      "organization": "Michigan Department of Treasury",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2026-01-01",
+      "verifiedAt": "2026-12-12",
+      "jurisdiction": "Michigan"
+    },
+    {
+      "id": "us-or-tax-2026",
+      "organization": "Oregon Department of Revenue / Oregon Employment Department / Oregon Bureau of Labor and Industries",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2026-01-01",
+      "verifiedAt": "2026-12-12",
+      "jurisdiction": "Oregon"
+    },
+    {
+      "id": "us-hud-nyc-fmr-fy2027",
+      "organization": "U.S. Department of Housing and Urban Development (HUD)",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2026-10-01",
+      "verifiedAt": "2026-12-14",
+      "jurisdiction": "New York City Metro Area"
+    },
+    {
+      "id": "us-hud-sf-fmr-fy2027",
+      "organization": "U.S. Department of Housing and Urban Development (HUD)",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2026-10-01",
+      "verifiedAt": "2026-12-14",
+      "jurisdiction": "San Francisco Metro Area"
+    },
+    {
+      "id": "us-hud-la-fmr-fy2027",
+      "organization": "U.S. Department of Housing and Urban Development (HUD)",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2026-10-01",
+      "verifiedAt": "2026-12-14",
+      "jurisdiction": "Los Angeles Metro Area"
+    },
+    {
+      "id": "us-hud-seattle-fmr-fy2027",
+      "organization": "U.S. Department of Housing and Urban Development (HUD)",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2026-10-01",
+      "verifiedAt": "2026-12-14",
+      "jurisdiction": "Seattle Metro Area"
+    },
+    {
+      "id": "us-hud-austin-fmr-fy2027",
+      "organization": "U.S. Department of Housing and Urban Development (HUD)",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2026-10-01",
+      "verifiedAt": "2026-12-14",
+      "jurisdiction": "Austin Metro Area"
+    },
+    {
+      "id": "us-hud-chicago-fmr-fy2027",
+      "organization": "U.S. Department of Housing and Urban Development (HUD)",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2026-10-01",
+      "verifiedAt": "2026-12-14",
+      "jurisdiction": "Chicago Metro Area"
+    },
+    {
+      "id": "us-hud-miami-fmr-fy2027",
+      "organization": "U.S. Department of Housing and Urban Development (HUD)",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2026-10-01",
+      "verifiedAt": "2026-12-14",
+      "jurisdiction": "Miami Metro Area"
+    },
+    {
+      "id": "us-hud-boston-fmr-fy2027",
+      "organization": "U.S. Department of Housing and Urban Development (HUD)",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2026-10-01",
+      "verifiedAt": "2026-12-14",
+      "jurisdiction": "Boston Metro Area"
+    },
+    {
+      "id": "us-hud-dc-fmr-fy2027",
+      "organization": "U.S. Department of Housing and Urban Development (HUD)",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2026-10-01",
+      "verifiedAt": "2026-12-14",
+      "jurisdiction": "Washington DC Metro Area"
+    },
+    {
+      "id": "ca-cmhc-vancouver-rental-2026-10",
+      "organization": "Canada Mortgage and Housing Corporation (CMHC)",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2026-10-01",
+      "verifiedAt": "2026-12-14",
+      "jurisdiction": "Canada / Vancouver CMA"
+    },
+    {
+      "id": "au-homes-victoria-rental-report-2026q2",
+      "organization": "Homes Victoria (Victorian Department of Families, Fairness and Housing)",
+      "reliabilityTier": "Tier 1",
+      "effectiveDate": "2026-06-30",
+      "verifiedAt": "2026-12-14",
+      "jurisdiction": "Australia / Melbourne"
+    },
+    {
+      "id": "de-immoscout24-munich-wohnbarometer-2026q3",
+      "organization": "ImmoScout24 / Scout24",
+      "reliabilityTier": "Tier 2",
+      "effectiveDate": "2026-09-30",
+      "verifiedAt": "2026-12-14",
+      "jurisdiction": "Germany / Munich"
+    },
+    {
+      "id": "es-idealista-madrid-rent-2026-09",
+      "organization": "idealista (via frankly.es district rent guide)",
+      "reliabilityTier": "Tier 2",
+      "effectiveDate": "2026-09-30",
+      "verifiedAt": "2026-12-14",
+      "jurisdiction": "Spain / Madrid"
     }
   ]
 }

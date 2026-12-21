@@ -165,7 +165,7 @@ export const msDictionary: I18nDictionary = {
     monthlyUpdates: 'Dapatkan data gaji & kos sara hidup terkini untuk bandar anda setiap bulan',
     emailUpdatesAriaLabel: 'Alamat e-mel untuk kemas kini gaji dan kos sara hidup bulanan',
     subscribe: 'Langgan',
-    subscribed: 'Berjaya melanggan! Kemas kini mingguan akan dihantar ke peti masuk anda.',
+    subscribed: 'Berjaya melanggan! Kemas kini bulanan akan dihantar ke peti masuk anda.',
     invalidEmail: 'Sila masukkan alamat e-mel yang sah.',
     subscribeFailed: 'Langganan gagal. Sila cuba lagi.',
     followLivworthy: 'Ikuti LivWorthy',

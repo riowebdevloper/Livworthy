@@ -182,7 +182,7 @@ export const arDictionary: I18nDictionary = {
     monthlyUpdates: 'احصل على بيانات محدثة عن الرواتب وتكلفة المعيشة في مدينتك كل شهر',
     emailUpdatesAriaLabel: 'عنوان البريد الإلكتروني لتحديثات الرواتب وتكلفة المعيشة الشهرية',
     subscribe: 'اشترك',
-    subscribed: 'تم الاشتراك! ستصلك التحديثات الأسبوعية إلى بريدك الوارد.',
+    subscribed: 'تم الاشتراك! ستصلك التحديثات الشهرية إلى بريدك الوارد.',
     invalidEmail: 'يرجى إدخال عنوان بريد إلكتروني صالح.',
     subscribeFailed: 'فشل الاشتراك. يرجى المحاولة مرة أخرى.',
     followLivworthy: 'تابع LivWorthy',

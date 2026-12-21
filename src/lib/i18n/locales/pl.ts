@@ -165,7 +165,7 @@ export const plDictionary: I18nDictionary = {
     monthlyUpdates: 'Otrzymuj co miesiąc aktualne dane o wynagrodzeniach i kosztach życia w swoim mieście',
     emailUpdatesAriaLabel: 'Adres e-mail do comiesięcznych aktualizacji o wynagrodzeniach i kosztach życia',
     subscribe: 'Zapisz się',
-    subscribed: 'Zapisano! Cotygodniowe aktualizacje będą trafiać na Twoją skrzynkę.',
+    subscribed: 'Zapisano! Miesięczne aktualizacje będą trafiać na Twoją skrzynkę.',
     invalidEmail: 'Wprowadź prawidłowy adres e-mail.',
     subscribeFailed: 'Zapis nie powiódł się. Spróbuj ponownie.',
     followLivworthy: 'Obserwuj LivWorthy',

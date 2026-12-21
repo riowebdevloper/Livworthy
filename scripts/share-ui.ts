@@ -26,6 +26,22 @@ const SOCIALS: { label: string; url: string }[] = [
   { label: 'Quora', url: 'https://www.quora.com/profile/Livworthyglobal' },
 ];
 
+
+/**
+ * Pin-save prompt (competitor-gap, 21 Dec 2026): one light line under the
+ * featured image on article pages — FinSavvy Panda-style "pin this" prompt,
+ * adapted: straight edges, live palette, exactly one per article. The link
+ * carries url + media (featured image, absolute) + description so Pinterest
+ * creates a proper pin instead of guessing an image.
+ */
+export function pinSavePrompt(pageUrl: string, mediaUrl: string, title: string): string {
+  const href =
+    'https://pinterest.com/pin/create/button/?url=' + encodeURIComponent(pageUrl) +
+    '&media=' + encodeURIComponent(mediaUrl) +
+    '&description=' + encodeURIComponent(title + ' — LivWorthy');
+  return `<p class="lw-pin-save" style="margin:-12px 0 28px;padding:10px 14px;background:#E8F3F1;border:1px solid #BCE1DC;border-left:3px solid #167D75;font-size:13px;color:#334D4A;line-height:1.5">Save this for later — <a href="${href.replace(/&/g, '&amp;')}" target="_blank" rel="noopener noreferrer" style="color:#0D524D;font-weight:700;text-decoration:underline;text-underline-offset:2px">pin it on Pinterest</a> so the numbers are there when you need them. We update our figures as official data changes.</p>`;
+}
+
 export function shareDownloadUi(locale: string = 'en'): string {
   const g = getDictionary(locale).growth;
   const socialLinks = SOCIALS.map(

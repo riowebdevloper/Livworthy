@@ -183,7 +183,7 @@ export const frDictionary: I18nDictionary = {
     monthlyUpdates: 'Recevez chaque mois des données actualisées sur les salaires et le coût de la vie dans votre ville',
     emailUpdatesAriaLabel: 'Adresse e-mail pour les mises à jour mensuelles sur les salaires et le coût de la vie',
     subscribe: 'S\'abonner',
-    subscribed: 'Inscription confirmée ! Vous recevrez les mises à jour hebdomadaires dans votre boîte mail.',
+    subscribed: 'Inscription confirmée ! Vous recevrez les mises à jour mensuelles dans votre boîte mail.',
     invalidEmail: 'Veuillez saisir une adresse e-mail valide.',
     subscribeFailed: 'L\'inscription a échoué. Veuillez réessayer.',
     followLivworthy: 'Suivez LivWorthy',
