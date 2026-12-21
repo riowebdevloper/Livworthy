@@ -2709,6 +2709,338 @@ export const BLOG_POSTS: BlogPost[] = [
       "kind": "calculator"
     }
   ]
+},
+{
+  "slug": "christmas-holiday-debt-january-payoff-plan-2027",
+  "authorId": "james-carter",
+  "title": "Christmas Holiday Debt: The January Payoff Plan for a $1,240 Balance in 2027",
+  "description": "26% of Americans took on holiday debt in 2026, averaging $1,240. At the Fed's 22.36% average card APR, $50 a month takes 34 months and about $440 in interest — about $221 a month clears it by June 2027. Here is the January plan.",
+  "excerpt": "The January statement is where Christmas gets expensive. Fewer people borrowed this year, but borrowers owe $1,240 on average — and at 22.36% APR, the payment you pick in January decides whether this ends by summer or runs into 2029.",
+  "date": "2026-12-21",
+  "category": "Debt",
+  "readingMinutes": 7,
+  "heroStats": [
+    {
+      "label": "Took on holiday debt, 2026",
+      "value": "26%",
+      "note": "Down from 37% in 2025 · LendingTree"
+    },
+    {
+      "label": "Average holiday debt",
+      "value": "$1,240",
+      "note": "Up from $1,223 in 2025"
+    },
+    {
+      "label": "At $50 a month (est.)",
+      "value": "34 months",
+      "note": "About $440 interest at 22.36% APR"
+    },
+    {
+      "label": "At about $221 a month (est.)",
+      "value": "6 months",
+      "note": "About $82 interest, clear by June 2027"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "In short: pick the payment before the statement picks it for you",
+      "paragraphs": [
+        "Christmas is four days away, and for a lot of households the spending is already done — it is just sitting on a card, waiting for January. January is when you choose how expensive it becomes."
+      ],
+      "bullets": [
+        "[26% of Americans took on holiday debt this season, down from 37% in 2025, but the average amount borrowed rose to $1,240](https://www.lendingtree.com/debt-consolidation/holiday-debt-survey/) (LendingTree, published 17 December 2026; 2,000 US consumers surveyed 9–13 December 2026).",
+        "[56% of holiday borrowers say the debt was unplanned, and 33% are still paying off last year's holiday debt](https://www.lendingtree.com/debt-consolidation/holiday-debt-survey/).",
+        "[58% of borrowers used a credit card and 34% used buy now, pay later](https://www.lendingtree.com/debt-consolidation/holiday-debt-survey/), so most January balances are split across a card statement and a few instalment apps.",
+        "Our estimate at the average card rate: $50 a month clears $1,240 in about 34 months with roughly $440 of interest. About $221 a month clears it in 6 months with roughly $82 of interest. Same Christmas, $358 apart."
+      ]
+    },
+    {
+      "heading": "What to know before you decide anything",
+      "paragraphs": [
+        "First, the rate. The [Federal Reserve's G.19 release](https://www.federalreserve.gov/releases/g19/current/) puts the average APR on credit card accounts assessed interest — the accounts actually charged interest, which is the group you are in if you carry a balance — at 22.36% in the third quarter of 2026. That is an average, not your rate: [42% of holiday borrowers say their highest rate is 20.00% or more](https://www.lendingtree.com/debt-consolidation/holiday-debt-survey/), and store cards usually sit well above the average. Check your own statement rate first; above 22.36%, every date here moves later.",
+        "Second, the shape of the debt: a card plus three BNPL plans is four due dates inside one paycheck cycle. [52% of holiday borrowers expect to take at least three months to pay it off, and 13% are only making minimum payments](https://www.lendingtree.com/debt-consolidation/holiday-debt-survey/). Minimum-only is the expensive lane — the minimum shrinks as the balance shrinks, so the debt stretches itself. A fixed payment you choose once, above the minimum, is the whole trick. Our [Christmas card debt payoff guide](/debt/christmas-card-debt-payoff-date-22-36-apr-2027) shows the same arithmetic balance by balance.",
+        "Third, which month is paying. On a $100,000 New York salary ($5,894 a month net), $1,240 is about 21% of one month's pay, and $221 a month is under 4% of it. Scale that with the [salary after tax calculator](/salary-after-tax): under about 5% of net pay is usually findable; otherwise the twelve-month payment is the honest fallback, not the minimum."
+      ]
+    },
+    {
+      "heading": "Step 1: Add up every January due date in one sitting",
+      "paragraphs": [
+        "Before Christmas, write down each balance, rate, minimum and due date — card, store card, every BNPL plan. [57% of holiday borrowers feel stressed about what they owe](https://www.lendingtree.com/debt-consolidation/holiday-debt-survey/), and stress thrives on vagueness. One page with a total turns fog into a number.",
+        "Fits if: you borrowed in more than one place, which is most borrowers. Skip if: everything is already on one card with one due date — go straight to Step 2. Either way, the total is your real Christmas cost. Everything after this step is just choosing how fast it leaves."
+      ]
+    },
+    {
+      "heading": "Step 2: Choose a fixed payment from the table, not from optimism",
+      "paragraphs": [
+        "Our estimate for $1,240 at 22.36% APR, no new spending, payments from January 2027. Interest applies the APR monthly; your issuer's method will differ by a few dollars, hence 'estimate'. Run your exact figures through the [credit card payoff calculator](/tools/credit-card-payoff-calculator)."
+      ],
+      "table": {
+        "headers": [
+          "Fixed payment",
+          "Debt-free (est.)",
+          "Interest paid (est.)",
+          "Total cost of Christmas"
+        ],
+        "rows": [
+          [
+            "$50 a month",
+            "About 34 months — autumn 2029",
+            "About $440",
+            "About $1,680"
+          ],
+          [
+            "$100 a month",
+            "About 15 months — early 2028",
+            "About $183",
+            "About $1,423"
+          ],
+          [
+            "About $116 a month",
+            "12 months — January 2028",
+            "About $155",
+            "About $1,395"
+          ],
+          [
+            "About $221 a month",
+            "6 months — June 2027",
+            "About $82",
+            "About $1,322"
+          ],
+          [
+            "About $429 a month",
+            "3 months — March 2027",
+            "About $47",
+            "About $1,287"
+          ]
+        ]
+      },
+      "bullets": [
+        "The jump from $50 to $100 a month is the most valuable $50 in the table: it cuts about 19 months and roughly $257 of interest.",
+        "Six months is the sweet spot for most paychecks — the balance is gone before summer, and the interest stays under $100.",
+        "Fits if: the payment survives a bad month, not just a good one. Skip a payment size you will abandon by February; a smaller fixed payment you keep beats a heroic one you drop."
+      ]
+    },
+    {
+      "heading": "Step 3: Fund the payment from January, not from hope",
+      "paragraphs": [
+        "January has three honest funding sources. First, December spending that stops: gift, hosting and travel lines go to zero, and half of that usually covers the six-month payment. Second, a subscription and bill audit — the [budget calculator](/tools/budget-calculator) shows where $221 can come from without touching rent. Third, windfalls, best paid as a lump sum in month one, because every early dollar stops charging 22.36%.",
+        "One warning from the survey itself: [48% of gift-givers gave fewer gifts this year because of inflation](https://www.lendingtree.com/debt-consolidation/holiday-debt-survey/), yet average debt still rose. Prices did part of this, not just generosity. So do not fund the payoff by cutting January to the bone and rebounding in February — fund it from lines that genuinely end when Christmas ends. Fits if: your December budget had visible seasonal lines. Skip if: the debt came from essentials, in which case the [debt payoff calculator](/tools/debt-payoff-calculator) and a call to your issuer about a lower rate come first."
+      ]
+    },
+    {
+      "heading": "Step 4: Close the loop so December 2027 is prepaid",
+      "paragraphs": [
+        "Once the balance is gone — June, on the six-month lane — keep the payment running into a pot labelled Christmas 2027. Six payments of about $221 build roughly $1,326, covering this year's average Christmas in cash. That habit is the difference from the 33% still paying last year's debt: same payment, moved before the spending.",
+        "If a balance-transfer offer lands in January, read it like a contract, not a gift: a 0% window only helps if the transfer fee plus your fixed payment clears the balance inside the window. [24% of holiday borrowers plan to use a balance transfer card](https://www.lendingtree.com/debt-consolidation/holiday-debt-survey/) — it can work, but only with the fixed payment attached. Without one, it is just the same debt with a new due date."
+      ]
+    },
+    {
+      "heading": "Common mistakes that cost real money",
+      "paragraphs": [
+        "Paying the minimum because the statement suggests it — it keeps the account open, not ends the debt. Spending on the card you are paying off, extending every date in the table. Treating BNPL as free while three plans land in one week and bounce the card payment. List them, date them, build January around the fixed payment."
+      ]
+    },
+    {
+      "heading": "Frequently asked questions",
+      "paragraphs": [
+        "How much holiday debt did Americans take on in 2026? LendingTree's survey, published 17 December 2026, found 26% of Americans took on holiday debt, down from 37% in 2025, with the average amount borrowed rising to $1,240. Parents with children under 18 borrowed most often: 34%, averaging $1,332.",
+        "How long does $1,240 take to pay off at 22.36% APR? Our estimate: about 34 months at $50 a month with roughly $440 of interest, about 15 months at $100, 12 months at about $116, and 6 months at about $221 with roughly $82 of interest. Your exact figures depend on your rate and issuer method — check them in the credit card payoff calculator.",
+        "Is 22.36% the rate on my card? Probably not exactly. It is the Federal Reserve G.19 average for accounts assessed interest in Q3 2026. LendingTree found 42% of holiday borrowers pay a highest rate of 20.00% or more, so many readers will be above the average, especially on store cards.",
+        "Should I use a balance transfer or personal loan? Only if the maths beats the table: total fees plus interest inside the payoff window must be less than the roughly $82–$155 of interest in the 6–12 month lanes, and you keep a fixed payment. Otherwise the fixed payment alone does the job."
+      ]
+    }
+  ],
+  "callout": {
+    "title": "The strategy in one line",
+    "text": "List every January due date, pick a fixed payment from the table — about $221 a month clears the average $1,240 balance by June 2027 for roughly $82 of interest — then keep that payment running into a Christmas 2027 pot so next December is prepaid."
+  },
+  "related": [
+    {
+      "label": "Credit Card Payoff Calculator",
+      "href": "/tools/credit-card-payoff-calculator",
+      "kind": "calculator"
+    },
+    {
+      "label": "Christmas card debt payoff dates at 22.36% APR",
+      "href": "/debt/christmas-card-debt-payoff-date-22-36-apr-2027",
+      "kind": "guide"
+    },
+    {
+      "label": "Budget Calculator",
+      "href": "/tools/budget-calculator",
+      "kind": "calculator"
+    },
+    {
+      "label": "Debt & credit guides",
+      "href": "/debt",
+      "kind": "guide"
+    }
+  ]
+},
+{
+  "slug": "spain-minimum-wage-2027-1286-euros-january-pay",
+  "authorId": "sarah-mitchell",
+  "title": "Spain Minimum Wage 2027: €1,286 a Month, €18,004 a Year — What Lands in January Pay",
+  "description": "Spain's 2027 minimum wage is €1,286 a month in 14 payments — €18,004 a year, up 5.3% from 1 January 2027 — and a €1,033.58 IRPF deduction means minimum-wage earners should pay no income tax. Here is what it means monthly.",
+  "excerpt": "From 1 January 2027, full-time minimum-wage work in Spain pays €1,286 a month across 14 payments. The part most headlines miss: a tax deduction sized so that salary pays no IRPF. Here is the January payslip, line by line.",
+  "date": "2026-12-21",
+  "category": "Salary Basics",
+  "readingMinutes": 7,
+  "heroStats": [
+    {
+      "label": "Spain minimum wage 2027",
+      "value": "€1,286 / month",
+      "note": "14 payments · from 1 January 2027"
+    },
+    {
+      "label": "Annual floor",
+      "value": "€18,004 a year",
+      "note": "Up 5.3% · €910 more than 2026"
+    },
+    {
+      "label": "Averaged over 12 months",
+      "value": "About €1,500 / month",
+      "note": "€18,004 ÷ 12, before social contributions"
+    },
+    {
+      "label": "IRPF deduction",
+      "value": "€1,033.58 a year",
+      "note": "Sized so the minimum wage pays no income tax"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "In short: a higher floor, and the tax taken off it",
+      "paragraphs": [
+        "If you earn the minimum wage in Spain, your January 2027 payslip changes twice: the gross goes up, and the income-tax line is designed to disappear. Both changes are already law, published in the Boletín Oficial del Estado in November 2026, so this is not a proposal to watch — it is a date to check your payslip against."
+      ],
+      "bullets": [
+        "[Real Decreto 1013/2026 fixes the 2027 minimum wage at €42.87 a day or €1,286 a month](https://www.boe.es/eli/es/rd/2026/11/18/1013), a 5.3% rise, in force from 1 January 2027 to 31 December 2027.",
+        "The annual floor is €18,004 — that is €1,286 across 14 payments, not 12. Averaged over twelve months it is about €1,500 a month gross.",
+        "[Real Decreto-ley 38/2026 sets an IRPF deduction of €1,033.58 a year for work income up to €18,004](https://www.boe.es/eli/es/rdl/2026/11/17/38), expressly so minimum-wage earners do not pay income tax or suffer withholding on it.",
+        "The rise is €65 a payment, €910 a year gross. Social security contributions still come off — the deduction removes income tax, not contributions."
+      ]
+    },
+    {
+      "heading": "What to know before you read your January payslip",
+      "paragraphs": [
+        "Spain pays its minimum wage the Spanish way: fourteen payments a year, twelve monthly salaries plus two extra payments, traditionally in summer and at Christmas. So €1,286 is the figure on a normal month's payslip, and the two extra months pay another €1,286 each if your contract keeps them separate — many contracts prorate them into twelve payments of about €1,500 instead. Same €18,004 a year either way. When you compare a Spanish offer with a salary in Berlin or London, always compare the annual figure first, then ask how many payments it is split into. Our [salary after tax calculator](/salary-after-tax) works on the annual number for exactly this reason.",
+        "The 5.3% rise is measured against the 2026 floor of €1,221 a month, €17,094 a year. [The decree states the increase is 5.3% and keeps the goal of the minimum wage reaching 60% of the average salary](https://www.boe.es/eli/es/rd/2026/11/18/1013). In cash terms that is €65 more per payment. It is a real rise, but keep it in proportion: €910 a year gross is about €76 a month averaged across the year — helpful against rent, not a transformation of the month. Our [Madrid living-costs page](/cities/madrid) shows what the floor has to cover in the capital.",
+        "The second change is the quieter one. [Real Decreto-ley 38/2026 rewrites the work-income deduction so that earnings up to €18,004 deduct €1,033.58 from the tax bill](https://www.boe.es/eli/es/rdl/2026/11/17/38), and adjusts withholding so employers do not deduct income tax during the year that would only be refunded later. The decree's own stated aim is that minimum-wage earners do not pay IRPF. It was convalidated by Congress on 26 November 2026, so the measure stands."
+      ]
+    },
+    {
+      "heading": "Step 1: Check which payment structure your contract uses",
+      "paragraphs": [
+        "Look at your contract or your last payslip and find the number of payments: fourteen, or twelve with the extras prorated. On fourteen payments, January gross should read at least €1,286 for full-time work. On twelve, at least about €1,500. Part-time work is prorated — [the decree applies the floor to the legal working day in each activity, reduced in proportion for shorter hours](https://www.boe.es/eli/es/rd/2026/11/18/1013) — so a half-time contract floors at half these figures.",
+        "Fits if: you are paid at or near the minimum. Skip if: your agreement already pays above €18,004 a year in total — the decree's compensation rules mean a higher overall salary does not automatically rise just because the floor did. What matters is the annual total against €18,004, not any single line."
+      ]
+    },
+    {
+      "heading": "Step 2: Read the tax line — it should be zero at the minimum",
+      "paragraphs": [
+        "At exactly €18,004 of work income, the €1,033.58 deduction is sized to wipe out the income-tax bill, and the withholding adjustment means your employer should not be taking IRPF off each month in the first place. Two conditions from the decree matter: the deduction is for income from employment, and it phases out above the minimum — [between €18,004 and €23,171.89 the deduction falls by €0.20 for every euro earned above €18,004](https://www.boe.es/eli/es/rdl/2026/11/17/38). Earn €20,000 and the deduction is about €634; earn €23,171.89 or more and it is gone. That taper exists so a small pay rise never triggers a bigger tax jump — the decree calls it avoiding the 'error de salto', the cliff-edge effect.",
+        "What still comes off your pay is social security contributions — pension, unemployment and training contributions are separate from IRPF and the deduction does not touch them. So net pay at the minimum is gross minus contributions, with no income-tax line. If your January payslip still shows IRPF withholding at minimum-wage level, that is worth a polite question to payroll, with the decree number in hand."
+      ]
+    },
+    {
+      "heading": "Step 3: Put the new floor against your real month",
+      "paragraphs": [
+        "Here is the floor in the shapes a budget actually uses. These are gross figures from the decree; your net will be lower by social contributions, so treat the rent test as a ceiling, not a promise."
+      ],
+      "table": {
+        "headers": [
+          "2027 minimum wage, Spain",
+          "Gross amount",
+          "What it means"
+        ],
+        "rows": [
+          [
+            "Per payment (14 payments)",
+            "€1,286",
+            "Normal month's payslip, plus two extra payments"
+          ],
+          [
+            "Per year",
+            "€18,004",
+            "The legal annual floor for full-time work"
+          ],
+          [
+            "Averaged monthly (12 payments)",
+            "About €1,500",
+            "If your contract prorates the extras"
+          ],
+          [
+            "Rise vs 2026",
+            "€65 a payment · €910 a year",
+            "5.3% on the €1,221 / €17,094 floor"
+          ],
+          [
+            "IRPF deduction at the minimum",
+            "€1,033.58 a year",
+            "About €86 a month of tax removed"
+          ],
+          [
+            "30% rent ceiling on averaged gross",
+            "About €450 a month",
+            "A ceiling to test listings against, before contributions"
+          ]
+        ]
+      },
+      "bullets": [
+        "The €450 rent ceiling is the honest warning in this table: in Madrid or Barcelona, a room rather than a flat is what the minimum wage carries alone. Sharing is not a failure of budgeting; it is the arithmetic of the floor.",
+        "Fits if: you are comparing a Spanish offer with staying or moving. Skip if: you earn well above the floor — then the taper table in Step 2 is the part that applies to you, and only up to €23,171.89."
+      ]
+    },
+    {
+      "heading": "Step 4: If you earn just above the minimum, watch the taper",
+      "paragraphs": [
+        "Plenty of workers earn a little above the floor — €19,000, €21,000, €23,000. For you, January still brings a smaller tax bill, because the deduction covers part of the gap: about €834 at €19,000, about €434 at €21,000, about €34 at €23,000, by our calculation from the decree's formula. Each extra euro of gross in this band loses twenty cents of deduction, so a raise still leaves you ahead — it just leaves you ahead by less than the headline. Run any offer in this band through take-home maths before judging it, the same discipline we apply to [gross vs net salary](/blog/gross-vs-net-salary-explained) everywhere.",
+        "Employers also have homework: payroll systems must apply the new floor and the new withholding from the first January payslip, with effects from 1 January 2027 even if a contract or collective agreement still prints the old figure. If your agreement's tables are below €18,004 a year in total, the difference is owed. Keep the January payslip and compare it with December's — the two lines that should move are gross pay and the IRPF withholding."
+      ]
+    },
+    {
+      "heading": "Common mistakes with the Spanish minimum wage",
+      "paragraphs": [
+        "The classic error is multiplying €1,286 by twelve and concluding the floor is €15,432 — it is €18,004, because there are fourteen payments. The second is assuming 'no income tax' means 'no deductions': social contributions still apply every month. The third is comparing Spain's €1,286 with another country's monthly minimum without checking payments per year, hours, and whether the figure is gross or net. Annual, gross, full-time: those three words make every comparison honest."
+      ]
+    },
+    {
+      "heading": "Frequently asked questions",
+      "paragraphs": [
+        "What is Spain's minimum wage in 2027? €1,286 a month in 14 payments — €18,004 a year, or €42.87 a day — set by Real Decreto 1013/2026, up 5.3%, from 1 January 2027. Averaged over twelve months it is about €1,500 a month gross.",
+        "Do minimum-wage earners pay income tax in Spain in 2027? The system is designed so they do not: Real Decreto-ley 38/2026 gives work income up to €18,004 an IRPF deduction of €1,033.58 and adjusts withholding so tax is not taken during the year. Social security contributions still apply.",
+        "What if I earn slightly more than the minimum? The deduction tapers: €1,033.58 minus €0.20 per euro above €18,004, reaching zero at €23,171.89. At €20,000 of work income the deduction is about €634.",
+        "My contract pays in 12 payments — what should January show? At least about €1,500 gross for full-time work (€18,004 divided by 12), before social contributions, with no IRPF withholding at minimum-wage level. Part-time floors are prorated."
+      ]
+    }
+  ],
+  "callout": {
+    "title": "The strategy in one line",
+    "text": "From 1 January 2027 the Spanish floor is €18,004 a year — €1,286 across 14 payments, about €1,500 averaged monthly — with a €1,033.58 deduction removing income tax at that level; check your January payslip for both lines."
+  },
+  "related": [
+    {
+      "label": "Salary After Tax Calculator",
+      "href": "/salary-after-tax",
+      "kind": "calculator"
+    },
+    {
+      "label": "Living costs in Madrid",
+      "href": "/cities/madrid",
+      "kind": "guide"
+    },
+    {
+      "label": "Gross vs Net Salary, Explained",
+      "href": "/blog/gross-vs-net-salary-explained",
+      "kind": "guide"
+    },
+    {
+      "label": "Minimum wage 2027 by US state",
+      "href": "/blog/minimum-wage-2027-by-state-january-1-raises",
+      "kind": "guide"
+    }
+  ]
 }
 ];
 

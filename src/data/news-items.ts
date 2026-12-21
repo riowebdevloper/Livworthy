@@ -25,6 +25,58 @@ export interface NewsItem {
 
 export const NEWS_ITEMS: NewsItem[] = [
 {
+  "id": "lendingtree-holiday-debt-1240-2026-12-17",
+  "headline": "Holiday debt 2026: 26% borrowed, average $1,240 — and a third still owe for last Christmas",
+  "date": "2026-12-17",
+  "summary": "LendingTree's Holiday Debt Survey, published 17 December, finds 26% of Americans took on holiday debt this season, down from 37% in 2025, while the average amount borrowed rose to $1,240. Among borrowers, 56% say the debt was unplanned, 33% are still paying off last year's holiday debt, 58% used credit cards and 34% used buy now, pay later.",
+  "salaryAngle": "What it means for your salary: at the Federal Reserve's 22.36% average card APR, paying $50 a month on $1,240 takes about 34 months and roughly $440 in interest, while about $221 a month clears it by June 2027. The January payment you choose is worth about $358.",
+  "sourceName": "LendingTree Holiday Debt Survey (17 December 2026)",
+  "sourceUrl": "https://www.lendingtree.com/debt-consolidation/holiday-debt-survey/",
+  "internalLink": {
+    "label": "Christmas holiday debt: the January payoff plan",
+    "url": "/blog/christmas-holiday-debt-january-payoff-plan-2027"
+  }
+},
+{
+  "id": "spain-minimum-wage-1286-january-2027-pay-2026-12-21",
+  "headline": "Spain's €1,286 minimum wage starts 1 January — with income tax removed at that level",
+  "date": "2026-12-21",
+  "summary": "Spain's 2027 minimum wage, fixed by Real Decreto 1013/2026 in November, takes effect on 1 January 2027: €1,286 a month in 14 payments, €18,004 a year, up 5.3%. Real Decreto-ley 38/2026 adds an IRPF deduction of €1,033.58 for work income up to €18,004 so minimum-wage earners pay no income tax, tapering to zero at €23,171.89.",
+  "salaryAngle": "What it means for your salary: the floor rises €65 a payment, €910 a year gross — about €1,500 a month averaged over twelve payments. Social contributions still come off, but the IRPF withholding line should read zero at minimum-wage level from the January payslip.",
+  "sourceName": "Boletín Oficial del Estado (Real Decreto 1013/2026; Real Decreto-ley 38/2026)",
+  "sourceUrl": "https://www.boe.es/eli/es/rd/2026/11/18/1013",
+  "internalLink": {
+    "label": "Spain minimum wage 2027: what lands in January pay",
+    "url": "/blog/spain-minimum-wage-2027-1286-euros-january-pay"
+  }
+},
+{
+  "id": "boj-rate-15-effective-2026-12-21",
+  "headline": "Bank of Japan's 1.5% rate takes effect today — highest since 1995",
+  "date": "2026-12-21",
+  "summary": "The Bank of Japan's decision of 18 December to encourage the uncollateralized overnight call rate to remain at around 1.5%, passed 7–2, takes effect today, 21 December 2026, with the complementary deposit facility at 1.5% and the basic loan rate at 1.75%. Core inflation reached 2.6% in November, above the 2% target.",
+  "salaryAngle": "What it means for your salary: Japanese borrowing costs are rising from near-zero levels, so variable-rate loans and new mortgages reprice upward while deposit rates finally pay something. If your pay is in yen, the gap between wage growth and 2.6% core inflation decides whether 2027 feels richer.",
+  "sourceName": "Bank of Japan (18 December 2026 decision, effective 21 December)",
+  "sourceUrl": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf",
+  "internalLink": {
+    "label": "Check your take-home pay",
+    "url": "/salary-after-tax"
+  }
+},
+{
+  "id": "ireland-minimum-wage-1494-january-2027-2026-12-21",
+  "headline": "Ireland's minimum wage rises to €14.94 an hour on 1 January 2027",
+  "date": "2026-12-21",
+  "summary": "Ireland's National Minimum Wage rises by 79 cent to €14.94 an hour for workers aged 20 and over from 1 January 2027, a 5.6% increase on the current €14.15, following the Low Pay Commission's recommendation and Budget 2027. The USC 2% ceiling also rises to €30,300 so full-time minimum-wage workers stay outside the top USC rates.",
+  "salaryAngle": "What it means for your salary: 79 cent an hour is about €30.80 a week on a 39-hour week, roughly €1,600 a year gross. Against Dublin rents the raise helps the month without changing the housing maths — judge any 2027 move on rent share of take-home pay.",
+  "sourceName": "Government of Ireland (Low Pay Commission 2026; Budget 2027)",
+  "sourceUrl": "https://www.gov.ie/en/department-of-enterprise-tourism-and-employment/publications/low-pay-commission-annual-report-2026/",
+  "internalLink": {
+    "label": "Check your take-home pay",
+    "url": "/salary-after-tax"
+  }
+},
+{
   "id": "us-cbo-2027-jobs-44k-fed-45-2026-12-19",
   "headline": "CBO: US adds only 44,000 jobs a month in 2027 while the Fed hikes to 4.5% by mid-year",
   "date": "2026-12-19",

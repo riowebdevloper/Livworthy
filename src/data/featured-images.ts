@@ -31,6 +31,14 @@ const img = (src: string, alt: string): FeaturedImage => ({
 
 /** Keyed by canonical path (no trailing slash, except the homepage '/'). */
 export const FEATURED_IMAGES: Record<string, FeaturedImage> = {
+  '/blog/christmas-holiday-debt-january-payoff-plan-2027': img(
+    'money-withholding.jpg',
+    'Checking a payslip with a calculator at home — Christmas holiday debt payoff plan 2027: average balance $1,240, about $221 a month clears it by June at 22.36% APR'
+  ),
+  '/blog/spain-minimum-wage-2027-1286-euros-january-pay': img(
+    'money-raise.jpg',
+    'Colleagues talking at work — Spain minimum wage 2027: €1,286 a month in 14 payments, €18,004 a year from 1 January 2027, with no IRPF at that level'
+  ),
   '/money-tips/last-5-days-christmas-bnpl-january-trap-2027': img(
     'money-withholding.jpg',
     'Checking a payslip at a desk — last 5 days before Christmas: a $250 cash cap against the BNPL January trap, average 2026 holiday debt $1,240'
