@@ -69,15 +69,15 @@ const HOME_TOOLS = [
  *  one question, one verified number, one button. The full calculator
  *  opens below on demand so the homepage body stays light. */
 export const HomeHero: React.FC<{ onRunNumbers: () => void }> = ({ onRunNumbers }) => (
-  <section id="salary-worth-view" aria-label="What your income is really worth" className="pt-4 sm:pt-10">
+  <section id="salary-worth-view" aria-label="What your income is really worth" className="pt-2 sm:pt-6">
     <h1 className="text-[38px] sm:text-[54px] font-extrabold text-[#102A2E] tracking-tight leading-[1.05] max-w-2xl">
       Know what your income is really worth.
     </h1>
-    <p className="text-[17px] sm:text-[21px] text-[#60706D] mt-5 leading-relaxed max-w-2xl">
+    <p className="text-[17px] sm:text-[21px] text-[#60706D] mt-4 leading-relaxed max-w-2xl">
       Your offer letter shows one number. Your life runs on another. We show what a salary
       becomes after tax, rent and everyday costs — city by city.
     </p>
-    <div className="bg-[#EFF7F3] rounded-2xl px-6 py-8 sm:px-10 sm:py-10 mt-10">
+    <div className="bg-[#EFF7F3] rounded-2xl px-6 py-6 sm:px-10 sm:py-8 mt-6 sm:mt-8">
       <p className="text-[13px] font-extrabold uppercase tracking-[0.18em] text-[#167D75]">
         Example — $100,000 a year in New York City
       </p>
@@ -92,7 +92,7 @@ export const HomeHero: React.FC<{ onRunNumbers: () => void }> = ({ onRunNumbers 
     <button
       type="button"
       onClick={onRunNumbers}
-      className="mt-8 inline-flex items-center gap-2 bg-[#167D75] hover:bg-[#0D524D] text-white text-base font-bold px-7 py-3.5 rounded-lg transition-colors"
+      className="mt-5 sm:mt-6 inline-flex items-center gap-2 bg-[#167D75] hover:bg-[#0D524D] text-white text-base font-bold px-7 py-3.5 rounded-lg transition-colors"
     >
       Run your own numbers <ArrowRight className="w-4 h-4" />
     </button>
@@ -107,19 +107,19 @@ const PATHS = [
 
 /** Three quiet paths — numbered rows separated by air, no cards/fences. */
 export const HomePaths: React.FC = () => (
-  <section aria-label="Start here" className="mt-24 sm:mt-32">
+  <section aria-label="Start here" className="mt-14 sm:mt-16">
     <p className="text-[13px] font-extrabold uppercase tracking-[0.18em] text-[#167D75]">Start here</p>
     <h2 className="text-[27px] sm:text-[32px] font-extrabold text-[#102A2E] tracking-tight leading-tight mt-3">
       One question at a time
     </h2>
-    <div className="mt-12 space-y-12">
+    <div className="mt-8 space-y-6 sm:space-y-8">
       {PATHS.map((path) => (
         <div key={path.n} className="flex gap-6 sm:gap-10">
           <span className="text-[21px] font-extrabold text-[#167D75] leading-snug">{path.n}</span>
           <div>
             <h3 className="text-[21px] font-bold text-[#102A2E] leading-snug">{path.title}</h3>
-            <p className="text-base text-[#60706D] mt-2 leading-relaxed max-w-xl">{path.text}</p>
-            <a href={path.href} className="inline-block mt-3 text-[15px] font-bold text-[#167D75] hover:text-[#0D524D] hover:underline">
+            <p className="text-[15px] sm:text-base text-[#60706D] mt-1.5 leading-relaxed max-w-xl">{path.text}</p>
+            <a href={path.href} className="inline-block mt-2 text-[15px] font-bold text-[#167D75] hover:text-[#0D524D] hover:underline">
               {path.label} →
             </a>
           </div>
@@ -150,7 +150,7 @@ export const HomeLifeStages: React.FC = () => (
 
 /** Money Calculators grid — directly after the hero calculator (mockup order). */
 export const HomeToolsGrid: React.FC = () => (
-  <section aria-label="Money calculators" className="mt-24 sm:mt-32">
+  <section aria-label="Money calculators" className="mt-14 sm:mt-16">
     <p className="text-[13px] font-extrabold uppercase tracking-[0.18em] text-[#167D75] mb-3">Calculators</p>
     <div className="flex items-end justify-between gap-4">
       <h2 className="text-[27px] sm:text-[32px] font-extrabold text-[#102A2E] tracking-tight leading-tight">
@@ -166,11 +166,11 @@ export const HomeToolsGrid: React.FC = () => (
     <p className="text-sm text-[#60706D] mt-3 leading-relaxed">
       No sign-up. The formula is shown on every tool page.
     </p>
-    <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-6 mt-11">
+    <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-8 sm:gap-x-12 gap-y-4 sm:gap-y-5 mt-8">
       {HOME_TOOLS.map((tool) => (
         <a key={tool.slug} href={`/tools/${tool.slug}`} className="group">
-          <span className="block text-[16.5px] font-semibold text-[#102A2E] group-hover:text-[#167D75] leading-snug">{tool.name}</span>
-          <span className="block text-sm font-bold text-[#167D75] mt-0.5">{tool.key}</span>
+          <span className="block text-[15.5px] sm:text-[16.5px] font-semibold text-[#102A2E] group-hover:text-[#167D75] leading-snug">{tool.name}</span>
+          <span className="block text-[13px] sm:text-sm font-bold text-[#167D75] mt-0.5">{tool.key}</span>
         </a>
       ))}
     </div>
@@ -187,7 +187,7 @@ export const HomeNewsletterBand: React.FC = () => {
   return (
     <section
       aria-label="LivWorthy newsletter"
-      className="mt-20 sm:mt-28 bg-[#EFF7F3] text-[#102A2E] rounded-2xl px-6 py-10 sm:px-11 sm:py-12 flex flex-col lg:flex-row lg:items-center gap-6"
+      className="mt-14 sm:mt-16 bg-[#EFF7F3] text-[#102A2E] rounded-2xl px-6 py-8 sm:px-11 sm:py-10 flex flex-col lg:flex-row lg:items-center gap-6"
     >
       <div className="max-w-xl">
         <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight leading-snug">

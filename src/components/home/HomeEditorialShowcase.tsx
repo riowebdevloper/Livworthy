@@ -18,14 +18,14 @@ const CITIES = [
 ];
 
 export const HomeEditorialShowcase: React.FC = () => (
-  <section aria-label="City salary guides" className="mt-24 sm:mt-32">
+  <section aria-label="City salary guides" className="mt-14 sm:mt-16">
     <p className="text-[13px] font-extrabold uppercase tracking-[0.18em] text-[#167D75]">
       City guides
     </p>
     <h2 className="text-[27px] sm:text-[32px] font-extrabold text-[#102A2E] tracking-tight leading-tight mt-3">
       What you keep, city by city
     </h2>
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-16 gap-y-6 mt-12">
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-16 gap-y-3.5 sm:gap-y-5 mt-8">
       {CITIES.map((city) => (
         <a
           key={city.href}
@@ -43,7 +43,7 @@ export const HomeEditorialShowcase: React.FC = () => (
     </div>
     <a
       href="/guides"
-      className="inline-flex items-center gap-1 mt-10 text-[15px] font-bold text-[#167D75] hover:text-[#0D524D] hover:underline"
+      className="inline-flex items-center gap-1 mt-6 text-[15px] font-bold text-[#167D75] hover:text-[#0D524D] hover:underline"
     >
       All city salary guides <ArrowRight className="w-3.5 h-3.5" />
     </a>

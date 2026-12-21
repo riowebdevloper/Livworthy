@@ -16,6 +16,8 @@ const fmtDate = (iso: string) =>
  * separated by air — no cards, no image wall, no fences. Data-driven
  * from src/data/news-items.ts and src/data/blog-posts.ts.
  * News: desktop 4 / mobile 2, rest behind "View all news".
+ * Blog: desktop 3 / mobile 2 + "View all articles" (Nick, 21 Dec 2026:
+ * homepage scroll too long — main flow only, rest behind View-all).
  */
 export const HomeNewsBlog: React.FC = () => {
   const [showAllNews, setShowAllNews] = useState(false);
@@ -23,7 +25,7 @@ export const HomeNewsBlog: React.FC = () => {
   const posts = [...BLOG_POSTS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
 
   return (
-    <div className="space-y-24 sm:space-y-32 mt-24 sm:mt-32">
+    <div className="space-y-14 sm:space-y-16 mt-14 sm:mt-16">
       <section aria-label="Salary and cost-of-living news">
         <p className="text-[13px] font-extrabold uppercase tracking-[0.18em] text-[#167D75]">
           Money news
@@ -31,7 +33,7 @@ export const HomeNewsBlog: React.FC = () => {
         <h2 className="text-[27px] sm:text-[32px] font-extrabold text-[#102A2E] tracking-tight leading-tight mt-3 max-w-2xl">
           What changed, and what it does to your paycheck
         </h2>
-        <div className="mt-12 space-y-10">
+        <div className="mt-8 space-y-6 sm:space-y-8">
           {news.map((item, i) => (
             <article
               key={item.id}
@@ -42,7 +44,7 @@ export const HomeNewsBlog: React.FC = () => {
                   {item.headline}
                 </a>
               </h3>
-              <p className="text-sm text-[#60706D] mt-2 leading-relaxed max-w-2xl">
+              <p className="text-sm text-[#60706D] mt-1.5 leading-relaxed max-w-2xl line-clamp-3 sm:line-clamp-none">
                 <span className="font-bold text-[#167D75]">For your pay: </span>
                 {item.salaryAngle.replace(/^What it means for your salary:\s*/i, '')}
               </p>
@@ -66,7 +68,7 @@ export const HomeNewsBlog: React.FC = () => {
             type="button"
             onClick={() => setShowAllNews((v) => !v)}
             aria-expanded={showAllNews}
-            className="mt-10 text-[15px] font-bold text-[#167D75] hover:text-[#0D524D] hover:underline"
+            className="mt-6 text-[15px] font-bold text-[#167D75] hover:text-[#0D524D] hover:underline"
           >
             {showAllNews ? 'Show less' : 'View all news →'}
           </button>
@@ -80,9 +82,9 @@ export const HomeNewsBlog: React.FC = () => {
         <h2 className="text-[27px] sm:text-[32px] font-extrabold text-[#102A2E] tracking-tight leading-tight mt-3">
           Guides with the monthly math done
         </h2>
-        <div className="mt-12 space-y-10">
-          {posts.map((post) => (
-            <article key={post.slug}>
+        <div className="mt-8 space-y-6 sm:space-y-8">
+          {posts.map((post, i) => (
+            <article key={post.slug} className={i >= 2 ? 'hidden sm:block' : 'block'}>
               <h3 className="text-[20px] sm:text-[21px] font-bold text-[#102A2E] leading-snug max-w-2xl">
                 <a href={`/blog/${post.slug}`} className="hover:text-[#167D75]">
                   {post.title}
@@ -97,7 +99,7 @@ export const HomeNewsBlog: React.FC = () => {
         </div>
         <a
           href="/blog"
-          className="inline-flex items-center gap-1 mt-10 text-[15px] font-bold text-[#167D75] hover:text-[#0D524D] hover:underline"
+          className="inline-flex items-center gap-1 mt-6 text-[15px] font-bold text-[#167D75] hover:text-[#0D524D] hover:underline"
         >
           View all articles <ArrowRight className="w-3.5 h-3.5" />
         </a>
