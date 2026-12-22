@@ -174,7 +174,7 @@ export const Header: React.FC<HeaderProps> = ({ locale = 'en', onSelectLocale })
               showTagline={true}
               tagline={locale === 'en' ? 'Know what your income is really worth.' : dict.common.tagline}
               taglineClassName={locale === 'en'
-                ? 'mt-0.5 whitespace-nowrap text-[11px] sm:text-[13px] font-bold leading-tight tracking-[-0.01em] text-[#167D75]'
+                ? 'mt-0.5 max-w-[132px] sm:max-w-[168px] text-[10px] sm:text-[11.5px] font-semibold leading-[1.25] text-[#167D75]'
                 : 'mt-0.5 max-w-[180px] sm:max-w-[230px] text-[10px] sm:text-[11px] font-bold leading-tight text-[#167D75]'}
               className="[&_img]:h-11 [&_img]:sm:h-14"
             />

@@ -5,6 +5,7 @@ import { shareDownloadUi } from './share-ui';
 import { newsletterBlock } from './adopt-pages';
 import { CORE_FACETS, facetNavHtml } from './facet-nav';
 import { renderFaqAccordion } from '../src/lib/faq-accordion';
+import { splitParagraph } from '../src/lib/paragraphs';
 import {
   VERIFIED_STATE_EDITORIAL,
   computeStateWorkedExample,
@@ -92,7 +93,7 @@ function computedFaqs(p: ProfessionProfile, cuts: StateCut[]): { q: string; a: s
     },
     {
       q: `Where does a ${p.name.toLowerCase()} salary stretch furthest?`,
-      a: `Of the 10 verified states on this page, ${best.stateName} leaves the most after rent: about ${usd(best.left)} a month after the ${best.metro} 1-bedroom benchmark rent of ${usd(best.rent)}. ${worst.stateName} leaves the least, about ${usd(worst.left)} after rent in ${worst.metro}, because its rent benchmark (${usd(worst.rent)}) eats ${worst.rentSharePct.toFixed(0)}% of take-home pay.`,
+      a: `Of the 10 verified states on this page, ${best.stateName} leaves the most after rent: about ${usd(best.left)} a month after the ${best.metro} 1-bedroom benchmark rent of ${usd(best.rent)}. ${worst.stateName} leaves the least, about ${usd(worst.left)} after rent in ${worst.metro}, because its rent figure (${usd(worst.rent)}) eats ${worst.rentSharePct.toFixed(0)}% of take-home pay.`,
     },
     {
       q: `Is ${usd(p.medianAnnual)} a good salary for a ${p.name.toLowerCase()}?`,
@@ -180,11 +181,14 @@ function createProfessionHubPage(baseUrl: string, p: ProfessionProfile): SeoPage
             The median ${escapeHtml(p.name.toLowerCase())} in the United States earns <strong>${usd(p.medianAnnual)} a year</strong>
             (${extLink(p.wageSourceUrl, `BLS OEWS, ${p.wageVintage}`)}). After tax, a single filer keeps about
             <strong>${usd(netMin)}–${usd(netMax)} a month</strong> across the 10 states LivWorthy has verified
-            line by line — and after the sourced 1-bedroom rent benchmark, between <strong>${usd(worst.left)} and ${usd(best.left)} a month</strong>
-            is left before groceries, transport and everything else. ${escapeHtml(best.stateName)} stretches the median furthest of the ten;
-            ${escapeHtml(worst.stateName)} squeezes it hardest. Here is the full math, state by state.
+            line by line — and after the sourced 1-bedroom rent figure, between <strong>${usd(worst.left)} and ${usd(best.left)} a month</strong>
+            is left before groceries, transport and everything else.
           </p>
-          ${p.intro.map((para) => `<p class="mt-3 text-[15px] text-[#334D4A] leading-relaxed">${renderInline(para)}</p>`).join('')}
+          <p class="mt-3 text-[15px] text-[#334D4A] leading-relaxed">
+            ${escapeHtml(best.stateName)} stretches the median furthest of the ten;
+            ${escapeHtml(worst.stateName)} squeezes it hardest. Here is the full maths, state by state.
+          </p>
+          ${p.intro.flatMap(splitParagraph).map((para) => `<p class="mt-3 text-[15px] text-[#334D4A] leading-relaxed">${renderInline(para)}</p>`).join('')}
         </header>
 
         ${facetNavHtml(`${p.name} salary by facet`, [
@@ -199,35 +203,14 @@ function createProfessionHubPage(baseUrl: string, p: ProfessionProfile): SeoPage
           { label: 'By facet', links: CORE_FACETS },
         ])}
 
-        <section aria-label="Key figures" class="lw-fluid-stats mb-8">
-          <div class="bg-[#FFFFFF] border border-[#DCE3E0] p-5">
-            <div class="text-[11px] font-bold text-[#60706D] tracking-wide uppercase">Median pay (${escapeHtml(p.wageVintage)})</div>
-            <div class="text-xl font-extrabold text-[#102A2E] mt-1">${usd(p.medianAnnual)} / year</div>
-            <div class="text-xs text-[#60706D] mt-1">BLS OEWS, SOC ${escapeHtml(p.soc)}</div>
-          </div>
-          <div class="bg-[#FFFFFF] border border-[#DCE3E0] p-5">
-            <div class="text-[11px] font-bold text-[#60706D] tracking-wide uppercase">Middle half earn</div>
-            <div class="text-xl font-extrabold text-[#102A2E] mt-1">${usd(p.p25Annual)}–${usd(p.p75Annual)}</div>
-            <div class="text-xs text-[#60706D] mt-1">25th–75th percentile, BLS OEWS ${escapeHtml(p.wageVintage)}</div>
-          </div>
-          <div class="bg-[#FFFFFF] border border-[#DCE3E0] p-5">
-            <div class="text-[11px] font-bold text-[#60706D] tracking-wide uppercase">Take-home on the median</div>
-            <div class="text-xl font-extrabold text-[#102A2E] mt-1">${usd(netMin)}–${usd(netMax)} / mo</div>
-            <div class="text-xs text-[#60706D] mt-1">Single filer, ${US_FEDERAL_EXAMPLE.taxYear} federal + state tax, 10 verified states</div>
-          </div>
-          <div class="bg-[#FFFFFF] border border-[#DCE3E0] p-5">
-            <div class="text-[11px] font-bold text-[#60706D] tracking-wide uppercase">Best of the 10 states</div>
-            <div class="text-xl font-extrabold text-[#102A2E] mt-1">${escapeHtml(best.stateName)}: ${usd(best.left)} left</div>
-            <div class="text-xs text-[#60706D] mt-1">After ${escapeHtml(best.metro)} rent benchmark of ${usd(best.rent)}/mo</div>
-          </div>
-        </section>
-
         <section class="mb-12">
           <h2 class="text-2xl font-bold text-[#102A2E] mb-3">What ${escapeHtml(p.people)} actually earn (${escapeHtml(p.wageVintage)})</h2>
           <p class="text-[15px] text-[#334D4A] leading-relaxed mb-4">
             The Bureau of Labor Statistics' Occupational Employment and Wage Statistics (${escapeHtml(p.wageVintage)}) put the median at
             <strong>${usd(p.medianAnnual)}</strong>, with the 25th percentile at ${usd(p.p25Annual)} and the 75th at ${usd(p.p75Annual)}
-            (${extLink(p.wageSourceUrl, p.wageSourceName)}).${p.meanAnnual ? ` The mean is ${usd(p.meanAnnual)}, ${p.meanAnnual > p.medianAnnual ? 'above' : 'below'} the median — ${p.meanAnnual > p.medianAnnual ? 'a smaller group of high earners pulls the average up, so the median is the honest "typical" number' : 'the typical earner sits close to the average'}.` : ''}
+            (${extLink(p.wageSourceUrl, p.wageSourceName)}).
+          </p>
+          <p class="text-[15px] text-[#334D4A] leading-relaxed mb-4">${p.meanAnnual ? ` The mean is ${usd(p.meanAnnual)}, ${p.meanAnnual > p.medianAnnual ? 'above' : 'below'} the median — ${p.meanAnnual > p.medianAnnual ? 'a smaller group of high earners pulls the average up, so the median is the honest "typical" number' : 'the typical earner sits close to the average'}.` : ''}
             ${p.employment ? ` BLS counts about ${p.employment.toLocaleString('en-US')} jobs in the occupation.` : ''}
             ${p.growth ? ` Employment is projected to grow <strong>${p.growth.pct}% over ${escapeHtml(p.growth.period)}</strong> (${extLink(p.growth.sourceUrl, 'BLS Employment Projections')}).` : ''}
           </p>
@@ -254,12 +237,38 @@ function createProfessionHubPage(baseUrl: string, p: ProfessionProfile): SeoPage
           </p>
         </section>
 
+        <section aria-label="Key figures" class="lw-fluid-stats mb-8">
+          <div class="bg-[#FFFFFF] border border-[#DCE3E0] p-5">
+            <div class="text-[11px] font-bold text-[#60706D] tracking-wide uppercase">Median pay (${escapeHtml(p.wageVintage)})</div>
+            <div class="text-xl font-extrabold text-[#102A2E] mt-1">${usd(p.medianAnnual)} / year</div>
+            <div class="text-xs text-[#60706D] mt-1">BLS OEWS, SOC ${escapeHtml(p.soc)}</div>
+          </div>
+          <div class="bg-[#FFFFFF] border border-[#DCE3E0] p-5">
+            <div class="text-[11px] font-bold text-[#60706D] tracking-wide uppercase">Middle half earn</div>
+            <div class="text-xl font-extrabold text-[#102A2E] mt-1">${usd(p.p25Annual)}–${usd(p.p75Annual)}</div>
+            <div class="text-xs text-[#60706D] mt-1">25th–75th percentile, BLS OEWS ${escapeHtml(p.wageVintage)}</div>
+          </div>
+          <div class="bg-[#FFFFFF] border border-[#DCE3E0] p-5">
+            <div class="text-[11px] font-bold text-[#60706D] tracking-wide uppercase">Take-home on the median</div>
+            <div class="text-xl font-extrabold text-[#102A2E] mt-1">${usd(netMin)}–${usd(netMax)} / mo</div>
+            <div class="text-xs text-[#60706D] mt-1">Single filer, ${US_FEDERAL_EXAMPLE.taxYear} federal + state tax, 10 verified states</div>
+          </div>
+          <div class="bg-[#FFFFFF] border border-[#DCE3E0] p-5">
+            <div class="text-[11px] font-bold text-[#60706D] tracking-wide uppercase">Best of the 10 states</div>
+            <div class="text-xl font-extrabold text-[#102A2E] mt-1">${escapeHtml(best.stateName)}: ${usd(best.left)} left</div>
+            <div class="text-xs text-[#60706D] mt-1">After ${escapeHtml(best.metro)} rent figure of ${usd(best.rent)}/mo</div>
+          </div>
+        </section>
+
         <section class="mb-12">
           <h2 class="text-2xl font-bold text-[#102A2E] mb-3">Take-home and rent on the median, state by state</h2>
           <p class="text-[15px] text-[#334D4A] leading-relaxed mb-4">
             Same median salary, ten different lives. Each row uses LivWorthy's verified state tax parameters
             (${US_FEDERAL_EXAMPLE.taxYear} federal, single filer, standard deduction, no pre-tax benefits) and that state's sourced
-            1-bedroom rent benchmark. Rows are ranked by what is left after rent — the number that decides whether
+            1-bedroom rent figure.
+          </p>
+          <p class="text-[15px] text-[#334D4A] leading-relaxed mb-4">
+            Rows are ranked by what is left after rent — the number that decides whether
             the job actually pays where you live. Compare it with
             <a href="/rent/how-much-rent-can-you-afford-2027" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2 hover:decoration-[#167D75]">how much rent you can afford</a>
             and the <a href="/salary-vs-city" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2 hover:decoration-[#167D75]">salary vs city guides</a>.
@@ -268,7 +277,7 @@ function createProfessionHubPage(baseUrl: string, p: ProfessionProfile): SeoPage
             <table class="w-full text-sm border border-[#DCE3E0] bg-white">
               <thead>
                 <tr class="bg-[#E8F3F1] text-left">
-                  <th class="px-4 py-2 font-bold text-[#102A2E]">State (rent benchmark city)</th>
+                  <th class="px-4 py-2 font-bold text-[#102A2E]">State (rent figure city)</th>
                   <th class="px-4 py-2 font-bold text-[#102A2E] text-right">Take-home / mo</th>
                   <th class="px-4 py-2 font-bold text-[#102A2E] text-right">Rent / mo</th>
                   <th class="px-4 py-2 font-bold text-[#102A2E] text-right">Rent share</th>
@@ -304,7 +313,7 @@ function createProfessionHubPage(baseUrl: string, p: ProfessionProfile): SeoPage
             (n) => `
         <section class="mb-10">
           <h2 class="text-2xl font-bold text-[#102A2E] mb-3">${escapeHtml(n.heading)}</h2>
-          ${n.paragraphs.map((para) => `<p class="text-[15px] text-[#334D4A] leading-relaxed mb-3">${renderInline(para)}</p>`).join('')}
+          ${n.paragraphs.flatMap(splitParagraph).map((para) => `<p class="text-[15px] text-[#334D4A] leading-relaxed mb-3">${renderInline(para)}</p>`).join('')}
         </section>`,
           )
           .join('')}
@@ -341,9 +350,9 @@ function createProfessionHubPage(baseUrl: string, p: ProfessionProfile): SeoPage
 
         <footer class="pt-6 border-t border-[#DCE3E0] flex flex-wrap gap-4 text-xs font-semibold text-[#0D524D]">
           <a href="/professions" class="hover:underline">← All profession salaries</a>
-          <a href="/methodology" class="hover:underline">Calculation Methodology →</a>
-          <a href="/sources" class="hover:underline">Evidence Registry &amp; Primary Sources →</a>
-          <a href="/editorial-policy" class="hover:underline">Editorial &amp; Verification Policy →</a>
+          <a href="/methodology" class="hover:underline">How we calculate →</a>
+          <a href="/sources" class="hover:underline">Sources we used →</a>
+          <a href="/editorial-policy" class="hover:underline">How we check our work →</a>
         </footer>
       </main>
     </div>
@@ -413,7 +422,7 @@ function createProfessionsIndexPage(baseUrl: string): SeoPage {
             A salary figure alone tells you almost nothing. What matters is the LivWorthy equation: what the
             job pays, what tax takes, what rent takes, and what is left to actually live on. Each profession
             below starts from the official Bureau of Labor Statistics median wage, then runs it through
-            verified state tax parameters and sourced rent benchmarks in 10 US states. Pick your profession —
+            verified state tax parameters and sourced rent figures in 10 US states. Pick your profession —
             or the one you are thinking of moving into — and see the honest monthly math.
           </p>
         </header>

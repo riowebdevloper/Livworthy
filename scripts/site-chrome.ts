@@ -249,7 +249,7 @@ export function renderStaticHeaderHtml(
                 <source type="image/webp" srcset="/logo-300.webp 1x, /logo-600.webp 2x" />
                 <img src="/logo-300.png" srcset="/logo-300.png 1x, /logo-600.png 2x" alt="LivWorthy" width="168" height="56" class="h-11 sm:h-14 w-auto object-contain" style="aspect-ratio: 3 / 1;" fetchpriority="high" decoding="async" />
               </picture>
-              <span class="${isEn ? 'mt-0.5 whitespace-nowrap text-[11px] sm:text-[13px] font-bold leading-tight tracking-[-0.01em] text-[#167D75]' : 'mt-0.5 max-w-[180px] sm:max-w-[230px] text-[10px] sm:text-[11px] font-bold leading-tight text-[#167D75]'}">${escapeHtml(isEn ? 'Know what your income is really worth.' : dict.common.tagline)}</span>
+              <span class="${isEn ? 'mt-0.5 max-w-[132px] sm:max-w-[168px] text-[10px] sm:text-[11.5px] font-semibold leading-[1.25] text-[#167D75]' : 'mt-0.5 max-w-[180px] sm:max-w-[230px] text-[10px] sm:text-[11px] font-bold leading-tight text-[#167D75]'}">${escapeHtml(isEn ? 'Know what your income is really worth.' : dict.common.tagline)}</span>
             </span>
           </a>
           <nav aria-label="Site" class="hidden lg:flex items-center gap-5">
@@ -287,7 +287,7 @@ export function renderLocalizedFooterHtml(lang: string): string {
                 <img src="/logo-300.png" srcset="/logo-300.png 1x, /logo-600.png 2x" alt="LivWorthy" width="168" height="56" class="h-12 sm:h-14 w-auto object-contain" style="aspect-ratio: 3 / 1;" loading="lazy" decoding="async" />
               </picture>
             </a>
-            <p class="text-[15px] font-bold leading-snug text-[#167D75]">${escapeHtml(dict.common.tagline)}</p>
+            <p class="text-[12.5px] font-semibold leading-snug text-[#167D75]">${escapeHtml(dict.common.tagline)}</p>
             <p class="text-sm leading-relaxed text-[#60706D] max-w-sm">${escapeHtml(footer.aboutDesc)}</p>
             <p class="text-[15px]"><a href="mailto:hello@livworthy.com" class="inline-block py-1 font-semibold text-[#167D75] break-all hover:underline">hello@livworthy.com</a></p>
           </div>

@@ -108,14 +108,14 @@ export const LivWorthyLogo: React.FC<BrandProps> = ({
         <span
           className={
             taglineClassName ??
-            'mt-1.5 text-[15px] font-bold leading-snug text-[#167D75]'
+            'mt-1 text-[12.5px] font-semibold leading-snug text-[#167D75]'
           }
         >
           {tagline ?? 'Live Better. Learn Smarter.'}
         </span>
       )}
       {showTagline && secondaryTagline && (
-        <span className="mt-0.5 text-[13px] font-semibold leading-snug text-[#334D4A]">
+        <span className="mt-0.5 text-[11.5px] font-medium leading-snug text-[#334D4A]">
           {secondaryTagline}
         </span>
       )}

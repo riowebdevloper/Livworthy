@@ -5,6 +5,7 @@ import { EVIDENCE_SOURCES } from '../data/evidence-registry';
 import { TaxRegistry } from '../engines/tax/tax-registry';
 import { createMoney, toMajor } from './money';
 import { renderFaqAccordion } from './faq-accordion';
+import { splitParagraph } from './paragraphs';
 
 function escapeHtml(str?: string): string {
   if (!str) return '';
@@ -507,7 +508,7 @@ export class SeoPageRenderer {
                 <div class="flex items-center gap-2">
                   <span class="w-2.5 h-2.5 rounded-none bg-[#167D75]"></span>
                   <span class="text-xs font-bold uppercase tracking-wider text-[#167D75]">
-                    Interactive Scenario Calculator • 2026 Tax Year • Single Filer • NYC Resident
+                    Try your own numbers • 2026 Tax Year • Single Filer • NYC Resident
                   </span>
                 </div>
                 <span class="text-[11px] font-mono text-[#60706D] bg-[#F7F8F5] px-2.5 py-0.5 rounded-md border border-[#DCE3E0]">
@@ -871,9 +872,7 @@ export class SeoPageRenderer {
             <span class="text-xs font-bold uppercase tracking-wider text-[#167D75]">Quick answer</span>
             <span class="text-xs text-[#60706D]">2027–28 estimate</span>
           </div>
-          <p class="text-base sm:text-[17px] text-[#102A2E] leading-relaxed font-semibold">
-            <strong>Short answer:</strong> ${renderFormattedContent(page.directAnswer, evidenceSourceIds)}
-          </p>
+          ${splitParagraph(page.directAnswer).map((para, i) => `<p class="text-base sm:text-[17px] text-[#102A2E] leading-relaxed font-semibold">${i === 0 ? '<strong>Short answer:</strong> ' : ''}${renderFormattedContent(para, evidenceSourceIds)}</p>`).join('')}
         </div>
 
         <!-- Calculator CTA Banner & Contextual Interactive Journeys (hidden on dedicated interactive calculator pages) -->
@@ -897,23 +896,23 @@ export class SeoPageRenderer {
                   page.cityId === 'zurich' || countryCode === 'CH'
                     ? 'Model cantonal and federal income tax, Pillar 2/3a pension deductions, and net CHF take-home.'
                     : countryCode === 'US'
-                    ? 'Model statutory federal/state payroll taxes, pre-tax 401(k), and net pay per paycheck.'
+                    ? 'See tax and take-home pay for each paycheck.'
                     : countryCode === 'GB'
                     ? 'Model HMRC income tax, National Insurance, auto-enrolment pension, and net take-home.'
                     : countryCode === 'AE'
                     ? 'Model tax-free earnings, end-of-service gratuity estimates, and monthly disposable cash.'
-                    : 'Model statutory income taxes, mandatory pension/payroll deductions, and net take-home per paycheck.';
+                    : 'See tax, pension and take-home pay for each paycheck.';
 
                 return `
-        <section aria-label="Interactive Scenario Calculator" class="mt-6 p-5 sm:p-6 bg-[#102A2E] text-white rounded-2xl shadow-sm">
+        <section aria-label="Try your own numbers" class="mt-6 p-5 sm:p-6 bg-[#102A2E] text-white rounded-2xl shadow-sm">
           <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-[#334D4A]">
             <div>
               <div class="flex items-center gap-2">
                 <span class="w-2 h-2 rounded-none bg-[#3E9A91]"></span>
-                <span class="text-xs font-bold uppercase tracking-wider text-[#3E9A91]">Interactive Scenario Calculator</span>
+                <span class="text-xs font-bold uppercase tracking-wider text-[#3E9A91]">Try your own numbers</span>
               </div>
               <h3 class="text-lg font-bold text-white mt-1">Test Your Own Numbers for ${escapeHtml(cityName)}</h3>
-              <p class="text-xs text-[#C7D8D4] mt-0.5">Customize your actual rent, pre-tax deductions, household size, or compare with other cities in real time.</p>
+              <p class="text-xs text-[#C7D8D4] mt-0.5">Put in your own rent and salary, or compare with another city.</p>
             </div>
             <a href="/salary-worth?city=${escapeHtml(page.cityId)}" class="px-5 py-2.5 bg-[#167D75] hover:bg-[#136660] text-white font-bold text-xs rounded-xl transition-colors whitespace-nowrap shadow-xs self-start sm:self-center">
               Open Interactive Calculator →
@@ -934,12 +933,12 @@ export class SeoPageRenderer {
             <a href="${salaryNeededUrl}" class="p-3.5 bg-[#1B3A3F]/80 hover:bg-[#1B3A3F] border border-[#334D4A] hover:border-[#167D75]/50 rounded-xl transition-all group block">
               <div class="text-[10px] font-bold uppercase tracking-wider text-[#7FB8B1]">3. Income Target</div>
               <div class="text-xs font-bold text-white group-hover:text-[#BCE1DC] mt-1">Salary Needed Calculator →</div>
-              <p class="text-[11px] text-[#9FB8B2] mt-0.5 leading-snug">Reverse-calculate the gross income needed to hit your target savings rate.</p>
+              <p class="text-[11px] text-[#9FB8B2] mt-0.5 leading-snug">Work out the salary you need for your savings goal.</p>
             </a>
             <a href="${costOfLivingUrl}" class="p-3.5 bg-[#1B3A3F]/80 hover:bg-[#1B3A3F] border border-[#334D4A] hover:border-[#167D75]/50 rounded-xl transition-all group block">
               <div class="text-[10px] font-bold uppercase tracking-wider text-[#7FB8B1]">4. Cost Breakdown</div>
               <div class="text-xs font-bold text-white group-hover:text-[#BCE1DC] mt-1">${escapeHtml(cityName)} Cost of Living →</div>
-              <p class="text-[11px] text-[#9FB8B2] mt-0.5 leading-snug">Detailed itemized costs for fair market rent, transit, groceries, and utilities.</p>
+              <p class="text-[11px] text-[#9FB8B2] mt-0.5 leading-snug">Rent, travel, food and bills, item by item.</p>
             </a>
           </div>
         </section>
@@ -948,7 +947,7 @@ export class SeoPageRenderer {
             : `
         <div class="mt-6 p-5 bg-[#102A2E] text-white rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
           <div>
-            <h3 class="text-base font-bold text-white">Interactive Scenario Calculator</h3>
+            <h3 class="text-base font-bold text-white">Try your own numbers</h3>
             <p class="text-xs text-[#C7D8D4] mt-0.5">Customize your household size, rent override, and tax deductions in real time.</p>
           </div>
           <a href="${
@@ -980,7 +979,7 @@ export class SeoPageRenderer {
               <h2 class="text-xl sm:text-[22px] font-bold text-[#102A2E] mb-3 pb-2 border-b border-[#DCE3E0]">${escapeHtml(sec.h2)}</h2>
               ${
                 sec.paragraphs
-                  ? sec.paragraphs.map((p) => `<p class="text-base text-[#2C3E3B] leading-relaxed mb-4">${renderFormattedContent(p, evidenceSourceIds)}</p>`).join('')
+                  ? sec.paragraphs.flatMap(splitParagraph).map((p) => `<p class="text-base text-[#2C3E3B] leading-relaxed mb-4">${renderFormattedContent(p, evidenceSourceIds)}</p>`).join('')
                   : ''
               }
               ${

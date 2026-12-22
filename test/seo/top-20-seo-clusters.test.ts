@@ -139,7 +139,7 @@ export function runTop20SeoTests() {
 
     // Interactive calculator CTA
     assert(
-      html.includes('Open Interactive Calculator →') || html.includes('Interactive Scenario Calculator'),
+      html.includes('Open Interactive Calculator →') || html.includes('Try your own numbers'),
       `[Calculator CTA] ${slug} must link to interactive calculator`
     );
 

@@ -3,6 +3,7 @@ import { CONTENT_SECTIONS } from '../src/data/sections';
 import type { SeoPage } from './seo-generators-content';
 import { shareDownloadUi } from './share-ui';
 import { renderFaqAccordion } from '../src/lib/faq-accordion';
+import { splitParagraph } from '../src/lib/paragraphs';
 
 /**
  * Calculator tool pages (/tools hub + /tools/<slug>) — user decision
@@ -336,19 +337,25 @@ function renderField(tool: ToolDef, fld: ToolDef['fields'][number]): string {
  * example and explanation — no new figures.
  */
 function toolFaq(tool: ToolDef): { question: string; answer: string }[] {
-  const items = [
-    { question: `How does the ${tool.name} work?`, answer: tool.method },
-    { question: 'What does the worked example show?', answer: tool.example },
+  // Nick, 22 Dec 2026: FAQ must not copy the main content (method,
+  // worked example and explanation are already on the page above).
+  return [
+    {
+      question: 'What should I enter if I am not sure of a number?',
+      answer:
+        'Use the real number from your payslip, bill or bank app if you can. If you are guessing, try a low guess and a high guess — if the answer still works both ways, your plan is safer.',
+    },
+    {
+      question: 'What if my pay or bills change next month?',
+      answer:
+        'Just run the calculator again with the new numbers. The result updates straight away, so you can check your plan whenever something changes.',
+    },
+    {
+      question: 'Is the result a promise?',
+      answer:
+        'No. The calculator only does the maths on the numbers you enter. If a number is a guess, the result is a guess too — it is a planning help, not a guarantee. Read [how we calculate](/methodology) and the [sources we used](/sources).',
+    },
   ];
-  if (tool.explain.length > 0) {
-    items.push({ question: 'What should I watch out for?', answer: tool.explain[0] });
-  }
-  items.push({
-    question: 'Is the result a promise?',
-    answer:
-      'No. The calculator shows the arithmetic on the numbers and assumptions you enter — assumptions are labelled as assumptions, never guarantees. How figures are verified is set out in our [methodology](/methodology), with primary sources in the [evidence registry](/sources).',
-  });
-  return items;
 }
 
 const stripMd = (t: string) => t.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
@@ -364,7 +371,7 @@ function createToolPage(baseUrl: string, tool: ToolDef): SeoPage {
               <select id="lw-currency" class="border border-[#B9C6C2] px-3 py-2 text-base text-[#102A2E] bg-white focus:outline-none focus:border-[#167D75]">
                 ${TOOL_CURRENCIES.map((c, i) => `<option value="${i}"${i === 0 ? ' selected' : ''}>${c}</option>`).join('')}
               </select>
-              <span class="text-xs text-[#60706D]">Amounts convert at LivWorthy's dated benchmark rates (Dec 2026 snapshot, not live).</span>
+              <span class="text-xs text-[#60706D]">Amounts convert using rates from December 2026. These are not live rates.</span>
             </div>`
       : '';
   const currencyNote =
@@ -418,9 +425,9 @@ function createToolPage(baseUrl: string, tool: ToolDef): SeoPage {
 
         <section id="how-it-works" class="mb-10">
           <h2 class="text-2xl font-bold text-[#102A2E] mb-3">How this calculator works</h2>
-          <p class="text-[15px] text-[#334D4A] leading-relaxed mb-3">${renderInline(tool.method)}</p>
-          <p class="text-[15px] text-[#334D4A] leading-relaxed mb-3">${renderInline(tool.example)}</p>
-          ${tool.explain.map((para) => `<p class="text-[15px] text-[#334D4A] leading-relaxed mb-3">${renderInline(para)}</p>`).join('')}
+          ${splitParagraph(tool.method).map((para) => `<p class="text-[15px] text-[#334D4A] leading-relaxed mb-3">${renderInline(para)}</p>`).join('')}
+          ${splitParagraph(tool.example).map((para) => `<p class="text-[15px] text-[#334D4A] leading-relaxed mb-3">${renderInline(para)}</p>`).join('')}
+          ${tool.explain.flatMap(splitParagraph).map((para) => `<p class="text-[15px] text-[#334D4A] leading-relaxed mb-3">${renderInline(para)}</p>`).join('')}
         </section>
 
         <section id="faq" class="mb-10">
@@ -511,9 +518,9 @@ function createToolPage(baseUrl: string, tool: ToolDef): SeoPage {
         </section>
 
         <footer class="pt-6 border-t border-[#DCE3E0] flex flex-wrap gap-4 text-xs font-semibold text-[#0D524D]">
-          <a href="/methodology" class="hover:underline">Calculation Methodology →</a>
-          <a href="/sources" class="hover:underline">Evidence Registry &amp; Primary Sources →</a>
-          <a href="/editorial-policy" class="hover:underline">Editorial &amp; Verification Policy →</a>
+          <a href="/methodology" class="hover:underline">How we calculate →</a>
+          <a href="/sources" class="hover:underline">Sources we used →</a>
+          <a href="/editorial-policy" class="hover:underline">How we check our work →</a>
           <a href="/glossary" class="hover:underline">Finance Glossary →</a>
         </footer>
       </main>

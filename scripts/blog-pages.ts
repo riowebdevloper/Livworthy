@@ -15,6 +15,7 @@ import {
 } from './article-rails';
 import { pinSavePrompt } from './share-ui';
 import { renderFaqAccordion, splitFaqParagraph } from '../src/lib/faq-accordion';
+import { splitParagraph } from '../src/lib/paragraphs';
 
 /**
  * Blog pages (/blog, /blog/[slug]) — English root only, following the same
@@ -51,35 +52,6 @@ function renderInline(text: string): string {
   );
 }
 
-/**
- * Readability rule (Nick, 15 Dec 2026): content must feel light, never a
- * wall of text. Long stored paragraphs are split at sentence boundaries
- * into short rendered paragraphs (2-3 lines on mobile). Figures, links
- * and wording are unchanged — only paragraph breaks are added.
- */
-function splitParagraph(para: string): string[] {
-  if (para.length <= 380) return [para];
-  // Protect markdown links so sentence splitting never breaks a URL.
-  const links: string[] = [];
-  const protectedPara = para.replace(/\[[^\]]+\]\([^)]+\)/g, (m) => {
-    links.push(m);
-    return `\u0001${links.length - 1}\u0002`;
-  });
-  const sentences = protectedPara.match(/[^.!?]+[.!?]+["']?\s*/g) ?? [protectedPara];
-  const chunks: string[] = [];
-  let current = '';
-  for (const sentence of sentences) {
-    if (current && (current + sentence).length > 340) {
-      chunks.push(current.trim());
-      current = sentence;
-    } else {
-      current += sentence;
-    }
-  }
-  if (current.trim()) chunks.push(current.trim());
-  const restored = chunks.map((c) => c.replace(/\u0001(\d+)\u0002/g, (_m, i) => links[Number(i)]));
-  return restored.length > 0 ? restored : [para];
-}
 
 function formatDate(iso: string): string {
   const d = new Date(`${iso}T00:00:00Z`);
@@ -311,31 +283,8 @@ function createBlogPostPage(baseUrl: string, post: BlogPost, sorted: BlogPost[])
     5,
   );
 
-  const body = `
-    <div class="min-h-screen bg-[#F7F8F5]">
-      <div class="lw-article-layout">
-      ${renderLeftRail({
-        contents: post.sections.map((sec, i) => ({ id: ids[i], label: sec.heading })),
-        calculators,
-        guides,
-      })}
-      <article class="lw-article-centre py-7 sm:py-8">
-        <nav aria-label="Breadcrumb" class="text-xs text-[#60706D] mb-6">
-          <a href="/" class="hover:text-[#167D75]">Home</a> /
-          <a href="/blog" class="hover:text-[#167D75]">Blog</a> /
-          <span class="text-[#102A2E] font-semibold">${escapeHtml(post.category)}</span>
-        </nav>
-
-        <header class="mb-10">
-          <div class="flex flex-wrap items-center gap-2 mb-3">
-            <span class="inline-flex items-center px-3 py-1 bg-[#E8F3F1] border border-[#BCE1DC] text-xs font-semibold text-[#167D75]">${escapeHtml(post.category)}</span>
-            <span class="text-xs text-[#60706D]">${formatDate(post.date)} • ${post.readingMinutes} min read</span>
-          </div>
-          <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight">${escapeHtml(post.title)}</h1>
-          <p class="mt-3 text-base text-[#60706D] leading-relaxed">${escapeHtml(post.excerpt)}</p>
-          ${bylineHtml(author)}
-        </header>
-
+  // Nick, 22 Dec 2026: light opening — cards/image/pin after first section.
+  const openingCardsHtml = `
         ${
           post.heroStats.length > 0
             ? `
@@ -360,6 +309,33 @@ function createBlogPostPage(baseUrl: string, post: BlogPost, sorted: BlogPost[])
             : ''
         }
         ${pinSavePrompt(postUrl, `${baseUrl}${featured.src}`, post.title)}
+
+  `;
+
+  const body = `
+    <div class="min-h-screen bg-[#F7F8F5]">
+      <div class="lw-article-layout">
+      ${renderLeftRail({
+        contents: post.sections.map((sec, i) => ({ id: ids[i], label: sec.heading })),
+        calculators,
+        guides,
+      })}
+      <article class="lw-article-centre py-7 sm:py-8">
+        <nav aria-label="Breadcrumb" class="text-xs text-[#60706D] mb-6">
+          <a href="/" class="hover:text-[#167D75]">Home</a> /
+          <a href="/blog" class="hover:text-[#167D75]">Blog</a> /
+          <span class="text-[#102A2E] font-semibold">${escapeHtml(post.category)}</span>
+        </nav>
+
+        <header class="mb-6">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="inline-flex items-center px-3 py-1 bg-[#E8F3F1] border border-[#BCE1DC] text-xs font-semibold text-[#167D75]">${escapeHtml(post.category)}</span>
+            <span class="text-xs text-[#60706D]">${formatDate(post.date)} • ${post.readingMinutes} min read</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight">${escapeHtml(post.title)}</h1>
+          <p class="mt-3 text-base text-[#60706D] leading-relaxed">${escapeHtml(post.excerpt)}</p>
+          ${bylineHtml(author)}
+        </header>
 
         ${post.sections
           .map(
@@ -404,7 +380,7 @@ function createBlogPostPage(baseUrl: string, post: BlogPost, sorted: BlogPost[])
               ? `<div class="overflow-x-auto mb-4"><table class="w-full text-sm border border-[#DCE3E0] bg-white"><thead><tr>${section.table.headers.map((h) => `<th class="text-left font-bold text-[#102A2E] border-b border-[#DCE3E0] px-4 py-3">${escapeHtml(h)}</th>`).join('')}</tr></thead><tbody>${section.table.rows.map((row) => `<tr>${row.map((c) => `<td class="text-[#334D4A] border-b border-[#DCE3E0] px-4 py-3">${renderInline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
               : ''
           }
-        </section>`
+        </section>${i === 0 ? openingCardsHtml : ''}`
           )
           .join('')}
 
@@ -441,9 +417,9 @@ function createBlogPostPage(baseUrl: string, post: BlogPost, sorted: BlogPost[])
 
         <footer class="pt-6 border-t border-[#DCE3E0] flex flex-wrap gap-4 text-xs font-semibold text-[#0D524D]">
           <a href="/blog" class="hover:underline">← All blog articles</a>
-          <a href="/methodology" class="hover:underline">Calculation Methodology →</a>
-          <a href="/sources" class="hover:underline">Evidence Registry &amp; Primary Sources →</a>
-          <a href="/editorial-policy" class="hover:underline">Editorial &amp; Verification Policy →</a>
+          <a href="/methodology" class="hover:underline">How we calculate →</a>
+          <a href="/sources" class="hover:underline">Sources we used →</a>
+          <a href="/editorial-policy" class="hover:underline">How we check our work →</a>
         </footer>
       </article>
       ${renderRightRail({

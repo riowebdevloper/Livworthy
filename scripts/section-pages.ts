@@ -9,6 +9,7 @@ import { authorForSectionArticle } from '../src/data/authors';
 import { authorSchema, bylineHtml } from './author-pages';
 import { CORE_FACETS, facetNavHtml } from './facet-nav';
 import { renderFaqAccordion, splitFaqParagraph } from '../src/lib/faq-accordion';
+import { splitParagraph } from '../src/lib/paragraphs';
 import {
   articleRailsAssets,
   capLinks,
@@ -57,35 +58,6 @@ function renderInline(text: string): string {
   );
 }
 
-/**
- * Readability rule (Nick, 15 Dec 2026): content must feel light, never a
- * wall of text. Long stored paragraphs are split at sentence boundaries
- * into short rendered paragraphs (2-3 lines on mobile). Figures, links
- * and wording are unchanged — only paragraph breaks are added.
- */
-function splitParagraph(para: string): string[] {
-  if (para.length <= 380) return [para];
-  // Protect markdown links so sentence splitting never breaks a URL.
-  const links: string[] = [];
-  const protectedPara = para.replace(/\[[^\]]+\]\([^)]+\)/g, (m) => {
-    links.push(m);
-    return `\u0001${links.length - 1}\u0002`;
-  });
-  const sentences = protectedPara.match(/[^.!?]+[.!?]+["']?\s*/g) ?? [protectedPara];
-  const chunks: string[] = [];
-  let current = '';
-  for (const sentence of sentences) {
-    if (current && (current + sentence).length > 340) {
-      chunks.push(current.trim());
-      current = sentence;
-    } else {
-      current += sentence;
-    }
-  }
-  if (current.trim()) chunks.push(current.trim());
-  const restored = chunks.map((c) => c.replace(/\u0001(\d+)\u0002/g, (_m, i) => links[Number(i)]));
-  return restored.length > 0 ? restored : [para];
-}
 
 function formatDate(iso: string): string {
   const d = new Date(`${iso}T00:00:00Z`);
@@ -225,7 +197,7 @@ function createLifeStagesPage(baseUrl: string): SeoPage {
           <a href="/" class="hover:text-[#167D75]">Home</a> /
           <span class="text-[#102A2E] font-semibold">Life Stages</span>
         </nav>
-        <header class="mb-10">
+        <header class="mb-6">
           <div class="inline-flex items-center space-x-2 px-3 py-1 bg-[#E8F3F1] border border-[#BCE1DC] text-xs font-semibold text-[#167D75] mb-3">
             <span>LivWorthy Life Stages</span>
             <span>•</span>
@@ -498,34 +470,29 @@ function createSectionHubPage(baseUrl: string, section: ContentSection): SeoPage
  * and callout — no new figures are introduced here.
  */
 function followUpFaq(article: SectionArticle): { question: string; answer: string }[] {
-  if (article.sections.some((s) => /frequently asked/i.test(s.heading))) return [];
-  const items: { question: string; answer: string }[] = [];
-  if (article.heroStats.length > 0) {
-    items.push({
-      question: 'What are the key numbers in this guide?',
-      answer: article.heroStats
-        .map((s) => `${s.label}: ${s.value}${s.note ? ` (${s.note})` : ''}`)
-        .join('. ') + '. Each figure is sourced at the claim in the guide above and carries its year.',
-    });
-  }
-  items.push({
-    question: 'What is the short answer?',
-    answer: article.excerpt,
-  });
-  if (article.callout) {
-    items.push({
-      question: 'What should I check before I decide?',
-      answer: `${article.callout.title} — ${article.callout.text}`,
-    });
-  }
+  if (article.sections.some((sec) => /frequently asked/i.test(sec.heading))) return [];
+  // Nick, 22 Dec 2026: FAQ must not copy the main content. These are
+  // follow-up questions the guide itself does not answer — no hero
+  // figures, excerpt or callout repeated here.
   const calc = article.related.find((r) => r.kind === 'calculator');
-  items.push({
-    question: 'How do I run these numbers for my own salary?',
-    answer: calc
-      ? `Use the [${calc.label}](${calc.href}) with your own pay, rent and city, then compare it with the worked figures above. How every figure is verified is set out in our [methodology](/methodology), with primary sources in the [evidence registry](/sources).`
-      : 'Run your own pay and rent through the calculators linked on this page, then compare with the worked figures above. How every figure is verified is set out in our [methodology](/methodology), with primary sources in the [evidence registry](/sources).',
-  });
-  return items;
+  return [
+    {
+      question: 'What if my pay or rent is different from the example?',
+      answer: calc
+        ? `That is normal — the example is only a starting point. Put your own pay and rent into the [${calc.label}](${calc.href}) and compare the result with the worked example in this guide.`
+        : 'That is normal — the example is only a starting point. Put your own pay and rent into the calculators linked on this page and compare the result with the worked example in this guide.',
+    },
+    {
+      question: 'When do these numbers change?',
+      answer:
+        'Tax rules and rents change over time, so every figure in this guide carries its year and a source next to it. If a new tax year starts or your rent changes, run the calculator again with the new numbers.',
+    },
+    {
+      question: 'Where can I check the source myself?',
+      answer:
+        'Each number links to where it came from. You can also read [how we calculate](/methodology) and see the [sources we used](/sources).',
+    },
+  ];
 }
 
 const stripMd = (t: string) => t.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
@@ -638,31 +605,10 @@ function createSectionArticlePage(
     }));
   const relatedArticles = capLinks([...siblings, ...blogLinks], 5);
 
-  const body = `
-    <div class="min-h-screen bg-[#F7F8F5]">
-      <div class="lw-article-layout">
-      ${renderLeftRail({
-        contents: article.sections.map((sec, i) => ({ id: ids[i], label: sec.heading })),
-        calculators,
-        guides,
-      })}
-      <article class="lw-article-centre py-7 sm:py-8">
-        <nav aria-label="Breadcrumb" class="text-xs text-[#60706D] mb-6">
-          <a href="/" class="hover:text-[#167D75]">Home</a> /
-          <a href="/${section.slug}" class="hover:text-[#167D75]">${escapeHtml(section.navLabel)}</a> /
-          <span class="text-[#102A2E] font-semibold">${escapeHtml(article.category)}</span>
-        </nav>
-
-        <header class="mb-10">
-          <div class="flex flex-wrap items-center gap-2 mb-3">
-            <span class="inline-flex items-center px-3 py-1 bg-[#E8F3F1] border border-[#BCE1DC] text-xs font-semibold text-[#167D75]">${escapeHtml(article.category)}</span>
-            <span class="text-xs text-[#60706D]">Published ${formatDate(article.date)} • Last updated ${formatDate(article.date)} • ${article.readingMinutes} min read</span>
-          </div>
-          <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight">${escapeHtml(article.title)}</h1>
-          <p class="mt-3 text-base text-[#60706D] leading-relaxed">${escapeHtml(article.excerpt)}</p>
-          ${bylineHtml(author)}
-        </header>
-
+  // Nick, 22 Dec 2026: light opening — key-figure cards, image and
+  // pin prompt sit after the first section, where the numbers are
+  // used, not crowded at the top.
+  const openingCardsHtml = `
         ${
           article.heroStats.length > 0
             ? `
@@ -687,6 +633,33 @@ function createSectionArticlePage(
             : ''
         }
         ${pinSavePrompt(articleUrl, `${baseUrl}${featured.src}`, article.title)}
+
+  `;
+
+  const body = `
+    <div class="min-h-screen bg-[#F7F8F5]">
+      <div class="lw-article-layout">
+      ${renderLeftRail({
+        contents: article.sections.map((sec, i) => ({ id: ids[i], label: sec.heading })),
+        calculators,
+        guides,
+      })}
+      <article class="lw-article-centre py-7 sm:py-8">
+        <nav aria-label="Breadcrumb" class="text-xs text-[#60706D] mb-6">
+          <a href="/" class="hover:text-[#167D75]">Home</a> /
+          <a href="/${section.slug}" class="hover:text-[#167D75]">${escapeHtml(section.navLabel)}</a> /
+          <span class="text-[#102A2E] font-semibold">${escapeHtml(article.category)}</span>
+        </nav>
+
+        <header class="mb-10">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="inline-flex items-center px-3 py-1 bg-[#E8F3F1] border border-[#BCE1DC] text-xs font-semibold text-[#167D75]">${escapeHtml(article.category)}</span>
+            <span class="text-xs text-[#60706D]">Published ${formatDate(article.date)} • Last updated ${formatDate(article.date)} • ${article.readingMinutes} min read</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight">${escapeHtml(article.title)}</h1>
+          <p class="mt-3 text-base text-[#60706D] leading-relaxed">${escapeHtml(article.excerpt)}</p>
+          ${bylineHtml(author)}
+        </header>
 
         ${article.sections
           .map(
@@ -731,7 +704,7 @@ function createSectionArticlePage(
               ? `<div class="overflow-x-auto mb-4"><table class="w-full text-sm border border-[#DCE3E0] bg-white"><thead><tr>${sec.table.headers.map((h) => `<th class="text-left font-bold text-[#102A2E] border-b border-[#DCE3E0] px-4 py-3">${escapeHtml(h)}</th>`).join('')}</tr></thead><tbody>${sec.table.rows.map((row) => `<tr>${row.map((c) => `<td class="text-[#334D4A] border-b border-[#DCE3E0] px-4 py-3">${renderInline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
               : ''
           }
-        </section>`,
+        </section>${i === 0 ? openingCardsHtml : ''}`,
           )
           .join('')}
 
@@ -784,9 +757,9 @@ function createSectionArticlePage(
 
         <footer class="mt-12 pt-6 border-t border-[#DCE3E0] flex flex-wrap gap-4 text-xs font-semibold text-[#0D524D]">
           <a href="/${section.slug}" class="hover:underline">← All ${escapeHtml(section.navLabel)} guides</a>
-          <a href="/methodology" class="hover:underline">Calculation Methodology →</a>
-          <a href="/sources" class="hover:underline">Evidence Registry &amp; Primary Sources →</a>
-          <a href="/editorial-policy" class="hover:underline">Editorial &amp; Verification Policy →</a>
+          <a href="/methodology" class="hover:underline">How we calculate →</a>
+          <a href="/sources" class="hover:underline">Sources we used →</a>
+          <a href="/editorial-policy" class="hover:underline">How we check our work →</a>
           <a href="/how-we-make-money" class="hover:underline">How We Make Money →</a>
         </footer>
       </article>

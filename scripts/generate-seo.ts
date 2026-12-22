@@ -767,9 +767,9 @@ ${homeCalculatorSliderHtml}
         </section>
 
         <section class="mt-8 pt-6 border-t border-[#DCE3E0] flex flex-wrap gap-4 text-xs font-semibold text-[#0D524D]">
-          <a href="/methodology" class="hover:underline">Calculation Methodology →</a>
-          <a href="/sources" class="hover:underline">Evidence Registry &amp; Primary Sources →</a>
-          <a href="/editorial-policy" class="hover:underline">Editorial &amp; Verification Policy →</a>
+          <a href="/methodology" class="hover:underline">How we calculate →</a>
+          <a href="/sources" class="hover:underline">Sources we used →</a>
+          <a href="/editorial-policy" class="hover:underline">How we check our work →</a>
           <a href="/corrections" class="hover:underline">Report a Statutory Discrepancy →</a>
         </section>
       </article>
@@ -920,9 +920,9 @@ ${homeCalculatorSliderHtml}
         ` : ''}
 
         <section class="mt-8 pt-6 border-t border-[#DCE3E0] flex flex-wrap gap-4 text-xs font-semibold text-[#0D524D]">
-          <a href="/methodology" class="hover:underline">Calculation Methodology →</a>
-          <a href="/sources" class="hover:underline">Evidence Registry &amp; Primary Sources →</a>
-          <a href="/editorial-policy" class="hover:underline">Editorial &amp; Verification Policy →</a>
+          <a href="/methodology" class="hover:underline">How we calculate →</a>
+          <a href="/sources" class="hover:underline">Sources we used →</a>
+          <a href="/editorial-policy" class="hover:underline">How we check our work →</a>
           <a href="/corrections" class="hover:underline">Report a Statutory Discrepancy →</a>
         </section>
       </article>
@@ -1006,8 +1006,8 @@ ${homeCalculatorSliderHtml}
         </section>
         <section class="mt-8 pt-6 border-t border-[#DCE3E0] flex flex-wrap gap-4 text-xs font-semibold text-[#0D524D]">
           <a href="/states" class="hover:underline">All States &amp; Regions →</a>
-          <a href="/methodology" class="hover:underline">Calculation Methodology →</a>
-          <a href="/sources" class="hover:underline">Evidence Registry &amp; Primary Sources →</a>
+          <a href="/methodology" class="hover:underline">How we calculate →</a>
+          <a href="/sources" class="hover:underline">Sources we used →</a>
           <a href="/corrections" class="hover:underline">Report a Statutory Discrepancy →</a>
         </section>
       </article>
@@ -1182,20 +1182,20 @@ ${homeCalculatorSliderHtml}
           mainEntity: [
             {
               '@type': 'Question',
-              name: `How much of a ${g.currency} ${g.salaryMajor.toLocaleString()} salary do you keep in ${city.name}?`,
-              acceptedAnswer: { '@type': 'Answer', text: g.lifestyleContext },
+              name: 'What if my salary or rent is different?',
+              acceptedAnswer: { '@type': 'Answer', text: `Use the ${city.name} calculators on LivWorthy with your own salary and rent. This guide is one worked example, so your result will change with your numbers.` },
             },
             {
               '@type': 'Question',
-              name: `How does this salary compare in ${city.name}?`,
-              acceptedAnswer: { '@type': 'Answer', text: g.benchmarkContext },
+              name: 'When do these numbers change?',
+              acceptedAnswer: { '@type': 'Answer', text: 'Tax rules and rents change over time. Every figure in this guide shows its year and source, so check the year before you use it for a decision.' },
             },
             {
               '@type': 'Question',
               name: 'How do I run my own salary through these numbers?',
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: `Open the ${city.name} calculators on LivWorthy and enter your own gross salary and rent. Every figure is verified against official sources, set out in the LivWorthy methodology and evidence registry.`,
+                text: `Open the ${city.name} calculators on LivWorthy and enter your own salary before tax and your rent. You can read how we calculate and see the sources we used on LivWorthy.`,
               },
             },
           ],
@@ -1217,7 +1217,7 @@ ${homeCalculatorSliderHtml}
         </nav>
 
         <div class="inline-flex items-center gap-2 px-3 py-1 bg-[#E8F3F1] border border-[#BCE1DC] text-[#0D524D] text-xs font-semibold rounded-none mb-3">
-          <span>${country.name}</span> • ${region ? `<span>${region.name}</span> • ` : ''}<span>${city.name}</span> • <span>${cap.hasDedicatedTaxAdapter ? `Verified Statutory Benchmark (Tax Year ${cap.taxYear || LATEST_STATUTORY_TAX_YEAR})` : 'Cost of Living & Purchasing Power Benchmark'}</span>
+          <span>${country.name}</span> • ${region ? `<span>${region.name}</span> • ` : ''}<span>${city.name}</span> • <span>${cap.hasDedicatedTaxAdapter ? `Tax checked for ${cap.taxYear || LATEST_STATUTORY_TAX_YEAR}` : 'Living costs only'}</span>
         </div>
 
         <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight leading-tight">
@@ -1225,14 +1225,14 @@ ${homeCalculatorSliderHtml}
         </h1>
 
         <p class="mt-2 text-[#60706D] text-sm leading-relaxed">
-          Comprehensive income intelligence analyzing take-home pay, statutory deductions, baseline housing costs, and uncommitted disposable savings in ${city.name}.
+          In simple words: how much of this salary you keep after tax, what rent and daily costs take, and what is left each month in ${city.name}.
         </p>
 
         <!-- AEO Direct Answer Block -->
         <section aria-label="Direct Financial Answer & Verdict" class="mt-6 p-6 sm:p-7 bg-white border-l-4 border-l-[#167D75] border border-[#DCE3E0] rounded-2xl shadow-xs space-y-4">
           <div class="flex items-center justify-between border-b border-[#EEF2F0] pb-2">
             <span class="text-xs font-bold uppercase tracking-wider text-[#167D75]">Quick answer</span>
-            <span class="text-xs text-[#60706D]">${cap.hasDedicatedTaxAdapter ? `Tax Year ${cap.taxYear || LATEST_STATUTORY_TAX_YEAR} / Deterministic Statutory Model` : 'Cost of Living Benchmark'}</span>
+            <span class="text-xs text-[#60706D]">${cap.hasDedicatedTaxAdapter ? `Tax year ${cap.taxYear || LATEST_STATUTORY_TAX_YEAR}` : 'Living costs'}</span>
           </div>
           <p class="text-base text-[#102A2E] leading-relaxed font-semibold">
             ${g.headlineSummary}
@@ -1247,24 +1247,24 @@ ${homeCalculatorSliderHtml}
 
         <!-- Semantic HTML Fact Table for Search & AI Engines -->
         <section aria-label="Component Breakdown Table" class="mt-8">
-          <h2 class="text-lg font-bold text-[#102A2E] mb-3">Benchmark Summary Table (${g.currency} ${g.salaryMajor.toLocaleString()} in ${city.name})</h2>
+          <h2 class="text-lg font-bold text-[#102A2E] mb-3">The numbers in one table (${g.currency} ${g.salaryMajor.toLocaleString()} in ${city.name})</h2>
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs border-collapse border border-[#DCE3E0] rounded-lg overflow-hidden">
               <thead>
                 <tr class="bg-[#EEF2F0] text-[#1B3A3F] font-bold">
                   <th class="p-3 border-b border-[#DCE3E0]">Financial Metric</th>
                   <th class="p-3 border-b border-[#DCE3E0]">Amount</th>
-                  <th class="p-3 border-b border-[#DCE3E0]">Classification</th>
+                  <th class="p-3 border-b border-[#DCE3E0]">What it means</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-[#EEF2F0] bg-white text-[#334D4A]">
                 <tr>
                   <td class="p-3 font-semibold">Gross Annual Salary</td>
                   <td class="p-3 font-bold text-[#102A2E]">${g.currency} ${g.salaryMajor.toLocaleString()}</td>
-                  <td class="p-3">Scenario Input</td>
+                  <td class="p-3">The salary in this example</td>
                 </tr>
                 <tr>
-                  <td class="p-3 font-semibold">Jurisdiction / Location</td>
+                  <td class="p-3 font-semibold">Place</td>
                   <td class="p-3">${city.name}, ${country.name}</td>
                   <td class="p-3">Tax Entity</td>
                 </tr>
@@ -1274,7 +1274,7 @@ ${homeCalculatorSliderHtml}
                   <td class="p-3">Statistical Benchmark</td>
                 </tr>
                 <tr>
-                  <td class="p-3 font-semibold">Statutory Deductions Status</td>
+                  <td class="p-3 font-semibold">Tax check</td>
                   <td class="p-3 text-[#0D524D] font-semibold">${cap.hasDedicatedTaxAdapter ? country.verificationStatus : 'LIVING COSTS ONLY'}</td>
                   <td class="p-3">${cap.hasDedicatedTaxAdapter ? 'Official Schedule' : 'Research Phase'}</td>
                 </tr>
@@ -1288,16 +1288,16 @@ ${homeCalculatorSliderHtml}
           ${renderFaqAccordion(
             [
               {
-                questionHtml: `How much of a ${g.currency} ${g.salaryMajor.toLocaleString()} salary do you keep in ${city.name}?`,
-                answerHtml: `<p class="text-sm text-[#334D4A] leading-relaxed">${g.lifestyleContext}</p>`,
+                questionHtml: 'What if my salary or rent is different?',
+                answerHtml: `<p class="text-sm text-[#334D4A] leading-relaxed">Use the <a href="/cities/${city.id}" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2">${city.name} calculators</a> with your own salary and rent. This guide is one worked example, so your result will change with your numbers.</p>`,
               },
               {
-                questionHtml: `How does this salary compare in ${city.name}?`,
-                answerHtml: `<p class="text-sm text-[#334D4A] leading-relaxed">${g.benchmarkContext}</p>`,
+                questionHtml: 'When do these numbers change?',
+                answerHtml: `<p class="text-sm text-[#334D4A] leading-relaxed">Tax rules and rents change over time. Every figure in this guide shows its year and source, so check the year before you use it for a decision.</p>`,
               },
               {
                 questionHtml: 'How do I run my own salary through these numbers?',
-                answerHtml: `<p class="text-sm text-[#334D4A] leading-relaxed">Open the <a href="/cities/${city.id}" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2">${city.name} calculators</a> and enter your own gross salary and rent. Every figure is verified against official sources, set out in our <a href="/methodology" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2">methodology</a> and <a href="/sources" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2">evidence registry</a>.</p>`,
+                answerHtml: `<p class="text-sm text-[#334D4A] leading-relaxed">Open the <a href="/cities/${city.id}" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2">${city.name} calculators</a> and enter your own salary before tax and your rent. Read <a href="/methodology" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2">how we calculate</a> and see the <a href="/sources" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2">sources we used</a>.</p>`,
               },
             ],
             'faq',
@@ -2029,7 +2029,7 @@ function createTransparencyPages(): SeoPage[] {
           <a href="/about" class="hover:underline">About LivWorthy →</a>
           <a href="/founder" class="hover:underline">Founder — Nick Rio →</a>
           <a href="/authors" class="hover:underline">Editorial Team →</a>
-          <a href="/methodology" class="hover:underline">Calculation Methodology →</a>
+          <a href="/methodology" class="hover:underline">How we calculate →</a>
           <a href="/sources" class="hover:underline">Verified Sources Registry →</a>
           <a href="/editorial-policy" class="hover:underline">Editorial Policy →</a>
           <a href="/corrections" class="hover:underline">Corrections &amp; Feedback →</a>
@@ -3311,8 +3311,8 @@ function renderStaticFooterHtml(includeBlog: boolean): string {
                 <img src="/logo-300.png" srcset="/logo-300.png 1x, /logo-600.png 2x" alt="LivWorthy" width="168" height="56" class="h-12 sm:h-14 w-auto object-contain" style="aspect-ratio: 3 / 1;" loading="lazy" decoding="async" />
               </picture>
             </a>
-            <p class="text-[15px] font-bold leading-snug text-[#167D75]">Know what your income is really worth.</p>
-            <p class="text-[13px] font-semibold leading-snug text-[#334D4A]">Live Better. Learn Smarter.</p>
+            <p class="text-[12.5px] font-semibold leading-snug text-[#167D75]">Know what your income is really worth.</p>
+            <p class="text-[11.5px] font-medium leading-snug text-[#334D4A]">Live Better. Learn Smarter.</p>
             <p class="text-sm leading-relaxed text-[#60706D] max-w-sm">Salary-after-tax and cost-of-living calculators and guides, built on verified official sources.</p>
             <p class="text-xs text-[#60706D]">Founded 2025 · Headquartered in New York, United States · Founder Nick Rio</p>
             <p class="text-[15px]"><a href="mailto:hello@livworthy.com" class="inline-block py-1 font-semibold text-[#167D75] break-all hover:underline">hello@livworthy.com</a></p>
