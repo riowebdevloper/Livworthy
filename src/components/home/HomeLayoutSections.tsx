@@ -66,35 +66,37 @@ const HOME_TOOLS = [
 
 
 /**
- * Calculator strip directly under the header (Nick, 21 Dec 2026 night
- * brought it back; 22 Dec 17:40 stick rule supersedes the slide):
- * all 18 tools in a wrapped grid sized to the screen — nothing
- * slides sideways, no card half-cut, every card fully visible.
- * Mirrored in the homepage prerender in scripts/generate-seo.ts.
+ * Calculator sliding strip directly under the header (Nick final,
+ * 22 Dec 2026 20:43: strip wapas lao, slide hona uska kaam hai).
+ * All 18 tools + All tools, name + key number, horizontal scroll with
+ * a right-edge fade so the slide reads intentional, never half-cut
+ * by accident. The All Calculators section stays below in its old
+ * place (HomeToolsGrid). Mirrored in scripts/generate-seo.ts.
  */
 export const HomeCalculatorSlider: React.FC = () => (
-  <nav aria-label="Money calculators" className="w-full bg-[#F7F8F5] border-b border-[#E7ECEA]">
+  <nav aria-label="Money calculators" className="relative w-full bg-[#F7F8F5] border-b border-[#E7ECEA]">
     <div className="max-w-[920px] mx-auto px-4 sm:px-7">
-      <div className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-10 gap-1.5 py-2.5">
+      <div className="flex gap-1.5 py-2.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {HOME_TOOLS.map((tool) => (
           <a
             key={tool.slug}
             href={`/tools/${tool.slug}`}
-            className="bg-white border border-[#DCE3E0] px-2 py-1.5 hover:border-[#167D75] hover:bg-[#EFF7F3] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]"
+            className="shrink-0 min-w-[118px] bg-white border border-[#DCE3E0] px-2.5 py-1.5 hover:border-[#167D75] hover:bg-[#EFF7F3] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]"
           >
-            <span className="block text-[12px] sm:text-[13px] font-semibold text-[#102A2E] leading-tight">{tool.name}</span>
-            <span className="block text-[10.5px] sm:text-[11px] font-bold text-[#167D75] leading-tight mt-0.5">{tool.key}</span>
+            <span className="block text-[12px] sm:text-[13px] font-semibold text-[#102A2E] leading-tight whitespace-nowrap">{tool.name}</span>
+            <span className="block text-[10.5px] sm:text-[11px] font-bold text-[#167D75] leading-tight mt-0.5 whitespace-nowrap">{tool.key}</span>
           </a>
         ))}
         <a
           href="/tools"
-          className="bg-[#167D75] px-2 py-1.5 hover:bg-[#0D524D] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]"
+          className="shrink-0 min-w-[118px] bg-[#167D75] px-2.5 py-1.5 hover:bg-[#0D524D] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]"
         >
-          <span className="block text-[12px] sm:text-[13px] font-bold text-white leading-tight">All tools →</span>
-          <span className="block text-[10.5px] sm:text-[11px] font-semibold text-[#DDF2EC] leading-tight mt-0.5">18 calculators</span>
+          <span className="block text-[12px] sm:text-[13px] font-bold text-white leading-tight whitespace-nowrap">All tools →</span>
+          <span className="block text-[10.5px] sm:text-[11px] font-semibold text-[#DDF2EC] leading-tight mt-0.5 whitespace-nowrap">18 calculators</span>
         </a>
       </div>
     </div>
+    <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#F7F8F5] to-transparent" />
   </nav>
 );
 

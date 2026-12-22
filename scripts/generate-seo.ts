@@ -367,7 +367,7 @@ export function runSeoGenerator() {
     ],
   };
 
-  // Calculator slider under the header (Nick, 21 Dec 2026 night) —
+  // Calculator sliding strip under the header (Nick final, 22 Dec 2026 20:43) —
   // prerender mirror of HomeCalculatorSlider in
   // src/components/home/HomeLayoutSections.tsx. Keep the two in step.
   const HOME_SLIDER_TOOLS: [string, string, string][] = [
@@ -391,16 +391,17 @@ export function runSeoGenerator() {
     ['tip-bill-split-calculator', 'Tip &amp; Bill Split', 'Fair split'],
   ];
   const homeCalculatorSliderHtml = `
-      <nav aria-label="Money calculators" class="w-full bg-[#F7F8F5] border-b border-[#E7ECEA]">
+      <nav aria-label="Money calculators" class="relative w-full bg-[#F7F8F5] border-b border-[#E7ECEA]">
         <div class="max-w-[920px] mx-auto px-4 sm:px-7">
-          <div class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-10 gap-1.5 py-2.5">
+          <div class="flex gap-1.5 py-2.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             ${HOME_SLIDER_TOOLS.map(
               ([slug, name, key]) =>
-                `<a href="/tools/${slug}" class="bg-white border border-[#DCE3E0] px-2 py-1.5 hover:border-[#167D75] hover:bg-[#EFF7F3] transition-colors"><span class="block text-[12px] sm:text-[13px] font-semibold text-[#102A2E] leading-tight">${name}</span><span class="block text-[10.5px] sm:text-[11px] font-bold text-[#167D75] leading-tight mt-0.5">${key}</span></a>`
+                `<a href="/tools/${slug}" class="shrink-0 min-w-[118px] bg-white border border-[#DCE3E0] px-2.5 py-1.5 hover:border-[#167D75] hover:bg-[#EFF7F3] transition-colors"><span class="block text-[12px] sm:text-[13px] font-semibold text-[#102A2E] leading-tight whitespace-nowrap">${name}</span><span class="block text-[10.5px] sm:text-[11px] font-bold text-[#167D75] leading-tight mt-0.5 whitespace-nowrap">${key}</span></a>`
             ).join('\n            ')}
-            <a href="/tools" class="bg-[#167D75] px-2 py-1.5 hover:bg-[#0D524D] transition-colors"><span class="block text-[12px] sm:text-[13px] font-bold text-white leading-tight">All tools →</span><span class="block text-[10.5px] sm:text-[11px] font-semibold text-[#DDF2EC] leading-tight mt-0.5">18 calculators</span></a>
+            <a href="/tools" class="shrink-0 min-w-[118px] bg-[#167D75] px-2.5 py-1.5 hover:bg-[#0D524D] transition-colors"><span class="block text-[12px] sm:text-[13px] font-bold text-white leading-tight whitespace-nowrap">All tools →</span><span class="block text-[10.5px] sm:text-[11px] font-semibold text-[#DDF2EC] leading-tight mt-0.5 whitespace-nowrap">18 calculators</span></a>
           </div>
         </div>
+        <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#F7F8F5] to-transparent"></div>
       </nav>`;
 
   const homeHtmlBody = `
@@ -539,7 +540,6 @@ ${homeCalculatorSliderHtml}
           </div>
         </section>
 
-          ${renderHomeNewsBlogHtml()}
 
 
         <section aria-label="City ranking — what you keep" class="mt-14 sm:mt-16">
@@ -559,6 +559,8 @@ ${homeCalculatorSliderHtml}
           </div>
           <p class="text-[13px] text-[#60706D] mt-3">2027–28 figures · rent sources: HUD FY2027, ONS, CMHC and each city page · <a href="/methodology" class="font-semibold text-[#167D75]">methodology</a> · <a href="/guides" class="font-semibold text-[#167D75]">all city salary guides →</a></p>
         </section>
+
+          ${renderHomeNewsBlogHtml()}
 
         <section aria-label="Scam warning and how LivWorthy works" class="mt-14 sm:mt-16">
           <div class="border border-[#E7ECEA] border-l-4 border-l-[#167D75] bg-[#F7F8F5] px-6 py-6 sm:px-8">
