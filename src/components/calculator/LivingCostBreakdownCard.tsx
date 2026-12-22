@@ -121,7 +121,7 @@ export const LivingCostBreakdownCard: React.FC<LivingCostBreakdownCardProps> = (
               <div className="mt-0.5">
                 {col.dataFreshness === 'UNKNOWN'
                   ? 'These living-cost figures are estimates. Enter your actual rent below for a result based on your real lease.'
-                  : `Rent and living-cost figures are estimates from the ${col.benchmarkSourceDate} benchmark for this city, labelled with their source year rather than presented as current prices. Enter your actual rent below for a result based on your real lease.`}{' '}
+                  : `Rent and living-cost figures are estimates from the ${col.benchmarkSourceDate} typical-figure set for this city, labelled with their source year rather than presented as current prices. Enter your actual rent below for a result based on your real lease.`}{' '}
                 <a href="/methodology" className="font-semibold text-[#167D75] hover:underline">
                   How we estimate
                 </a>

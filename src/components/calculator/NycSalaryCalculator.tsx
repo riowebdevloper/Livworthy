@@ -255,7 +255,7 @@ export const NycSalaryCalculator: React.FC<NycSalaryCalculatorProps> = ({
       <div className="mt-4 p-3 bg-[#F7F8F5] rounded-xl border border-[#DCE3E0] text-[11px] text-[#60706D] flex items-start gap-2">
         <span className="text-[#167D75] font-bold text-xs mt-0.5">ℹ</span>
         <span>
-          <strong>{dict.common.disclaimer}:</strong> High-income recapture worksheets (Form IT-2105-I) are fully enacted for single filers. Married Filing Jointly and Head of Household schedules will be enabled upon completion of their separate statutory worksheet verification.
+          <strong>{dict.common.disclaimer}:</strong> High-income recapture worksheets (Form IT-2105-I) are fully enacted for single filers. Married Filing Jointly and Head of Household schedules will be enabled upon completion of their separate official worksheet check.
         </span>
       </div>
     </div>

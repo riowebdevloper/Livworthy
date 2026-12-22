@@ -63,7 +63,7 @@ async function runTests() {
     const htmlContent = fs.readFileSync(reportHtml, 'utf-8');
     assert(htmlContent.includes('<h1'), `Report contains H1 heading`);
     assert(htmlContent.includes(report.shortTitle), `Report contains short title`);
-    assert(htmlContent.includes('Empirical Benchmark Matrix'), `Report contains benchmark matrix table`);
+    assert(htmlContent.includes('Comparison Table'), `Report contains plain-word comparison table (Nick 22 Dec: no benchmark jargon)`);
     assert(htmlContent.includes('Standard Academic & Editorial Citation'), `Report contains citation block`);
 
     const csvPath = path.join('dist', `${report.slug}.csv`);

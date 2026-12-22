@@ -220,7 +220,7 @@ export const CustomizationDrawer: React.FC<CustomizationDrawerProps> = ({
                 Actual Monthly Rent ($/month)
               </span>
               <p className="text-[11px] text-[#60706D] mb-2">
-                Leave empty to use the verified regional benchmark median.
+                Leave empty to use the verified typical figure for the region.
               </p>
               <div className="relative">
                 <span className="absolute left-3 top-2 text-xs text-[#60706D] font-bold">$</span>
@@ -316,7 +316,7 @@ export const CustomizationDrawer: React.FC<CustomizationDrawerProps> = ({
             </select>
             {isFutureUnverifiedTaxYear(taxProfile.taxYear) && (
               <p className="mt-2 text-[11px] leading-relaxed text-amber-800">
-                LivWorthy will not project unverified statutory rules. Results remain unavailable until this tax year is verified from official sources.
+                LivWorthy will not project official rules that are not verified yet. Results remain unavailable until this tax year is verified from official sources.
               </p>
             )}
           </div>

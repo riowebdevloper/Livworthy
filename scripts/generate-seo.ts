@@ -14,7 +14,8 @@ import { SEO_LANDING_PAGES } from '../src/data/seo-clusters';
 import { SeoPageRenderer } from '../src/lib/seo-renderer';
 import { createBlogPages } from './blog-pages';
 import { renderFaqAccordion } from '../src/lib/faq-accordion';
-import { splitParagraph } from '../src/lib/paragraphs';
+import { splitParagraph, splitHtmlParagraphs } from '../src/lib/paragraphs';
+import { plainVisitorWords, plainWordsInHtml } from '../src/lib/plain-words';
 import { BLOG_POSTS } from '../src/data/blog-posts';
 import { createSectionPages } from './section-pages';
 import { createAuthorPages, createFounderPage } from './author-pages';
@@ -392,12 +393,12 @@ export function runSeoGenerator() {
   const homeCalculatorSliderHtml = `
       <nav aria-label="Money calculators" class="w-full bg-[#F7F8F5] border-b border-[#E7ECEA]">
         <div class="max-w-[920px] mx-auto px-4 sm:px-7">
-          <div class="flex gap-2 overflow-x-auto py-2.5 overscroll-x-contain touch-pan-x [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
+          <div class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-10 gap-1.5 py-2.5">
             ${HOME_SLIDER_TOOLS.map(
               ([slug, name, key]) =>
-                `<a href="/tools/${slug}" class="shrink-0 bg-white border border-[#DCE3E0] px-3 py-1.5 hover:border-[#167D75] hover:bg-[#EFF7F3] transition-colors"><span class="block text-[13px] font-semibold text-[#102A2E] leading-tight whitespace-nowrap">${name}</span><span class="block text-[11px] font-bold text-[#167D75] leading-tight whitespace-nowrap">${key}</span></a>`
+                `<a href="/tools/${slug}" class="bg-white border border-[#DCE3E0] px-2 py-1.5 hover:border-[#167D75] hover:bg-[#EFF7F3] transition-colors"><span class="block text-[12px] sm:text-[13px] font-semibold text-[#102A2E] leading-tight">${name}</span><span class="block text-[10.5px] sm:text-[11px] font-bold text-[#167D75] leading-tight mt-0.5">${key}</span></a>`
             ).join('\n            ')}
-            <a href="/tools" class="shrink-0 bg-[#167D75] px-3 py-1.5 hover:bg-[#0D524D] transition-colors"><span class="block text-[13px] font-bold text-white leading-tight whitespace-nowrap">All tools →</span><span class="block text-[11px] font-semibold text-[#DDF2EC] leading-tight whitespace-nowrap">18 calculators</span></a>
+            <a href="/tools" class="bg-[#167D75] px-2 py-1.5 hover:bg-[#0D524D] transition-colors"><span class="block text-[12px] sm:text-[13px] font-bold text-white leading-tight">All tools →</span><span class="block text-[10.5px] sm:text-[11px] font-semibold text-[#DDF2EC] leading-tight mt-0.5">18 calculators</span></a>
           </div>
         </div>
       </nav>`;
@@ -544,15 +545,15 @@ ${homeCalculatorSliderHtml}
         <section aria-label="City ranking — what you keep" class="mt-14 sm:mt-16">
           <p class="text-[13px] font-extrabold uppercase tracking-[0.18em] text-[#167D75]">City guides</p>
           <h2 class="text-[27px] sm:text-[32px] font-extrabold text-[#102A2E] tracking-tight leading-tight mt-3">What you keep, city by city</h2>
-          <div class="overflow-x-auto mt-7">
-            <table class="w-full text-left border-collapse min-w-[560px]">
-              <thead><tr class="border-b-2 border-[#102A2E]"><th class="py-2.5 pr-4 text-[13px] font-extrabold uppercase tracking-[0.08em] text-[#102A2E]">City · salary</th><th class="py-2.5 pr-4 text-[13px] font-extrabold uppercase tracking-[0.08em] text-[#102A2E]">You keep</th><th class="py-2.5 pr-4 text-[13px] font-extrabold uppercase tracking-[0.08em] text-[#102A2E]">Typical rent</th><th class="py-2.5 text-[13px] font-extrabold uppercase tracking-[0.08em] text-[#102A2E]">Left after rent + essentials</th></tr></thead>
+          <div class="mt-7">
+            <table class="w-full text-left border-collapse table-fixed">
+              <thead><tr class="border-b-2 border-[#102A2E]"><th class="py-2.5 pr-1.5 sm:pr-4 w-[30%] text-[10px] sm:text-[13px] font-extrabold uppercase tracking-[0.04em] sm:tracking-[0.08em] text-[#102A2E]">City · salary</th><th class="py-2.5 pr-1.5 sm:pr-4 w-[26%] text-[10px] sm:text-[13px] font-extrabold uppercase tracking-[0.04em] sm:tracking-[0.08em] text-[#102A2E]">You keep</th><th class="py-2.5 pr-1.5 sm:pr-4 w-[20%] text-[10px] sm:text-[13px] font-extrabold uppercase tracking-[0.04em] sm:tracking-[0.08em] text-[#102A2E]">Typical rent</th><th class="py-2.5 w-[26%] text-[10px] sm:text-[13px] font-extrabold uppercase tracking-[0.04em] sm:tracking-[0.08em] text-[#102A2E]">Left after rent + essentials</th></tr></thead>
               <tbody>
-                <tr class="border-b border-[#E7ECEA]"><td class="py-3 pr-4"><a href="/guides/nyc-100k" class="text-[15px] font-semibold text-[#102A2E]">New York City · $100,000</a></td><td class="py-3 pr-4 text-[15px] text-[#334D4A] whitespace-nowrap">$5,894/mo</td><td class="py-3 pr-4 text-[15px] text-[#334D4A] whitespace-nowrap">$2,729</td><td class="py-3 text-[15px] font-bold text-[#167D75] whitespace-nowrap">≈ $1,573/mo</td></tr>
-                <tr class="border-b border-[#E7ECEA]"><td class="py-3 pr-4"><a href="/guides/london-75k" class="text-[15px] font-semibold text-[#102A2E]">London · £75,000</a></td><td class="py-3 pr-4 text-[15px] text-[#334D4A] whitespace-nowrap">£4,505/mo</td><td class="py-3 pr-4 text-[15px] text-[#334D4A] whitespace-nowrap">£1,774</td><td class="py-3 text-[15px] font-bold text-[#167D75] whitespace-nowrap">£1,461/mo</td></tr>
-                <tr class="border-b border-[#E7ECEA]"><td class="py-3 pr-4"><a href="/guides/berlin-80k" class="text-[15px] font-semibold text-[#102A2E]">Berlin · €80,000</a></td><td class="py-3 pr-4 text-[15px] text-[#334D4A] whitespace-nowrap">€4,004/mo</td><td class="py-3 pr-4 text-[15px] text-[#334D4A] whitespace-nowrap">€854 warm</td><td class="py-3 text-[15px] font-bold text-[#167D75] whitespace-nowrap">€2,066/mo</td></tr>
-                <tr class="border-b border-[#E7ECEA]"><td class="py-3 pr-4"><a href="/guides/toronto-100k" class="text-[15px] font-semibold text-[#102A2E]">Toronto · CA$100,000</a></td><td class="py-3 pr-4 text-[15px] text-[#334D4A] whitespace-nowrap">CA$6,184/mo</td><td class="py-3 pr-4 text-[15px] text-[#334D4A] whitespace-nowrap">CA$2,382</td><td class="py-3 text-[15px] font-bold text-[#167D75] whitespace-nowrap">CA$2,056/mo</td></tr>
-                <tr class="border-b border-[#E7ECEA]"><td class="py-3 pr-4"><a href="/guides/sydney-120k" class="text-[15px] font-semibold text-[#102A2E]">Sydney · A$120,000</a></td><td class="py-3 pr-4 text-[15px] text-[#334D4A] whitespace-nowrap">A$7,590/mo</td><td class="py-3 pr-4 text-[15px] text-[#334D4A] whitespace-nowrap">A$3,033</td><td class="py-3 text-[15px] font-bold text-[#167D75] whitespace-nowrap">A$2,457/mo</td></tr>
+                <tr class="border-b border-[#E7ECEA]"><td class="py-3 pr-1.5 sm:pr-4"><a href="/guides/nyc-100k" class="text-[12px] sm:text-[15px] font-semibold text-[#102A2E] leading-snug">New York City · $100,000</a></td><td class="py-3 pr-1.5 sm:pr-4 text-[12px] sm:text-[15px] text-[#334D4A]">$5,894/mo</td><td class="py-3 pr-1.5 sm:pr-4 text-[12px] sm:text-[15px] text-[#334D4A]">$2,729</td><td class="py-3 text-[12px] sm:text-[15px] font-bold text-[#167D75]">≈ $1,573/mo</td></tr>
+                <tr class="border-b border-[#E7ECEA]"><td class="py-3 pr-1.5 sm:pr-4"><a href="/guides/london-75k" class="text-[12px] sm:text-[15px] font-semibold text-[#102A2E] leading-snug">London · £75,000</a></td><td class="py-3 pr-1.5 sm:pr-4 text-[12px] sm:text-[15px] text-[#334D4A]">£4,505/mo</td><td class="py-3 pr-1.5 sm:pr-4 text-[12px] sm:text-[15px] text-[#334D4A]">£1,774</td><td class="py-3 text-[12px] sm:text-[15px] font-bold text-[#167D75]">£1,461/mo</td></tr>
+                <tr class="border-b border-[#E7ECEA]"><td class="py-3 pr-1.5 sm:pr-4"><a href="/guides/berlin-80k" class="text-[12px] sm:text-[15px] font-semibold text-[#102A2E] leading-snug">Berlin · €80,000</a></td><td class="py-3 pr-1.5 sm:pr-4 text-[12px] sm:text-[15px] text-[#334D4A]">€4,004/mo</td><td class="py-3 pr-1.5 sm:pr-4 text-[12px] sm:text-[15px] text-[#334D4A]">€854</td><td class="py-3 text-[12px] sm:text-[15px] font-bold text-[#167D75]">€2,066/mo</td></tr>
+                <tr class="border-b border-[#E7ECEA]"><td class="py-3 pr-1.5 sm:pr-4"><a href="/guides/toronto-100k" class="text-[12px] sm:text-[15px] font-semibold text-[#102A2E] leading-snug">Toronto · CA$100,000</a></td><td class="py-3 pr-1.5 sm:pr-4 text-[12px] sm:text-[15px] text-[#334D4A]">CA$6,184/mo</td><td class="py-3 pr-1.5 sm:pr-4 text-[12px] sm:text-[15px] text-[#334D4A]">CA$2,382</td><td class="py-3 text-[12px] sm:text-[15px] font-bold text-[#167D75]">CA$2,056/mo</td></tr>
+                <tr class="border-b border-[#E7ECEA]"><td class="py-3 pr-1.5 sm:pr-4"><a href="/guides/sydney-120k" class="text-[12px] sm:text-[15px] font-semibold text-[#102A2E] leading-snug">Sydney · A$120,000</a></td><td class="py-3 pr-1.5 sm:pr-4 text-[12px] sm:text-[15px] text-[#334D4A]">A$7,590/mo</td><td class="py-3 pr-1.5 sm:pr-4 text-[12px] sm:text-[15px] text-[#334D4A]">A$3,033</td><td class="py-3 text-[12px] sm:text-[15px] font-bold text-[#167D75]">A$2,457/mo</td></tr>
               </tbody>
             </table>
           </div>
@@ -2865,12 +2866,12 @@ function renderPageHtml(
   }
 
   // Replace Title
-  html = html.replace(/<title>.*?<\/title>/i, () => `<title>${escapeHtml(page.title)}</title>`);
+  html = html.replace(/<title>.*?<\/title>/i, () => `<title>${escapeHtml(plainVisitorWords(page.title))}</title>`);
 
   // Replace Meta Description
   html = html.replace(
     /<meta\s+name="description"\s+content=".*?"\s*\/?>/i,
-    () => `<meta name="description" content="${escapeHtml(page.description)}" />`
+    () => `<meta name="description" content="${escapeHtml(plainVisitorWords(page.description))}" />`
   );
 
   // Replace Canonical Link
@@ -3252,6 +3253,18 @@ function renderPageHtml(
   // 2026); homepage/React pages get the same rules from src/index.css.
   if (!isInteractivePage && !html.includes('id="lw-motion"')) {
     html = html.replace('</body>', () => `${renderAnimationAssets()}\n  </body>`);
+  }
+
+  // Whole-site readability pass (Nick, 22 Dec 2026): plain visitor
+  // words (no "warm rent"/benchmark/statutory jargon) and short
+  // paragraphs on EVERY page type, applied to the rendered body so
+  // no template can leak long paragraphs or internal words. Head,
+  // schema and scripts stay exact.
+  const headEnd = html.indexOf('</head>');
+  if (headEnd >= 0) {
+    const head = html.slice(0, headEnd + '</head>'.length);
+    const body = html.slice(headEnd + '</head>'.length);
+    html = head + splitHtmlParagraphs(plainWordsInHtml(body));
   }
 
   return html;

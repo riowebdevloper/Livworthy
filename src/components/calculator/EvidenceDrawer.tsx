@@ -84,7 +84,7 @@ export const EvidenceDrawer: React.FC<EvidenceDrawerProps> = ({
               </span>
             </div>
             <p className="text-[11px] text-[#60706D]">
-              {dict.accessibility?.evidenceStatutoryDisclaimer || 'All calculations run deterministically against validated statutory schedules. We never estimate or interpolate tax brackets with LLMs or crowdsourced guessing.'}
+              {dict.accessibility?.evidenceStatutoryDisclaimer || 'All calculations use fixed rules from official tax tables, the same way every time. We never estimate or interpolate tax brackets with LLMs or crowdsourced guessing.'}
             </p>
           </div>
 
@@ -99,7 +99,7 @@ export const EvidenceDrawer: React.FC<EvidenceDrawerProps> = ({
                 <AlertCircle className="w-5 h-5 mx-auto text-[#60706D]" />
                 <p className="font-semibold text-xs text-[#102A2E]">{dict.accessibility?.evidenceNoSourcesTitle || 'No Active Sources Loaded'}</p>
                 <p className="text-[11px]">
-                  {dict.accessibility?.evidenceNoSourcesDesc || 'Provenance records are loaded dynamically upon authoritative calculation. For jurisdictions without a dedicated adapter, statutory tax evidence is never fabricated.'}
+                  {dict.accessibility?.evidenceNoSourcesDesc || 'Provenance records are loaded dynamically upon authoritative calculation. For jurisdictions without a dedicated adapter, official tax evidence is never made up.'}
                 </p>
               </div>
             ) : (
@@ -167,7 +167,7 @@ export const EvidenceDrawer: React.FC<EvidenceDrawerProps> = ({
               <span>{dict.accessibility?.evidenceProvenanceTitle || 'LivWorthy Provenance Guarantee'}</span>
             </div>
             <p className="text-[11px] text-[#102A2E] leading-relaxed">
-              {dict.accessibility?.evidenceProvenanceDesc || 'Every tax bracket, standard deduction, FICA cap, and median rent benchmark is linked to a government publication record. No financial formula is generated dynamically by an AI model.'}
+              {dict.accessibility?.evidenceProvenanceDesc || 'Every tax bracket, standard deduction, FICA cap, and typical rent figure is linked to a government publication record. No financial formula is generated dynamically by an AI model.'}
             </p>
           </div>
         </div>

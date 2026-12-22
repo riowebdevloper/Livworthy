@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowRight, ExternalLink } from 'lucide-react';
 import { NEWS_ITEMS } from '../../data/news-items';
 import { BLOG_POSTS } from '../../data/blog-posts';
+import { plainVisitorWords } from '../../lib/plain-words';
 
 const fmtDate = (iso: string) =>
   new Date(iso + 'T00:00:00Z').toLocaleDateString('en-US', {
@@ -41,12 +42,12 @@ export const HomeNewsBlog: React.FC = () => {
             >
               <h3 className="text-[20px] sm:text-[21px] font-bold text-[#102A2E] leading-snug max-w-2xl">
                 <a href={item.internalLink.url} className="hover:text-[#167D75]">
-                  {item.headline}
+                  {plainVisitorWords(item.headline)}
                 </a>
               </h3>
               <p className="text-sm text-[#60706D] mt-1.5 leading-relaxed max-w-2xl line-clamp-3 sm:line-clamp-none">
                 <span className="font-bold text-[#167D75]">For your pay: </span>
-                {item.salaryAngle.replace(/^What it means for your salary:\s*/i, '')}
+                {plainVisitorWords(item.salaryAngle.replace(/^What it means for your salary:\s*/i, ''))}
               </p>
               <p className="text-[13px] text-[#60706D] mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
                 <time dateTime={item.date}>{fmtDate(item.date)}</time>
@@ -87,7 +88,7 @@ export const HomeNewsBlog: React.FC = () => {
             <article key={post.slug} className={i >= 2 ? 'hidden sm:block' : 'block'}>
               <h3 className="text-[20px] sm:text-[21px] font-bold text-[#102A2E] leading-snug max-w-2xl">
                 <a href={`/blog/${post.slug}`} className="hover:text-[#167D75]">
-                  {post.title}
+                  {plainVisitorWords(post.title)}
                 </a>
               </h3>
               <p className="text-[13px] text-[#60706D] mt-2">

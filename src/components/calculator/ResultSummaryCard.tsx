@@ -91,10 +91,10 @@ export const ResultSummaryCard: React.FC<ResultSummaryCardProps> = ({
 Location: ${outcome.scenario.location.name} (${outcome.scenario.location.countryId})
 Gross Salary: ${formatMoney(outcome.grossAnnual, { hideDecimals: true })}/year
 Tax Status: Take-home not shown (no verified tax tables modelled for this city)
-Take-Home Pay: Pending statutory verification
+Take-Home Pay: Waiting for official tax check
 Estimated Living Costs: ${formatMoney(outcome.livingCostsAnnual, { hideDecimals: true })}/year (${formatMoney(outcome.livingCostsMonthly, { hideDecimals: true })}/month)
-Spendable Surplus: Unavailable (requires statutory tax calculation)
-Methodology: Deterministic statutory schedules (https://www.livworthy.com)`
+Spendable Surplus: Unavailable (needs the official tax calculation)
+Methodology: Fixed rules from official tax tables (https://www.livworthy.com)`
       : `--- LivWorthy Financial Assessment ---
 Location: ${outcome.scenario.location.name} (${outcome.scenario.location.countryId})
 Gross Salary: ${formatMoney(outcome.grossAnnual, { hideDecimals: true })}/year
@@ -103,7 +103,7 @@ Annual Take-Home: ${formatMoney(outcome.takeHomeAnnual, { hideDecimals: true })}
 Estimated Living Costs: ${formatMoney(outcome.livingCostsAnnual, { hideDecimals: true })}/year (${formatMoney(outcome.livingCostsMonthly, { hideDecimals: true })}/month)
 Money Remaining: ${formatMoney(outcome.moneyRemainingAnnual, { hideDecimals: true })}/year (${formatMoney(outcome.moneyRemainingMonthly, { hideDecimals: true })}/month)
 Savings Rate: ${outcome.savingsRatePercentage}% of gross
-Methodology: Deterministic statutory schedules (https://www.livworthy.com)`;
+Methodology: Fixed rules from official tax tables (https://www.livworthy.com)`;
 
     navigator.clipboard.writeText(summary);
     setCopied(true);
@@ -260,7 +260,7 @@ Methodology: Deterministic statutory schedules (https://www.livworthy.com)`;
               </div>
               <p className="text-xs text-[#60706D] mt-1 max-w-md leading-relaxed">
                 {isTaxUnavailable
-                  ? 'Spendable surplus and savings capacity cannot be derived without authoritative statutory tax calculations.'
+                  ? 'Spendable surplus and savings capacity cannot be derived without official tax calculations.'
                   : dict.results.spendableSurplus}
               </p>
             </div>

@@ -66,32 +66,32 @@ const HOME_TOOLS = [
 
 
 /**
- * Calculator slider directly under the header (Nick, 21 Dec 2026 night:
- * bring back the old strip, light and clean). All 18 tools in one slim
- * horizontally scrollable row — name + key number, straight edges, live
- * palette. The full 18-tool list lower on the homepage stays untouched.
+ * Calculator strip directly under the header (Nick, 21 Dec 2026 night
+ * brought it back; 22 Dec 17:40 stick rule supersedes the slide):
+ * all 18 tools in a wrapped grid sized to the screen — nothing
+ * slides sideways, no card half-cut, every card fully visible.
  * Mirrored in the homepage prerender in scripts/generate-seo.ts.
  */
 export const HomeCalculatorSlider: React.FC = () => (
   <nav aria-label="Money calculators" className="w-full bg-[#F7F8F5] border-b border-[#E7ECEA]">
     <div className="max-w-[920px] mx-auto px-4 sm:px-7">
-      <div className="flex gap-2 overflow-x-auto py-2.5 overscroll-x-contain touch-pan-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-10 gap-1.5 py-2.5">
         {HOME_TOOLS.map((tool) => (
           <a
             key={tool.slug}
             href={`/tools/${tool.slug}`}
-            className="shrink-0 bg-white border border-[#DCE3E0] px-3 py-1.5 hover:border-[#167D75] hover:bg-[#EFF7F3] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]"
+            className="bg-white border border-[#DCE3E0] px-2 py-1.5 hover:border-[#167D75] hover:bg-[#EFF7F3] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]"
           >
-            <span className="block text-[13px] font-semibold text-[#102A2E] leading-tight whitespace-nowrap">{tool.name}</span>
-            <span className="block text-[11px] font-bold text-[#167D75] leading-tight whitespace-nowrap">{tool.key}</span>
+            <span className="block text-[12px] sm:text-[13px] font-semibold text-[#102A2E] leading-tight">{tool.name}</span>
+            <span className="block text-[10.5px] sm:text-[11px] font-bold text-[#167D75] leading-tight mt-0.5">{tool.key}</span>
           </a>
         ))}
         <a
           href="/tools"
-          className="shrink-0 bg-[#167D75] px-3 py-1.5 hover:bg-[#0D524D] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]"
+          className="bg-[#167D75] px-2 py-1.5 hover:bg-[#0D524D] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]"
         >
-          <span className="block text-[13px] font-bold text-white leading-tight whitespace-nowrap">All tools →</span>
-          <span className="block text-[11px] font-semibold text-[#DDF2EC] leading-tight whitespace-nowrap">18 calculators</span>
+          <span className="block text-[12px] sm:text-[13px] font-bold text-white leading-tight">All tools →</span>
+          <span className="block text-[10.5px] sm:text-[11px] font-semibold text-[#DDF2EC] leading-tight mt-0.5">18 calculators</span>
         </a>
       </div>
     </div>
@@ -224,7 +224,7 @@ const FLAGSHIP_KEEP: [string, string, string][] = [
 ];
 
 export const HomeNumbersStrip: React.FC = () => (
-  <section aria-label="Verified flagship numbers" className="mt-10 sm:mt-12">
+  <section aria-label="Verified main example numbers" className="mt-10 sm:mt-12">
     <div className="bg-[#102A2E] px-6 py-6 sm:px-8">
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-5">
         {FLAGSHIP_KEEP.map(([value, label, href]) => (
@@ -236,7 +236,7 @@ export const HomeNumbersStrip: React.FC = () => (
       </div>
     </div>
     <p className="text-[13px] text-[#60706D] mt-2.5">
-      Verified flagship figures, 2027 tax tables · sources linked on each city page · updated as official data changes
+      Verified main-example figures, 2027 tax tables · sources linked on each city page · updated as official data changes
     </p>
   </section>
 );
@@ -292,7 +292,7 @@ export const HomePaycheckOrder: React.FC = () => (
 const CITY_RANKING: [string, string, string, string, string][] = [
   ['New York City · $100,000', '$5,894/mo', '$2,729', '≈ $1,573/mo', '/guides/nyc-100k'],
   ['London · £75,000', '£4,505/mo', '£1,774', '£1,461/mo', '/guides/london-75k'],
-  ['Berlin · €80,000', '€4,004/mo', '€854 warm', '€2,066/mo', '/guides/berlin-80k'],
+  ['Berlin · €80,000', '€4,004/mo', '€854', '€2,066/mo', '/guides/berlin-80k'],
   ['Toronto · CA$100,000', 'CA$6,184/mo', 'CA$2,382', 'CA$2,056/mo', '/guides/toronto-100k'],
   ['Sydney · A$120,000', 'A$7,590/mo', 'A$3,033', 'A$2,457/mo', '/guides/sydney-120k'],
 ];
@@ -303,23 +303,23 @@ export const HomeCityRanking: React.FC = () => (
     <h2 className="text-[27px] sm:text-[32px] font-extrabold text-[#102A2E] tracking-tight leading-tight mt-3">
       What you keep, city by city
     </h2>
-    <div className="overflow-x-auto mt-7">
-      <table className="w-full text-left border-collapse min-w-[560px]">
+    <div className="mt-7">
+      <table className="w-full text-left border-collapse table-fixed">
         <thead>
           <tr className="border-b-2 border-[#102A2E]">
-            <th className="py-2.5 pr-4 text-[13px] font-extrabold uppercase tracking-[0.08em] text-[#102A2E]">City · salary</th>
-            <th className="py-2.5 pr-4 text-[13px] font-extrabold uppercase tracking-[0.08em] text-[#102A2E]">You keep</th>
-            <th className="py-2.5 pr-4 text-[13px] font-extrabold uppercase tracking-[0.08em] text-[#102A2E]">Typical rent</th>
-            <th className="py-2.5 text-[13px] font-extrabold uppercase tracking-[0.08em] text-[#102A2E]">Left after rent + essentials</th>
+            <th className="py-2.5 pr-1.5 sm:pr-4 w-[30%] text-[10px] sm:text-[13px] font-extrabold uppercase tracking-[0.04em] sm:tracking-[0.08em] text-[#102A2E]">City · salary</th>
+            <th className="py-2.5 pr-1.5 sm:pr-4 w-[26%] text-[10px] sm:text-[13px] font-extrabold uppercase tracking-[0.04em] sm:tracking-[0.08em] text-[#102A2E]">You keep</th>
+            <th className="py-2.5 pr-1.5 sm:pr-4 w-[20%] text-[10px] sm:text-[13px] font-extrabold uppercase tracking-[0.04em] sm:tracking-[0.08em] text-[#102A2E]">Typical rent</th>
+            <th className="py-2.5 w-[26%] text-[10px] sm:text-[13px] font-extrabold uppercase tracking-[0.04em] sm:tracking-[0.08em] text-[#102A2E]">Left after rent + essentials</th>
           </tr>
         </thead>
         <tbody>
           {CITY_RANKING.map(([city, keep, rent, left, href]) => (
             <tr key={href} className="border-b border-[#E7ECEA]">
-              <td className="py-3 pr-4"><a href={href} className="text-[15px] font-semibold text-[#102A2E] hover:text-[#167D75]">{city}</a></td>
-              <td className="py-3 pr-4 text-[15px] text-[#334D4A] whitespace-nowrap">{keep}</td>
-              <td className="py-3 pr-4 text-[15px] text-[#334D4A] whitespace-nowrap">{rent}</td>
-              <td className="py-3 text-[15px] font-bold text-[#167D75] whitespace-nowrap">{left}</td>
+              <td className="py-3 pr-1.5 sm:pr-4"><a href={href} className="text-[12px] sm:text-[15px] font-semibold text-[#102A2E] hover:text-[#167D75] leading-snug">{city}</a></td>
+              <td className="py-3 pr-1.5 sm:pr-4 text-[12px] sm:text-[15px] text-[#334D4A]">{keep}</td>
+              <td className="py-3 pr-1.5 sm:pr-4 text-[12px] sm:text-[15px] text-[#334D4A]">{rent}</td>
+              <td className="py-3 text-[12px] sm:text-[15px] font-bold text-[#167D75]">{left}</td>
             </tr>
           ))}
         </tbody>

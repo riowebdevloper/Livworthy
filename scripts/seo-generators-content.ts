@@ -1233,7 +1233,7 @@ export function createEmpiricalReportsPages(baseUrl: string): {
           <!-- Interactive Data Table -->
           <section class="mb-10 bg-[#FFFFFF] border border-[#DCE3E0] rounded-2xl shadow-xs overflow-hidden">
             <div class="px-6 py-4 border-b border-[#DCE3E0] flex items-center justify-between">
-              <h2 class="text-base font-bold text-[#102A2E]">Empirical Benchmark Matrix</h2>
+              <h2 class="text-base font-bold text-[#102A2E]">Comparison Table — the Numbers Side by Side</h2>
               <span class="text-xs text-[#60706D]">Verified 2026 Statutory Baseline</span>
             </div>
             <div class="overflow-x-auto">
