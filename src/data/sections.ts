@@ -42,6 +42,7 @@ import { EDUCATION_ARTICLES } from './section-articles/education';
 import { BANKING_ARTICLES } from './section-articles/banking';
 import { MONEY_TIPS_ARTICLES } from './section-articles/money-tips';
 import { EARN_MONEY_ONLINE_ARTICLES } from './section-articles/earn-money-online';
+import { LIFE_STAGES_ARTICLES } from './section-articles/life-stages';
 
 export interface SectionStat {
   label: string;
@@ -491,6 +492,25 @@ export const CONTENT_SECTIONS: ContentSection[] = [
       { label: 'Profession Salaries After Tax', href: '/professions', note: 'Professions — BLS pay converted to take-home and rent math' },
     ],
   },
+  {
+    slug: 'life-stages',
+    navLabel: 'Life Stages',
+    heading: 'Money by life stage: student, first job, family, retiree',
+    title: 'Money by Life Stage — Student, First Job, Family, Retiree',
+    description:
+      'Finance is in every life: student budgets, first-paycheck moves, family costs and retirement money — start from your life stage, with verified figures sourced at every claim.',
+    intro: [
+      'The questions change with your stage of life, but the equation never does: what comes in after tax, what your city and household take back, and what is left. These guides start from where you are — first paycheck, first home, family years, retirement — and run each stage through the same take-home-minus-costs math as our calculators.',
+      'Every figure is verified, year-labelled for 2027–28 and sourced at the claim. No shame, no hype: just the numbers for your stage, and the next move that fits it.',
+    ],
+    covers: [
+      'First paycheck: withholding, rent share and the first cushion',
+      'Student money: true monthly cost of studying',
+      'Family years: one income, childcare and supporting parents',
+      'Retirement readiness: median savings by age vs benchmarks',
+    ],
+    articles: LIFE_STAGES_ARTICLES,
+  }
 ];
 
 export function getContentSection(slug: string): ContentSection | undefined {

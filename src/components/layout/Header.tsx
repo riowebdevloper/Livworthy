@@ -166,17 +166,26 @@ export const Header: React.FC<HeaderProps> = ({ locale = 'en', onSelectLocale })
   return (
     <header id="livworthy-header" data-testid="livworth-header" className="sticky top-0 z-40 w-full overflow-x-clip bg-white border-b border-[#E7ECEA]">
       <div className="max-w-[920px] mx-auto px-4 sm:px-7 w-full">
-        <div className="flex items-center gap-3 sm:gap-9 py-3 sm:py-4">
+        <div className="flex items-center gap-2 sm:gap-6 py-2.5 sm:py-3">
           <a href="/" id="header-logo-link" className="flex items-center shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]" aria-label={dict.accessibility.logoHomeAriaLabel} title={dict.accessibility.logoHomeTitle}>
-            <LivWorthLogo size="lg" variant="dark" className="[&_img]:h-11 [&_img]:sm:h-14" />
+            <LivWorthLogo
+              size="lg"
+              variant="dark"
+              showTagline={true}
+              tagline={locale === 'en' ? 'Know what your income is really worth.' : dict.common.tagline}
+              taglineClassName={locale === 'en'
+                ? 'mt-0.5 whitespace-nowrap text-[11px] sm:text-[13px] font-bold leading-tight tracking-[-0.01em] text-[#167D75]'
+                : 'mt-0.5 max-w-[180px] sm:max-w-[230px] text-[10px] sm:text-[11px] font-bold leading-tight text-[#167D75]'}
+              className="[&_img]:h-11 [&_img]:sm:h-14"
+            />
           </a>
-          <nav aria-label={dict.accessibility.siteNavigationAriaLabel} className="hidden lg:flex items-center gap-7">
+          <nav aria-label={dict.accessibility.siteNavigationAriaLabel} className="hidden lg:flex items-center gap-5">
             {mainNav.map(([href, label]) => {
               const isActive = path === href || path.startsWith(`${href}/`);
               return <a key={href} href={href} aria-current={isActive ? 'page' : undefined} className={`${linkClass} ${isActive ? 'text-[#167D75]' : ''}`}><span>{label}</span></a>;
             })}
           </nav>
-          <div className="ml-auto flex items-center gap-4 sm:gap-6">
+          <div className="ml-auto flex items-center gap-3 sm:gap-6">
             {locale === 'en' && (
               <a href="/search" aria-label={searchLabel} title={searchLabel} className={linkClass}>
                 <span className="hidden min-[400px]:inline">{searchText}</span>

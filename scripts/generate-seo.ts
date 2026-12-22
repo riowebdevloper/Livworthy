@@ -3311,8 +3311,9 @@ function renderStaticFooterHtml(includeBlog: boolean): string {
                 <img src="/logo-300.png" srcset="/logo-300.png 1x, /logo-600.png 2x" alt="LivWorthy" width="168" height="56" class="h-12 sm:h-14 w-auto object-contain" style="aspect-ratio: 3 / 1;" loading="lazy" decoding="async" />
               </picture>
             </a>
-            <p class="text-[15px] font-semibold text-[#167D75]">Live Better. Learn Smarter.</p>
-            <p class="text-sm leading-relaxed text-[#60706D] max-w-sm">Know what your income is really worth. Salary-after-tax and cost-of-living calculators and guides, built on verified official sources.</p>
+            <p class="text-[15px] font-bold leading-snug text-[#167D75]">Know what your income is really worth.</p>
+            <p class="text-[13px] font-semibold leading-snug text-[#334D4A]">Live Better. Learn Smarter.</p>
+            <p class="text-sm leading-relaxed text-[#60706D] max-w-sm">Salary-after-tax and cost-of-living calculators and guides, built on verified official sources.</p>
             <p class="text-xs text-[#60706D]">Founded 2025 · Headquartered in New York, United States · Founder Nick Rio</p>
             <p class="text-[15px]"><a href="mailto:hello@livworthy.com" class="inline-block py-1 font-semibold text-[#167D75] break-all hover:underline">hello@livworthy.com</a></p>
           </div>

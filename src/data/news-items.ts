@@ -25,6 +25,58 @@ export interface NewsItem {
 
 export const NEWS_ITEMS: NewsItem[] = [
 {
+  "id": "us-ny-fed-reservation-wage-90016-2026-12-21",
+  "headline": "US workers now want $90,016 to switch jobs — a record — while expected offers fell to $73,385",
+  "date": "2026-12-21",
+  "summary": "The New York Fed's Survey of Consumer Expectations labor market survey, released 21 December, puts the average reservation wage — the lowest pay Americans would accept for a new job — at $90,016 in November, up from $88,387 in July and the highest since the series began in spring 2014. The average salary workers expect employers to offer fell to $73,385, widening the gap to $16,631.",
+  "salaryAngle": "What it means for your salary: the $16,631 gap is the negotiation you are actually in. If an offer lands near $73,385, price it after tax and rent before deciding — on $100,000 in New York the net is $5,894 a month, so a lower offer in a cheaper city can still leave more. Our am-I-behind guide shows where the median saver really stands.",
+  "sourceName": "Federal Reserve Bank of New York SCE Labor Market Survey via Reuters (21 December 2026)",
+  "sourceUrl": "https://www.reuters.com/markets/wealth/ny-fed-survey-finds-wage-needed-accept-new-job-record-high-2026-12-21/",
+  "internalLink": {
+    "label": "Am I behind financially for my age? The median numbers",
+    "url": "/blog/am-i-behind-financially-for-my-age-2027"
+  }
+},
+{
+  "id": "ecb-wage-tracker-27-2027-2026-12-18",
+  "headline": "Euro-area negotiated wages seen rising 2.7% in 2027, ECB tracker shows",
+  "date": "2026-12-18",
+  "summary": "The ECB's forward-looking wage tracker, cited in its 17 December monetary policy statement and updated 18 December, suggests negotiated wage growth will average 2.7% in both 2026 and 2027, with compensation per employee growing 3.3% in the third quarter. Many wage agreements are due around the turn of the year, so the ECB is watching how pay adjusts to the energy shock.",
+  "salaryAngle": "What it means for your salary: a 2.7% negotiated rise against euro-area inflation still above target is roughly standing still in real terms. On €80,000 in Berlin (€4,004 net, €854 warm rent, about €2,066 left), the low rent line — not the pay rise — is what protects your savings rate in 2027.",
+  "sourceName": "European Central Bank (17 December 2026 statement; wage tracker 18 December 2026)",
+  "sourceUrl": "https://www.ecb.europa.eu/press/press_conference/monetary-policy-statement/shared/pdf/ecb.ds261217~7bd3260d91.en.pdf",
+  "internalLink": {
+    "label": "Guide: Is €80,000 a Good Salary in Berlin?",
+    "url": "/blog/is-80000-good-salary-in-berlin"
+  }
+},
+{
+  "id": "australia-advertised-salary-43-november-2026-12-21",
+  "headline": "Australia advertised salaries rose 4.3% to November — fastest since July 2024, still behind 4.9% inflation",
+  "date": "2026-12-21",
+  "summary": "The Seek Advertised Salary Index, released 17 December and reported 21 December, shows advertised pay in Australia grew 4.3% in the year to November, its fastest annual pace since July 2024, up 0.4% in the month. Consumer prices rose 4.9% in the year to October, and the Wage Price Index rose 3.5% over the year to the September quarter.",
+  "salaryAngle": "What it means for your salary: even the fastest advertised-pay growth in over two years trails inflation by about 0.6 points, so a job switch is currently the raise — staying put at 3.5% WPI growth loses ground. Judge any Sydney offer on rent share of take-home, not the headline percentage.",
+  "sourceName": "Seek Advertised Salary Index (17 December 2026) via Maker Stations (21 December 2026); ABS CPI",
+  "sourceUrl": "https://www.makerstations.io/australias-advertised-salary-growth-rises-to-4-3-in-november-fastest-since-july-2024/",
+  "internalLink": {
+    "label": "Check your take-home pay",
+    "url": "/salary-after-tax"
+  }
+},
+{
+  "id": "dubai-new-lease-rents-down-71-november-2026-12-21",
+  "headline": "Dubai new-lease apartment rents fell 7.1% to AED 68,000 — renewals still rose 2.1%",
+  "date": "2026-12-21",
+  "summary": "V Capital's analysis of Dubai Land Department registrations, reported 21 December, puts November's median new apartment lease at AED 68,000 a year, down 7.1% from a year earlier, while the median renewal rose 2.1% to AED 59,200. New villa leases fell 15.6% to a median AED 190,000, even as villa renewals rose 15.2% to the same level.",
+  "salaryAngle": "What it means for your salary: if you are moving to Dubai in 2027, new leases are where the saving is — about AED 5,200 a year less than a year ago on the median apartment. Against our flagship AED 25,000-a-month Dubai salary (AED 7,292 rent, AED 9,108 left), negotiating a new lease instead of renewing can widen the savings room further.",
+  "sourceName": "V Capital analysis of Dubai Land Department registrations via Vartur (21 December 2026)",
+  "sourceUrl": "https://vartur.ae/en/news/dubai-two-speed-rents-new-leases-down-renewals-up-november-2026/",
+  "internalLink": {
+    "label": "Is AED 25,000 a good salary in Dubai in 2027?",
+    "url": "/blog/is-aed-25000-a-good-salary-in-dubai-2027"
+  }
+},
+{
   "id": "lendingtree-holiday-debt-1240-2026-12-17",
   "headline": "Holiday debt 2026: 26% borrowed, average $1,240 — and a third still owe for last Christmas",
   "date": "2026-12-17",

@@ -9,7 +9,7 @@ A global income and living intelligence platform that helps people understand wh
 - **Salary Needed:** Deterministic inverse solver computing gross compensation needed to sustain defined living standards and savings goals.
 - **Cost of Living:** Metro-level benchmarks for housing, food, transit, healthcare, and utilities across 39 commercial markets.
 - **City Comparison:** Cross-border purchasing-power and lifestyle equivalence modeling with real-time FX snapshot tracking.
-- **Schema Coverage:** LivWorthy's 42782 schema coverage entries (529 alternateName brand variants, 42253 knowsAbout topics) are divided by topic across the site — tool topics on tool pages, city topics on city pages, guide/blog/section/profession/state/localised topics on their own pages — so each page's structured data matches its subject and no page is heavy. The homepage carries only the light 46-entry brand/entity identity schema (core brand variants and core topics).
+- **Schema Coverage:** LivWorthy's 42790 schema coverage entries (529 alternateName brand variants, 42261 knowsAbout topics) are divided by topic across the site — tool topics on tool pages, city topics on city pages, guide/blog/section/profession/state/localised topics on their own pages — so each page's structured data matches its subject and no page is heavy. The homepage carries only the light 46-entry brand/entity identity schema (core brand variants and core topics).
 - **Job Offer Evaluator:** Multi-currency total compensation evaluator separating cash earnings from non-cash benefits.
 
 ## Algorithmic & Data Governance
@@ -36,6 +36,8 @@ A global income and living intelligence platform that helps people understand wh
 
 ## Blog
 - [LivWorthy Blog](https://www.livworthy.com/blog)
+- [Am I Behind Financially for My Age? The Median Numbers at 30, 40 and 50 (2027)](https://www.livworthy.com/blog/am-i-behind-financially-for-my-age-2027)
+- [Dividends as a % of Your Salary: How Much Invested Replaces One Week of Pay? (2027)](https://www.livworthy.com/blog/dividends-as-percent-of-salary-2027)
 - [Christmas Holiday Debt: The January Payoff Plan for a $1,240 Balance in 2027](https://www.livworthy.com/blog/christmas-holiday-debt-january-payoff-plan-2027)
 - [Spain Minimum Wage 2027: €1,286 a Month, €18,004 a Year — What Lands in January Pay](https://www.livworthy.com/blog/spain-minimum-wage-2027-1286-euros-january-pay)
 - [Christmas Money Gifts in 2027: How Much Cash Fits Your Salary Without Breaking January](https://www.livworthy.com/blog/christmas-money-gifts-how-much-cash-fits-your-salary-2027)
@@ -172,6 +174,8 @@ A global income and living intelligence platform that helps people understand wh
   - [Online Tutoring Pay in 2027: Rates After Platform Fees, Honestly](https://www.livworthy.com/earn-money-online/online-tutoring-pay-after-fees-2027)
   - [Affiliate Marketing & AI-Tool Income 2027: Commissions, Honestly](https://www.livworthy.com/earn-money-online/affiliate-marketing-ai-tools-income-2027)
   - [Side-Hustle Tax & Platform Fees 2027: What You Actually Keep](https://www.livworthy.com/earn-money-online/side-hustle-tax-platform-fees-2027)
+- [Life Stages](https://www.livworthy.com/life-stages) — Finance is in every life: student budgets, first-paycheck moves, family costs and retirement money — start from your life stage, with verified figures sourced at every claim.
+  - [7 First-Paycheck Moves That Decide Your First Year of Saving (2027)](https://www.livworthy.com/life-stages/first-paycheck-7-moves-first-year-saving-2027)
 
 ## Profession Salaries After Tax
 - [All Profession Salaries](https://www.livworthy.com/professions) — BLS median pay by profession, converted to take-home, rent share and what is left across 10 verified US states.

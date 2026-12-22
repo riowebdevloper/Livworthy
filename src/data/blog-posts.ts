@@ -3041,6 +3041,316 @@ export const BLOG_POSTS: BlogPost[] = [
       "kind": "guide"
     }
   ]
+},
+{
+  "authorId": "sarah-mitchell",
+  "callout": {
+    "text": "Compare with the median ($21,000 under 35, $61,000 at 35–44, $133,000 at 45–54 among holders, 2025), aim at the benchmark, and judge yourself by the savings rate you can hold through 2027 — trajectory beats snapshot.",
+    "title": "The strategy in one line"
+  },
+  "category": "Retirement",
+  "date": "2026-12-22",
+  "description": "Median retirement savings among US families with an account were $21,000 under 35, $61,000 at 35–44 and $133,000 at 45–54 in the Fed's 2025 survey. Here is how to read that honestly against your salary in 2027.",
+  "excerpt": "That late-night question — am I behind? — finally has a calm answer. The median family with a retirement account holds far less than the scary averages suggest, and your trajectory matters more than today's snapshot.",
+  "heroStats": [
+    {
+      "label": "Median retirement balance, under 35 (2025)",
+      "note": "Families with an account · Fed SCF 2025",
+      "value": "$21,000"
+    },
+    {
+      "label": "Median, age 35–44 (2025)",
+      "note": "59.6% of families have an account",
+      "value": "$61,000"
+    },
+    {
+      "label": "Median, age 45–54 (2025)",
+      "note": "Holders only, 2025 dollars",
+      "value": "$133,000"
+    },
+    {
+      "label": "Median, age 55–64 (2025)",
+      "note": "Benchmarks are higher — see below",
+      "value": "$239,000"
+    }
+  ],
+  "readingMinutes": 7,
+  "related": [
+    {
+      "href": "/tools/retirement-calculator",
+      "kind": "calculator",
+      "label": "Retirement Calculator"
+    },
+    {
+      "href": "/retirement",
+      "kind": "guide",
+      "label": "Retirement & Pension guides"
+    },
+    {
+      "href": "/saving",
+      "kind": "guide",
+      "label": "Saving & Emergency Fund guides"
+    },
+    {
+      "href": "/printables/paycheck-planner",
+      "kind": "guide",
+      "label": "Your Paycheck, Planned (printable)"
+    }
+  ],
+  "sections": [
+    {
+      "bullets": [
+        "In the [Federal Reserve's 2025 Survey of Consumer Finances, released 9 October 2026](https://www.federalreserve.gov/newsevents/pressreleases/other20261009a.htm), the median retirement balance among families who have an account was $21,000 under age 35, $61,000 at 35–44, $133,000 at 45–54 and $239,000 at 55–64, in 2025 dollars.",
+        "Those medians only count families with an account: 48.8% of under-35 families have one, rising to 59.6% at 35–44. Having an account at all already puts you ahead of a large share of your age group.",
+        "Fidelity's planning guideline — [1× your salary saved by 30, 3× by 40, 6× by 50](https://www.fidelity.com/viewpoints/retirement/retirement-guidelines) — is a benchmark to aim at, not a description of where most people are. The median family is below it at every age.",
+        "The honest test for 2027 is not one balance. It is your savings rate: what share of each paycheck is now moving into savings, month after month."
+      ],
+      "heading": "In short: most people are closer to you than you think",
+      "paragraphs": [
+        "You see a post saying people your age have hundreds of thousands saved, and your own balance suddenly feels like a verdict. Take a breath. That post was almost certainly quoting an average, and averages in savings are dragged up by a small number of very large accounts. The median — the family right in the middle — tells a much more ordinary, much more reassuring story."
+      ]
+    },
+    {
+      "heading": "What to know before you compare yourself to anyone",
+      "paragraphs": [
+        "Three traps make almost everyone feel behind. The first is the average. Among under-35 families with an account, the average balance in the same 2025 survey is about $48,400 — more than double the $21,000 median — because a few large balances pull the average up. If a headline number makes you feel terrible, check whether it says average or median before you believe the feeling.",
+        "The second trap is comparing households with individuals. The survey counts a family: both partners' 401(k)s, IRAs and old employer plans added together. A single person with $30,000 at 32 is not behind a couple with $45,000 between them — per person, they are ahead. The third trap is what the number leaves out. Pensions and Social Security are not in these balances, and neither is home equity. Two families with identical account balances can be in very different positions.",
+        "None of this means the numbers do not matter. It means they are a starting point for a plan, not a grade. Run your own position through our [retirement calculator](/tools/retirement-calculator) after reading the steps below, and judge the direction, not just the snapshot."
+      ]
+    },
+    {
+      "heading": "Step 1: Find your real multiple of salary",
+      "paragraphs": [
+        "Add up every retirement account you own — current 401(k), old employer plans, IRAs — and divide by your current annual salary. That one number is your multiple. On a $64,000 salary with $38,000 saved, you are at about 0.6×. [Fidelity's guideline suggests 1× by 30 and 3× by 40](https://www.fidelity.com/viewpoints/retirement/retirement-guidelines), assuming you save 15% of pre-tax pay including any employer match, starting at 25 and retiring at 67.",
+        "Read that assumption list carefully, because it explains most gaps. Started at 31 instead of 25? Changed careers? Spent two years caring for family? The guideline was never built for your path, and Fidelity itself describes the milestones as aspirational. Your multiple tells you where you stand; the assumptions tell you how much of the gap is life, not failure. Fits if: you want one honest number to track yearly. Skip if: you have a pension — your needed multiple is lower, because part of your retirement income is already promised."
+      ]
+    },
+    {
+      "bullets": [
+        "Below the median but saving every month? Your trajectory is better than a higher balance that stopped growing.",
+        "Above the median but saving nothing now? The snapshot flatters you; the direction does not.",
+        "No account yet? You are in the same position as roughly half of under-35 families — the fix is starting, not catching up in one jump."
+      ],
+      "heading": "Step 2: Compare with the median, not the highlight reel",
+      "paragraphs": [
+        "Here is the full picture from the 2025 survey, with the share of families who have any account at all. This is the comparison that actually answers the 2 a.m. question."
+      ],
+      "table": {
+        "headers": [
+          "Age of family head (2025)",
+          "Families with an account",
+          "Median balance (holders)",
+          "Fidelity guideline (benchmark)"
+        ],
+        "rows": [
+          [
+            "Under 35",
+            "48.8%",
+            "$21,000",
+            "1× salary by 30"
+          ],
+          [
+            "35–44",
+            "59.6%",
+            "$61,000",
+            "3× salary by 40"
+          ],
+          [
+            "45–54",
+            "About two in three",
+            "$133,000",
+            "6× salary by 50"
+          ],
+          [
+            "55–64",
+            "About two in three",
+            "$239,000",
+            "8× salary by 60"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Step 3: Set the savings rate that closes your gap",
+      "paragraphs": [
+        "Work backwards from a monthly amount, not from shame. Suppose you are 35, earn $64,000, and have the median $61,000. Saving 15% of pay is $800 a month before any employer match. Even without assuming investment growth — and growth is never guaranteed — that is $9,600 a year added, which doubles the balance in about six years from contributions alone. The [IRS raised the 401(k) employee limit to $25,500 for 2027, with the IRA limit at $7,500](https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500), so the room to save exists well beyond what most salaries need.",
+        "If 15% is impossible this year, start where you are and schedule the rises: 6% now, plus 1 percentage point every January or every raise, until you reach your target. A rate that rises automatically beats a heroic rate you abandon by March. Our [paycheck planner printable](/printables/paycheck-planner) helps you give every part of the paycheck a job before the month starts, and the [saving and emergency fund guides](/saving) cover the cushion that should sit beside retirement saving, not inside it."
+      ]
+    },
+    {
+      "heading": "Step 4: Protect the plan from the two silent leaks",
+      "paragraphs": [
+        "The first leak is leaving an employer match unclaimed. A match is part of your pay; contributing below the match level is the closest thing in personal finance to a guaranteed loss, because no market return reliably replaces free money. The second leak is cashing out an old 401(k) when you change jobs. Small balances feel like found money, but taxes and penalties shrink them, and the bigger cost is the decades of growth that balance no longer gets. Roll it over or leave it invested — just do not spend it by default.",
+        "Common mistakes that cost people: comparing with averages, counting only the current employer's plan and forgetting old accounts, pausing all saving because the benchmark feels unreachable, and checking the balance daily instead of checking the savings rate quarterly. The balance will wobble with markets. The rate is yours to control."
+      ]
+    },
+    {
+      "heading": "Frequently asked questions",
+      "paragraphs": [
+        "How much should I have saved by 30? Fidelity's guideline is 1× your salary, but the median under-35 family with an account holds $21,000 (2025), and only 48.8% have an account at all. Treat 1× as a target, not a pass mark.",
+        "Is $61,000 at 40 behind? It is almost exactly the median for 35–44 families with an account in the 2025 survey. It is below the 3×-salary benchmark on most salaries, which is precisely why raising your savings rate now matters more than judging the balance.",
+        "Does the median include Social Security or a pension? No. These are account balances only — 401(k)s, IRAs and similar plans. Pensions, Social Security and home equity sit outside the figure.",
+        "What is the fastest honest way to catch up? Claim the full employer match, automate a savings rate that rises each year, and keep costs low. There is no guaranteed shortcut, and anyone promising one is selling something."
+      ]
+    }
+  ],
+  "slug": "am-i-behind-financially-for-my-age-2027",
+  "title": "Am I Behind Financially for My Age? The Median Numbers at 30, 40 and 50 (2027)"
+},
+{
+  "authorId": "james-carter",
+  "callout": {
+    "text": "At an illustrative 3% yield, every $100 a month of dividend income needs about $40,000 invested — so build the amount from your paycheck, reinvest early, and treat dividends as a growing helper beside your salary in 2027, never a guaranteed second salary.",
+    "title": "The strategy in one line"
+  },
+  "category": "Investing",
+  "date": "2026-12-22",
+  "description": "At an illustrative 3% dividend yield, replacing one week of median US pay ($1,232) takes about $41,100 invested; one month takes about $178,000. Here is the honest maths, and why dividends are never a second salary guarantee.",
+  "excerpt": "Dividend income feels like a second paycheck — until you run the numbers. Here is exactly how much invested money it takes for dividends to cover one week, one month, or all of a median salary, at yields labelled as illustrations, not promises.",
+  "heroStats": [
+    {
+      "label": "Median weekly pay, full-time US (Q3 2026)",
+      "note": "BLS · about $64,064 a year",
+      "value": "$1,232 a week"
+    },
+    {
+      "label": "Invested to replace 1 week of pay",
+      "note": "At an illustrative 3% yield",
+      "value": "About $41,100"
+    },
+    {
+      "label": "Invested to replace 1 month of pay",
+      "note": "At an illustrative 3% yield",
+      "value": "About $178,000"
+    },
+    {
+      "label": "Invested to replace a full salary",
+      "note": "At 3% · before tax, never guaranteed",
+      "value": "About $2.14 million"
+    }
+  ],
+  "readingMinutes": 7,
+  "related": [
+    {
+      "href": "/tools/compound-interest-calculator",
+      "kind": "calculator",
+      "label": "Compound Interest Calculator"
+    },
+    {
+      "href": "/investing",
+      "kind": "guide",
+      "label": "Investing guides"
+    },
+    {
+      "href": "/salary-after-tax",
+      "kind": "calculator",
+      "label": "Salary After Tax Calculator"
+    },
+    {
+      "href": "/saving",
+      "kind": "guide",
+      "label": "Saving & Emergency Fund guides"
+    }
+  ],
+  "sections": [
+    {
+      "bullets": [
+        "A dividend is [a portion of a company's profit paid to shareholders, usually on a fixed schedule](https://www.investor.gov/introduction-investing/investing-basics/glossary/dividend), as the SEC's Investor.gov puts it. Companies can raise, cut or stop it — it is a decision, not a contract.",
+        "Yield is annual dividends divided by price. A $50 share paying $1.50 a year yields 3%. Every yield in this guide is an illustration for the maths, not a forecast or a recommendation.",
+        "The [BLS put median usual weekly earnings for full-time US workers at $1,232 in Q3 2026](https://www.bls.gov/news.release/pdf/wkyeng.pdf), about $64,064 a year. At a 3% illustrative yield, replacing that one week of pay takes about $41,100 invested.",
+        "Replacing the whole salary at 3% takes about $2.14 million before tax. That is why dividends work best as a growing helper beside your salary in 2027, not as a near-term escape from it."
+      ],
+      "heading": "In short: dividends can help your salary, not replace it quickly",
+      "paragraphs": [
+        "The dream is easy to picture: money arrives every quarter whether you worked that week or not. The maths is less romantic, and knowing it protects you from the two ways dividend investing goes wrong — expecting too much too soon, and chasing the highest yield into the riskiest companies."
+      ]
+    },
+    {
+      "heading": "What to know before you count dividend income",
+      "paragraphs": [
+        "First, a dividend is not extra money created from nothing. When a company pays cash out, that cash leaves the company, and the share price adjusts around the payment. [Investor.gov explains that if you buy on or after the ex-dividend date, the seller gets the dividend, and with a significant dividend the price may fall by that amount](https://www.investor.gov/introduction-investing/investing-basics/glossary/ex-dividend-dates-when-are-you-entitled-stock-and). Buying a stock just to collect its dividend is not free money; you have simply bought the right to a payment the price already reflected.",
+        "Second, yield can rise for a bad reason. Because price is the denominator, a share that falls from $50 to $25 while still paying $1.50 suddenly yields 6% — often because the market expects the dividend to be cut. A very high yield is a question, not a gift. Third, tax. In a taxable account, dividends are generally taxed in the year received, whether you spend them or reinvest them, and the rate depends on the type of dividend and your situation. The figures below are before tax, so your real replacement amount is higher.",
+        "Keep those three in mind and the table that follows becomes what it should be: a planning tool. Our [investing guides](/investing) cover the beginner basics, and the [compound interest calculator](/tools/compound-interest-calculator) shows how reinvested dividends grow the invested amount itself over time."
+      ]
+    },
+    {
+      "heading": "Step 1: Turn your salary into weekly and monthly targets",
+      "paragraphs": [
+        "Use your own pay, not the median, for your plan — but the median makes a clean worked example. Median full-time pay of $1,232 a week is about $5,339 a month and $64,064 a year. Those are gross figures, before tax and deductions; if you want the target in take-home terms, run your salary through our [salary after tax calculator](/salary-after-tax) first and use the net number. Replacing net pay is the version that actually changes your life, and it needs a smaller invested amount than replacing gross.",
+        "Fits if: you want a milestone you can feel — one week of pay covered is a real, motivating first target. Skip if: you are comparing with someone else's salary or yield; both numbers are personal, and copying either one breaks the maths."
+      ]
+    },
+    {
+      "bullets": [
+        "Notice the pattern: every $100 a month of dividend income needs roughly $40,000 invested at 3%. That single rule of thumb answers most dividend questions honestly.",
+        "A 4% column looks tempting, but reaching for it usually means concentrating in fewer, riskier payers. The yield you can keep beats the yield you can quote.",
+        "These amounts assume the dividend is actually paid every year. A cut reduces income immediately, which is why this is a helper beside salary, not a replacement for an emergency fund."
+      ],
+      "heading": "Step 2: Divide the target by an illustrative yield",
+      "paragraphs": [
+        "The formula is one line: invested amount needed = annual income target ÷ yield. One week of median pay is $1,232 a year of dividend income; at 3%, that is $1,232 ÷ 0.03, about $41,100. Here is the full ladder at three illustrative yields. None of these yields is guaranteed, and a portfolio built only to maximise yield usually takes on more risk than the income is worth."
+      ],
+      "table": {
+        "headers": [
+          "Dividend income target (2027)",
+          "At 2% illustrative yield",
+          "At 3% illustrative yield",
+          "At 4% illustrative yield"
+        ],
+        "rows": [
+          [
+            "One week of median pay ($1,232/yr)",
+            "About $61,600",
+            "About $41,100",
+            "About $30,800"
+          ],
+          [
+            "One month of median pay ($5,339/yr)",
+            "About $267,000",
+            "About $178,000",
+            "About $133,500"
+          ],
+          [
+            "Full median salary ($64,064/yr)",
+            "About $3.20 million",
+            "About $2.14 million",
+            "About $1.60 million"
+          ],
+          [
+            "$100 a month ($1,200/yr)",
+            "About $60,000",
+            "About $40,000",
+            "About $30,000"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Step 3: Build the invested amount from your paycheck",
+      "paragraphs": [
+        "Now the encouraging part. You do not need $41,100 today; you need a monthly amount and time. Saving $300 a month reaches $41,100 in about eleven and a half years from contributions alone, before any growth or reinvested dividends — and reinvesting dividends along the way adds shares that pay their own dividends, which is where compounding quietly does its work. Saving $500 a month gets there in under seven years on contributions alone. Growth, when it comes, shortens both paths; it is never guaranteed, so plan on the contributions and treat growth as a bonus.",
+        "Order matters, though. An employer retirement match and a starter emergency cushion come before dividend investing in a taxable account, because the match is immediate and the cushion stops a bad month becoming debt. Our [saving guides](/saving) cover that sequence, and the [paycheck planner printable](/printables/paycheck-planner) helps you find the monthly amount without guesswork."
+      ]
+    },
+    {
+      "heading": "Step 4: Judge a dividend payer like an owner",
+      "paragraphs": [
+        "When you do look at dividend-paying companies or funds, ask owner questions. Is the dividend covered by profits and cash flow, or borrowed? Has it survived a bad year without a cut? Is the yield high because the business is generous, or because the price has collapsed? What are the fund fees, which come straight out of your return every year? Diversification matters more than any single payer: one company's cut should dent your income, not delete it.",
+        "Common mistakes that cost people: buying just before the ex-dividend date expecting free money, chasing the highest yield on a screener, counting pre-tax dividends as spendable income, and treating dividend income as guaranteed rent money. Dividends are a share of profits. Profits move. Your plan should be built to survive a cut, not to require perfection."
+      ]
+    },
+    {
+      "heading": "Frequently asked questions",
+      "paragraphs": [
+        "How much invested pays $1,000 a month in dividends? That is $12,000 a year. At an illustrative 3% yield, about $400,000; at 4%, about $300,000 — before tax, and only while the dividends are actually paid.",
+        "Are dividends guaranteed like salary? No. A board decides each dividend, and companies cut or stop them, often exactly when the economy is weak. Salary is a contract; a dividend is a decision.",
+        "Is a higher yield always better? No. Yield rises when price falls, which can signal trouble. Judge the business and the dividend's coverage, not the percentage alone.",
+        "Should beginners focus on dividends? For most people building wealth from a salary, total return, low fees, diversification and a savings rate they can hold matter more than income today. Dividends become more useful as the invested amount grows."
+      ]
+    }
+  ],
+  "slug": "dividends-as-percent-of-salary-2027",
+  "title": "Dividends as a % of Your Salary: How Much Invested Replaces One Week of Pay? (2027)"
 }
 ];
 

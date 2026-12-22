@@ -4,6 +4,12 @@ interface BrandProps {
   className?: string;
   size?: 'sm' | 'md' | 'lg' | 'xl';
   showTagline?: boolean;
+  /** Tagline shown directly under the logo when showTagline is set
+      (Nick, 22 Dec 2026: the line must be clearly visible under the
+      logo in header and footer). Defaults to the brand line. */
+  tagline?: string;
+  secondaryTagline?: string;
+  taglineClassName?: string;
   /** 'light' = transparent white/teal logo for the dark header band
       (no white plate, Nick 15 Dec 2026). Default dark logo on light. */
   variant?: 'dark' | 'light';
@@ -57,6 +63,9 @@ export const LivWorthyLogo: React.FC<BrandProps> = ({
   size = 'md',
   variant = 'dark',
   showTagline = false,
+  tagline,
+  secondaryTagline,
+  taglineClassName,
 }) => {
   const base = variant === 'light' ? '/logo-light' : '/logo';
   // Height classes scaled for crisp desktop & mobile viewports
@@ -96,8 +105,18 @@ export const LivWorthyLogo: React.FC<BrandProps> = ({
         />
       </picture>
       {showTagline && (
-        <span className="mt-1.5 text-[15px] font-semibold leading-snug text-[#167D75]">
-          Live Better. Learn Smarter.
+        <span
+          className={
+            taglineClassName ??
+            'mt-1.5 text-[15px] font-bold leading-snug text-[#167D75]'
+          }
+        >
+          {tagline ?? 'Live Better. Learn Smarter.'}
+        </span>
+      )}
+      {showTagline && secondaryTagline && (
+        <span className="mt-0.5 text-[13px] font-semibold leading-snug text-[#334D4A]">
+          {secondaryTagline}
         </span>
       )}
     </div>

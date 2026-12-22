@@ -260,6 +260,19 @@ function createLifeStagesPage(baseUrl: string): SeoPage {
           ).join('')}
         </div>
 
+        ${(() => {
+          const ls = CONTENT_SECTIONS.find((x) => x.slug === 'life-stages');
+          if (!ls || ls.articles.length === 0) return '';
+          const sorted = [...ls.articles].sort((a, b) => b.date.localeCompare(a.date));
+          return `
+        <section class="mt-12 bg-[#FFFFFF] border border-[#DCE3E0] p-6">
+          <h2 class="text-lg font-bold text-[#102A2E] mb-3">Life Stages guides</h2>
+          <div class="grid gap-4">
+            ${sorted.map((a) => `<article class="border border-[#DCE3E0] p-5"><span class="text-[11px] font-bold text-[#167D75] tracking-wide uppercase">${escapeHtml(a.category)}</span><h3 class="text-lg font-bold text-[#102A2E] mt-1 mb-2"><a href="/life-stages/${a.slug}" class="hover:text-[#167D75]">${escapeHtml(a.title)}</a></h3><p class="text-sm text-[#60706D] leading-relaxed">${escapeHtml(a.excerpt)}</p></article>`).join('')}
+          </div>
+        </section>`;
+        })()}
+
         <section class="mt-12 bg-[#FFFFFF] border border-[#DCE3E0] p-6">
           <h2 class="text-lg font-bold text-[#102A2E] mb-3">All LivWorthy sections</h2>
           <div class="flex flex-wrap gap-2 text-sm">
@@ -294,7 +307,9 @@ export function createSectionPages(baseUrl: string): SeoPage[] {
   const pages: SeoPage[] = [createLifeStagesPage(baseUrl)];
 
   for (const section of CONTENT_SECTIONS) {
-    pages.push(createSectionHubPage(baseUrl, section));
+    // Life Stages keeps its custom hub (createLifeStagesPage above), which
+    // lists the section's guides; only its article pages are generated here.
+    if (section.slug !== 'life-stages') pages.push(createSectionHubPage(baseUrl, section));
     const sorted = [...section.articles].sort((a, b) => b.date.localeCompare(a.date));
     for (const article of sorted) {
       pages.push(createSectionArticlePage(baseUrl, section, article));
