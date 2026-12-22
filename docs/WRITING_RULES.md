@@ -4,11 +4,17 @@ One standard across the whole website — news, blog, guides and
 tools/calculators: a beginner should not struggle, and a professional
 should still find the exact number, source and depth easily.
 
-## Language: simple first
+## Language: simple US English first
 
-- Write in simple, friendly words (dost-bhasha) that anyone can
-  understand on first reading. Beginner readers do not follow heavy
-  professional language.
+- Live articles are written in simple, beginner-friendly US
+  English (Nick, 22 Dec 2026). The approved sample article was
+  written in Hinglish for Nick to judge style and length; its
+  style and length carry over, its language does not. Hinglish
+  never appears in a live article. Local-language pages follow the
+  complete-local-language rule in that language instead.
+- Write in simple, friendly words (dost-bhasha in spirit) that
+  anyone can understand on first reading. Beginner readers do not
+  follow heavy professional language.
 - If a difficult or professional term must be used (for example
   percentile, statutory, benchmark), explain it in easy words in the
   same line, for example "25th percentile (the lower quarter)".
