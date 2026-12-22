@@ -781,7 +781,7 @@ function createSectionArticlePage(
   return {
     relativePath: `${section.slug}/${article.slug}/index.html`,
     canonicalUrl: articleUrl,
-    title: `${article.title} | LivWorthy ${section.navLabel}`,
+    title: `${article.title} | LivWorthy`,
     description: article.description,
     robots: 'index, follow',
     bodyContent: body,

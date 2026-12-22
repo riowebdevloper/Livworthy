@@ -434,7 +434,7 @@ function createBlogPostPage(baseUrl: string, post: BlogPost, sorted: BlogPost[])
   return {
     relativePath: `blog/${post.slug}/index.html`,
     canonicalUrl: postUrl,
-    title: `${post.title} | LivWorthy Blog`,
+    title: `${post.title} | LivWorthy`,
     description: post.description,
     robots: 'index, follow',
     bodyContent: body,

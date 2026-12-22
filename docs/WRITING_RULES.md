@@ -62,3 +62,21 @@ should still find the exact number, source and depth easily.
 Note: the combined competitor writing recipe is still pending Nick's
 approval. These rules are Nick's direct instructions of 22 Dec 2026
 and apply now; they do not claim the full recipe is approved.
+
+## Topic choice: search demand + weak page-1 check (Mariya reel, Nick 22 Dec 2026)
+
+- Daily analysis starts from search demand (top searches/keywords,
+  platform signals, finance-insecurity questions), not evergreen habit.
+- Before finalising a blog/guide topic, check what already ranks:
+  if page 1 is weak sites, Reddit/forum or Quora threads, the topic
+  is an easier-rank opportunity — prioritise it in the rotation.
+  If page 1 is owned by giants (NerdWallet, Investopedia, Bankrate)
+  or official pages, keep the topic only with a sharper salary angle
+  or move it later. Log picked/passed with the evidence in
+  `~/workspace/livworthy/platform-signals-log.md`.
+- Titles/meta earn the click honestly: clean, number-first or
+  answer-first, amount/city/year where verified, title ~50–70 chars,
+  meta ~120–160 chars, no clickbait or guaranteed claims.
+- AI-assisted content is fine only inside this system: humanized
+  dost-bhasha, verified figures, source at the claim, Nick's article
+  format. No thin or templated filler.

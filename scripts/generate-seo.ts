@@ -779,7 +779,7 @@ ${homeCalculatorSliderHtml}
       relativePath: `countries/${country.id.toLowerCase()}/index.html`,
       canonicalUrl: `${BASE_URL}/countries/${country.id.toLowerCase()}`,
       title: hasTax
-        ? `${country.name} Living & Income Intelligence | LivWorthy`
+        ? `${country.name} Salary After Tax & Cost of Living | LivWorthy`
         : `${country.name} Cost of Living & City Intelligence | LivWorthy`,
       description: hasTax
         ? `Authoritative statutory salary, tax (${cap.taxYear || LATEST_STATUTORY_TAX_YEAR}), and cost-of-living intelligence for ${country.name}. Compute net income and living benchmarks.`
@@ -1015,7 +1015,7 @@ ${homeCalculatorSliderHtml}
     pages.push({
       relativePath: `states/${st.slug}/index.html`,
       canonicalUrl: `${BASE_URL}/states/${st.slug}`,
-      title: `Salary After Tax in ${st.stateName} (${st.tax.taxYear}): Take-Home Pay, Rent & What's Left | LivWorthy`,
+      title: `Salary After Tax in ${st.stateName} (${st.tax.taxYear}): Rent & What's Left | LivWorthy`,
       description: `What $${ex.gross.toLocaleString('en-US')} really leaves you in ${st.stateName}: ${st.tax.taxYear} state tax traced line by line, biweekly take-home of $${ex.netBiweekly.toFixed(2)}, ${st.topMetro.name} rent, and monthly savings potential.`,
       robots: gate.pass ? 'index, follow' : 'noindex, follow',
       bodyContent: wrapArticleBody(`/states/${st.slug}`, stateBody),

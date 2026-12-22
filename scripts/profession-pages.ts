@@ -119,7 +119,7 @@ function createProfessionHubPage(baseUrl: string, p: ProfessionProfile): SeoPage
   const faqs = computedFaqs(p, cuts);
   const related = PROFESSIONS.filter((r) => p.related.includes(r.slug));
 
-  const title = `${p.name} Salary After Tax: What ${usd(p.medianAnnual)} Really Leaves You | LivWorthy`;
+  const title = `${p.name} Salary After Tax: ${usd(p.medianAnnual)} Take-Home | LivWorthy`;
   const description = `${p.name} median pay is ${usd(p.medianAnnual)} a year (BLS OEWS, ${p.wageVintage}). See take-home pay, rent share and what's left month by month across 10 verified US states — every figure sourced.`;
 
   const structuredData = {
@@ -374,7 +374,7 @@ function createProfessionHubPage(baseUrl: string, p: ProfessionProfile): SeoPage
 function createProfessionsIndexPage(baseUrl: string): SeoPage {
   const url = `${baseUrl}/professions`;
   const sorted = [...PROFESSIONS].sort((a, b) => b.medianAnnual - a.medianAnnual);
-  const title = `${PROFESSIONS.length} Profession Salaries After Tax: What Each Job Really Leaves You | LivWorthy`;
+  const title = `${PROFESSIONS.length} Profession Salaries After Tax | LivWorthy`;
   const description =
     'Median pay by profession from BLS OEWS, converted to take-home pay, rent share and what is left across 10 verified US states. Nurse, software developer, teacher, truck driver and more — every figure sourced.';
 
