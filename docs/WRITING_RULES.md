@@ -65,9 +65,88 @@ should still find the exact number, source and depth easily.
 - News items keep the salary-impact line: what the news does to the
   reader's paycheck, in plain words.
 
-Note: the combined competitor writing recipe is still pending Nick's
-approval. These rules are Nick's direct instructions of 22 Dec 2026
-and apply now; they do not claim the full recipe is approved.
+## Combined writing recipe (Nick approved 22 Dec 2026)
+
+Nick approved the combined competitor writing recipe on 22 Dec 2026
+("yeh sahi tha", on the sample article). It lives inside Nick's
+unchanged article format — metadata, three short intro paragraphs,
+"[Topic] in Short" bullets, strategy callout, Know Before You
+Decide, numbered steps with The number / Tip, Lesser-Known Options,
+How To Do It, worked example, comparison table, FAQ last, no
+conclusion, no inline contents list. The format does not change;
+the writing manner inside it follows this recipe.
+
+1. Title: number-first or question-hook; a dollar amount only when
+   verified. A finance-insecurity question in the title uses the
+   reader's own words.
+2. Intro paragraph 1 — pain scene: the reader's real moment in
+   2–3 lines (paycheck gone by the 25th, rent due). The scene never
+   delays the answer.
+3. Intro paragraph 2 — answer first: the main number and verdict
+   here, on the first screen. "Short answer / long answer" where a
+   rule has nuance.
+4. Intro paragraph 3 — reassurance and scope: this is common, no
+   shame, starter target first; what the article gives and does not
+   give (not personalised advice, where that applies).
+5. Pin-save prompt once, under the featured image.
+6. In Short bullets: main number, who it is for, time/money, best
+   timing, don't-miss — source name and year beside each figure.
+7. Strategy callout in Paycheck Order sequence, without absolutism:
+   first this, then this, one line on why.
+8. Know Before You Decide with symmetry: when it helps, when it
+   does not; assumptions stated plainly; method limits admitted.
+9. Numbered steps, one shape each: what it is (2–3 short lines),
+   **The number:** with salary translation (share of take-home,
+   per-paycheck amount, yearly total), **Tip:** one practical line,
+   and a fit-verdict at the end of each step: "Fits if… / Skip if…".
+   A connective photo with a one-line caption sits under each step
+   where it helps (article style standard below).
+10. One consistent worked example: one salary, one rent, the same
+    case through the whole article; benchmark beside the real
+    numbers; sensitivity where a return/rate assumption is used —
+    two assumptions, and when the winner changes.
+11. Comparison table mid-article: criteria stated before the table,
+    total cost per option, a break-even line at the end ("past $X,
+    A beats B after fees"). Verdict from evidence, never Yes/No
+    absolutism.
+12. Lesser-Known Options: three real options, a short caveat beside
+    each claim, no urgency.
+13. Common mistakes before the FAQ: the mistake, what it costs in
+    numbers, the fix in one line.
+14. Calculator/printable call to action once, after the answer and
+    example; one subscribe band at the end. Nothing is sold in the
+    second paragraph.
+15. FAQ last: genuine follow-up questions only, never duplicating
+    the body (FAQ rule above); each answer carries a number and
+    source; schema matches the visible FAQ.
+16. Instead of a conclusion, a de-escalating last line before the
+    FAQ: the range again, the next small step, "not there yet is
+    fine — start with one thing".
+
+Length target (Nick, 22 Dec 2026: "isi ke jaise karlo length"):
+articles run the length of the approved sample — about 1,500 words
+of body (the sample measures 1,517 body words, 1,558 with its
+metadata lines). Target range 1,400–1,600 words, inside the
+existing 1,200–1,500 minimum spirit: never pad with filler to hit
+a count, and never cut the worked example, table or common
+mistakes to shorten. Depth comes from numbers, sources and the
+worked example, not from length. A topic that genuinely needs less
+stays complete and shorter rather than padded; a topic with more
+verified depth may run a little over, with paragraphs still short.
+
+Hard rules for every article: answer first; 2–3 line paragraphs
+(mobile maximum 10 lines under any heading); every figure verified
+with its year labelled and source at the exact claim; salary
+translation on every big number; annualised maths only on a
+verified base; fit-verdict on every option; common mistakes;
+reassuring tone, never shame; simple dost-bhasha with hard terms
+explained in the same line; light opening with cards mid-page where
+the number is used; numbers never break across lines; humanized in
+Nick's explaining style, never templated or AI-sounding; one
+subscribe; calculators are the product and the call to action
+points there. Never adopt advertorial/affiliate-funnel openings,
+guaranteed claims, fake reader letters, survey promotion, stock-tip
+hype or personalised financial advice.
 
 ## Topic choice: search demand + weak page-1 check (Mariya reel, Nick 22 Dec 2026)
 
