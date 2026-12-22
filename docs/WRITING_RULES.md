@@ -15,6 +15,10 @@ should still find the exact number, source and depth easily.
 - Write in simple, friendly words (dost-bhasha in spirit) that
   anyone can understand on first reading. Beginner readers do not
   follow heavy professional language.
+- US English must read natural, the way a person explains money to
+  a friend — no awkward phrasing, no translated-from-Hinglish
+  sentences, no stiff formal-report tone (Nick, 22 Dec 2026:
+  format approved, length right, nothing awkward).
 - If a difficult or professional term must be used (for example
   percentile, statutory, benchmark), explain it in easy words in the
   same line, for example "25th percentile (the lower quarter)".
