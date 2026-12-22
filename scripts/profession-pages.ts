@@ -179,10 +179,12 @@ function createProfessionHubPage(baseUrl: string, p: ProfessionProfile): SeoPage
           <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight">${escapeHtml(p.name)} salary after tax: what the median really leaves you</h1>
           <p class="mt-4 text-base text-[#334D4A] leading-relaxed">
             The median ${escapeHtml(p.name.toLowerCase())} in the United States earns <strong>${usd(p.medianAnnual)} a year</strong>
-            (${extLink(p.wageSourceUrl, `BLS OEWS, ${p.wageVintage}`)}). After tax, a single filer keeps about
-            <strong>${usd(netMin)}–${usd(netMax)} a month</strong> across the 10 states LivWorthy has verified
-            line by line — and after the sourced 1-bedroom rent figure, between <strong>${usd(worst.left)} and ${usd(best.left)} a month</strong>
-            is left before groceries, transport and everything else.
+            (${extLink(p.wageSourceUrl, `BLS OEWS, ${p.wageVintage}`)}).
+          </p>
+          <p class="mt-3 text-base text-[#334D4A] leading-relaxed">
+            After tax, a single filer keeps about <strong>${usd(netMin)}–${usd(netMax)} a month</strong>
+            across the 10 verified states. After sourced 1-bedroom rent, between
+            <strong>${usd(worst.left)} and ${usd(best.left)} a month</strong> is left.
           </p>
           <p class="mt-3 text-[15px] text-[#334D4A] leading-relaxed">
             ${escapeHtml(best.stateName)} stretches the median furthest of the ten;
@@ -302,8 +304,11 @@ function createProfessionHubPage(baseUrl: string, p: ProfessionProfile): SeoPage
           </div>
           <p class="text-sm text-[#60706D] leading-relaxed mt-3">
             Basis: median ${usd(p.medianAnnual)} (BLS OEWS ${escapeHtml(p.wageVintage)}); federal parameters from
-            ${extLink(US_FEDERAL_EXAMPLE.sourceUrl, US_FEDERAL_EXAMPLE.sourceName)}; state tax and rent sources are cited on each
-            state page. Local city taxes, pre-tax benefits and overtime are not included, so an individual payslip can differ.
+            ${extLink(US_FEDERAL_EXAMPLE.sourceUrl, US_FEDERAL_EXAMPLE.sourceName)}.
+          </p>
+          <p class="text-sm text-[#60706D] leading-relaxed mt-2">
+            State tax and rent sources are cited on each state page. Local city taxes, pre-tax benefits
+            and overtime are not included, so an individual payslip can differ.
             ${p.medianAnnual > 100000 ? 'Oregon\'s federal-tax subtraction and exemption credit phase out above $100,000–$125,000 and are not modelled at this salary, so the Oregon row is a slight overestimate.' : ''}
           </p>
         </section>
@@ -323,7 +328,7 @@ function createProfessionHubPage(baseUrl: string, p: ProfessionProfile): SeoPage
           ${renderFaqAccordion(
             faqs.map((f) => ({
               questionHtml: escapeHtml(f.q),
-              answerHtml: `<p class="text-sm text-[#334D4A] leading-relaxed">${renderInline(f.a)}</p>`,
+              answerHtml: splitParagraph(f.a).map((p) => `<p class="text-sm text-[#334D4A] leading-relaxed mb-2">${renderInline(p)}</p>`).join(''),
             })),
             'faq',
           )}
@@ -419,11 +424,12 @@ function createProfessionsIndexPage(baseUrl: string): SeoPage {
           </div>
           <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight">What does your job really pay — after tax and rent?</h1>
           <p class="mt-3 text-base text-[#60706D] max-w-3xl leading-relaxed">
-            A salary figure alone tells you almost nothing. What matters is the LivWorthy equation: what the
-            job pays, what tax takes, what rent takes, and what is left to actually live on. Each profession
-            below starts from the official Bureau of Labor Statistics median wage, then runs it through
-            verified state tax parameters and sourced rent figures in 10 US states. Pick your profession —
-            or the one you are thinking of moving into — and see the honest monthly math.
+            A salary figure alone tells you almost nothing. What matters is what tax and rent take,
+            and what is left to actually live on.
+          </p>
+          <p class="mt-3 text-base text-[#60706D] max-w-3xl leading-relaxed">
+            Each profession below starts from the official BLS median wage. We run it through verified
+            state tax and sourced rent in 10 US states.
           </p>
         </header>
 

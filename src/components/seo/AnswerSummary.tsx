@@ -1,4 +1,5 @@
 import React from 'react';
+import { splitParagraph } from '../../lib/paragraphs';
 import { ShieldCheck, Calendar, Info, Building2, CheckCircle2, HelpCircle } from 'lucide-react';
 import { LivWorthCalculationOutcome } from '../../types/scenario';
 import { formatMoney } from '../../lib/money';
@@ -130,11 +131,12 @@ export const AnswerSummary: React.FC<AnswerSummaryProps> = ({
             </p>
           </>
         )}
-        {lifestyleContext && (
-          <p className="text-xs text-[#60706D] italic pt-1">
-            {lifestyleContext}
-          </p>
-        )}
+        {lifestyleContext &&
+          splitParagraph(lifestyleContext).map((para, i) => (
+            <p key={i} className="text-xs text-[#60706D] italic pt-1">
+              {para}
+            </p>
+          ))}
       </div>
 
       {/* 3. Machine-Readable Semantic Fact Table */}

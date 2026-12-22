@@ -205,11 +205,11 @@ function createLifeStagesPage(baseUrl: string): SeoPage {
           </div>
           <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight">Money by life stage: start where you are</h1>
           <p class="mt-3 text-base text-[#60706D] max-w-3xl leading-relaxed">
-            Finance is in everyone's life — rich, poor, middle class, student or retiree. The questions
-            change with your stage of life, but the equation never does: what comes in after tax, what
-            your city and household take back, and what is left. Pick your stage below and go straight
-            to the guides, calculators and city data built for it. Every figure is verified, year-labeled
-            and sourced at the claim.
+            Finance is in everyone's life. The questions change with your stage, but the equation
+            never does: what comes in after tax, and what is left.
+          </p>
+          <p class="mt-3 text-base text-[#60706D] max-w-3xl leading-relaxed">
+            Pick your stage below. Every figure is verified, year-labeled and sourced at the claim.
           </p>
         </header>
 
@@ -338,6 +338,7 @@ function createSectionHubPage(baseUrl: string, section: ContentSection): SeoPage
           </div>
           <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight">${escapeHtml(section.heading)}</h1>
           ${section.intro
+            .flatMap(splitParagraph)
             .map(
               (para) =>
                 `<p class="mt-3 text-base text-[#60706D] max-w-3xl leading-relaxed">${renderInline(para)}</p>`,
@@ -713,7 +714,7 @@ function createSectionArticlePage(
             ? `
         <aside class="bg-[#E8F3F1] border border-[#BCE1DC] p-6">
           <h2 class="text-base font-bold text-[#102A2E] mb-1">${escapeHtml(article.callout.title)}</h2>
-          <p class="text-sm text-[#334D4A] leading-relaxed">${renderInline(article.callout.text)}</p>
+          ${splitParagraph(article.callout.text).map((p) => `<p class="text-sm text-[#334D4A] leading-relaxed mb-2">${renderInline(p)}</p>`).join('')}
         </aside>`
             : ''
         }
@@ -726,7 +727,7 @@ function createSectionArticlePage(
           ${renderFaqAccordion(
             faqItems.map((f) => ({
               questionHtml: escapeHtml(f.question),
-              answerHtml: `<p class="text-[15px] text-[#334D4A] leading-[1.75]">${renderInline(f.answer)}</p>`,
+              answerHtml: splitParagraph(f.answer).map((p) => `<p class="text-[15px] text-[#334D4A] leading-[1.75] mb-2">${renderInline(p)}</p>`).join(''),
             })),
             'faq',
           )}

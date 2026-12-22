@@ -105,12 +105,11 @@ export function createBlogPages(baseUrl: string): SeoPage[] {
           </div>
           <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight">What your salary is actually worth</h1>
           <p class="mt-3 text-base text-[#60706D] max-w-3xl leading-relaxed">
-            Most money confusion starts with one misunderstanding: the salary in the offer letter is not the
-            salary you live on. The LivWorthy Blog explains, in plain English and with real worked examples,
-            how gross pay becomes take-home pay, where the deductions go, and why the city you live in
-            matters as much as the job you take. Every figure we use in an article is the same verified
-            figure our calculators produce — if a number appears here, you can check it yourself with the
-            tools on this site.
+            The salary in your offer letter is not the salary you live on. We explain, in plain English
+            with real worked examples, how gross pay becomes take-home pay.
+          </p>
+          <p class="mt-3 text-base text-[#60706D] max-w-3xl leading-relaxed">
+            Every figure here matches our calculators, so you can check any number yourself.
           </p>
           <p class="mt-3 text-base text-[#60706D] max-w-3xl leading-relaxed">
             New articles are published a few times a week, each one built around a question readers actually
@@ -369,6 +368,11 @@ function createBlogPostPage(baseUrl: string, post: BlogPost, sorted: BlogPost[])
                   .join('')
           }
           ${
+            section.image
+              ? `<figure class="mb-6"><picture><source type="image/webp" srcset="${section.image.src.replace(/\.jpg$/, '-768.webp')} 768w, ${section.image.src.replace(/\.jpg$/, '.webp')} 1200w" sizes="(max-width: 768px) 100vw, 768px" /><img src="${section.image.src}" alt="${escapeHtml(section.image.alt)}" width="1200" height="630" loading="lazy" decoding="async" class="w-full h-auto border border-[#DCE3E0]" /></picture><figcaption class="mt-2 text-xs text-[#60706D]">${escapeHtml(section.image.caption)}</figcaption></figure>`
+              : ''
+          }
+          ${
             section.bullets && section.bullets.length > 0
               ? `<ul class="list-disc pl-6 space-y-2 text-[15px] text-[#334D4A] leading-relaxed mb-3">${section.bullets
                   .map((b) => `<li>${renderInline(b)}</li>`)
@@ -389,7 +393,7 @@ function createBlogPostPage(baseUrl: string, post: BlogPost, sorted: BlogPost[])
             ? `
         <aside class="bg-[#E8F3F1] border border-[#BCE1DC] p-6 mb-12">
           <h2 class="text-base font-bold text-[#102A2E] mb-1">${escapeHtml(post.callout.title)}</h2>
-          <p class="text-sm text-[#334D4A] leading-relaxed">${escapeHtml(post.callout.text)}</p>
+          ${splitParagraph(post.callout.text).map((p) => `<p class="text-sm text-[#334D4A] leading-relaxed mb-2">${escapeHtml(p)}</p>`).join('')}
         </aside>`
             : ''
         }

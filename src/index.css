@@ -518,7 +518,9 @@ main[class*='max-w-'], main > div[class*='max-w-'] {
   padding-inline: clamp(1rem, 4vw, 2rem);
 }
 /* Long words/URLs shrink-wrap instead of forcing overflow. */
-.lw-article-centre p, .lw-article-centre li { overflow-wrap: break-word; }
+/* Numbers/figures never break across lines (Nick, 22 Dec 2026: 0.6x split as 0. / 6x). Normal wrapping only; long URLs in links may still wrap. */
+.lw-article-centre p, .lw-article-centre li { overflow-wrap: normal; word-break: normal; hyphens: none; }
+.lw-article-centre a { overflow-wrap: anywhere; }
 
 /* Whole-card click target: the card's main link stretches over the
    card; secondary links (e.g. news source) stay clickable above it.

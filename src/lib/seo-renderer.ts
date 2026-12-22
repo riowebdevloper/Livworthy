@@ -989,7 +989,7 @@ export class SeoPageRenderer {
                         (sub) => `
                 <div class="mt-3 p-4 bg-[#F7F8F5] rounded-xl border border-[#DCE3E0]">
                   <h3 class="text-sm sm:text-base font-bold text-[#102A2E]">${escapeHtml(sub.h3)}</h3>
-                  <p class="text-xs sm:text-sm text-[#334D4A] mt-1.5 leading-relaxed">${renderFormattedContent(sub.content, evidenceSourceIds)}</p>
+                  ${splitParagraph(sub.content).map((p) => `<p class="text-xs sm:text-sm text-[#334D4A] mt-1.5 leading-relaxed">${renderFormattedContent(p, evidenceSourceIds)}</p>`).join('')}
                 </div>
               `
                       )
@@ -1037,7 +1037,7 @@ export class SeoPageRenderer {
             ${renderFaqAccordion(
               page.faq.map((f) => ({
                 questionHtml: escapeHtml(f.question),
-                answerHtml: `<p class="text-sm text-[#334D4A] leading-relaxed">${renderFormattedContent(f.answer, evidenceSourceIds)}</p>`,
+                answerHtml: splitParagraph(f.answer).map((p) => `<p class="text-sm text-[#334D4A] leading-relaxed mb-2">${renderFormattedContent(p, evidenceSourceIds)}</p>`).join(''),
               })),
               'faq',
             )}

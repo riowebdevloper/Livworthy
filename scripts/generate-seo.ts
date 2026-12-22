@@ -14,6 +14,7 @@ import { SEO_LANDING_PAGES } from '../src/data/seo-clusters';
 import { SeoPageRenderer } from '../src/lib/seo-renderer';
 import { createBlogPages } from './blog-pages';
 import { renderFaqAccordion } from '../src/lib/faq-accordion';
+import { splitParagraph } from '../src/lib/paragraphs';
 import { BLOG_POSTS } from '../src/data/blog-posts';
 import { createSectionPages } from './section-pages';
 import { createAuthorPages, createFounderPage } from './author-pages';
@@ -1237,9 +1238,7 @@ ${homeCalculatorSliderHtml}
           <p class="text-base text-[#102A2E] leading-relaxed font-semibold">
             ${g.headlineSummary}
           </p>
-          <p class="text-sm text-[#334D4A] leading-relaxed">
-            ${g.lifestyleContext}
-          </p>
+          ${splitParagraph(g.lifestyleContext).map((para) => `<p class="text-sm text-[#334D4A] leading-relaxed">${para}</p>`).join('')}
           <div class="pt-2 text-xs text-[#60706D] border-t border-[#EEF2F0]">
             Market Context: ${g.benchmarkContext}
           </div>
@@ -3311,8 +3310,6 @@ function renderStaticFooterHtml(includeBlog: boolean): string {
                 <img src="/logo-300.png" srcset="/logo-300.png 1x, /logo-600.png 2x" alt="LivWorthy" width="168" height="56" class="h-12 sm:h-14 w-auto object-contain" style="aspect-ratio: 3 / 1;" loading="lazy" decoding="async" />
               </picture>
             </a>
-            <p class="text-[12.5px] font-semibold leading-snug text-[#167D75]">Know what your income is really worth.</p>
-            <p class="text-[11.5px] font-medium leading-snug text-[#334D4A]">Live Better. Learn Smarter.</p>
             <p class="text-sm leading-relaxed text-[#60706D] max-w-sm">Salary-after-tax and cost-of-living calculators and guides, built on verified official sources.</p>
             <p class="text-xs text-[#60706D]">Founded 2025 · Headquartered in New York, United States · Founder Nick Rio</p>
             <p class="text-[15px]"><a href="mailto:hello@livworthy.com" class="inline-block py-1 font-semibold text-[#167D75] break-all hover:underline">hello@livworthy.com</a></p>

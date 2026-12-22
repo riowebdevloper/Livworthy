@@ -29,6 +29,8 @@ export interface BlogSection {
   heading: string;
   paragraphs: string[];
   bullets?: string[];
+  /** Connective photo under the step + one-line caption (Nick, 22 Dec 2026). */
+  image?: { src: string; alt: string; caption: string };
   /** Comparison table (article template): scrolls cleanly on mobile. */
   table?: { headers: string[]; rows: string[][] };
 }
@@ -3120,6 +3122,7 @@ export const BLOG_POSTS: BlogPost[] = [
     },
     {
       "heading": "Step 1: Find your real multiple of salary",
+      "image": { "src": "/images/featured/money-withholding.jpg", "alt": "Checking payslip and account figures at home", "caption": "Add every retirement account first — old employer plans count too." },
       "paragraphs": [
         "Add up every retirement account you own — current 401(k), old employer plans, IRAs — and divide by your current annual salary. That one number is your multiple. On a $64,000 salary with $38,000 saved, you are at about 0.6×. [Fidelity's guideline suggests 1× by 30 and 3× by 40](https://www.fidelity.com/viewpoints/retirement/retirement-guidelines), assuming you save 15% of pre-tax pay including any employer match, starting at 25 and retiring at 67.",
         "Read that assumption list carefully, because it explains most gaps. Started at 31 instead of 25? Changed careers? Spent two years caring for family? The guideline was never built for your path, and Fidelity itself describes the milestones as aspirational. Your multiple tells you where you stand; the assumptions tell you how much of the gap is life, not failure. Fits if: you want one honest number to track yearly. Skip if: you have a pension — your needed multiple is lower, because part of your retirement income is already promised."
@@ -3132,6 +3135,7 @@ export const BLOG_POSTS: BlogPost[] = [
         "No account yet? You are in the same position as roughly half of under-35 families — the fix is starting, not catching up in one jump."
       ],
       "heading": "Step 2: Compare with the median, not the highlight reel",
+      "image": { "src": "/images/featured/money-raise.jpg", "alt": "Colleagues talking at work about pay", "caption": "Compare with the median family, not the loudest post online." },
       "paragraphs": [
         "Here is the full picture from the 2025 survey, with the share of families who have any account at all. This is the comparison that actually answers the 2 a.m. question."
       ],
@@ -3172,6 +3176,7 @@ export const BLOG_POSTS: BlogPost[] = [
     },
     {
       "heading": "Step 3: Set the savings rate that closes your gap",
+      "image": { "src": "/images/featured/money-grocery.jpg", "alt": "Family grocery shopping with a budget in mind", "caption": "A savings rate that rises each year beats one heroic month." },
       "paragraphs": [
         "Work backwards from a monthly amount, not from shame. Suppose you are 35, earn $64,000, and have the median $61,000. Saving 15% of pay is $800 a month before any employer match. Even without assuming investment growth — and growth is never guaranteed — that is $9,600 a year added, which doubles the balance in about six years from contributions alone. The [IRS raised the 401(k) employee limit to $25,500 for 2027, with the IRA limit at $7,500](https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500), so the room to save exists well beyond what most salaries need.",
         "If 15% is impossible this year, start where you are and schedule the rises: 6% now, plus 1 percentage point every January or every raise, until you reach your target. A rate that rises automatically beats a heroic rate you abandon by March. Our [paycheck planner printable](/printables/paycheck-planner) helps you give every part of the paycheck a job before the month starts, and the [saving and emergency fund guides](/saving) cover the cushion that should sit beside retirement saving, not inside it."
@@ -3179,6 +3184,7 @@ export const BLOG_POSTS: BlogPost[] = [
     },
     {
       "heading": "Step 4: Protect the plan from the two silent leaks",
+      "image": { "src": "/images/featured/money-bank-fees.jpg", "alt": "Checking bank statements at a desk", "caption": "Claim the full employer match, and never cash out an old 401(k) by default." },
       "paragraphs": [
         "The first leak is leaving an employer match unclaimed. A match is part of your pay; contributing below the match level is the closest thing in personal finance to a guaranteed loss, because no market return reliably replaces free money. The second leak is cashing out an old 401(k) when you change jobs. Small balances feel like found money, but taxes and penalties shrink them, and the bigger cost is the decades of growth that balance no longer gets. Roll it over or leave it invested — just do not spend it by default.",
         "Common mistakes that cost people: comparing with averages, counting only the current employer's plan and forgetting old accounts, pausing all saving because the benchmark feels unreachable, and checking the balance daily instead of checking the savings rate quarterly. The balance will wobble with markets. The rate is yours to control."

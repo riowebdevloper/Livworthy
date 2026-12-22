@@ -220,12 +220,13 @@ function createToolsHubPage(baseUrl: string): SeoPage {
           <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight">Money calculators for every section of your life</h1>
           <p class="mt-3 text-base text-[#60706D] max-w-3xl leading-relaxed">
             Finance is in everything, so the tools cover everything: budget, saving, debt, investing,
-            retirement, rent versus buy, tax, relocation, education, family events and freelance rates —
-            alongside the core <a href="/salary-after-tax" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2">salary after tax</a>,
-            <a href="/salary-needed" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2">salary needed</a> and
-            <a href="/cost-of-living" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2">cost of living</a> calculators.
-            Every tool page shows its formula, a worked example and the guides behind the numbers.
-            Assumptions you enter are labelled as assumptions — never promises. Last updated ${UPDATED}.
+            retirement, rent versus buy, tax, relocation, education and freelance rates.
+          </p>
+          <p class="mt-3 text-base text-[#60706D] max-w-3xl leading-relaxed">
+            Start with <a href="/salary-after-tax" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2">salary after tax</a>,
+            <a href="/salary-needed" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2">salary needed</a> or
+            <a href="/cost-of-living" class="text-[#167D75] font-medium underline decoration-[#BCE1DC] underline-offset-2">cost of living</a>.
+            Every tool shows its formula and a worked example. Last updated ${UPDATED}.
           </p>
         </header>
         ${bySection
@@ -435,7 +436,7 @@ function createToolPage(baseUrl: string, tool: ToolDef): SeoPage {
           ${renderFaqAccordion(
             toolFaq(tool).map((f) => ({
               questionHtml: escapeHtml(f.question),
-              answerHtml: `<p class="text-[15px] text-[#334D4A] leading-relaxed">${renderInline(f.answer)}</p>`,
+              answerHtml: splitParagraph(f.answer).map((p) => `<p class="text-[15px] text-[#334D4A] leading-relaxed mb-2">${renderInline(p)}</p>`).join(''),
             })),
             'faq',
           )}

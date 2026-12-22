@@ -12,6 +12,7 @@ import { LOCALIZED_COUNTRIES } from '../src/lib/i18n/content/countries';
 import { LOCALIZED_GUIDES } from '../src/lib/i18n/content/guides';
 import { DE_GEHALTSRECHNER_PAGE } from '../src/lib/i18n/content/gehaltsrechner';
 import { renderFaqAccordion } from '../src/lib/faq-accordion';
+import { splitParagraph } from '../src/lib/paragraphs';
 
 export interface LocalizedSeoPage {
   relativePath: string;
@@ -363,12 +364,12 @@ export function createLocalizedLongFormPages(baseUrl: string): LocalizedSeoPage[
           ${locG.sections && locG.sections.length > 0 ? locG.sections.map((s) => `
           <section class="mt-6 space-y-2">
             <h2 class="text-lg font-bold text-[#102A2E]">${esc(s.heading)}</h2>
-            ${s.paragraphs.map((p) => `<p class="text-sm text-[#334D4A] leading-relaxed">${esc(p)}</p>`).join('')}
+            ${s.paragraphs.flatMap(splitParagraph).map((p) => `<p class="text-sm text-[#334D4A] leading-relaxed">${esc(p)}</p>`).join('')}
           </section>
           `).join('') : `
           <section class="mt-6 space-y-2">
             <h2 class="text-lg font-bold text-[#102A2E]">${esc(copy.breakdownHeading || 'Breakdown')}</h2>
-            <p class="text-sm text-[#334D4A] leading-relaxed">${esc(locG.breakdownNarrative)}</p>
+            ${splitParagraph(locG.breakdownNarrative).map((p) => `<p class="text-sm text-[#334D4A] leading-relaxed">${esc(p)}</p>`).join('')}
           </section>
           `}
           ${locG.recommendation ? `
@@ -417,7 +418,7 @@ export function createLocalizedLongFormPages(baseUrl: string): LocalizedSeoPage[
           </div>
           <section class="mt-6 space-y-2">
             <h2 class="text-lg font-bold text-[#102A2E]">Take-home pay and budget breakdown</h2>
-            <p class="text-sm text-[#334D4A] leading-relaxed">${esc(g.lifestyleContext)}</p>
+            ${splitParagraph(g.lifestyleContext).map((p) => `<p class="text-sm text-[#334D4A] leading-relaxed">${esc(p)}</p>`).join('')}
           </section>
           <section class="mt-6 space-y-2">
             <h2 class="text-lg font-bold text-[#102A2E]">How this salary compares</h2>

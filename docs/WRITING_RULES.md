@@ -36,6 +36,12 @@ should still find the exact number, source and depth easily.
   sources and worked examples, not from length.
 - The renderer splits long stored paragraphs at sentence boundaries
   (src/lib/paragraphs.ts), but new writing should already be short.
+- Mobile hard rule (Nick, 22 Dec 2026): under any heading — main,
+  sub, H2 or H3 — a paragraph is at most 10 lines on mobile, never
+  more. Aim for 2–4 line paragraphs; break longer content with
+  bullets, a table or a callout instead of one long paragraph.
+- Numbers never break across lines (Nick, 22 Dec 2026): figures like
+  0.6×, $5,894, percentages and ranges stay together on one line.
 
 ## FAQ: follow-up only, never a copy
 
@@ -80,3 +86,21 @@ and apply now; they do not claim the full recipe is approved.
 - AI-assisted content is fine only inside this system: humanized
   dost-bhasha, verified figures, source at the claim, Nick's article
   format. No thin or templated filler.
+
+## Article style standard (Nick, 22 Dec 2026)
+
+Style principles only, inside Nick's article template, with verified
+numbers and sources at the claim. New articles follow this now; old
+articles are restyled batch-wise.
+
+- Short 2–3 line paragraphs in simple dost-bhasha: a beginner
+  understands on first reading, a professional still finds the exact
+  number, source and depth.
+- "In short" summary near the top: the main number, who it is for,
+  and the one thing not to miss.
+- Each step/idea gets a connective, relatable photo under it with a
+  one-line caption (copyright-safe, compressed, alt text). Real-life
+  situations the reader recognises, never generic filler.
+- A comparison table mid-article where options or age groups compare.
+- FAQ last, follow-up questions only, never duplicating the body.
+- Mobile: no paragraph under any heading longer than 10 lines.

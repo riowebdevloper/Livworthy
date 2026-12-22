@@ -137,9 +137,6 @@ export const Footer: React.FC<FooterProps> = ({
             >
               <LivWorthLogo
                 size="lg"
-                showTagline={true}
-                tagline={locale === 'en' ? 'Know what your income is really worth.' : dict.common.tagline}
-                secondaryTagline={locale === 'en' ? 'Live Better. Learn Smarter.' : undefined}
               />
             </button>
             <p className="text-sm leading-relaxed text-[#60706D] max-w-sm">
