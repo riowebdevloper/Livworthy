@@ -3357,6 +3357,339 @@ export const BLOG_POSTS: BlogPost[] = [
   ],
   "slug": "dividends-as-percent-of-salary-2027",
   "title": "Dividends as a % of Your Salary: How Much Invested Replaces One Week of Pay? (2027)"
+},
+{
+  "authorId": "emily-carter",
+  "category": "Saving",
+  "date": "2026-12-23",
+  "readingMinutes": 7,
+  "slug": "emergency-fund-how-much-on-your-salary-2027",
+  "title": "How Much Emergency Fund Do You Really Need on Your Salary in 2027?",
+  "description": "Three months of essential costs is the starter target, six if one income carries the home. On $100,000 in New York ($5,894 a month net), here is the exact ladder from $1,000 to a full cushion.",
+  "excerpt": "If your paycheck stopped next month, how long would your savings actually last? The honest answer is a ladder, not one scary number — $1,000 first, then one month, then three. Here is how to size each step from your own salary.",
+  "callout": {
+    "title": "The Paycheck Order",
+    "text": "First a $1,000 starter cushion, then any employer retirement match, then one month of essential costs, then three months — six if one income carries the home or your pay is irregular. Each step protects the next one."
+  },
+  "heroStats": [
+    {
+      "label": "Starter cushion",
+      "value": "$1,000",
+      "note": "Covers the $400-class emergency most people actually face"
+    },
+    {
+      "label": "Adults who would cover $400 in cash",
+      "value": "63%",
+      "note": "Federal Reserve SHED, October 2025 survey"
+    },
+    {
+      "label": "Three months of essentials (example)",
+      "value": "$11,400",
+      "note": "On $3,800 a month of must-pay costs"
+    },
+    {
+      "label": "Six months of essentials (example)",
+      "value": "$22,800",
+      "note": "One income, dependents, or irregular pay"
+    }
+  ],
+  "related": [
+    {
+      "href": "/tools/savings-goal-calculator",
+      "kind": "calculator",
+      "label": "Savings Goal Calculator"
+    },
+    {
+      "href": "/saving",
+      "kind": "guide",
+      "label": "Saving & Emergency Fund guides"
+    },
+    {
+      "href": "/salary-after-tax",
+      "kind": "calculator",
+      "label": "Salary After Tax Calculator"
+    },
+    {
+      "href": "/printables/paycheck-planner",
+      "kind": "guide",
+      "label": "Your Paycheck, Planned printable"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "In short: three months of essentials, built in steps",
+      "paragraphs": [
+        "It is 11 p.m. and you are doing the quiet maths nobody posts about: if this job ended, how many rent payments could I still make? That question is not a character flaw. It is the most common money worry there is, and it has a calmer answer than the internet usually gives you.",
+        "Short answer: aim for three months of essential costs — the bills that continue if income stops — and six months if one income carries your home, your pay is irregular, or your job would be slow to replace. Long answer: you do not build that in one jump. You climb a ladder: $1,000, then one month, then three. Each rung already changes what a bad month does to you.",
+        "Starting from zero is common, not a verdict. This is general information, not personal financial advice. Save this page for your January reset — the ladder is the part worth keeping."
+      ],
+      "bullets": [
+        "The target is months of essential costs, not months of salary. Rent, utilities, groceries, insurance, transport, childcare and minimum debt payments count; holidays and eating out do not.",
+        "In the Federal Reserve's October 2025 survey, [63% of adults said they would cover a $400 emergency with cash or its equivalent, and 12% could not pay it by any means](https://www.federalreserve.gov/publications/files/2025-report-economic-well-being-us-households-202605.pdf) (Federal Reserve SHED, 2025). A $1,000 starter cushion already puts you ahead of that line.",
+        "Worked example used all through this guide: $100,000 in New York City is $5,894 a month take-home. With $3,800 of essential costs, three months is $11,400 and six months is $22,800.",
+        "At $500 a month, the three-month target takes about 23 months from zero. At about $884 a month — 15% of that take-home pay — it takes about 13 months.",
+        "Do not miss this: an employer retirement match usually comes before the full three months, because turning down a match is turning down part of your pay. The starter $1,000 comes first so a surprise bill does not become card debt."
+      ]
+    },
+    {
+      "heading": "Know before you decide: when three months is enough, and when it is not",
+      "paragraphs": [
+        "Three months suits a steady salary, two incomes in the home, skills that hire quickly, and fixed costs you could trim fast. Six months suits one income, dependents, commission or freelance pay, a specialised job, or a health condition that could interrupt work. Neither number is a law. The [Consumer Financial Protection Bureau's toolkit](https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_financial-empowerment_toolkit.pdf) treats three to six months of living expenses as the usual range and $500 to $1,000 as the starting point, which is exactly the ladder shape used here."
+      ]
+    },
+    {
+      "heading": "Step 1: Build the $1,000 starter cushion first",
+      "paragraphs": [
+        "Before any big target, get $1,000 into a separate savings account. This is the rung that handles the emergencies that actually happen most years: a tyre, a boiler repair, a phone screen, a vet bill.",
+        "**The number:** on $5,894 a month take-home, $250 a month — about 4.2% of net pay, roughly $58 a week — reaches $1,000 in four months. Even $100 a month gets there in ten months, and every month along the way you are less exposed than the month before. **Tip:** move the money on payday, not at month end; what is left at month end is rarely what you planned. Fits if: you have no cushion today or your only backup is a credit card. Skip if: you already hold a month of essentials — go straight to step 3."
+      ]
+    },
+    {
+      "heading": "Step 2: Add up one month of essential costs, honestly",
+      "paragraphs": [
+        "Write down what must be paid in a hard month: rent or mortgage, utilities, phone, groceries, insurance, transport to work, childcare, medicines, and the minimum payment on every debt. Leave out restaurants, holidays, gifts and investing — in a real emergency those pause, and pausing them is part of the plan, not a failure.",
+        "**The number:** in our example the essentials come to $3,800 against $5,894 take-home, about 64% of net pay. **Tip:** use last month's bank statement, not memory — memory always forgets the insurance annualised into a monthly line. Fits if: you have never separated essentials from lifestyle spending. Skip if: your budget already tracks must-pay costs; use that figure and move on."
+      ]
+    },
+    {
+      "heading": "Step 3: Climb to one month, then three",
+      "paragraphs": [
+        "One month of essentials is the point where a delayed paycheck or a short gap between jobs stops being a crisis. Three months is the point where a job loss becomes a problem you manage rather than a spiral.",
+        "**The number:** one month is $3,800 and three months is $11,400 in the example. Saving $500 a month reaches one month in about eight months and three months in about 23 months. Saving 15% of take-home, about $884 a month, reaches three months in about 13 months. **Tip:** split your direct deposit so the savings share never touches your spending account. Fits if: your income is steady and there is a second income or fast-hiring skills in the home. Skip if: one income carries everything — your real target is step 4, and three months is a waypoint, not the finish."
+      ],
+      "table": {
+        "headers": [
+          "Ladder rung (2027)",
+          "Amount in the example",
+          "At $500 a month",
+          "At $884 a month (15% of net)"
+        ],
+        "rows": [
+          [
+            "Starter cushion",
+            "$1,000",
+            "2 months",
+            "About 1 month"
+          ],
+          [
+            "One month of essentials",
+            "$3,800",
+            "About 8 months",
+            "About 4 months"
+          ],
+          [
+            "Three months of essentials",
+            "$11,400",
+            "About 23 months",
+            "About 13 months"
+          ],
+          [
+            "Six months of essentials",
+            "$22,800",
+            "About 46 months",
+            "About 26 months"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Step 4: Decide honestly whether you need six months",
+      "paragraphs": [
+        "Six months is not 'more virtuous'. It is insurance priced in time, and like all insurance it should match the risk. One income, dependents, irregular pay, a single employer dominating your town, or a role that takes half a year to replace — each of those argues for six. Two steady incomes and low fixed costs argue for stopping at three and sending the next dollar to debt or investing instead.",
+        "**The number:** six months in the example is $22,800, about 46 months at $500 a month or about 26 months at $884. Sensitivity matters more than precision: if essentials are $3,200 rather than $3,800, three months is $9,600; if they are $4,400, it is $13,200. The winner changes with your rent line, which is why your own essentials figure beats any rule copied from a headline. **Tip:** revisit the target after any rent rise or new dependent. Fits if: losing one income means losing all income. Skip if: three months already covers a realistic job search in your field."
+      ]
+    },
+    {
+      "heading": "Lesser-known options that stretch a smaller fund",
+      "paragraphs": [
+        "Three quieter levers make a given fund go further. First, a lower fixed-cost base: every $100 a month cut from essentials cuts a three-month target by $300 and a six-month target by $600. Second, insurance deductibles (the amount you pay before insurance pays) set at a level your cushion can actually cover, so a claim does not empty the fund in one line. Third, knowing your unemployment benefit rules before you need them — what you would receive and when — turns an unknown into a number you can plan around, though benefits rarely replace a full salary.",
+        "One caveat beside each: cutting essentials only helps if the cut is real and lasting, not a January promise; a higher deductible lowers premiums but raises the cash you must hold; and benefit rules vary by state and change, so check your own state's current rules rather than trusting a summary, including this one."
+      ]
+    },
+    {
+      "heading": "Common mistakes, and what each one costs",
+      "paragraphs": [
+        "Sizing the fund on gross salary instead of essentials overstates the target and makes people quit. Three months of a $100,000 salary sounds like $25,000; three months of essentials in our example is $11,400 — less than half, and reachable in about a year at 15% of net pay.",
+        "Keeping the fund in your everyday account invites it to leak into normal spending; a separate account is boring and effective. Investing the emergency fund for growth risks needing it in the same month markets fall, which is often the month jobs are cut too. And waiting for a perfect month to start is the most expensive mistake of all: $100 a month started today beats $500 a month started 'when things settle', because things rarely send a calendar invite. Our [savings goal calculator](/tools/savings-goal-calculator) turns your amount and date into a monthly figure, and the [paycheck planner printable](/printables/paycheck-planner) helps you find that amount inside a real paycheck."
+      ]
+    },
+    {
+      "heading": "Frequently asked questions",
+      "paragraphs": [
+        "Where should the money sit? In a separate, easy-to-reach savings account — safe and boring beats clever here. The point is that it is there on a bad Tuesday, not that it grows fast.",
+        "What if I have credit card debt as well? Build the $1,000 starter first so new surprises stop adding to the card, then attack the highest-interest debt, then return to the ladder. The Federal Reserve figure above — 12% unable to cover $400 by any means in 2025 — is exactly the trap this order avoids.",
+        "Does a partner's income change the target? Yes. Two incomes that are unlikely to stop at the same time usually need a smaller shared cushion than one income carrying the same home.",
+        "When should I recalculate? After a rent change, a new dependent, a move to irregular pay, or once a year — whichever comes first. Not there yet is fine: the next small step is the $1,000 rung, and it counts."
+      ]
+    }
+  ]
+},
+{
+  "authorId": "daniel-brooks",
+  "category": "Salary News",
+  "date": "2026-12-23",
+  "readingMinutes": 7,
+  "slug": "us-wages-3-percent-prices-37-salary-2027",
+  "title": "US Wages Rose 3.0%, Prices Rose 3.7%: What That Gap Does to Your Salary in 2027",
+  "description": "Average hourly pay rose 3.0% in the year to November 2026 while consumer prices rose 3.7%, and consumer confidence fell 10.2 points to 92.2 in December. Here is the gap in salary terms, and the raise that actually breaks even.",
+  "excerpt": "Paychecks grew this year. Prices grew faster. That 0.7-point gap sounds small until you run it through a real salary — and December's confidence drop says households have noticed. Here is the maths, and what to ask for in 2027.",
+  "callout": {
+    "title": "The Paycheck Order",
+    "text": "First know your break-even raise (3.7% at November's inflation), then price any offer after tax and rent, then protect the gap with a starter cushion. A raise below inflation is a pay cut wearing a nicer outfit."
+  },
+  "heroStats": [
+    {
+      "label": "Average hourly earnings, year to Nov 2026",
+      "value": "+3.0%",
+      "note": "$38.10 an hour · BLS"
+    },
+    {
+      "label": "Consumer prices, year to Nov 2026",
+      "value": "+3.7%",
+      "note": "CPI all items · BLS"
+    },
+    {
+      "label": "Consumer confidence, Dec 2026",
+      "value": "92.2",
+      "note": "Down 10.2 points · The Conference Board"
+    },
+    {
+      "label": "Break-even raise at 3.7% inflation",
+      "value": "3.7%",
+      "note": "Below this, real pay falls"
+    }
+  ],
+  "related": [
+    {
+      "href": "/salary-after-tax",
+      "kind": "calculator",
+      "label": "Salary After Tax Calculator"
+    },
+    {
+      "href": "/blog/emergency-fund-how-much-on-your-salary-2027",
+      "kind": "guide",
+      "label": "How much emergency fund do you really need?"
+    },
+    {
+      "href": "/tools/budget-calculator",
+      "kind": "calculator",
+      "label": "Budget Calculator"
+    },
+    {
+      "href": "/printables/paycheck-planner",
+      "kind": "guide",
+      "label": "Your Paycheck, Planned printable"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "In short: a 3.0% raise against 3.7% prices is a small pay cut",
+      "paragraphs": [
+        "Your raise letter said 3%. The grocery bill, the rent renewal and the insurance premium all seem to have read a different letter. That feeling is not you being bad with money — this year it is arithmetic, and the official numbers say so plainly.",
+        "Short answer: [average hourly earnings rose 3.0% over the year to November 2026, to $38.10](https://www.bls.gov/news.release/empsit.nr0.htm), while [consumer prices rose 3.7% over the same year](https://www.bls.gov/news.release/cpi.htm) (both BLS, November 2026). Pay that grows 0.7 points slower than prices buys about 0.7% less than it did a year ago. Long answer: whether that gap hits you depends on your rent, your city and whether you switch jobs — and December's confidence numbers suggest many households are bracing rather than spending.",
+        "None of this is a verdict on your choices. A whole economy's pay growing slower than its prices is not something one household budgets its way out of alone. What you can do is know your break-even number before a review, an offer or a move — that is what this guide gives you. Save it for your next pay conversation; the break-even table below is the part worth keeping."
+      ],
+      "bullets": [
+        "The gap: pay +3.0%, prices +3.7% (BLS, year to November 2026). A raise needs to reach 3.7% just to stand still in real terms (real means after inflation).",
+        "On a $100,000 salary, a 3.0% raise takes you to $103,000. Keeping the same buying power at 3.7% inflation needs $103,700 — a $700-a-year gap before tax.",
+        "[Consumer confidence fell 10.2 points to 92.2 in December 2026, from a revised 102.4 in November](https://www.prnewswire.com/news-releases/us-consumer-confidence-retreated-in-december-302973651.html) (The Conference Board, 22 December 2026), led by weaker views of the job market.",
+        "[Payrolls changed by −6,000 in November and unemployment was 4.0%](https://www.bls.gov/news.release/empsit.nr0.htm) (BLS, 4 December 2026): hiring is flat, not collapsing — which shapes how hard you can push in a negotiation.",
+        "Do not miss this: job switchers usually gain more than stayers. When internal raises run below inflation, the market outside is often where the real raise lives — priced after tax and rent, not on the headline."
+      ]
+    },
+    {
+      "heading": "Know before you decide: what these numbers can and cannot tell you",
+      "paragraphs": [
+        "Average hourly earnings is an average across all private workers, not your raise. Your sector, city and employer may be well above or below 3.0%. CPI is also an average basket: if your rent renewed at 6% and you drive little, your personal inflation is higher than 3.7%; if you own your home on a fixed mortgage, it may be lower. Use the national figures as the negotiating backdrop, and your own bills as the decision.",
+        "Confidence is a survey, not a fact about your job. The Conference Board's December reading is preliminary, from responses collected 1–16 December, and November may have carried post-election optimism that faded. Treat 92.2 as households feeling worse about jobs and income, not as proof that layoffs are coming. The honest use of all three numbers is narrow: they tell you the wind direction before you negotiate, move or commit to a bigger fixed cost."
+      ]
+    },
+    {
+      "heading": "Step 1: Find your break-even raise",
+      "paragraphs": [
+        "Break-even is simply the inflation rate: at 3.7% CPI, a 3.7% raise keeps your buying power flat, anything above is a real gain, anything below is a real cut. That one line reframes most raise letters this year.",
+        "**The number:** on $100,000, 3.0% is $103,000 and 3.7% is $103,700. On median full-time pay of $1,232 a week — about $64,064 a year (BLS, Q3 2026) — a 3.0% raise adds about $1,922 a year while 3.7% prices need about $2,370, a gap of roughly $448 a year or $37 a month. **Tip:** bring the two BLS figures, not a feeling, to a pay review; managers argue with feelings more easily than with sources. Fits if: a review or offer is coming in early 2027. Skip if: your pay is set by a fixed scale — then the lever is hours, role or employer, not the percentage."
+      ]
+    },
+    {
+      "heading": "Step 2: Price the raise after tax and rent, not on the headline",
+      "paragraphs": [
+        "A percentage is not money until tax and rent have had their say. In New York City, $100,000 is $5,894 a month take-home. A 3.0% gross raise is $250 a month before tax and noticeably less after it, while a 3.7% rise on $4,500 of monthly spending adds about $167 a month of costs. The two lines cross quickly, which is why a 'raise' can still feel like going backwards.",
+        "**The number:** run any offer through the [salary after tax calculator](/salary-after-tax) and compare take-home minus rent, city by city. A smaller salary in a cheaper city regularly beats a bigger one where rent eats the difference. **Tip:** compare the amount left after rent, not the salary — that leftover is what funds savings. Fits if: you are weighing a move or a competing offer. Skip if: you are staying put this year; then step 3 matters more."
+      ],
+      "table": {
+        "headers": [
+          "Salary (2027)",
+          "3.0% raise (pay trend)",
+          "3.7% raise (break-even)",
+          "Yearly gap"
+        ],
+        "rows": [
+          [
+            "$50,000",
+            "$51,500",
+            "$51,850",
+            "$350"
+          ],
+          [
+            "$64,064 (median full-time)",
+            "About $65,986",
+            "About $66,434",
+            "About $448"
+          ],
+          [
+            "$100,000",
+            "$103,000",
+            "$103,700",
+            "$700"
+          ],
+          [
+            "$150,000",
+            "$154,500",
+            "$155,550",
+            "$1,050"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Step 3: Protect the gap while hiring is flat",
+      "paragraphs": [
+        "Flat payrolls and 4.0% unemployment describe a market where jobs exist but employers are cautious. That is exactly when a starter cushion earns its keep: it turns 'I must accept anything' into 'I can wait for the right offer'. Our [emergency fund guide](/blog/emergency-fund-how-much-on-your-salary-2027) sizes that ladder from your own salary, starting at $1,000.",
+        "**The number:** closing a $700-a-year real-pay gap on $100,000 needs about $58 a month — roughly 1% of the $5,894 New York take-home. Small, deliberate moves (one subscription audit, one insurance requote, one bill renegotiation) can cover a gap that size without a lifestyle overhaul. **Tip:** fix the biggest fixed cost first; rent and car payments move the needle, coffee rarely does. Fits if: your raise landed below 3.7%. Skip if: you beat inflation this year — bank the difference before it becomes spending."
+      ]
+    },
+    {
+      "heading": "Step 4: Use the outside market, carefully",
+      "paragraphs": [
+        "When internal raises trail inflation, switching employers is historically where above-inflation gains happen. Flat hiring does not close that door; it means fewer, more deliberate moves, and offers that need checking rather than grabbing. The confidence drop cuts both ways: households feel worse, but unemployment at 4.0% is still low by historical standards, so a prepared candidate is not begging.",
+        "**The number:** a switch worth 8% on $100,000 is $108,000 — about $4,300 a year ahead of break-even, before any rent change. Sensitivity: if the new role adds $300 a month of rent or commuting, that is $3,600 a year, and most of the gain is gone; past roughly $360 a month of extra fixed costs, the switch stops beating a 3.7% stay-put raise. **Tip:** negotiate the whole package — start date, review timing, remote days — not only base pay. Fits if: your skills are in demand and your raise trailed prices. Skip if: a switch resets tenure protections or benefits you are about to use; price those in first."
+      ]
+    },
+    {
+      "heading": "Lesser-known options beside the raise conversation",
+      "paragraphs": [
+        "Three quieter levers sit beside base pay. A mid-year review clause, agreed in writing when you accept an offer, turns 'we will see' into a date. Employer retirement matching is pay by another name — raising your contribution to capture the full match can be worth more than a point of raise. And pre-tax benefits you actually use, from health coverage to transit, lower the tax line that stands between gross and take-home.",
+        "Caveats, plainly: a review clause is only as good as the manager honouring it; matching requires cash flow you can spare; and benefits you do not use are worth zero no matter what the brochure says. None of these replaces a fair base salary — they are additions, not substitutes an employer should hide behind."
+      ]
+    },
+    {
+      "heading": "Common mistakes, and what each one costs",
+      "paragraphs": [
+        "Calling any raise a win without comparing it with inflation is the big one: 3.0% against 3.7% prices is a real cut of about $700 a year on $100,000, repeated every year it happens. Comparing offers on gross salary alone is next; tax and rent routinely reverse the ranking between two cities.",
+        "Treating a confidence survey as a layoff forecast leads people to freeze — no negotiation, no applications, no moves — in a market where unemployment is 4.0% and hiring is flat, not falling off a cliff. And spending a raise before it lands, on a bigger fixed cost, converts a one-year gap into a permanent one. The [budget calculator](/tools/budget-calculator) and the [paycheck planner printable](/printables/paycheck-planner) help you see the month as it will actually run."
+      ]
+    },
+    {
+      "heading": "Frequently asked questions",
+      "paragraphs": [
+        "When do the next figures land? The December jobs report is scheduled for 8 January 2027 (BLS), and the next confidence reading later in January. One month rarely changes the story; three in a row do.",
+        "What if my rent rose far more than 3.7%? Then your personal inflation is higher and your break-even raise is too. Recalculate with your own big three — rent, food, transport — before any negotiation.",
+        "Is 4.0% unemployment good or bad? Low by historical standards, but the direction and the flat payrolls are why households feel cautious. Both things are true at once.",
+        "Should I delay a big purchase? Only the fixed-cost kind deserves delay on this news — a higher rent or car payment locks the gap in. Not there yet is fine: know your break-even number first, and the next small step gets obvious."
+      ]
+    }
+  ]
 }
 ];
 

@@ -2,7 +2,7 @@
 
 > [!NOTE]
 > **Assessment Disclaimer:** Internal readiness assessment — not a prediction of AdSense approval.
-> Generated: 2026-12-21T03:00:52.909Z
+> Generated: 2026-12-23T03:22:06.349Z
 
 ---
 
@@ -10,12 +10,12 @@
 
 | Metric | Count | Status / Verification |
 | :--- | :--- | :--- |
-| **TOTAL PUBLIC PAGES AUDITED** | `4712` | Comprehensive repository inventory |
+| **TOTAL PUBLIC PAGES AUDITED** | `4721` | Comprehensive repository inventory |
 | **INDEXABLE BEFORE PRUNING** | `1897` | Historical baseline before quality gate |
-| **INDEXABLE AFTER QUALITY GATE** | `430` | Quality-gated indexable URLs |
+| **INDEXABLE AFTER QUALITY GATE** | `439` | Quality-gated indexable URLs |
 | **PAGES NOINDEXED** | `4282` | Protected with `noindex, follow` |
-| **REMOVED FROM SITEMAPS** | `1468` | Excluded from public XML sitemaps |
-| **SITEMAP URLS ON DISK** | `429` | 100% 200 OK, canonical, indexable |
+| **REMOVED FROM SITEMAPS** | `1459` | Excluded from public XML sitemaps |
+| **SITEMAP URLS ON DISK** | `438` | 100% 200 OK, canonical, indexable |
 | **SITEMAP NOINDEX CONTRADICTIONS** | `0` | **0** (strictly enforced) |
 | **QUALITY GATE FAILURES** | `0` | **0** (all indexable pages pass gate) |
 | **PAGES STILL BLOCKED** | `0` | **0** (no unresolved blockers) |
@@ -27,8 +27,8 @@
 
 | Classification | Meaning | Count | Percentage of Indexable |
 | :--- | :--- | :--- | :--- |
-| **A — HIGH VALUE** | Useful, unique, complete, index-worthy | **149** | **35%** |
-| **B — NEEDS IMPROVEMENT** | Good baseline; minor depth improvements possible | **164** | **38%** |
+| **A — HIGH VALUE** | Useful, unique, complete, index-worthy | **149** | **34%** |
+| **B — NEEDS IMPROVEMENT** | Good baseline; minor depth improvements possible | **173** | **39%** |
 | **C — THIN** | Low word count / insufficient depth | **0** | **0%** |
 | **D — DUPLICATIVE** | Similarity > 85% to peer templates | **0** | **0%** |
 | **E — UTILITY ONLY** | Interactive calculation tool without prose | **117** | **27%** |
@@ -41,7 +41,7 @@
 
 | Locale | Total Pages | Indexable | Noindexed | A (High) | B (Baseline) | C (Thin) | D (Duplicate) | E (Utility) | F (Incomplete) |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **EN** | 548 | 288 | 260 | 139 | 149 | **0** | 0 | 0 | **0** |
+| **EN** | 557 | 297 | 260 | 139 | 158 | **0** | 0 | 0 | **0** |
 | **ES** | 181 | 11 | 170 | 1 | 1 | **0** | 0 | 9 | **0** |
 | **FR** | 181 | 11 | 170 | 1 | 1 | **0** | 0 | 9 | **0** |
 | **AR** | 181 | 11 | 170 | 1 | 1 | **0** | 0 | 9 | **0** |

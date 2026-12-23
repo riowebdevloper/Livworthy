@@ -25,6 +25,58 @@ export interface NewsItem {
 
 export const NEWS_ITEMS: NewsItem[] = [
 {
+  "id": "us-confidence-922-wages-prices-2026-12-22",
+  "headline": "US confidence fell 10.2 points to 92.2 — pay rose 3.0% while prices rose 3.7%",
+  "date": "2026-12-22",
+  "summary": "The Conference Board's Consumer Confidence Index fell 10.2 points to 92.2 in December 2026, from a revised 102.4 in November, led by weaker views of the job market. It follows BLS data showing average hourly earnings up 3.0% over the year to November, to $38.10, against consumer prices up 3.7%, with payrolls at −6,000 and unemployment at 4.0%.",
+  "salaryAngle": "What it means for your salary: a 3.0% raise against 3.7% inflation is a real pay cut — about $700 a year on $100,000. Your break-even raise is 3.7%; bring that number, not a feeling, to a 2027 pay review.",
+  "sourceName": "The Conference Board via PR Newswire (22 December 2026); BLS Employment Situation and CPI, November 2026",
+  "sourceUrl": "https://www.prnewswire.com/news-releases/us-consumer-confidence-retreated-in-december-302973651.html",
+  "internalLink": {
+    "label": "US wages rose 3.0%, prices 3.7%: the salary gap",
+    "url": "/blog/us-wages-3-percent-prices-37-salary-2027"
+  }
+},
+{
+  "id": "portugal-minimum-wage-970-january-2027-2026-12-16",
+  "headline": "Portugal's minimum wage rises €920 to €970 a month from 1 January 2027",
+  "date": "2026-12-16",
+  "summary": "Portugal's Council of Ministers approved the decree-law on 16 December 2026 raising the national minimum wage to €970 a month from 1 January 2027, up €50, paid 14 times a year for €13,580. Publication in the Diário da República was still pending at last check, the usual final step before January.",
+  "salaryAngle": "What it means for your salary: €50 more per payment, €700 more over the year gross. Check your January payslip shows €970 — and if you are pricing a move to Portugal, judge the offer on rent share of take-home, not the floor alone.",
+  "sourceName": "Council of Ministers communiqué (16 December 2026), reported by Payroll Brief",
+  "sourceUrl": "https://www.payrollbrief.com/portugal-minimum-wage-2027-970-payroll/",
+  "internalLink": {
+    "label": "Check your take-home pay",
+    "url": "/salary-after-tax"
+  }
+},
+{
+  "id": "uk-nlw-1321-april-2027-2026-12-22",
+  "headline": "UK National Living Wage £13.21 an hour from 1 April 2027 — plan the April payslip now",
+  "date": "2026-12-22",
+  "summary": "The UK Government accepted the Low Pay Commission's recommendations in full: the National Living Wage for workers 21 and over rises 3.9%, from £12.71 to £13.21 an hour, from 1 April 2027, with every other minimum rate up 3.9% too. At 37.5 hours a week that is about £975 a year more before tax.",
+  "salaryAngle": "What it means for your salary: about £81 a month gross at full-time hours from April, applying from the first pay period starting on or after 1 April. If your April payslip still shows £12.71, query it — the rate is law, not a favour.",
+  "sourceName": "GOV.UK, Low Pay Commission recommendations accepted (announced 28 October 2026)",
+  "sourceUrl": "https://www.gov.uk/government/news/lpc-recommendations-take-the-national-living-wage-to-1321",
+  "internalLink": {
+    "label": "Check your take-home pay",
+    "url": "/salary-after-tax"
+  }
+},
+{
+  "id": "us-mortgage-740-daily-2026-12-22",
+  "headline": "US 30-year mortgage rates touched 7.40% — the monthly cost of waiting, in salary terms",
+  "date": "2026-12-22",
+  "summary": "The daily average top-tier 30-year fixed mortgage rate reached 7.40% on 21 December 2026, its highest since 3 December, as the 10-year Treasury yield closed at 5.02%. Freddie Mac's weekly survey last showed 7.15% on 17 December, so daily lender pricing is running above the weekly average.",
+  "salaryAngle": "What it means for your salary: at 7.40%, every $100,000 borrowed costs about $692 a month before tax and insurance. Price a home on the share of take-home that payment takes — not on the maximum a lender approves.",
+  "sourceName": "Mortgage News Daily daily index (21 December 2026) via MoneyShield USA; Freddie Mac PMMS 17 December 2026",
+  "sourceUrl": "https://www.moneyshieldusa.com/2026/12/news-economy-slows-mortgage-rates-740-december-2026.html",
+  "internalLink": {
+    "label": "How much emergency fund do you really need?",
+    "url": "/blog/emergency-fund-how-much-on-your-salary-2027"
+  }
+},
+{
   "id": "us-ny-fed-reservation-wage-90016-2026-12-21",
   "headline": "US workers now want $90,016 to switch jobs — a record — while expected offers fell to $73,385",
   "date": "2026-12-21",
