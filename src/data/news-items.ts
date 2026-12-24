@@ -25,6 +25,45 @@ export interface NewsItem {
 
 export const NEWS_ITEMS: NewsItem[] = [
 {
+  "id": "us-pce-38-personal-income-november-2026-12-23",
+  "headline": "US prices rose 3.8% in the year to November — income up 0.3%, saving rate 4.2%",
+  "date": "2026-12-23",
+  "summary": "The Bureau of Economic Analysis reported on 23 December that the PCE price index rose 3.8% in the year to November 2026 and 0.1% in the month, with core prices up 3.4% over the year. Personal income rose 0.3% in November, consumer spending 0.4%, and the personal saving rate was 4.2%.",
+  "salaryAngle": "What it means for your salary: at 3.8% PCE inflation, a raise below 3.8% still loses buying power, even as monthly price rises cool. On $100,000, break-even is $103,800 — bring that line to a 2027 pay review.",
+  "sourceName": "U.S. Bureau of Economic Analysis, Personal Income and Outlays, November 2026 (23 December 2026)",
+  "sourceUrl": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026",
+  "internalLink": {
+    "label": "US wages rose 3.0%, prices 3.7%: the salary gap",
+    "url": "/blog/us-wages-3-percent-prices-37-salary-2027"
+  }
+},
+{
+  "id": "japan-real-wages-07-final-october-2026-12-23",
+  "headline": "Japan real wages rose just 0.7% in October — final data trims the pay gain",
+  "date": "2026-12-23",
+  "summary": "Japan's Ministry of Health, Labour and Welfare final October 2026 figures, released 23 December, put average total cash earnings at ¥310,293, up 3.5% from a year earlier, with scheduled earnings up 3.4%. Real wages rose 0.7% after prices, revised down from 0.9% in the preliminary release.",
+  "salaryAngle": "What it means for your salary: a 3.5% nominal rise in Japan bought only 0.7% more after inflation. Judge any 2027 offer in yen on real pay — nominal minus prices — not on the headline percentage.",
+  "sourceName": "Japan Ministry of Health, Labour and Welfare, Monthly Labour Survey final results for October 2026 (23 December 2026), via Kaikei",
+  "sourceUrl": "https://kaikei.cc/news/item.htm?id=261223-maikin-2610-kakuho&lang=en",
+  "internalLink": {
+    "label": "Check your take-home pay",
+    "url": "/salary-after-tax"
+  }
+},
+{
+  "id": "uk-saving-ratio-79-real-income-flat-2026-12-22",
+  "headline": "UK saving ratio fell to 7.9% — real disposable income per head flat at £6,547",
+  "date": "2026-12-22",
+  "summary": "The Office for National Statistics reported on 22 December that UK real household disposable income per head was flat in July to September 2026, at £6,547 for the quarter, after rising 0.8% in the previous quarter. The household saving ratio fell 0.2 points to 7.9%, its lowest since the end of 2023, and GDP growth was revised to 0.6%.",
+  "salaryAngle": "What it means for your salary: UK households are saving a thinner slice because real income per head is standing still. On a £75,000 London salary, protecting the amount left after rent matters more in 2027 than chasing small spending cuts.",
+  "sourceName": "Office for National Statistics, Quarterly sector accounts, July to September 2026 (22 December 2026)",
+  "sourceUrl": "https://www.ons.gov.uk/economy/nationalaccounts/uksectoraccounts/bulletins/quarterlysectoraccounts/latest",
+  "internalLink": {
+    "label": "UK real pay is flat: £75,000 in London in 2027",
+    "url": "/blog/uk-real-pay-flat-london-75000-salary-2027"
+  }
+},
+{
   "id": "us-confidence-922-wages-prices-2026-12-22",
   "headline": "US confidence fell 10.2 points to 92.2 — pay rose 3.0% while prices rose 3.7%",
   "date": "2026-12-22",

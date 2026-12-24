@@ -3690,6 +3690,527 @@ export const BLOG_POSTS: BlogPost[] = [
       ]
     }
   ]
+},
+{
+  "authorId": "sarah-mitchell",
+  "category": "Salary News",
+  "date": "2026-12-24",
+  "readingMinutes": 7,
+  "slug": "minimum-wage-january-2027-first-paycheck-check",
+  "title": "Minimum Wage January 2027: What Your First Paycheck Should Show",
+  "description": "16 states raise minimum pay on 1 January 2027 — Michigan jumps $1.27 to $15.00, Washington reaches $17.73. Here is the full table, the first-paycheck check, and the rent test.",
+  "excerpt": "A raise you do not check is a raise you might not get. On 1 January 2027, 16 states lift their minimum wage. Here is what your first January paycheck should show, hour by hour.",
+  "callout": {
+    "title": "The Paycheck Order",
+    "text": "First find your exact rate (state, then city), then check hours times rate on the first January payslip, then give the extra money one job — a starter cushion or expensive debt — before it melts into general spending."
+  },
+  "heroStats": [
+    {
+      "label": "States raising pay",
+      "value": "16 states",
+      "note": "From 1 January 2027"
+    },
+    {
+      "label": "Biggest jump",
+      "value": "+$1.27 an hour",
+      "note": "Michigan, $13.73 to $15.00"
+    },
+    {
+      "label": "Highest state rate",
+      "value": "$17.73 an hour",
+      "note": "Washington, 2027"
+    },
+    {
+      "label": "Michigan raise, full-time",
+      "value": "$2,642 a year",
+      "note": "Before tax, 40 hours a week"
+    }
+  ],
+  "related": [
+    {
+      "href": "/salary-after-tax",
+      "kind": "calculator",
+      "label": "Salary After Tax Calculator"
+    },
+    {
+      "href": "/blog/minimum-wage-2027-by-state-january-1-raises",
+      "kind": "guide",
+      "label": "Minimum wage 2027 by state: the 16 raises"
+    },
+    {
+      "href": "/blog/how-much-of-your-salary-should-go-to-rent",
+      "kind": "guide",
+      "label": "How much of your salary should go to rent?"
+    },
+    {
+      "href": "/printables/paycheck-planner",
+      "kind": "guide",
+      "label": "Your Paycheck, Planned printable"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "In short: check the rate, then check the hours",
+      "paragraphs": [
+        "It is the first payday of January. The shift felt the same, the rent is due, and somewhere in the small print of your payslip a new hourly rate should be sitting. If it is not there, nobody may tell you.",
+        "Short answer: [16 states raise their minimum wage on 1 January 2027](https://www.polsinelli.com/polsinelli-at-work/jan-1-2027-minimum-wage-update-state-and-local-increases) (Polsinelli, 30 November 2026). Michigan makes the biggest jump, from $13.73 to $15.00 an hour. Washington reaches the highest state rate, $17.73. Long answer: your exact rate may be higher than your state rate, because some cities set their own floor — and tipped, youth and small-employer rates can differ.",
+        "Payroll systems get updated late every January, so a two-minute check protects money you have already earned. Save this page for your first January payday — the table is the part worth keeping."
+      ],
+      "bullets": [
+        "The 16 states run from Arizona to Washington — the full list is in the table below ([Polsinelli, 30 November 2026](https://www.polsinelli.com/polsinelli-at-work/jan-1-2027-minimum-wage-update-state-and-local-increases)).",
+        "Michigan's $1.27 raise is worth $50.80 a week at 40 hours, or $2,642 a year before tax. Nebraska's 26-cent raise is $10.40 a week, about $541 a year full-time.",
+        "City floors can beat state floors in 2027: Seattle $22.14, Denver $19.84, Flagstaff $18.95 and San Diego $18.35 an hour (Polsinelli, 2026).",
+        "New York does not rise in January 2027: $17.00 in New York City, Long Island and Westchester, $16.00 elsewhere in the state (Polsinelli, 2026).",
+        "Do not miss this: the new rate applies to hours worked from 1 January 2027. A pay period that straddles December and January can legitimately show two rates."
+      ]
+    },
+    {
+      "heading": "Know before you decide: which rate is actually yours?",
+      "paragraphs": [
+        "Three layers can apply to one job: the federal floor, your state floor, and your city or county floor. The highest one that covers your work is the one that should reach your paycheck. Where you physically work usually matters more than where the company office sits.",
+        "Assumptions, plainly: the table shows the general rate for most adult, non-tipped workers. Tipped rates are lower in many states — Michigan $6.30, Colorado $12.69 in 2027 — and youth and small-employer rates can differ. Yearly figures assume 40 hours a week, 52 weeks, before tax."
+      ]
+    },
+    {
+      "heading": "Step 1: Find your exact 2027 rate",
+      "paragraphs": [
+        "Start with the state table, then ask: does my city set a higher rate? Seattle's $22.14 is $4.41 above Washington's $17.73. Denver, Flagstaff and San Diego sit well above their state floors too.",
+        "**The number:** at 40 hours a week, every $1 an hour is $40 a week and $2,080 a year before tax. So the gap between a state rate and a city rate is not small print; in Seattle it is about $9,173 a year full-time. **Tip:** check the wage poster at work or your state labor department page — employers must display the current rate. Fits if: you work in a city with its own ordinance. Skip if: your pay is already above every floor; then this rise may still lift your pay if your employer keeps a gap above the minimum, but it is not guaranteed."
+      ],
+      "image": {
+        "src": "/images/featured/money-raise.jpg",
+        "alt": "Colleagues talking at work about pay",
+        "caption": "Your city rate can be higher than your state rate — check both."
+      },
+      "table": {
+        "headers": [
+          "State",
+          "2026 rate",
+          "1 Jan 2027 rate",
+          "Raise",
+          "Full-time year at new rate (gross)"
+        ],
+        "rows": [
+          [
+            "Washington",
+            "$17.13",
+            "$17.73",
+            "+$0.60",
+            "$36,878"
+          ],
+          [
+            "Connecticut",
+            "$16.94",
+            "$17.48",
+            "+$0.54",
+            "$36,358"
+          ],
+          [
+            "California",
+            "$16.90",
+            "$17.40",
+            "+$0.50",
+            "$36,192"
+          ],
+          [
+            "Rhode Island",
+            "$16.00",
+            "$17.00",
+            "+$1.00",
+            "$35,360"
+          ],
+          [
+            "New Jersey",
+            "$15.92",
+            "$16.48",
+            "+$0.56",
+            "$34,278"
+          ],
+          [
+            "Colorado",
+            "$15.16",
+            "$15.71",
+            "+$0.55",
+            "$32,677"
+          ],
+          [
+            "Maine",
+            "$15.10",
+            "$15.70",
+            "+$0.60",
+            "$32,656"
+          ],
+          [
+            "Arizona",
+            "$15.15",
+            "$15.65",
+            "+$0.50",
+            "$32,552"
+          ],
+          [
+            "Nebraska",
+            "$15.00",
+            "$15.26",
+            "+$0.26",
+            "$31,741"
+          ],
+          [
+            "Michigan",
+            "$13.73",
+            "$15.00",
+            "+$1.27",
+            "$31,200"
+          ],
+          [
+            "Vermont",
+            "$14.42",
+            "$14.91",
+            "+$0.49",
+            "$31,013"
+          ],
+          [
+            "Virginia",
+            "$12.77",
+            "$13.75",
+            "+$0.98",
+            "$28,600"
+          ],
+          [
+            "South Dakota",
+            "$11.85",
+            "$12.30",
+            "+$0.45",
+            "$25,584"
+          ],
+          [
+            "Minnesota",
+            "$11.41",
+            "$11.87",
+            "+$0.46",
+            "$24,690"
+          ],
+          [
+            "Ohio",
+            "$11.00",
+            "$11.40",
+            "+$0.40",
+            "$23,712"
+          ],
+          [
+            "Montana",
+            "$10.85",
+            "$11.20",
+            "+$0.35",
+            "$23,296"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Step 2: Check the first January payslip, line by line",
+      "paragraphs": [
+        "Take the worked example we will use all through this guide: a Michigan worker at the new $15.00 rate, 40 hours a week. Gross pay should be $600 a week, $1,200 every two weeks, and about $2,600 a month before tax. The raise itself adds $50.80 a week compared with the old $13.73 rate.",
+        "**The number:** at 30 hours a week, $15.00 is $450 a week, and the $1.27 raise adds $38.10 a week — about $1,981 a year. Sensitivity: if hours drop from 40 to 35, weekly gross falls to $525 even at the new rate, so a smaller paycheck does not always mean a wrong rate. Check hours and rate separately. **Tip:** photograph the payslip. Fits if: you earn at or near the minimum. Skip if: you are salaried well above the floor."
+      ]
+    },
+    {
+      "heading": "Step 3: If the new rate is missing, ask in the right order",
+      "paragraphs": [
+        "First ask payroll, politely and in writing, pointing at the hours worked from 1 January and the rate that should apply. Most January errors are system updates that landed late, and a written note creates the record if back pay is owed.",
+        "**The number:** one missed month in Michigan at 40 hours a week is about $220 of gross pay — roughly a week of groceries for many homes. Left for a full year, it is the whole $2,642. **Tip:** keep your own hours log for January, even a phone note. If payroll does not fix it, your state labor department takes wage complaints, usually free. Fits if: the rate on January hours is below your floor. Skip if: the difference is only tax withholding — run the [salary after tax calculator](/salary-after-tax) first to see what should land."
+      ]
+    },
+    {
+      "heading": "Step 4: Give the raise one job, then run the rent test",
+      "paragraphs": [
+        "Unassigned raises disappear. Decide before the first bigger paycheck lands: Michigan's extra $50.80 a week could build a $1,000 starter cushion in about 20 weeks, or clear a small card balance. One job, automatic on payday.",
+        "**The number:** rent is the honest test of any wage. At $15.00 an hour full-time, gross pay is $2,600 a month, so a 30%-of-gross rent budget is $780. The median US one-bedroom asking rent was $1,400 a month in December 2026 — about 54% of that gross pay. Sharing that home halves rent to $700, about 27%, which is why shared housing is where the new floor starts to work. **Tip:** judge the wage by rent share, not by the hourly headline. Fits if: you rent alone or plan to move in 2027. Skip if: your housing is already well inside 30% — send the raise to savings instead."
+      ]
+    },
+    {
+      "heading": "The comparison: Michigan, Washington, New York and the federal floor",
+      "paragraphs": [
+        "Criteria first: full-time gross pay, the 30% rent budget it supports, and what changed on 1 January 2027. New York is here because many readers assume it rises yearly; in 2027 it does not.",
+        "Break-even line: carrying a $1,400 one-bedroom rent inside the 30% rule needs about $26.92 an hour full-time. No state minimum reaches that in 2027 — even Seattle's $22.14 city rate falls short — so the raise helps the month without yet fixing the rent maths. That is a housing-supply fact, not a personal failure."
+      ],
+      "table": {
+        "headers": [
+          "Place (2027)",
+          "Hourly rate",
+          "Full-time gross a month",
+          "30% rent budget",
+          "What changed 1 Jan"
+        ],
+        "rows": [
+          [
+            "Michigan",
+            "$15.00",
+            "$2,600",
+            "$780",
+            "+$1.27, biggest jump"
+          ],
+          [
+            "Washington",
+            "$17.73",
+            "About $3,073",
+            "About $922",
+            "+$0.60, highest state rate"
+          ],
+          [
+            "Seattle (city)",
+            "$22.14",
+            "About $3,838",
+            "About $1,151",
+            "City floor above state"
+          ],
+          [
+            "New York City",
+            "$17.00",
+            "About $2,947",
+            "About $884",
+            "No rise in 2027"
+          ],
+          [
+            "Federal floor",
+            "$7.25",
+            "About $1,257",
+            "About $377",
+            "Unchanged since 2009"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Lesser-known options beside the state table",
+      "paragraphs": [
+        "Three quieter lines matter. Some New York home care aides do get a rise in 2027 — to $20.00 downstate and $19.00 elsewhere — even though the general rate is frozen. Los Angeles and Chicago generally adjust city rates on 1 July, not 1 January. And several states raise exempt salary thresholds alongside the hourly floor, which can move salaried workers into overtime eligibility.",
+        "Caveats, plainly: city coverage often depends on hours worked inside the city, and small-employer rates (New Jersey: $16.25) run below the headline. The poster at work beats any summary, including this one."
+      ]
+    },
+    {
+      "heading": "Common mistakes, and what each one costs",
+      "paragraphs": [
+        "Assuming the raise arrives without checking is the expensive one: a full year at the old Michigan rate costs $2,642 gross. Checking only the paycheck total is next — fewer hours can hide a correct rate, and more hours can hide a wrong one. Rate times hours, always.",
+        "Treating the state rate as your rate in a city with its own floor costs more: a Seattle worker paid the Washington rate would miss $4.41 an hour, about $176 a week full-time. And spending the raise before it lands turns a gain into a tighter month. Our [paycheck planner printable](/printables/paycheck-planner) gives the extra amount its job on paper first."
+      ]
+    },
+    {
+      "heading": "Frequently asked questions",
+      "paragraphs": [
+        "What if my pay period covers late December and early January? Hours before 1 January 2027 can be paid at the old rate and hours from 1 January at the new one. The split should follow the dates worked, not the payday.",
+        "I already earn above the new minimum. Do I get a raise? Not automatically. Some employers lift pay to keep a gap above the floor, and that is worth asking about, but the law only sets the minimum.",
+        "Where do I check my exact rate? Your state labor department publishes the official rate and poster, and city ordinances list local floors. Start there if tipped or youth status makes the general table uncertain.",
+        "What is the next small step? Find your rate today, then check the first January payslip against it. Not there yet is fine — the check takes two minutes and the money is already yours."
+      ]
+    }
+  ]
+},
+{
+  "authorId": "james-carter",
+  "category": "Debt",
+  "date": "2026-12-24",
+  "readingMinutes": 7,
+  "slug": "christmas-debt-january-paycheck-2027",
+  "title": "Christmas Debt and Your January Paycheck: A Calm Plan for 2027",
+  "description": "26% of Americans took on holiday debt in 2026, averaging $1,240. Here is how to split your January paychecks so the balance shrinks without January collapsing.",
+  "excerpt": "January has two paychecks and, for many homes, one Christmas balance sitting between them. Here is a calm order for those paychecks — rent first, a fixed debt payment second, breathing room kept.",
+  "callout": {
+    "title": "The Paycheck Order",
+    "text": "First rent and essentials from paycheck one, then a fixed debt payment above the minimum from paycheck two, then a small starter cushion. Christmas debt shrinks fastest when January itself stays stable."
+  },
+  "heroStats": [
+    {
+      "label": "Took on holiday debt, 2026",
+      "value": "26%",
+      "note": "LendingTree, December 2026"
+    },
+    {
+      "label": "Average amount borrowed",
+      "value": "$1,240",
+      "note": "Up from 2025, LendingTree"
+    },
+    {
+      "label": "Average card APR",
+      "value": "22.36%",
+      "note": "Federal Reserve, Q3 2026"
+    },
+    {
+      "label": "Payment that clears by June",
+      "value": "About $221 a month",
+      "note": "On $1,240 at 22.36% APR"
+    }
+  ],
+  "related": [
+    {
+      "href": "/tools/debt-payoff-calculator",
+      "kind": "calculator",
+      "label": "Debt Payoff Calculator"
+    },
+    {
+      "href": "/blog/christmas-holiday-debt-january-payoff-plan-2027",
+      "kind": "guide",
+      "label": "Christmas holiday debt: the January payoff plan"
+    },
+    {
+      "href": "/blog/emergency-fund-how-much-on-your-salary-2027",
+      "kind": "guide",
+      "label": "How much emergency fund do you really need?"
+    },
+    {
+      "href": "/printables/paycheck-planner",
+      "kind": "guide",
+      "label": "Your Paycheck, Planned printable"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "In short: January is a paycheck problem, not a character problem",
+      "paragraphs": [
+        "The decorations come down, the card statement arrives, and January suddenly has to pay for December as well as itself. If that is your kitchen table right now, you are in very large company.",
+        "Short answer: [26% of Americans took on holiday debt this season, averaging $1,240](https://www.lendingtree.com/debt-consolidation/holiday-debt-survey/) (LendingTree Holiday Debt Survey, 17 December 2026). At the [Federal Reserve's average card APR of 22.36%](https://www.federalreserve.gov/releases/g19/current/) for accounts charged interest (Q3 2026), a fixed payment of about $221 a month clears $1,240 by June 2027. Long answer: the payment only works if rent and essentials are protected first, which is why the order of your two January paychecks matters more than willpower.",
+        "No shame in this guide. [56% of holiday borrowers say the debt was unplanned, and 33% are still paying off last year's holiday debt](https://www.lendingtree.com/debt-consolidation/holiday-debt-survey/) (LendingTree, 2026). Prices did part of this. Save this page for your first January payday — the payment table below is the part worth keeping."
+      ],
+      "bullets": [
+        "Average holiday debt: $1,240 in 2026, even though fewer people borrowed — 26%, down from 37% in 2025 (LendingTree, 17 December 2026).",
+        "58% of borrowers used a credit card and 34% used buy now, pay later (BNPL — pay in instalments), so January often means several due dates, not one (LendingTree, 2026).",
+        "At 22.36% APR, $50 a month on $1,240 takes about 34 months and roughly $440 in interest. About $221 a month clears it in about 6 months with roughly $82 in interest.",
+        "Worked example all through this guide: $100,000 in New York City is $5,894 a month take-home, with typical one-bedroom rent of $2,729 — leaving $3,165 after rent, before other essentials.",
+        "Do not miss this: minimum-only payments shrink as the balance shrinks, which stretches the debt. A fixed payment you choose once is the whole trick."
+      ]
+    },
+    {
+      "heading": "Know before you decide: what this plan assumes",
+      "paragraphs": [
+        "This plan assumes the balance is roughly the $1,240 average, the rate is near the 22.36% average, and no new spending lands on the same card. Your statement rate may be higher — store cards often are — and above 22.36% every clear-by date here moves later. Check your own rate first.",
+        "It also assumes January income is steady. If your pay is irregular, or the debt came from essentials rather than gifts, the order changes: essentials and a call to your card issuer about a lower rate come before any fixed extra payment. This is general information, not personal financial advice."
+      ]
+    },
+    {
+      "heading": "Step 1: Before January, list every balance and due date",
+      "paragraphs": [
+        "Write down each balance, rate, minimum and due date — card, store card, every BNPL plan. Stress thrives on vagueness; one page with a total turns fog into a number you can schedule around.",
+        "**The number:** if your total is $1,240 split across a card and three BNPL plans, that is four due dates inside one paycheck cycle. Missing one can add late fees that rival a month of interest. **Tip:** set every minimum on autopay, then add one fixed extra payment to the highest-rate balance. Fits if: your debt is split across apps and cards. Skip if: it is one card with one due date — go straight to step 2."
+      ],
+      "image": {
+        "src": "/images/featured/money-withholding.jpg",
+        "alt": "Checking a payslip with a calculator at home",
+        "caption": "One page, every balance and due date — then January gets a plan."
+      }
+    },
+    {
+      "heading": "Step 2: Paycheck one protects rent and essentials",
+      "paragraphs": [
+        "The first January paycheck has one job: keep the home running. Rent, utilities, groceries, transport to work and every minimum payment. Debt payoff that causes a missed rent payment is not progress; it is a more expensive problem wearing a virtuous hat.",
+        "**The number:** in our example, take-home is $5,894 and rent is $2,729, leaving $3,165 after rent for everything else. The $221 debt payment is about 3.7% of take-home, or about 7% of what is left after rent — real money, but not rent money. **Tip:** if rent leaves on the 1st and payday lands after it, move the debt payment date, not the rent. Fits if: January cash flow is tight. Skip if: you hold a month of essentials in savings already — then step 3 can start with paycheck one."
+      ]
+    },
+    {
+      "heading": "Step 3: Paycheck two carries one fixed payment",
+      "paragraphs": [
+        "Choose a fixed amount above the minimum and keep it identical every month. Fixed is the key word: as the balance falls, more of the same payment hits the balance itself, so the finish date pulls closer instead of drifting away.",
+        "**The number:** on $1,240 at 22.36% APR, $110 a month clears the balance in about 13 months with roughly $165 in interest; about $221 clears it in about 6 months with roughly $82; $310 clears it in about 4 months with roughly $61. Sensitivity: at a higher 29.99% APR, $221 still clears in about 6 months but interest rises to roughly $113; at 15% APR it falls to about $54. The winner is the payment you can repeat, not the biggest one you can survive once. **Tip:** schedule it for the day after payday. Fits if: the balance is near the average and income is steady. Skip if: the payment would leave nothing for essentials — a smaller fixed amount you keep beats a heroic one you abandon."
+      ],
+      "table": {
+        "headers": [
+          "Fixed monthly payment",
+          "Months to clear $1,240",
+          "Interest at 22.36% APR",
+          "Clear by (starting January 2027)"
+        ],
+        "rows": [
+          [
+            "$50",
+            "About 34",
+            "About $440",
+            "Late 2029"
+          ],
+          [
+            "$110",
+            "About 13",
+            "About $165",
+            "Early 2028"
+          ],
+          [
+            "About $221",
+            "About 6",
+            "About $82",
+            "June 2027"
+          ],
+          [
+            "$310",
+            "About 4",
+            "About $61",
+            "April 2027"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Step 4: Close the January leaks, then start the cushion",
+      "paragraphs": [
+        "Pause new BNPL plans until the Christmas balance is gone, and take the card out of saved checkouts for a month. Then, when the balance clears, keep the same fixed payment running — into a starter cushion. The payment habit is the asset; only its destination changes.",
+        "**The number:** redirecting $221 a month after June builds a $1,000 starter cushion in about five months, before next Christmas. That cushion is what stops the 33% pattern — still paying for last Christmas when the next one arrives. **Tip:** name the savings account for its job, such as 'December, paid'. Fits if: holiday debt has repeated more than once. Skip if: expensive debt remains elsewhere — the fixed payment goes there next instead."
+      ]
+    },
+    {
+      "heading": "The comparison: minimum-only, fixed payment, or balance transfer?",
+      "paragraphs": [
+        "Criteria first: total interest, months to clear, and what can go wrong. A balance transfer only wins if the transfer fee plus your fixed payment clears the balance inside the 0% window; without the fixed payment, it is the same debt with a new due date.",
+        "Break-even line: on $1,240, a transfer fee of about $37 (3%) beats paying roughly $82 in interest at $221 a month — but only if the balance is fully cleared inside the window. Miss the window with a balance left, and the rate after it decides whether you saved anything at all."
+      ],
+      "table": {
+        "headers": [
+          "Route",
+          "Cost on $1,240",
+          "Time",
+          "Watch out for"
+        ],
+        "rows": [
+          [
+            "Minimum-only",
+            "Roughly $440+ in interest",
+            "About 34 months at $50",
+            "Minimum shrinks, debt stretches"
+          ],
+          [
+            "Fixed $221 a month",
+            "About $82 in interest",
+            "About 6 months",
+            "Needs steady January cash flow"
+          ],
+          [
+            "0% transfer + fixed payment",
+            "Transfer fee, often about 3%",
+            "Inside the 0% window",
+            "Fee plus a missed window erases the gain"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Lesser-known options that make January easier",
+      "paragraphs": [
+        "Three quieter levers. First, ask your card issuer for a lower APR or a hardship plan before you miss a payment — issuers would rather adjust than chase. Second, move a due date to just after payday; many issuers allow it, and timing alone prevents late fees. Third, sell or return one unused January item and send the money straight to the balance — small, immediate, and oddly motivating.",
+        "Caveats, plainly: a lower APR may be temporary, a due-date change can bunch two payments into one cycle, and returns only help if the refund reaches the card rather than general spending. None of these replaces the fixed payment; they make it easier to keep."
+      ]
+    },
+    {
+      "heading": "Common mistakes, and what each one costs",
+      "paragraphs": [
+        "Paying only the minimum is the big one: about $440 in interest and nearly three years on a $1,240 balance, versus about $82 and six months at $221. Cutting January to the bone and rebounding in February is next — fund the payment from seasonal lines that genuinely end when Christmas ends, not from groceries.",
+        "Using a January bonus or tax refund for new spending while the balance sits at 22.36% is borrowing at card rates to celebrate. And hiding statements unopened lets BNPL due dates ambush the rent. Our [debt payoff calculator](/tools/debt-payoff-calculator) runs your exact balance and rate, and the [paycheck planner printable](/printables/paycheck-planner) maps the two January paychecks on one page."
+      ]
+    },
+    {
+      "heading": "Frequently asked questions",
+      "paragraphs": [
+        "What if my balance is double the average? The same order holds; the payment scales. About $442 a month clears $2,480 in roughly six months at 22.36% APR, or keep $221 and accept about a year.",
+        "Should I pause retirement contributions to clear it faster? Usually keep enough to claim the full employer match — that match is part of your pay — and direct extra cash to the card. Pausing beyond the match is a judgement call for your own numbers.",
+        "When should the fixed payment start? With the first full January paycheck cycle, after rent and minimums are covered. Starting one cycle later costs roughly $23 in interest on $1,240 at 22.36% — noticeable, not disastrous.",
+        "What if I cannot manage $221? Start with the fixed amount you can repeat, even $75. Not there yet is fine: a smaller payment that survives February beats a bigger one that does not."
+      ]
+    }
+  ]
 }
 ];
 

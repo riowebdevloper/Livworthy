@@ -31,6 +31,14 @@ const img = (src: string, alt: string): FeaturedImage => ({
 
 /** Keyed by canonical path (no trailing slash, except the homepage '/'). */
 export const FEATURED_IMAGES: Record<string, FeaturedImage> = {
+  '/blog/minimum-wage-january-2027-first-paycheck-check': img(
+    'money-raise.jpg',
+    'Colleagues talking at work — minimum wage January 2027 first paycheck check: Michigan $15.00, Washington $17.73, 16 states raising pay'
+  ),
+  '/blog/christmas-debt-january-paycheck-2027': img(
+    'money-withholding.jpg',
+    'Checking a payslip with a calculator at home — Christmas debt and your January paycheck 2027: average balance $1,240, about $221 a month clears it by June'
+  ),
   '/blog/am-i-behind-financially-for-my-age-2027': img(
     'money-raise.jpg',
     'Colleagues talking at work — am I behind financially for my age in 2027: median retirement balance $21,000 under 35, $61,000 at 35-44, $133,000 at 45-54 among families with an account (Fed SCF 2025)'
