@@ -6,7 +6,7 @@
  * safe clause boundary (; — , and/but/so) into two sentences.
  * Figures, links and meaning are unchanged; only breaks are added.
  */
-const MAX_WORDS = 32;
+const MAX_WORDS = 22;
 
 let activeLinks: string[] = [];
 function wordCount(s: string): number {
@@ -83,7 +83,7 @@ export function splitParagraph(para: string): string[] {
  * already split stored content keep doing so; this final HTML pass
  * catches every template that did not (city/country/localised
  * shells, trust pages, cookie banner, hub intros). A <p> or <li>
- * over 32 words (~4 mobile lines) is split at sentence/clause
+ * over 22 words (~3 mobile lines) is split at sentence/clause
  * boundaries into short blocks with the same classes. Inline tags
  * (links, strong) stay balanced across the split; figures, links
  * and meaning are unchanged — only breaks are added.

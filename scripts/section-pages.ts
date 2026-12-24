@@ -198,7 +198,7 @@ function createLifeStagesPage(baseUrl: string): SeoPage {
           <span class="text-[#102A2E] font-semibold">Life Stages</span>
         </nav>
         <header class="mb-6">
-          <div class="inline-flex items-center space-x-2 px-3 py-1 bg-[#E8F3F1] border border-[#BCE1DC] text-xs font-semibold text-[#167D75] mb-3">
+          <div class="inline-flex items-center space-x-2 px-3 py-1 bg-[#102A2E] text-xs font-extrabold uppercase tracking-[0.14em] text-white mb-3">
             <span>LivWorthy Life Stages</span>
             <span>•</span>
             <span>Every person, every stage, one money equation</span>
@@ -333,7 +333,7 @@ function createSectionHubPage(baseUrl: string, section: ContentSection): SeoPage
         <header class="mb-8 grid lg:grid-cols-[minmax(0,1fr)_19rem] gap-6 items-start">
           <div>
           <div class="flex flex-wrap items-center gap-2 mb-3">
-            <span class="inline-flex items-center px-3 py-1 bg-[#E8F3F1] border border-[#BCE1DC] text-xs font-semibold text-[#167D75]">${escapeHtml(section.navLabel)}</span>
+            <span class="inline-flex items-center px-3 py-1 bg-[#102A2E] text-xs font-extrabold uppercase tracking-[0.14em] text-white">${escapeHtml(section.navLabel)}</span>
             <span class="text-xs text-[#60706D]">Verified figures, sourced at every claim · By LivWorthy · Last updated ${sorted[0] ? formatDate(sorted[0].date) : 'December 12, 2026'}</span>
           </div>
           <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight">${escapeHtml(section.heading)}</h1>
@@ -392,7 +392,7 @@ function createSectionHubPage(baseUrl: string, section: ContentSection): SeoPage
                 <h2 class="text-xl font-bold text-[#102A2E] mt-1 mb-3 hover:text-[#167D75]">
                   <a href="/${section.slug}/${a.slug}">${escapeHtml(a.title)}</a>
                 </h2>
-                <p class="text-sm text-[#60706D] leading-relaxed mb-4">${escapeHtml(a.excerpt)}</p>
+                <p class="text-[15px] text-[#60706D] leading-relaxed mb-4">${escapeHtml(a.excerpt)}</p>
               </div>
               <div class="mt-4 pt-4 border-t border-[#E8ECE9] flex items-center justify-between text-xs font-medium">
                 <span class="text-[#60706D]">By ${escapeHtml(authorForSectionArticle(section.slug, a.slug, a.authorId).name)} • ${formatDate(a.date)} • ${a.readingMinutes} min read</span>
@@ -654,7 +654,7 @@ function createSectionArticlePage(
 
         <header class="mb-10">
           <div class="flex flex-wrap items-center gap-2 mb-3">
-            <span class="inline-flex items-center px-3 py-1 bg-[#E8F3F1] border border-[#BCE1DC] text-xs font-semibold text-[#167D75]">${escapeHtml(article.category)}</span>
+            <span class="inline-flex items-center px-3 py-1 bg-[#102A2E] text-xs font-extrabold uppercase tracking-[0.14em] text-white">${escapeHtml(article.category)}</span>
             <span class="text-xs text-[#60706D]">Published ${formatDate(article.date)} • Last updated ${formatDate(article.date)} • ${article.readingMinutes} min read</span>
           </div>
           <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight">${escapeHtml(article.title)}</h1>

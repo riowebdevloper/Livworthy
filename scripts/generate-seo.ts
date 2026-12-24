@@ -393,7 +393,7 @@ export function runSeoGenerator() {
   ];
   const homeCalculatorSliderHtml = `
       <nav aria-label="Money calculators" class="w-full bg-[#F7F8F5] border-b border-[#E7ECEA]">
-        <div class="max-w-[920px] mx-auto px-4 sm:px-7">
+        <div class="max-w-[1120px] mx-auto px-4 sm:px-7">
           <div class="flex gap-2 overflow-x-auto py-2.5 overscroll-x-contain touch-pan-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             ${HOME_SLIDER_TOOLS.map(
               ([slug, name, key]) =>
@@ -467,16 +467,25 @@ export function runSeoGenerator() {
       </header>
 ${homeCalculatorSliderHtml}
 
-            <main class="flex-1 max-w-[920px] w-full mx-auto px-4 sm:px-7 py-10 sm:py-14">
+            <main class="flex-1 max-w-[1120px] w-full mx-auto px-4 sm:px-7 py-10 sm:py-14">
         <section id="salary-worth-view" aria-label="What your income is really worth" class="pt-4 sm:pt-10">
-          <h1 class="text-[38px] sm:text-[54px] font-extrabold text-[#102A2E] tracking-tight leading-[1.05] max-w-2xl">Know what your income is really worth.</h1>
-          <p class="text-[17px] sm:text-[21px] text-[#60706D] mt-5 leading-relaxed max-w-2xl">Your offer letter shows one number. Your life runs on another. We show what a salary becomes after tax, rent and everyday costs — city by city.</p>
-          <div class="bg-[#EFF7F3] rounded-2xl px-6 py-8 sm:px-10 sm:py-10 mt-10">
-            <p class="text-[13px] font-extrabold uppercase tracking-[0.18em] text-[#167D75]">Example — $100,000 a year in New York City</p>
-            <p class="text-[32px] sm:text-[44px] font-extrabold text-[#102A2E] tracking-tight leading-tight mt-3">You keep <span class="text-[#167D75]">$5,894</span> a month</p>
-            <p class="text-[15px] sm:text-base text-[#60706D] mt-3 leading-relaxed max-w-xl">After 29.3% deductions (2027 tax tables). Typical rent $2,729 — about $1,573 left after rent and essentials.</p>
+          <div class="grid lg:grid-cols-[1.15fr_1fr] gap-8 lg:gap-12 items-start">
+            <div>
+              <p class="inline-block bg-[#102A2E] text-white text-[12px] font-extrabold uppercase tracking-[0.18em] px-3 py-1.5">Salary &amp; cost of living</p>
+              <h1 class="text-[38px] sm:text-[56px] font-extrabold text-[#102A2E] tracking-tight leading-[1.04] max-w-2xl mt-5">Know what your income is really worth.</h1>
+              <p class="text-[17px] sm:text-[21px] text-[#60706D] mt-4 leading-relaxed max-w-2xl">Your offer letter shows one number. Your life runs on another. We show what a salary becomes after tax, rent and everyday costs — city by city.</p>
+              <a href="/salary-after-tax" class="mt-6 inline-flex items-center gap-2 bg-[#167D75] hover:bg-[#0D524D] text-white text-base font-bold px-7 py-3.5 rounded-lg transition-colors">Run your own numbers →</a>
+              <p class="text-[13px] text-[#60706D] mt-4">Verified figures · source at every number · reviewed by Nick Rio, Founder &amp; Editor</p>
+            </div>
+            <a href="/guides/nyc-100k" class="group block bg-white border border-[#DCE3E0] overflow-hidden">
+              <img src="/images/featured/homepage-new-york-skyline-768.webp" alt="Manhattan skyline at dusk over the Hudson River, New York City" width="768" height="404" loading="eager" class="w-full aspect-[1200/630] object-cover" />
+              <span class="block px-6 py-5 sm:px-7">
+                <span class="block text-[12px] font-extrabold uppercase tracking-[0.18em] text-[#167D75]">Example — $100,000 a year in New York City</span>
+                <span class="block text-[30px] sm:text-[38px] font-extrabold text-[#102A2E] tracking-tight leading-tight mt-2">You keep <span class="text-[#167D75]">$5,894</span> a month</span>
+                <span class="block text-[15px] text-[#60706D] mt-2 leading-relaxed">After 29.3% deductions (2027 tax tables). Typical rent $2,729 — about $1,573 left after rent and essentials.</span>
+              </span>
+            </a>
           </div>
-          <a href="/salary-after-tax" class="mt-8 inline-flex items-center gap-2 bg-[#167D75] hover:bg-[#0D524D] text-white text-base font-bold px-7 py-3.5 rounded-lg transition-colors">Run your own numbers →</a>
         </section>
 
 
@@ -493,8 +502,7 @@ ${homeCalculatorSliderHtml}
         </section>
 
         <section aria-label="Start here — the Paycheck Order" class="mt-14 sm:mt-16">
-          <p class="text-[13px] font-extrabold uppercase tracking-[0.18em] text-[#167D75]">Start here</p>
-          <h2 class="text-[27px] sm:text-[32px] font-extrabold text-[#102A2E] tracking-tight leading-tight mt-3">The Paycheck Order</h2>
+          <div class="border-t-4 border-[#102A2E] pt-5"><p class="text-[12px] font-extrabold uppercase tracking-[0.2em] text-[#167D75]">Start here</p><div class="flex items-end justify-between gap-4 mt-2"><h2 class="text-[28px] sm:text-[36px] font-extrabold text-[#102A2E] tracking-tight leading-[1.12]">The Paycheck Order</h2></div></div>
           <p class="text-[15px] sm:text-base text-[#60706D] mt-2.5 leading-relaxed max-w-2xl">One order for every paycheck, so a new reader never feels lost. Educational order, not personal advice.</p>
           <div class="grid grid-cols-2 lg:grid-cols-5 gap-x-6 gap-y-6 mt-7">
             <a href="/salary" class="group block border-t-2 border-[#DDF2EC] pt-4"><span class="text-[21px] font-extrabold text-[#167D75] leading-none">1</span><h3 class="text-[17px] font-bold text-[#102A2E] leading-snug mt-2">Know your keep</h3><p class="text-sm text-[#60706D] mt-1.5 leading-relaxed">Take-home after real tax tables, before anything else.</p></a>
@@ -512,39 +520,34 @@ ${homeCalculatorSliderHtml}
         </section>
 
         <section aria-label="Money calculators" class="mt-14 sm:mt-16">
-          <p class="text-[13px] font-extrabold uppercase tracking-[0.18em] text-[#167D75] mb-3">Calculators</p>
-          <div class="flex items-end justify-between gap-4">
-            <h2 class="text-[27px] sm:text-[32px] font-extrabold text-[#102A2E] tracking-tight leading-tight">18 money calculators</h2>
-            <a href="/tools" class="text-xs sm:text-sm font-bold text-[#167D75] hover:underline shrink-0">All tools →</a>
-          </div>
-          <p class="text-sm text-[#60706D] mt-3 leading-relaxed">No sign-up. The formula is shown on every tool page.</p>
-          <div class="grid grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-6 mt-11">
-              <a href="/tools/budget-calculator" class="group"><span class="block text-[16.5px] font-semibold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Budget Calculator</span><span class="block text-sm font-bold text-[#167D75] mt-0.5">50/30/20</span></a>
-              <a href="/tools/savings-goal-calculator" class="group"><span class="block text-[16.5px] font-semibold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Savings Goal</span><span class="block text-sm font-bold text-[#167D75] mt-0.5">Save monthly</span></a>
-              <a href="/tools/emergency-fund-calculator" class="group"><span class="block text-[16.5px] font-semibold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Emergency Fund</span><span class="block text-sm font-bold text-[#167D75] mt-0.5">3–6 months</span></a>
-              <a href="/tools/compound-interest-calculator" class="group"><span class="block text-[16.5px] font-semibold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Compound Interest</span><span class="block text-sm font-bold text-[#167D75] mt-0.5">Growth compounds</span></a>
-              <a href="/tools/retirement-calculator" class="group"><span class="block text-[16.5px] font-semibold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Retirement</span><span class="block text-sm font-bold text-[#167D75] mt-0.5">Retire on time</span></a>
-              <a href="/tools/loan-emi-calculator" class="group"><span class="block text-[16.5px] font-semibold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Loan / EMI</span><span class="block text-sm font-bold text-[#167D75] mt-0.5">True loan cost</span></a>
-              <a href="/tools/mortgage-calculator" class="group"><span class="block text-[16.5px] font-semibold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Mortgage</span><span class="block text-sm font-bold text-[#167D75] mt-0.5">Home loan math</span></a>
-              <a href="/tools/rent-vs-buy-calculator" class="group"><span class="block text-[16.5px] font-semibold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Rent vs Buy</span><span class="block text-sm font-bold text-[#167D75] mt-0.5">Rent or buy?</span></a>
-              <a href="/tools/debt-payoff-calculator" class="group"><span class="block text-[16.5px] font-semibold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Debt Payoff</span><span class="block text-sm font-bold text-[#167D75] mt-0.5">Debt-free date</span></a>
-              <a href="/tools/credit-card-payoff-calculator" class="group"><span class="block text-[16.5px] font-semibold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Credit Card Payoff</span><span class="block text-sm font-bold text-[#167D75] mt-0.5">Minimum-payment trap</span></a>
-              <a href="/tools/tax-comparison-tool" class="group"><span class="block text-[16.5px] font-semibold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Tax Comparison</span><span class="block text-sm font-bold text-[#167D75] mt-0.5">Tax by country</span></a>
-              <a href="/tools/salary-vs-city-fit" class="group"><span class="block text-[16.5px] font-semibold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Salary-vs-City Fit</span><span class="block text-sm font-bold text-[#167D75] mt-0.5">Salary vs rent</span></a>
-              <a href="/tools/relocation-cost-calculator" class="group"><span class="block text-[16.5px] font-semibold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Relocation Cost</span><span class="block text-sm font-bold text-[#167D75] mt-0.5">Moving costs</span></a>
-              <a href="/tools/currency-converter" class="group"><span class="block text-[16.5px] font-semibold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Currency Converter</span><span class="block text-sm font-bold text-[#167D75] mt-0.5">Pay across borders</span></a>
-              <a href="/tools/education-cost-calculator" class="group"><span class="block text-[16.5px] font-semibold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Education Cost</span><span class="block text-sm font-bold text-[#167D75] mt-0.5">Study costs</span></a>
-              <a href="/tools/wedding-cost-planner" class="group"><span class="block text-[16.5px] font-semibold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Wedding Cost Planner</span><span class="block text-sm font-bold text-[#167D75] mt-0.5">Plan vs salary</span></a>
-              <a href="/tools/freelance-rate-calculator" class="group"><span class="block text-[16.5px] font-semibold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Freelance Rate</span><span class="block text-sm font-bold text-[#167D75] mt-0.5">$20–$75/hr</span></a>
-              <a href="/tools/tip-bill-split-calculator" class="group"><span class="block text-[16.5px] font-semibold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Tip & Bill Split</span><span class="block text-sm font-bold text-[#167D75] mt-0.5">Fair split</span></a>
+          <div class="border-t-4 border-[#102A2E] pt-5"><p class="text-[12px] font-extrabold uppercase tracking-[0.2em] text-[#167D75]">Calculators</p><div class="flex items-end justify-between gap-4 mt-2"><h2 class="text-[28px] sm:text-[36px] font-extrabold text-[#102A2E] tracking-tight leading-[1.12]">18 money calculators</h2><a href="/tools" class="text-sm font-bold text-[#167D75] hover:underline shrink-0">All tools →</a></div></div>
+          <p class="text-[15px] text-[#60706D] mt-3 leading-relaxed">No sign-up. The formula is shown on every tool page.</p>
+          <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 mt-7">
+              <a href="/tools/budget-calculator" class="group block bg-white border border-[#DCE3E0] px-4 py-4 sm:px-5 hover:border-[#167D75] transition-colors"><span class="block text-[16px] sm:text-[18px] font-bold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Budget Calculator</span><span class="block text-[13px] sm:text-sm font-extrabold text-[#167D75] mt-1">50/30/20</span></a>
+              <a href="/tools/savings-goal-calculator" class="group block bg-white border border-[#DCE3E0] px-4 py-4 sm:px-5 hover:border-[#167D75] transition-colors"><span class="block text-[16px] sm:text-[18px] font-bold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Savings Goal</span><span class="block text-[13px] sm:text-sm font-extrabold text-[#167D75] mt-1">Save monthly</span></a>
+              <a href="/tools/emergency-fund-calculator" class="group block bg-white border border-[#DCE3E0] px-4 py-4 sm:px-5 hover:border-[#167D75] transition-colors"><span class="block text-[16px] sm:text-[18px] font-bold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Emergency Fund</span><span class="block text-[13px] sm:text-sm font-extrabold text-[#167D75] mt-1">3–6 months</span></a>
+              <a href="/tools/compound-interest-calculator" class="group block bg-white border border-[#DCE3E0] px-4 py-4 sm:px-5 hover:border-[#167D75] transition-colors"><span class="block text-[16px] sm:text-[18px] font-bold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Compound Interest</span><span class="block text-[13px] sm:text-sm font-extrabold text-[#167D75] mt-1">Growth compounds</span></a>
+              <a href="/tools/retirement-calculator" class="group block bg-white border border-[#DCE3E0] px-4 py-4 sm:px-5 hover:border-[#167D75] transition-colors"><span class="block text-[16px] sm:text-[18px] font-bold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Retirement</span><span class="block text-[13px] sm:text-sm font-extrabold text-[#167D75] mt-1">Retire on time</span></a>
+              <a href="/tools/loan-emi-calculator" class="group block bg-white border border-[#DCE3E0] px-4 py-4 sm:px-5 hover:border-[#167D75] transition-colors"><span class="block text-[16px] sm:text-[18px] font-bold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Loan / EMI</span><span class="block text-[13px] sm:text-sm font-extrabold text-[#167D75] mt-1">True loan cost</span></a>
+              <a href="/tools/mortgage-calculator" class="group block bg-white border border-[#DCE3E0] px-4 py-4 sm:px-5 hover:border-[#167D75] transition-colors"><span class="block text-[16px] sm:text-[18px] font-bold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Mortgage</span><span class="block text-[13px] sm:text-sm font-extrabold text-[#167D75] mt-1">Home loan math</span></a>
+              <a href="/tools/rent-vs-buy-calculator" class="group block bg-white border border-[#DCE3E0] px-4 py-4 sm:px-5 hover:border-[#167D75] transition-colors"><span class="block text-[16px] sm:text-[18px] font-bold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Rent vs Buy</span><span class="block text-[13px] sm:text-sm font-extrabold text-[#167D75] mt-1">Rent or buy?</span></a>
+              <a href="/tools/debt-payoff-calculator" class="group block bg-white border border-[#DCE3E0] px-4 py-4 sm:px-5 hover:border-[#167D75] transition-colors"><span class="block text-[16px] sm:text-[18px] font-bold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Debt Payoff</span><span class="block text-[13px] sm:text-sm font-extrabold text-[#167D75] mt-1">Debt-free date</span></a>
+              <a href="/tools/credit-card-payoff-calculator" class="group block bg-white border border-[#DCE3E0] px-4 py-4 sm:px-5 hover:border-[#167D75] transition-colors"><span class="block text-[16px] sm:text-[18px] font-bold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Credit Card Payoff</span><span class="block text-[13px] sm:text-sm font-extrabold text-[#167D75] mt-1">Minimum-payment trap</span></a>
+              <a href="/tools/tax-comparison-tool" class="group block bg-white border border-[#DCE3E0] px-4 py-4 sm:px-5 hover:border-[#167D75] transition-colors"><span class="block text-[16px] sm:text-[18px] font-bold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Tax Comparison</span><span class="block text-[13px] sm:text-sm font-extrabold text-[#167D75] mt-1">Tax by country</span></a>
+              <a href="/tools/salary-vs-city-fit" class="group block bg-white border border-[#DCE3E0] px-4 py-4 sm:px-5 hover:border-[#167D75] transition-colors"><span class="block text-[16px] sm:text-[18px] font-bold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Salary-vs-City Fit</span><span class="block text-[13px] sm:text-sm font-extrabold text-[#167D75] mt-1">Salary vs rent</span></a>
+              <a href="/tools/relocation-cost-calculator" class="group block bg-white border border-[#DCE3E0] px-4 py-4 sm:px-5 hover:border-[#167D75] transition-colors"><span class="block text-[16px] sm:text-[18px] font-bold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Relocation Cost</span><span class="block text-[13px] sm:text-sm font-extrabold text-[#167D75] mt-1">Moving costs</span></a>
+              <a href="/tools/currency-converter" class="group block bg-white border border-[#DCE3E0] px-4 py-4 sm:px-5 hover:border-[#167D75] transition-colors"><span class="block text-[16px] sm:text-[18px] font-bold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Currency Converter</span><span class="block text-[13px] sm:text-sm font-extrabold text-[#167D75] mt-1">Pay across borders</span></a>
+              <a href="/tools/education-cost-calculator" class="group block bg-white border border-[#DCE3E0] px-4 py-4 sm:px-5 hover:border-[#167D75] transition-colors"><span class="block text-[16px] sm:text-[18px] font-bold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Education Cost</span><span class="block text-[13px] sm:text-sm font-extrabold text-[#167D75] mt-1">Study costs</span></a>
+              <a href="/tools/wedding-cost-planner" class="group block bg-white border border-[#DCE3E0] px-4 py-4 sm:px-5 hover:border-[#167D75] transition-colors"><span class="block text-[16px] sm:text-[18px] font-bold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Wedding Cost Planner</span><span class="block text-[13px] sm:text-sm font-extrabold text-[#167D75] mt-1">Plan vs salary</span></a>
+              <a href="/tools/freelance-rate-calculator" class="group block bg-white border border-[#DCE3E0] px-4 py-4 sm:px-5 hover:border-[#167D75] transition-colors"><span class="block text-[16px] sm:text-[18px] font-bold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Freelance Rate</span><span class="block text-[13px] sm:text-sm font-extrabold text-[#167D75] mt-1">$20–$75/hr</span></a>
+              <a href="/tools/tip-bill-split-calculator" class="group block bg-white border border-[#DCE3E0] px-4 py-4 sm:px-5 hover:border-[#167D75] transition-colors"><span class="block text-[16px] sm:text-[18px] font-bold text-[#102A2E] group-hover:text-[#167D75] leading-snug">Tip & Bill Split</span><span class="block text-[13px] sm:text-sm font-extrabold text-[#167D75] mt-1">Fair split</span></a>
           </div>
         </section>
 
 
 
         <section aria-label="City ranking — what you keep" class="mt-14 sm:mt-16">
-          <p class="text-[13px] font-extrabold uppercase tracking-[0.18em] text-[#167D75]">City guides</p>
-          <h2 class="text-[27px] sm:text-[32px] font-extrabold text-[#102A2E] tracking-tight leading-tight mt-3">What you keep, city by city</h2>
+          <div class="border-t-4 border-[#102A2E] pt-5"><p class="text-[12px] font-extrabold uppercase tracking-[0.2em] text-[#167D75]">City guides</p><div class="flex items-end justify-between gap-4 mt-2"><h2 class="text-[28px] sm:text-[36px] font-extrabold text-[#102A2E] tracking-tight leading-[1.12]">What you keep, city by city</h2><a href="/guides" class="text-sm font-bold text-[#167D75] hover:underline shrink-0">All city guides →</a></div></div>
           <div class="mt-7">
             <table class="w-full text-left border-collapse table-fixed">
               <thead><tr class="border-b-2 border-[#102A2E]"><th class="py-2.5 pr-1.5 sm:pr-4 w-[30%] text-[10px] sm:text-[13px] font-extrabold uppercase tracking-[0.04em] sm:tracking-[0.08em] text-[#102A2E]">City · salary</th><th class="py-2.5 pr-1.5 sm:pr-4 w-[26%] text-[10px] sm:text-[13px] font-extrabold uppercase tracking-[0.04em] sm:tracking-[0.08em] text-[#102A2E]">You keep</th><th class="py-2.5 pr-1.5 sm:pr-4 w-[20%] text-[10px] sm:text-[13px] font-extrabold uppercase tracking-[0.04em] sm:tracking-[0.08em] text-[#102A2E]">Typical rent</th><th class="py-2.5 w-[26%] text-[10px] sm:text-[13px] font-extrabold uppercase tracking-[0.04em] sm:tracking-[0.08em] text-[#102A2E]">Left after rent + essentials</th></tr></thead>
@@ -577,7 +580,7 @@ ${homeCalculatorSliderHtml}
         </section>
       </main>
 
-      <div class="max-w-[920px] mx-auto px-4 sm:px-7">${newsletterBlock()}</div>
+      <div class="max-w-[1120px] mx-auto px-4 sm:px-7">${newsletterBlock()}</div>
 
       ${renderStaticFooterHtml(true)}
     </div>
@@ -3424,37 +3427,87 @@ function renderStaticFooterHtml(includeBlog: boolean): string {
 function renderHomeNewsBlogHtml(): string {
   const fmt = (iso: string) =>
     new Date(iso + 'T00:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
-  const newsRow = (n: (typeof NEWS_ITEMS)[number], hideOnMobile = false) => `
-            <article class="${hideOnMobile ? 'hidden sm:block' : 'block'}">
-              <h3 class="text-[20px] sm:text-[21px] font-bold text-[#102A2E] leading-snug max-w-2xl"><a href="${n.internalLink.url}" class="hover:text-[#167D75]">${escapeHtml(n.headline)}</a></h3>
-              <p class="text-sm text-[#60706D] mt-2 leading-relaxed max-w-2xl"><span class="font-bold text-[#167D75]">For your pay: </span>${escapeHtml(n.salaryAngle.replace(/^What it means for your salary:\s*/i, ''))}</p>
-              <p class="text-[13px] text-[#60706D] mt-2"><time datetime="${n.date}">${fmt(n.date)}</time> · <a href="${n.sourceUrl}" target="_blank" rel="noopener noreferrer" class="hover:text-[#167D75] hover:underline">Source: ${escapeHtml(n.sourceName)}</a></p>
+  const head = (label: string, title: string, href = '', link = 'View all') =>
+    `<div class="border-t-4 border-[#102A2E] pt-5"><p class="text-[12px] font-extrabold uppercase tracking-[0.2em] text-[#167D75]">${label}</p><div class="flex items-end justify-between gap-4 mt-2"><h2 class="text-[28px] sm:text-[36px] font-extrabold text-[#102A2E] tracking-tight leading-[1.12]">${title}</h2>${href ? `<a href="${href}" class="text-sm font-bold text-[#167D75] hover:underline shrink-0">${link} →</a>` : ''}</div></div>`;
+  const newsCard = (n: (typeof NEWS_ITEMS)[number], hideOnMobile = false) => `
+            <article class="${hideOnMobile ? 'hidden sm:block' : 'block'} bg-white border border-[#DCE3E0] border-t-4 border-t-[#167D75] px-5 py-5">
+              <h3 class="text-[19px] sm:text-[21px] font-extrabold text-[#102A2E] leading-snug"><a href="${n.internalLink.url}" class="hover:text-[#167D75]">${escapeHtml(n.headline)}</a></h3>
+              <p class="text-[15px] text-[#60706D] mt-2 leading-relaxed"><span class="font-bold text-[#167D75]">For your pay: </span>${escapeHtml(n.salaryAngle.replace(/^What it means for your salary:\s*/i, ''))}</p>
+              <p class="text-[13px] text-[#60706D] mt-3"><time datetime="${n.date}">${fmt(n.date)}</time> · <a href="${n.sourceUrl}" target="_blank" rel="noopener noreferrer" class="hover:text-[#167D75] hover:underline">Source: ${escapeHtml(n.sourceName)}</a></p>
             </article>`;
   const news = NEWS_ITEMS.slice(0, 4);
   const moreNews = NEWS_ITEMS.slice(4);
   const posts = [...BLOG_POSTS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
-  return `
-        <section class="mt-24 sm:mt-32" aria-label="Salary and cost-of-living news">
-          <p class="text-[13px] font-extrabold uppercase tracking-[0.18em] text-[#167D75]">Money news</p>
-          <h2 class="text-[27px] sm:text-[32px] font-extrabold text-[#102A2E] tracking-tight leading-tight mt-3 max-w-2xl">What changed, and what it does to your paycheck</h2>
-          <div class="mt-12 space-y-10">
-            ${news.map((n, i) => newsRow(n, i >= 2)).join('')}
+  const blogCard = (p: (typeof BLOG_POSTS)[number], i: number) => {
+    const img = FEATURED_IMAGES[`/blog/${p.slug}`];
+    const src = img ? img.src.replace(/\.jpg$/, '-768.webp') : '';
+    return `
+            <article class="${i >= 2 ? 'hidden sm:block' : 'block'}">
+              <a href="/blog/${p.slug}" class="group block bg-white border border-[#DCE3E0] overflow-hidden h-full hover:border-[#167D75] transition-colors">
+                ${src ? `<img src="${src}" alt="${escapeHtml(img.alt)}" width="768" height="404" loading="lazy" class="w-full aspect-[1200/630] object-cover" />` : ''}
+                <span class="block px-5 py-5">
+                  <span class="block text-[12px] font-extrabold uppercase tracking-[0.16em] text-[#167D75]">${escapeHtml(p.category)}</span>
+                  <span class="block text-[19px] sm:text-[20px] font-extrabold text-[#102A2E] leading-snug mt-2 group-hover:text-[#167D75]">${escapeHtml(p.title)}</span>
+                  <span class="block text-sm text-[#60706D] mt-2 leading-relaxed">${escapeHtml(p.excerpt)}</span>
+                  <span class="block text-[13px] text-[#60706D] mt-3"><time datetime="${p.date}">${fmt(p.date)}</time> · ${p.readingMinutes} min read</span>
+                </span>
+              </a>
+            </article>`;
+  };
+  // Intent category bands — mirror of INTENT_BANDS in
+  // src/components/home/HomeNewsBlog.tsx. Keep the two in step.
+  const bands: [string, string, string, [string, string, string, string, string][]][] = [
+    ['Earn more', 'Make your pay bigger', '/earn-money-online', [
+      ['Start freelancing: first-year math', 'Typical $20–$75 an hour, fees taken out, honest first-year numbers.', '/earn-money-online/start-freelancing-first-year-math-2027', 'earn-freelancing', 'Freelancer working at a laptop'],
+      ['Remote job salary reality', 'Remote ads pay about 5% less. Here is when that trade is worth it.', '/earn-money-online/remote-job-salary-reality-2027', 'earn-remote-job', 'Working remotely from home'],
+      ['Negotiate a bigger raise', 'A 7% raise instead of 3.1% is $2,925 a year on a $75,000 salary.', '/money-tips/negotiate-salary-raise-2027', 'money-raise', 'Colleagues talking at work about pay'],
+    ]],
+    ['Save more', 'Keep more of every paycheck', '/money-tips', [
+      ['Subscription audit', 'The average waste is $21 a month. Cancel it once, keep it every month.', '/money-tips/subscription-audit-cancel-unused-2027', 'money-subscription', 'Checking subscriptions on a phone'],
+      ['Cut your grocery bill', 'One level down on the USDA food plan saves about $60–$101 a month.', '/money-tips/cut-grocery-bill-without-eating-worse-2027', 'money-grocery', 'Family grocery shopping with a budget in mind'],
+      ['Avoid bank fees', 'One overdraft item is about $35. A year of them is about $420.', '/money-tips/avoid-bank-fees-overdraft-2027', 'money-bank-fees', 'Checking bank statements at a desk'],
+    ]],
+    ['Debt & budget', 'Get out of debt, stay on plan', '/debt', [
+      ['Debt payoff calculator', 'See your debt-free date and the cheapest payoff order first.', '/tools/debt-payoff-calculator', 'money-bank-fees', 'Checking bank statements at a desk'],
+      ['Budget calculator', 'Split your pay with the 50/30/20 rule or your own split.', '/tools/budget-calculator', 'money-grocery', 'Family grocery shopping with a budget in mind'],
+      ['Emergency fund calculator', 'How much safety net your household needs — 3 to 6 months.', '/tools/emergency-fund-calculator', 'money-utilities', 'Household bills at a desk'],
+    ]],
+    ['Retirement', 'Future you, funded', '/retirement', [
+      ['Retirement calculator', 'What you need, and whether you are on track to retire on time.', '/tools/retirement-calculator', 'guide-berlin-80k', 'Berlin skyline'],
+      ['Compound interest calculator', 'Small monthly savings, given time, do the heavy lifting.', '/tools/compound-interest-calculator', 'earn-digital-products', 'Selling digital products online'],
+      ['Savings goal calculator', 'How long until you reach your target amount, dated.', '/tools/savings-goal-calculator', 'money-subscription', 'Checking savings on a phone'],
+    ]],
+  ];
+  const bandHtml = bands.map(([label, title, href, cards]) => `
+        <section class="mt-14 sm:mt-16" aria-label="${title}">
+          ${head(label, title, href)}
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-5 mt-7">
+            ${cards.map(([t, text, url, img, alt], ci) => `
+            <a href="${url}" class="group ${ci >= 2 ? 'hidden sm:block' : 'block'} bg-white border border-[#DCE3E0] overflow-hidden hover:border-[#167D75] transition-colors">
+              <img src="/images/featured/${img}-768.webp" alt="${alt}" width="768" height="404" loading="lazy" class="w-full aspect-[1200/630] object-cover" />
+              <span class="block px-4 py-4 sm:px-5 sm:py-5">
+                <span class="block text-[15px] sm:text-[19px] font-extrabold text-[#102A2E] leading-snug group-hover:text-[#167D75]">${t}</span>
+                <span class="hidden sm:block text-sm text-[#60706D] mt-2 leading-relaxed">${text}</span>
+              </span>
+            </a>`).join('')}
           </div>
-          ${moreNews.length ? `<details class="mt-10"><summary class="text-[15px] font-bold text-[#167D75] hover:text-[#0D524D] cursor-pointer list-none">View all news →</summary><div class="mt-10 space-y-10">${moreNews.map((n) => newsRow(n)).join('')}</div></details>` : ''}
+        </section>`).join('');
+  return `
+        <section class="mt-14 sm:mt-16" aria-label="Salary and cost-of-living news">
+          ${head('Money news', 'What changed, and what it does to your paycheck')}
+          <div class="grid sm:grid-cols-2 gap-4 sm:gap-5 mt-7">
+            ${news.map((n, i) => newsCard(n, i >= 2)).join('')}
+          </div>
+          ${moreNews.length ? `<details class="mt-6"><summary class="text-[15px] font-bold text-[#167D75] hover:text-[#0D524D] cursor-pointer list-none">View all news →</summary><div class="grid sm:grid-cols-2 gap-4 sm:gap-5 mt-5">${moreNews.map((n) => newsCard(n)).join('')}</div></details>` : ''}
         </section>
 
-        <section class="mt-24 sm:mt-32" aria-label="Latest from the LivWorthy blog">
-          <p class="text-[13px] font-extrabold uppercase tracking-[0.18em] text-[#167D75]">Latest guides</p>
-          <h2 class="text-[27px] sm:text-[32px] font-extrabold text-[#102A2E] tracking-tight leading-tight mt-3">Guides with the monthly math done</h2>
-          <div class="mt-12 space-y-10">
-            ${posts.map((p) => `
-            <article>
-              <h3 class="text-[20px] sm:text-[21px] font-bold text-[#102A2E] leading-snug max-w-2xl"><a href="/blog/${p.slug}" class="hover:text-[#167D75]">${escapeHtml(p.title)}</a></h3>
-              <p class="text-[13px] text-[#60706D] mt-2">${escapeHtml(p.category)} · <time datetime="${p.date}">${fmt(p.date)}</time> · ${p.readingMinutes} min read</p>
-            </article>`).join('')}
+        <section class="mt-14 sm:mt-16" aria-label="Latest from the LivWorthy blog">
+          ${head('Latest guides', 'Guides with the monthly math done', '/blog', 'View all articles')}
+          <div class="grid sm:grid-cols-3 gap-4 sm:gap-5 mt-7">
+            ${posts.map((p, i) => blogCard(p, i)).join('')}
           </div>
-          <a href="/blog" class="inline-block mt-10 text-[15px] font-bold text-[#167D75] hover:underline">View all articles →</a>
         </section>
+        ${bandHtml}
   `;
 }
 

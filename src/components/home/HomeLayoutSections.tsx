@@ -75,7 +75,7 @@ const HOME_TOOLS = [
  */
 export const HomeCalculatorSlider: React.FC = () => (
   <nav aria-label="Money calculators" className="w-full bg-[#F7F8F5] border-b border-[#E7ECEA]">
-    <div className="max-w-[920px] mx-auto px-4 sm:px-7">
+    <div className="max-w-[1120px] mx-auto px-4 sm:px-7">
       <div className="flex gap-2 overflow-x-auto py-2.5 overscroll-x-contain touch-pan-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {HOME_TOOLS.map((tool) => (
           <a
@@ -104,33 +104,70 @@ export const HomeCalculatorSlider: React.FC = () => (
  *  opens below on demand so the homepage body stays light. */
 export const HomeHero: React.FC<{ onRunNumbers: () => void }> = ({ onRunNumbers }) => (
   <section id="salary-worth-view" aria-label="What your income is really worth" className="pt-2 sm:pt-6">
-    <h1 className="text-[38px] sm:text-[54px] font-extrabold text-[#102A2E] tracking-tight leading-[1.05] max-w-2xl">
-      Know what your income is really worth.
-    </h1>
-    <p className="text-[17px] sm:text-[21px] text-[#60706D] mt-4 leading-relaxed max-w-2xl">
-      Your offer letter shows one number. Your life runs on another. We show what a salary
-      becomes after tax, rent and everyday costs — city by city.
-    </p>
-    <div className="bg-[#EFF7F3] rounded-2xl px-6 py-6 sm:px-10 sm:py-8 mt-6 sm:mt-8">
-      <p className="text-[13px] font-extrabold uppercase tracking-[0.18em] text-[#167D75]">
-        Example — $100,000 a year in New York City
-      </p>
-      <p className="text-[32px] sm:text-[44px] font-extrabold text-[#102A2E] tracking-tight leading-tight mt-3">
-        You keep <span className="text-[#167D75]">$5,894</span> a month
-      </p>
-      <p className="text-[15px] sm:text-base text-[#60706D] mt-3 leading-relaxed max-w-xl">
-        After 29.3% deductions (2027 tax tables). Typical rent $2,729 — about $1,573 left
-        after rent and essentials.
-      </p>
+    <div className="grid lg:grid-cols-[1.15fr_1fr] gap-8 lg:gap-12 items-start">
+      <div>
+        <p className="inline-block bg-[#102A2E] text-white text-[12px] font-extrabold uppercase tracking-[0.18em] px-3 py-1.5">
+          Salary &amp; cost of living
+        </p>
+        <h1 className="text-[38px] sm:text-[56px] font-extrabold text-[#102A2E] tracking-tight leading-[1.04] max-w-2xl mt-5">
+          Know what your income is really worth.
+        </h1>
+        <p className="text-[17px] sm:text-[21px] text-[#60706D] mt-4 leading-relaxed max-w-2xl">
+          Your offer letter shows one number. Your life runs on another. We show what a salary
+          becomes after tax, rent and everyday costs — city by city.
+        </p>
+        <button
+          type="button"
+          onClick={onRunNumbers}
+          className="mt-6 inline-flex items-center gap-2 bg-[#167D75] hover:bg-[#0D524D] text-white text-base font-bold px-7 py-3.5 rounded-lg transition-colors"
+        >
+          Run your own numbers <ArrowRight className="w-4 h-4" />
+        </button>
+        <p className="text-[13px] text-[#60706D] mt-4">
+          Verified figures · source at every number · reviewed by Nick Rio, Founder &amp; Editor
+        </p>
+      </div>
+      <a href="/guides/nyc-100k" className="group block bg-white border border-[#DCE3E0] overflow-hidden">
+        <img
+          src="/images/featured/homepage-new-york-skyline-768.webp"
+          alt="Manhattan skyline at dusk over the Hudson River, New York City"
+          width={768}
+          height={404}
+          loading="eager"
+          className="w-full aspect-[1200/630] object-cover"
+        />
+        <span className="block px-6 py-5 sm:px-7">
+          <span className="block text-[12px] font-extrabold uppercase tracking-[0.18em] text-[#167D75]">
+            Example — $100,000 a year in New York City
+          </span>
+          <span className="block text-[30px] sm:text-[38px] font-extrabold text-[#102A2E] tracking-tight leading-tight mt-2 group-hover:text-[#167D75]">
+            You keep <span className="text-[#167D75]">$5,894</span> a month
+          </span>
+          <span className="block text-[15px] text-[#60706D] mt-2 leading-relaxed">
+            After 29.3% deductions (2027 tax tables). Typical rent $2,729 — about $1,573 left
+            after rent and essentials.
+          </span>
+        </span>
+      </a>
     </div>
-    <button
-      type="button"
-      onClick={onRunNumbers}
-      className="mt-5 sm:mt-6 inline-flex items-center gap-2 bg-[#167D75] hover:bg-[#0D524D] text-white text-base font-bold px-7 py-3.5 rounded-lg transition-colors"
-    >
-      Run your own numbers <ArrowRight className="w-4 h-4" />
-    </button>
   </section>
+);
+
+/** Editorial category band header (Nick, 24 Dec 2026 — Penny Hoarder
+ *  line, LivWorthy own version): thick ink rule, category label,
+ *  big clear heading, view-all on the right. */
+export const HomeSectionHead: React.FC<{ label: string; title: string; href?: string; linkLabel?: string }> = ({ label, title, href, linkLabel }) => (
+  <div className="border-t-4 border-[#102A2E] pt-5">
+    <p className="text-[12px] font-extrabold uppercase tracking-[0.2em] text-[#167D75]">{label}</p>
+    <div className="flex items-end justify-between gap-4 mt-2">
+      <h2 className="text-[28px] sm:text-[36px] font-extrabold text-[#102A2E] tracking-tight leading-[1.12]">{title}</h2>
+      {href && (
+        <a href={href} className="text-sm font-bold text-[#167D75] hover:text-[#0D524D] hover:underline shrink-0 inline-flex items-center gap-1">
+          {linkLabel ?? 'View all'} <ArrowRight className="w-3.5 h-3.5" />
+        </a>
+      )}
+    </div>
+  </div>
 );
 
 const PATHS = [
@@ -185,26 +222,16 @@ export const HomeLifeStages: React.FC = () => (
 /** Money Calculators grid — directly after the hero calculator (mockup order). */
 export const HomeToolsGrid: React.FC = () => (
   <section aria-label="Money calculators" className="mt-14 sm:mt-16">
-    <p className="text-[13px] font-extrabold uppercase tracking-[0.18em] text-[#167D75] mb-3">Calculators</p>
-    <div className="flex items-end justify-between gap-4">
-      <h2 className="text-[27px] sm:text-[32px] font-extrabold text-[#102A2E] tracking-tight leading-tight">
-        18 money calculators
-      </h2>
-      <a
-        href="/tools"
-        className="text-xs sm:text-sm font-bold text-[#167D75] hover:text-[#0D524D] hover:underline flex items-center gap-1 shrink-0"
-      >
-        All tools <ArrowRight className="w-3.5 h-3.5" />
-      </a>
-    </div>
-    <p className="text-sm text-[#60706D] mt-3 leading-relaxed">
+    <HomeSectionHead label="Calculators" title="18 money calculators" href="/tools" linkLabel="All tools" />
+    <p className="text-[15px] text-[#60706D] mt-3 leading-relaxed">
       No sign-up. The formula is shown on every tool page.
     </p>
-    <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-8 sm:gap-x-12 gap-y-4 sm:gap-y-5 mt-8">
+    <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 mt-7">
       {HOME_TOOLS.map((tool) => (
-        <a key={tool.slug} href={`/tools/${tool.slug}`} className="group">
-          <span className="block text-[15.5px] sm:text-[16.5px] font-semibold text-[#102A2E] group-hover:text-[#167D75] leading-snug">{tool.name}</span>
-          <span className="block text-[13px] sm:text-sm font-bold text-[#167D75] mt-0.5">{tool.key}</span>
+        <a key={tool.slug} href={`/tools/${tool.slug}`} className="group block bg-white border border-[#DCE3E0] px-4 py-4 sm:px-5 hover:border-[#167D75] transition-colors">
+          <span className="block text-[16px] sm:text-[18px] font-bold text-[#102A2E] group-hover:text-[#167D75] leading-snug">{tool.name}</span>
+          <span className="block text-[13px] sm:text-sm font-extrabold text-[#167D75] mt-1">{tool.key}</span>
+          <span className="hidden sm:block text-sm text-[#60706D] mt-1.5 leading-relaxed">{tool.text}</span>
         </a>
       ))}
     </div>
@@ -259,10 +286,7 @@ const LADDER: [string, string, string][] = [
 
 export const HomePaycheckOrder: React.FC = () => (
   <section aria-label="Start here — the Paycheck Order" className="mt-14 sm:mt-16">
-    <p className="text-[13px] font-extrabold uppercase tracking-[0.18em] text-[#167D75]">Start here</p>
-    <h2 className="text-[27px] sm:text-[32px] font-extrabold text-[#102A2E] tracking-tight leading-tight mt-3">
-      The Paycheck Order
-    </h2>
+    <HomeSectionHead label="Start here" title="The Paycheck Order" />
     <p className="text-[15px] sm:text-base text-[#60706D] mt-2.5 leading-relaxed max-w-2xl">
       One order for every paycheck, so a new reader never feels lost. Educational order, not personal advice.
     </p>
@@ -300,10 +324,7 @@ const CITY_RANKING: [string, string, string, string, string][] = [
 
 export const HomeCityRanking: React.FC = () => (
   <section aria-label="City ranking — what you keep" className="mt-14 sm:mt-16">
-    <p className="text-[13px] font-extrabold uppercase tracking-[0.18em] text-[#167D75]">City guides</p>
-    <h2 className="text-[27px] sm:text-[32px] font-extrabold text-[#102A2E] tracking-tight leading-tight mt-3">
-      What you keep, city by city
-    </h2>
+    <HomeSectionHead label="City guides" title="What you keep, city by city" href="/guides" linkLabel="All city guides" />
     <div className="mt-7">
       <table className="w-full text-left border-collapse table-fixed">
         <thead>
@@ -379,7 +400,8 @@ export const HomeNewsletterBand: React.FC = () => {
       className="mt-14 sm:mt-16 bg-[#EFF7F3] text-[#102A2E] rounded-2xl px-6 py-8 sm:px-11 sm:py-10 flex flex-col lg:flex-row lg:items-center gap-6"
     >
       <div className="max-w-xl">
-        <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight leading-snug">
+        <p className="text-[12px] font-extrabold uppercase tracking-[0.2em] text-[#167D75] mb-2">Free monthly email</p>
+        <h2 className="text-2xl sm:text-[32px] font-extrabold tracking-tight leading-tight">
           {dict.growth.monthlyUpdates}
         </h2>
         <p className="text-sm text-[#60706D] leading-relaxed mt-2">

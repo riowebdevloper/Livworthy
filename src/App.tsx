@@ -797,7 +797,7 @@ function AppContent() {
       )}
 
       {/* Main Dynamic Calculator Workspace */}
-      <main className="flex-1 max-w-[920px] w-full mx-auto px-4 sm:px-7 py-6 sm:py-10">
+      <main className={`flex-1 w-full mx-auto px-4 sm:px-7 py-6 sm:py-10 ${activeTab === 'salary-worth' && locale === 'en' ? 'max-w-[1120px]' : 'max-w-[920px]'}`}>
         {activeTab !== 'salary-worth' && (
           <CalculatorTabs activeTab={activeTab} onSelectTab={handleSelectTab} locale={locale} />
         )}

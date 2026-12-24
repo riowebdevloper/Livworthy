@@ -98,7 +98,7 @@ export function createBlogPages(baseUrl: string): SeoPage[] {
         </nav>
 
         <header class="mb-8 grid lg:grid-cols-[minmax(0,1fr)_19rem] gap-6 items-start"><div>
-          <div class="inline-flex items-center space-x-2 px-3 py-1 bg-[#E8F3F1] border border-[#BCE1DC] text-xs font-semibold text-[#167D75] mb-3">
+          <div class="inline-flex items-center space-x-2 px-3 py-1 bg-[#102A2E] text-xs font-extrabold uppercase tracking-[0.14em] text-white mb-3">
             <span>The LivWorthy Blog</span>
             <span>•</span>
             <span>Salary &amp; Living Costs, Explained Simply</span>
@@ -140,7 +140,7 @@ export function createBlogPages(baseUrl: string): SeoPage[] {
                 <h2 class="text-xl font-bold text-[#102A2E] mt-1 mb-3 hover:text-[#167D75]">
                   <a href="/blog/${p.slug}">${escapeHtml(p.title)}</a>
                 </h2>
-                <p class="text-sm text-[#60706D] leading-relaxed mb-4">${escapeHtml(p.excerpt)}</p>
+                <p class="text-[15px] text-[#60706D] leading-relaxed mb-4">${escapeHtml(p.excerpt)}</p>
               </div>
               <div class="mt-4 pt-4 border-t border-[#E8ECE9] flex items-center justify-between text-xs font-medium">
                 <span class="text-[#60706D]">By ${escapeHtml(authorForBlogPost(p.category, p.slug, p.authorId).name)} • ${formatDate(p.date)} • ${p.readingMinutes} min read</span>
@@ -328,7 +328,7 @@ function createBlogPostPage(baseUrl: string, post: BlogPost, sorted: BlogPost[])
 
         <header class="mb-6">
           <div class="flex flex-wrap items-center gap-2 mb-3">
-            <span class="inline-flex items-center px-3 py-1 bg-[#E8F3F1] border border-[#BCE1DC] text-xs font-semibold text-[#167D75]">${escapeHtml(post.category)}</span>
+            <span class="inline-flex items-center px-3 py-1 bg-[#102A2E] text-xs font-extrabold uppercase tracking-[0.14em] text-white">${escapeHtml(post.category)}</span>
             <span class="text-xs text-[#60706D]">${formatDate(post.date)} • ${post.readingMinutes} min read</span>
           </div>
           <h1 class="text-3xl sm:text-4xl font-extrabold text-[#102A2E] tracking-tight">${escapeHtml(post.title)}</h1>

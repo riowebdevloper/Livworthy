@@ -384,6 +384,58 @@ table tbody tr:hover,
   background: #f7f8f5;
 }
 
+/* Easy-read article body (Nick, 24 Dec 2026 — Penny Hoarder line,
+   method only): bigger clean type, generous white space, subheads
+   come often. Paragraphs are capped at 22 words by the renderer
+   (~3 mobile lines), so no wall of text can form. */
+.lw-article-centre p {
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  margin-bottom: 1.15rem;
+}
+.lw-article-centre li {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  margin-bottom: 0.55rem;
+}
+.lw-article-centre h2 {
+  margin-top: 2.6rem;
+  margin-bottom: 0.9rem;
+}
+.lw-article-centre h3 {
+  margin-top: 2rem;
+  margin-bottom: 0.7rem;
+}
+.lw-article-centre figcaption,
+.lw-article-centre td,
+.lw-article-centre th {
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+/* Editorial chrome (Nick, 24 Dec 2026 — Penny Hoarder line, own
+   version): strong ink rules under header / above footer, card
+   titles read like headlines. Brand, palette, one-row header and
+   footer grouping unchanged. */
+#livworthy-header {
+  border-bottom: 3px solid #102a2e;
+}
+#livworthy-footer {
+  border-top: 4px solid #102a2e;
+}
+main article[class*='border'] h2,
+main article[class*='border'] h3 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+@media (min-width: 40rem) {
+  main article[class*='border'] h2,
+  main article[class*='border'] h3 {
+    font-size: 1.375rem;
+  }
+}
+
 /* Article body links — one colour/underline language. */
 .lw-article-centre p a,
 .lw-article-centre li a {
