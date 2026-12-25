@@ -31,6 +31,14 @@ const img = (src: string, alt: string): FeaturedImage => ({
 
 /** Keyed by canonical path (no trailing slash, except the homepage '/'). */
 export const FEATURED_IMAGES: Record<string, FeaturedImage> = {
+  '/blog/is-75000-a-good-salary-in-2027': img(
+    'money-grocery.jpg',
+    'Groceries and everyday costs at home — is $75,000 a good salary in 2027: about $5,156 a month take-home single federal-only, about 17% above BLS median pay of $1,232 a week'
+  ),
+  '/blog/roth-ira-2027-how-much-per-paycheck': img(
+    'money-bank-fees.jpg',
+    'Checking bank and retirement statements at a desk — Roth IRA 2027: $7,500 limit, $625 a month or about $288 per two-week paycheck, IRS Notice 2026-66'
+  ),
   '/blog/minimum-wage-january-2027-first-paycheck-check': img(
     'money-raise.jpg',
     'Colleagues talking at work — minimum wage January 2027 first paycheck check: Michigan $15.00, Washington $17.73, 16 states raising pay'

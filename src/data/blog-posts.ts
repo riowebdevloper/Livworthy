@@ -4211,6 +4211,376 @@ export const BLOG_POSTS: BlogPost[] = [
       ]
     }
   ]
+},
+{
+  "authorId": "emily-carter",
+  "category": "Salary Basics",
+  "date": "2026-12-25",
+  "readingMinutes": 7,
+  "slug": "is-75000-a-good-salary-in-2027",
+  "title": "Is $75,000 a Good Salary in 2027? The Take-Home Test",
+  "description": "$75,000 is about 17% above median US full-time pay. Here is the 2027 take-home, the rent it can carry, and where it feels comfortable or tight.",
+  "excerpt": "A $75,000 offer can feel like good money and still leave a tight month. The answer sits in three numbers: take-home pay, rent share, and what is left after both.",
+  "callout": {
+    "title": "The Paycheck Order",
+    "text": "First check the take-home, not the headline salary. Then keep rent near a share your paycheck can repeat. Then give savings a fixed per-paycheck amount before lifestyle spending expands."
+  },
+  "heroStats": [
+    {
+      "label": "Take-home, single, federal only",
+      "value": "About $5,156 a month",
+      "note": "2027 brackets, before state tax"
+    },
+    {
+      "label": "Median full-time pay",
+      "value": "$1,232 a week",
+      "note": "BLS, Q3 2026"
+    },
+    {
+      "label": "$75,000 versus the median",
+      "value": "About 17% above",
+      "note": "$1,442 a week before tax"
+    },
+    {
+      "label": "Rent at 30% of gross pay",
+      "value": "$1,875 a month",
+      "note": "About 36% of take-home"
+    }
+  ],
+  "related": [
+    {
+      "href": "/salary-after-tax",
+      "kind": "calculator",
+      "label": "Salary after tax calculator"
+    },
+    {
+      "href": "/tools/budget-calculator",
+      "kind": "calculator",
+      "label": "Budget calculator"
+    },
+    {
+      "href": "/blog/roth-ira-2027-how-much-per-paycheck",
+      "kind": "guide",
+      "label": "Roth IRA 2027: how much per paycheck?"
+    },
+    {
+      "href": "/blog/emergency-fund-how-much-on-your-salary-2027",
+      "kind": "guide",
+      "label": "How much emergency fund do you really need?"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "In short: good pay, if rent behaves",
+      "paragraphs": [
+        "You see $75,000 on an offer letter and do the quick maths in your head. Then rent, groceries and one car repair arrive in the same month, and the number feels smaller than it looked.",
+        "Short answer: yes, $75,000 is a good salary in 2027 for a single earner in most US places, as long as rent stays near $1,500 to $1,875 a month. [Median weekly earnings for full-time workers were $1,232 in Q3 2026](https://www.bls.gov/news.release/wkyeng.htm) (BLS, 21 October 2026), about $64,064 a year. At $1,442 a week before tax, $75,000 sits about 17% above that middle point.",
+        "Long answer: the city decides. The same salary can fund saving in one place and barely cover a one-bedroom in another. No shame either way. Save this page for your next payday or offer letter, because the rent table below is the part worth keeping."
+      ],
+      "bullets": [
+        "Take-home in our worked example: about $61,873 a year, or $5,156 a month, for a single filer in 2027 after federal income tax and payroll tax, before state tax.",
+        "Rent of $1,500 takes about 29% of that take-home. Rent of $1,875 takes about 36%. Rent of $2,200 takes about 43%, and saving gets hard.",
+        "At $36.06 an hour on a 40-hour week, $75,000 is well above minimum-wage work and above the median. It is not, by itself, a high-cost-city family budget.",
+        "Do not miss this: judge the offer by rent share and money left after rent, not by whether $75,000 sounds impressive."
+      ]
+    },
+    {
+      "heading": "Know before you decide: the tax maths, stated plainly",
+      "paragraphs": [
+        "Our example is one single filer, standard deduction, no retirement contributions, no credits and no state tax. For 2027 the single standard deduction is $16,600, so taxable income is $58,400. [The IRS set the 2027 brackets in Revenue Procedure 2026-35](https://taxschool.illinois.edu/post/new-2027-tax-rates-and-thresholds/), released 5 November 2026: 10% up to $12,800, 12% up to $52,025, then 22% above that.",
+        "That gives federal income tax of about $7,390. Payroll tax at 7.65% of $75,000 adds about $5,738. Together they take about $13,127, leaving about $61,873 a year, $5,156 a month, or about $2,380 in a two-week paycheck. Your payslip will differ if you pay state tax, health premiums or retirement contributions.",
+        "Sensitivity matters. If your state took an illustrative 5% of gross pay, that is another $3,750 a year, and take-home falls to about $4,844 a month. In a no-income-tax state, the $5,156 figure is closer. Same salary, a $312 monthly gap, before rent even enters the picture. This is general information, not personal tax advice."
+      ]
+    },
+    {
+      "heading": "Step 1: Put rent against take-home, not gross pay",
+      "paragraphs": [
+        "Most rent rules use gross pay because landlords do. Your bank account uses take-home. Both views help, but the second one tells you whether the month works.",
+        "**The number:** 30% of gross pay is $1,875 a month, which sounds safe until you see it is about 36% of $5,156 take-home, leaving $3,281 for everything else. At $1,500 rent, about 29% of take-home, you keep $3,656 after rent. At $2,200, about 43%, you keep $2,956 and every other bill has to be lean. **Tip:** before signing, write rent as a share of take-home on the listing itself. Fits if: rent is $1,875 or less and other fixed costs are modest. Skip if: rent alone passes 40% of take-home and you also carry car or card payments."
+      ],
+      "image": {
+        "src": "/images/featured/money-grocery.jpg",
+        "alt": "Groceries and everyday costs at home",
+        "caption": "Rent first, then the rest of real life has to fit what is left."
+      }
+    },
+    {
+      "heading": "Step 2: Give the month a simple split",
+      "paragraphs": [
+        "A rough 50/30/20 split is a starting frame, not a law: half of take-home for needs, 30% for wants, 20% for saving and extra debt payments. On $5,156, that is about $2,578 for needs, $1,547 for wants and $1,031 for saving.",
+        "**The number:** with $1,500 rent, needs leave about $1,078 for utilities, groceries, transport and insurance before the frame breaks. Tight, but possible in many places. With $1,875 rent, only about $703 remains inside the needs half, so something else has to give. **Tip:** if your split is 60/25/15 for a while, that still beats no split at all. Fits if: you want one page to test an offer against. Skip if: your costs are unusual, such as supporting family on one income — use your real fixed costs instead. Our [budget calculator](/tools/budget-calculator) runs your own split in minutes."
+      ]
+    },
+    {
+      "heading": "Step 3: Check what saving this salary can really carry",
+      "paragraphs": [
+        "Good pay should leave a path to a cushion. If essentials run about $3,200 a month, a three-month emergency fund is $9,600. Saving $500 a month reaches it in about 19 months, ignoring interest.",
+        "**The number:** $500 is about 10% of take-home here. The full 2027 Roth IRA limit of $7,500 works out to $625 a month, about 12% of take-home, covered in our [Roth IRA per-paycheck guide](/blog/roth-ira-2027-how-much-per-paycheck). Many people on $75,000 can do one of those well, then add the other. **Tip:** claim any full employer retirement match first, because that match is part of your pay. Fits if: rent is controlled and expensive debt is small. Skip if: card balances charge high interest — clearing those usually comes before extra investing."
+      ]
+    },
+    {
+      "heading": "Step 4: Compare cities in their own currency, honestly",
+      "paragraphs": [
+        "Readers often ask whether $75,000 would feel the same in London, Toronto or Berlin. It would not, and mixing currencies hides why. Salaries, tax and rent all change together, so compare each city in its own money.",
+        "**The number:** our verified flagship one-bedroom rents are £1,774 a month in London, AED 7,292 in Dubai, CA$2,382 in Toronto, A$3,033 in Sydney and €854 in Berlin. Berlin rent is far lower in local terms, which is why a smaller euro salary can still leave room. London rent is heavy enough that even strong pay feels pressed. **Tip:** when comparing offers across countries, compare rent share of local take-home, never the converted salary alone. Fits if: relocation is on the table. Skip if: you are staying put — your own rent share is the only comparison that pays your bills."
+      ]
+    },
+    {
+      "heading": "The comparison: where $75,000 feels good, fine or tight",
+      "paragraphs": [
+        "Criteria first: rent share of take-home, money left after rent, and room to save at least $500 a month. The table uses our $5,156 federal-only take-home, so add your state tax before using it for a real decision.",
+        "Break-even line: saving $500 a month while keeping needs near half of take-home gets realistic around $1,500 rent, and strained past $1,875. Above $2,200, $75,000 needs a roommate, a second income, or very low other costs to feel comfortable."
+      ],
+      "table": {
+        "headers": [
+          "Monthly rent",
+          "Share of take-home",
+          "Left after rent",
+          "How it tends to feel"
+        ],
+        "rows": [
+          [
+            "$1,200",
+            "About 23%",
+            "$3,956",
+            "Comfortable; saving has room"
+          ],
+          [
+            "$1,500",
+            "About 29%",
+            "$3,656",
+            "Good; the balanced case"
+          ],
+          [
+            "$1,875",
+            "About 36%",
+            "$3,281",
+            "Fine if other costs stay lean"
+          ],
+          [
+            "$2,200",
+            "About 43%",
+            "$2,956",
+            "Tight; saving competes with bills"
+          ],
+          [
+            "$2,729",
+            "About 53%",
+            "$2,427",
+            "Very tight on one income"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Lesser-known options that change the answer",
+      "paragraphs": [
+        "Three quiet levers. First, a roommate or a slightly longer commute can cut rent by $400 or more, which is like a raise you keep in full. Second, pre-tax retirement contributions lower taxable income, so the payslip drop is smaller than the amount saved. Third, negotiating one work-from-home day can cut transport and food costs without touching the salary at all.",
+        "Caveats, plainly: cheaper rent far from work can hand the saving back in fuel and time, pre-tax saving still reduces cash today, and remote days depend on the job. None of these changes whether $75,000 is good pay. They change how much of it you get to keep."
+      ]
+    },
+    {
+      "heading": "Common mistakes, and what each one costs",
+      "paragraphs": [
+        "Judging by gross pay is the big one: $6,250 a month before tax is really about $5,156 after federal and payroll tax in our example, a $1,094 gap. Budgeting on the bigger number builds a shortfall into every month.",
+        "Taking the $2,200 apartment because a landlord approved it is next. Approval often checks gross income, not whether saving survives. And comparing your salary to social media numbers, with no city or household size attached, mostly manufactures worry. Our [salary after tax calculator](/salary-after-tax) and [emergency fund guide](/blog/emergency-fund-how-much-on-your-salary-2027) turn your exact pay and rent into the two numbers that matter."
+      ]
+    },
+    {
+      "heading": "Frequently asked questions",
+      "paragraphs": [
+        "What if I support a family on $75,000? Then rent share matters even more, and the comfortable line moves down. Many families make it work with lower rent, one car, or a second part-time income. The salary is not failing you; the fixed costs are the squeeze.",
+        "Is $75,000 good for a first job? Yes, strongly so. It is about 17% above median full-time pay for workers of all ages (BLS, Q3 2026), so early-career earners there are ahead of the middle, even if a high-rent city hides it.",
+        "How much raise keeps me level in 2027? Prices rose 3.8% in the year to November 2026 (BEA, 23 December 2026), so holding buying power on $75,000 takes about $77,850. Anything above that is a real gain.",
+        "What is the next small step? Write down your take-home, your rent, and the share. If rent is near 29% of take-home, $75,000 is working. If it is past 43%, fix housing or fixed costs first. Not there yet is fine — one number at a time."
+      ]
+    }
+  ]
+},
+{
+  "authorId": "daniel-brooks",
+  "category": "Retirement",
+  "date": "2026-12-25",
+  "readingMinutes": 7,
+  "slug": "roth-ira-2027-how-much-per-paycheck",
+  "title": "Roth IRA 2027: How Much Per Paycheck to Max It Out?",
+  "description": "The 2027 Roth IRA limit stays $7,500. That is $625 a month or about $288 per two-week paycheck. Here is the January reset, with catch-up and income limits.",
+  "excerpt": "January is when good intentions meet a real paycheck. For a Roth IRA in 2027, the whole plan fits in one line: about $288 from each two-week paycheck.",
+  "callout": {
+    "title": "The Paycheck Order",
+    "text": "First claim any full employer retirement match. Then set one automatic Roth IRA amount per paycheck. Then raise it only when rent and essentials stay covered without stress."
+  },
+  "heroStats": [
+    {
+      "label": "2027 IRA limit, under 50",
+      "value": "$7,500",
+      "note": "IRS Notice 2026-66"
+    },
+    {
+      "label": "Per month to max it",
+      "value": "$625",
+      "note": "$7,500 over 12 months"
+    },
+    {
+      "label": "Per two-week paycheck",
+      "value": "About $288",
+      "note": "$7,500 over 26 paychecks"
+    },
+    {
+      "label": "Catch-up at 50 or older",
+      "value": "$1,100 extra",
+      "note": "$8,600 total in 2027"
+    }
+  ],
+  "related": [
+    {
+      "href": "/tools/compound-interest-calculator",
+      "kind": "calculator",
+      "label": "Compound interest calculator"
+    },
+    {
+      "href": "/tools/retirement-calculator",
+      "kind": "calculator",
+      "label": "Retirement calculator"
+    },
+    {
+      "href": "/blog/is-75000-a-good-salary-in-2027",
+      "kind": "guide",
+      "label": "Is $75,000 a good salary in 2027?"
+    },
+    {
+      "href": "/blog/am-i-behind-financially-for-my-age-2027",
+      "kind": "guide",
+      "label": "Am I behind financially for my age?"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "In short: $288 a paycheck does the whole job",
+      "paragraphs": [
+        "Every January, retirement saving feels like a big, vague promise. Then rent leaves, groceries cost what they cost, and the promise quietly moves to next month again.",
+        "Short answer: [the IRA contribution limit stays $7,500 for 2027, with a $1,100 catch-up at age 50 or older](https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500) (IRS Notice 2026-66, 12 November 2026). Spread out, that is $625 a month, about $288 from each two-week paycheck, or about $144 a week. Long answer: whether the full amount fits depends on your match, your rent and your income limits, all covered below.",
+        "If you are starting at 35 instead of 25, read on without the guilt. Starting now with an amount you can repeat beats waiting for a perfect year. Save this page for your first January payday, because the per-paycheck table is the part worth keeping."
+      ],
+      "bullets": [
+        "Under 50: $7,500 for 2027, unchanged from 2026 (IRS, 12 November 2026). That is $625 a month or about $288 per two-week paycheck.",
+        "Age 50 or older: $8,600 with the $1,100 catch-up, which is about $717 a month or about $331 per two-week paycheck.",
+        "Direct Roth contributions phase out at $158,000 to $173,000 for single filers and $250,000 to $260,000 for married couples filing jointly in 2027 (IRS Notice 2026-66).",
+        "Do not miss this: the $7,500 is one shared limit across all your IRAs, Roth and traditional combined, not $7,500 each."
+      ]
+    },
+    {
+      "heading": "Know before you decide: what a Roth IRA is, plainly",
+      "paragraphs": [
+        "A Roth IRA is a retirement account you fund with money that has already been taxed. In return, qualified withdrawals in retirement come out tax-free under current rules. You need earned income, and you cannot contribute more than you earn in the year.",
+        "Two limits matter. The dollar limit is $7,500, or $8,600 at 50 or older. The income limit is separate: above the phase-out ranges above, direct contributions shrink and then stop. Between $158,000 and $173,000 as a single filer, you can put in part of the $7,500. This guide is general information, not personal tax or investment advice.",
+        "One more assumption, stated plainly: the growth examples below use steady yearly returns of 5% and 7% to show the shape of compounding. Real markets do not move in straight lines, returns are never guaranteed, and fees and taxes can change the result."
+      ]
+    },
+    {
+      "heading": "Step 1: Claim the employer match before the Roth",
+      "paragraphs": [
+        "If your job matches retirement contributions, that match is part of your pay. Turning it down to fund a Roth IRA first is usually leaving money on the table, however tidy the Roth plan looks.",
+        "**The number:** on a $75,000 salary, a common 4% match is worth up to $3,000 a year from your employer if you contribute enough to claim it all. That is 40% of the whole $7,500 Roth limit, added by someone else. **Tip:** set the workplace contribution to at least the full-match level in January, then size the Roth amount from what is left. Fits if: your employer offers any match. Skip if: there is no workplace plan, or no match — then the Roth can be your first automatic step."
+      ],
+      "image": {
+        "src": "/images/featured/money-bank-fees.jpg",
+        "alt": "Checking bank and retirement statements at a desk",
+        "caption": "Match first, then one automatic Roth amount you can repeat."
+      }
+    },
+    {
+      "heading": "Step 2: Set the per-paycheck amount in January",
+      "paragraphs": [
+        "Automatic beats motivated. Pick the amount by paycheck, not by year, and let January set the rhythm for the other eleven months. You can adjust later; starting is the hard part.",
+        "**The number:** maxing out takes about $288 per two-week paycheck, $625 a month, or $7,500 once if you already hold the cash. Half the limit is about $144 a paycheck, $313 a month. Even $100 a paycheck builds $2,600 over a year. On take-home of about $2,380 a paycheck, the full $288 is about 12%. **Tip:** schedule the transfer for the day after payday, so it never competes with rent. Fits if: income is steady and essentials are covered. Skip if: expensive card debt is growing — a starter cushion and that debt usually come first."
+      ]
+    },
+    {
+      "heading": "Step 3: Starting at 35 is later, not too late",
+      "paragraphs": [
+        "This is the worry underneath most Roth questions: did I miss the window? Compounding rewards early starts, honestly. It also rewards amounts you actually keep contributing, year after year.",
+        "**The number:** putting in $7,500 a year to age 65, at an assumed steady 7% yearly return, gives roughly $1.50 million if you start at 25 (40 years, $300,000 contributed) and roughly $708,000 if you start at 35 (30 years, $225,000 contributed). At a steadier assumed 5%, the same habit gives roughly $906,000 from 25 and $498,000 from 35. These are illustrations with stated assumptions, not promises. **Tip:** if 35 is your start, the lever you control is the amount and the consistency, not regret. Fits if: you can hold the contribution through normal months. Skip if: the amount forces card borrowing — lower it and keep the habit alive."
+      ]
+    },
+    {
+      "heading": "Step 4: Check the income limits before you contribute",
+      "paragraphs": [
+        "Most readers of a per-paycheck guide sit well below the phase-out ranges. Still, a bonus, a second income or a joint return can move you into them, and excess contributions create paperwork.",
+        "**The number:** single filers get the full $7,500 below $158,000 of modified adjusted gross income (your income with a few adjustments added back), a reduced amount inside $158,000 to $173,000, and none at $173,000 or more. Joint filers run $250,000 to $260,000. Both ranges rose for 2027 (IRS Notice 2026-66, 12 November 2026). **Tip:** if your income sits near a range, contribute later in the year or check the IRS worksheet first. Fits if: your income is near or above a range. Skip if: you are clearly below it — the per-paycheck amount is your only maths."
+      ]
+    },
+    {
+      "heading": "The comparison: monthly, per paycheck, or lump sum?",
+      "paragraphs": [
+        "Criteria first: total contributed, how hard it feels each month, and what can go wrong. All three routes reach the same $7,500 limit; they differ in cash flow, not in the rules.",
+        "Break-even line: a January lump sum gives the money the longest time invested, but only wins if the cash is truly spare. If it empties your cushion, the per-paycheck route is safer and reaches the same limit by December."
+      ],
+      "table": {
+        "headers": [
+          "Route",
+          "Amount",
+          "Total for 2027",
+          "Watch out for"
+        ],
+        "rows": [
+          [
+            "Per two-week paycheck",
+            "About $288",
+            "$7,500",
+            "Needs steady pay"
+          ],
+          [
+            "Monthly",
+            "$625",
+            "$7,500",
+            "Rent month can squeeze it"
+          ],
+          [
+            "Half limit, per paycheck",
+            "About $144",
+            "$3,750",
+            "Easy to keep, room to raise"
+          ],
+          [
+            "January lump sum",
+            "$7,500 once",
+            "$7,500",
+            "Do not drain your cushion"
+          ],
+          [
+            "Age 50+, per paycheck",
+            "About $331",
+            "$8,600",
+            "Includes $1,100 catch-up"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Lesser-known options around the Roth",
+      "paragraphs": [
+        "Three quieter points. First, 2027 contributions can generally be made until the tax filing deadline in April 2028, so a slow start is recoverable. Second, a spouse with little or no income may still contribute based on joint earned income, within the joint limits. Third, the workplace 401(k) limit rose to $25,500 for 2027 (IRS Notice 2026-66), so higher earners have a second, larger bucket beside the IRA.",
+        "Caveats, plainly: deadlines have exact dates each year, spousal rules need a joint return, and a bigger 401(k) limit only helps if cash flow allows it. None of these replaces the simple per-paycheck habit. They give it room to grow."
+      ]
+    },
+    {
+      "heading": "Common mistakes, and what each one costs",
+      "paragraphs": [
+        "Waiting for a raise to start is the expensive one. In the 7% illustration, ten years of delay, from 25 to 35, cuts the age-65 result by roughly $789,000, even though contributions only fall by $75,000. Time does heavy lifting that later money struggles to replace.",
+        "Contributing $7,500 to a Roth and another $7,500 to a traditional IRA is next: the limit is shared, and the excess needs correcting. And setting $288 without checking rent week turns a good habit into an overdraft. Our [compound interest calculator](/tools/compound-interest-calculator) and [retirement calculator](/tools/retirement-calculator) run your age, amount and return assumption in the open."
+      ]
+    },
+    {
+      "heading": "Frequently asked questions",
+      "paragraphs": [
+        "What if I can only manage $100 a paycheck? Start there. That is $2,600 a year, and raising it by $25 a paycheck each January adds $650 a year without one painful jump. A small automatic amount beats a big intention.",
+        "Can I contribute for 2027 if I already did for 2026? Yes. Each tax year has its own limit, and early 2027 is exactly when the new $7,500 year opens. Tell your provider which tax year each contribution belongs to.",
+        "What if my income jumps mid-year? If you cross into a phase-out range, pause and check the IRS worksheet before adding more. Fixing an excess contribution is possible, but avoiding one is simpler.",
+        "What is the next small step? Choose your per-paycheck amount today, even the half-limit $144, and set it for the day after payday. Not there yet is fine — starting at 35, or 45, still counts."
+      ]
+    }
+  ]
 }
 ];
 
