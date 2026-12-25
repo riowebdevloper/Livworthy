@@ -142,7 +142,7 @@ export const CALCULATOR_EDITORIAL_MODULES: Record<string, CalculatorEditorialMod
     ],
     assumptions: [
       'Employed individual under standard employment withholding rules (W-2, PAYE, T4, Lohnsteuer)',
-      'Standard statutory tax-free personal allowance or standard deduction utilized',
+      'Standard statutory tax-free personal allowance or standard deduction used',
       'No voluntary workplace salary-sacrifice pension contributions or pre-tax fringe benefits deducted',
     ],
     limitations: [

@@ -778,7 +778,7 @@ export const US_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
       {
         question: 'How does $90K in Miami compare to New York City?',
         answer:
-          'Because Florida has 0% state income tax and New York City levies federal, state, and city income taxes, a $90,000 salary in Miami yields $6,012/month in net cash—virtually identical to a $100,000 salary in New York City ($5,894/mo). Furthermore, benchmark 1-bedroom rents in Miami-Dade are roughly $600/month cheaper ($2,121 vs $2,729 HUD FY2027 FMR).',
+          'Because Florida has 0% state income tax and New York City levies federal, state, and city income taxes, a $90,000 salary in Miami yields $6,012/month in net cash—virtually identical to a $100,000 salary in New York City ($5,894/mo). Also, benchmark 1-bedroom rents in Miami-Dade are roughly $600/month cheaper ($2,121 vs $2,729 HUD FY2027 FMR).',
       },
     ],
     relatedLinks: [

@@ -68,7 +68,7 @@ export const VERIFIED_MEDIA_CONTACTS: VerifiedMediaContact[] = [
     pitchSubject: 'Data Study: NYC and London lead global metros where rent consumes nearly half of take-home pay',
     pitchAngle: 'Salary-to-Rent Ratio Index benchmarking housing burden on professional compensation.',
     pitchBody:
-      'Hi Morgan,\n\nLoved your recent piece on salary purchasing power across major job hubs. We compiled the 2026 International Salary-to-Rent Ratio Index benchmarking central 1-bedroom apartments against median net professional take-home pay across 20 global metros.\n\nLondon and New York exhibit the highest rent drag globally (48% and 45% of net income respectively), while tech hubs like Austin (31%) and Berlin (28%) offer significantly more breathing room.\n\nFull study: https://www.livworthy.com/reports/salary-to-rent-index\n\nHope this is useful context for your next compensation deep dive.',
+      'Hi Morgan,\n\nLoved your recent piece on salary purchasing power across major job hubs. We compiled the 2026 International Salary-to-Rent Ratio Index benchmarking central 1-bedroom apartments against median net professional take-home pay across 20 global metros.\n\nLondon and New York exhibit the highest rent drag globally (48% and 45% of net income respectively), while tech hubs like Austin (31%) and Berlin (28%) offer significantly more breathing room.\n\nFull study: https://www.livworthy.com/reports/salary-to-rent-index\n\nHope this is useful context for your next compensation close look.',
     status: 'PITCH_READY',
     notes: 'Covers career compensation, cost of living comparisons, and six-figure budgeting.',
   },

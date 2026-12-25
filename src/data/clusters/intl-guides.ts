@@ -365,7 +365,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         h2: 'Is CA$90K a good salary in Calgary?',
         paragraphs: [
           'In Calgary, CA$90,000 delivers exceptional purchasing power compared to Vancouver and Toronto. Alberta combines high median corporate compensation across energy, engineering, finance, and tech with significantly more accessible residential real estate.',
-          'Furthermore, Alberta is the only Canadian province with zero provincial sales tax (0% PST), applying only the 5% federal GST. On CA$90K, you can comfortably lease a modern downtown high-rise or Beltline apartment, own a vehicle for Rocky Mountain weekend trips, and save over 40% of your net pay.',
+          'Also, Alberta is the only Canadian province with zero provincial sales tax (0% PST), applying only the 5% federal GST. On CA$90K, you can comfortably lease a modern downtown high-rise or Beltline apartment, own a vehicle for Rocky Mountain weekend trips, and save over 40% of your net pay.',
         ],
       },
       {

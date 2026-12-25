@@ -720,7 +720,7 @@ export const RELOCATION_CORRIDORS: Record<string, RelocationCorridor> = {
       'Amsterdam’s cycling infrastructure is unmatched. London requires Tube and rail commuting across greater distances, balanced by vast cultural and entertainment variety.',
     year1TransitionFactors: [
       'UK Skilled Worker Visa sponsorship for EU nationals post-Brexit',
-      'Loss of Dutch 30% tax ruling if previously utilized in the Netherlands',
+      'Loss of Dutch 30% tax ruling if previously used in the Netherlands',
       'Currency transfer timing between EUR and GBP',
     ],
     keyFinancialQuestions: [

@@ -193,3 +193,15 @@ articles are restyled batch-wise.
 - A comparison table mid-article where options or age groups compare.
 - FAQ last, follow-up questions only, never duplicating the body.
 - Mobile: no paragraph under any heading longer than 10 lines.
+
+## Completely human standard (Nick, 25 Dec 2026)
+
+Articles and the whole website must read as if a person wrote every line.
+No AI traces anywhere a reader can see: no markdown leaks (`**`, stray
+`*`, `#`, backticks, raw `[text](url)`), no generic AI phrases (delve,
+tapestry, in conclusion, deep dive, utilize, furthermore, game-changer,
+unlock, elevate, seamless, robust), no templated repetition, no
+over-formal comma-heavy sentences. Simple natural US English, short
+sentences mixed with normal ones, a real example or number in place of
+filler. Renderer guards convert `**bold**` to real bold and strip stray
+markdown; if a trace still shows, fix the source, not only the render.

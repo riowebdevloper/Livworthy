@@ -2813,6 +2813,22 @@ function existingPathsOf(siblingUrls?: Set<string>): Set<string> | undefined {
   return paths;
 }
 
+
+// SEO length guard (25 Dec 2026 audit): titles over 70 chars drop the brand
+// suffix (brand stays in domain/schema/OG); descriptions trim to a clean
+// sentence/word boundary at 158 chars so Google shows the full snippet.
+function seoTitle(t: string): string {
+  const clean = plainVisitorWords(t);
+  return clean.length > 70 ? clean.replace(/\s*[|\u2014-]\s*LivWorthy$/i, '') : clean;
+}
+function seoDescription(d: string): string {
+  const clean = plainVisitorWords(d).replace(/\*\*/g, '');
+  if (clean.length <= 158) return clean;
+  const cut = clean.slice(0, 158);
+  const sentence = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('! '), cut.lastIndexOf('? '));
+  if (sentence > 90) return cut.slice(0, sentence + 1);
+  return cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:\u2014-]+$/, '') + '\u2026';
+}
 function renderPageHtml(
   template: string,
   page: {
@@ -2871,12 +2887,12 @@ function renderPageHtml(
   }
 
   // Replace Title
-  html = html.replace(/<title>.*?<\/title>/i, () => `<title>${escapeHtml(plainVisitorWords(page.title))}</title>`);
+  html = html.replace(/<title>.*?<\/title>/i, () => `<title>${escapeHtml(seoTitle(page.title))}</title>`);
 
   // Replace Meta Description
   html = html.replace(
     /<meta\s+name="description"\s+content=".*?"\s*\/?>/i,
-    () => `<meta name="description" content="${escapeHtml(plainVisitorWords(page.description))}" />`
+    () => `<meta name="description" content="${escapeHtml(seoDescription(page.description))}" />`
   );
 
   // Replace Canonical Link
@@ -2945,11 +2961,11 @@ function renderPageHtml(
   // Replace Open Graph metadata dynamically
   html = html.replace(
     /<meta\s+property="og:title"\s+content=".*?"\s*\/?>/i,
-    () => `<meta property="og:title" content="${escapeHtml(page.title)}" />`
+    () => `<meta property="og:title" content="${escapeHtml(seoTitle(page.title))}" />`
   );
   html = html.replace(
     /<meta\s+property="og:description"\s+content=".*?"\s*\/?>/i,
-    () => `<meta property="og:description" content="${escapeHtml(page.description)}" />`
+    () => `<meta property="og:description" content="${escapeHtml(seoDescription(page.description))}" />`
   );
   html = html.replace(
     /<meta\s+property="og:url"\s+content=".*?"\s*\/?>/i,

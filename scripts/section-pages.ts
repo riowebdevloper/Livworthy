@@ -48,7 +48,13 @@ function escapeHtml(str: string): string {
  * External links open in a new tab with rel="noopener noreferrer".
  */
 function renderInline(text: string): string {
-  return escapeHtml(text).replace(
+  // Humanize guard (Nick, 25 Dec 2026): markdown bold renders as <strong>,
+  // stray ** / backticks never reach the reader as AI traces.
+  return escapeHtml(text)
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*\*/g, '')
+    .replace(/`/g, '')
+    .replace(
     /\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/[^\s)]*)\)/g,
     (_m, label: string, url: string) => {
       const external = url.startsWith('http://') || url.startsWith('https://');

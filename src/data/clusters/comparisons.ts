@@ -98,8 +98,8 @@ export const COMPARISONS_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
       },
     ],
     relatedLinks: [
-      { title: 'Is CA$100K a Good Salary in Toronto?', url: '/guides/toronto-100k', description: 'Deep dive into Toronto salary worth.' },
-      { title: 'Is CA$100K a Good Salary in Vancouver?', url: '/guides/vancouver-100k', description: 'Deep dive into Vancouver salary worth.' },
+      { title: 'Is CA$100K a Good Salary in Toronto?', url: '/guides/toronto-100k', description: 'A close look at Toronto salary worth.' },
+      { title: 'Is CA$100K a Good Salary in Vancouver?', url: '/guides/vancouver-100k', description: 'A close look at Vancouver salary worth.' },
       { title: 'Canada Country Guide', url: '/countries/ca', description: 'Complete Canadian tax and cost overview.' },
     ],
     capabilityRequirements: { tax: true, col: true, comparison: true },
@@ -202,8 +202,8 @@ export const COMPARISONS_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
       },
     ],
     relatedLinks: [
-      { title: 'Is AU$120K a Good Salary in Sydney?', url: '/guides/sydney-120k', description: 'Deep dive into Sydney salary worth.' },
-      { title: 'Is AU$100K a Good Salary in Melbourne?', url: '/guides/melbourne-100k', description: 'Deep dive into Melbourne salary worth.' },
+      { title: 'Is AU$120K a Good Salary in Sydney?', url: '/guides/sydney-120k', description: 'A close look at Sydney salary worth.' },
+      { title: 'Is AU$100K a Good Salary in Melbourne?', url: '/guides/melbourne-100k', description: 'A close look at Melbourne salary worth.' },
       { title: 'Australia Country Guide', url: '/countries/au', description: 'Complete Australian tax and cost overview.' },
     ],
     capabilityRequirements: { tax: true, col: true, comparison: true },
@@ -305,8 +305,8 @@ export const COMPARISONS_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
       },
     ],
     relatedLinks: [
-      { title: 'Is €80K a Good Salary in Berlin?', url: '/guides/berlin-80k', description: 'Deep dive into Berlin salary worth.' },
-      { title: 'Is €90K a Good Salary in Munich?', url: '/guides/munich-90k', description: 'Deep dive into Munich salary worth.' },
+      { title: 'Is €80K a Good Salary in Berlin?', url: '/guides/berlin-80k', description: 'A close look at Berlin salary worth.' },
+      { title: 'Is €90K a Good Salary in Munich?', url: '/guides/munich-90k', description: 'A close look at Munich salary worth.' },
       { title: 'Germany Country Guide', url: '/countries/de', description: 'Complete German tax and cost overview.' },
     ],
     capabilityRequirements: { tax: true, col: true, comparison: true },
@@ -409,8 +409,8 @@ export const COMPARISONS_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
       },
     ],
     relatedLinks: [
-      { title: 'Is 300K AED a Good Salary in Dubai?', url: '/guides/dubai-300k', description: 'Deep dive into Dubai salary worth.' },
-      { title: 'Is S$120K a Good Salary in Singapore?', url: '/guides/singapore-120k', description: 'Deep dive into Singapore salary worth.' },
+      { title: 'Is 300K AED a Good Salary in Dubai?', url: '/guides/dubai-300k', description: 'A close look at Dubai salary worth.' },
+      { title: 'Is S$120K a Good Salary in Singapore?', url: '/guides/singapore-120k', description: 'A close look at Singapore salary worth.' },
       { title: 'Sydney vs Singapore Relocation Guide', url: '/relocation/sydney-to-singapore', description: 'Financial mobility analysis between Sydney and Singapore.' },
     ],
     capabilityRequirements: { tax: true, col: true, comparison: true },

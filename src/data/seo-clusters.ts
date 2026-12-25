@@ -608,7 +608,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         ],
         subsections: [
           { h3: 'Food & Groceries', content: 'A single adult spends roughly $700/month on groceries ($440) and dining out ($260) based on BLS metropolitan expenditure benchmarks.' },
-          { h3: 'Public Transportation', content: 'The MTA subway and bus network utilizes the OMNY contactless system with a $3.00 base fare and a rolling 7-day fare cap of $35.00 (rides 13+ are free within a 7-day period). The modeled monthly transit benchmark is $151.67/month ($35 × 52 / 12), providing unlimited travel across the 5 boroughs without automobile expenses.' },
+          { h3: 'Public Transportation', content: 'The MTA subway and bus network uses the OMNY contactless system with a $3.00 base fare and a rolling 7-day fare cap of $35.00 (rides 13+ are free within a 7-day period). The modeled monthly transit benchmark is $151.67/month ($35 × 52 / 12), providing unlimited travel across the 5 boroughs without automobile expenses.' },
           { h3: 'Utilities & Internet', content: 'Electricity, heating, cooking gas, high-speed fiber internet ($75), and mobile service ($65) total a modeled benchmark of $320/month for an individual in a 1-bedroom apartment.' },
           { h3: 'Healthcare & Wellness', content: 'Baseline employee health insurance payroll contributions and routine care represent a modeled planning estimate of $160/month for an individual ($480/month for a family).' },
         ],
@@ -982,7 +982,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPage> = {
         h2: '£100K after tax: The Personal Allowance taper',
         paragraphs: [
           'Under UK tax law, the standard tax-free Personal Allowance is £12,570. At exactly £100,000, your full Personal Allowance remains intact. However, for every £2 earned above £100,000, your personal allowance is reduced by £1 until it disappears at £125,140.',
-          'This withdrawal of allowance adds an extra 20% effective tax on top of the 40% higher rate, creating a notorious 60% marginal tax band (plus 2% National Insurance). Many earners utilize salary sacrifice pension contributions to keep adjusted net income at or below £100,000.',
+          'This withdrawal of allowance adds an extra 20% effective tax on top of the 40% higher rate, creating a notorious 60% marginal tax band (plus 2% National Insurance). Many earners use salary sacrifice pension contributions to keep adjusted net income at or below £100,000.',
         ],
       },
       {
