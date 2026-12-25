@@ -69,31 +69,37 @@ const HOME_TOOLS = [
  * Calculator slider directly under the header (Nick, 21 Dec 2026 night:
  * bring back the old strip, light and clean; reaffirmed 22 Dec 2026
  * 22:11 — pehle wali scrolling strip hi chahiye). All 18 tools in one
- * slim horizontally scrollable row — name + key number, straight
- * edges, live palette. The All Calculators section stays below in
+ * slim horizontally scrollable row. List is the ORIGINAL pre-21-Dec
+ * calculator tabs (Nick, 25 Dec 2026: strip list alag thi, 18 wali
+ * list galti se lagi thi) — not the 18-tool grid list. The All Calculators section stays below in
  * its old place (HomeToolsGrid). Mirrored in scripts/generate-seo.ts.
  */
+const STRIP_TOOLS = [
+  { href: '/salary-worth', name: 'Is My Salary Enough?' },
+  { href: '/salary-needed', name: 'How Much Should I Earn?' },
+  { href: '/salary-after-tax', name: 'Salary After Tax' },
+  { href: '/cost-of-living', name: 'Cost of Living' },
+  { href: '/compare', name: 'Compare Cities' },
+  { href: '/job-offers', name: 'Compare Job Offers' },
+  { href: '/budget-tracker', name: 'Budget Tracker' },
+  { href: '/retirement-tracker', name: 'Retirement Tracker' },
+  { href: '/retire-abroad', name: 'Retire Abroad' },
+  { href: '/guides', name: 'City Guides \u2192' },
+];
+
 export const HomeCalculatorSlider: React.FC = () => (
-  <nav aria-label="Money calculators" className="w-full bg-[#F7F8F5] border-b border-[#E7ECEA]">
+  <nav aria-label="Money calculators" className="w-full bg-white border-b border-[#DCE3E0]">
     <div className="max-w-[1120px] mx-auto px-4 sm:px-7">
-      <div className="flex gap-2 overflow-x-auto py-2.5 overscroll-x-contain touch-pan-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {HOME_TOOLS.map((tool) => (
+      <div className="flex gap-1 sm:gap-1.5 overflow-x-auto py-2 overscroll-x-contain touch-pan-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {STRIP_TOOLS.map((tool, i) => (
           <a
-            key={tool.slug}
-            href={`/tools/${tool.slug}`}
-            className="shrink-0 bg-white border border-[#DCE3E0] px-3 py-1.5 hover:border-[#167D75] hover:bg-[#EFF7F3] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]"
+            key={tool.href}
+            href={tool.href}
+            className={`px-2 py-1.5 text-xs font-medium whitespace-nowrap rounded-md transition-colors shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75] ${i === 0 ? 'bg-[#102A2E] text-white shadow-sm' : i === STRIP_TOOLS.length - 1 ? 'border border-dashed border-[#DCE3E0] bg-white text-[#167D75] hover:bg-[#F7F8F5]' : 'bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]'}`}
           >
-            <span className="block text-[13px] font-semibold text-[#102A2E] leading-tight whitespace-nowrap">{tool.name}</span>
-            <span className="block text-[11px] font-bold text-[#167D75] leading-tight whitespace-nowrap">{tool.key}</span>
+            {tool.name}
           </a>
         ))}
-        <a
-          href="/tools"
-          className="shrink-0 bg-[#167D75] px-3 py-1.5 hover:bg-[#0D524D] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D75]"
-        >
-          <span className="block text-[13px] font-bold text-white leading-tight whitespace-nowrap">All tools →</span>
-          <span className="block text-[11px] font-semibold text-[#DDF2EC] leading-tight whitespace-nowrap">18 calculators</span>
-        </a>
       </div>
     </div>
   </nav>

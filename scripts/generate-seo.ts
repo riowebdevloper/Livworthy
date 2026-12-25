@@ -371,35 +371,26 @@ export function runSeoGenerator() {
   // strip back; reaffirmed 22 Dec 2026 22:11) — prerender mirror of
   // HomeCalculatorSlider in src/components/home/HomeLayoutSections.tsx.
   // Keep the two in step.
-  const HOME_SLIDER_TOOLS: [string, string, string][] = [
-    ['budget-calculator', 'Budget Calculator', '50/30/20'],
-    ['savings-goal-calculator', 'Savings Goal', 'Save monthly'],
-    ['emergency-fund-calculator', 'Emergency Fund', '3–6 months'],
-    ['compound-interest-calculator', 'Compound Interest', 'Growth compounds'],
-    ['retirement-calculator', 'Retirement', 'Retire on time'],
-    ['loan-emi-calculator', 'Loan / EMI', 'True loan cost'],
-    ['mortgage-calculator', 'Mortgage', 'Home loan math'],
-    ['rent-vs-buy-calculator', 'Rent vs Buy', 'Rent or buy?'],
-    ['debt-payoff-calculator', 'Debt Payoff', 'Debt-free date'],
-    ['credit-card-payoff-calculator', 'Credit Card Payoff', 'Minimum-payment trap'],
-    ['tax-comparison-tool', 'Tax Comparison', 'Tax by country'],
-    ['salary-vs-city-fit', 'Salary-vs-City Fit', 'Salary vs rent'],
-    ['relocation-cost-calculator', 'Relocation Cost', 'Moving costs'],
-    ['currency-converter', 'Currency Converter', 'Pay across borders'],
-    ['education-cost-calculator', 'Education Cost', 'Study costs'],
-    ['wedding-cost-planner', 'Wedding Cost Planner', 'Plan vs salary'],
-    ['freelance-rate-calculator', 'Freelance Rate', '$20–$75/hr'],
-    ['tip-bill-split-calculator', 'Tip &amp; Bill Split', 'Fair split'],
+  const HOME_SLIDER_TOOLS: [string, string][] = [
+    ['/salary-worth', 'Is My Salary Enough?'],
+    ['/salary-needed', 'How Much Should I Earn?'],
+    ['/salary-after-tax', 'Salary After Tax'],
+    ['/cost-of-living', 'Cost of Living'],
+    ['/compare', 'Compare Cities'],
+    ['/job-offers', 'Compare Job Offers'],
+    ['/budget-tracker', 'Budget Tracker'],
+    ['/retirement-tracker', 'Retirement Tracker'],
+    ['/retire-abroad', 'Retire Abroad'],
+    ['/guides', 'City Guides \u2192'],
   ];
   const homeCalculatorSliderHtml = `
-      <nav aria-label="Money calculators" class="w-full bg-[#F7F8F5] border-b border-[#E7ECEA]">
+      <nav aria-label="Money calculators" class="w-full bg-white border-b border-[#DCE3E0]">
         <div class="max-w-[1120px] mx-auto px-4 sm:px-7">
-          <div class="flex gap-2 overflow-x-auto py-2.5 overscroll-x-contain touch-pan-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div class="flex gap-1 sm:gap-1.5 overflow-x-auto py-2 overscroll-x-contain touch-pan-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             ${HOME_SLIDER_TOOLS.map(
-              ([slug, name, key]) =>
-                `<a href="/tools/${slug}" class="shrink-0 bg-white border border-[#DCE3E0] px-3 py-1.5 hover:border-[#167D75] hover:bg-[#EFF7F3] transition-colors"><span class="block text-[13px] font-semibold text-[#102A2E] leading-tight whitespace-nowrap">${name}</span><span class="block text-[11px] font-bold text-[#167D75] leading-tight whitespace-nowrap">${key}</span></a>`
+              ([href, name], i) =>
+                `<a href="${href}" class="px-2 py-1.5 text-xs font-medium whitespace-nowrap rounded-md transition-colors shrink-0 ${i === 0 ? 'bg-[#102A2E] text-white shadow-sm' : i === HOME_SLIDER_TOOLS.length - 1 ? 'border border-dashed border-[#DCE3E0] bg-white text-[#167D75] hover:bg-[#F7F8F5]' : 'bg-white text-[#334D4A] hover:text-[#102A2E] hover:bg-[#F7F8F5]'}">${name}</a>`
             ).join('\n            ')}
-            <a href="/tools" class="shrink-0 bg-[#167D75] px-3 py-1.5 hover:bg-[#0D524D] transition-colors"><span class="block text-[13px] font-bold text-white leading-tight whitespace-nowrap">All tools →</span><span class="block text-[11px] font-semibold text-[#DDF2EC] leading-tight whitespace-nowrap">18 calculators</span></a>
           </div>
         </div>
       </nav>`;
@@ -2817,7 +2808,82 @@ function existingPathsOf(siblingUrls?: Set<string>): Set<string> | undefined {
 // SEO length guard (25 Dec 2026 audit): titles over 70 chars drop the brand
 // suffix (brand stays in domain/schema/OG); descriptions trim to a clean
 // sentence/word boundary at 158 chars so Google shows the full snippet.
-function seoTitle(t: string): string {
+
+// Editorial SEO-title trims (25 Dec 2026 evening, for the 26 Dec AdSense/
+// Search Console readiness check): the 62 indexable titles still over 70
+// chars after the brand-suffix guard, rewritten by hand to <=70 chars with
+// every figure, year label and city/amount hook preserved. Title/OG/Twitter
+// only - the on-page H1 and article content keep the full headline.
+const SEO_TITLE_TRIMS: Record<string, string> = {
+  "/banking/hidden-bank-card-fees-abroad-2027": "Hidden Card Fees Abroad in 2027: ATM, FX & Conversion Costs",
+  "/blog/social-security-cola-2027-how-much-extra": "Social Security COLA 2027: What the 3.6% ($75) Raise Leaves You",
+  "/education/student-loan-repayment-vs-salary-2027": "Student Loan vs Salary in 2027: How Much Take-Home Pay It Takes",
+  "/health/healthcare-cost-by-country-2027": "Healthcare Costs 2027: London, Berlin, Dubai, Toronto, Sydney",
+  "/saving/sinking-funds-and-high-yield-savings-2027": "Sinking Funds & High-Yield Savings 2027: Plan Irregular Costs",
+  "/blog/minimum-wage-2027-by-state-january-1-raises": "Minimum Wage 2027 by State: 16 January 1 Raises & Your Pay",
+  "/blog/christmas-money-gifts-how-much-cash-fits-your-salary-2027": "Christmas Cash Gifts 2027: Fit Your Salary, Save January",
+  "/jobs/seasonal-christmas-jobs-that-turn-permanent-january-2027": "Seasonal Christmas Jobs Turning Permanent in January 2027",
+  "/business/starting-a-business-texas-vs-california-2027": "Starting a Business: Texas vs California 2027 Tax & Rent",
+  "/tax/2027-tax-brackets-january-paycheck": "2027 Tax Brackets: January Paycheck, 22% Line & FICA",
+  "/blog/dividends-as-percent-of-salary-2027": "Dividends vs Salary 2027: Investing to Replace a Week of Pay",
+  "/blog/spain-minimum-wage-2027-1286-euros-january-pay": "Spain Minimum Wage 2027: €1,286/mo, €18,004/yr, January Pay",
+  "/tax/expat-tax-breaks-2027-30-percent-ruling": "Expat Tax Breaks 2027: Netherlands 30% Ruling vs Zero Tax",
+  "/budgeting/last-10-days-before-christmas-no-debt-spending-cap-2026": "Last 10 Days Before Christmas 2026: A No-Debt Spending Cap",
+  "/debt/credit-card-minimum-payment-trap-avalanche-vs-snowball-2027": "Credit Card Minimum Payment Trap 2027: Avalanche vs Snowball",
+  "/family/uk-energy-price-cap-january-2027-household-bills-salary": "UK Energy Price Cap +26% Jan 2027: £2,166 & a London Salary",
+  "/money-tips/last-5-days-christmas-bnpl-january-trap-2027": "Last 5 Days Before Christmas: Beat the BNPL January Trap 2027",
+  "/blog/bank-of-england-holds-ecb-raises-london-berlin-salary-2027": "Bank of England 4%, ECB 2.75%: London vs Berlin Salary 2027",
+  "/banking": "Banking & Money Guides 2027: Fees, Currency, Sending Home",
+  "/budgeting": "Budgeting Guides 2027: Budgets That Work on Take-Home Pay",
+  "/debt/christmas-card-debt-payoff-date-22-36-apr-2027": "Christmas Card Debt 2027: Payoff Date at 22.36% APR",
+  "/banking/banking-and-currency-conversion-basics-2027": "Banking Basics 2027: Fees, Currency Conversion, Sending Home",
+  "/reports/global-salary-worth-index": "Global Salary Worth Index 2026: Disposable Income by Metro",
+  "/nl/guides/amsterdam-75k": "Amsterdam €75.000 bruto: €4.298–€5.210 netto (30%-regeling)",
+  "/blog/us-wages-3-percent-prices-37-salary-2027": "US Wages +3.0%, Prices +3.7%: The Gap in Your 2027 Salary",
+  "/business/best-business-to-start-dubai-vs-london-2027": "Best Business to Start 2027: Dubai vs London Tax & Setup",
+  "/debt/how-much-does-debt-really-cost-2027": "How Much Does Debt Really Cost in 2027? Cards, Loans, Math",
+  "/health/enroll-by-dec-15-fsa-hsa-deadlines-2027": "Dec 15 Deadline: Jan 1 Cover 2027 & FSA Money Expiry",
+  "/blog/am-i-behind-financially-for-my-age-2027": "Am I Behind Financially at My Age in 2027? 30, 40 & 50",
+  "/budgeting/why-your-salary-runs-out-before-month-end-2027": "Paycheck to Paycheck in 2027: Why Salary Runs Out Early",
+  "/authors/james-carter": "James Carter — Business, Banking & Investing | LivWorthy",
+  "/blog/uk-christmas-seasonal-workers-check-your-pay-2027": "UK Seasonal Workers 2027: Check Your Pay Before January",
+  "/tax/uk-april-2027-pay-changes-living-wage-frozen-allowance": "UK April 2027 Pay: £13.21 Living Wage, £12,570 Frozen",
+  "/salary-vs-city/is-100k-still-good-in-2027-after-inflation": "Is $100K Still Good in 2027 After 3.7% Inflation? NYC Math",
+  "/retirement/401k-employer-match-and-vesting-2027": "401(k) Match & Vesting 2027: Free Money People Leave Behind",
+  "/authors/emily-carter": "Emily Carter — Rent, Living Costs & Family | LivWorthy",
+  "/blog/christmas-holiday-debt-january-payoff-plan-2027": "Christmas Holiday Debt 2027: January Plan for a $1,240 Balance",
+  "/blog/keep-christmas-off-your-credit-card-paycheck-hack-2027": "Keep Christmas Off Your Credit Card: Save About $394",
+  "/blog/is-100000-a-good-salary-in-2027": "Is $100,000 a Good Salary in 2027? Take-Home Pay & Rent",
+  "/jobs/ai-safe-jobs-ai-cannot-cover-2027": "AI-Safe Jobs in 2027: Hands-On Roles Ranked by Pay After Rent",
+  "/jobs/fastest-growing-jobs-2027-pay-and-rent": "Fastest-Growing Jobs 2027: Pay, Openings & Rent Reality",
+  "/investing/index-funds-vs-picking-stocks-2027": "Index Funds vs Picking Stocks 2027: What Your Salary Bets On",
+  "/travel/cost-of-moving-to-a-new-city-2027": "What Does Moving to a New City Cost in 2027? Itemized",
+  "/earn-money-online": "Earn Money Online 2027: Freelancing, Remote & Creator Jobs",
+  "/relocation": "Global Relocation: Cross-Border Salary & Living Costs",
+  "/blog/berlin-80000-salary-2027-january-changes": "Berlin on €80,000 in 2027: January Changes & What You Keep",
+  "/authors/michael-reed": "Michael Reed — Travel & City Guides | LivWorthy",
+  "/salary-vs-city/what-salary-do-you-need-in-each-city-2027": "Salary Needed in Each City 2027: Comfortable-Single Math",
+  "/debt": "Debt & Credit Guides 2027: True Cost of Borrowing, Payoff Math",
+  "/family": "Family Money Guides 2027: Cost of Kids & Childcare by City",
+  "/health/hdhp-vs-low-deductible-hsa-2027": "HDHP vs Low-Deductible + HSA 2027: Healthcare Cost From Pay",
+  "/education": "Education Money Guides 2027: Study Abroad & Student Budgets",
+  "/authors/daniel-brooks": "Daniel Brooks — Jobs & Earning Online | LivWorthy",
+  "/blog/canada-newcomer-toronto-salary-reality-2027": "Moving to Canada in 2027? Toronto Salary vs the PR Dream",
+  "/blog/dubai-tax-free-salary-not-cost-free": "Tax-Free Dubai, Not Cost-Free: What AED 300,000 Leaves You",
+  "/investing": "Investing Basics 2027: Start From Your Salary (Education)",
+  "/retirement/january-2027-social-security-cola-medicare-part-b": "January 2027 Social Security: 3.6% COLA Minus Medicare Part B",
+  "/family/cost-of-raising-a-family-by-city-2027": "What Does a Family Cost in 2027? Kids, Childcare, Rent by City",
+  "/jobs": "Jobs & Career Guides 2027: AI-Safe Jobs by Pay After Rent",
+  "/rent/january-rent-renewal-negotiate-move-or-absorb-2027": "January 2027 Rent Renewal: Negotiate, Move or Absorb +3.7%?",
+  "/salary-vs-city/same-salary-6-cities-ranked-by-savings-2027": "Same Paycheck in 6 Cities 2027, Ranked by What You Save",
+  "/money-tips/high-yield-savings-switch-2027": "2027 Savings Switch: $401/Year More per $10,000 Idle",
+};
+function seoTitle(t: string, canonicalUrl?: string): string {
+  if (canonicalUrl) {
+    const path = new URL(canonicalUrl).pathname.replace(/\/+$/, '') || '/';
+    const trimmed = SEO_TITLE_TRIMS[path];
+    if (trimmed) return trimmed;
+  }
   const clean = plainVisitorWords(t);
   return clean.length > 70 ? clean.replace(/\s*[|\u2014-]\s*LivWorthy$/i, '') : clean;
 }
@@ -2887,7 +2953,7 @@ function renderPageHtml(
   }
 
   // Replace Title
-  html = html.replace(/<title>.*?<\/title>/i, () => `<title>${escapeHtml(seoTitle(page.title))}</title>`);
+  html = html.replace(/<title>.*?<\/title>/i, () => `<title>${escapeHtml(seoTitle(page.title, page.canonicalUrl))}</title>`);
 
   // Replace Meta Description
   html = html.replace(
@@ -2961,7 +3027,7 @@ function renderPageHtml(
   // Replace Open Graph metadata dynamically
   html = html.replace(
     /<meta\s+property="og:title"\s+content=".*?"\s*\/?>/i,
-    () => `<meta property="og:title" content="${escapeHtml(seoTitle(page.title))}" />`
+    () => `<meta property="og:title" content="${escapeHtml(seoTitle(page.title, page.canonicalUrl))}" />`
   );
   html = html.replace(
     /<meta\s+property="og:description"\s+content=".*?"\s*\/?>/i,
@@ -3004,7 +3070,7 @@ function renderPageHtml(
   // Replace Twitter card metadata dynamically
   html = html.replace(
     /<meta\s+name="twitter:title"\s+content=".*?"\s*\/?>/i,
-    () => `<meta name="twitter:title" content="${escapeHtml(page.title)}" />`
+    () => `<meta name="twitter:title" content="${escapeHtml(seoTitle(page.title, page.canonicalUrl))}" />`
   );
   html = html.replace(
     /<meta\s+name="twitter:description"\s+content=".*?"\s*\/?>/i,
