@@ -581,7 +581,7 @@ ${homeCalculatorSliderHtml}
   const prerenderedHome = renderPageHtml(
     baseHtml,
     {
-      title: 'LivWorthy — Know what your income is really worth',
+      title: 'LivWorthy: Know what your income is really worth',
       description: 'Know what your income is really worth. Precision global income and living intelligence platform across 39 international markets.',
       canonicalUrl: `${BASE_URL}/`,
       robots: 'index, follow',

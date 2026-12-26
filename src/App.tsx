@@ -334,7 +334,7 @@ function AppContent() {
     const handlePopState = () => {
       syncStateFromUrl();
       if (typeof document !== 'undefined') {
-        const title = TAB_TITLES[activeTab] || 'LivWorthy — Know what your income is really worth';
+        const title = TAB_TITLES[activeTab] || 'LivWorthy: Know what your income is really worth';
         document.title = title;
         trackPageView(window.location.pathname, title);
       }
