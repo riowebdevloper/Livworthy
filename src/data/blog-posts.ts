@@ -1811,7 +1811,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "bullets": [
         "Step 1 — Compare federal withholding on your first January payslip with December's. A small drop is expected; a jump means your W-4 or payroll table needs a look. Tip: our [W-4 withholding guide](/money-tips/tax-withholding-w4-refund-trap-2027) shows the refund-trap math.",
         "Step 2 — If you earn above $184,500, expect Social Security tax to run about $483.60 longer into the year before it stops at the cap.",
-        "Step 3 — Decide on the extra $1,000 of 401(k) room now, while it can spread over every paycheck. Check the employer match first — that is the only guaranteed return on the page.",
+        "Step 3 — Decide on the extra $1,000 of 401(k) room now, while it can spread over every paycheck. Check the employer match first — that match is money your employer adds on top of your own contribution, subject to the plan rules.",
         "Step 4 — If your filing status, second job or side income changed, update your W-4 in January, not at tax time."
       ]
     },

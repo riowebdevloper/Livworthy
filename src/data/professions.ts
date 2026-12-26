@@ -57,9 +57,9 @@ export const PROFESSIONS: ProfessionProfile[] = [
     p75Annual: 112350,
     meanAnnual: 101420,
     employment: 3465400,
-    wageSourceUrl: 'http://www.bls.gov/ooh/Healthcare/Registered-nurses.htm',
+    wageSourceUrl: 'https://www.bls.gov/ooh/Healthcare/Registered-nurses.htm',
     wageSourceName: 'BLS Occupational Outlook Handbook — Registered Nurses',
-    growth: { pct: 6, period: '2025–35', sourceUrl: 'http://www.bls.gov/ooh/Healthcare/Registered-nurses.htm' },
+    growth: { pct: 6, period: '2025–35', sourceUrl: 'https://www.bls.gov/ooh/Healthcare/Registered-nurses.htm' },
     hook: 'Hospital pay looks strong on paper — shift differentials, overtime and state licensing decide what it becomes in real life.',
     intro: [
       'Nursing is one of the few professions where the same licence can mean a comfortable life in one state and a tight one in another, because hospitals pay to local labour markets while rent follows local housing markets — and the two do not move together. The table below holds the salary constant at the national median so you can see the tax-and-rent side clearly; in practice, coastal and big-metro hospitals usually pay above the median precisely because their rent benchmarks are higher.',

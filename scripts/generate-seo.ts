@@ -1430,6 +1430,21 @@ ${homeCalculatorSliderHtml}
       continue;
     }
 
+    // (5) Localized tool pages (26 Dec 2026, AdSense low-value remediation):
+    // the 9 calculator shells in 13 locales render only ~49-250 words of
+    // templated text each and read as near-duplicates of each other. The
+    // English tool pages carry the full sourced explanation (758+ words)
+    // and stay indexable; localized shells stay live and usable for
+    // visitors, reversible noindex, follow, until each locale version
+    // carries its own full native explanation. Locale hubs and the
+    // promoted flagship guides above are untouched.
+    const localizedToolMatch = rel.match(/^(?:es|fr|ar|de|pt|hi|ur|zh|ja|nl|fi|ko|tr)\/(?:salary-worth|salary-needed|salary-after-tax|cost-of-living|compare|job-offers|budget-tracker|retirement-tracker|retire-abroad)\/index\.html$/);
+    if (localizedToolMatch) {
+      if (page.robots !== 'noindex, follow') stage4Demotions++;
+      page.robots = 'noindex, follow';
+      continue;
+    }
+
     // (4) Per-city tool pages: noindex, follow (main tool pages stay indexable).
     const pagePath = rel.replace(/\/index\.html$/, '');
     if (STAGE4_DEMOTED_CITY_TOOL_PATHS.has(pagePath)) {
@@ -1493,6 +1508,22 @@ ${homeCalculatorSliderHtml}
     console.log(`[Quality Gate] Demoted ${qualityGateDemotions} thin/unverified pages to noindex, follow to protect publisher trust.`);
   }
 
+  // Human-written feel (Nick, 25-26 Dec 2026): em dashes were the largest
+  // remaining AI tell (4,343 on indexable pages). Rendered titles, meta,
+  // body and schema use a comma instead; digit ranges read "5 to 10".
+  // Source content and figures are untouched, so this is fully reversible.
+  let emDashReplacements = 0;
+  const deDash = (text: string): string => text
+    .replace(/(\d) — (\d)/g, (_m, a, b) => { emDashReplacements++; return `${a} to ${b}`; })
+    .replace(/ — /g, () => { emDashReplacements++; return ', '; });
+  for (const page of pages) {
+    page.title = deDash(page.title);
+    page.description = deDash(page.description);
+    page.bodyContent = deDash(page.bodyContent);
+    if (typeof page.structuredData === 'string') page.structuredData = deDash(page.structuredData);
+  }
+  console.log(`[Humanize] Replaced ${emDashReplacements} rendered em dashes with commas/ranges.`);
+
   // Schema division (Nick, 13 Dec 2026): distribute the full keyword
   // schema by topic relevance across existing pages; homepage stays light.
   {
@@ -1540,7 +1571,9 @@ ${homeCalculatorSliderHtml}
       fs.mkdirSync(outDirPath, { recursive: true });
     }
 
-    const html = renderPageHtml(baseHtml, page, false, compiledCss, allCanonicalUrls);
+    const html = renderPageHtml(baseHtml, page, false, compiledCss, allCanonicalUrls)
+      .replace(/(\d) — (\d)/g, '$1 to $2')
+      .replace(/ — /g, ', ');
     fs.writeFileSync(outFilePath, html);
     generatedCount++;
   }
