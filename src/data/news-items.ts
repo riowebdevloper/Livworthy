@@ -25,6 +25,19 @@ export interface NewsItem {
 
 export const NEWS_ITEMS: NewsItem[] = [
 {
+  "id": "tokyo-core-inflation-31-december-2026-12-25",
+  "headline": "Tokyo core inflation rose to 3.1% in December, fastest since June 2025",
+  "date": "2026-12-25",
+  "summary": "Japan's Statistics Bureau reported on 25 December that core consumer prices in Tokyo's 23 wards, excluding fresh food, rose 3.1% in December 2026 from a year earlier, up from 2.8% in November. Energy costs rose 12.9%, and the measure excluding fresh food and energy rose 2.6%.",
+  "salaryAngle": "What it means for your salary: in Tokyo, a 2027 raise below 3.1% still loses buying power. Japan's real wages rose only 0.7% in October, so judge any offer on pay minus prices, not the headline percentage.",
+  "sourceName": "Japan Statistics Bureau, Tokyo CPI December 2026 preliminary (25 December 2026), via The Japan Times",
+  "sourceUrl": "https://www.japantimes.co.jp/business/2026/12/25/economy/tokyo-area-december-inflation/",
+  "internalLink": {
+    "label": "Check your take-home pay",
+    "url": "/salary-after-tax"
+  }
+},
+{
   "id": "us-pce-38-personal-income-november-2026-12-23",
   "headline": "US prices rose 3.8% in the year to November — income up 0.3%, saving rate 4.2%",
   "date": "2026-12-23",

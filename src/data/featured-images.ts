@@ -31,6 +31,14 @@ const img = (src: string, alt: string): FeaturedImage => ({
 
 /** Keyed by canonical path (no trailing slash, except the homepage '/'). */
 export const FEATURED_IMAGES: Record<string, FeaturedImage> = {
+  '/blog/is-60000-a-good-salary-in-2027': img(
+    'money-grocery.jpg',
+    'Groceries and everyday costs at home: is $60,000 a good salary in 2027, about $4,205 a month take-home single federal-only, about 6% below BLS median pay of $1,232 a week'
+  ),
+  '/blog/hsa-2027-how-much-per-paycheck': img(
+    'money-bank-fees.jpg',
+    'Checking bank and health statements at a desk: HSA 2027 limit $4,500 self-only or $9,000 family, about $173 or $346 per two-week paycheck, IRS Revenue Procedure 2026-24'
+  ),
   '/blog/is-75000-a-good-salary-in-2027': img(
     'money-grocery.jpg',
     'Groceries and everyday costs at home — is $75,000 a good salary in 2027: about $5,156 a month take-home single federal-only, about 17% above BLS median pay of $1,232 a week'

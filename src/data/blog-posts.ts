@@ -4581,6 +4581,376 @@ export const BLOG_POSTS: BlogPost[] = [
       ]
     }
   ]
+},
+{
+  "authorId": "sarah-mitchell",
+  "category": "Salary Basics",
+  "date": "2026-12-26",
+  "readingMinutes": 7,
+  "slug": "is-60000-a-good-salary-in-2027",
+  "title": "Is $60,000 a Good Salary in 2027? The Take-Home Test",
+  "description": "$60,000 sits just below median US full-time pay. Here is the 2027 take-home, the rent it can carry, and where it feels fine or tight.",
+  "excerpt": "A $60,000 salary can run a calm month or a tight one. The answer sits in three numbers: take-home pay, rent share, and what is left after both.",
+  "callout": {
+    "title": "The Paycheck Order",
+    "text": "First check the take-home, not the headline salary. Then keep rent near a share your paycheck can repeat. Then give savings a fixed per-paycheck amount before lifestyle spending expands."
+  },
+  "heroStats": [
+    {
+      "label": "Take-home, single, federal only",
+      "value": "About $4,205 a month",
+      "note": "2027 brackets, before state tax"
+    },
+    {
+      "label": "Median full-time pay",
+      "value": "$1,232 a week",
+      "note": "BLS, Q3 2026"
+    },
+    {
+      "label": "$60,000 versus the median",
+      "value": "About 6% below",
+      "note": "$1,154 a week before tax"
+    },
+    {
+      "label": "Rent at 30% of gross pay",
+      "value": "$1,500 a month",
+      "note": "About 36% of take-home"
+    }
+  ],
+  "related": [
+    {
+      "href": "/salary-after-tax",
+      "kind": "calculator",
+      "label": "Salary after tax calculator"
+    },
+    {
+      "href": "/tools/budget-calculator",
+      "kind": "calculator",
+      "label": "Budget calculator"
+    },
+    {
+      "href": "/blog/is-75000-a-good-salary-in-2027",
+      "kind": "guide",
+      "label": "Is $75,000 a good salary in 2027?"
+    },
+    {
+      "href": "/blog/emergency-fund-how-much-on-your-salary-2027",
+      "kind": "guide",
+      "label": "How much emergency fund do you really need?"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "In short: close to the middle, rent decides",
+      "paragraphs": [
+        "You see $60,000 on an offer letter and it sounds like proper money. Then rent, groceries and a car payment land in the same month, and you wonder where it went.",
+        "Short answer: $60,000 is a decent salary in 2027 for a single earner, close to the middle of US full-time pay, and it works well where rent stays near $1,100 to $1,500 a month. [Median weekly earnings for full-time workers were $1,232 in Q3 2026](https://www.bls.gov/news.release/wkyeng.htm) (BLS, 21 October 2026), about $64,064 a year. At $1,154 a week before tax, $60,000 sits about 6% below that middle point.",
+        "Long answer: the city and the household decide. The same salary can fund saving in a cheaper place and feel stretched in a high-rent one. That is not a personal failing. Save this page for your next payday or offer letter, because the rent table below is the part worth keeping."
+      ],
+      "bullets": [
+        "Take-home in our worked example: about $50,458 a year, or $4,205 a month, for a single filer in 2027 after federal income tax and payroll tax, before state tax.",
+        "Rent of $1,100 takes about 26% of that take-home. Rent of $1,500 takes about 36%. Rent of $1,750 takes about 42%, and saving gets hard.",
+        "At $28.85 an hour on a 40-hour week, $60,000 is solid full-time pay. It is not, by itself, a high-cost-city family budget.",
+        "Do not miss this: judge the offer by rent share and money left after rent, not by whether $60,000 sounds impressive."
+      ]
+    },
+    {
+      "heading": "Know before you decide: the tax maths, stated plainly",
+      "paragraphs": [
+        "Our example is one single filer, standard deduction, no retirement contributions, no credits and no state tax. For 2027 the single standard deduction is $16,600, so taxable income is $43,400. [The IRS set the 2027 brackets in Revenue Procedure 2026-35](https://taxschool.illinois.edu/post/new-2027-tax-rates-and-thresholds/), released 5 November 2026: 10% up to $12,800, then 12% up to $52,025.",
+        "That gives federal income tax of $4,952. Payroll tax at 7.65% of $60,000 adds $4,590. Together they take $9,542, leaving about $50,458 a year, $4,205 a month, or about $1,941 in a two-week paycheck. Your payslip will differ if you pay state tax, health premiums or retirement contributions.",
+        "Sensitivity matters. If your state took an illustrative 5% of gross pay, that is another $3,000 a year, and take-home falls to about $3,955 a month. In a no-income-tax state, the $4,205 figure is closer. Same salary, a $250 monthly gap, before rent even enters the picture. This is general information, not personal tax advice."
+      ]
+    },
+    {
+      "heading": "Step 1: Put rent against take-home, not gross pay",
+      "paragraphs": [
+        "Most rent rules use gross pay because landlords do. Your bank account uses take-home. Both views help, but the second one tells you whether the month works.",
+        "**The number:** 30% of gross pay is $1,500 a month, which sounds safe until you see it is about 36% of $4,205 take-home, leaving about $2,705 for everything else. At $1,100 rent, about 26% of take-home, you keep about $3,105 after rent. At $1,750, about 42%, you keep about $2,455 and every other bill has to be lean. **Tip:** before signing, write rent as a share of take-home on the listing itself. Fits if: rent is $1,500 or less and other fixed costs are modest. Skip if: rent alone passes 40% of take-home and you also carry car or card payments."
+      ],
+      "image": {
+        "src": "/images/featured/money-grocery.jpg",
+        "alt": "Groceries and everyday costs at home",
+        "caption": "Rent first, then the rest of real life has to fit what is left."
+      }
+    },
+    {
+      "heading": "Step 2: Give the month a simple split",
+      "paragraphs": [
+        "A rough 50/30/20 split is a starting frame, not a law: half of take-home for needs, 30% for wants, 20% for saving and extra debt payments. On $4,205, that is about $2,102 for needs, $1,261 for wants and $841 for saving.",
+        "**The number:** with $1,100 rent, needs leave about $1,002 for utilities, groceries, transport and insurance before the frame breaks. Workable in many places. With $1,500 rent, only about $602 remains inside the needs half, so something else has to give. **Tip:** if your split is 60/25/15 for a while, that still beats no split at all. Fits if: you want one page to test an offer against. Skip if: your costs are unusual, such as supporting family on one income. Use your real fixed costs instead. Our [budget calculator](/tools/budget-calculator) runs your own split in minutes."
+      ]
+    },
+    {
+      "heading": "Step 3: Check what saving this salary can really carry",
+      "paragraphs": [
+        "Decent pay should leave a path to a cushion. If essentials run about $2,800 a month, a three-month emergency fund is $8,400. Saving $350 a month reaches it in 24 months, ignoring interest.",
+        "**The number:** $350 is about 8% of take-home here. The full 2027 HSA limit of $4,500 for self-only coverage works out to $375 a month, covered in our [HSA per-paycheck guide](/blog/hsa-2027-how-much-per-paycheck). Many people on $60,000 can do one of those well, then add the other. **Tip:** claim any full employer retirement match first, because that match is part of your pay. Fits if: rent is controlled and expensive debt is small. Skip if: card balances charge high interest. Clearing those usually comes before extra investing."
+      ]
+    },
+    {
+      "heading": "Step 4: Compare cities in their own currency, honestly",
+      "paragraphs": [
+        "Readers often ask whether $60,000 would feel the same in London, Toronto or Berlin. It would not, and mixing currencies hides why. Salaries, tax and rent all change together, so compare each city in its own money.",
+        "**The number:** our verified flagship one-bedroom rents are £1,774 a month in London, AED 7,292 in Dubai, CA$2,382 in Toronto, A$3,033 in Sydney and €854 in Berlin. Berlin rent is far lower in local terms, which is why a smaller euro salary can still leave room. London rent is heavy enough that even strong pay feels pressed. **Tip:** when comparing offers across countries, compare rent share of local take-home, never the converted salary alone. Fits if: relocation is on the table. Skip if: you are staying put. Your own rent share is the only comparison that pays your bills."
+      ]
+    },
+    {
+      "heading": "The comparison: where $60,000 feels good, fine or tight",
+      "paragraphs": [
+        "Criteria first: rent share of take-home, money left after rent, and room to save at least $350 a month. The table uses our $4,205 federal-only take-home, so add your state tax before using it for a real decision.",
+        "Break-even line: saving $350 a month while keeping needs near half of take-home gets realistic around $1,100 rent, and strained past $1,500. Above $1,750, $60,000 needs a roommate, a second income, or very low other costs to feel comfortable. Compare the next rung up in our [$75,000 salary test](/blog/is-75000-a-good-salary-in-2027)."
+      ],
+      "table": {
+        "headers": [
+          "Monthly rent",
+          "Share of take-home",
+          "Left after rent",
+          "How it tends to feel"
+        ],
+        "rows": [
+          [
+            "$950",
+            "About 23%",
+            "$3,255",
+            "Comfortable; saving has room"
+          ],
+          [
+            "$1,100",
+            "About 26%",
+            "$3,105",
+            "Good; the balanced case"
+          ],
+          [
+            "$1,500",
+            "About 36%",
+            "$2,705",
+            "Fine if other costs stay lean"
+          ],
+          [
+            "$1,750",
+            "About 42%",
+            "$2,455",
+            "Tight; saving competes with bills"
+          ],
+          [
+            "$2,100",
+            "About 50%",
+            "$2,105",
+            "Very tight on one income"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Lesser-known options that change the answer",
+      "paragraphs": [
+        "Three quiet levers. First, a roommate or a slightly longer commute can cut rent by $300 or more, which is like a raise you keep in full. Second, pre-tax retirement contributions lower taxable income, so the payslip drop is smaller than the amount saved. Third, negotiating one work-from-home day can cut transport and food costs without touching the salary at all.",
+        "Caveats, plainly: cheaper rent far from work can hand the saving back in fuel and time, pre-tax saving still reduces cash today, and remote days depend on the job. None of these changes whether $60,000 is decent pay. They change how much of it you get to keep."
+      ]
+    },
+    {
+      "heading": "Common mistakes, and what each one costs",
+      "paragraphs": [
+        "Judging by gross pay is the big one: $5,000 a month before tax is really about $4,205 after federal and payroll tax in our example, a $795 gap. Budgeting on the bigger number builds a shortfall into every month.",
+        "Taking the $1,750 apartment because a landlord approved it is next. Approval often checks gross income, not whether saving survives. And comparing your salary to social media numbers, with no city or household size attached, mostly manufactures worry. Our [salary after tax calculator](/salary-after-tax) and [emergency fund guide](/blog/emergency-fund-how-much-on-your-salary-2027) turn your exact pay and rent into the two numbers that matter."
+      ]
+    },
+    {
+      "heading": "Frequently asked questions",
+      "paragraphs": [
+        "What if I support a family on $60,000? Then rent share matters even more, and the comfortable line moves down. Many families make it work with lower rent, one car, or a second part-time income. The salary is not failing you; the fixed costs are the squeeze.",
+        "Is $60,000 good for a first job? Yes, strongly so. It is only about 6% below median full-time pay for workers of all ages (BLS, Q3 2026), so early-career earners there are near the middle already, even if a high-rent city hides it.",
+        "How much raise keeps me level in 2027? Prices rose 3.8% in the year to November 2026 (BEA, 23 December 2026), so holding buying power on $60,000 takes about $62,280. Anything above that is a real gain.",
+        "What is the next small step? Write down your take-home, your rent, and the share. If rent is near 26% of take-home, $60,000 is working. If it is past 42%, fix housing or fixed costs first. Not there yet is fine, one number at a time."
+      ]
+    }
+  ]
+},
+{
+  "authorId": "james-carter",
+  "category": "Saving",
+  "date": "2026-12-26",
+  "readingMinutes": 7,
+  "slug": "hsa-2027-how-much-per-paycheck",
+  "title": "HSA 2027: How Much Per Paycheck to Hit the Limit?",
+  "description": "The 2027 HSA limit is $4,500 self-only or $9,000 family. Here is the per-paycheck amount, the employer trap, and the tax saving in plain words.",
+  "excerpt": "January resets your deductible, and the HSA is the account built for that bill. The only real question is how much to set aside each paycheck.",
+  "callout": {
+    "title": "The Paycheck Order",
+    "text": "First confirm your plan is HSA-eligible. Then subtract any employer contribution from the limit. Then divide what is left by your remaining paychecks and set that amount once."
+  },
+  "heroStats": [
+    {
+      "label": "2027 limit, self-only",
+      "value": "$4,500 a year",
+      "note": "About $173 per biweekly paycheck"
+    },
+    {
+      "label": "2027 limit, family",
+      "value": "$9,000 a year",
+      "note": "About $346 per biweekly paycheck"
+    },
+    {
+      "label": "Monthly equivalent",
+      "value": "$375 or $750",
+      "note": "Self-only or family, over 12 months"
+    },
+    {
+      "label": "Extra at 55 or older",
+      "value": "$1,000 more",
+      "note": "Into your own HSA"
+    }
+  ],
+  "related": [
+    {
+      "href": "/salary-after-tax",
+      "kind": "calculator",
+      "label": "Salary after tax calculator"
+    },
+    {
+      "href": "/tools/budget-calculator",
+      "kind": "calculator",
+      "label": "Budget calculator"
+    },
+    {
+      "href": "/blog/roth-ira-2027-how-much-per-paycheck",
+      "kind": "guide",
+      "label": "Roth IRA 2027: how much per paycheck?"
+    },
+    {
+      "href": "/blog/is-60000-a-good-salary-in-2027",
+      "kind": "guide",
+      "label": "Is $60,000 a good salary in 2027?"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "In short: $173 a paycheck covers the self-only limit",
+      "paragraphs": [
+        "Open enrollment ends, January arrives, and the deductible resets to zero. One urgent-care visit later, the bill is yours until the deductible is met. That is the moment people wish they had funded the HSA.",
+        "Short answer: for 2027 you can put up to $4,500 into a health savings account with self-only high-deductible coverage, or $9,000 with family coverage. [The IRS set those limits in Revenue Procedure 2026-24](https://kpmg.com/kpmg-us/content/dam/kpmg/taxnewsflash/pdf/2026/05/26124.pdf), released 29 May 2026. Spread over 26 biweekly paychecks, that is about $173 or about $346 a paycheck.",
+        "Long answer: your own amount is usually lower, because employer contributions count toward the same limit. Start with the deductible you actually face, not the maximum. Save this page before your first January paycheck, because the per-paycheck table below is the part worth keeping."
+      ],
+      "bullets": [
+        "Self-only 2027: $4,500 a year is $375 a month, about $173 per biweekly paycheck, or about $87 at half the limit.",
+        "Family 2027: $9,000 a year is $750 a month, or about $346 per biweekly paycheck.",
+        "Age 55 or older: add $1,000, so $5,500 self-only is about $212 per biweekly paycheck.",
+        "Do not miss this: money your employer puts in counts toward your limit, so subtract it before you set your own amount."
+      ]
+    },
+    {
+      "heading": "Know before you decide: the plan has to qualify",
+      "paragraphs": [
+        "An HSA only works with a qualifying high-deductible health plan, often shortened to HDHP. For 2027 that plan must have a deductible of at least $1,750 for self-only coverage or $3,500 for family coverage (IRS Revenue Procedure 2026-24, 29 May 2026).",
+        "The same rule caps your yearly out-of-pocket costs, not counting premiums, at $8,700 self-only or $17,400 family for 2027. So the full $4,500 limit covers the minimum deductible about two and a half times over, but only about half of the worst-case out-of-pocket year.",
+        "One more check before January: some plans look like high-deductible plans but are not HSA-eligible, for example when a spouse's general-purpose flexible spending account covers you. The benefits team can confirm eligibility in one message, and that confirmation is worth more than any calculator. If you are not eligible, the same per-paycheck habit still works in a normal savings account, just without the tax saving. Assumptions, plainly: you stay eligible all year, and contributions are spread evenly. Join mid-year, change plans, or gain other coverage, and your allowed amount changes with your eligible months. This is general information, not personal tax or health advice. Check your plan documents for your exact deductible."
+      ]
+    },
+    {
+      "heading": "Step 1: Subtract the employer money first",
+      "paragraphs": [
+        "Many employers seed the HSA, sometimes a few hundred dollars, sometimes more. That money is welcome, and it uses up part of your limit before you add a cent.",
+        "**The number:** if your employer puts in $1,000 and you have self-only coverage, your own room is $3,500, which is about $135 per biweekly paycheck instead of $173. Setting $173 anyway would overshoot the limit by about $1,000 over the year. **Tip:** find the employer amount in your benefits summary before you touch the payroll election. Fits if: your employer contributes anything at all. Skip if: there is no employer contribution, then the full $173 figure is yours to use."
+      ],
+      "image": {
+        "src": "/images/featured/money-grocery.jpg",
+        "alt": "Everyday costs and planning at home",
+        "caption": "The deductible resets in January. The HSA is how you meet it calmly."
+      }
+    },
+    {
+      "heading": "Step 2: Pick a target you can repeat",
+      "paragraphs": [
+        "The limit is a ceiling, not a target. A sensible first goal is your deductible, then a buffer for prescriptions and dental work the plan does not cover.",
+        "**The number:** on a $60,000 salary, take-home is about $4,205 a month in our [salary test](/blog/is-60000-a-good-salary-in-2027). The full self-only amount, $375 a month, is about 9% of that take-home. Half the limit, about $87 a paycheck or $188 a month, still builds $2,250 in a year, above the $1,750 minimum deductible. **Tip:** set the amount for the day after payday so rent week never sees it. Fits if: cash flow is steady. Skip if: high-interest card debt is unpaid, because that interest usually costs more than the HSA saves."
+      ]
+    },
+    {
+      "heading": "Step 3: Understand the triple tax saving, simply",
+      "paragraphs": [
+        "People call the HSA triple tax-advantaged, which sounds like marketing. It is three plain facts. Money goes in before tax, it can grow without yearly tax, and it comes out tax-free when spent on eligible medical costs.",
+        "**The number:** through payroll, contributions usually avoid both income tax and the 7.65% payroll tax. In the 12% bracket, $4,500 saves about 19.65% in tax, roughly $884. In the 22% bracket, the saving is about 29.65%, roughly $1,334. Your state may treat HSAs differently, so check before counting that part. **Tip:** keep receipts for eligible costs, because the tax-free withdrawal depends on them. Fits if: you have real medical spending most years. Skip if: you would raid the account for non-medical costs, which can bring tax and penalties before age 65."
+      ]
+    },
+    {
+      "heading": "Step 4: Decide cash first, investing second",
+      "paragraphs": [
+        "Most HSAs let you keep cash for near-term bills and invest anything above a threshold. The order matters more than the fund choice.",
+        "**The number:** keeping one deductible in cash means about $1,750 set aside on a minimum-deductible self-only plan, or your plan's actual deductible if it is higher. Only money above that buffer is a candidate for investing, and only if you can leave it alone through a bad market year. **Tip:** rebuild the cash buffer after any big bill before adding more to investments. Fits if: your deductible is already covered in cash. Skip if: a January bill would force you to sell investments to pay it. Our [budget calculator](/tools/budget-calculator) helps place the HSA line inside the month."
+      ]
+    },
+    {
+      "heading": "The comparison: full limit, half limit, or deductible only",
+      "paragraphs": [
+        "Criteria first: yearly amount, per-paycheck cost, and whether the minimum deductible is covered. All three rows use self-only coverage and 26 paychecks, before any employer contribution.",
+        "Break-even line: past about $87 a paycheck you have covered a minimum deductible within the year, and every extra dollar is buffer or future medical money. The full $173 only earns its place once rent, match and expensive debt are handled. Compare the retirement side in our [Roth IRA per-paycheck guide](/blog/roth-ira-2027-how-much-per-paycheck)."
+      ],
+      "table": {
+        "headers": [
+          "Target",
+          "Per year",
+          "Per biweekly paycheck",
+          "What it covers"
+        ],
+        "rows": [
+          [
+            "Minimum deductible",
+            "$1,750",
+            "About $67",
+            "One deductible, nothing spare"
+          ],
+          [
+            "Half the limit",
+            "$2,250",
+            "About $87",
+            "Deductible plus a small buffer"
+          ],
+          [
+            "Full limit, self-only",
+            "$4,500",
+            "About $173",
+            "Deductible about 2.5 times over"
+          ],
+          [
+            "Full limit, family",
+            "$9,000",
+            "About $346",
+            "Family deductible about 2.5 times over"
+          ],
+          [
+            "Self-only at 55 or older",
+            "$5,500",
+            "About $212",
+            "Full limit plus the $1,000 extra"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Lesser-known options around the HSA",
+      "paragraphs": [
+        "Three quieter points. First, unused HSA money rolls over year to year, unlike most flexible spending accounts, so a healthy year builds next year's buffer. Second, the account is yours if you change jobs, even though new contributions need a qualifying plan. Third, contributions for 2027 can generally be made until the tax filing deadline in April 2028, so a slow start is recoverable.",
+        "Caveats, plainly: rollover does not help if you overshoot the limit, job changes can end eligibility mid-year, and deadline contributions must be labelled for the right tax year. None of these replaces the simple per-paycheck habit. They give it room to work."
+      ]
+    },
+    {
+      "heading": "Common mistakes, and what each one costs",
+      "paragraphs": [
+        "Forgetting the employer contribution is the expensive one: setting the full $173 while your employer adds $1,000 overshoots the self-only limit by about $1,000, and excess contributions need correcting with the provider. Two minutes in the benefits summary prevents it.",
+        "Waiting until December to fund it is another quiet cost. The same $4,500 spread from January is about $173 a paycheck, while starting with six paychecks left means about $750 a paycheck, which most budgets cannot absorb. Starting small in January keeps the choice open all year. Funding the HSA while carrying card debt at high interest is next, because the tax saving of about $884 on $4,500 rarely beats a year of card interest on the same money. And spending the HSA on non-medical costs before 65 can trigger tax plus a penalty. Our [salary after tax calculator](/salary-after-tax) shows what a payroll election does to take-home before you commit."
+      ]
+    },
+    {
+      "heading": "Frequently asked questions",
+      "paragraphs": [
+        "What if I can only manage $50 a paycheck? Start there. That is $1,300 a year, most of a minimum deductible, and raising it by $25 a paycheck each January adds $650 a year without one painful jump.",
+        "What if my spouse also has an HSA? With family coverage the $9,000 limit is shared between you, and each spouse's $1,000 catch-up at 55 or older must go into that spouse's own account. Agree the split before either of you sets an election.",
+        "What if I change jobs mid-year? Your allowed contribution follows your eligible months, so pause and recount before adding more. The money already in the account stays yours for eligible medical costs.",
+        "What is the next small step? Confirm the plan qualifies, subtract the employer amount, and set one per-paycheck figure this week. Not there yet is fine. Half the limit, repeated, beats a perfect plan never started."
+      ]
+    }
+  ]
 }
 ];
 
