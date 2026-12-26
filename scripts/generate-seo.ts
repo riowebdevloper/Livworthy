@@ -2087,7 +2087,7 @@ function createDirectoryPages(): SeoPage[] {
 
 function createTransparencyPages(): SeoPage[] {
   const pages: SeoPage[] = [];
-  const UPDATED = 'December 14, 2026';
+  const UPDATED = 'December 26, 2026';
   const link = 'text-[#167D75] underline font-medium';
   const trustLinks = `
         <div class="mt-10 pt-6 border-t border-[#DCE3E0] flex flex-wrap gap-4 text-sm font-semibold text-[#0D524D]">
@@ -2156,7 +2156,7 @@ function createTransparencyPages(): SeoPage[] {
 
         <section class="mt-8 space-y-4 text-sm text-[#334D4A] leading-relaxed">
           <h2 class="text-xl font-bold text-[#102A2E]">The editorial team</h2>
-          <p>Guides and articles carry a named byline from the LivWorthy Editorial Team, assigned by coverage area: <a href="/authors/sarah-mitchell" class="${link}">Sarah Mitchell</a> covers salary, tax and paychecks; <a href="/authors/emily-carter" class="${link}">Emily Carter</a> covers rent, cost of living and family money; <a href="/authors/daniel-brooks" class="${link}">Daniel Brooks</a> covers jobs, careers and earning money online; <a href="/authors/james-carter" class="${link}">James Carter</a> covers business, banking and investing basics; and <a href="/authors/michael-reed" class="${link}">Michael Reed</a> covers travel, relocation and city guides. Money Tips &amp; Hacks rotates across the team. Every article is reviewed by Nick Rio, founder and editor, before it publishes. Meet the team and see everything each author has written on the <a href="/authors" class="${link}">editorial team page</a>.</p>
+          <p>Guides and articles carry a named byline from the LivWorthy Editorial Team, assigned by coverage area: <a href="/authors/sarah-mitchell" class="${link}">Sarah Mitchell</a> covers salary, tax and paychecks; <a href="/authors/emily-carter" class="${link}">Emily Carter</a> covers rent, cost of living and family money; <a href="/authors/daniel-brooks" class="${link}">Daniel Brooks</a> covers jobs, careers and earning money online; <a href="/authors/james-carter" class="${link}">James Carter</a> covers business, banking and investing basics; and <a href="/authors/michael-reed" class="${link}">Michael Reed</a> covers travel, relocation and city guides. Money Tips &amp; Hacks rotates across the team. These team bylines are editorial pen names for the coverage areas, and the author pictures are illustrated avatars, not photographs; no invented degrees or credentials are attached to a byline. Every article is reviewed by Nick Rio, founder and editor, before it publishes. Meet the team and see everything each author has written on the <a href="/authors" class="${link}">editorial team page</a>.</p>
         </section>
 
         <section class="mt-8 space-y-4 text-sm text-[#334D4A] leading-relaxed">
@@ -2349,9 +2349,9 @@ function createTransparencyPages(): SeoPage[] {
           <h2 class="text-xl font-bold text-[#102A2E] mt-6">1. Evidentiary hierarchy &amp; primary sourcing</h2>
           <p>Every computation, statutory tax bracket and cost benchmark must trace to a verified source, linked at the exact figure or claim. We prioritise:</p>
           <ul class="list-disc pl-5 space-y-2">
-            <li><strong>Tier 1 — Statutory authorities:</strong> official revenue services and gazettes (for example IRS, HMRC, CRA, ATO, UAE FTA).</li>
-            <li><strong>Tier 2 — National statistics:</strong> official statistical agencies and housing authorities (for example BLS, ONS, Eurostat, HUD).</li>
-            <li><strong>Tier 3 — Labelled models:</strong> where direct statistics do not exist, LivWorthy modelled estimates are used only when labelled as estimates, with their basis stated.</li>
+            <li><strong>Official authorities:</strong> official revenue services and gazettes (for example IRS, HMRC, CRA, ATO, UAE FTA).</li>
+            <li><strong>National statistics:</strong> official statistical agencies and housing authorities (for example BLS, ONS, Eurostat, HUD).</li>
+            <li><strong>Labelled estimates:</strong> where direct statistics do not exist, LivWorthy modelled estimates are used only when labelled as estimates, with their basis stated.</li>
           </ul>
           <p>We do not fabricate figures. If a rule or benchmark cannot be verified for a jurisdiction, the page says so instead of filling the gap with a guess.</p>
 
@@ -2566,7 +2566,7 @@ function createTransparencyPages(): SeoPage[] {
             <li><strong>Essential storage</strong> remembers your language (the <span class="font-mono">lw-locale</span> cookie), your consent choice, and calculator preferences. This is needed for the site to work as you set it.</li>
             <li><strong>Google Analytics 4 and Google Tag Manager</strong> measure aggregate traffic and how guides and calculators are used, under Google Consent Mode: analytics storage is denied by default until you consent. Google may process usage data as described in its own privacy policy.</li>
             <li><strong>Microsoft Clarity</strong> provides pseudonymised, aggregated usage telemetry (such as heatmaps and session replay) to find usability problems. It loads only if you consent to analytics.</li>
-            <li><strong>Google AdSense and other advertising vendors:</strong> Google and other third parties use cookies to serve ads on LivWorthy based on your prior visits to this and other websites. Google's use of advertising cookies enables it and its partners to serve ads based on your visits to our site and/or other sites on the internet. Advertising storage and personalisation are denied by default until you consent where consent is required.</li>
+            <li><strong>Google AdSense and other advertising vendors:</strong> Google and other third parties use cookies to serve ads on LivWorthy based on your prior visits to this and other websites. Google's use of advertising cookies enables it and its partners to serve ads based on your visits to our site and/or other sites on the internet. Advertising storage and personalisation are denied by default until you consent where consent is required. In Google's wording: third-party vendors, including Google, use third-party cookies to serve ads based on a user's prior visits to this website or other websites, and Google's advertising cookies enable it and its partners to serve personalized ads to users based on their visit to this site and/or other sites on the internet.</li>
           </ul>
 
           <h2 class="text-xl font-bold text-[#102A2E] mt-6">3. Personalised vs non-personalised ads, and opting out</h2>
@@ -3769,6 +3769,7 @@ ${items
     { canonicalUrl: `${BASE_URL}/contact`, changefreq: 'monthly', priority: 0.7 },
     { canonicalUrl: `${BASE_URL}/founder`, changefreq: 'monthly', priority: 0.7 },
     { canonicalUrl: `${BASE_URL}/authors`, changefreq: 'monthly', priority: 0.6 },
+    { canonicalUrl: `${BASE_URL}/archive`, changefreq: 'monthly', priority: 0.4 },
     ...AUTHORS.map((a) => ({
       canonicalUrl: `${BASE_URL}/authors/${a.id}`,
       changefreq: 'weekly',

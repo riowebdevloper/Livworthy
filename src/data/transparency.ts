@@ -264,6 +264,15 @@ export const AUTHORITATIVE_SOURCES: SourceCitation[] = [
 
 export const CORRECTIONS_LOG = [
   {
+    id: 'corr-2026-002',
+    date: '2026-12-26',
+    jurisdiction: 'Global (labelling and wording)',
+    summary:
+      'New York City monthly basket labelling clarified everywhere it is reused: $3,801 a month is essentials only (rounded $3,800), and $4,321 a month is the full basket including dining and personal spending ($520); the two figures were previously easy to confuse. A sentence calling an employer retirement match a guaranteed return was removed: the match is employer-added money subject to plan rules, and invested money can fall in value. Thin localised calculator shells with only short templated text were taken out of search indexing until each language version carries its own full explanation; the calculators themselves stay live and usable.',
+    sourceReference: 'LivWorthy city basket data and editorial review, 26 Dec 2026; see methodology and editorial policy',
+    status: 'VERIFIED_AND_DEPLOYED',
+  },
+  {
     id: 'corr-2026-001',
     date: '2026-12-07',
     jurisdiction: 'Global (calculator data audit)',

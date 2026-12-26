@@ -186,7 +186,7 @@ function printablePage(baseUrl: string, p: Printable): SeoPage {
     title: `${p.title} — Free Paycheck Planner Printable | LivWorthy`,
     description: p.description,
     robots: 'index, follow',
-    featuredImage: { src: p.previewPath, width: 760, height: 984, alt: p.previewAlt },
+    featuredImage: { src: '/images/printables/paycheck-planner-og.jpg', width: 1200, height: 630, alt: p.previewAlt },
     bodyContent: wrapInArticleLayout(`/printables/${p.slug}`, inner),
     structuredData: {
       '@context': 'https://schema.org',
