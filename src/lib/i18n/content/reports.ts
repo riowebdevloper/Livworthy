@@ -22,7 +22,7 @@ export const LOCALIZED_REPORTS: Record<string, Record<string, LocalizedReportCon
         'New York City and London exhibit the highest cumulative tax-and-rent burden, absorbing over two-thirds of professional income.',
         'Toronto and Berlin provide moderate housing cost mitigation but face substantial statutory income tax schedules.',
       ],
-      methodology: 'All calculations utilize official 2026 statutory tax law published by national revenue authorities (IRS, HMRC, BMF, FTA) and empirical median 1-bedroom rental data.',
+      methodology: 'All calculations use official 2026 statutory tax law published by national revenue authorities (IRS, HMRC, BMF, FTA) and empirical median 1-bedroom rental data.',
       explanatoryText: 'Gross headline compensation is increasingly detached from living viability in top knowledge economies due to spatial rent divergence and fiscal bracket creep.',
       citationInstructions: 'LivWorthy (2026). Global Salary Worth Index: Cross-Border Net Income and Rent Burden Analysis (modeled baskets).',
       status: 'PUBLISHED',

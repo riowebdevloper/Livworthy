@@ -135,6 +135,10 @@
     <script>
       (function () {
         var loaded = false;
+        // AdSense Auto ads never load on no-content/dead-end screens
+        // (search, 404, thank-you, admin); analytics tags still load.
+        // Every other page keeps the loader exactly as before.
+        var noAdsPage = /^\/(search|404|thank-you|thanks|admin)(\/|$)/.test(window.location.pathname);
         function loadTags() {
           if (loaded) return;
           loaded = true;
@@ -143,6 +147,9 @@
             'https://www.googletagmanager.com/gtm.js?id=GTM-WRWRFQF8',
             'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9082698285506451'
           ];
+          if (noAdsPage) {
+            srcs = srcs.filter(function (src) { return src.indexOf('adsbygoogle') === -1; });
+          }
           srcs.forEach(function (src) {
             var s = document.createElement('script');
             s.async = true;

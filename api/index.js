@@ -3284,7 +3284,7 @@ var EVIDENCE_SOURCES = {
     organization: "NSW Department of Communities and Justice",
     sourceType: "Housing Market Registry",
     canonicalReference: "Rent and Sales Report, Greater Sydney median new bonds, Apr-Jun 2026 quarter",
-    url: "http://dcj.nsw.gov.au/about-us/families-and-communities-statistics/housing-rent-and-sales.html",
+    url: "https://dcj.nsw.gov.au/about-us/families-and-communities-statistics/housing-rent-and-sales.html",
     jurisdiction: "Australia / Sydney",
     reliabilityTier: "Tier 1",
     retrievedAt: "2026-12-11",

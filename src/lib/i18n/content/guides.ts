@@ -251,7 +251,7 @@ export const LOCALIZED_GUIDES: Record<string, Record<string, LocalizedGuideConte
       directAnswer: 'Yes, £100,000 places you in the top 3% of UK income earners. Take-home pay is roughly £5,713/month (£68,557/year, 31.4% effective tax rate) after statutory 2026 HMRC tax and National Insurance, leaving approximately £2,500/month after central London rent and bills.',
       intro: 'Earning £100,000 in London unlocks a comfortable, affluent lifestyle, although it triggers the HMRC personal allowance taper (£1 lost for every £2 earned above £100k).',
       breakdownNarrative: 'At exactly £100,000, you retain the full £12,570 personal allowance. Total tax and NIC withholdings equal £31,443/year, providing £68,557 annual net pay (£5,713/month).',
-      recommendation: 'Utilize pension salary sacrifice schemes to lower your taxable earnings below £100,000 and avoid the effective 60% marginal tax trap.',
+      recommendation: 'Use pension salary sacrifice schemes to lower your taxable earnings below £100,000 and avoid the effective 60% marginal tax trap.',
       faq: [
         {
           question: 'What is the take-home pay on £100k in London?',

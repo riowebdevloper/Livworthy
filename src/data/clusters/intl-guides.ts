@@ -485,7 +485,7 @@ export const INTL_EXTENDED_CLUSTERS: Record<string, SeoLandingPage> = {
         h2: 'How much is AU$100K after tax in Melbourne?',
         paragraphs: [
           'Australia enforces federal individual income taxation administered by the Australian Taxation Office (ATO), with no separate state personal income tax.',
-          'Under FY2026–27 ATO resident rates, on AU$100,000: The tax-free threshold covers the first $18,200. Tax on earnings between $18,201 and $45,000 (at 15%) is $4,020; earnings between $45,001 and $100,000 (at 30%) incur $16,500. Adding the 2% Medicare levy ($2,000) gives total statutory deductions of AU$22,520 (22.5% effective rate), leaving AU$77,480 in net annual pay (AU$6,457 monthly). The Medicare Levy Surcharge is excluded on the assumption of appropriate private hospital cover. Additionally, employers pay mandatory 12% superannuation on top of this wage.',
+          'Under FY2026–27 ATO resident rates, on AU$100,000: The tax-free threshold covers the first $18,200. Tax on earnings between $18,201 and $45,000 (at 15%) is $4,020; earnings between $45,001 and $100,000 (at 30%) incur $16,500. Adding the 2% Medicare levy ($2,000) gives total statutory deductions of AU$22,520 (22.5% effective rate), leaving AU$77,480 in net annual pay (AU$6,457 monthly). The Medicare Levy Surcharge is excluded on the assumption of appropriate private hospital cover. Employers also pay mandatory 12% superannuation on top of this wage.',
         ],
       },
       {

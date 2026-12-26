@@ -578,7 +578,9 @@ ${homeCalculatorSliderHtml}
   `;
 
   // Update dist/index.html with pre-rendered homepage body and inlined critical CSS
-  const prerenderedHome = renderPageHtml(
+  // (humanizeEmDashes: the homepage render bypassed the page-field pass,
+  // which is why its spaced em dashes survived the 26 Dec cleanup.)
+  const prerenderedHome = humanizeEmDashes(renderPageHtml(
     baseHtml,
     {
       title: 'LivWorthy: Know what your income is really worth',
@@ -590,7 +592,7 @@ ${homeCalculatorSliderHtml}
     },
     true,
     compiledCss
-  );
+  ));
   fs.writeFileSync(templatePath, prerenderedHome);
 
   // 2. Transparency & E-E-A-T Institutional Pages
@@ -1510,12 +1512,15 @@ ${homeCalculatorSliderHtml}
 
   // Human-written feel (Nick, 25-26 Dec 2026): em dashes were the largest
   // remaining AI tell (4,343 on indexable pages). Rendered titles, meta,
-  // body and schema use a comma instead; digit ranges read "5 to 10".
-  // Source content and figures are untouched, so this is fully reversible.
+  // body and schema use a comma instead; plain ranges read "5 to 10".
+  // humanizeEmDashes also covers the unspaced forms that survived the
+  // first pass; CJK double dashes stay. Fully reversible at render.
   let emDashReplacements = 0;
-  const deDash = (text: string): string => text
-    .replace(/(\d) — (\d)/g, (_m, a, b) => { emDashReplacements++; return `${a} to ${b}`; })
-    .replace(/ — /g, () => { emDashReplacements++; return ', '; });
+  const deDash = (text: string): string => {
+    const out = humanizeEmDashes(text);
+    emDashReplacements += (text.match(/—/g) || []).length - (out.match(/—/g) || []).length;
+    return out;
+  };
   for (const page of pages) {
     page.title = deDash(page.title);
     page.description = deDash(page.description);
@@ -1571,9 +1576,13 @@ ${homeCalculatorSliderHtml}
       fs.mkdirSync(outDirPath, { recursive: true });
     }
 
-    const html = renderPageHtml(baseHtml, page, false, compiledCss, allCanonicalUrls)
-      .replace(/(\d) — (\d)/g, '$1 to $2')
-      .replace(/ — /g, ', ');
+    let html = humanizeEmDashes(renderPageHtml(baseHtml, page, false, compiledCss, allCanonicalUrls));
+    // No AdSense Auto ads loader on the search (dead-end) page at all;
+    // the index.html runtime guard covers 404/thank-you/admin paths.
+    // Analytics tags and every other page keep the loader unchanged.
+    if (page.relativePath === 'search/index.html') {
+      html = html.replace(/^[^\n]*adsbygoogle[^\n]*\n/gm, '');
+    }
     fs.writeFileSync(outFilePath, html);
     generatedCount++;
   }
@@ -2324,7 +2333,7 @@ function createTransparencyPages(): SeoPage[] {
           <p>Calculations are a hard exception: <strong>all calculator math is performed by deterministic code</strong> operating on statutory tables and sourced benchmarks — never by a language model estimating numbers. ${PLATFORM_IDENTITY.zeroAiMathPolicy}</p>
 
           <h2 class="text-xl font-bold text-[#102A2E] mt-6">3. Bylines, the editorial team &amp; review</h2>
-          <p>Articles carry a named byline from the <a href="/authors" class="${link}">LivWorthy Editorial Team</a>, assigned by coverage area — salary and tax, rent and cost of living, jobs and earning online, business and banking, travel and relocation — with Money Tips &amp; Hacks rotating across the team. Author bios state coverage area and editorial role only; we do not attach invented degrees, years of experience or credentials to a byline. Whatever the byline, the review step is the same: figures are checked against the primary sources above and the piece is reviewed by the founder and editor, Nick Rio, before publication. The named editor accountable for corrections remains Nick Rio.</p>
+          <p>Articles carry a named byline from the <a href="/authors" class="${link}">LivWorthy Editorial Team</a>, assigned by coverage area — salary and tax, rent and cost of living, jobs and earning online, business and banking, travel and relocation — with Money Tips &amp; Hacks rotating across the team. These team bylines are editorial pen names for the coverage areas, and the author pictures are illustrated avatars, not photographs. Author bios state coverage area and editorial role only; we do not attach invented degrees, years of experience or credentials to a byline. Whatever the byline, the review step is the same: figures are checked against the primary sources above and the piece is reviewed by the founder and editor, Nick Rio, before publication. The named editor accountable for corrections remains Nick Rio.</p>
 
           <h2 class="text-xl font-bold text-[#102A2E] mt-6">4. Commercial independence &amp; sponsored content</h2>
           <p>LivWorthy runs advertising (including Google AdSense) and may use disclosed affiliate links, as explained in <a href="/how-we-make-money" class="${link}">how we make money</a>. Advertisers and affiliate partners have no input into calculator logic, tax schedules, rankings or guide conclusions.</p>
@@ -2530,7 +2539,7 @@ function createTransparencyPages(): SeoPage[] {
             <li><strong>Essential storage</strong> remembers your language (the <span class="font-mono">lw-locale</span> cookie), your consent choice, and calculator preferences. This is needed for the site to work as you set it.</li>
             <li><strong>Google Analytics 4 and Google Tag Manager</strong> measure aggregate traffic and how guides and calculators are used, under Google Consent Mode: analytics storage is denied by default until you consent. Google may process usage data as described in its own privacy policy.</li>
             <li><strong>Microsoft Clarity</strong> provides pseudonymised, aggregated usage telemetry (such as heatmaps and session replay) to find usability problems. It loads only if you consent to analytics.</li>
-            <li><strong>Google AdSense and other advertising vendors:</strong> third-party vendors, including Google, use cookies to serve ads on LivWorthy based on your prior visits to this and other websites. Google's use of advertising cookies enables it and its partners to serve ads based on your visits to our site and/or other sites on the internet. Advertising storage and personalisation are denied by default until you consent where consent is required.</li>
+            <li><strong>Google AdSense and other advertising vendors:</strong> Google and other third parties use cookies to serve ads on LivWorthy based on your prior visits to this and other websites. Google's use of advertising cookies enables it and its partners to serve ads based on your visits to our site and/or other sites on the internet. Advertising storage and personalisation are denied by default until you consent where consent is required.</li>
           </ul>
 
           <h2 class="text-xl font-bold text-[#102A2E] mt-6">3. Personalised vs non-personalised ads, and opting out</h2>
@@ -2911,6 +2920,21 @@ const SEO_TITLE_TRIMS: Record<string, string> = {
   "/salary-vs-city/same-salary-6-cities-ranked-by-savings-2027": "Same Paycheck in 6 Cities 2027, Ranked by What You Save",
   "/money-tips/high-yield-savings-switch-2027": "2027 Savings Switch: $401/Year More per $10,000 Idle",
 };
+/**
+ * Human-written feel (Nick, 25-26 Dec 2026): rendered em dashes become
+ * commas; plain small-number ranges read "5 to 10". Covers spaced,
+ * unspaced and one-side-spaced forms in Latin-script text. CJK double
+ * dashes (——) and standalone table-cell dashes are left alone, as are
+ * money/percent figures ("$2,729 — 46%" must never read "to 46%").
+ * Source content and figures are untouched, so this is reversible.
+ */
+function humanizeEmDashes(text: string): string {
+  return text
+    .replace(/(?<![\w$€£¥₹,.])(\d{1,3}) ?— ?(\d{1,3})(?![\w%.,])/g, '$1 to $2')
+    .replace(/ —,/g, ',')
+    .replace(/ — /g, ', ')
+    .replace(/(?<=[A-Za-zÀ-ÖØ-öø-ÿĀ-ſ0-9)%]) ?— ?(?=[A-Za-zÀ-ÖØ-öø-ÿĀ-ſ0-9(€$£¥₹])/g, ', ');
+}
 function seoTitle(t: string, canonicalUrl?: string): string {
   if (canonicalUrl) {
     const path = new URL(canonicalUrl).pathname.replace(/\/+$/, '') || '/';
