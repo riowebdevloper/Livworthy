@@ -13,6 +13,10 @@
     "Examples assume single professionals renting 1-bedroom apartments at benchmark basket rents in destination urban centers.",
     "Considers first-year relocation friction including visa processing, security deposits, and international transit."
   ],
+  "howToRead": [
+    "Each row answers one narrow question: roughly what gross salary in the destination city leaves a single renter about as well off as the stated gross in the origin city? A negative gap, such as San Francisco to Austin, means the break-even gross is lower, because state tax disappears and typical rent is far lower. A positive gap means you need higher gross just to stand still.",
+    "Treat the numbers as orientation, not a quote. These examples are set by LivWorthy for illustration, not produced by an inverse solver, and percentages across two currencies are not adjusted for exchange-rate moves. They assume one adult in a one-bedroom home at typical rent. A family home, private schooling, a partner without work permission or a mortgage kept at home can all change the answer, and first-year costs such as visas and deposits sit on top. For a decision, model your exact offer and rent in the calculators."
+  ],
   "primarySources": [
     {
       "name": "LivWorthy methodology (illustrative examples)",

@@ -15,6 +15,10 @@ export interface EmpiricalReportMetadata {
   lastUpdated: string;
   citationString: string;
   methodologyNotes: string[];
+  /** Reader guidance added 26 Dec 2026 for the three thinnest reports:
+   * how to read the table and what it does not claim. Written only from
+   * the report's own data and methodology notes. */
+  howToRead?: string[];
   primarySources: { name: string; url: string; jurisdiction: string }[];
   summaryInsights: string[];
   tableHeaders: string[];
@@ -279,6 +283,10 @@ export function getSalaryToRentIndexReport(): EmpiricalReportMetadata {
       'Income baselines are illustrative gross salaries chosen for comparison; they are not measured median earnings and should not be quoted as medians.',
       'Rent burden threshold: Below 30% is considered financially sound; 30–40% is moderate; above 40% represents significant housing cost distress.',
     ],
+    howToRead: [
+      'Read each row from left to right. The gross salary is an illustrative example, not a measured median for that city. Net monthly pay is what remains after 2026 tax and social contributions for a single filer. The ratio divides typical one-bedroom rent by net pay, not gross pay, which is why these percentages look higher than rent shares that divide by gross income.',
+      'Tier labels are a reading aid, not a verdict. Below 30% usually leaves room to save. Between 30% and 40%, rent works only if other spending stays controlled. Above 40%, a single renter has little margin for debt, family costs or a rent rise. Limits matter too: the table prices one adult in a one-bedroom home, excludes deposits and moving costs, and rent lines come from different official series by city. Compare pressure across cities here, then run your own salary and rent in the calculators.',
+    ],
     primarySources: [
       { name: 'U.S. Department of Housing and Urban Development (HUD FMR FY2027)', url: 'https://www.huduser.gov/portal/datasets/fmr.html', jurisdiction: 'United States' },
       { name: 'UK Valuation Office Agency / ONS', url: 'https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/priceindexofprivaterentsukmonthlypricestatistics', jurisdiction: 'United Kingdom' },
@@ -344,6 +352,10 @@ export function getRelocationSalaryGapReport(): EmpiricalReportMetadata {
       'Corridor figures are illustrative examples set by LivWorthy for orientation; they are not computed by an inverse solver and percentages across currencies are not FX-adjusted. Use the calculators for a computed comparison.',
       'Examples assume single professionals renting 1-bedroom apartments at benchmark basket rents in destination urban centers.',
       'Considers first-year relocation friction including visa processing, security deposits, and international transit.',
+    ],
+    howToRead: [
+      'Each row answers one narrow question: roughly what gross salary in the destination city leaves a single renter about as well off as the stated gross in the origin city? A negative gap, such as San Francisco to Austin, means the break-even gross is lower, because state tax disappears and typical rent is far lower. A positive gap means you need higher gross just to stand still.',
+      'Treat the numbers as orientation, not a quote. These examples are set by LivWorthy for illustration, not produced by an inverse solver, and percentages across two currencies are not adjusted for exchange-rate moves. They assume one adult in a one-bedroom home at typical rent. A family home, private schooling, a partner without work permission or a mortgage kept at home can all change the answer, and first-year costs such as visas and deposits sit on top. For a decision, model your exact offer and rent in the calculators.',
     ],
     primarySources: [
       { name: 'LivWorthy methodology (illustrative examples)', url: 'https://www.livworthy.com/methodology', jurisdiction: 'Global' },
@@ -430,6 +442,10 @@ export function getGlobalTakeHomePayReport(): EmpiricalReportMetadata {
       'Standardizes compensation to normalized $100,000 USD purchasing equivalence across local currencies.',
       'Models single filers under standard 2026 statutory rates including mandatory social security, health, and local resident taxes.',
       'Verified exclusively against official statutory revenue publications without estimation.',
+    ],
+    howToRead: [
+      'Every row starts from the same earning power: gross pay set at roughly the local-currency equivalent of 100,000 US dollars. The deduction column is the total effective rate after income tax and mandatory employee contributions for a single filer under 2026 rules. Retention is net take-home as a share of gross, so sorting by retention compares tax systems, not job markets or salary levels for your role.',
+      'Two caveats matter. The local gross figures are a normalisation for comparison, not typical salaries or a live exchange-rate conversion. And retention is not savings: rent and living costs are not deducted, so a high-retention city with expensive housing can leave less spare cash than a cheaper city. Basis matters too: Singapore uses the expatriate Employment Pass basis without CPF, while citizens and permanent residents pay employee CPF. Check city rent and everyday costs before judging an offer.',
     ],
     primarySources: [
       { name: 'IRS Rev. Proc. 2025-32', url: 'https://www.irs.gov', jurisdiction: 'United States' },

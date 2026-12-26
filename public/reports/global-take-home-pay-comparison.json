@@ -13,6 +13,10 @@
     "Models single filers under standard 2026 statutory rates including mandatory social security, health, and local resident taxes.",
     "Verified exclusively against official statutory revenue publications without estimation."
   ],
+  "howToRead": [
+    "Every row starts from the same earning power: gross pay set at roughly the local-currency equivalent of 100,000 US dollars. The deduction column is the total effective rate after income tax and mandatory employee contributions for a single filer under 2026 rules. Retention is net take-home as a share of gross, so sorting by retention compares tax systems, not job markets or salary levels for your role.",
+    "Two caveats matter. The local gross figures are a normalisation for comparison, not typical salaries or a live exchange-rate conversion. And retention is not savings: rent and living costs are not deducted, so a high-retention city with expensive housing can leave less spare cash than a cheaper city. Basis matters too: Singapore uses the expatriate Employment Pass basis without CPF, while citizens and permanent residents pay employee CPF. Check city rent and everyday costs before judging an offer."
+  ],
   "primarySources": [
     {
       "name": "IRS Rev. Proc. 2025-32",

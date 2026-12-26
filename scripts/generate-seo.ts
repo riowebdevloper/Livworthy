@@ -1281,6 +1281,13 @@ ${homeCalculatorSliderHtml}
           </div>
         </section>
 
+        ${g.deepDive ? `
+        <section class="mt-8">
+          <h2 class="text-lg font-bold text-[#102A2E] mb-3">${g.deepDive.heading}</h2>
+          ${g.deepDive.paragraphs.map((para) => `<p class="text-sm text-[#334D4A] leading-relaxed mb-3">${para}</p>`).join('')}
+        </section>
+        ` : ''}
+
         <section class="mt-8">
           <h2 class="text-lg font-bold text-[#102A2E] mb-3">Frequently asked questions</h2>
           ${renderFaqAccordion(
@@ -1781,6 +1788,25 @@ function createDirectoryPages(): SeoPage[] {
   const indexableStates = Object.values(VERIFIED_STATE_EDITORIAL)
     .filter((st) => statePageQualityGate(st).pass)
     .sort((a, b) => a.stateName.localeCompare(b.stateName));
+  // Summary of the existing worked examples (26 Dec 2026 enrichment):
+  // every figure is computed from the same state data the state pages
+  // use, so the hub can never drift from the pages it links to.
+  const stateExamples = indexableStates.map((st) => ({
+    st,
+    ex: computeStateWorkedExample(st),
+  }));
+  const usd0 = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
+  const byLeftAfterRent = [...stateExamples].sort(
+    (a, b) => b.ex.leftAfterRentMonthly - a.ex.leftAfterRentMonthly,
+  );
+  const byNetMonthly = [...stateExamples].sort((a, b) => b.ex.netMonthly - a.ex.netMonthly);
+  const byRentShare = [...stateExamples].sort(
+    (a, b) => b.ex.rentShareOfNetPct - a.ex.rentShareOfNetPct,
+  );
+  const statesSummaryHtml = `
+        <p class="text-base text-[#60706D] mt-3 leading-relaxed">
+          On the shared ${usd0(stateExamples[0].ex.gross)} example, monthly take-home pay across these ${indexableStates.length} states runs from ${usd0(byNetMonthly[byNetMonthly.length - 1].ex.netMonthly)} in ${byNetMonthly[byNetMonthly.length - 1].st.stateName} to ${usd0(byNetMonthly[0].ex.netMonthly)} in ${byNetMonthly[0].st.stateName}. Rent then reorders the table. After the typical one-bedroom rent in each state's main metro, ${byLeftAfterRent[0].st.stateName} leaves the most each month, ${usd0(byLeftAfterRent[0].ex.leftAfterRentMonthly)} after ${byLeftAfterRent[0].st.topMetro.name} rent of ${usd0(byLeftAfterRent[0].ex.rentMonthly)}, even though its state tax is not the lowest. At the other end, ${byLeftAfterRent[byLeftAfterRent.length - 1].st.stateName} leaves ${usd0(byLeftAfterRent[byLeftAfterRent.length - 1].ex.leftAfterRentMonthly)}, and ${byRentShare[0].st.stateName} rent takes the largest share of net pay at ${byRentShare[0].ex.rentShareOfNetPct.toFixed(1)}%. The lesson is simple: a low tax rate helps, but the rent in the city you actually move to usually decides what is left. Open any state below to see its full line-by-line example.
+        </p>`;
   const statesBody = `
     <article class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
       <nav aria-label="Breadcrumb" class="text-sm text-[#60706D] mb-6">
@@ -1795,6 +1821,7 @@ function createDirectoryPages(): SeoPage[] {
         <p class="text-base text-[#60706D] mt-3 leading-relaxed">
           The spread is wider than most people expect. Arizona taxes income at a flat 2.5% after a federal-aligned standard deduction, while Virginia's top 5.75% rate starts at just $17,000 of taxable income. Pennsylvania's headline 3.07% looks gentle until Philadelphia's 3.735% resident wage tax lands on top. Colorado replaced its flat tax with graduated brackets in 2027; North Carolina cut its flat rate to 3.49%; Georgia's scheduled cuts depend on revenue tests. None of that is visible in a gross salary offer — which is why every state page here starts from the same $75,000 example, applies 2027 federal parameters, and shows exactly what survives. Compare any two states side by side, then run your own offer through the <a href="/salary-after-tax" class="underline decoration-[#C7D8D4] underline-offset-2 hover:text-[#167D75]">salary-after-tax calculator</a> and check the <a href="/cities" class="underline decoration-[#C7D8D4] underline-offset-2 hover:text-[#167D75]">city pages</a> for the metro you are actually moving to.
         </p>
+        ${statesSummaryHtml}
       </div>
       ${facetNavHtml('Browse states by facet', [
         { label: 'State', links: indexableStates.map((st) => ({ label: st.stateName, href: `/states/${st.slug}` })) },

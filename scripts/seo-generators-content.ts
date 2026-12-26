@@ -1,4 +1,5 @@
 import { COUNTRIES, CITIES } from '../src/data/locations';
+import { CITY_COL_BENCHMARKS } from '../src/data/city-benchmarks';
 import { RELOCATION_CORRIDORS } from '../src/data/relocation-corridors';
 import { TRANSLATIONS, SUPPORTED_LOCALES, SupportedLocale, Tier1Locale, getDictionary } from '../src/lib/i18n';
 import { getLocalizedCityDisplayName } from '../src/lib/i18n/locations';
@@ -188,6 +189,58 @@ export function createRelocationPages(baseUrl: string): SeoPage[] {
     const countryA = cityA ? COUNTRIES[cityA.countryId] : undefined;
     const countryB = cityB ? COUNTRIES[cityB.countryId] : undefined;
 
+    // Worked salary-equivalence example (26 Dec 2026, AdSense thin-page
+    // enrichment). Every figure comes from the existing city data: the
+    // typical monthly basket in city-benchmarks.ts (1-bedroom rent,
+    // groceries, dining, utilities, internet, mobile, public transit,
+    // healthcare and moderate everyday spending for one adult) and the
+    // cost-of-living index in locations.ts. Totals are plain sums and
+    // shares of those lines, annualised by multiplying by 12. The two
+    // city totals are never converted at an exchange rate here, and any
+    // equivalence range in the corridor data stays labelled illustrative
+    // orientation, not an engine-computed result.
+    const basketOf = (cityId: string) => {
+      const b = CITY_COL_BENCHMARKS[cityId];
+      if (!b) return undefined;
+      const rent = b.rentBase['1-bedroom'];
+      const total =
+        rent +
+        b.groceriesPerAdult +
+        b.diningPerAdult +
+        b.baseUtilities +
+        b.internetMonthly +
+        b.mobilePerAdult +
+        b.publicTransitPerAdult +
+        b.healthcareSingle +
+        b.lifestyleBasePerAdult.moderate;
+      // Round once so the annual figure is exactly monthly x 12.
+      return { rent, total: Math.round(total), sourceDate: b.sourceDate, currency: b.currency };
+    };
+    const basketA = basketOf(corridor.fromCityId);
+    const basketB = basketOf(corridor.toCityId);
+    const money = (currency: string, amount: number) =>
+      `${currency} ${Math.round(amount).toLocaleString('en-US')}`;
+    const rentShare = (basket: { rent: number; total: number }) =>
+      Math.round((basket.rent / basket.total) * 100);
+    const originName = cityA?.name || corridor.fromCityId;
+    const destName = cityB?.name || corridor.toCityId;
+    const basketSentence = (
+      name: string,
+      basket: { rent: number; total: number; sourceDate: string; currency: string } | undefined,
+      colIndex: number | undefined,
+    ) =>
+      basket
+        ? `In ${name} it adds up to ${money(basket.currency, basket.total)} a month (${money(basket.currency, basket.total * 12)} a year), with rent at ${money(basket.currency, basket.rent)}, about ${rentShare(basket)}% of the basket (city data source date ${basket.sourceDate}).`
+        : `LivWorthy does not publish a typical monthly basket for ${name} yet, so no total is shown for that side. Its cost-of-living index is ${colIndex} where New York City is 100, and that index is the honest comparison available today.`;
+    const workedExampleHtml = `
+          <section class="p-6 bg-white border border-[#DCE3E0] rounded-2xl shadow-xs">
+            <h2 class="text-xl font-bold text-[#102A2E] mb-3">5. Worked Example: Same Life, Two Cities</h2>
+            <p class="mb-3">For one adult in a one-bedroom home, the typical monthly basket adds rent to groceries, dining, utilities, internet, mobile, transit, healthcare and moderate everyday spending. ${basketSentence(originName, basketA, cityA?.colIndexBase100NYC)} ${basketSentence(destName, basketB, cityB?.colIndexBase100NYC)}</p>
+            <p class="mb-3">A ${destName} offer matches your ${originName} life only if net pay covers the ${destName} basket and leaves the same monthly headroom you keep today. Compare net pay minus the basket on both sides, never gross against gross. Totals are not converted at an exchange rate; tax is usually the bigger swing. Any equivalence range below is illustrative orientation, not an engine-computed result and not adjusted for exchange-rate moves.</p>
+            <p>Year 1 costs more than a normal year. Deposit, rent in advance, visa and health charges, shipping and agent fees are one-off costs. Spread over twelve months they lift your true monthly cost above the basket, then vanish in year 2. ${basketB ? `One month of typical ${destName} rent is ${money(basketB.currency, basketB.rent)}, so a one-month deposit ties up that much before your first paycheck.` : ''} A signing bonus should cover one-offs first; if it must subsidise rent, recurring salary is probably too low. Judge the offer on a normal year 2 month.</p>
+          </section>
+    `;
+
     const corridorStructuredData = {
       '@context': 'https://schema.org',
       '@graph': [
@@ -292,6 +345,8 @@ export function createRelocationPages(baseUrl: string): SeoPage[] {
               ${corridor.year1TransitionFactors.map((f) => `<li>${escapeHtml(f)}</li>`).join('')}
             </ul>
           </section>
+
+          ${workedExampleHtml}
 
           <!-- Key Financial Questions (FAQ) -->
           ${
@@ -1005,6 +1060,22 @@ export function createLocalizedPages(baseUrl: string, homeStructuredData: any): 
               </div>
             </div>
 
+            ${loc === 'fi' ? `
+            <!-- Helsinki worked example, native Finnish (26 Dec 2026) -->
+            <section class="bg-[#FFFFFF] rounded-2xl border border-[#DCE3E0] p-6 sm:p-8 shadow-xs space-y-4">
+              <h2 class="text-lg sm:text-xl font-bold text-[#102A2E]">Esimerkki Helsingistä: mitä 4 000 euron palkasta jää käteen?</h2>
+              <p class="text-xs sm:text-sm text-[#334D4A] leading-relaxed">
+                Brutto kertoo Suomessa vain osan totuudesta. Lopputuloksen ratkaisevat valtion progressiivinen tulovero, kotikuntasi kunnallisveroprosentti ja lakisääteiset työntekijämaksut. Otetaan tavallinen esimerkki: 48 000 euron vuosipalkka eli 4 000 euroa kuukaudessa. Tilastokeskuksen mukaan pääkaupunkiseudun kokoaikaisten mediaanitulo on 3 967 euroa kuukaudessa, joten esimerkki osuu lähes tarkalleen keskelle. Kun et kuulu kirkkoon, käteen jää Helsingissä 3 001,65 euroa kuukaudessa. Veroja ja maksuja menee yhteensä 11 980,25 euroa vuodessa eli 25,0 % brutosta.
+              </p>
+              <p class="text-xs sm:text-sm text-[#334D4A] leading-relaxed">
+                Suurimmat erät ovat valtion tulovero työtulovähennyksen jälkeen, 4 721,28 euroa, TyEL-eläkemaksu 3 504 euroa ja Helsingin kunnallisvero 5,30 %, joka on 2 273,51 euroa vuodessa. Lisäksi maksetaan työttömyysvakuutusmaksua 427,20 euroa, sairausvakuutusmaksuja 894,26 euroa ja yleisradioveroa 160 euroa. Jos kuulut evankelis-luterilaiseen kirkkoon, Helsingin kirkollisvero 1,00 % laskee nettopalkan 2 965,90 euroon kuukaudessa. Kotikunta vaikuttaa myös: Helsingin kunnallisvero on Suomen matalimpia, joten muutto toiseen kuntaan voi muuttaa nettopalkkaa, vaikka brutto pysyisi samana.
+              </p>
+              <p class="text-xs sm:text-sm text-[#334D4A] leading-relaxed">
+                Nettopalkasta vähennetään vielä asuminen ja arki. Tyypillinen kaksion vuokra Helsingissä on noin 1 020 euroa kuukaudessa, eli noin kolmasosa nettopalkasta. Muuhun tavalliseen arkeen, kuten ruokaan, liikkumiseen, laskuihin ja vapaa-aikaan, kuluu esimerkissämme noin 989 euroa. Säästöön jää silloin noin 993 euroa kuukaudessa. HSL:n AB-alueen 30 vuorokauden kausilippu maksaa 73,90 euroa, joten monelle helsinkiläiselle auto ei ole välttämätön, ja se näkyy suoraan säästössä. Arvioi oma tarjouksesi aina kolmella luvulla: nettopalkka omassa kotikunnassasi, realistinen vuokra siinä kaupunginosassa, johon oikeasti muutat, ja oma kuukausibudjettisi. Laske oma tilanteesi <a href="/fi/salary-after-tax" class="text-[#167D75] font-semibold hover:underline">palkkalaskurilla</a> tai lue koko esimerkki vaihe vaiheelta <a href="/fi/guides/helsinki-48k" class="text-[#167D75] font-semibold hover:underline">Helsinki-oppaasta</a>.
+              </p>
+            </section>
+            ` : ''}
+
             <!-- Transparency & Methodology Foundation -->
             <section class="bg-[#FFFFFF] rounded-2xl border border-[#DCE3E0] p-6 sm:p-8 shadow-xs space-y-4">
               <h2 class="text-lg sm:text-xl font-bold text-[#102A2E]">${escapeHtml(t.livingIntelligence)} — ${escapeHtml(t.dataFreshnessBadge)}</h2>
@@ -1253,6 +1324,14 @@ export function createEmpiricalReportsPages(baseUrl: string): {
               </table>
             </div>
           </section>
+
+          ${report.howToRead && report.howToRead.length > 0 ? `
+          <!-- How to read this report -->
+          <section class="mb-8 bg-[#FFFFFF] border border-[#DCE3E0] rounded-2xl p-6 shadow-xs space-y-3">
+            <h2 class="text-base font-bold text-[#102A2E]">How to Read This Report, and What It Does Not Say</h2>
+            ${report.howToRead.map((para: string) => `<p class="text-xs sm:text-sm text-[#334D4A] leading-relaxed">${escapeHtml(para)}</p>`).join('')}
+          </section>
+          ` : ''}
 
           <!-- Methodology & Zero-AI Disclosure -->
           <section class="mb-8 bg-[#FFFFFF] border border-[#DCE3E0] rounded-2xl p-6 shadow-xs space-y-4">

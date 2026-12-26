@@ -11,6 +11,14 @@ export interface SalaryGuide {
   headlineSummary: string;
   lifestyleContext: string;
   benchmarkContext: string;
+  /** Extra English-only worked breakdown (26 Dec 2026 thin-guide
+   * enrichment). Figures are the guide's own verified numbers, the tax
+   * engine's published slabs, or plain arithmetic on them. Rendered
+   * only on the English guide page, never on localized versions. */
+  deepDive?: {
+    heading: string;
+    paragraphs: string[];
+  };
 }
 
 export const SALARY_GUIDES: Record<string, SalaryGuide> = {
@@ -476,6 +484,13 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     headlineSummary: '₹25,00,000 a year is a senior corporate salary in Mumbai.',
     lifestyleContext: 'Income tax under the Section 115BAC new regime (FY 2025-26 slabs, ₹75,000 standard deduction, 4% health and education cess) is ₹3,19,800 a year, leaving ₹21,80,200 a year — about ₹1,81,683 a month — before employee provident fund and Maharashtra professional tax, which depend on your salary structure. Rent and living costs vary widely between the Western Suburbs, central Mumbai and Navi Mumbai, so savings capacity depends on the neighbourhood you choose.',
     benchmarkContext: 'Tax figure computed from Finance Act 2025 Section 115BAC slabs; LivWorthy does not publish a verified Mumbai rent benchmark, so no rent or savings estimate is shown.',
+    deepDive: {
+      heading: 'The senior-salary question: what your next raise is worth',
+      paragraphs: [
+        'At this level the useful number is the rate on the next rupee, not the average rate. After the ₹75,000 standard deduction, taxable income is ₹24,25,000. Slab tax comes to ₹3,07,500, the 4% cess adds ₹12,300, and the total is ₹3,19,800, an effective rate of about 12.8% of gross. Taxable income has just crossed ₹24,00,000, where the top 30% slab begins. With cess, each extra rupee keeps about 68.8 paise before provident fund. Compare the jump from ₹15 lakh: that extra ₹10,00,000 of gross raises tax by ₹2,22,300, so ₹7,77,700 of the raise, about 78%, still reaches you.',
+        'A bigger headline package still pays, yet housing location decides how much survives the month. LivWorthy publishes no verified Mumbai rent figure, and rents differ sharply between the Western Suburbs, central Mumbai and Navi Mumbai. Price the exact neighbourhood before signing, and check fixed pay versus variable bonus, since provident fund and Maharashtra professional tax depend on that structure. On ₹1,81,683 a month before those deductions, wealth building depends less on tax and more on the rent line you choose.',
+      ],
+    },
   },
   'bengaluru-25lakh': {
     slug: 'bengaluru-25lakh',
@@ -488,6 +503,13 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     headlineSummary: '₹25 Lakh is a premier tech salary in Bengaluru (India\'s Silicon Valley), enabling affluent living in Indiranagar, HSR Layout, or Koramangala.',
     lifestyleContext: 'Income tax under the Section 115BAC new regime (FY 2025-26 slabs, ₹75,000 standard deduction, 4% health and education cess) is ₹3,19,800 a year, leaving ₹21,80,200 a year — about ₹1,81,683 a month — before employee provident fund and Karnataka professional tax, which depend on your salary structure. Rents in Indiranagar, HSR Layout and Koramangala differ enough that savings capacity depends on where you live.',
     benchmarkContext: 'Tax figure computed from Finance Act 2025 Section 115BAC slabs; LivWorthy does not publish a verified Bengaluru rent benchmark, so no rent or savings estimate is shown.',
+    deepDive: {
+      heading: 'Before you sign: read the CTC breakup, not the headline',
+      paragraphs: [
+        'Bengaluru tech offers are quoted as CTC, cost to company, which is not salary paid to you. This guide treats the full ₹25,00,000 as taxable salary. After the ₹75,000 standard deduction, taxable income is ₹24,25,000, slab tax is ₹3,07,500, and with the 4% cess the total is ₹3,19,800. That leaves ₹21,80,200 a year, about ₹1,81,683 a month, before employee provident fund and Karnataka professional tax. If part of CTC is employer provident fund, gratuity, insurance or a joining bonus, taxable salary and in-hand pay will be lower.',
+        'Ask three questions. How much is fixed pay, and how much is variable? What basic salary is provident fund calculated on? And when is variable pay paid, since rent is monthly while bonuses often arrive once a year? Housing then sets the savings line. LivWorthy publishes no verified Bengaluru rent figure, and Indiranagar, HSR Layout and Koramangala price very differently. Judge fixed in-hand pay against rent where you will really live.',
+      ],
+    },
   },
   'mumbai-15lakh': {
     slug: 'mumbai-15lakh',
@@ -500,6 +522,13 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     headlineSummary: '₹15,00,000 annually provides a respectable, comfortable middle-class living in India\'s financial capital.',
     lifestyleContext: 'Income tax under the Section 115BAC new regime (FY 2025-26 slabs, ₹75,000 standard deduction, 4% health and education cess) is ₹97,500 a year, leaving ₹14,02,500 a year — about ₹1,16,875 a month — before employee provident fund and Maharashtra professional tax, which depend on your salary structure.',
     benchmarkContext: 'Tax figure computed from Finance Act 2025 Section 115BAC slabs; LivWorthy does not publish a verified Mumbai rent benchmark, so no rent or savings estimate is shown.',
+    deepDive: {
+      heading: 'Where the ₹97,500 tax actually comes from',
+      paragraphs: [
+        'This salary sits just past a cliff. After the ₹75,000 standard deduction, taxable income is ₹14,25,000. The first ₹4,00,000 is taxed at nil. The next ₹4,00,000 at 5% adds ₹20,000, and the next ₹4,00,000 at 10% adds ₹40,000. Only the last ₹2,25,000 falls in the 15% slab, adding ₹33,750. Slab tax is therefore ₹93,750, and the 4% health and education cess takes it to ₹97,500. That is 6.5% of gross pay, far below the 15% headline slab, because most income is taxed lower or not at all.',
+        'The Section 87A rebate wipes out tax up to ₹12,00,000 of taxable income, but at ₹14,25,000 this salary is above that line, so no rebate applies. A slightly lower package can keep almost the same in-hand pay. For rent, LivWorthy publishes no verified Mumbai figure, so test any flat against your own net pay instead: 30% of ₹1,16,875 is about ₹35,100 a month. Near or below that share, room remains for travel, food and saving. Far above it, salary, not tax, is the constraint.',
+      ],
+    },
   },
 
   // ==========================================
@@ -516,6 +545,13 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     headlineSummary: '¥12,000,000 per year places an individual in the top 5% of all income earners in Japan.',
     lifestyleContext: 'Delivers ¥713,483/month take-home (¥8,561,796/year, 28.7% effective rate) under the verified NTA 2026 engine: income tax of ¥1,244,000 (including the 2.1% reconstruction surtax), resident tax of ¥827,800, and social insurance of ¥1,366,404 on the official standard-remuneration grades (Kyokai Kenpo Tokyo). After the Tokyo benchmark basket — 1-bedroom rent (¥150,000/mo), groceries, utilities, transit and everyday spending — a single earner retains roughly ¥400,000/month in uncommitted savings.',
     benchmarkContext: 'Substantially above Tokyo average salary (~¥5,500,000); Tokyo’s cost-of-living index is 68.4 (NYC = 100), so the package buys big-city access at a materially lower cost base than New York or London.',
+    deepDive: {
+      heading: 'Three deduction systems, one payslip',
+      paragraphs: [
+        'Tokyo pay is reduced in layers, and the biggest is not income tax. Total deductions on ¥12,000,000 are ¥3,438,204, an effective rate of 28.7%. Social insurance takes ¥1,366,404, charged on official standard-remuneration grades through Kyokai Kenpo Tokyo, so it rises in steps. National income tax is ¥1,244,000 including the 2.1% reconstruction surtax, after the employment income and basic deductions in the verified NTA 2026 engine. Resident tax adds ¥827,800 at a flat 10% basis. Net pay is therefore ¥8,561,796 a year, or ¥713,483 a month.',
+        'Housing is not the pressure it would be in New York or London. Typical one-bedroom rent is ¥150,000 a month, about 21% of net pay. The full basket, adding groceries, dining, utilities, internet, mobile, transit, healthcare and moderate everyday spending, comes to about ¥312,500 a month on the city data source date of 2024-12. That leaves roughly ¥400,000 a month uncommitted for a single earner. Caveats: resident tax follows its own billing cycle, and a family home, childcare or a car would redraw the basket. For one person near a station, this salary saves at a rate most capitals cannot match.',
+      ],
+    },
   },
   'seoul-60m': {
     slug: 'seoul-60m',
@@ -528,6 +564,13 @@ export const SALARY_GUIDES: Record<string, SalaryGuide> = {
     headlineSummary: '₩60,000,000 a year is a strong professional salary in Seoul — comfortably above the national average wage.',
     lifestyleContext: 'Delivers ₩4,141,245/month take-home (₩49,694,940/year, 17.2% effective rate) under the verified NTS 2026 engine: national income tax of ₩4,067,950 after the earned income tax credit, local income tax of ₩406,790, and four-major-insurance employee contributions of ₩5,830,320 (national pension, health, long-term care, employment). After the Seoul benchmark basket — 1-bedroom rent (₩1,200,000/mo), groceries, utilities, transit and everyday spending — a single earner retains roughly ₩1,580,000/month in uncommitted savings.',
     benchmarkContext: 'Seoul’s cost-of-living index is 65.2 (NYC = 100); the same gross salary keeps a far larger share after tax than in Berlin or Toronto, though jeonse-style deposits make housing the swing factor.',
+    deepDive: {
+      heading: 'Why the payslip keeps 82.8% of gross pay',
+      paragraphs: [
+        'On ₩60,000,000, total deductions are ₩10,305,060, an effective rate of 17.2%, leaving ₩49,694,940 a year or ₩4,141,245 a month. The four major insurances are the largest block at ₩5,830,320: national pension, health insurance, long-term care and employment insurance at the 2026 employee rates. National income tax is ₩4,067,950 after the earned income deduction, the basic deduction and the earned income tax credit at its cap for this salary band. Local income tax adds 10% of the national tax, ₩406,790. Monthly withholding can differ, because year-end settlement applies deductions the monthly table does not.',
+        'Rent is the main claim: typical one-bedroom rent is ₩1,200,000 a month, about 29% of net pay. The full basket, with groceries, dining, utilities, internet, mobile, transit, healthcare and moderate everyday spending, totals about ₩2,555,000 a month on the city data source date of 2024-12. That leaves roughly ₩1,580,000 a month uncommitted for a single earner. How you rent is the swing factor: a large jeonse-style deposit can cut monthly rent but ties up capital this monthly view does not price. Price deposit and rent together.',
+      ],
+    },
   },
 
   // ==========================================

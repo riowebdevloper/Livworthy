@@ -13,6 +13,10 @@
     "Income baselines are illustrative gross salaries chosen for comparison; they are not measured median earnings and should not be quoted as medians.",
     "Rent burden threshold: Below 30% is considered financially sound; 30–40% is moderate; above 40% represents significant housing cost distress."
   ],
+  "howToRead": [
+    "Read each row from left to right. The gross salary is an illustrative example, not a measured median for that city. Net monthly pay is what remains after 2026 tax and social contributions for a single filer. The ratio divides typical one-bedroom rent by net pay, not gross pay, which is why these percentages look higher than rent shares that divide by gross income.",
+    "Tier labels are a reading aid, not a verdict. Below 30% usually leaves room to save. Between 30% and 40%, rent works only if other spending stays controlled. Above 40%, a single renter has little margin for debt, family costs or a rent rise. Limits matter too: the table prices one adult in a one-bedroom home, excludes deposits and moving costs, and rent lines come from different official series by city. Compare pressure across cities here, then run your own salary and rent in the calculators."
+  ],
   "primarySources": [
     {
       "name": "U.S. Department of Housing and Urban Development (HUD FMR FY2027)",

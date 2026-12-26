@@ -2,7 +2,7 @@
 
 > [!NOTE]
 > **Assessment Disclaimer:** Internal readiness assessment — not a prediction of AdSense approval.
-> Generated: 2026-12-26T03:44:29.903Z
+> Generated: 2026-12-26T05:07:13.454Z
 
 ---
 
@@ -27,8 +27,8 @@
 
 | Classification | Meaning | Count | Percentage of Indexable |
 | :--- | :--- | :--- | :--- |
-| **A — HIGH VALUE** | Useful, unique, complete, index-worthy | **149** | **45%** |
-| **B — NEEDS IMPROVEMENT** | Good baseline; minor depth improvements possible | **179** | **55%** |
+| **A — HIGH VALUE** | Useful, unique, complete, index-worthy | **150** | **46%** |
+| **B — NEEDS IMPROVEMENT** | Good baseline; minor depth improvements possible | **178** | **54%** |
 | **C — THIN** | Low word count / insufficient depth | **0** | **0%** |
 | **D — DUPLICATIVE** | Similarity > 85% to peer templates | **0** | **0%** |
 | **E — UTILITY ONLY** | Interactive calculation tool without prose | **0** | **0%** |
@@ -41,7 +41,7 @@
 
 | Locale | Total Pages | Indexable | Noindexed | A (High) | B (Baseline) | C (Thin) | D (Duplicate) | E (Utility) | F (Incomplete) |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **EN** | 563 | 303 | 260 | 139 | 164 | **0** | 0 | 0 | **0** |
+| **EN** | 563 | 303 | 260 | 140 | 163 | **0** | 0 | 0 | **0** |
 | **ES** | 181 | 2 | 179 | 1 | 1 | **0** | 0 | 0 | **0** |
 | **FR** | 181 | 2 | 179 | 1 | 1 | **0** | 0 | 0 | **0** |
 | **AR** | 181 | 2 | 179 | 1 | 1 | **0** | 0 | 0 | **0** |
