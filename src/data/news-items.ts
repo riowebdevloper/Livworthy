@@ -25,6 +25,19 @@ export interface NewsItem {
 
 export const NEWS_ITEMS: NewsItem[] = [
 {
+  "id": "germany-minimum-wage-1460-january-2027-12-12",
+  "headline": "Germany minimum wage rises to €14.60 on 1 January 2027, Minijob cap to €633",
+  "date": "2026-12-12",
+  "summary": "The German Chamber of Commerce and Industry (DIHK) told employers on 12 December 2026 to update payroll from January: the statutory minimum wage rises from €13.90 to €14.60 an hour on 1 January 2027, and the Minijob earnings cap rises from €603 to €633 a month.",
+  "salaryAngle": "What it means for your salary: full-time at 40 hours a week, €14.60 an hour is about €2,531 a month before tax, roughly €121 a month more than at €13.90. The €633 Minijob cap keeps about 43 hours a month inside the limit at the new rate, so hours need not shrink when pay rises.",
+  "sourceName": "German Chamber of Commerce and Industry (DIHK), Minimum wage and Minijobs: update payroll from January (12 December 2026)",
+  "sourceUrl": "https://www.dihk.de/en/service-portal/for-business-owners-and-entrepreneurs/minimum-wage-and-minijobs-update-payroll-from-january--194914",
+  "internalLink": {
+    "label": "Minimum wage January 2027: first paycheck check",
+    "url": "/blog/minimum-wage-january-2027-first-paycheck-check"
+  }
+},
+{
   "id": "tokyo-core-inflation-31-december-2026-12-25",
   "headline": "Tokyo core inflation rose to 3.1% in December, fastest since June 2025",
   "date": "2026-12-25",

@@ -31,6 +31,14 @@ const img = (src: string, alt: string): FeaturedImage => ({
 
 /** Keyed by canonical path (no trailing slash, except the homepage '/'). */
 export const FEATURED_IMAGES: Record<string, FeaturedImage> = {
+  '/blog/401k-2027-how-much-per-paycheck': img(
+    'money-raise.jpg',
+    'Colleagues talking at work: 401(k) 2027 limit $25,500, about $981 per two-week paycheck, catch-up $8,500 at 50 and older, IRS Notice 2026-66'
+  ),
+  '/blog/is-50000-a-good-salary-in-2027': img(
+    'money-grocery.jpg',
+    'Groceries and everyday costs at home: is $50,000 a good salary in 2027, about $3,535 a month take-home single federal-only, about 22% below BLS median pay of $1,232 a week'
+  ),
   '/blog/is-60000-a-good-salary-in-2027': img(
     'money-grocery.jpg',
     'Groceries and everyday costs at home: is $60,000 a good salary in 2027, about $4,205 a month take-home single federal-only, about 6% below BLS median pay of $1,232 a week'
