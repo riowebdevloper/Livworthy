@@ -94,13 +94,16 @@ export function CookieConsentBanner() {
 
   if (!isOpen) return null;
 
+  // Mobile: sit above the 53px Calculators/Search/Share sticky bar
+  // (ShareDownloadSideButtons, md:hidden) so the bar never covers the
+  // popup or its buttons. Desktop has no bar, so bottom-0 there.
   return (
     <div
       id="cookie-consent-banner"
       role="dialog"
       aria-live="polite"
       aria-label="Cookie and Privacy Preferences"
-      className="fixed bottom-0 inset-x-0 z-50 p-4 sm:p-6 bg-[#102A2E]/95 backdrop-blur-md border-t border-[#167D75]/20 shadow-2xl text-[#DCE3E0] transition-all duration-300"
+      className="fixed bottom-[53px] md:bottom-0 inset-x-0 z-50 max-h-[calc(100dvh-53px)] overflow-y-auto md:max-h-none md:overflow-visible p-4 sm:p-6 bg-[#102A2E]/95 backdrop-blur-md border-t border-[#167D75]/20 shadow-2xl text-[#DCE3E0] transition-all duration-300"
     >
       <div className="max-w-7xl mx-auto flex flex-col gap-4">
         <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
