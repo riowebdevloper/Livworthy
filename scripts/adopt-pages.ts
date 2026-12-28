@@ -30,7 +30,21 @@ export function newsletterBlock(lang: string = 'en'): string {
   // rule: dictionary strings only, never English copy on local pages).
   const g = lang === 'en' ? null : getDictionary(lang as never).growth;
   const heading = g ? escapeHtml(g.monthlyUpdates) : 'Get updated salary &amp; cost-of-living data for your city every month';
-  const sub = g ? '' : '<p class="text-sm text-[#60706D] leading-relaxed mb-4">Verified figures with sources — new city data, tax changes and the guides people are actually searching for. No spam, unsubscribe anytime. <a href="/printables/paycheck-planner" class="underline decoration-[#167D75] underline-offset-2 text-[#167D75] font-semibold hover:text-[#0D524D]">Free printable: Your Paycheck, Planned (PDF) →</a></p>';
+  // Return-visit band (Nick, 28 Dec 2026): the one subscribe form now
+  // carries a clear reason to come back — one monthly email with the new
+  // numbers, the free printable, the next calculator to run, and the
+  // follow channels. Still exactly one subscribe form per page.
+  const sub = g ? '' : `<p class="text-sm text-[#60706D] leading-relaxed mb-4">One email a month with the new numbers: updated salary and rent data, tax changes, and the next calculator worth running. No spam, unsubscribe anytime.</p>
+          <div class="flex flex-wrap gap-2 mb-4 text-sm font-semibold">
+            <a href="/printables/paycheck-planner" class="px-3 py-1.5 bg-[#167D75] text-white hover:bg-[#0D524D]">Free printable: Your Paycheck, Planned (PDF)</a>
+            <a href="/tools/budget-calculator" class="px-3 py-1.5 bg-white border border-[#D5E2DC] text-[#102A2E] hover:border-[#167D75]">Next calculator: Budget</a>
+            <a href="/tools/emergency-fund-calculator" class="px-3 py-1.5 bg-white border border-[#D5E2DC] text-[#102A2E] hover:border-[#167D75]">Then: Emergency Fund</a>
+          </div>
+          <p class="text-sm text-[#60706D] leading-relaxed mb-4">Follow for the daily numbers:
+            <a href="https://www.youtube.com/@livworthyglobal" target="_blank" rel="noopener" class="underline decoration-[#167D75] underline-offset-2 text-[#167D75] font-semibold">YouTube</a> ·
+            <a href="https://www.pinterest.com/livworthyglobal/" target="_blank" rel="noopener" class="underline decoration-[#167D75] underline-offset-2 text-[#167D75] font-semibold">Pinterest</a> ·
+            <a href="https://nickrio.substack.com" target="_blank" rel="noopener" class="underline decoration-[#167D75] underline-offset-2 text-[#167D75] font-semibold">Substack newsletter</a>
+          </p>`;
   const emailLabel = g ? escapeHtml(g.emailUpdatesAriaLabel) : 'Email address';
   const subscribeLabel = g ? escapeHtml(g.subscribe) : 'Subscribe';
   const doneMsg = g ? escapeHtml(g.subscribed) : 'Subscribed — welcome to LivWorthy.';

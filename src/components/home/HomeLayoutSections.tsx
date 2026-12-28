@@ -399,7 +399,7 @@ export const HomeScamTrust: React.FC = () => (
  * forms under calculator results and inside the footer were removed.
  */
 export const HomeNewsletterBand: React.FC = () => {
-  const { dict } = useI18n();
+  const { dict, locale } = useI18n();
   return (
     <section
       aria-label="LivWorthy newsletter"
@@ -410,12 +410,24 @@ export const HomeNewsletterBand: React.FC = () => {
         <h2 className="text-2xl sm:text-[32px] font-extrabold tracking-tight leading-tight">
           {dict.growth.monthlyUpdates}
         </h2>
-        <p className="text-sm text-[#60706D] leading-relaxed mt-2">
-          Verified figures with sources — new city data, tax changes and the guides people are actually searching for. No spam, unsubscribe anytime.{' '}
-          <a href="/printables/paycheck-planner" className="underline decoration-[#167D75] underline-offset-2 text-[#167D75] font-semibold hover:text-[#0D524D]">
-            Free printable: Your Paycheck, Planned (PDF) →
-          </a>
-        </p>
+        {locale === 'en' && (
+          <>
+            <p className="text-sm text-[#60706D] leading-relaxed mt-2">
+              One email a month with the new numbers: updated salary and rent data, tax changes, and the next calculator worth running. No spam, unsubscribe anytime.
+            </p>
+            <div className="flex flex-wrap gap-2 mt-4 text-sm font-semibold">
+              <a href="/printables/paycheck-planner" className="px-3 py-1.5 bg-[#167D75] text-white hover:bg-[#0D524D]">Free printable: Your Paycheck, Planned (PDF)</a>
+              <a href="/tools/budget-calculator" className="px-3 py-1.5 bg-white border border-[#D5E2DC] text-[#102A2E] hover:border-[#167D75]">Next calculator: Budget</a>
+              <a href="/tools/emergency-fund-calculator" className="px-3 py-1.5 bg-white border border-[#D5E2DC] text-[#102A2E] hover:border-[#167D75]">Then: Emergency Fund</a>
+            </div>
+            <p className="text-sm text-[#60706D] leading-relaxed mt-4">
+              Follow for the daily numbers:{' '}
+              <a href="https://www.youtube.com/@livworthyglobal" target="_blank" rel="noopener" className="underline decoration-[#167D75] underline-offset-2 text-[#167D75] font-semibold">YouTube</a> ·{' '}
+              <a href="https://www.pinterest.com/livworthyglobal/" target="_blank" rel="noopener" className="underline decoration-[#167D75] underline-offset-2 text-[#167D75] font-semibold">Pinterest</a> ·{' '}
+              <a href="https://nickrio.substack.com" target="_blank" rel="noopener" className="underline decoration-[#167D75] underline-offset-2 text-[#167D75] font-semibold">Substack newsletter</a>
+            </p>
+          </>
+        )}
       </div>
       <div className="lg:ml-auto w-full lg:w-auto">
         <EmailCaptureForm source="footer" variant="band" />
