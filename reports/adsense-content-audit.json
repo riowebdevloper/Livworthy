@@ -1,19 +1,19 @@
 {
   "summary": {
-    "totalPublicPages": 4727,
+    "totalPublicPages": 4731,
     "indexableBefore": 1897,
-    "indexableAfter": 328,
+    "indexableAfter": 332,
     "highValueCount": 150,
-    "needsImprovementCount": 178,
+    "needsImprovementCount": 182,
     "thinCount": 0,
     "duplicativeCount": 0,
     "utilityOnlyCount": 0,
     "incompleteCount": 0,
     "noindexCount": 4399,
-    "removedFromSitemapCount": 1570,
+    "removedFromSitemapCount": 1565,
     "contentUpgradesCompleted": 69,
     "pagesStillBlocked": 0,
-    "sitemapUrlsCount": 327,
+    "sitemapUrlsCount": 332,
     "indexableThinCount": 0,
     "indexableIncompleteCount": 0,
     "indexableDuplicateCount": 0,
@@ -25,7 +25,7 @@
     "finalStatus": "READY_FOR_RESUBMISSION",
     "qualityDistribution": {
       "A_HIGH_VALUE": 150,
-      "B_NEEDS_IMPROVEMENT": 178,
+      "B_NEEDS_IMPROVEMENT": 182,
       "C_THIN": 0,
       "D_DUPLICATIVE": 0,
       "E_UTILITY_ONLY": 0,
@@ -34,11 +34,11 @@
     "tier1Breakdown": {
       "en": {
         "locale": "en",
-        "totalPages": 563,
-        "indexablePages": 303,
+        "totalPages": 567,
+        "indexablePages": 307,
         "noindexPages": 260,
         "highValueCount": 140,
-        "needsImprovementCount": 163,
+        "needsImprovementCount": 167,
         "thinCount": 0,
         "duplicativeCount": 0,
         "utilityOnlyCount": 0,
@@ -214,7 +214,7 @@
     },
     "overallReadinessScore": 96,
     "assessmentDisclaimer": "Internal readiness assessment — not a prediction of AdSense approval.",
-    "auditTimestamp": "2026-12-26T05:07:13.454Z"
+    "auditTimestamp": "2026-12-28T03:21:21.369Z"
   },
   "samplePages": [
     {
@@ -223,9 +223,9 @@
       "pageType": "trust-policy",
       "locale": "root",
       "indexability": "index, follow",
-      "wordCount": 1440,
-      "meaningfulContentWords": 622,
-      "similarityScore": 0.31,
+      "wordCount": 1461,
+      "meaningfulContentWords": 650,
+      "similarityScore": 0.34,
       "dataSourcePresence": true,
       "methodologyPresence": true,
       "uniqueAnalysisPresence": true,

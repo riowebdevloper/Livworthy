@@ -25,6 +25,19 @@ export interface NewsItem {
 
 export const NEWS_ITEMS: NewsItem[] = [
 {
+  "id": "student-loan-autopay-1-percent-deadline-2026-12-28",
+  "headline": "Student loan auto pay deadline 31 December: 1% rate cut through June 2028",
+  "date": "2026-12-28",
+  "summary": "Federal Student Aid reminds borrowers that enrolment in auto pay closes at 11:59 p.m. Eastern on 31 December 2026 for the temporary 1 percentage point interest rate reduction, up from the usual 0.25 point. It covers Direct Loans disbursed on or after 1 July 2012 and runs through 30 June 2028 while borrowers stay in auto pay and repayment. SAVE borrowers must be in a new plan first: servicers began 90-day plan-choice notices on 1 July 2026.",
+  "salaryAngle": "What it means for your salary: on a $30,000 loan balance, the extra 0.75 point over the normal discount saves about $19 a month in interest at first, roughly $338 over the 18 months to June 2028. Your monthly payment does not fall, but more of it cuts the balance, which frees future paychecks sooner.",
+  "sourceName": "Federal Student Aid, Larger Temporary Interest Rate Reduction for Borrowers Enrolled in Auto Pay (2026); U.S. Department of Education, SAVE next steps (2026)",
+  "sourceUrl": "https://studentaid.gov/announcements-events/auto-pay-interest-rate-reduction",
+  "internalLink": {
+    "label": "Student loan autopay deadline: what to do before 31 December",
+    "url": "/blog/student-loan-autopay-deadline-december-31-2026"
+  }
+},
+{
   "id": "germany-minimum-wage-1460-january-2027-12-12",
   "headline": "Germany minimum wage rises to €14.60 on 1 January 2027, Minijob cap to €633",
   "date": "2026-12-12",

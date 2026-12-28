@@ -5322,6 +5322,374 @@ export const BLOG_POSTS: BlogPost[] = [
       ]
     }
   ]
+},
+{
+  "authorId": "daniel-brooks",
+  "category": "Education",
+  "date": "2026-12-28",
+  "readingMinutes": 7,
+  "slug": "student-loan-autopay-deadline-december-31-2026",
+  "title": "Student Loan Autopay Deadline: 1% Rate Cut Ends Dec 31",
+  "description": "Enrol in student loan auto pay by 31 Dec 2026 for a 1% rate cut through June 2028. Who qualifies, what SAVE borrowers must do first, and the saving in dollars.",
+  "excerpt": "Three days are left to lock in a bigger auto pay discount. The saving is real but modest, and SAVE borrowers have one extra step first.",
+  "callout": {
+    "title": "The Paycheck Order",
+    "text": "First check you are in an active repayment plan, not SAVE forbearance. Then enrol in auto pay through your servicer before 31 December. Then set the payment date just after payday, so the discount never causes an overdraft."
+  },
+  "heroStats": [
+    {
+      "label": "Auto pay enrolment deadline",
+      "value": "31 Dec 2026",
+      "note": "11:59 p.m. Eastern time"
+    },
+    {
+      "label": "Temporary rate reduction",
+      "value": "1 percentage point",
+      "note": "Up from the usual 0.25 point"
+    },
+    {
+      "label": "Reduction runs through",
+      "value": "30 June 2028",
+      "note": "While you stay in auto pay and repayment"
+    },
+    {
+      "label": "Extra saving on $30,000",
+      "value": "About $338",
+      "note": "Extra 0.75 point over about 18 months, before balance falls"
+    }
+  ],
+  "related": [
+    {
+      "href": "/education/student-loan-repayment-vs-salary-2027",
+      "kind": "guide",
+      "label": "Student loan repayment vs salary in 2027"
+    },
+    {
+      "href": "/salary-after-tax",
+      "kind": "calculator",
+      "label": "Salary after tax calculator"
+    },
+    {
+      "href": "/tools/education-cost-calculator",
+      "kind": "calculator",
+      "label": "Education cost calculator"
+    },
+    {
+      "href": "/blog/is-50000-a-good-salary-in-2027",
+      "kind": "guide",
+      "label": "Is $50,000 a good salary in 2027?"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "In short: enrol by 31 December, save for 18 months",
+      "paragraphs": [
+        "The email from your loan servicer is easy to ignore in the last week of December. This one has a date on it, and the date is close.",
+        "Short answer: if you have eligible federal Direct Loans and you are not already in auto pay, [enrol through your servicer by 11:59 p.m. Eastern on 31 December 2026](https://studentaid.gov/announcements-events/auto-pay-interest-rate-reduction) (Federal Student Aid, 2026). Your interest rate then drops by 1 percentage point, instead of the usual 0.25 point, through 30 June 2028.",
+        "Long answer: the cut is worth having, but it is not life-changing, and it only works while you stay in auto pay and in repayment. If you were on the SAVE plan, picking a new plan comes first. Save this page and do the two checks below today, while there is still time."
+      ],
+      "bullets": [
+        "Deadline: 11:59 p.m. Eastern, 31 December 2026, enrolment through your loan servicer (Federal Student Aid, 2026).",
+        "Eligible loans: Direct Loans disbursed on or after 1 July 2012. Older FFEL and Perkins loans do not get the extra reduction.",
+        "The 1 point cut runs through 30 June 2028, as long as you remain in auto pay and keep repaying.",
+        "On a $30,000 balance, the extra 0.75 point over the usual discount is worth about $338 over 18 months, before the balance falls.",
+        "Do not miss this: SAVE is over. If you are still in SAVE forbearance, choose a new plan first, then turn on auto pay."
+      ]
+    },
+    {
+      "heading": "Know before you decide: two deadlines, not one",
+      "paragraphs": [
+        "There are two different clocks here, and mixing them up is the expensive mistake. The 31 December date is only about the auto pay discount. Your repayment plan has its own deadline.",
+        "The SAVE plan ended after a court approved a settlement in March 2026. [The Department of Education said servicers would start sending notices on 1 July 2026, giving each borrower 90 days from that notice to choose a new plan](https://www.ed.gov/about/news/press-release/us-department-of-education-announces-next-steps-borrowers-enrolled-unlawful-save-plan) (U.S. Department of Education, 2026). Miss that window and you are placed on the Standard or the new Tiered Standard plan automatically.",
+        "So the order matters. A borrower still sitting in SAVE forbearance is not in active repayment, and auto pay does not run during forbearance. Pick the plan first, then enrol in auto pay, both before the year ends if you can. This is general information about federal rules, not personal advice for your loans."
+      ]
+    },
+    {
+      "heading": "Step 1: Check your loan type and disbursement date",
+      "paragraphs": [
+        "Log in at StudentAid.gov and look at each loan. You need two facts: is it a Direct Loan, and was it first disbursed on or after 1 July 2012? Most borrowers from the last decade pass both tests without thinking about it.",
+        "**The number:** on a $30,000 balance at a 6.52% rate, monthly interest is about $163. With the usual 0.25 point auto pay cut it falls to about $157. With the temporary 1 point cut it falls to about $138. That is about $19 a month less interest than the normal discount, or roughly $338 across the 18 months to June 2028, shrinking as your balance falls. **Tip:** screenshot the loan list before you call the servicer, so you can quote exact loan types. Fits if: your loans are Direct Loans from 2012 or later. Skip if: your loans are FFEL or Perkins only. The extra cut does not apply, though consolidating is a bigger decision to price separately."
+      ],
+      "image": {
+        "src": "/images/featured/money-bank-fees.jpg",
+        "alt": "Checking loan statements at a desk",
+        "caption": "Two facts decide eligibility: Direct Loan, disbursed on or after 1 July 2012."
+      }
+    },
+    {
+      "heading": "Step 2: Pick your 2027 plan, RAP or another option",
+      "paragraphs": [
+        "The new income-driven option is the Repayment Assistance Plan, or RAP, open since 1 July 2026. [RAP payments run from 1% to 10% of your adjusted gross income (your income after some deductions), divided by 12, minus $50 a month for each dependent, with a $10 minimum](http://StudentAid.gov/ICR) (Federal Student Aid, 2026). Any balance left after 30 years of qualifying payments may be forgiven.",
+        "**The number:** at $50,000 of income, RAP charges 4%, which is about $167 a month before any dependent reduction. At $60,000 it charges 5%, about $250 a month. At $75,000 it charges 7%, about $438 a month. Compare that with the payment your servicer quotes on Standard or Tiered Standard, and with Income-Based Repayment if you qualify. **Tip:** run the official Loan Simulator with your real income before you choose, not a social media example. Fits if: your income is low next to your balance and you need the payment to flex. Skip if: you can clear the loan in a few years on a fixed plan. A lower payment stretched over decades can cost more interest in total. Our [student loan repayment vs salary guide](/education/student-loan-repayment-vs-salary-2027) puts these payments next to take-home pay and rent."
+      ]
+    },
+    {
+      "heading": "Step 3: Enrol in auto pay and set the date after payday",
+      "paragraphs": [
+        "Enrolment happens with your servicer, not on StudentAid.gov. Log in to the servicer site, add your bank account, and confirm the 1 point reduction shows on the account. Do it before 31 December, not on the evening of 31 December, in case the site is slow or a bank detail needs fixing.",
+        "**The number:** the discount does not lower your monthly payment. It lowers the interest inside the payment, so more of each payment cuts the balance. On the $30,000 example above, that is about $19 a month of extra principal compared with the normal 0.25 point cut, every month the bigger cut lasts. **Tip:** choose a debit date two or three days after payday, and keep a small buffer in the account. A returned payment can end auto pay and the discount with it. Fits if: your income lands on a predictable schedule. Skip if: your pay is irregular and the account often runs near zero. Fix the buffer first, even if that means missing this deadline. An overdraft habit costs more than 0.75 point saves."
+      ]
+    },
+    {
+      "heading": "Worked example: $50,000 salary, $30,000 loan",
+      "paragraphs": [
+        "Take one borrower through the whole thing. Salary $50,000 in 2027, one Direct Loan of $30,000 at 6.52%, no dependents, renting. Take-home pay on $50,000 is about $3,535 a month for a single filer after federal and payroll tax, before state tax, from our [Is $50,000 a good salary in 2027](/blog/is-50000-a-good-salary-in-2027) example.",
+        "On RAP at 4% of income, the payment is about $167 a month, under 5% of take-home pay. Interest at the full rate is about $163 a month at the start, so almost the whole payment is interest. With the 1 point auto pay cut, interest falls to about $138, and about $29 of each payment starts cutting the balance instead of about $4. Same payment, same salary, but the loan finally moves.",
+        "Sensitivity check: if income rises to $60,000, RAP moves to 5%, about $250 a month, and the balance falls much faster. If income falls, the payment falls with it at the next recertification. That flex is the point of an income-driven plan. The auto pay cut helps in both cases, as long as repayment continues."
+      ]
+    },
+    {
+      "heading": "Comparing your options before 31 December",
+      "paragraphs": [
+        "Judge the options on four things: monthly payment, total interest, how long the plan runs, and what happens if your income drops. The table uses the same $30,000 loan and $50,000 income, so the rows compare fairly.",
+        "The break-even line is simple. If you will stay in repayment and auto pay through June 2028, enrolling by 31 December wins in every row, because the payment does not rise and the interest falls. The only row where waiting costs nothing is the one where you leave repayment soon, for example a loan about to be forgiven or paid off in full."
+      ],
+      "table": {
+        "headers": [
+          "Option",
+          "Monthly payment",
+          "Interest rate",
+          "What to watch"
+        ],
+        "rows": [
+          [
+            "RAP plus auto pay by 31 Dec",
+            "About $167",
+            "Rate minus 1 point to Jun 2028",
+            "Payment flexes with income; 30-year forgiveness clock"
+          ],
+          [
+            "RAP, auto pay later",
+            "About $167",
+            "Rate minus 0.25 point",
+            "Same payment, about $19 a month more interest at first"
+          ],
+          [
+            "Fixed Standard-style plan",
+            "Servicer quote",
+            "Rate minus 1 point if enrolled in time",
+            "Faster payoff, higher payment, no income flex"
+          ],
+          [
+            "Stay in SAVE forbearance",
+            "$0 for now",
+            "Full rate, interest accrues",
+            "No discount, and auto-placement when your 90 days end"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Lesser-known options that change the answer",
+      "paragraphs": [
+        "Three quiet points. First, if you are already in auto pay, you do not need to re-enrol. The bigger cut applies while you stay enrolled and in repayment, so just confirm it shows on your account. Second, RAP has a principal-matching feature: when an on-time payment cuts your balance by less than $50, an extra amount of up to $50 may be applied to principal, which softens the early years in the example above.",
+        "Third, public service workers should check Public Service Loan Forgiveness before choosing. Forgiveness after 10 years of qualifying payments on a qualifying plan beats a 30-year clock, and plan choice affects eligibility. Each of these has conditions, so confirm your own case with your servicer. None of them extends the 31 December auto pay deadline."
+      ]
+    },
+    {
+      "heading": "Common mistakes, and what each one costs",
+      "paragraphs": [
+        "Waiting until 31 December evening is the first mistake. Servicer sites slow down, bank verification can take a day, and the deadline is 11:59 p.m. Eastern, which is earlier than many people think in other time zones. Missing it costs the extra 0.75 point, about $338 on a $30,000 balance over the window.",
+        "The second mistake is enrolling in auto pay while still in SAVE forbearance and assuming the discount is running. It is not. Repayment has to be active. The third is cancelling auto pay later for a tight month and forgetting to restart it. The bigger cut needs you to remain enrolled, so a cancelled debit can end the benefit early. Check the payment against your take-home pay first with our [salary after tax calculator](/salary-after-tax), then set the date."
+      ]
+    },
+    {
+      "heading": "Frequently asked questions",
+      "paragraphs": [
+        "What if my servicer notice gave me a 90-day deadline that already passed? Then you may already have been placed on Standard or Tiered Standard. Log in and check which plan you are on today. You can still enrol in auto pay by 31 December 2026 for the 1 point cut, and you can ask about changing plans.",
+        "Does the 1 point cut change my monthly payment? No. Federal Student Aid is clear that auto pay lowers the interest rate, not the payment amount (2026). More of each payment goes to principal, so the loan ends sooner or with less total interest.",
+        "What happens after 30 June 2028? The temporary 1 point reduction ends. The usual 0.25 point auto pay reduction is the long-standing benefit, so staying in auto pay still saves something. Budget for the rate stepping back up in July 2028.",
+        "What is the next small step? Log in today, confirm your loan types and your current plan, then enrol in auto pay with your servicer. Not there yet is fine. One login before 31 December is the whole job."
+      ]
+    }
+  ]
+},
+{
+  "authorId": "james-carter",
+  "category": "Earn Money Online",
+  "date": "2026-12-28",
+  "readingMinutes": 7,
+  "slug": "side-hustle-2027-median-200-a-month-plan",
+  "title": "Side Hustle in 2027: The Median Pays $200 a Month",
+  "description": "41% of KashKick members plan a side hustle in 2027, but Bankrate puts the median at $200 a month. A realistic January plan with hours, tax and scam checks.",
+  "excerpt": "New Year side hustle plans are everywhere. The honest starting number is $200 a month, and the plan below is built around it.",
+  "callout": {
+    "title": "The Paycheck Order",
+    "text": "First pick one hustle you can test in January with money you already have. Then set a weekly hour cap you can keep next to your job. Then move a tax share aside from the first payment, before you spend any of it."
+  },
+  "heroStats": [
+    {
+      "label": "Plan to start or grow in 2027",
+      "value": "41%",
+      "note": "KashKick members surveyed Nov 2026, not a national sample"
+    },
+    {
+      "label": "Median side hustle income",
+      "value": "$200 a month",
+      "note": "Bankrate survey, June 2025"
+    },
+    {
+      "label": "Average side hustle income",
+      "value": "$885 a month",
+      "note": "Pulled up by high earners, Bankrate 2025"
+    },
+    {
+      "label": "Earn over $1,000 a month",
+      "value": "14%",
+      "note": "Share of side hustlers, Bankrate 2025"
+    }
+  ],
+  "related": [
+    {
+      "href": "/earn-money-online/start-freelancing-first-year-math-2027",
+      "kind": "guide",
+      "label": "Start freelancing in 2027: first-year math"
+    },
+    {
+      "href": "/salary-after-tax",
+      "kind": "calculator",
+      "label": "Salary after tax calculator"
+    },
+    {
+      "href": "/blog/is-50000-a-good-salary-in-2027",
+      "kind": "guide",
+      "label": "Is $50,000 a good salary in 2027?"
+    },
+    {
+      "href": "/blog/emergency-fund-how-much-on-your-salary-2027",
+      "kind": "guide",
+      "label": "Emergency fund: how much on your salary?"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "In short: plan for $200, treat more as a bonus",
+      "paragraphs": [
+        "Every January the same promise shows up in your feed: an extra $1,000 a month from a phone, a laptop and two free evenings. If your salary feels tight, that promise is hard to ignore, and there is no shame in wanting the extra money.",
+        "Short answer: plan your 2027 side hustle around $200 a month. [Bankrate found the median side hustler earns $200 a month, while the average is $885](https://www.bankrate.com/f/102997/x/d43c881afb/side-hustle-survey-press-release_final.pdf) (Bankrate, survey fielded 2 to 4 June 2025). The median is the middle person. Half earn less than $200. The average is higher because a smaller group earns a lot.",
+        "Long answer: $200 a month is still real money. It is $2,400 a year, which can clear a card balance, build a starter emergency fund, or cover a month of groceries. The plan below uses the median, honest hours and a tax reserve, so January starts with numbers you can actually hit. Save this page before you buy any course or equipment."
+      ],
+      "bullets": [
+        "Demand is real: [41% of KashKick members plan to start or grow a side hustle in 2027](https://kashkick.com/data-studies/2027-financial-resolutions-study/) (KashKick, November 2026). That sample is KashKick members, people already chasing extra income, not the whole country.",
+        "Time is the catch: 43% of those with side hustle plans expect to spend 11 or more hours a week on it (KashKick, November 2026).",
+        "The middle outcome is $200 a month (Bankrate, June 2025). Only 14% of side hustlers earn over $1,000 a month.",
+        "At 11 hours a week, $200 a month works out to about $4.20 an hour. At 5 hours a week it is about $9.20 an hour. Hours decide whether the hustle is worth it.",
+        "Do not miss this: side income is taxable, and nobody withholds tax for you. Set a share aside from the first payment."
+      ]
+    },
+    {
+      "heading": "Know before you decide: whose numbers are these?",
+      "paragraphs": [
+        "Two surveys, two different jobs. KashKick asked 82,739 of its own members in November 2026 about their 2027 plans. Members of a rewards app already lean toward extra income, so 41% planning a side hustle tells you about motivated people, not about your street. Bankrate asked 2,616 US adults in June 2025, of whom 699 had a side hustle, and reported what they actually earned.",
+        "That is why this article plans with Bankrate's $200 median and treats KashKick's 41% as a sign of January demand, not a promise. When a video quotes an average like $885, ask for the median. Averages hide the middle. Medians describe it.",
+        "Also know the shape of the work people plan to do. KashKick members most often named delivery driving, selling handmade items and reselling, each at 25% of those with plans, then content creation at 19% and online assistant work at 18% (KashKick, November 2026). None of these pays on day one. All of them need hours before they need money."
+      ]
+    },
+    {
+      "heading": "Step 1: Pick one hustle and cap the hours",
+      "paragraphs": [
+        "One hustle, tested properly, beats three started in the same week. Pick the option that uses a skill or asset you already have: a car for delivery, items at home for reselling, a work skill for freelancing or online assistant work. Our [freelancing first-year math guide](/earn-money-online/start-freelancing-first-year-math-2027) prices the skill route honestly.",
+        "**The number:** cap January at 5 hours a week to start. If you reach the $200 median at 5 hours a week, that is about $9.20 an hour before tax and costs. If it takes 11 hours a week, the same $200 is about $4.20 an hour, and your main job, sleep or family is paying the difference. **Tip:** track hours in your phone notes from the first session, including travel and listing time. Fits if: you have one clear skill or asset and 5 steady hours. Skip if: the plan needs 11-plus hours to look worthwhile. That is a second job, and it should be judged like one."
+      ],
+      "image": {
+        "src": "/images/featured/earn-freelancing.jpg",
+        "alt": "Working on a laptop in the evening",
+        "caption": "Five tracked hours a week tells you more than a month of guessing."
+      }
+    },
+    {
+      "heading": "Step 2: Set the January target at the median",
+      "paragraphs": [
+        "Write the target down before you start: $200 in January, from one hustle, inside your hour cap. Not $1,000. Only 14% of side hustlers clear $1,000 a month (Bankrate, June 2025), and they usually have a specialist skill, an established shop, or months of reviews behind them.",
+        "**The number:** $200 a month is $2,400 a year. Put against a salary, it is like a raise of about 4.8% on $50,000, before tax. Aimed at one job, it clears a $1,200 card balance in about six months if every dollar goes there, or builds a $1,000 starter emergency fund by late spring. **Tip:** give the money one named job before it arrives, or it dissolves into everyday spending. Fits if: you want a steady top-up next to a salary. Skip if: you need $1,000 a month by February to cover rent. That gap needs a job change, more hours at work, or a housing decision, not a January hustle."
+      ]
+    },
+    {
+      "heading": "Step 3: Reserve tax and costs from the first payment",
+      "paragraphs": [
+        "Side income is taxable income, even when it arrives through an app, and no employer is withholding anything. You may also owe self-employment tax on profit and need to pay estimated tax during the year. The exact share depends on your total income and state, so treat the reserve below as a planning habit, not tax advice.",
+        "**The number:** on $200 a month, moving 25% aside is $50 a month, $600 across a year, kept in a separate account you do not spend from. Track costs the same way: fuel and wear for delivery, postage and platform fees for reselling, software for client work. Profit is what is left after costs, and tax follows profit. **Tip:** open the separate account in January, before the first payment lands. Fits if: you earn anything beyond a one-off sale of your own items. Skip if: never skip the reserve. A tax bill in April can wipe out the whole year's gain and the motivation with it."
+      ]
+    },
+    {
+      "heading": "Worked example: $50,000 salary plus a $200 hustle",
+      "paragraphs": [
+        "Take one person through the year. Salary $50,000, take-home about $3,535 a month after federal and payroll tax, before state tax, from our [Is $50,000 a good salary in 2027](/blog/is-50000-a-good-salary-in-2027) example. Rent and bills leave little spare, which is exactly why the hustle idea appeals.",
+        "January to March, reselling items already at home and a few bought cheaply, 5 hours a week. Say it reaches $150, then $200, then $220. That is $570 in the first quarter. Move 25% aside for tax, about $143, and the usable money is about $427. Aimed at a starter emergency fund, that is nearly half of $1,000 in one quarter, without touching the salary.",
+        "Sensitivity check: if it stalls at $100 a month, the year brings $1,200 before tax, still a real cushion. If it grows past $500 a month, you are in the top quarter of side hustlers (Bankrate, June 2025), and the tax reserve and hour cap matter even more. Either way, the January test costs time, not course fees, and you learn your real hourly rate by March."
+      ]
+    },
+    {
+      "heading": "Comparing January options on honest numbers",
+      "paragraphs": [
+        "Judge each option on four things: likely first-month money, hours it really takes, startup cost, and what can go wrong. The table keeps the $200 median in view, so no row quietly assumes the $885 average.",
+        "The break-even line is your hourly rate. If January ends under about $5 an hour after costs, change the hustle or the hours before February. If it ends near $9 an hour or better inside your cap, you have something worth growing slowly."
+      ],
+      "table": {
+        "headers": [
+          "Option",
+          "January reality",
+          "Hours",
+          "Watch out for"
+        ],
+        "rows": [
+          [
+            "Reselling items you own",
+            "Fastest first dollars, then it slows",
+            "3 to 5 a week",
+            "Postage, fees, unsold stock"
+          ],
+          [
+            "Delivery driving",
+            "Pays per trip from week one",
+            "Evenings and weekends",
+            "Fuel, wear, insurance rules"
+          ],
+          [
+            "Freelancing a work skill",
+            "Slow start, better hourly rate later",
+            "5 a week plus pitching",
+            "Unpaid pitching, platform fees"
+          ],
+          [
+            "Content creation",
+            "Usually $0 in month one",
+            "5 to 11 a week",
+            "Months before any payout"
+          ],
+          [
+            "Paid course or coaching",
+            "Negative: money out first",
+            "Watching, not earning",
+            "Guaranteed-income claims"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Lesser-known options that change the answer",
+      "paragraphs": [
+        "Three quieter routes. First, selling skills to local businesses, such as menus, listings or simple websites, often pays faster than global platforms because trust is local and fees are zero. Second, overtime or extra shifts at your current job, where offered, usually beat a new hustle on hourly pay, because there is no startup time and tax is withheld for you.",
+        "Third, a raise conversation. On $50,000, a 4.8% raise matches a full year at the $200 median, every year, with no extra hours. None of these is guaranteed, and each has limits. But a January plan that only looks at apps misses the money already inside your current job. Compare all of them against your take-home pay with our [salary after tax calculator](/salary-after-tax)."
+      ]
+    },
+    {
+      "heading": "Common mistakes, and what each one costs",
+      "paragraphs": [
+        "Planning on the average is the first mistake. Budgeting $885 a month when the median is $200 builds a $685 monthly hole into rent, debt payments or savings goals. Plan on $200, and let anything above it be a bonus you assign when it lands.",
+        "The second mistake is buying the course, the equipment or the inventory before the first sale. That turns a test into a debt. The third is ignoring scams: anyone promising guaranteed income, asking you to pay to unlock earnings, or asking you to move money through your account is not an employer. Real platforms pay you. They do not charge you to be paid. And keep the hour log. A hustle paying $200 for 11 hours a week is quietly taxing your health and your main job, which is the income that actually pays the rent."
+      ]
+    },
+    {
+      "heading": "Frequently asked questions",
+      "paragraphs": [
+        "Is $200 a month worth the effort? For many people, yes, if the hours stay near 5 a week and the money has one job, like a starter emergency fund or a card balance. At 11 or more hours a week for the same $200, the hourly rate drops to about $4.20, and most people should renegotiate the plan.",
+        "How soon should a side hustle pay? Reselling and delivery can pay in the first weeks. Freelancing and content usually take longer, because clients and audiences build slowly. Judge January on learning your real hourly rate, not on hitting the median in week one.",
+        "Do I need to tell my employer? Check your contract for moonlighting or conflict rules, especially if the hustle touches your employer's customers or industry. A short check in January prevents a hard conversation later.",
+        "What is the next small step? Pick one hustle, cap it at 5 hours a week, open a separate account for the tax share, and write down the $200 target. Not there yet is fine. A small test you finish beats a big plan you abandon by February."
+      ]
+    }
+  ]
 }
 ];
 

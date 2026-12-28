@@ -31,6 +31,14 @@ const img = (src: string, alt: string): FeaturedImage => ({
 
 /** Keyed by canonical path (no trailing slash, except the homepage '/'). */
 export const FEATURED_IMAGES: Record<string, FeaturedImage> = {
+  '/blog/student-loan-autopay-deadline-december-31-2026': img(
+    'money-bank-fees.jpg',
+    'Checking loan statements at a desk: student loan auto pay deadline 31 December 2026, 1% rate cut through June 2028, Federal Student Aid'
+  ),
+  '/blog/side-hustle-2027-median-200-a-month-plan': img(
+    'earn-freelancing.jpg',
+    'Working on a laptop in the evening: side hustle in 2027, median $200 a month Bankrate, 41% of KashKick members plan to start or grow one'
+  ),
   '/blog/401k-2027-how-much-per-paycheck': img(
     'money-raise.jpg',
     'Colleagues talking at work: 401(k) 2027 limit $25,500, about $981 per two-week paycheck, catch-up $8,500 at 50 and older, IRS Notice 2026-66'
