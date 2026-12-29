@@ -25,6 +25,19 @@ export interface NewsItem {
 
 export const NEWS_ITEMS: NewsItem[] = [
 {
+  "id": "uk-energy-price-cap-26-percent-january-2027",
+  "headline": "UK energy price cap rises 26% on 1 January 2027 to £2,166",
+  "date": "2026-11-25",
+  "summary": "Ofgem announced on 25 November 2026 that the energy price cap rises by 26% for 1 January to 31 March 2027. For a typical household paying by Direct Debit, the annualised figure rises from £1,723 to £2,166. Around 20 million households on standard variable tariffs are affected, around 10 million on fixed tariffs are not while their deal lasts, and around 20 million households will receive £100 towards their bill from January.",
+  "salaryAngle": "What it means for your salary: the £443 annualised rise is about £37 a month spread evenly, before the £100 help. On £2,200 monthly take-home pay that is about 1.7% of pay; on £1,600 it is about 2.3%, so the same bill squeezes lower pay harder.",
+  "sourceName": "Ofgem, Energy price cap to rise by 26% from January 2027 (25 November 2026)",
+  "sourceUrl": "https://www.ofgem.gov.uk/press-release/energy-price-cap-rise-26-january-2027",
+  "internalLink": {
+    "label": "UK energy cap January 2027: salary after bills",
+    "url": "/blog/uk-energy-price-cap-january-2027-salary-after-bills"
+  }
+},
+{
   "id": "student-loan-autopay-1-percent-deadline-2026-12-28",
   "headline": "Student loan auto pay deadline 31 December: 1% rate cut through June 2028",
   "date": "2026-12-28",

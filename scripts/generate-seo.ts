@@ -3601,8 +3601,9 @@ function renderHomeNewsBlogHtml(): string {
               <p class="text-[15px] text-[#60706D] mt-2 leading-relaxed"><span class="font-bold text-[#167D75]">For your pay: </span>${escapeHtml(n.salaryAngle.replace(/^What it means for your salary:\s*/i, ''))}</p>
               <p class="text-[13px] text-[#60706D] mt-3"><time datetime="${n.date}">${fmt(n.date)}</time> · <a href="${n.sourceUrl}" target="_blank" rel="noopener noreferrer" class="hover:text-[#167D75] hover:underline">Source: ${escapeHtml(n.sourceName)}</a></p>
             </article>`;
-  const news = NEWS_ITEMS.slice(0, 4);
-  const moreNews = NEWS_ITEMS.slice(4);
+  const sortedNews = [...NEWS_ITEMS].sort((a, b) => b.date.localeCompare(a.date));
+  const news = sortedNews.slice(0, 4);
+  const moreNews = sortedNews.slice(4);
   const posts = [...BLOG_POSTS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
   const blogCard = (p: (typeof BLOG_POSTS)[number], i: number) => {
     const img = FEATURED_IMAGES[`/blog/${p.slug}`];

@@ -84,7 +84,8 @@ const INTENT_BANDS: {
  */
 export const HomeNewsBlog: React.FC = () => {
   const [showAllNews, setShowAllNews] = useState(false);
-  const news = showAllNews ? NEWS_ITEMS : NEWS_ITEMS.slice(0, 4);
+  const sortedNews = [...NEWS_ITEMS].sort((a, b) => b.date.localeCompare(a.date));
+  const news = showAllNews ? sortedNews : sortedNews.slice(0, 4);
   const posts = [...BLOG_POSTS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
 
   return (

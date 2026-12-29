@@ -5690,6 +5690,374 @@ export const BLOG_POSTS: BlogPost[] = [
       ]
     }
   ]
+},
+{
+  "category": "Salary Basics",
+  "date": "2026-12-29",
+  "readingMinutes": 7,
+  "slug": "january-2027-first-paycheck-reset",
+  "title": "January 2027 First Paycheck Reset: HSA, FSA and 401(k)",
+  "description": "Your first January 2027 paycheck carries new limits: HSA $4,500 or $9,000, health FSA $3,500 and 401(k) $25,500. Here is the per-paycheck maths and a calm reset order.",
+  "excerpt": "January does not need a money overhaul. Check three new limits, set one small automatic amount, and let the first paycheck do the work.",
+  "callout": {
+    "title": "The Paycheck Order",
+    "text": "First, check your January deductions against the plan you chose. Then set your HSA or FSA amount from real expected bills, not the maximum. Then raise your 401(k) by one small step if rent and debt payments still fit. One change at a time, in that order."
+  },
+  "heroStats": [
+    {
+      "label": "HSA limit 2027, self-only",
+      "value": "$4,500",
+      "note": "IRS Revenue Procedure 2026-24"
+    },
+    {
+      "label": "HSA limit 2027, family",
+      "value": "$9,000",
+      "note": "About $346 per two-week paycheck"
+    },
+    {
+      "label": "Health FSA limit 2027",
+      "value": "$3,500",
+      "note": "IRS Revenue Procedure 2026-35; carryover up to $700 if your plan allows it"
+    },
+    {
+      "label": "401(k) limit 2027",
+      "value": "$25,500",
+      "note": "IRS Notice 2026-66, up $1,000 from 2026"
+    }
+  ],
+  "related": [
+    {
+      "href": "/salary-after-tax",
+      "kind": "calculator",
+      "label": "Salary after tax calculator"
+    },
+    {
+      "href": "/blog/hsa-2027-how-much-per-paycheck",
+      "kind": "guide",
+      "label": "HSA 2027: how much per paycheck"
+    },
+    {
+      "href": "/blog/401k-2027-how-much-per-paycheck",
+      "kind": "guide",
+      "label": "401(k) 2027: how much per paycheck"
+    },
+    {
+      "href": "/printables/paycheck-planner",
+      "kind": "guide",
+      "label": "Your Paycheck, Planned printable"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "In short: three limits changed, your plan does not have to",
+      "paragraphs": [
+        "Your first January paycheck can look smaller and still be good news. Some of that money may be going into accounts you chose, at new 2027 limits.",
+        "Short answer: for 2027, the HSA limit is $4,500 for self-only coverage and $9,000 for family coverage, the health FSA limit is $3,500, and the 401(k) employee limit is $25,500. Sources are linked at each figure below. You do not need to max out any of them for January to count as a reset.",
+        "Long answer: the right amount depends on your health plan, expected bills, rent and debt payments. If your resolution is simply to save a bit more, you are in normal company. Save this page, then use the order below on your first payslip of 2027. This is general information, not personal advice."
+      ],
+      "bullets": [
+        "HSA 2027: $4,500 self-only or $9,000 family, about $173 or $346 from each of 26 paychecks (IRS Revenue Procedure 2026-24, 2026).",
+        "Health FSA 2027: up to $3,500 from your pay, about $135 per two-week paycheck, with carryover up to $700 only if your plan allows it (IRS Revenue Procedure 2026-35, 2026).",
+        "401(k) 2027: up to $25,500 from your pay, about $981 per two-week paycheck at the maximum (IRS Notice 2026-66, 2026).",
+        "Most people are not starting from zero: 63% of adults were considering a financial resolution for 2027, and 72% said they already had a plan (Fidelity, 30 November 2026).",
+        "Do not miss this: a limit is permission, not a target. Rent, food and minimum debt payments come before any maximum."
+      ]
+    },
+    {
+      "heading": "Know before you decide: what a resolution can and cannot do",
+      "paragraphs": [
+        "[Fidelity's 18th annual Financial Resolutions Study, published 30 November 2026, found 63% of adults considering a financial resolution for 2027](https://alumni.fidelity.com/news/11616418) (Fidelity, 2026). The top three were saving more money at 41%, paying down debt at 32% and spending less at 26%.",
+        "That is useful because it shows the order most people feel: build a cushion, clear expensive debt, then trim spending. It does not tell you your amount. The survey covered 3,009 US adults interviewed from 8 to 15 October 2026, so treat it as a picture of intentions, not a rule for your household.",
+        "A useful January test is boring on purpose. After the new deductions, can you still pay rent, buy food, cover transport and make every minimum payment without borrowing? If yes, the reset fits. If no, lower the optional amount before the second paycheck, not after a fee or a card balance makes the decision for you. Automatic saving should make the month calmer, not tighter in a way you have to hide from yourself.",
+        "A January reset works when it survives February. A small automatic amount you barely notice usually beats a brave maximum that forces a credit card payment later. If money is tight, keeping the match, paying minimums and building a starter cushion is already a real plan."
+      ]
+    },
+    {
+      "heading": "Step 1: Read the first payslip line by line",
+      "paragraphs": [
+        "Compare January with your last December payslip. Look for health premiums, HSA or FSA deductions, retirement contributions and any new benefit you picked during open enrollment. Small changes are easier to spot side by side.",
+        "**The number:** on a $60,000 salary paid every two weeks, gross pay is about $2,308 per paycheck. A 1% retirement increase is $600 a year, or about $23 per paycheck before tax effects. That is often a calmer first step than jumping straight to a limit. **Tip:** photograph both payslips and circle every line that changed. Fits if: your take-home still covers rent and minimum payments. Skip if: a deduction looks wrong. Ask payroll first, before changing anything else."
+      ],
+      "image": {
+        "src": "/images/featured/money-withholding.jpg",
+        "alt": "Checking a payslip and deductions at home",
+        "caption": "January deductions should match the choices you made, line by line."
+      }
+    },
+    {
+      "heading": "Step 2: Set the HSA from expected bills, not the headline",
+      "paragraphs": [
+        "An HSA only fits if you are enrolled in a qualifying high-deductible health plan. [For 2027, the IRS set the annual HSA contribution limit at $4,500 for self-only coverage and $9,000 for family coverage](https://www.irs.gov/pub/irs-drop/rp-26-24.pdf) (IRS Revenue Procedure 2026-24, 2026). Employer money counts toward that limit.",
+        "**The number:** $4,500 over 26 paychecks is about $173 each time. Family coverage at $9,000 is about $346. If your employer adds $600, your own room falls to $3,900 or $8,400, so check that before setting your amount. **Tip:** start from prescriptions, appointments and the deductible you may really face. Fits if: you have the qualifying plan and cash for rent after the deduction. Skip if: you do not have that plan, or the account would leave everyday bills short."
+      ],
+      "image": {
+        "src": "/images/featured/money-bank-fees.jpg",
+        "alt": "Reviewing health and bank statements at a desk",
+        "caption": "The 2027 HSA limit includes money your employer puts in."
+      }
+    },
+    {
+      "heading": "Step 3: Treat the FSA as use-it-carefully money",
+      "paragraphs": [
+        "A health FSA is different from an HSA. [For plan years beginning in 2027, employees may contribute up to $3,500 to a health FSA, up from $3,400 in 2026](https://www.shrm.org/topics-tools/news/benefits-compensation/irs-announces-2027-fsa-transportation-limits) (IRS Revenue Procedure 2026-35, reported by SHRM, 2026). Your employer may set a lower cap.",
+        "**The number:** $3,500 over 26 paychecks is about $135 each time. If your plan allows carryover, up to $700 of unused 2027 money can move into the next plan year. The rest can be lost, so a smaller election based on known dental, vision and prescription costs is often safer. **Tip:** list last year's eligible bills before you judge this year's amount. Fits if: the spending is predictable. Skip if: you are guessing at a large amount just because the limit rose."
+      ]
+    },
+    {
+      "heading": "Step 4: Raise the 401(k) by one step you can keep",
+      "paragraphs": [
+        "[The IRS raised the 401(k) employee contribution limit to $25,500 for 2027, up $1,000 from 2026, in Notice 2026-66](https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500) (IRS, 12 November 2026). The same limit covers 403(b), governmental 457 and Thrift Savings Plan deferrals, and the IRA limit stays $7,500.",
+        "**The number:** maxing out means about $981 from each of 26 paychecks. On $60,000 of pay, that is about 42.5% of gross salary, which is not a January expectation for most households. Raising your rate by 1% costs about $23 per paycheck in gross terms and adds $600 over the year, before any employer match. **Tip:** capture the full employer match first if your plan offers one. Fits if: high-interest debt is under control and a starter cushion exists. Skip if: the increase would push essentials onto a card."
+      ],
+      "image": {
+        "src": "/images/featured/money-raise.jpg",
+        "alt": "Talking through pay and saving choices at work",
+        "caption": "One small automatic step usually survives longer than a January maximum."
+      }
+    },
+    {
+      "heading": "One worked example: Maya on $60,000 in 2027",
+      "paragraphs": [
+        "Maya earns $60,000, is paid every two weeks, has self-only high-deductible coverage and pays $1,400 a month in rent. Her employer adds $600 to her HSA. She expects about $1,800 of eligible health costs in 2027.",
+        "She sets her own HSA contribution at $1,200 for the year, about $46 per paycheck, because the employer's $600 brings the total to $1,800. She raises her 401(k) by 1%, about $23 per paycheck in gross terms. Together, the reset redirects about $69 per paycheck, or about $150 a month, without pretending she can save the $4,500 HSA maximum and the $25,500 401(k) maximum at once.",
+        "If her health costs come in lower, the HSA money can stay for later eligible costs. If rent rises, she can lower the HSA amount during the year under the usual payroll rules, while the 401(k) step stays small enough to keep. Our [salary after tax calculator](/salary-after-tax) shows how a gross change reaches take-home pay."
+      ],
+      "table": {
+        "headers": [
+          "2027 account",
+          "Limit",
+          "Per two-week paycheck at the limit",
+          "Maya's reset"
+        ],
+        "rows": [
+          [
+            "HSA, self-only",
+            "$4,500",
+            "About $173",
+            "$46 from her pay, plus employer money"
+          ],
+          [
+            "Health FSA",
+            "$3,500",
+            "About $135",
+            "Not used; she has an HSA instead"
+          ],
+          [
+            "401(k)",
+            "$25,500",
+            "About $981",
+            "Plus 1% of pay, about $23 per paycheck"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Lesser-known options that change the answer",
+      "paragraphs": [
+        "First, the HSA catch-up adds $1,000 from age 55, under the same IRS rules. Second, a spouse with their own health FSA may have a separate $3,500 election through their employer, which changes the household maths. Third, an IRA can sit beside a workplace plan, with the 2027 limit still $7,500, though income rules can affect deductibility and Roth eligibility.",
+        "Caveats matter. HSA eligibility can change if coverage changes, FSA carryover depends on the plan, and retirement contributions reduce cash available today. None of these options needs a January decision if your first payslip already has one good automatic step."
+      ]
+    },
+    {
+      "heading": "Common mistakes, and what each one costs",
+      "paragraphs": [
+        "Setting the HSA to $173 per paycheck without subtracting employer money can overshoot the $4,500 limit. Electing the full $3,500 FSA on a guess can leave money stranded, with only up to $700 carried over if the plan allows it. Jumping the 401(k) toward $981 per paycheck on a middle salary can turn a good intention into card debt.",
+        "The quieter mistake is changing everything at once, then not knowing which change hurt. Keep the order simple: check the payslip, set health money from expected bills, then take one retirement step. Our [paycheck planner printable](/printables/paycheck-planner) puts the January amounts on one page, so February does not have to rely on memory."
+      ]
+    },
+    {
+      "heading": "Frequently asked questions",
+      "paragraphs": [
+        "What if my employer uses a different plan year for the FSA? The $3,500 limit applies to plan years beginning in 2027, so a July-to-June plan follows its own start date. Check your enrollment guide for the exact cap your employer set.",
+        "Can I change my HSA amount during the year? Usually yes, through payroll, as long as total contributions stay within the 2027 limit for your coverage. Keep employer contributions in the count.",
+        "What if I cannot raise saving at all in January? Then the reset is checking deductions, paying minimums and naming the first small amount for a later month. That still counts. Not there yet is fine; start with the payslip."
+      ]
+    }
+  ]
+},
+{
+  "category": "Cost of Living",
+  "date": "2026-12-29",
+  "readingMinutes": 7,
+  "slug": "uk-energy-price-cap-january-2027-salary-after-bills",
+  "title": "UK Energy Cap Rises 26% on 1 January 2027: Salary After Bills",
+  "description": "Ofgem's energy price cap rises 26% from 1 January 2027, taking a typical Direct Debit bill from £1,723 to £2,166 a year. Here is what that does to monthly pay.",
+  "excerpt": "A typical energy bill rises by £443 a year from 1 January 2027. The monthly hit is about £37 before the £100 government help, and your tariff decides whether you feel it now.",
+  "callout": {
+    "title": "The Paycheck Order",
+    "text": "First, check whether you are on a standard variable tariff or a fixed deal. Then plan for about £37 a month more on a typical Direct Debit bill, before any £100 help. Then adjust one January bill or saving amount, rather than cutting everything at once."
+  },
+  "heroStats": [
+    {
+      "label": "Typical annual bill from 1 Jan 2027",
+      "value": "£2,166",
+      "note": "Ofgem price cap, Direct Debit, annualised"
+    },
+    {
+      "label": "Typical bill before the rise",
+      "value": "£1,723",
+      "note": "October to December 2026 cap period"
+    },
+    {
+      "label": "Increase",
+      "value": "£443 a year",
+      "note": "About £37 a month if spread evenly"
+    },
+    {
+      "label": "Government help",
+      "value": "£100",
+      "note": "Around 20 million households, from January, Ofgem reports"
+    }
+  ],
+  "related": [
+    {
+      "href": "/cost-of-living",
+      "kind": "calculator",
+      "label": "Cost of living calculator"
+    },
+    {
+      "href": "/salary-after-tax",
+      "kind": "calculator",
+      "label": "Salary after tax calculator"
+    },
+    {
+      "href": "/blog/uk-real-pay-flat-london-75000-salary-2027",
+      "kind": "guide",
+      "label": "UK real pay and a £75,000 London salary in 2027"
+    },
+    {
+      "href": "/printables/paycheck-planner",
+      "kind": "guide",
+      "label": "Your Paycheck, Planned printable"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "In short: about £37 a month more on a typical bill",
+      "paragraphs": [
+        "January already asks a lot of a paycheck. From 1 January 2027, energy asks for more too, and the rise is large enough to plan around rather than discover.",
+        "Short answer: [Ofgem announced the energy price cap will rise by 26% for 1 January to 31 March 2027, taking the annualised figure for a typical Direct Debit household from £1,723 to £2,166](https://www.ofgem.gov.uk/press-release/energy-price-cap-rise-26-january-2027) (Ofgem, 25 November 2026). That is £443 a year, or about £37 a month spread evenly, before government help.",
+        "Long answer: your own bill depends on your tariff, usage, region and payment method. Around 20 million households on standard variable tariffs are affected, while around 10 million on fixed tariffs are not affected while their fixed deal lasts, Ofgem says. Save this page and check your tariff before changing your budget."
+      ],
+      "bullets": [
+        "New cap period: 1 January to 31 March 2027, up 26% (Ofgem, 25 November 2026).",
+        "Typical Direct Debit bill: £1,723 to £2,166 a year if that level lasted a full year, a £443 rise.",
+        "Monthly view: about £144 a month rising to about £181, roughly £37 more, spread evenly.",
+        "Help: around 20 million households will receive £100 towards their energy bill from January, Ofgem reports.",
+        "Do not miss this: the cap limits unit rates and standing charges. It is not a cap on your total bill, so usage still matters."
+      ]
+    },
+    {
+      "heading": "Know before you decide: cap, tariff and typical use are different things",
+      "paragraphs": [
+        "The price cap is the maximum suppliers can charge per unit of energy plus a daily standing charge on standard variable tariffs. The £2,166 figure assumes typical consumption. Use more energy and your bill is higher; use less and it is lower.",
+        "[Ofgem's unit rates page puts electricity at 32.69p per kWh with a 54.77p daily standing charge, and gas at 10.96p per kWh with a 29.65p daily standing charge, for January to March 2027 by Direct Debit](https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges) (Ofgem, 2026). These are averages across England, Scotland and Wales, so your regional rates can differ.",
+        "Winter timing matters as much as the annual figure. January and February usually carry the heaviest heating use, so a household paying for actual usage can feel a much larger jump than the smoothed £37 monthly view. That does not mean the annual maths is wrong. It means cash flow needs a winter buffer, especially where pay arrives monthly and the energy bill lands before payday.",
+        "Ofgem says the increase is because conflict in the Middle East has pushed up international gas prices. It also notes VAT treatment differs in this period, so simple comparisons with older bills need care. The practical point for pay is simpler: winter usage meets higher unit rates at the same time."
+      ]
+    },
+    {
+      "heading": "Step 1: Check which tariff you are actually on",
+      "paragraphs": [
+        "Look at your latest bill or supplier app. If it says standard variable, default or price cap tariff, the January rise applies to your rates. If it names a fixed tariff with an end date, your rates stay as agreed until that deal ends.",
+        "**The number:** a typical household moving from £1,723 to £2,166 faces £443 more over a year at that level. Across the three-month cap period alone, a quarter of that annualised rise is about £111, though winter use is heavier than a flat quarter. **Tip:** note your fixed deal end date now, not in the month it expires. Fits if: you are on a standard variable tariff and need a January budget change. Skip if: your fixed deal runs past March 2027; diary the end date instead."
+      ],
+      "image": {
+        "src": "/images/featured/money-utilities.jpg",
+        "alt": "Checking household utility bills at home",
+        "caption": "Your tariff decides whether the January cap rise reaches your bill now."
+      }
+    },
+    {
+      "heading": "Step 2: Put the rise into monthly pay, not annual fear",
+      "paragraphs": [
+        "Annual figures sound abstract until they meet rent day. Spread evenly, £2,166 a year is about £181 a month, against about £144 at £1,723. The gap is about £37 a month, before the £100 help.",
+        "**The number:** on take-home pay of £2,200 a month, £37 is about 1.7% of monthly pay. On £1,600 take-home, it is about 2.3%. The same bill rise therefore squeezes lower pay harder, which is why a flat cut to saving may not fit every household. **Tip:** move the £37 into a bills pot on payday, so the Direct Debit does not compete with food money later. Fits if: your Direct Debit is smoothed across the year. Skip if: you pay on receipt of bill; winter months will jump more than £37, so build a bigger January buffer."
+      ],
+      "image": {
+        "src": "/images/featured/money-grocery.jpg",
+        "alt": "Everyday household costs and groceries at home",
+        "caption": "About £37 a month is the planning figure, before the £100 help."
+      }
+    },
+    {
+      "heading": "Step 3: Count the £100 help once, in the right month",
+      "paragraphs": [
+        "[Ofgem reports the government announced around 20 million households will receive £100 towards their energy bill from January](https://www.ofgem.gov.uk/press-release/energy-price-cap-rise-26-january-2027) (Ofgem, 25 November 2026). Check how and when your supplier or council applies it, because timing affects January cash flow.",
+        "**The number:** £100 covers about 2.7 months of the £37 typical monthly rise. Against the full £443 annualised increase, it leaves £343 still to find if the cap level lasted a year. Across just the January to March quarter, £100 comes close to the roughly £111 annualised quarter share, though heavier winter use can eat that comfort. **Tip:** do not spend the £100 twice in your plan, once as bill help and again as spare cash. Fits if: your household is among those receiving it. Skip if: you have not confirmed eligibility; plan without it until it lands."
+      ]
+    },
+    {
+      "heading": "Step 4: Adjust one January line, then review in February",
+      "paragraphs": [
+        "A £37 gap rarely needs five cuts. It can come from one subscription pause, one takeaway fewer, a slightly lower saving transfer for one month, or a payment date move that stops fees. Protect rent, council tax, food and minimum debt payments first.",
+        "**The number:** finding £37 in January and February covers £74, close to two months of the typical rise. If the £100 help also lands, the quarter looks manageable for a typical household, even though the annualised figure remains £443 higher. **Tip:** set a February review date when the first higher bill or Direct Debit change is visible. Fits if: your usage is near typical. Skip if: your home is all-electric, poorly insulated or someone is home all day; your rise may be larger, so use your own kWh from last winter."
+      ],
+      "image": {
+        "src": "/images/featured/money-subscription.jpg",
+        "alt": "Reviewing subscriptions and monthly bills",
+        "caption": "One adjusted line can cover the typical rise without a January overhaul."
+      }
+    },
+    {
+      "heading": "One worked example: Priya's £2,200 take-home month",
+      "paragraphs": [
+        "Priya takes home £2,200 a month and pays energy by monthly Direct Debit. Her supplier moves her payment in line with the typical rise, from about £144 to about £181. That is £37 more leaving her account, about 1.7% of her take-home pay.",
+        "She receives the £100 help in January. Across January to March, the extra Direct Debit amount is about £111, so the help leaves her about £11 short for the quarter on these smoothed figures. She pauses one £12 subscription for January and keeps her saving transfer unchanged.",
+        "If her actual winter usage is 20% above typical, the annualised bill at the new cap could be nearer £2,600 than £2,166, and the monthly planning figure rises too. That is why the February check matters. Our [cost of living calculator](/cost-of-living) helps place energy beside rent and food, rather than judging it alone."
+      ],
+      "table": {
+        "headers": [
+          "Typical Direct Debit household",
+          "Before 1 Jan 2027",
+          "From 1 Jan 2027",
+          "Change"
+        ],
+        "rows": [
+          [
+            "Annualised bill",
+            "£1,723",
+            "£2,166",
+            "Plus £443, up 26%"
+          ],
+          [
+            "Spread monthly",
+            "About £144",
+            "About £181",
+            "About £37 more"
+          ],
+          [
+            "After £100 help, annual view",
+            "£1,723",
+            "£2,066",
+            "£343 still to find if level lasted a year"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Lesser-known options that change the answer",
+      "paragraphs": [
+        "First, payment method matters. Ofgem's summary put standard credit at £2,328 and prepayment meters at £2,108 for January to March 2027, against £2,166 by Direct Debit, all at typical use. Second, a fixed deal ending soon can be compared before it rolls onto the standard variable tariff. Third, submitting regular meter readings keeps estimated bills closer to real use.",
+        "Caveats: switching needs care with exit fees and your own usage, prepayment can suit some budgets and strain others, and estimates can still swing in cold weather. None of these changes the cap itself. They change how much of it reaches your month."
+      ]
+    },
+    {
+      "heading": "Common mistakes, and what each one costs",
+      "paragraphs": [
+        "Treating £2,166 as a maximum total bill is the first mistake. It is a typical-use figure; higher use means a higher bill. Ignoring the tariff type is next: a fixed customer may cut spending for a rise that has not reached them, while a standard variable customer may miss it entirely.",
+        "The third mistake is planning on £443 leaving in January. Spread evenly it is about £37 a month, and the £100 help softens the first quarter. Our [paycheck planner printable](/printables/paycheck-planner) gives January bills one page, so the energy rise sits beside rent and pay dates instead of arriving as a surprise."
+      ]
+    },
+    {
+      "heading": "Frequently asked questions",
+      "paragraphs": [
+        "What if I am on a fixed tariff ending in February 2027? Your fixed rates apply until the deal ends, then you may move to a standard variable tariff unless you choose another deal. Compare options before the end date using your real usage.",
+        "Why is my Direct Debit change different from £37? Suppliers set Direct Debits from your expected use, balance and region, not from the typical figure alone. A debit balance can push the payment up by more.",
+        "When does the cap change again? The cap is updated every three months, Ofgem says, so the January to March 2027 level is not a full-year promise. Review again when the April cap is announced. Not there yet is fine; start with your tariff and one monthly figure."
+      ]
+    }
+  ]
 }
 ];
 

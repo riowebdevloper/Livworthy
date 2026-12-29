@@ -31,6 +31,14 @@ const img = (src: string, alt: string): FeaturedImage => ({
 
 /** Keyed by canonical path (no trailing slash, except the homepage '/'). */
 export const FEATURED_IMAGES: Record<string, FeaturedImage> = {
+  '/blog/january-2027-first-paycheck-reset': img(
+    'money-withholding.jpg',
+    'Checking a payslip at home: January 2027 first paycheck reset, HSA $4,500 or $9,000, health FSA $3,500, 401(k) $25,500'
+  ),
+  '/blog/uk-energy-price-cap-january-2027-salary-after-bills': img(
+    'money-utilities.jpg',
+    'Household utility bills at home: UK energy price cap up 26% from 1 January 2027, typical bill £1,723 to £2,166, Ofgem'
+  ),
   '/blog/student-loan-autopay-deadline-december-31-2026': img(
     'money-bank-fees.jpg',
     'Checking loan statements at a desk: student loan auto pay deadline 31 December 2026, 1% rate cut through June 2028, Federal Student Aid'
